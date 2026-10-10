@@ -1,8 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
 // Ports are configurable so builds in separate worktrees can test at the same time:
-// UNIFORM_TEST_PORT=4410 serves the repository on 4410 and the built docs site on 4411.
-const port = Number(process.env.UNIFORM_TEST_PORT || 4400);
+// UNIFORM_TEST_PORT=4410 serves the repository on 4410 and the built docs site on 4411. Servers are
+// never reused, so a stale server on the port fails loudly instead of serving old files.
+const port = Number(process.env.UNIFORM_TEST_PORT || 4600);
 process.env.UNIFORM_SITE_URL = `http://127.0.0.1:${port + 1}`;
 
 // Script-off specs run only in the no-js project; unit tests run under node --test.
@@ -34,7 +35,7 @@ export default defineConfig({
     {
       command: `node scripts/serve.mjs ${port}`,
       url: `http://127.0.0.1:${port}/gallery/index.html`,
-      reuseExistingServer: !process.env.CI,
+      reuseExistingServer: false,
     },
     {
       // The docs site exactly as deployed: built into _site/ and served from there.

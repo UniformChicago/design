@@ -1,5 +1,5 @@
 // The built docs site under test (set by playwright.config.mjs; see UNIFORM_TEST_PORT).
-export const SITE = process.env.UNIFORM_SITE_URL || "http://127.0.0.1:4401";
+export const SITE = process.env.UNIFORM_SITE_URL || "http://127.0.0.1:4601";
 
 // Cross-engine test helpers: every spec runs on Chromium, WebKit (desktop and iPhone) and Firefox.
 
