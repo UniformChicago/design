@@ -21,25 +21,22 @@
     svg.append(path);
     return svg;
   }
-  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", copy: "\u00a9", nbsp: " " };
+  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', copy: "\u00a9" };
   const decode = (text) =>
     text.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (match, dec, hex, name) => {
       const code = dec ? Number(dec) : hex ? parseInt(hex, 16) : null;
       if (code === null) return NAMED[name.toLowerCase()] ?? match;
       return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : match;
     });
-  // Style sources describe their credit as an HTML string. This tokenizer reads it without an HTML parser
-  // or any sink: text stays text, <a href="http(s)://..."> becomes a link, every other tag is dropped,
-  // <script> and <style> content is dropped, and an unclosed tag ends the input.
-  // Result: a list of {text, href?} credits.
+  // Style credits are HTML strings, read here without a parser: text, http(s) links, nothing else.
   function creditsFromHtml(html) {
     const credits = [];
     let link = null;
     let skipping = false;
     let plain = "";
+    const tidy = (text) => text.replace(/\s+/g, " ").trim();
     const flush = () => {
-      const text = plain.replace(/\s+/g, " ").trim();
-      if (text) credits.push({ text });
+      if (tidy(plain)) credits.push({ text: tidy(plain) });
       plain = "";
     };
     const pieces = String(html).match(/<[^<>]*>|<[^>]*$|[^<]+/g) || [];
@@ -57,7 +54,7 @@
         const url = href && decode(href[1] ?? href[2]).trim();
         link = { text: "", href: /^https?:\/\//i.test(url) ? url : undefined };
       } else if (/^<\/a\s*>/i.test(piece) && link) {
-        const text = link.text.replace(/\s+/g, " ").trim();
+        const text = tidy(link.text);
         if (text) credits.push(link.href ? { text, href: link.href } : { text });
         link = null;
       }
