@@ -2031,7 +2031,8 @@
     "u-workspace"
   ],
   "verification": {
-    "browser": "pending-local-execution",
+    "browser": "automated: Playwright on Chromium (desktop, Android), WebKit (desktop, iPhone), Firefox and with scripts off; axe and keyboard checks",
+    "assistiveTechnology": "no screen-reader pass recorded",
     "maturity": "preview",
     "baseline": "CSS and native HTML; optional explicitly mounted interactions"
   }

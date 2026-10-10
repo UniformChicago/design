@@ -21,3 +21,5 @@ workflows/previews/*.html
 
 # Third-party build output kept byte for byte
 tests/fixtures/tailwind-*.css
+# Agent worktrees
+.claude/worktrees/

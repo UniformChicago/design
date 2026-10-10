@@ -103,7 +103,9 @@ export function buildCatalog(root, source, css, tokens) {
     customProperties: [...new Set([...css.matchAll(/(--u-[\w-]+)\s*:/g)].map((match) => match[1]))].sort(),
     classes: [...new Set(css.match(/\.u-[\w-]+/g))].map((x) => x.slice(1)).sort(),
     verification: {
-      browser: "pending-local-execution",
+      browser:
+        "automated: Playwright on Chromium (desktop, Android), WebKit (desktop, iPhone), Firefox and with scripts off; axe and keyboard checks",
+      assistiveTechnology: "no screen-reader pass recorded",
       maturity: "preview",
       baseline: "CSS and native HTML; optional explicitly mounted interactions",
     },
