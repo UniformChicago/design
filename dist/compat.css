@@ -561,7 +561,7 @@
   .u-calculator-breakdown {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: var(--u-space-5);
   }
   .u-calc-input-wrapper {
@@ -569,13 +569,13 @@
   }
   .u-calc-input-prefix {
   position: absolute;
-  left: var(--u-space-3);
+  inset-inline-start: var(--u-space-3);
   top: 50%;
   transform: translateY(-50%);
   color: var(--u-muted);
   }
-  .u-calc-input-with-prefix {
-  padding-left: var(--u-space-6) !important;
+  .u-field input.u-calc-input-with-prefix:not([type="range"]) {
+  padding-inline-start: var(--u-space-6);
   }
   .u-calc-label-row {
   display: flex;
@@ -587,26 +587,11 @@
   .u-calc-total-strong {
   color: var(--u-fg);
   }
-  .u-donut-chart-segment {
-  stroke: none;
-  }
-  .u-donut-chart-track {
-  fill: transparent;
-  stroke: var(--u-line);
-  stroke-width: 16;
-  }
-  .u-donut-chart-text {
-  fill: var(--u-fg);
-  font-size: 18px;
+  .u-calculator-breakdown .u-table tbody th {
   font-weight: 600;
-  text-anchor: middle;
-  dominant-baseline: middle;
   }
-  .u-donut-chart-label {
-  fill: var(--u-muted);
-  font-size: 10px;
-  text-anchor: middle;
-  dominant-baseline: middle;
+  .u-calculator-breakdown .u-legend-item--excluded > :is(th, td) {
+  color: var(--u-muted);
   }
   .u-legend li:has(> .u-legend-color) {
   justify-content: flex-start;

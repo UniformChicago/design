@@ -211,7 +211,7 @@ test.describe("static output without JavaScript", () => {
 
   test("the documented charts are drawn, to scale, and state their data", async ({ page }) => {
     await page.goto(SITE + "/");
-    const charts = page.locator("#charts .s-preview svg[role='img']:not(.u-donut-chart)");
+    const charts = page.locator("#charts .s-preview svg[role='img']");
     expect(await charts.count()).toBe(4);
     for (const name of Object.keys(IDS)) {
       const svg = page.locator(`#charts .s-preview svg[aria-label^="${specs[name].title}:"]`);

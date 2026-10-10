@@ -1,19 +1,25 @@
 {
   "id": "calculator",
   "title": "Payment calculator",
-  "purpose": "Estimate a monthly payment from price, down payment, rate and term, with a breakdown.",
+  "purpose": "Estimate a monthly payment from price, down payment, rate and term, with a table of every part and the assumption behind it.",
   "maturity": "preview",
   "source": "patterns/calculator.html",
-  "components": ["field", "select", "panel", "charts"],
-  "states": ["default", "adjusted"],
+  "components": ["field", "select", "panel", "slider", "table"],
+  "states": ["default", "adjusted", "invalid", "incomplete"],
   "requirements": [
-    "Label every assumption and show it next to the result.",
-    "Use application-owned rates; the fixture values are examples."
+    "Label every assumption as an input and show its value next to the result.",
+    "Use application-owned rates; the fixture values are examples the adopter replaces.",
+    "Numeric fields are text inputs with inputmode; they are parsed with the page locale and never reformatted while invalid.",
+    "Show an error beside its field with aria-invalid and a described-by message, never as a live region.",
+    "Override script text with window.UniformCalculatorStrings or connectCalculator(root, { strings })."
   ],
-  "customization": ["Inputs", "Assumptions"],
+  "customization": ["Inputs", "Assumptions", "Currency (data-u-currency)", "Strings"],
   "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
-  "limitations": ["Fixture values for tax and insurance are examples, not quotes."],
-  "verification": ["npm run test:a11y"],
+  "limitations": [
+    "Fixture values for tax, insurance and mortgage insurance are examples, not quotes.",
+    "Mortgage insurance applies below a 20% down payment; real programs differ."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["calculator.css"],

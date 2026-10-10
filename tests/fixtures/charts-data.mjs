@@ -54,16 +54,6 @@ export const specs = {
   },
 };
 
-const donut = `<svg viewBox="0 0 100 100" class="u-donut-chart" role="img" aria-label="30 percent complete">
-    <path class="u-donut-chart__segment" fill="var(--u-link)" d="M50.000000 0.000000 A50 50 0 0 1 97.552826 65.450850 L82.335922 60.506578 A34 34 0 0 0 50.000000 16.000000 Z"></path>
-    <path class="u-donut-chart__segment" fill="var(--u-line)" d="M97.552826 65.450850 A50 50 0 1 1 50.000000 0.000000 L50.000000 16.000000 A34 34 0 1 0 82.335922 60.506578 Z"></path>
-    <text x="50" y="50" class="u-donut-chart__text">30%</text>
-  </svg>
-  <ul class="u-legend">
-    <li><span class="u-meta"><span class="u-legend__swatch" data-u-series="1"></span>Complete</span> <strong>30%</strong></li>
-    <li><span class="u-meta"><span class="u-legend__swatch" data-u-series="2"></span>Remaining</span> <strong>70%</strong></li>
-  </ul>`;
-
 const figure = (name, caption, before = "") =>
   `<figure class="u-stack">\n  ${before}${render(specs[name])}\n  <figcaption class="u-hint">${caption}</figcaption>\n</figure>`;
 const views = '<p class="u-meta">52 views in week 11, up from 10 in week 1</p>\n  ';
@@ -77,7 +67,6 @@ export function pages() {
     ),
     figure("visits", "Sample visits and inquiries by month. The vertical scale starts at zero."),
     figure("views", "Sample weekly views. The first, last, highest and lowest points are labeled.", views),
-    `<figure class="u-stack">\n  ${donut}\n  <figcaption class="u-hint">Sample share complete</figcaption>\n</figure>`,
   ];
   return {
     "catalog/examples/charts.html": `<div class="u-stack">\n${body.join("\n")}\n</div>\n`,

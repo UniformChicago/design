@@ -2,50 +2,30 @@ import { test, expect } from "@playwright/test";
 import { SITE } from "./support/browser.mjs";
 const site = SITE;
 
-test("calculator draws finite complete segments and keeps large totals inside the ring", async ({ page }) => {
+test("calculator stays finite and complete at extreme inputs", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${site}/workflows/calculator.html`);
   await expect(page.locator("#calc-payment")).toHaveText(/\$[\d,]+/);
   for (const [price, rate, down] of [
-    [342000, 6.5, 20],
-    [450000, 0, 20],
-    [450000, 0.000000000000001, 100],
-    [0, 0, 0],
-    [1000000000000, 100, 0],
-    [-5, -5, 20],
+    ["342,000", "6.5", 20],
+    ["450000", "0", 20],
+    ["450000", "0.000000000000001", 100],
+    ["0", "0", 0],
+    ["1000000000000", "100", 0],
   ]) {
-    await page.locator("#calc-price").fill(String(price));
-    await page.locator("#calc-rate").fill(String(rate));
+    await page.locator("#calc-price").fill(price);
+    await page.locator("#calc-rate").fill(rate);
     await page.locator("#calc-down").evaluate((input, value) => {
       input.value = value;
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }, String(down));
-    const chart = await page.locator(".u-donut-chart").evaluate((svg) => {
-      const paths = [...svg.querySelectorAll("path.u-donut-chart__segment")].map((path) =>
-        path.getAttribute("d"),
-      );
-      return {
-        finite: paths.every((path) => !/NaN|Infinity/.test(path)),
-        visible: paths.some((path) => path.startsWith("M")),
-        // The drawn width (WebKit's getComputedTextLength() ignores textLength) against the ring's hole.
-        textWidth: svg.querySelector("text").getBBox().width,
-        hole: (() => {
-          const track = svg.querySelector(".u-donut-chart__track");
-          return 2 * (track.r.baseVal.value - parseFloat(getComputedStyle(track).strokeWidth) / 2);
-        })(),
-      };
-    });
-    expect(chart.finite).toBe(true);
-    expect(chart.visible).toBe(true);
-    if (price === 342000)
-      await page.locator(".u-donut-chart").screenshot({ path: test.info().outputPath("chart.png") });
-    expect(chart.textWidth).toBeLessThan(chart.hole);
-    await expect(page.locator("#calc-payment")).not.toHaveText(/NaN|Infinity/);
+    await expect(page.locator("#calc-price")).not.toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
+    await expect(page.locator("[data-calculator] table")).not.toContainText(/NaN|Infinity/);
   }
   await page.locator("#calc-hoa-input").fill("0");
   await expect(page.locator("#calc-hoa")).toHaveText("$0");
-  await expect(page.locator(".u-donut-chart__segment").last()).toHaveAttribute("d", "");
   expect(errors).toEqual([]);
 });
 

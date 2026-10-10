@@ -2,7 +2,7 @@
 .u-calculator__breakdown {
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: stretch;
   gap: var(--u-space-5);
 }
 
@@ -12,14 +12,14 @@
 
 .u-calculator__prefix {
   position: absolute;
-  left: var(--u-space-3);
+  inset-inline-start: var(--u-space-3);
   top: 50%;
   transform: translateY(-50%);
   color: var(--u-muted);
 }
 
-.u-calculator__control {
-  padding-left: var(--u-space-6) !important;
+.u-field input.u-calculator__control:not([type="range"]) {
+  padding-inline-start: var(--u-space-6);
 }
 
 .u-calculator__label-row {
@@ -33,4 +33,19 @@
 
 .u-calculator__total {
   color: var(--u-fg);
+}
+
+.u-calculator__amount {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.u-calculator__breakdown .u-table tbody th {
+  font-weight: 600;
+}
+
+/* A part that does not apply stays listed, with the reason beside it, but reads as inactive. */
+.u-calculator__breakdown [data-u-state="excluded"] > :is(th, td) {
+  color: var(--u-muted);
 }
