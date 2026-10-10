@@ -873,22 +873,6 @@ html {
   width: 64px;
 }
 
-.s-bar-chart-1 {
-  height: 40%;
-}
-.s-bar-chart-2 {
-  height: 75%;
-}
-.s-bar-chart-3 {
-  height: 55%;
-}
-.s-bar-chart-4 {
-  height: 90%;
-}
-.s-bar-chart-5 {
-  height: 60%;
-}
-
 /* Chart Dashboard Demo Utilities */
 .s-flex-between {
   display: flex;
@@ -919,14 +903,6 @@ html {
   color: var(--u-ok);
   margin-top: var(--u-space-1);
   display: inline-block;
-}
-.s-sparkline-wrap {
-  width: 100%;
-  max-width: 400px;
-  margin-left: auto;
-}
-.s-sparkline-lg {
-  height: 60px;
 }
 
 .s-mt-3 {
@@ -988,31 +964,6 @@ html {
   .s-chart-grid {
     grid-template-columns: repeat(3, 1fr);
   }
-}
-
-.s-bar-val {
-  font-size: 10px;
-  color: var(--u-muted);
-  margin-bottom: var(--u-space-1);
-  font-family: var(--u-font-mono);
-}
-.s-trend-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  margin-bottom: var(--u-space-3);
-}
-.s-trend-val {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--u-fg);
-  font-family: var(--u-font-mono);
-  line-height: 1;
-}
-.s-trend-change {
-  font-size: 13px;
-  color: var(--u-ok);
-  font-weight: 600;
 }
 
 .s-block-w-full {

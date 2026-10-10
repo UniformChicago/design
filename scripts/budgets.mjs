@@ -17,6 +17,7 @@ const budgets = {
   "leaflet.css": 400,
   "interactions.js": 3500,
   "context-menu.js": 3500,
+  "charts.js": 2300,
   "agent-api.mjs": 3500,
   "catalog.json": 40000,
   "map.js": 5000,

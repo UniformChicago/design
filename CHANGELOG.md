@@ -13,6 +13,7 @@ Each release is a `vX.Y.Z` tag with a [GitHub Release](https://github.com/Unifor
 - **Embedding:** `design.embed.css` for pages the kit does not own (Webflow, Squarespace, WordPress).
 - **Layout:** `u-cluster`, `u-grid`, `u-sidebar`, `u-switcher`, `u-center` and `u-flow`, tuned through `--u-*` properties.
 - **Themes:** set `data-u-theme` on any element, including `.u-root` itself; `color-scheme` follows it only inside the kit.
+- **Charts:** `charts.js` draws bar, stacked bar and line charts as SVG from data, in the browser or at build time; values are formatted with `Intl` and every chart states its data. The design lint flags any mark whose geometry disagrees with its value (`chart-honesty`, `chart-scale`).
 - **Fixes:** context menus close from their own trigger on iOS, open away from the screen edge instead of covering the trigger, and no longer lock page scrolling; the Playground preview is styled in Firefox; WebKit no longer shows black text on some pages when a theme script runs before the stylesheets.
 
 ## v0.3.3 — 2026-10-09
