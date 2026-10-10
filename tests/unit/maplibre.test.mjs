@@ -20,6 +20,9 @@ function harness() {
     set innerHTML(value) {
       throw new Error(`innerHTML assigned: ${value}`);
     }
+    replaceChildren(...children) {
+      this.children = children;
+    }
     remove() {}
     focus() {}
     showModal() {
@@ -44,6 +47,11 @@ function harness() {
       this.events.get(name)?.(data);
     }
     controls = [];
+    styleSpec = { sources: {} };
+    getStyle() {
+      return this.styleSpec;
+    }
+    getSource() {}
     addControl(control, position) {
       this.controls.push({ position, element: control.onAdd?.(this) });
     }
@@ -328,18 +336,101 @@ test("controls are DOM nodes: svg icon in the fit button, attribution as real li
     api.destroy();
   }
 });
-test("a custom provider shows only the attribution it supplies, as text", () => {
+test("a provider's explicit attribution wins, renders as text, and only http(s) hrefs become links", () => {
   const h = harness();
-  const mounted = (provider) => {
-    const api = h.adapter.mount({ ...h.root }, { maplibre: h.M, records, provider });
-    return api;
-  };
-  mounted({ style: "https://maps.example/s.json" }).destroy();
-  assert.equal(h.maps[0].controls.length, 1, "no attribution control without supplied entries");
-  mounted({
-    style: "https://maps.example/s.json",
-    attribution: [{ text: "<img src=x onerror=1>", href: "javascript:alert(1)" }],
-  }).destroy();
-  const inner = h.maps[1].controls[0].element.children[0];
-  assert.deepEqual(inner.children, ["<img src=x onerror=1>"]);
+  const api = h.adapter.mount(h.root, {
+    maplibre: h.M,
+    records,
+    provider: {
+      style: "https://maps.example/s.json",
+      attribution: [
+        { text: "<img src=x onerror=1>", href: "javascript:alert(1)" },
+        { text: "Real", href: "https://example.com/c" },
+      ],
+    },
+  });
+  try {
+    h.maps[0].styleSpec = {
+      sources: { a: { attribution: "<a href='https://ignored.example'>Ignored</a>" } },
+    };
+    h.maps[0].fire("styledata");
+    const inner = h.maps[0].controls[0].element.children[0];
+    assert.equal(inner.children[0], "<img src=x onerror=1>");
+    assert.equal(inner.children[2].href, "https://example.com/c");
+    assert.equal(inner.children.length, 3);
+  } finally {
+    api.destroy();
+  }
+});
+test("without explicit attribution the control follows the style's sources and updates on style change", () => {
+  const h = harness();
+  const api = h.adapter.mount(h.root, {
+    maplibre: h.M,
+    records,
+    provider: { style: "https://maps.example/s.json" },
+  });
+  try {
+    const element = h.maps[0].controls[0].element;
+    const inner = element.children[0];
+    assert.equal(element.hidden, true, "nothing to show until the style declares credits");
+    h.maps[0].styleSpec = {
+      sources: {
+        a: { attribution: '<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap</a>' },
+        b: {
+          attribution: '<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap</a> | Tiles',
+        },
+        c: {},
+      },
+    };
+    h.maps[0].fire("styledata");
+    assert.equal(element.hidden, false);
+    assert.deepEqual(
+      inner.children.map((node) => node.textContent ?? node),
+      ["\u00a9 OpenStreetMap", " | ", "| Tiles"],
+    );
+    assert.equal(inner.children[0].href, "https://www.openstreetmap.org/copyright");
+    h.maps[0].styleSpec = { sources: { a: { attribution: "Other" } } };
+    h.maps[0].fire("sourcedata");
+    assert.deepEqual(inner.children, ["Other"]);
+  } finally {
+    api.destroy();
+  }
+});
+test("credits parse from style HTML without a parser: text, safe links, everything else dropped", () => {
+  const { creditsFromHtml } = harness().adapter;
+  const plain = (value) => JSON.parse(JSON.stringify(value));
+  assert.deepEqual(
+    plain(
+      creditsFromHtml(
+        '<a href="https://openfreemap.org" target="_blank">OpenFreeMap</a> <a href="https://www.openmaptiles.org/" target="_blank">&copy; OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+      ),
+    ),
+    [
+      { text: "OpenFreeMap", href: "https://openfreemap.org" },
+      { text: "\u00a9 OpenMapTiles", href: "https://www.openmaptiles.org/" },
+      { text: "Data from" },
+      { text: "OpenStreetMap", href: "https://www.openstreetmap.org/copyright" },
+    ],
+  );
+  assert.deepEqual(plain(creditsFromHtml("&copy; <b>Bold</b> &amp; &#169; &#x41; &bogus; &#0;")), [
+    { text: "\u00a9 Bold & \u00a9 A &bogus; &#0;" },
+  ]);
+  const hostile = [
+    ["<script>alert(1)</script>Safe", [{ text: "Safe" }]],
+    ["<style>a{}</style>Safe", [{ text: "Safe" }]],
+    ['<a href="javascript:alert(1)">Click</a>', [{ text: "Click" }]],
+    ['<a href=" JaVaScRiPt:alert(1)">Click</a>', [{ text: "Click" }]],
+    ['<a href="data:text/html,x">Click</a>', [{ text: "Click" }]],
+    ["<a href=https://unquoted.example>Click</a>", [{ text: "Click" }]],
+    [
+      '<a onclick="alert(1)" href="https://ok.example" onmouseover=x>Go</a>',
+      [{ text: "Go", href: "https://ok.example" }],
+    ],
+    ["<img src=x onerror=alert(1)>Text", [{ text: "Text" }]],
+    ['Before <b onclick="x"', [{ text: "Before" }]],
+    ['<a href="https://ok.example">Unclosed', [{ text: "Unclosed" }]],
+    ["&lt;script&gt;alert(1)&lt;/script&gt;", [{ text: "<script>alert(1)</script>" }]],
+    ["", []],
+  ];
+  for (const [input, expected] of hostile) assert.deepEqual(plain(creditsFromHtml(input)), expected, input);
 });

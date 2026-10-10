@@ -21,22 +21,103 @@
     svg.append(path);
     return svg;
   }
-  // Credits are {text, href?}: text, or a real link when href is http(s).
-  function attributionControl(entries) {
+  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", copy: "\u00a9", nbsp: " " };
+  const decode = (text) =>
+    text.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (match, dec, hex, name) => {
+      const code = dec ? Number(dec) : hex ? parseInt(hex, 16) : null;
+      if (code === null) return NAMED[name.toLowerCase()] ?? match;
+      return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : match;
+    });
+  // Style sources describe their credit as an HTML string. This tokenizer reads it without an HTML parser
+  // or any sink: text stays text, <a href="http(s)://..."> becomes a link, every other tag is dropped,
+  // <script> and <style> content is dropped, and an unclosed tag ends the input.
+  // Result: a list of {text, href?} credits.
+  function creditsFromHtml(html) {
+    const credits = [];
+    let link = null;
+    let skipping = false;
+    let plain = "";
+    const flush = () => {
+      const text = plain.replace(/\s+/g, " ").trim();
+      if (text) credits.push({ text });
+      plain = "";
+    };
+    const pieces = String(html).match(/<[^<>]*>|<[^>]*$|[^<]+/g) || [];
+    for (const piece of pieces) {
+      if (piece[0] !== "<") {
+        if (skipping) continue;
+        if (link) link.text += decode(piece);
+        else plain += decode(piece);
+      } else if (!piece.endsWith(">")) break;
+      else if (/^<(script|style)[\s>]/i.test(piece)) skipping = true;
+      else if (/^<\/(script|style)\s*>/i.test(piece)) skipping = false;
+      else if (/^<a[\s>]/i.test(piece) && !link) {
+        flush();
+        const href = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(piece);
+        const url = href && decode(href[1] ?? href[2]).trim();
+        link = { text: "", href: /^https?:\/\//i.test(url) ? url : undefined };
+      } else if (/^<\/a\s*>/i.test(piece) && link) {
+        const text = link.text.replace(/\s+/g, " ").trim();
+        if (text) credits.push(link.href ? { text, href: link.href } : { text });
+        link = null;
+      }
+    }
+    if (link) plain = link.text;
+    flush();
+    return credits;
+  }
+  // The credits a loaded style's sources declare, without duplicates.
+  function styleCredits(map) {
+    const seen = new Set();
+    const credits = [];
+    for (const [id, source] of Object.entries(map.getStyle()?.sources ?? {})) {
+      const html = map.getSource(id)?.attribution ?? source.attribution;
+      if (typeof html !== "string") continue;
+      for (const credit of creditsFromHtml(html)) {
+        const key = `${credit.text}\n${credit.href ?? ""}`;
+        if (!seen.has(key)) credits.push(credit);
+        seen.add(key);
+      }
+    }
+    return credits;
+  }
+  // The kit's own attribution control. Explicit credits win; otherwise it follows the style's sources.
+  function attributionControl(explicit) {
     const element = document.createElement("div");
     const inner = document.createElement("div");
     element.className = "maplibregl-ctrl maplibregl-ctrl-attrib u-geo-map__attribution";
     inner.className = "maplibregl-ctrl-attrib-inner";
-    entries.forEach(({ text, href }, index) => {
-      if (index) inner.append(" | ");
-      if (!/^https?:/i.test(href)) return inner.append(text);
-      const rel = "noopener noreferrer";
-      inner.append(
-        Object.assign(document.createElement("a"), { href, target: "_blank", rel, textContent: text }),
-      );
-    });
     element.append(inner);
-    return { onAdd: () => element, onRemove: () => element.remove() };
+    let shown = "";
+    const show = (credits) => {
+      const key = JSON.stringify(credits);
+      if (key === shown) return;
+      shown = key;
+      const nodes = [];
+      credits.forEach(({ text, href }, index) => {
+        if (index) nodes.push(" | ");
+        if (!/^https?:\/\//i.test(href)) return nodes.push(text);
+        const rel = "noopener noreferrer";
+        nodes.push(
+          Object.assign(document.createElement("a"), { href, target: "_blank", rel, textContent: text }),
+        );
+      });
+      inner.replaceChildren(...nodes);
+      element.hidden = !credits.length;
+    };
+    return {
+      onAdd(map) {
+        if (explicit) show(explicit);
+        else {
+          const update = () => show(styleCredits(map));
+          map.on("styledata", update);
+          map.on("sourcedata", update);
+          update();
+        }
+        return element;
+      },
+      onRemove: () => element.remove(),
+    };
   }
   // A price marker's hit area in pixels; markers closer than this are grouped.
   const MARKER_WIDTH = 116;
@@ -320,9 +401,7 @@
           // Styles may reference sprite patterns they lack; an empty image silences the warning.
           map.addImage(event.id, { width: 1, height: 1, data: new Uint8Array(4) });
         });
-        const attribution = provider.attribution;
-        if (Array.isArray(attribution) && attribution.length)
-          map.addControl(attributionControl(attribution), "bottom-right");
+        map.addControl(attributionControl(provider.attribution), "bottom-right");
         const controls = {
           onAdd(instance) {
             const group = document.createElement("div");
@@ -441,5 +520,5 @@
     reload();
     return api;
   }
-  globalThis.UniformMapLibre = { mount, clusterPoints, providers: { openFreeMap } };
+  globalThis.UniformMapLibre = { mount, clusterPoints, creditsFromHtml, providers: { openFreeMap } };
 })();

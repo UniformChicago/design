@@ -82,7 +82,13 @@ worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'
 - `style-src 'self'`: the kit and MapLibre position elements through the CSSOM, so no inline `style` attribute or `<style>` element is created. The zoom controls are plain buttons with an SVG icon built as DOM nodes, so MapLibre's `data:` toolbar images are never used.
 - `font-src 'self'`: map labels are drawn from glyph PBFs fetched under `connect-src`, not from font files.
 
-The attribution control is the kit's own. It is built with `createElement` and `textContent` and renders real links; only `http(s)` links become anchors. The default provider shows OpenFreeMap, OpenMapTiles and OpenStreetMap. A custom provider supplies its required credit as `provider.attribution`, a list of `{ text, href? }` entries; without it no attribution is drawn, so always supply the credit your provider's terms require. The Leaflet renderer takes `attribution` as a string or the same list.
+The attribution control is the kit's own. It is built with `createElement` and `textContent` and renders real links; only `http(s)` links become anchors.
+
+- The default provider shows OpenFreeMap, OpenMapTiles and OpenStreetMap.
+- `provider.attribution`, a list of `{ text, href? }` entries, is an explicit override and always wins.
+- Without it, the control shows the credits the loaded style declares in `sources[*].attribution` (and the loaded TileJSON's attribution), without duplicates, and updates when the style or its sources change. Those values are HTML strings, so the kit reads them with a small tokenizer instead of an HTML parser: text is kept, `<a href="http(s)://...">` becomes a link, every other tag is dropped, `<script>` and `<style>` content is dropped, and an unclosed tag ends the input. Links with any other scheme render as plain text. If the style declares nothing, the control stays hidden, so check that your provider's terms are met by what the style declares or pass `provider.attribution`.
+
+The Leaflet renderer takes `attribution` as a string or the same list.
 
 ### Trusted Types
 
