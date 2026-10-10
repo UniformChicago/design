@@ -6,8 +6,8 @@ This is a **public** repository. Keep it to design: tokens, assets, components, 
 
 1. **Nothing internal.** No business plans, company or product names that aren't public, people's names, license numbers, customer data, internal URLs, or explanations of why something is excluded. Example data in the gallery is placeholder data.
 2. **Brand files are allowlisted.** A file in `brand/svg/` must be listed in `brand/assets.txt`; CI rejects anything else.
-3. **Tokens are the only source of brand values.** Change `tokens/tokens.json`, rebuild, and commit `dist/`. Consumers never hard-code hex values.
-4. **Accessibility is enforced.** Every text/background pair in `tokens.json → contrast.pairs` must meet WCAG AA; add a pair whenever a new combination is used.
+3. **Tokens are the only source of brand values.** Brand key colors live in `tokens/brands/*.json`, system values in `tokens/*.json`; rebuild and commit `dist/`. Consumers never hard-code hex values. Meaning roles (focus, success, warning, danger, info, chart colors) are system-owned: a brand never sets them.
+4. **Accessibility is enforced.** The color engine solves every role pair to WCAG 2.2 AA in every brand, mode and contrast combination, and `npm run check:tokens` verifies the matrix from `tokens/registry.json`. A new role lists the backgrounds it can sit on in the registry.
 5. **Components are plain CSS** (`u-*` classes) that work without JavaScript and under a strict CSP: no inline styles, no `data:` URIs, no third-party resources.
 6. **The brand dot is `.u-dot`,** never a typed period.
 7. **One component, one source.** Each `components/src/<name>.css` is owned by exactly one catalog fragment (`catalog/{foundations,components,patterns}/<id>.json`), which sets its module (`core`, `app`, `site`, `widgets`, `map`) and lists the blocks it defines. The build wraps everything in `@layer u.{reset,tokens,base,composition,blocks,utilities}`; sources never declare layers.

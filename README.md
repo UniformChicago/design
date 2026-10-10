@@ -68,7 +68,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 ### 3. Compose with semantic HTML
 
 ```html
-<body class="u-root" data-u-theme="light">
+<body class="u-root">
   <main class="u-panel">
     <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
     <p class="u-lede">A clear place to begin.</p>
@@ -77,7 +77,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 </body>
 ```
 
-Omit `data-u-theme="light"` for dark mode. Theme attributes can also be applied to individual sections. Styles define root-level theme variables and `color-scheme`; evaluate those global defaults when embedding the kit in an existing application.
+The page follows the visitor's light or dark setting. Set `data-u-theme="light"` or `"dark"` on any element to fix the mode for that subtree (apps usually set dark on `<html>`), `data-u-contrast="more"` for the higher-contrast roles, and `data-u-brand="uniform"` with `uniform.css` for the Uniform brand theme; the default theme is neutral. Variables are defined on the root and on `.u-root`; `color-scheme` is set only on `.u-root` and themed elements. For pages the kit does not own, use `design.embed.css`.
 
 Use native elements for their behavior: anchors for navigation, buttons for actions, and labels associated with form controls. CSS supplies presentation; your markup and application supply semantics and behavior.
 
@@ -127,8 +127,8 @@ For your own components, use semantic variables from `design.css`, plus spacing 
 
 ```css
 .record-card {
-  background: var(--u-surface);
-  color: var(--u-fg);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
   padding: var(--u-space-5);
   border-radius: var(--u-radius-lg);
 }
@@ -176,13 +176,13 @@ npm run check
 ```
 
 1. Edit source files, not generated `dist/` files.
-2. Change brand values in `tokens/tokens.json`; register new text/background combinations in `contrast.pairs`.
+2. Change brand key colors in `tokens/brands/*.json` and system values in `tokens/*.json`; register any new role and the backgrounds it sits on in `tokens/registry.json` (see [docs/tokens.md](docs/tokens.md)).
 3. Add brand files to `brand/assets.txt` when applicable.
 4. Rebuild and commit `dist/` alongside the source change.
 5. Inspect the gallery in both themes and verify affected consuming applications.
 
 ```text
-tokens/        Brand values and declared contrast pairs
+tokens/        Token sources (DTCG), brands and the role registry
 components/    Framework-independent CSS
 atmosphere/    Shared wave implementation and types
 brand/         Marks, fonts, and font licenses
