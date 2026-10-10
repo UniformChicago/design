@@ -343,6 +343,12 @@
     grid-template-columns: 1fr;
   }
 }
+
+[data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
+  border-top: 1px solid var(--u-line);
+  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
+}
 .u-identity {
   display: flex;
   gap: var(--u-space-3);

@@ -331,7 +331,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   color: var(--u-muted);
 }
 
-.u-button:disabled {
+.u-button:disabled,
+.u-button[aria-disabled="true"] {
   cursor: not-allowed;
   background: var(--u-surface);
   color: var(--u-muted);
@@ -377,6 +378,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   .u-button--danger:hover {
     background: var(--u-hover);
     color: var(--u-fg);
+  }
+  .u-button:disabled:hover,
+  .u-button[aria-disabled="true"]:hover {
+    background: var(--u-surface);
+    color: var(--u-muted);
+    border-color: var(--u-line);
   }
 }
 
@@ -1404,6 +1411,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   .u-form-grid {
     grid-template-columns: 1fr;
   }
+}
+
+[data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
+  border-top: 1px solid var(--u-line);
+  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
 }
 .u-identity {
   display: flex;

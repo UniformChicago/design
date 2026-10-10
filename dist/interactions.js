@@ -161,17 +161,25 @@
       const counter = form.querySelector("[data-u-step-count]");
       const markers = [...form.querySelectorAll("[data-u-step-list] li")];
       if (!steps.length || !next || !back || !counter) continue;
-      let index = 0;
+      const status = form.querySelector("[role=status]");
+      let index = 0,
+        working;
+      const busy = (on) => {
+        working = on;
+        next.setAttribute("aria-busy", on);
+        next.setAttribute("aria-disabled", on);
+        if (status) status.textContent = on ? next.dataset.uBusy : "";
+      };
       const show = (focus = true) => {
         steps.forEach((step, i) => {
           step.hidden = i !== index;
         });
         markers.forEach((marker, i) => {
-          marker.dataset.uComplete = String(i < index);
+          marker.dataset.uComplete = i < index;
           if (i === index) marker.setAttribute("aria-current", "step");
           else marker.removeAttribute("aria-current");
         });
-        back.disabled = index === 0;
+        back.disabled = !index;
         next.textContent = index === steps.length - 1 ? next.dataset.uFinalLabel || "Finish" : "Continue";
         counter.textContent = `Step ${index + 1} of ${steps.length}`;
         form.dispatchEvent(
@@ -185,26 +193,33 @@
       });
       listen(form, "submit", (event) => {
         event.preventDefault();
+        if (working) return;
         let invalid;
         for (const field of steps[index].querySelectorAll("input, select, textarea")) {
           const valid = field.checkValidity();
-          field.setAttribute("aria-invalid", String(!valid));
-          const error = field.id ? form.querySelector(`#${CSS.escape(field.id)}-error`) : null;
+          field.setAttribute("aria-invalid", !valid);
+          const error = field.id && form.querySelector(`#${CSS.escape(field.id)}-error`);
           if (error) error.hidden = valid;
-          if (!valid && !invalid) invalid = field;
+          invalid ||= valid ? 0 : field;
         }
-        if (invalid) {
-          invalid.focus();
-          return;
+        if (invalid) return invalid.focus();
+        if (index < steps.length - 1) {
+          index++;
+          return show();
         }
-        if (index === steps.length - 1) {
-          form.dispatchEvent(new CustomEvent("uniform:complete", { bubbles: true }));
-          return;
+        let wait;
+        form.dispatchEvent(
+          new CustomEvent("uniform:complete", { bubbles: true, detail: { wait: (p) => (wait = p) } }),
+        );
+        if (wait) {
+          busy(true);
+          Promise.resolve(wait).finally(() => busy(false));
         }
-        index++;
-        show();
       });
       show(false);
+      form.noValidate = true;
+      for (const el of form.querySelectorAll("[data-u-needs-js]")) el.disabled = false;
+      form.dataset.uReady = "";
     }
     for (const collection of scope.querySelectorAll("[data-u-collection]")) {
       const search = collection.querySelector("[data-u-search]");

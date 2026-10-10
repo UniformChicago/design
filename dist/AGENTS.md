@@ -67,6 +67,7 @@ Maturity: preview. States: default, quiet, disabled, busy, danger.
 - Use a button for actions and an anchor for navigation.
 - Set type=button outside submission actions.
 - Keep a visible label or accessible name; explain disabled actions.
+- Busy: keep the button focusable with aria-busy="true" and aria-disabled="true" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element.
 
 Dependencies: design.css.
 
@@ -1310,6 +1311,7 @@ Maturity: preview. States: invalid, disabled, readonly, busy, empty, error, conf
 
 - State examples are fixtures; only labeled interactions perform local actions.
 - Replace fixture copy and persistence with application-owned data and policy.
+- The busy button uses aria-busy and aria-disabled so it keeps focus; a nearby status explains the wait.
 
 Dependencies: design.css.
 
@@ -1334,11 +1336,20 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
       ><button type="button" class="u-button u-button--danger" data-u-dialog-open="confirm-example">
         Remove sample</button
       ><button type="button" class="u-button" disabled>Unavailable</button
-      ><button type="button" class="u-button" disabled aria-busy="true">Saving…</button>
+      ><button
+        type="button"
+        class="u-button"
+        aria-disabled="true"
+        aria-busy="true"
+        aria-describedby="saving-status"
+      >
+        Saving…
+      </button>
     </div>
-    <p class="u-hint">
-      Disabled controls need a nearby explanation. “Saving” is a static busy-state example.
+    <p class="u-hint" id="saving-status" role="status">
+      Saving your changes. The busy button keeps focus and ignores repeat presses until the save finishes.
     </p>
+    <p class="u-hint">Disabled controls need a nearby explanation.</p>
   </section>
   <section class="u-panel">
     <h2 class="u-section-heading">Fields &amp; selection</h2>
@@ -2109,12 +2120,15 @@ Maturity: preview. States: initial, invalid, draft-saved, review.
 - Replace fixture copy and persistence with application-owned data and policy.
 - Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.
 - Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects.
+- Without JavaScript the form shows every step on one page and submits normally with native validation; the stepper hides inactive steps, adds novalidate and sets data-u-ready only once mounted. Server-side validation is the documented no-JavaScript path: validate again on the server and re-render with errors.
+- Never put hidden or novalidate in the markup. Controls that need the script (Back, Save draft) carry disabled and data-u-needs-js; the stepper enables them on mount.
+- uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element.
 
 Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
 
 Customization: Content, Data bindings, Composition using documented components.
 
-Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
+Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied. Back and Save draft are unavailable without JavaScript.
 
 ```html
 <div class="u-page-header">
@@ -2126,8 +2140,8 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 </div>
 <div class="u-columns">
   <section class="u-panel">
-    <form id="onboarding" data-u-stepper novalidate>
-      <p class="u-meta" id="step-count" data-u-step-count>Step 1 of 3</p>
+    <form id="onboarding" data-u-stepper action="dashboard.html" method="get">
+      <p class="u-meta" id="step-count" data-u-step-count>Three parts, shown on one page</p>
       <div data-u-step="0">
         <h2 class="u-section-heading" tabindex="-1">Your starting point</h2>
         <p class="u-hint">Choose a starting point for this sample plan.</p>
@@ -2153,7 +2167,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
           >
         </div>
       </div>
-      <div data-u-step="1" hidden>
+      <div data-u-step="1">
         <h2 class="u-section-heading" tabindex="-1">Make room for progress</h2>
         <p class="u-hint">Set a personal check-in. This is not a regulatory deadline.</p>
         <div class="u-field">
@@ -2171,7 +2185,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
           ></textarea>
         </div>
       </div>
-      <div data-u-step="2" hidden>
+      <div data-u-step="2">
         <h2 class="u-section-heading" tabindex="-1">Your plan, at a glance</h2>
         <p class="u-hint">Review your choices before opening the sample dashboard.</p>
         <dl id="review" class="u-facts u-facts--stacked"></dl>
@@ -2179,8 +2193,16 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
       <div class="u-form-footer">
         <button type="button" class="u-button u-button--quiet" id="back" data-u-back disabled>Back</button>
         <div class="u-actions">
-          <button type="button" class="u-button u-button--quiet" id="save">Save draft</button
-          ><button type="submit" class="u-button" id="next" data-u-next data-u-final-label="Open dashboard">
+          <button type="button" class="u-button u-button--quiet" id="save" disabled data-u-needs-js>
+            Save draft</button
+          ><button
+            type="submit"
+            class="u-button"
+            id="next"
+            data-u-next
+            data-u-final-label="Open dashboard"
+            data-u-busy="Opening your dashboard…"
+          >
             Continue
           </button>
         </div>
@@ -2188,9 +2210,9 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
       <p id="form-status" class="u-hint" role="status"></p>
     </form>
     <noscript
-      ><p>
-        The fields above are available to explore. Enable JavaScript to navigate the example, or
-        <a href="dashboard.html">view the dashboard</a>.
+      ><p class="u-hint">
+        Without JavaScript the form is shown on one page and submits normally; required fields are checked by
+        the browser. Back and Save draft need JavaScript.
       </p></noscript
     >
   </section>
@@ -2198,7 +2220,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
     <section class="u-panel">
       <h2 class="u-section-heading">Your route</h2>
       <ol class="u-step-list" data-u-step-list>
-        <li aria-current="step">
+        <li>
           <span>Starting point<small>Your experience and next goal</small></span>
         </li>
         <li>

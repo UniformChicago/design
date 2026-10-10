@@ -30,7 +30,8 @@
   color: var(--u-muted);
 }
 
-.u-button:disabled {
+.u-button:disabled,
+.u-button[aria-disabled="true"] {
   cursor: not-allowed;
   background: var(--u-surface);
   color: var(--u-muted);
@@ -53,6 +54,8 @@
   color: var(--u-fg);
 }
 
+/* Busy: the button keeps focus and stays in the tab order (aria-disabled, never disabled); the script or
+   application ignores repeat activations and a nearby status says what is happening. */
 .u-button[aria-busy="true"] {
   cursor: progress;
 }
@@ -76,6 +79,12 @@
   .u-button--danger:hover {
     background: var(--u-hover);
     color: var(--u-fg);
+  }
+  .u-button:disabled:hover,
+  .u-button[aria-disabled="true"]:hover {
+    background: var(--u-surface);
+    color: var(--u-muted);
+    border-color: var(--u-line);
   }
 }
 

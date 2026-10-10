@@ -30,6 +30,7 @@ test.beforeEach(async ({ page }) => {
 });
 test("onboarding validates, saves, resumes and opens a matching dashboard", async ({ page }) => {
   await page.goto(base);
+  await expect(page.locator("#onboarding")).toHaveAttribute("data-u-ready", "");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
   await expect(page.getByLabel("Where are you in your journey?")).toBeFocused();
   await expect(page.locator("#stage-error")).toBeVisible();

@@ -331,7 +331,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   color: var(--u-muted);
 }
 
-.u-button:disabled {
+.u-button:disabled,
+.u-button[aria-disabled="true"] {
   cursor: not-allowed;
   background: var(--u-surface);
   color: var(--u-muted);
@@ -377,6 +378,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   .u-button--danger:hover {
     background: var(--u-hover);
     color: var(--u-fg);
+  }
+  .u-button:disabled:hover,
+  .u-button[aria-disabled="true"]:hover {
+    background: var(--u-surface);
+    color: var(--u-muted);
+    border-color: var(--u-line);
   }
 }
 

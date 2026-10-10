@@ -19,3 +19,10 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Without a mounted stepper every step shows on one page; keep them visibly separate. */
+[data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
+  border-top: 1px solid var(--u-line);
+  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
+}

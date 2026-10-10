@@ -8,7 +8,8 @@
   "states": ["invalid", "disabled", "readonly", "busy", "empty", "error", "confirmation"],
   "requirements": [
     "State examples are fixtures; only labeled interactions perform local actions.",
-    "Replace fixture copy and persistence with application-owned data and policy."
+    "Replace fixture copy and persistence with application-owned data and policy.",
+    "The busy button uses aria-busy and aria-disabled so it keeps focus; a nearby status explains the wait."
   ],
   "customization": ["Content", "Data bindings", "Composition using documented components"],
   "dependencies": ["design.css"],
