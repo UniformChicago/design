@@ -9,7 +9,7 @@ const fragment = readFileSync(new URL("../dist/patterns/map-list.html", import.m
 );
 
 test("map-list filters and describes records through a field configuration", async ({ page }) => {
-  await page.goto("/gallery/index.html");
+  await page.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
   await page.setContent(
     `<!doctype html><html><head><link rel="stylesheet" href="/dist/design.css" /><link rel="stylesheet" href="/dist/map.css" />` +
       `<script src="/dist/map-list.js"></script></head><body class="u-root">${fragment}</body></html>`,
@@ -39,7 +39,7 @@ test("map-list filters and describes records through a field configuration", asy
 });
 
 test("an unknown or malformed field is rejected before anything mounts", async ({ page }) => {
-  await page.goto("/gallery/index.html");
+  await page.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
   await page.setContent(
     `<!doctype html><html><head><script src="/dist/map-list.js"></script></head><body>${fragment}</body></html>`,
     { waitUntil: "load" },

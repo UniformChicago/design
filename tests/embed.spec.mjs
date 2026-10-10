@@ -63,7 +63,7 @@ test("the embed build keeps kit components intact inside a hostile host theme", 
   await page.route("**/hostile-theme.css", (route) =>
     route.fulfill({ contentType: "text/css", body: hostile }),
   );
-  await page.goto("/gallery/index.html");
+  await page.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
   await page.setContent(
     `<!doctype html><html><head><link rel="stylesheet" href="/dist/design.css" /></head><body class="u-root">${snippet}</body></html>`,
     { waitUntil: "load" },

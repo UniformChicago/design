@@ -31,14 +31,14 @@ for (const [name, attrs, body, region] of [
   ],
 ])
   test(`theme roles: ${name}`, async ({ page: p }) => {
-    await p.goto("/gallery/index.html");
+    await p.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
     await p.setContent(page(attrs), { waitUntil: "load" });
     expect(await background(p, "body")).toBe(body);
     expect(await role(p, "inner")).toBe(region);
   });
 
 test("theme roles follow a runtime switch on <html>", async ({ page: p }) => {
-  await p.goto("/gallery/index.html");
+  await p.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
   await p.setContent(page({ root: ' data-u-theme="dark"', body: "", region: "" }), { waitUntil: "load" });
   expect(await background(p, "body")).toBe(DARK);
   await p.evaluate(() => (document.documentElement.dataset.uTheme = "light"));
@@ -48,7 +48,7 @@ test("theme roles follow a runtime switch on <html>", async ({ page: p }) => {
 });
 
 test("color-scheme is set only where the kit is in charge", async ({ page: p }) => {
-  await p.goto("/gallery/index.html");
+  await p.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
   await p.setContent(
     `<!doctype html><html><head><link rel="stylesheet" href="/dist/design.css" /></head><body>` +
       `<div id="host">Host</div><div id="kit" class="u-root" data-u-theme="dark">Kit</div></body></html>`,

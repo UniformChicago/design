@@ -71,7 +71,7 @@ const page = (theme) =>
 
 for (const theme of ["dark", "light"])
   test(\`${id}: no axe violations in the \${theme} theme\`, async ({ page: p }) => {
-    await p.goto("/gallery/index.html");
+    await p.goto("/dist/vars.css") // any same-origin file: the page content is set below;
     await p.setContent(page(theme), { waitUntil: "load" });
     const { violations } = await new AxeBuilder({ page: p }).include("main").analyze();
     expect(violations.map((v) => v.id)).toEqual([]);
@@ -80,7 +80,7 @@ for (const theme of ["dark", "light"])
 test("${id}: renders without JavaScript", async ({ browser }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const p = await context.newPage();
-  await p.goto("/gallery/index.html");
+  await p.goto("/dist/vars.css") // any same-origin file: the page content is set below;
   await p.setContent(page("dark"), { waitUntil: "load" });
   await expect(p.locator(".${block}").first()).toBeVisible();
   await context.close();

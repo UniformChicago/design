@@ -30,7 +30,7 @@ const read = (page, id) =>
 test("the kit coexists with Tailwind v4 under the documented layer order", async ({ page }) => {
   await page.route("**/tailwind.css", (route) => route.fulfill({ contentType: "text/css", body: tailwind }));
   await page.route("**/order.css", (route) => route.fulfill({ contentType: "text/css", body: ORDER }));
-  await page.goto("/gallery/index.html");
+  await page.goto("/dist/vars.css"); // any same-origin file: the page content is set below;
   await page.setContent(
     `<!doctype html><html><head><link rel="stylesheet" href="/dist/design.css" /></head><body class="u-root">${markup}</body></html>`,
     { waitUntil: "load" },

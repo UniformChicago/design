@@ -2,6 +2,19 @@
 
 Each release is a `vX.Y.Z` tag with a [GitHub Release](https://github.com/UniformChicago/design/releases): notes from this file, the npm tarball, `SHA256SUMS` and a signed build-provenance attestation. During `0.x`, any release may change markup or class names; read the notes before upgrading.
 
+## Unreleased (1.0.0)
+
+1.0.0 renames public names once, so they can freeze. `dist/renames.json` lists every change; the opt-in `compat.css` keeps old class and attribute names styled during migration.
+
+- **Package:** `@uniform/design` is now `@uniformchicago/design`, published to npm with provenance ([ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md)).
+- **Modules:** `core.css`, `app.css`, `site.css`, `widgets.css` and `map.css`; `design.css` is core + app + site. `context-menu.css` is part of `widgets.css`. Load MapLibre and Leaflet styles through `maplibre-gl.css` and `leaflet.css`. Per-module size budgets.
+- **Cascade:** all kit rules sit in one layer, `@layer u`, so your unlayered CSS and Tailwind utilities override them without `!important`. With Tailwind v4, declare `@layer theme, base, u, components, utilities;` first.
+- **Names:** BEM classes (`u-block__element`, `u-block--modifier`); state in ARIA or `data-u-state`; kit attributes `data-u-*` (for example `data-theme` → `data-u-theme`, `data-property` → `data-u-record`). Map records keep your own field attributes through `fields` in `UniformMapList.mount(root, { fields })`.
+- **Embedding:** `design.embed.css` for pages the kit does not own (Webflow, Squarespace, WordPress).
+- **Layout:** `u-cluster`, `u-grid`, `u-sidebar`, `u-switcher`, `u-center` and `u-flow`, tuned through `--u-*` properties.
+- **Themes:** set `data-u-theme` on any element, including `.u-root` itself; `color-scheme` follows it only inside the kit.
+- **Fixes:** context menus close from their own trigger on iOS, open away from the screen edge instead of covering the trigger, and no longer lock page scrolling; the Playground preview is styled in Firefox; WebKit no longer shows black text on some pages when a theme script runs before the stylesheets.
+
 ## v0.3.3 — 2026-10-09
 
 - Restore the embedded viewport before closing scrolled mobile listing details, and disable scroll anchoring in the Playground preview.
