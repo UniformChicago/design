@@ -10,7 +10,7 @@
   <a href="https://github.com/UniformChicago/design/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/UniformChicago/design?sort=semver" /></a>
   <a href="https://design.uniformrealestate.com/"><img alt="Docs" src="https://img.shields.io/badge/docs-design.uniformrealestate.com-1f5f7a" /></a>
   <a href="LICENSE"><img alt="License: Apache-2.0 (code)" src="https://img.shields.io/badge/code-Apache--2.0-5e6e79" /></a>
-  <a href="tests/"><img alt="WCAG 2.2 AA: axe-tested" src="https://img.shields.io/badge/WCAG_2.2_AA-axe--tested-5e6e79" /></a>
+  <a href="#quality-and-accessibility"><img alt="Automated checks: axe and keyboard tests" src="https://img.shields.io/badge/automated_checks-axe_%2B_keyboard-5e6e79" /></a>
 </p>
 
 ## A shared visual foundation for real estate software
@@ -32,7 +32,7 @@ Uniform Design brings brand tokens, CSS components, and self-hosted typography i
 
 ### Status and scope
 
-**Early foundation · v0.2.2.** This preview supplies visual primitives, application components, agent contracts and editable workflow starters. It is not yet a complete application UI framework or an accessibility certification. Pin a release and test it in your application before upgrading.
+**Early foundation · v0.3.3.** This preview supplies visual primitives, application components, agent contracts and editable workflow starters. It is not yet a complete application UI framework, and no accessibility conformance is claimed. Pin a release and test it in your application before upgrading.
 
 The direction is a shared foundation for more real estate experiences. Today, routing, authentication, data handling, interactive widget behavior, and regulatory requirements belong to the consuming application. Preview additions include native dialogs and optional frontend interactions. Custom comboboxes, date pickers and application backends are outside the current scope.
 
@@ -41,7 +41,7 @@ The direction is a shared foundation for more real estate experiences. Today, ro
 ### 1. Install a pinned release
 
 ```sh
-npm install --save-exact github:UniformChicago/design#v0.2.2
+npm install --save-exact github:UniformChicago/design#v0.3.3
 ```
 
 The package name is `@uniformchicago/design`. Releases are published to npm with provenance from 1.0.0 ([ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md)); earlier tags install from Git. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
@@ -160,9 +160,9 @@ The canvas uses viewport dimensions. Animation pauses for reduced-motion prefere
 
 ## Quality and accessibility
 
-Current CI checks formatting, exact agreement between sources and committed `dist/`, AA text contrast for explicitly listed token pairs, brand SVG colors, the brand-asset allowlist, a limited credential-pattern scan, and GitHub Actions workflow security linting. Playwright runs axe (WCAG 2.2 AA plus best practices), keyboard focus, horizontal-scroll and broken-link checks on the gallery and the docs site, at desktop and mobile sizes.
+Current CI checks formatting, exact agreement between sources and committed `dist/`, AA text contrast for explicitly listed token pairs, brand SVG colors, the brand-asset allowlist, a limited credential-pattern scan, and GitHub Actions workflow security linting. Playwright runs automated axe checks (rule sets for WCAG 2.0 to 2.2 A and AA, plus axe best practices), keyboard focus, horizontal-scroll and broken-link checks on the gallery and the docs site, at desktop and mobile sizes.
 
-These checks are a baseline. They do not yet cover every rendered component state, screen reader behavior, or browser. Test actual pages in both themes, including focus, errors, zoom, and reduced motion. Verify CSP compatibility against the consuming application's policy.
+That is the whole of what is verified. Automated checks find only a subset of accessibility problems. No screen-reader pass has been recorded, and every catalog component lists assistive-technology verification as pending. The checks also do not cover every rendered component state or browser. Test actual pages in both themes, including focus, errors, zoom, and reduced motion, and with the assistive technology your users rely on. Verify CSP compatibility against the consuming application's policy.
 
 ## Contribute
 
@@ -196,7 +196,7 @@ dist/          Committed release assets
 
 See [release readiness](docs/release-readiness.md) for the outstanding review and release checks.
 
-To release: bump `version` in `package.json`, add a `## vX.Y.Z` section to [CHANGELOG.md](CHANGELOG.md), merge, then push the tag `vX.Y.Z`. [The release workflow](.github/workflows/release.yml) requires passing CI for the tagged commit, reruns the build and contract checks, then publishes the GitHub Release and deploys the docs. Consumers upgrade explicitly by updating their pinned dependency and lockfile. During `0.x`, review changes and validate integrations before adopting a new release.
+To release: bump `version` in `package.json`, update the version in this README (status line and install command; `npm run check:docs` fails until they match), add a `## vX.Y.Z` section to [CHANGELOG.md](CHANGELOG.md), merge, then push the tag `vX.Y.Z`. [The release workflow](.github/workflows/release.yml) requires passing CI for the tagged commit, reruns the build and contract checks, then publishes the GitHub Release and deploys the docs. Consumers upgrade explicitly by updating their pinned dependency and lockfile. During `0.x`, review changes and validate integrations before adopting a new release.
 
 ## Licensing
 
@@ -210,7 +210,7 @@ If you use the code for a different brand, supply your own identity assets and t
 
 ## Agent contracts and reference patterns
 
-The local preview adds a versioned catalog with 17 component contracts, seven pattern contracts and five workflow pages. Read [the agent workflow](docs/agent-workflow.md) for discovery, exact markup, validation and known limitations.
+The kit ships a versioned catalog of component and pattern contracts, and generated workflow pages. Read [the agent workflow](docs/agent-workflow.md) for discovery, exact markup, validation and known limitations.
 
 ```sh
 npm run build
@@ -224,6 +224,6 @@ npm run test:a11y
 
 Generated `dist/catalog.json`, `dist/AGENTS.md` and `dist/patterns/` ship with the package. Optional `dist/interactions.js` supplies explicitly mounted native dialog, local file metadata and collection behaviors. CSS-only consumers need no additional script. See [the architecture decision](docs/adr/0003-agent-contract-and-native-interactions.md).
 
-`patterns/` holds canonical body fragments and a shared review shell. Build regenerates `workflows/*.html`; edit the sources, not those generated files. `node build/site.mjs` produces `_site/agent/` and `_site/workflows/` for local review. The documentation build registers read-only WebMCP tools on `/agent/` when supported; local files and CLI remain available without that API. These additions have not been deployed.
+`patterns/` holds canonical body fragments and a shared review shell. Build regenerates `workflows/*.html`; edit the sources, not those generated files. `node build/site.mjs` produces `_site/agent/` and `_site/workflows/` for local review. The documentation build registers read-only WebMCP tools on `/agent/` when supported; local files and CLI remain available without that API.
 
-New patterns are **preview**, with browser execution and assistive-technology review outstanding in the current sandbox. Build/contract checks are not a substitute for that review. Asset gzip budgets run in `npm run check`; browser projects cover Chromium desktop/mobile and new patterns in Firefox/WebKit when run on a supported host.
+Patterns are **preview**: assistive-technology review is pending, and build, contract and automated axe checks are not a substitute for it. Asset gzip budgets run in `npm run check`; browser projects cover Chromium desktop/mobile and new patterns in Firefox/WebKit when run on a supported host.

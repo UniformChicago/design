@@ -241,3 +241,22 @@ test("every docs page carries link-preview tags whose image and icon resolve", a
     expect((await response.body()).length).toBeGreaterThan(size);
   }
 });
+
+test("the catalog is served at /catalog/catalog.json with the same bytes as /dist/catalog.json", async ({
+  request,
+}) => {
+  const canonical = await request.get(SITE + "/catalog/catalog.json");
+  expect(canonical.status()).toBe(200);
+  const dist = await request.get(SITE + "/dist/catalog.json");
+  expect(dist.status()).toBe(200);
+  expect((await canonical.body()).equals(await dist.body())).toBe(true);
+  expect(JSON.parse(await canonical.text()).version).toBe(version);
+});
+
+test("the docs pin the package version and make no accessibility conformance claim", async ({ page }) => {
+  await page.goto(SITE + "/");
+  const text = await page.locator("body").innerText();
+  expect(text).toContain(`#v${version}`);
+  expect(text).toContain(`Uniform Design v${version}`);
+  expect(text).not.toMatch(/WCAG[^\n]{0,40}(compliant|conform|certified|axe-tested)/i);
+});
