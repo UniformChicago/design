@@ -1,7 +1,12 @@
 {
   "$comment": "Every public name changed for 1.0.0. compat.css and the migrate command are generated from this file.",
-  "package": { "@uniform/design": "@uniformchicago/design" },
-  "files": { "context-menu.css": "widgets.css", "vendor/maplibre/maplibre-gl.css": "maplibre-gl.css" },
+  "package": {
+    "@uniform/design": "@uniformchicago/design"
+  },
+  "files": {
+    "context-menu.css": "widgets.css",
+    "vendor/maplibre/maplibre-gl.css": "maplibre-gl.css"
+  },
   "classes": {
     "u-table-detail": "u-table__detail",
     "u-field-error": "u-field__error",
@@ -19,10 +24,6 @@
     "u-bar-chart-col": "u-bar-chart__col",
     "u-bar-chart-bar-wrap": "u-bar-chart__track",
     "u-bar-chart-label": "u-bar-chart__label",
-    "u-donut-chart-segment": "u-donut-chart__segment",
-    "u-donut-chart-track": "u-donut-chart__track",
-    "u-donut-chart-text": "u-donut-chart__text",
-    "u-donut-chart-label": "u-donut-chart__label",
     "u-legend-color": "u-legend__swatch",
     "u-calculator-breakdown": "u-calculator__breakdown",
     "u-calc-input-wrapper": "u-calculator__input",
@@ -82,7 +83,18 @@
     "u-legend-color--taxes": ["data-u-series", "2"],
     "u-legend-color--hoa": ["data-u-series", "3"]
   },
-  "removedClasses": ["u-chart-center", "u-map-water", "u-map-park", "u-map-road", "u-map-label"],
+  "removedClasses": [
+    "u-chart-center",
+    "u-map-water",
+    "u-map-park",
+    "u-map-road",
+    "u-map-label",
+    "u-donut-chart-segment",
+    "u-donut-chart-track",
+    "u-donut-chart-text",
+    "u-donut-chart-label",
+    "u-donut-chart"
+  ],
   "attributes": {
     "data-theme": "data-u-theme",
     "data-state": "data-u-state",
@@ -103,5 +115,7 @@
     "data-map-*": "data-u-map-*",
     "data-selection-*": "data-u-selection-*"
   },
-  "customProperties": { "--progress": "--u-slider-progress" }
+  "customProperties": {
+    "--progress": "--u-slider-progress"
+  }
 }

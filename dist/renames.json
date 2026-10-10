@@ -24,10 +24,6 @@
     "u-bar-chart-col": "u-bar-chart__col",
     "u-bar-chart-bar-wrap": "u-bar-chart__track",
     "u-bar-chart-label": "u-bar-chart__label",
-    "u-donut-chart-segment": "u-donut-chart__segment",
-    "u-donut-chart-track": "u-donut-chart__track",
-    "u-donut-chart-text": "u-donut-chart__text",
-    "u-donut-chart-label": "u-donut-chart__label",
     "u-legend-color": "u-legend__swatch",
     "u-calculator-breakdown": "u-calculator__breakdown",
     "u-calc-input-wrapper": "u-calculator__input",
@@ -113,7 +109,12 @@
     "u-map-water",
     "u-map-park",
     "u-map-road",
-    "u-map-label"
+    "u-map-label",
+    "u-donut-chart-segment",
+    "u-donut-chart-track",
+    "u-donut-chart-text",
+    "u-donut-chart-label",
+    "u-donut-chart"
   ],
   "attributes": {
     "data-theme": "data-u-theme",
