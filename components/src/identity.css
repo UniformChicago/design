@@ -28,7 +28,7 @@
   height: 40px;
   line-height: 1;
   border-radius: 50%;
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
   font-weight: 600;
 }

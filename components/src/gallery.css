@@ -13,9 +13,9 @@
   position: relative;
   margin: 0;
   overflow: hidden;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-gallery figure:first-of-type {
@@ -42,8 +42,8 @@
   inset: auto auto var(--u-space-2) var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
-  background: var(--u-bg);
-  color: var(--u-muted);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface-muted);
   font-size: 11px;
 }
 
@@ -69,7 +69,7 @@
   .u-gallery figure {
     border-radius: 0;
     border: none;
-    border-bottom: 1px solid var(--u-line);
+    border-bottom: 1px solid var(--u-color-border);
   }
 }
 

@@ -5,8 +5,17 @@
     "Use the native element that supplies the required semantics.",
     "Use textContent for user-controlled values.",
     "Do not assume a preview component is certified or stable.",
-    "Keep application policy and server authorization out of the design package."
+    "Keep application policy and server authorization out of the design package.",
+    "Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.",
+    "Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone."
   ],
+  "attributes": {
+    "$comment": "Theme attributes. Each works on <html> or any element and applies to everything inside it; an element's own value wins over an ancestor's.",
+    "data-u-theme": ["light", "dark"],
+    "data-u-brand": ["neutral", "uniform"],
+    "data-u-contrast": ["more"],
+    "data-u-status": ["success", "warning", "danger", "info"]
+  },
   "reserved": {
     "$comment": "Names frozen for the glass material before its implementation lands. Nothing here is styled yet.",
     "classes": ["u-glass"],

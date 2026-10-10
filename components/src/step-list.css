@@ -12,12 +12,12 @@
   display: grid;
   grid-template-columns: 32px 1fr;
   gap: var(--u-space-3);
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-step-list li::before {
   content: counter(step);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   text-align: center;
   padding-block: var(--u-space-1);
@@ -25,13 +25,13 @@
 }
 
 .u-step-list [aria-current="step"] {
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   font-weight: 600;
 }
 
 .u-step-list [aria-current="step"]::before {
-  background: var(--u-button-bg);
-  color: var(--u-button-fg);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
 }
 
 .u-step-list {
@@ -56,7 +56,7 @@
   top: 34px;
   bottom: 6px;
   width: 1px;
-  background: var(--u-line);
+  background: var(--u-color-border);
 }
 
 .u-step-list li::before {
@@ -72,21 +72,21 @@
 .u-step-list small {
   display: block;
   margin-top: var(--u-space-1);
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-size: 12px;
   font-weight: 400;
 }
 
 .u-step-list [aria-current="step"]::before {
-  box-shadow: 0 0 0 4px var(--u-hover);
+  box-shadow: 0 0 0 4px var(--u-state-hover-layer);
 }
 
 .u-step-list [data-u-complete="true"]::before {
   content: "✓";
-  color: var(--u-link);
-  border-color: var(--u-link);
+  color: var(--u-color-link);
+  border-color: var(--u-color-link);
 }
 
 .u-step-list [data-u-complete="true"]::after {
-  background: var(--u-link);
+  background: var(--u-color-link);
 }

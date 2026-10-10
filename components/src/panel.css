@@ -2,9 +2,9 @@
 .u-panel {
   min-width: 0;
   padding: 20px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-panel > :last-child {
@@ -16,7 +16,7 @@
 }
 
 .u-panel--accent {
-  border-top: 2px solid var(--u-accent);
+  border-top: 2px solid var(--u-color-brand);
 }
 
 @media (max-width: 700px) {

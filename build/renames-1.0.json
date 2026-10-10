@@ -116,6 +116,29 @@
     "data-selection-*": "data-u-selection-*"
   },
   "customProperties": {
-    "--progress": "--u-slider-progress"
+    "--progress": "--u-slider-progress",
+    "--u-bg": "--u-color-surface",
+    "--u-fg": "--u-color-on-surface",
+    "--u-muted": "--u-color-on-surface-muted",
+    "--u-link": "--u-color-link",
+    "--u-line": "--u-color-border",
+    "--u-surface": "--u-color-surface-raised",
+    "--u-hover": "--u-state-hover-layer",
+    "--u-ok": "--u-color-success",
+    "--u-warn": "--u-color-warning",
+    "--u-accent": "--u-color-brand",
+    "--u-button-bg": "--u-color-primary",
+    "--u-button-fg": "--u-color-on-primary",
+    "--u-night": "--u-color-scrim",
+    "--u-ink": "--u-color-on-surface",
+    "--u-paper": "--u-color-surface-raised",
+    "--u-slate": "--u-color-on-surface-muted",
+    "--u-mist": "--u-color-on-surface-muted",
+    "--u-signal": "--u-color-brand",
+    "--u-signal-on-dark": "--u-color-brand",
+    "--u-lake": "--u-color-link",
+    "--u-lake-light": "--u-color-link",
+    "--u-rule": "--u-color-border",
+    "--u-rule-dark": "--u-color-border"
   }
 }

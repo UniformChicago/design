@@ -8,9 +8,9 @@
 }
 .g-library {
   min-width: 0;
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   padding: var(--u-space-5) var(--u-space-4);
-  border-right: 1px solid var(--u-line);
+  border-right: 1px solid var(--u-color-border);
 }
 .g-presets.u-nav button {
   display: grid;
@@ -22,7 +22,7 @@
 }
 .g-presets button span {
   font-size: 12px;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-weight: 400;
 }
 
@@ -30,7 +30,7 @@
   margin-top: var(--u-space-5);
 }
 .g-customize {
-  border-top: 1px solid var(--u-line);
+  border-top: 1px solid var(--u-color-border);
   margin-top: var(--u-space-5);
   padding-top: var(--u-space-4);
 }
@@ -52,7 +52,7 @@
   justify-content: space-between;
   gap: var(--u-space-3);
   padding: var(--u-space-3) var(--u-space-5);
-  border-bottom: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-color-border);
   flex-wrap: wrap;
 }
 .g-controls {
@@ -63,27 +63,27 @@
 .g-segment {
   display: flex;
   padding: 3px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
 }
 .g-segment button {
   min-height: 32px;
   padding: 0 var(--u-space-3);
   background: transparent;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   border: 0;
   border-radius: var(--u-radius-sm);
   font: 500 12px var(--u-font-sans);
   cursor: pointer;
 }
 .g-segment button[aria-pressed="true"] {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
 }
 .g-canvas {
   display: flex;
   justify-content: center;
-  background: var(--u-bg);
+  background: var(--u-color-surface);
   min-height: 704px;
 }
 .g-canvas[data-width="mobile"] {
@@ -93,11 +93,11 @@
   display: block;
   width: 100%;
   border: 0;
-  background: var(--u-bg);
+  background: var(--u-color-surface);
 }
 .g-canvas[data-width="mobile"] iframe {
   max-width: 390px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
 }
 
@@ -108,13 +108,13 @@
   min-height: 42px;
   gap: var(--u-space-2);
   padding: var(--u-space-3) var(--u-space-5);
-  border-top: 1px solid var(--u-line);
-  color: var(--u-muted);
+  border-top: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
   font: 500 11px var(--u-font-mono);
 }
 .g-editor {
-  border-top: 1px solid var(--u-line);
-  background: var(--u-surface);
+  border-top: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
 }
 .g-editor summary {
   padding: var(--u-space-4) var(--u-space-5);
@@ -123,7 +123,7 @@
 }
 .g-editor summary span {
   float: right;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-size: 12px;
 }
 .g-editor-bar {
@@ -133,11 +133,11 @@
   justify-content: space-between;
   gap: var(--u-space-2);
   padding: var(--u-space-3) var(--u-space-5);
-  border-top: 1px solid var(--u-line);
+  border-top: 1px solid var(--u-color-border);
 }
 .g-editor-bar label {
   font: 500 12px var(--u-font-mono);
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 .g-editor textarea {
   display: block;
@@ -145,10 +145,10 @@
   width: 100%;
   min-height: 320px;
   resize: vertical;
-  background: var(--u-bg);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
   border: 0;
-  border-block: 1px solid var(--u-line);
+  border-block: 1px solid var(--u-color-border);
   padding: var(--u-space-5);
   font: 500 13px/1.7 var(--u-font-mono);
   tab-size: 2;
@@ -166,8 +166,8 @@
   flex-wrap: wrap;
   gap: var(--u-space-3);
   padding-top: var(--u-space-4);
-  border-top: 1px solid var(--u-line);
-  color: var(--u-muted);
+  border-top: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
   font-size: 13px;
 }
 @media (max-width: 900px) {
@@ -176,7 +176,7 @@
   }
   .g-library {
     border-right: 0;
-    border-bottom: 1px solid var(--u-line);
+    border-bottom: 1px solid var(--u-color-border);
   }
   .g-customize {
     display: grid;
@@ -433,10 +433,10 @@ body.g-preview-open {
 
 @media (any-hover: hover) {
   .g-segment button:hover {
-    background: var(--u-hover);
+    background: var(--u-state-hover-layer);
   }
 }
 
 .g-segment button:active {
-  background: var(--u-hover);
+  background: var(--u-state-hover-layer);
 }

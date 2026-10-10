@@ -1,7 +1,7 @@
 .u-legend {
-  --u-series-1: var(--u-link);
-  --u-series-2: var(--u-accent);
-  --u-series-3: var(--u-fg);
+  --u-series-1: var(--u-color-chart-1);
+  --u-series-2: var(--u-color-chart-2);
+  --u-series-3: var(--u-color-chart-3);
   width: 100%;
   list-style: none;
   padding: 0;

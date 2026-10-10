@@ -1,0 +1,1584 @@
+{
+  "$description": "Brand context \"neutral\": its palettes and every varying token for each mode and contrast level. The mode and contrast contexts select from theme.<mode>-<contrast>.",
+  "palette": {
+    "$type": "color",
+    "$description": "Brand palettes: tone N has OKLCH lightness N/100.",
+    "neutral": {
+      "10": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.0118,
+            0.0157
+          ],
+          "hex": "#030304"
+        }
+      },
+      "15": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392,
+            0.0431,
+            0.051
+          ],
+          "hex": "#0a0b0d"
+        }
+      },
+      "20": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.0863,
+            0.0941
+          ],
+          "hex": "#151618"
+        }
+      },
+      "30": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1725,
+            0.1804,
+            0.1882
+          ],
+          "hex": "#2c2e30"
+        }
+      },
+      "40": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2745,
+            0.2824,
+            0.2902
+          ],
+          "hex": "#46484a"
+        }
+      },
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3804,
+            0.3882,
+            0.4
+          ],
+          "hex": "#616366"
+        }
+      },
+      "60": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4941,
+            0.502,
+            0.5137
+          ],
+          "hex": "#7e8083"
+        }
+      },
+      "70": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6157,
+            0.6196,
+            0.6353
+          ],
+          "hex": "#9d9ea2"
+        }
+      },
+      "80": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7373,
+            0.7451,
+            0.7569
+          ],
+          "hex": "#bcbec1"
+        }
+      },
+      "90": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.8706,
+            0.8824
+          ],
+          "hex": "#dcdee1"
+        }
+      },
+      "95": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.9373,
+            0.949
+          ],
+          "hex": "#eceff2"
+        }
+      },
+      "98": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.9765,
+            0.9882
+          ],
+          "hex": "#f6f9fc"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        }
+      }
+    },
+    "primary": {
+      "10": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0118,
+            0.0118,
+            0.0157
+          ],
+          "hex": "#030304"
+        }
+      },
+      "15": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0392,
+            0.0431,
+            0.051
+          ],
+          "hex": "#0a0b0d"
+        }
+      },
+      "20": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0824,
+            0.0863,
+            0.0941
+          ],
+          "hex": "#151618"
+        }
+      },
+      "30": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1725,
+            0.1804,
+            0.1882
+          ],
+          "hex": "#2c2e30"
+        }
+      },
+      "40": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2745,
+            0.2824,
+            0.2902
+          ],
+          "hex": "#46484a"
+        }
+      },
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3804,
+            0.3882,
+            0.4
+          ],
+          "hex": "#616366"
+        }
+      },
+      "60": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4941,
+            0.502,
+            0.5137
+          ],
+          "hex": "#7e8083"
+        }
+      },
+      "70": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6157,
+            0.6196,
+            0.6353
+          ],
+          "hex": "#9d9ea2"
+        }
+      },
+      "80": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7373,
+            0.7451,
+            0.7569
+          ],
+          "hex": "#bcbec1"
+        }
+      },
+      "90": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8627,
+            0.8706,
+            0.8824
+          ],
+          "hex": "#dcdee1"
+        }
+      },
+      "95": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9255,
+            0.9373,
+            0.949
+          ],
+          "hex": "#eceff2"
+        }
+      },
+      "98": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9647,
+            0.9765,
+            0.9882
+          ],
+          "hex": "#f6f9fc"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        }
+      }
+    },
+    "link": {
+      "10": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.0118,
+            0.0588
+          ],
+          "hex": "#00030f"
+        }
+      },
+      "15": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.0392,
+            0.1333
+          ],
+          "hex": "#000a22"
+        }
+      },
+      "20": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.0784,
+            0.2157
+          ],
+          "hex": "#001437"
+        }
+      },
+      "30": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.1647,
+            0.3922
+          ],
+          "hex": "#002a64"
+        }
+      },
+      "40": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0.2627,
+            0.5843
+          ],
+          "hex": "#004395"
+        }
+      },
+      "50": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.0784,
+            0.3686,
+            0.7569
+          ],
+          "hex": "#145ec1"
+        }
+      },
+      "60": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2157,
+            0.4941,
+            0.8902
+          ],
+          "hex": "#377ee3"
+        }
+      },
+      "70": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3608,
+            0.6196,
+            1
+          ],
+          "hex": "#5c9eff"
+        }
+      },
+      "80": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5843,
+            0.7529,
+            1
+          ],
+          "hex": "#95c0ff"
+        }
+      },
+      "90": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7922,
+            0.8784,
+            1
+          ],
+          "hex": "#cae0ff"
+        }
+      },
+      "95": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.898,
+            0.9373,
+            1
+          ],
+          "hex": "#e5efff"
+        }
+      },
+      "98": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9608,
+            0.9765,
+            1
+          ],
+          "hex": "#f5f9ff"
+        }
+      },
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff"
+        }
+      }
+    }
+  },
+  "theme": {
+    "light-standard": {
+      "color": {
+        "surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.100}"
+        },
+        "surface-raised": {
+          "$type": "color",
+          "$value": "{palette.neutral.98}"
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "on-surface-muted": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3804,
+              0.3843,
+              0.3961
+            ],
+            "hex": "#616265"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.50",
+              "solvedLightness": 0.49731
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.neutral.90}"
+        },
+        "border-strong": {
+          "$type": "color",
+          "$value": "{palette.neutral.60}"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "{palette.primary.20}"
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{palette.neutral.100}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": "{palette.link.50}"
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.on-surface}"
+        },
+        "inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "on-inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.95}"
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "{palette.neutral.10}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{palette.focus.50}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0275,
+              0.4431,
+              0.2
+            ],
+            "hex": "#077133"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.success.50",
+              "solvedLightness": 0.48204
+            }
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{palette.warning.50}"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "{palette.danger.50}"
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.4275,
+              0.4471
+            ],
+            "hex": "#006d72"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.info.50",
+              "solvedLightness": 0.48763
+            }
+          }
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.4078,
+              0.7373
+            ],
+            "hex": "#1f68bc"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.1"
+            }
+          }
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6549,
+              0.3608,
+              0
+            ],
+            "hex": "#a75c00"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.2"
+            }
+          }
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4549,
+              0.0549,
+              0.3294
+            ],
+            "hex": "#740e54"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.3"
+            }
+          }
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3451,
+              0.3216,
+              0
+            ],
+            "hex": "#585200"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.4"
+            }
+          }
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137,
+              0.149,
+              0.5176
+            ],
+            "hex": "#502684"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.5"
+            }
+          }
+        },
+        "chart-other": {
+          "$type": "color",
+          "$value": "{palette.neutral.50}"
+        }
+      },
+      "state": {
+        "hover-opacity": {
+          "$type": "number",
+          "$value": 0.06
+        },
+        "pressed-opacity": {
+          "$type": "number",
+          "$value": 0.12
+        },
+        "hover-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0824,
+              0.0863,
+              0.0941
+            ],
+            "alpha": 0.06,
+            "hex": "#151618"
+          }
+        },
+        "pressed-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0824,
+              0.0863,
+              0.0941
+            ],
+            "alpha": 0.12,
+            "hex": "#151618"
+          }
+        }
+      },
+      "glass": {
+        "tint": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.surface}"
+        },
+        "tint-alpha-glass": {
+          "$type": "number",
+          "$value": 0.47
+        },
+        "tint-alpha-frosted": {
+          "$type": "number",
+          "$value": 0.87
+        }
+      }
+    },
+    "light-more": {
+      "color": {
+        "surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.100}"
+        },
+        "surface-raised": {
+          "$type": "color",
+          "$value": "{palette.neutral.98}"
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "on-surface-muted": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.2667,
+              0.2745,
+              0.2863
+            ],
+            "hex": "#444649"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.50",
+              "solvedLightness": 0.39417
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5608,
+              0.5647,
+              0.5804
+            ],
+            "hex": "#8f9094"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.90",
+              "solvedLightness": 0.65438
+            }
+          }
+        },
+        "border-strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4431,
+              0.451,
+              0.4627
+            ],
+            "hex": "#717376"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.60",
+              "solvedLightness": 0.55596
+            }
+          }
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "{palette.primary.20}"
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{palette.neutral.100}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.2588,
+              0.5843
+            ],
+            "hex": "#004295"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.link.50",
+              "solvedLightness": 0.39916
+            }
+          }
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.on-surface}"
+        },
+        "inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "on-inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.95}"
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "{palette.neutral.10}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{palette.focus.50}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.3176,
+              0.1333
+            ],
+            "hex": "#005122"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.success.50",
+              "solvedLightness": 0.38174
+            }
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3922,
+              0.2392,
+              0
+            ],
+            "hex": "#643d00"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.warning.50",
+              "solvedLightness": 0.39857
+            }
+          }
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5686,
+              0,
+              0.0784
+            ],
+            "hex": "#910014"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.danger.50",
+              "solvedLightness": 0.4147
+            }
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.3059,
+              0.3216
+            ],
+            "hex": "#004e52"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.info.50",
+              "solvedLightness": 0.38698
+            }
+          }
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1216,
+              0.4078,
+              0.7373
+            ],
+            "hex": "#1f68bc"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.1"
+            }
+          }
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6549,
+              0.3608,
+              0
+            ],
+            "hex": "#a75c00"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.2"
+            }
+          }
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4549,
+              0.0549,
+              0.3294
+            ],
+            "hex": "#740e54"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.3"
+            }
+          }
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3451,
+              0.3216,
+              0
+            ],
+            "hex": "#585200"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.4"
+            }
+          }
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3137,
+              0.149,
+              0.5176
+            ],
+            "hex": "#502684"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.5"
+            }
+          }
+        },
+        "chart-other": {
+          "$type": "color",
+          "$value": "{palette.neutral.50}"
+        }
+      },
+      "state": {
+        "hover-opacity": {
+          "$type": "number",
+          "$value": 0.06
+        },
+        "pressed-opacity": {
+          "$type": "number",
+          "$value": 0.12
+        },
+        "hover-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0824,
+              0.0863,
+              0.0941
+            ],
+            "alpha": 0.06,
+            "hex": "#151618"
+          }
+        },
+        "pressed-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0824,
+              0.0863,
+              0.0941
+            ],
+            "alpha": 0.12,
+            "hex": "#151618"
+          }
+        }
+      },
+      "glass": {
+        "tint": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.surface}"
+        },
+        "tint-alpha-glass": {
+          "$type": "number",
+          "$value": 0.61
+        },
+        "tint-alpha-frosted": {
+          "$type": "number",
+          "$value": 0.87
+        }
+      }
+    },
+    "dark-standard": {
+      "color": {
+        "surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.15}"
+        },
+        "surface-raised": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.95}"
+        },
+        "on-surface-muted": {
+          "$type": "color",
+          "$value": "{palette.neutral.70}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{palette.neutral.30}"
+        },
+        "border-strong": {
+          "$type": "color",
+          "$value": "{palette.neutral.50}"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "{palette.primary.90}"
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{palette.neutral.15}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": "{palette.link.80}"
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.on-surface}"
+        },
+        "inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.95}"
+        },
+        "on-inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "{palette.neutral.10}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{palette.focus.70}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "{palette.success.70}"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{palette.warning.80}"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.4431,
+              0.4157
+            ],
+            "hex": "#ff716a"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.danger.70",
+              "solvedLightness": 0.71863
+            }
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": "{palette.info.70}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.251,
+              0.5294,
+              0.8706
+            ],
+            "hex": "#4087de"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.1"
+            }
+          }
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8157,
+              0.4588,
+              0.0392
+            ],
+            "hex": "#d0750a"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.2"
+            }
+          }
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.6549,
+              0.851
+            ],
+            "hex": "#ffa7d9"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.3"
+            }
+          }
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.8392,
+              0.3255
+            ],
+            "hex": "#e0d653"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.4"
+            }
+          }
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7608,
+              0.6235,
+              1
+            ],
+            "hex": "#c29fff"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.5"
+            }
+          }
+        },
+        "chart-other": {
+          "$type": "color",
+          "$value": "{palette.neutral.70}"
+        }
+      },
+      "state": {
+        "hover-opacity": {
+          "$type": "number",
+          "$value": 0.08
+        },
+        "pressed-opacity": {
+          "$type": "number",
+          "$value": 0.16
+        },
+        "hover-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.8706,
+              0.8824
+            ],
+            "alpha": 0.08,
+            "hex": "#dcdee1"
+          }
+        },
+        "pressed-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.8706,
+              0.8824
+            ],
+            "alpha": 0.16,
+            "hex": "#dcdee1"
+          }
+        }
+      },
+      "glass": {
+        "tint": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.surface}"
+        },
+        "tint-alpha-glass": {
+          "$type": "number",
+          "$value": 0.64
+        },
+        "tint-alpha-frosted": {
+          "$type": "number",
+          "$value": 0.88
+        }
+      }
+    },
+    "dark-more": {
+      "color": {
+        "surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.15}"
+        },
+        "surface-raised": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.95}"
+        },
+        "on-surface-muted": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7686,
+              0.7725,
+              0.7882
+            ],
+            "hex": "#c4c5c9"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.70",
+              "solvedLightness": 0.82437
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3804,
+              0.3882,
+              0.3961
+            ],
+            "hex": "#616365"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.30",
+              "solvedLightness": 0.49731
+            }
+          }
+        },
+        "border-strong": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.4902,
+              0.498,
+              0.5059
+            ],
+            "hex": "#7d7f81"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.neutral.50",
+              "solvedLightness": 0.59418
+            }
+          }
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "{palette.primary.90}"
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{palette.neutral.15}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.6353,
+              0.7843,
+              1
+            ],
+            "hex": "#a2c8ff"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.link.80",
+              "solvedLightness": 0.82401
+            }
+          }
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.on-surface}"
+        },
+        "inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.95}"
+        },
+        "on-inverse-surface": {
+          "$type": "color",
+          "$value": "{palette.neutral.20}"
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "{palette.neutral.10}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{palette.focus.70}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.498,
+              0.851,
+              0.5804
+            ],
+            "hex": "#7fd994"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.success.70",
+              "solvedLightness": 0.80998
+            }
+          }
+        },
+        "warning": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.7176,
+              0.3608
+            ],
+            "hex": "#ffb75c"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.warning.80",
+              "solvedLightness": 0.82924
+            }
+          }
+        },
+        "danger": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.698,
+              0.6667
+            ],
+            "hex": "#ffb2aa"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.danger.70",
+              "solvedLightness": 0.8338
+            }
+          }
+        },
+        "info": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.3529,
+              0.8431,
+              0.8667
+            ],
+            "hex": "#5ad7dd"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "palette.info.70",
+              "solvedLightness": 0.81062
+            }
+          }
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.251,
+              0.5294,
+              0.8706
+            ],
+            "hex": "#4087de"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.1"
+            }
+          }
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8157,
+              0.4588,
+              0.0392
+            ],
+            "hex": "#d0750a"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.2"
+            }
+          }
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              0.6549,
+              0.851
+            ],
+            "hex": "#ffa7d9"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.3"
+            }
+          }
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8784,
+              0.8392,
+              0.3255
+            ],
+            "hex": "#e0d653"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.4"
+            }
+          }
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.7608,
+              0.6235,
+              1
+            ],
+            "hex": "#c29fff"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "dataviz.5"
+            }
+          }
+        },
+        "chart-other": {
+          "$type": "color",
+          "$value": "{palette.neutral.70}"
+        }
+      },
+      "state": {
+        "hover-opacity": {
+          "$type": "number",
+          "$value": 0.08
+        },
+        "pressed-opacity": {
+          "$type": "number",
+          "$value": 0.16
+        },
+        "hover-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.8706,
+              0.8824
+            ],
+            "alpha": 0.08,
+            "hex": "#dcdee1"
+          }
+        },
+        "pressed-layer": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.8627,
+              0.8706,
+              0.8824
+            ],
+            "alpha": 0.16,
+            "hex": "#dcdee1"
+          }
+        }
+      },
+      "glass": {
+        "tint": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.surface}"
+        },
+        "tint-alpha-glass": {
+          "$type": "number",
+          "$value": 0.77
+        },
+        "tint-alpha-frosted": {
+          "$type": "number",
+          "$value": 0.88
+        }
+      }
+    }
+  }
+}

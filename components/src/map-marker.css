@@ -3,28 +3,28 @@
   box-sizing: border-box;
   width: 108px;
   height: 44px;
-  border: 2px solid var(--u-link);
+  border: 2px solid var(--u-color-link);
   border-radius: 22px;
-  background: var(--u-bg);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
   font: 600 13px var(--u-font-sans);
   cursor: pointer;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--u-night) 15%, transparent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--u-color-scrim) 15%, transparent);
 }
 
 .u-map-marker[aria-pressed="true"] {
-  background: var(--u-fg);
-  color: var(--u-bg);
-  border-color: var(--u-fg);
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
+  border-color: var(--u-color-on-surface);
 }
 
 .u-map-marker:focus-visible {
-  outline: 3px solid var(--u-link);
+  outline: 3px solid var(--u-color-focus);
   outline-offset: 3px;
 }
 
 .u-map-marker[data-u-preview="true"] {
-  outline: 2px solid var(--u-link);
+  outline: 2px solid var(--u-color-link);
   outline-offset: 2px;
 }
 
@@ -32,16 +32,16 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  outline: 5px solid color-mix(in srgb, var(--u-link) 18%, transparent);
+  outline: 5px solid color-mix(in srgb, var(--u-color-link) 18%, transparent);
   font-size: 16px;
 }
 
 /* Pressed. The renderer positions a marker with its own transform, so a press changes its look and never
    its geometry. */
 .u-map-marker:active:not([aria-pressed="true"]) {
-  background: var(--u-hover);
-  border-color: var(--u-fg);
-  box-shadow: inset 0 0 0 2px var(--u-fg);
+  background: var(--u-state-hover-layer);
+  border-color: var(--u-color-on-surface);
+  box-shadow: inset 0 0 0 2px var(--u-color-on-surface);
 }
 
 .u-map-marker[aria-pressed="true"]:active {

@@ -9,6 +9,8 @@ Read catalog.json for machine-readable contracts and exact markup. These are pre
 - Use textContent for user-controlled values.
 - Do not assume a preview component is certified or stable.
 - Keep application policy and server authorization out of the design package.
+- Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.
+- Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone.
 
 ## activity: Activity timeline
 

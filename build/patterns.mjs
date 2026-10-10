@@ -32,7 +32,13 @@ export function renderPatterns(root) {
     return {
       ...route,
       body,
+      // Reference patterns are part of the docs site, which uses the Uniform brand theme.
       html: shell
+        .replace(/<html lang="en"/, '<html lang="en" data-u-brand="uniform"')
+        .replace(
+          '<link rel="stylesheet" href="../dist/design.css" />',
+          '<link rel="stylesheet" href="../dist/design.css" /><link rel="stylesheet" href="../dist/uniform.css" />',
+        )
         .replaceAll("{{title}}", route.title)
         .replace(
           "<!--pattern-head-->",

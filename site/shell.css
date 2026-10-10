@@ -67,8 +67,8 @@ html {
   display: flex;
 }
 .u-root .s-pages a[aria-current] {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
 }
 .s-pattern-layout {
   min-height: 0;
@@ -81,7 +81,7 @@ html {
   height: auto;
   max-height: calc(100svh - var(--s-header-height) - var(--u-space-4));
   align-self: start;
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   padding: var(--u-space-5) var(--u-space-4);
 }
 .s-agent-main {
@@ -286,7 +286,7 @@ html {
   border-color: transparent;
   padding: var(--u-space-2);
   min-width: 0;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 /* Command Palette */
@@ -302,12 +302,12 @@ html {
   backdrop-filter: blur(4px);
 }
 .s-palette {
-  background: var(--u-bg);
+  background: var(--u-color-surface);
   width: 100%;
   max-width: 520px;
   border-radius: var(--u-radius-lg);
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -318,9 +318,9 @@ html {
   font: var(--u-font-sans);
   font-size: 18px;
   border: none;
-  border-bottom: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-color-border);
   background: transparent;
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   outline: none;
 }
 .s-palette-results {
@@ -333,20 +333,20 @@ html {
   align-items: center;
   justify-content: space-between;
   padding: var(--u-space-3) var(--u-space-4);
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   text-decoration: none;
   cursor: pointer;
 }
 .s-palette-item[aria-selected="true"] {
-  background: var(--u-surface);
-  color: var(--u-link);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-link);
 }
 .s-palette-item-name {
   font-weight: 600;
 }
 .s-palette-item-cat {
   font-size: 12px;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -357,10 +357,10 @@ html {
 
 @media (hover: hover) and (pointer: fine) {
   .u-shell-header__actions .u-button.u-button--icon:hover {
-    color: var(--u-fg);
+    color: var(--u-color-on-surface);
     background: transparent;
   }
   .s-side-search:hover {
-    background: var(--u-surface);
+    background: var(--u-color-surface-raised);
   }
 }

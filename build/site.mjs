@@ -2,7 +2,7 @@
 // Builds the docs site (design.uniformrealestate.com) into _site/ from site/:
 //   <!--code:LANG ... -->   a highlighted code block with a copy button
 //   <!--example:NAME-->     site/examples/NAME.html rendered live, then shown as code
-//   <!--colors--> etc.      token demos generated from tokens/tokens.json
+//   <!--colors--> etc.      token demos generated from tokens/ (the role registry and base tokens)
 // Highlighting happens here, at build time: no highlighter library ships to the browser.
 // Plus the gallery and dist/. Run after `npm run build`.
 import { readFileSync, writeFileSync, mkdirSync, rmSync, cpSync, readdirSync, existsSync } from "node:fs";
@@ -17,10 +17,14 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
 const OUT = join(ROOT, "_site");
 const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
-const tokens = JSON.parse(readFileSync(join(ROOT, "tokens/tokens.json"), "utf8"));
+const base = JSON.parse(readFileSync(join(ROOT, "tokens/base.tokens.json"), "utf8"));
+const registry = JSON.parse(readFileSync(join(ROOT, "tokens/registry.json"), "utf8"));
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const entries = (group) => Object.entries(tokens[group]).filter(([k]) => !k.startsWith("$"));
+const entries = (group) =>
+  Object.entries(base[group])
+    .filter(([k]) => !k.startsWith("$"))
+    .map(([k, v]) => [k, { value: `${v.$value.value}${v.$value.unit}` }]);
 const demoCss = [];
 
 // --- Highlighting: each language is an ordered list of [pattern, class]. Text between
@@ -76,23 +80,31 @@ const codeBlock = (code, lang) => {
 // CSP-clean like every consumer.
 const copyBtn = (text) =>
   `<button type="button" class="s-copy" data-copy="${esc(text)}" aria-label="Copy CSS variable ${esc(text)}" title="Copy CSS variable ${esc(text)}" hidden>${icon("copy")}</button>`;
-const colors = entries("color").map(([k, v]) => {
-  demoCss.push(`.s-chip--${k} {\n  background: var(--u-${k});\n}`);
-  return `<li class="s-card"><span class="s-chip s-chip--${k}"></span><div class="s-token-heading"><code>--u-${k}</code>${copyBtn(`var(--u-${k})`)}</div><span class="u-meta">${esc(v.value)}</span><span class="s-note">${esc(v.note ?? "")}</span></li>`;
+// Every color role in the registry, drawn with its live variable, so the swatches follow the page's
+// brand, mode and contrast.
+const roles = Object.values(registry.roles).filter(
+  (role) => role.category === "color" && role.type === "color",
+);
+const colors = roles.map((role) => {
+  const k = role.css.slice("--u-color-".length);
+  demoCss.push(`.s-chip--${k} {\n  background: var(${role.css});\n}`);
+  return `<li class="s-card"><span class="s-chip s-chip--${k}"></span><div class="s-token-heading"><code>${role.css}</code>${copyBtn(`var(${role.css})`)}</div><span class="u-meta">${role.owner === "system" ? "System role" : "Brand role"}</span><span class="s-note">${esc(role.description)}</span></li>`;
 });
-const SEMANTIC = [
-  ["bg", "Page background"],
-  ["surface", "Panels and cards"],
-  ["fg", "Body text"],
-  ["muted", "Secondary text"],
-  ["link", "Links, primary buttons"],
-  ["accent", "Brand dot, accents"],
-  ["line", "Hairlines"],
-  ["hover", "Hover fill"],
-];
-const semantic = SEMANTIC.map(([k, note]) => {
-  demoCss.push(`.s-chip--sem-${k} {\n  background: var(--u-${k});\n}`);
-  return `<tr>\n    <td><div class="s-chip--sem-${k} s-table-chip" ></div></td>\n    <td><div class="s-token-heading"><code>--u-${k}</code>${copyBtn(`var(--u-${k})`)}</div></td>\n    <td class="u-muted">${note}</td>\n  </tr>`;
+// State layers, focus and glass: the tokens components use for interaction and materials.
+const STATES = [
+  "state.hover-layer",
+  "state.pressed-layer",
+  "state.hover-opacity",
+  "state.pressed-opacity",
+  "state.focus-width",
+  "state.focus-offset",
+  "glass.tint",
+].map((path) => registry.roles[path]);
+const semantic = STATES.map((role) => {
+  const k = role.css.slice("--u-".length);
+  if (role.type === "color") demoCss.push(`.s-chip--sem-${k} {\n  background: var(${role.css});\n}`);
+  const chip = role.type === "color" ? `<div class="s-chip--sem-${k} s-table-chip" ></div>` : "";
+  return `<tr>\n    <td>${chip}</td>\n    <td><div class="s-token-heading"><code>${role.css}</code>${copyBtn(`var(${role.css})`)}</div></td>\n    <td class="u-muted">${esc(role.description)}</td>\n  </tr>`;
 });
 
 const HEADER_SVG_GH = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
@@ -344,6 +356,12 @@ for (const page of routes.map((route) => route.file)) {
 {
   const path = join(OUT, "agent/index.html");
   const source = readFileSync(path, "utf8")
+    // The docs site uses the Uniform brand theme.
+    .replace('<html lang="en"', '<html lang="en" data-u-brand="uniform"')
+    .replace(
+      '<link rel="stylesheet" href="../dist/design.css" />',
+      '<link rel="stylesheet" href="../dist/design.css" /><link rel="stylesheet" href="../dist/uniform.css" />',
+    )
     .replace('<script src="../workflows/theme.js"></script>', "")
     .replace(
       "</head>",

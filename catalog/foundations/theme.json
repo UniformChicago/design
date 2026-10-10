@@ -1,8 +1,9 @@
 {
   "id": "theme",
   "title": "Theme roles",
-  "purpose": "Semantic color roles for each mode, built from the token values.",
-  "layer": "tokens",
+  "purpose": "Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.",
+  "layer": "blocks",
   "module": "core",
-  "css": ["theme.css"]
+  "css": ["theme.css"],
+  "blocks": ["u-status"]
 }

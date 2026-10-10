@@ -20,10 +20,10 @@
   height: 100dvh;
   max-width: 100%;
   max-height: 100dvh;
-  background: color-mix(in srgb, var(--u-bg) 95%, transparent);
+  background: color-mix(in srgb, var(--u-color-surface) 95%, transparent);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -57,9 +57,9 @@
   position: absolute;
   top: var(--u-space-5);
   right: var(--u-space-5);
-  background: var(--u-bg);
+  background: var(--u-color-surface);
   border: 0;
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   width: 48px;
   height: 48px;
   border-radius: 50%;
@@ -80,9 +80,9 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  background: var(--u-bg);
+  background: var(--u-color-surface);
   border: 0;
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   width: 56px;
   height: 56px;
   border-radius: 50%;
@@ -168,7 +168,7 @@
     content: "";
     display: block;
     height: 240px;
-    background: color-mix(in srgb, var(--u-night) 55%, transparent);
+    background: color-mix(in srgb, var(--u-color-scrim) 55%, transparent);
     scroll-snap-align: start;
   }
   .u-viewer__content {
@@ -176,7 +176,7 @@
     min-height: 100%;
     justify-content: flex-start;
     border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
-    background: var(--u-bg);
+    background: var(--u-color-surface);
     scroll-snap-align: start;
   }
   /* The grab handle: a visible signifier that the sheet can be dragged down to dismiss it. */
@@ -187,7 +187,7 @@
     height: 5px;
     margin: var(--u-space-2) auto var(--u-space-1);
     border-radius: 999px;
-    background: var(--u-muted);
+    background: var(--u-color-on-surface-muted);
   }
   .u-viewer__content:has(.u-viewer__stack) > :is(img, .u-viewer__caption) {
     display: none;
@@ -215,7 +215,7 @@
     align-self: flex-end;
     flex: none;
     margin: var(--u-space-3) var(--u-space-3) calc(-48px - var(--u-space-3));
-    box-shadow: 0 0 0 1px var(--u-line);
+    box-shadow: 0 0 0 1px var(--u-color-border);
   }
   :is(.u-viewer, .u-carousel, .u-gallery__photos) img {
     user-select: none;
@@ -225,20 +225,20 @@
 
 @media (any-hover: hover) {
   .u-viewer__close:hover {
-    background: var(--u-surface);
+    background: var(--u-color-surface-raised);
   }
   .u-viewer__nav:hover {
-    background: var(--u-surface);
+    background: var(--u-color-surface-raised);
   }
 }
 
 /* Pressed */
 .u-viewer__close:active {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   transform: scale(0.94);
 }
 
 .u-viewer__nav:active:not([disabled]) {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   transform: translateY(-50%) scale(0.94);
 }

@@ -1,0 +1,269 @@
+{
+  "$description": "Mode context \"light\": points mode.<contrast> at the brand's light tokens.",
+  "mode": {
+    "standard": {
+      "color": {
+        "surface": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.surface}"
+        },
+        "surface-raised": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.surface-raised}"
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.on-surface}"
+        },
+        "on-surface-muted": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.on-surface-muted}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.border}"
+        },
+        "border-strong": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.border-strong}"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.primary}"
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.on-primary}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.link}"
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.brand}"
+        },
+        "inverse-surface": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.inverse-surface}"
+        },
+        "on-inverse-surface": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.on-inverse-surface}"
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.scrim}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.focus}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.success}"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.warning}"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.danger}"
+        },
+        "info": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.info}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.chart-1}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.chart-2}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.chart-3}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.chart-4}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.chart-5}"
+        },
+        "chart-other": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.chart-other}"
+        }
+      },
+      "state": {
+        "hover-opacity": {
+          "$type": "number",
+          "$value": "{theme.light-standard.state.hover-opacity}"
+        },
+        "pressed-opacity": {
+          "$type": "number",
+          "$value": "{theme.light-standard.state.pressed-opacity}"
+        },
+        "hover-layer": {
+          "$type": "color",
+          "$value": "{theme.light-standard.state.hover-layer}"
+        },
+        "pressed-layer": {
+          "$type": "color",
+          "$value": "{theme.light-standard.state.pressed-layer}"
+        }
+      },
+      "glass": {
+        "tint": {
+          "$type": "color",
+          "$value": "{theme.light-standard.glass.tint}"
+        },
+        "tint-alpha-glass": {
+          "$type": "number",
+          "$value": "{theme.light-standard.glass.tint-alpha-glass}"
+        },
+        "tint-alpha-frosted": {
+          "$type": "number",
+          "$value": "{theme.light-standard.glass.tint-alpha-frosted}"
+        }
+      }
+    },
+    "more": {
+      "color": {
+        "surface": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.surface}"
+        },
+        "surface-raised": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.surface-raised}"
+        },
+        "on-surface": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.on-surface}"
+        },
+        "on-surface-muted": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.on-surface-muted}"
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.border}"
+        },
+        "border-strong": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.border-strong}"
+        },
+        "primary": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.primary}"
+        },
+        "on-primary": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.on-primary}"
+        },
+        "link": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.link}"
+        },
+        "brand": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.brand}"
+        },
+        "inverse-surface": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.inverse-surface}"
+        },
+        "on-inverse-surface": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.on-inverse-surface}"
+        },
+        "scrim": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.scrim}"
+        },
+        "focus": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.focus}"
+        },
+        "success": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.success}"
+        },
+        "warning": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.warning}"
+        },
+        "danger": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.danger}"
+        },
+        "info": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.info}"
+        },
+        "chart-1": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.chart-1}"
+        },
+        "chart-2": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.chart-2}"
+        },
+        "chart-3": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.chart-3}"
+        },
+        "chart-4": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.chart-4}"
+        },
+        "chart-5": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.chart-5}"
+        },
+        "chart-other": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.chart-other}"
+        }
+      },
+      "state": {
+        "hover-opacity": {
+          "$type": "number",
+          "$value": "{theme.light-more.state.hover-opacity}"
+        },
+        "pressed-opacity": {
+          "$type": "number",
+          "$value": "{theme.light-more.state.pressed-opacity}"
+        },
+        "hover-layer": {
+          "$type": "color",
+          "$value": "{theme.light-more.state.hover-layer}"
+        },
+        "pressed-layer": {
+          "$type": "color",
+          "$value": "{theme.light-more.state.pressed-layer}"
+        }
+      },
+      "glass": {
+        "tint": {
+          "$type": "color",
+          "$value": "{theme.light-more.glass.tint}"
+        },
+        "tint-alpha-glass": {
+          "$type": "number",
+          "$value": "{theme.light-more.glass.tint-alpha-glass}"
+        },
+        "tint-alpha-frosted": {
+          "$type": "number",
+          "$value": "{theme.light-more.glass.tint-alpha-frosted}"
+        }
+      }
+    }
+  }
+}

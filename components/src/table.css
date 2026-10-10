@@ -7,8 +7,8 @@
 }
 
 .u-table:focus-visible {
-  outline: 2px solid var(--u-accent);
-  outline-offset: 4px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
 }
 
 .u-table table {
@@ -21,12 +21,12 @@
 .u-table td {
   text-align: left;
   padding: var(--u-space-2) var(--u-space-3);
-  border-bottom: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-color-border);
   vertical-align: top;
 }
 
 .u-table th {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font: 500 10px/1.5 var(--u-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -50,7 +50,7 @@
   text-transform: none;
   letter-spacing: normal;
   font: 600 13px/1.5 var(--u-font-sans);
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
 }
 
 .u-table details {

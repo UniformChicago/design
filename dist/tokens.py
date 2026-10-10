@@ -1,26 +1,20 @@
-# Generated from tokens/tokens.json. Do not edit.
+# Generated from tokens/ by build/build.mjs. Do not edit.
 TOKENS = {
-    "color": {
-        "ink": "#14212b",
-        "paper": "#f3f5f6",
-        "slate": "#5e6e79",
-        "signal": "#c8402a",
-        "signal-on-dark": "#e3654d",
-        "lake": "#1f5f7a",
-        "lake-light": "#8fc3d9",
-        "night": "#0e171e",
-        "mist": "#9dacb6",
-        "rule": "#d5dce0",
-        "rule-dark": "#22313b"
+    "state": {
+        "focus-width": "2px",
+        "focus-offset": "4px"
     },
     "font": {
         "sans": "\"Public Sans\", \"Helvetica Neue\", Arial, sans-serif",
         "mono": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace"
     },
-    "radius": {
-        "sm": "4px",
-        "md": "6px",
-        "lg": "10px"
+    "font-size": {
+        "label": "11px",
+        "small": "13px",
+        "body": "15px",
+        "lede": "16px",
+        "heading": "17px",
+        "section": "19px"
     },
     "space": {
         "1": "4px",
@@ -31,9 +25,551 @@ TOKENS = {
         "6": "32px",
         "7": "48px"
     },
+    "radius": {
+        "sm": "4px",
+        "md": "6px",
+        "lg": "10px"
+    },
     "dot": {
         "size": "0.19em",
         "gap": "0.05em"
+    },
+    "glass": {
+        "tint-sheen": 0.06
+    },
+    "color": {
+        "surface": "#ffffff",
+        "surface-raised": "#f6f9fc",
+        "on-surface": "#151618",
+        "on-surface-muted": "#616265",
+        "border": "#dcdee1",
+        "border-strong": "#7e8083",
+        "primary": "#151618",
+        "on-primary": "#ffffff",
+        "link": "#145ec1",
+        "brand": "#151618",
+        "inverse-surface": "#151618",
+        "on-inverse-surface": "#eceff2",
+        "scrim": "#030304",
+        "focus": "#5e45cd",
+        "success": "#077133",
+        "warning": "#8a5600",
+        "danger": "#b71824",
+        "info": "#006d72",
+        "chart-1": "#1f68bc",
+        "chart-2": "#a75c00",
+        "chart-3": "#740e54",
+        "chart-4": "#585200",
+        "chart-5": "#502684",
+        "chart-other": "#616366"
+    },
+    "themes": {
+        "neutral": {
+            "light": {
+                "standard": {
+                    "color": {
+                        "surface": "#ffffff",
+                        "surface-raised": "#f6f9fc",
+                        "on-surface": "#151618",
+                        "on-surface-muted": "#616265",
+                        "border": "#dcdee1",
+                        "border-strong": "#7e8083",
+                        "primary": "#151618",
+                        "on-primary": "#ffffff",
+                        "link": "#145ec1",
+                        "brand": "#151618",
+                        "inverse-surface": "#151618",
+                        "on-inverse-surface": "#eceff2",
+                        "scrim": "#030304",
+                        "focus": "#5e45cd",
+                        "success": "#077133",
+                        "warning": "#8a5600",
+                        "danger": "#b71824",
+                        "info": "#006d72",
+                        "chart-1": "#1f68bc",
+                        "chart-2": "#a75c00",
+                        "chart-3": "#740e54",
+                        "chart-4": "#585200",
+                        "chart-5": "#502684",
+                        "chart-other": "#616366"
+                    },
+                    "colorScheme": "light",
+                    "state": {
+                        "hover-opacity": 0.06,
+                        "pressed-opacity": 0.12,
+                        "hover-layer": "rgb(21 22 24 / 0.06)",
+                        "pressed-layer": "rgb(21 22 24 / 0.12)"
+                    },
+                    "glass": {
+                        "tint": "#ffffff",
+                        "tint-alpha-glass": 0.47,
+                        "tint-alpha-frosted": 0.87
+                    }
+                },
+                "more": {
+                    "color": {
+                        "surface": "#ffffff",
+                        "surface-raised": "#f6f9fc",
+                        "on-surface": "#151618",
+                        "on-surface-muted": "#444649",
+                        "border": "#8f9094",
+                        "border-strong": "#717376",
+                        "primary": "#151618",
+                        "on-primary": "#ffffff",
+                        "link": "#004295",
+                        "brand": "#151618",
+                        "inverse-surface": "#151618",
+                        "on-inverse-surface": "#eceff2",
+                        "scrim": "#030304",
+                        "focus": "#5e45cd",
+                        "success": "#005122",
+                        "warning": "#643d00",
+                        "danger": "#910014",
+                        "info": "#004e52",
+                        "chart-1": "#1f68bc",
+                        "chart-2": "#a75c00",
+                        "chart-3": "#740e54",
+                        "chart-4": "#585200",
+                        "chart-5": "#502684",
+                        "chart-other": "#616366"
+                    },
+                    "colorScheme": "light",
+                    "state": {
+                        "hover-opacity": 0.06,
+                        "pressed-opacity": 0.12,
+                        "hover-layer": "rgb(21 22 24 / 0.06)",
+                        "pressed-layer": "rgb(21 22 24 / 0.12)"
+                    },
+                    "glass": {
+                        "tint": "#ffffff",
+                        "tint-alpha-glass": 0.61,
+                        "tint-alpha-frosted": 0.87
+                    }
+                }
+            },
+            "dark": {
+                "standard": {
+                    "color": {
+                        "surface": "#0a0b0d",
+                        "surface-raised": "#151618",
+                        "on-surface": "#eceff2",
+                        "on-surface-muted": "#9d9ea2",
+                        "border": "#2c2e30",
+                        "border-strong": "#616366",
+                        "primary": "#dcdee1",
+                        "on-primary": "#0a0b0d",
+                        "link": "#95c0ff",
+                        "brand": "#eceff2",
+                        "inverse-surface": "#eceff2",
+                        "on-inverse-surface": "#151618",
+                        "scrim": "#030304",
+                        "focus": "#968cff",
+                        "success": "#5cb572",
+                        "warning": "#f7ac4d",
+                        "danger": "#ff716a",
+                        "info": "#2bb3b9",
+                        "chart-1": "#4087de",
+                        "chart-2": "#d0750a",
+                        "chart-3": "#ffa7d9",
+                        "chart-4": "#e0d653",
+                        "chart-5": "#c29fff",
+                        "chart-other": "#9d9ea2"
+                    },
+                    "colorScheme": "dark",
+                    "state": {
+                        "hover-opacity": 0.08,
+                        "pressed-opacity": 0.16,
+                        "hover-layer": "rgb(220 222 225 / 0.08)",
+                        "pressed-layer": "rgb(220 222 225 / 0.16)"
+                    },
+                    "glass": {
+                        "tint": "#0a0b0d",
+                        "tint-alpha-glass": 0.64,
+                        "tint-alpha-frosted": 0.88
+                    }
+                },
+                "more": {
+                    "color": {
+                        "surface": "#0a0b0d",
+                        "surface-raised": "#151618",
+                        "on-surface": "#eceff2",
+                        "on-surface-muted": "#c4c5c9",
+                        "border": "#616365",
+                        "border-strong": "#7d7f81",
+                        "primary": "#dcdee1",
+                        "on-primary": "#0a0b0d",
+                        "link": "#a2c8ff",
+                        "brand": "#eceff2",
+                        "inverse-surface": "#eceff2",
+                        "on-inverse-surface": "#151618",
+                        "scrim": "#030304",
+                        "focus": "#968cff",
+                        "success": "#7fd994",
+                        "warning": "#ffb75c",
+                        "danger": "#ffb2aa",
+                        "info": "#5ad7dd",
+                        "chart-1": "#4087de",
+                        "chart-2": "#d0750a",
+                        "chart-3": "#ffa7d9",
+                        "chart-4": "#e0d653",
+                        "chart-5": "#c29fff",
+                        "chart-other": "#9d9ea2"
+                    },
+                    "colorScheme": "dark",
+                    "state": {
+                        "hover-opacity": 0.08,
+                        "pressed-opacity": 0.16,
+                        "hover-layer": "rgb(220 222 225 / 0.08)",
+                        "pressed-layer": "rgb(220 222 225 / 0.16)"
+                    },
+                    "glass": {
+                        "tint": "#0a0b0d",
+                        "tint-alpha-glass": 0.77,
+                        "tint-alpha-frosted": 0.88
+                    }
+                }
+            }
+        },
+        "uniform": {
+            "light": {
+                "standard": {
+                    "color": {
+                        "surface": "#ffffff",
+                        "surface-raised": "#f3f5f6",
+                        "on-surface": "#14212b",
+                        "on-surface-muted": "#576671",
+                        "border": "#d5dce0",
+                        "border-strong": "#72838e",
+                        "primary": "#1f5f7a",
+                        "on-primary": "#ffffff",
+                        "link": "#1f5f7a",
+                        "brand": "#c8402a",
+                        "inverse-surface": "#14212b",
+                        "on-inverse-surface": "#f3f5f6",
+                        "scrim": "#0e171e",
+                        "focus": "#5e45cd",
+                        "success": "#0e7436",
+                        "warning": "#8a5600",
+                        "danger": "#b71824",
+                        "info": "#007075",
+                        "chart-1": "#1f68bc",
+                        "chart-2": "#a75c00",
+                        "chart-3": "#740e54",
+                        "chart-4": "#585200",
+                        "chart-5": "#502684",
+                        "chart-other": "#566671"
+                    },
+                    "colorScheme": "light",
+                    "state": {
+                        "hover-opacity": 0.06,
+                        "pressed-opacity": 0.12,
+                        "hover-layer": "rgb(31 95 122 / 0.06)",
+                        "pressed-layer": "rgb(31 95 122 / 0.12)"
+                    },
+                    "glass": {
+                        "tint": "#ffffff",
+                        "tint-alpha-glass": 0.5,
+                        "tint-alpha-frosted": 0.88
+                    }
+                },
+                "more": {
+                    "color": {
+                        "surface": "#ffffff",
+                        "surface-raised": "#f3f5f6",
+                        "on-surface": "#14212b",
+                        "on-surface-muted": "#3b4a55",
+                        "border": "#888f93",
+                        "border-strong": "#62727e",
+                        "primary": "#1f5f7a",
+                        "on-primary": "#ffffff",
+                        "link": "#064e69",
+                        "brand": "#a51901",
+                        "inverse-surface": "#14212b",
+                        "on-inverse-surface": "#f3f5f6",
+                        "scrim": "#0e171e",
+                        "focus": "#5e45cd",
+                        "success": "#005423",
+                        "warning": "#673f00",
+                        "danger": "#950015",
+                        "info": "#005054",
+                        "chart-1": "#1f68bc",
+                        "chart-2": "#a75c00",
+                        "chart-3": "#740e54",
+                        "chart-4": "#585200",
+                        "chart-5": "#502684",
+                        "chart-other": "#566671"
+                    },
+                    "colorScheme": "light",
+                    "state": {
+                        "hover-opacity": 0.06,
+                        "pressed-opacity": 0.12,
+                        "hover-layer": "rgb(31 95 122 / 0.06)",
+                        "pressed-layer": "rgb(31 95 122 / 0.12)"
+                    },
+                    "glass": {
+                        "tint": "#ffffff",
+                        "tint-alpha-glass": 0.65,
+                        "tint-alpha-frosted": 0.88
+                    }
+                }
+            },
+            "dark": {
+                "standard": {
+                    "color": {
+                        "surface": "#0e171e",
+                        "surface-raised": "#121e27",
+                        "on-surface": "#f3f5f6",
+                        "on-surface-muted": "#9dacb6",
+                        "border": "rgb(157 172 182 / 0.22)",
+                        "border-strong": "#5a6a74",
+                        "primary": "#8fc3d9",
+                        "on-primary": "#0e171e",
+                        "link": "#8fc3d9",
+                        "brand": "#e3654d",
+                        "inverse-surface": "#f3f5f6",
+                        "on-inverse-surface": "#14212b",
+                        "scrim": "#0e171e",
+                        "focus": "#968cff",
+                        "success": "#5cb572",
+                        "warning": "#f7ac4d",
+                        "danger": "#ff716a",
+                        "info": "#2bb3b9",
+                        "chart-1": "#4087de",
+                        "chart-2": "#d0750a",
+                        "chart-3": "#ffa7d9",
+                        "chart-4": "#e0d653",
+                        "chart-5": "#c29fff",
+                        "chart-other": "#90a1ad"
+                    },
+                    "colorScheme": "dark",
+                    "state": {
+                        "hover-opacity": 0.08,
+                        "pressed-opacity": 0.16,
+                        "hover-layer": "rgb(143 195 217 / 0.08)",
+                        "pressed-layer": "rgb(143 195 217 / 0.16)"
+                    },
+                    "glass": {
+                        "tint": "#0e171e",
+                        "tint-alpha-glass": 0.65,
+                        "tint-alpha-frosted": 0.88
+                    }
+                },
+                "more": {
+                    "color": {
+                        "surface": "#0e171e",
+                        "surface-raised": "#121e27",
+                        "on-surface": "#f3f5f6",
+                        "on-surface-muted": "#b8c7d1",
+                        "border": "#9dacb6",
+                        "border-strong": "#768691",
+                        "primary": "#8fc3d9",
+                        "on-primary": "#0e171e",
+                        "link": "#98cde3",
+                        "brand": "#ff836a",
+                        "inverse-surface": "#f3f5f6",
+                        "on-inverse-surface": "#14212b",
+                        "scrim": "#0e171e",
+                        "focus": "#968cff",
+                        "success": "#7ed893",
+                        "warning": "#ffb75c",
+                        "danger": "#ffb1a9",
+                        "info": "#5ad7dd",
+                        "chart-1": "#4087de",
+                        "chart-2": "#d0750a",
+                        "chart-3": "#ffa7d9",
+                        "chart-4": "#e0d653",
+                        "chart-5": "#c29fff",
+                        "chart-other": "#90a1ad"
+                    },
+                    "colorScheme": "dark",
+                    "state": {
+                        "hover-opacity": 0.08,
+                        "pressed-opacity": 0.16,
+                        "hover-layer": "rgb(143 195 217 / 0.08)",
+                        "pressed-layer": "rgb(143 195 217 / 0.16)"
+                    },
+                    "glass": {
+                        "tint": "#0e171e",
+                        "tint-alpha-glass": 0.79,
+                        "tint-alpha-frosted": 0.92
+                    }
+                }
+            }
+        }
+    },
+    "palettes": {
+        "system": {
+            "focus": {
+                "10": "#030016",
+                "15": "#0b002d",
+                "20": "#160047",
+                "30": "#2e007f",
+                "40": "#4621ac",
+                "50": "#5e45cd",
+                "60": "#7965f0",
+                "70": "#968cff",
+                "80": "#b6b4ff",
+                "90": "#dadaff",
+                "95": "#ecedff",
+                "98": "#f7f8ff",
+                "100": "#ffffff"
+            },
+            "success": {
+                "10": "#000501",
+                "15": "#001003",
+                "20": "#001d07",
+                "30": "#003915",
+                "40": "#005725",
+                "50": "#137738",
+                "60": "#3b9555",
+                "70": "#5cb572",
+                "80": "#7cd591",
+                "90": "#9df7b0",
+                "95": "#c7ffd1",
+                "98": "#eaffed",
+                "100": "#ffffff"
+            },
+            "warning": {
+                "10": "#070200",
+                "15": "#140800",
+                "20": "#221200",
+                "30": "#422700",
+                "40": "#653e00",
+                "50": "#8a5600",
+                "60": "#b17000",
+                "70": "#d58d25",
+                "80": "#f7ac4d",
+                "90": "#ffd6a8",
+                "95": "#ffebd5",
+                "98": "#fff7ee",
+                "100": "#ffffff"
+            },
+            "danger": {
+                "10": "#0d0000",
+                "15": "#1f0001",
+                "20": "#320003",
+                "30": "#5c0009",
+                "40": "#8a0012",
+                "50": "#b71824",
+                "60": "#db4241",
+                "70": "#ff645f",
+                "80": "#ffa098",
+                "90": "#ffd1cd",
+                "95": "#ffe9e6",
+                "98": "#fff6f5",
+                "100": "#ffffff"
+            },
+            "info": {
+                "10": "#000405",
+                "15": "#000e0f",
+                "20": "#001b1c",
+                "30": "#003538",
+                "40": "#005256",
+                "50": "#007176",
+                "60": "#009298",
+                "70": "#2bb3b9",
+                "80": "#56d3da",
+                "90": "#7af4fb",
+                "95": "#befcff",
+                "98": "#e6feff",
+                "100": "#ffffff"
+            }
+        },
+        "neutral": {
+            "neutral": {
+                "10": "#030304",
+                "15": "#0a0b0d",
+                "20": "#151618",
+                "30": "#2c2e30",
+                "40": "#46484a",
+                "50": "#616366",
+                "60": "#7e8083",
+                "70": "#9d9ea2",
+                "80": "#bcbec1",
+                "90": "#dcdee1",
+                "95": "#eceff2",
+                "98": "#f6f9fc",
+                "100": "#ffffff"
+            },
+            "primary": {
+                "10": "#030304",
+                "15": "#0a0b0d",
+                "20": "#151618",
+                "30": "#2c2e30",
+                "40": "#46484a",
+                "50": "#616366",
+                "60": "#7e8083",
+                "70": "#9d9ea2",
+                "80": "#bcbec1",
+                "90": "#dcdee1",
+                "95": "#eceff2",
+                "98": "#f6f9fc",
+                "100": "#ffffff"
+            },
+            "link": {
+                "10": "#00030f",
+                "15": "#000a22",
+                "20": "#001437",
+                "30": "#002a64",
+                "40": "#004395",
+                "50": "#145ec1",
+                "60": "#377ee3",
+                "70": "#5c9eff",
+                "80": "#95c0ff",
+                "90": "#cae0ff",
+                "95": "#e5efff",
+                "98": "#f5f9ff",
+                "100": "#ffffff"
+            }
+        },
+        "uniform": {
+            "neutral": {
+                "10": "#000409",
+                "15": "#020d15",
+                "20": "#0a1820",
+                "30": "#223039",
+                "40": "#3b4a54",
+                "50": "#566671",
+                "60": "#72838e",
+                "70": "#90a1ad",
+                "80": "#afc1cd",
+                "90": "#cfe1ee",
+                "95": "#dff2fe",
+                "98": "#f2faff",
+                "100": "#ffffff"
+            },
+            "primary": {
+                "10": "#000407",
+                "15": "#000d15",
+                "20": "#001925",
+                "30": "#003346",
+                "40": "#074f69",
+                "50": "#2d6b87",
+                "60": "#4c89a5",
+                "70": "#6aa8c5",
+                "80": "#89c8e6",
+                "90": "#b5e6ff",
+                "95": "#dbf3ff",
+                "98": "#f1faff",
+                "100": "#ffffff"
+            },
+            "accent": {
+                "10": "#0c0000",
+                "15": "#1e0100",
+                "20": "#310300",
+                "30": "#5a0900",
+                "40": "#871200",
+                "50": "#b12913",
+                "60": "#d54c35",
+                "70": "#f86d54",
+                "80": "#ffa18f",
+                "90": "#ffd2c9",
+                "95": "#ffe9e4",
+                "98": "#fff6f4",
+                "100": "#ffffff"
+            }
+        }
     }
 }
 COLOR = TOKENS["color"]
+THEMES = TOKENS["themes"]

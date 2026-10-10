@@ -23,19 +23,19 @@
 }
 
 .u-map-state__block {
-  fill: var(--u-line);
+  fill: var(--u-color-border);
   opacity: 0.55;
 }
 
 .u-map-state__river {
   fill: none;
-  stroke: var(--u-line);
+  stroke: var(--u-color-border);
   stroke-width: 65;
 }
 
 .u-map-state__markers {
-  fill: var(--u-bg);
-  stroke: var(--u-line);
+  fill: var(--u-color-surface);
+  stroke: var(--u-color-border);
   stroke-width: 2;
 }
 
@@ -46,11 +46,11 @@
   gap: var(--u-space-3);
   width: 100%;
   padding: var(--u-space-5);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  background: var(--u-bg);
+  background: var(--u-color-surface);
   overflow: hidden;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--u-night) 15%, transparent);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--u-color-scrim) 15%, transparent);
 }
 
 .u-map-state__icon {
@@ -58,9 +58,9 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  color: var(--u-link);
+  color: var(--u-color-link);
 }
 
 .u-map-state__message .u-eyebrow {
@@ -76,7 +76,7 @@
 .u-map-state__message p {
   font-size: 13px;
   line-height: 1.6;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   margin: 0;
 }
 
@@ -103,7 +103,7 @@
   position: absolute;
   inset: auto 0 0;
   height: 2px;
-  background: var(--u-line);
+  background: var(--u-color-border);
 }
 
 [data-u-state="loading"] .u-map-state__track::after {
@@ -111,7 +111,7 @@
   display: block;
   width: 35%;
   height: 100%;
-  background: var(--u-link);
+  background: var(--u-color-link);
   animation: u-map-loading 2s ease-in-out infinite alternate;
 }
 

@@ -3,7 +3,7 @@
   display: block;
   min-width: 0;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
   font-weight: 600;
 }
 
@@ -19,18 +19,18 @@
   min-height: 48px;
   margin-top: var(--u-space-2);
   padding: 11px var(--u-space-3);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: var(--u-bg);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
   font: inherit;
-  font-size: 16px; /* Prevents iOS Safari zoom shift */
+  font-size: var(--u-font-size-lede); /* At least 16px: prevents the iOS Safari zoom shift */
   font-weight: 400;
   line-height: 1.5;
 }
 
 .u-field input::placeholder {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-field .u-hint {
@@ -41,40 +41,40 @@
 .u-field input[type="file"]::file-selector-button {
   margin-right: var(--u-space-3);
   padding: 6px 10px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
-  background: var(--u-surface);
-  color: var(--u-fg);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
   font: inherit;
   cursor: pointer;
 }
 
 .u-field [aria-invalid="true"] {
-  border-color: var(--u-accent);
+  border-color: var(--u-color-danger);
 }
 
 .u-field__error {
   display: block;
   margin-top: var(--u-space-2);
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   font-size: 13px;
 }
 
 .u-field input:read-only {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-field :is(input, select, textarea):disabled {
   cursor: not-allowed;
-  color: var(--u-muted);
-  background: var(--u-surface);
+  color: var(--u-color-on-surface-muted);
+  background: var(--u-color-surface-raised);
   opacity: 1;
 }
 
 .u-field textarea:read-only {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-field [aria-invalid="true"] {
-  border-color: var(--u-accent);
+  border-color: var(--u-color-danger);
 }

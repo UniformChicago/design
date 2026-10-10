@@ -2,19 +2,19 @@
 .u-tag {
   display: inline-block;
   padding: var(--u-space-1) var(--u-space-2);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
   font: 500 10px/1.5 var(--u-font-mono);
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   white-space: nowrap;
 }
 
 .u-tag--ok {
-  color: var(--u-ok);
+  color: var(--u-color-success);
 }
 
 .u-tag--warn {
-  color: var(--u-warn);
+  color: var(--u-color-warning);
 }

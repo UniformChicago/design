@@ -1,14 +1,14 @@
 .u-map-card {
   position: relative;
   padding: var(--u-space-4);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-bg);
+  background: var(--u-color-surface);
 }
 
 .u-map-card[data-u-selected="true"] {
-  border-color: var(--u-link);
-  box-shadow: inset 3px 0 var(--u-link);
+  border-color: var(--u-color-link);
+  box-shadow: inset 3px 0 var(--u-color-link);
 }
 
 .u-map-card p {
@@ -16,7 +16,7 @@
 }
 
 .u-map-card[data-u-preview="true"] {
-  border-color: var(--u-link);
+  border-color: var(--u-color-link);
 }
 
 .u-map-card__select {
@@ -37,7 +37,7 @@
 
 @media (any-hover: hover) {
   .u-map-card:hover {
-    background: var(--u-hover);
+    background: var(--u-state-hover-layer);
   }
 }
 
@@ -53,7 +53,7 @@
 }
 
 .u-map-card:has(.u-map-card__select:active) {
-  background: var(--u-hover);
+  background: var(--u-state-hover-layer);
   transform: scale(0.99);
 }
 
@@ -72,8 +72,8 @@
   max-width: calc(100% - 44px - var(--u-space-3) * 3);
   padding: var(--u-space-1) var(--u-space-3);
   border-radius: var(--u-radius-md);
-  background: var(--u-fg);
-  color: var(--u-bg);
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
   font: 600 13px/1.5 var(--u-font-sans);
   pointer-events: none;
 }

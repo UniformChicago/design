@@ -8,8 +8,8 @@
   gap: var(--u-space-3);
   height: 64px; /* fixed, border included: sticky elements below it use top: 64px */
   padding: 0 var(--u-space-5);
-  border-bottom: 1px solid var(--u-line);
-  background: color-mix(in srgb, var(--u-bg) 86%, transparent);
+  border-bottom: 1px solid var(--u-color-border);
+  background: color-mix(in srgb, var(--u-color-surface) 86%, transparent);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }

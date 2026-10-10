@@ -13,6 +13,8 @@
     "./design.css": "./dist/design.css",
     "./tokens.css": "./dist/tokens.css",
     "./vars.css": "./dist/vars.css",
+    "./uniform.css": "./dist/uniform.css",
+    "./tokens/resolver.json": "./dist/tokens/resolver.json",
     "./tokens": {
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
@@ -32,7 +34,7 @@
   },
   "scripts": {
     "build": "node build/build.mjs",
-    "check": "prettier --check . && node build/build.mjs --check && node scripts/lint-api.mjs && npm run lint:sinks && node scripts/lint-css.mjs && node scripts/contrast.mjs && node scripts/forbidden.mjs && node scripts/svg-colors.mjs && node scripts/waves-guard.mjs && npm run check:docs && npm run test:contracts && npm run check:budgets",
+    "check": "prettier --check . && node build/build.mjs --check && node scripts/lint-api.mjs && npm run lint:sinks && node scripts/lint-css.mjs && node scripts/validate-tokens.mjs && node scripts/contrast.mjs && node scripts/forbidden.mjs && node scripts/svg-colors.mjs && node scripts/waves-guard.mjs && npm run check:docs && npm run test:contracts && npm run check:budgets",
     "test:a11y": "playwright test",
     "test:contracts": "node build/site.mjs && node --test tests/unit/*.test.mjs",
     "check:budgets": "node scripts/budgets.mjs",
@@ -45,7 +47,8 @@
     "new-component": "node scripts/new-component.mjs",
     "ledger": "node scripts/ledger.mjs",
     "check:docs": "node scripts/check-docs.mjs",
-    "lint:sinks": "node scripts/lint-sinks.mjs"
+    "lint:sinks": "node scripts/lint-sinks.mjs",
+    "check:tokens": "node scripts/validate-tokens.mjs && node scripts/contrast.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",

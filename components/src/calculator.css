@@ -15,7 +15,7 @@
   inset-inline-start: var(--u-space-3);
   top: 50%;
   transform: translateY(-50%);
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-field input.u-calculator__control:not([type="range"]) {
@@ -32,7 +32,7 @@
 }
 
 .u-calculator__total {
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
 }
 
 .u-calculator__amount {
@@ -47,5 +47,5 @@
 
 /* A part that does not apply stays listed, with the reason beside it, but reads as inactive. */
 .u-calculator__breakdown [data-u-state="excluded"] > :is(th, td) {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }

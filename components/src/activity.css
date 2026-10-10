@@ -21,7 +21,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--u-link);
+  background: var(--u-color-link);
 }
 
 .u-activity p {
@@ -30,7 +30,7 @@
 }
 
 .u-activity small {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 /* Replaced with absolute positioning above */
@@ -57,7 +57,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: var(--u-link);
+  background: var(--u-color-link);
   z-index: 1;
 }
 
@@ -68,7 +68,7 @@
   top: 16px;
   bottom: -6px;
   width: 2px;
-  background: var(--u-line);
+  background: var(--u-color-border);
 }
 
 .u-activity strong {
@@ -81,6 +81,6 @@
 }
 
 .u-activity small {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-size: 13px;
 }

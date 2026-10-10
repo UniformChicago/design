@@ -13,5 +13,5 @@
 }
 
 .u-map-members__list [aria-pressed="true"] {
-  border-color: var(--u-link);
+  border-color: var(--u-color-link);
 }

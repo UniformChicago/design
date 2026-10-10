@@ -16,10 +16,10 @@
   min-height: 44px;
   padding: 6px 10px;
   border: 0;
-  border-left: 2px solid var(--u-line);
+  border-left: 2px solid var(--u-color-border);
   border-radius: 0;
   background: transparent;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font: inherit;
   text-align: left;
   text-decoration: none;
@@ -27,20 +27,20 @@
 }
 
 .u-nav :is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-left-color: var(--u-accent);
-  background: var(--u-hover);
-  color: var(--u-fg);
+  border-left-color: var(--u-color-brand);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
   font-weight: 600;
 }
 
 @media (any-hover: hover) {
   .u-nav :is(a, button):hover {
-    background: var(--u-hover);
-    color: var(--u-fg);
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
   }
 }
 
 .u-nav :is(a, button):active {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
 }

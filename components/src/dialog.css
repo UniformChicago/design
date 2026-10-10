@@ -4,15 +4,15 @@
   max-height: calc(100dvh - 48px);
   overflow: auto;
   padding: var(--u-space-6);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  color: var(--u-fg);
-  background: var(--u-bg);
+  color: var(--u-color-on-surface);
+  background: var(--u-color-surface);
   font-family: var(--u-font-sans);
 }
 
 .u-dialog::backdrop {
-  background: color-mix(in srgb, var(--u-night) 75%, transparent);
+  background: color-mix(in srgb, var(--u-color-scrim) 75%, transparent);
 }
 
 .u-dialog .u-actions {

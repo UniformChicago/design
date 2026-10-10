@@ -26,7 +26,7 @@
 
 .u-workspace > header {
   padding-bottom: var(--u-space-4);
-  border-bottom: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-color-border);
 }
 
 .u-workspace > header .u-eyebrow {

@@ -1,9 +1,9 @@
 .u-callout {
   position: relative;
   padding: 18px 20px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   overflow-wrap: anywhere;
   overflow: hidden;
 }
@@ -19,13 +19,13 @@
   left: 0;
   bottom: 0;
   width: 2px;
-  background: var(--u-ok);
+  background: var(--u-color-info);
 }
 
 .u-callout--danger {
-  color: var(--u-warn);
+  color: var(--u-color-danger);
 }
 
 .u-callout--danger::before {
-  background: var(--u-warn);
+  background: var(--u-color-danger);
 }

@@ -3,39 +3,39 @@
   min-height: 0;
   flex: 1;
   width: 100%;
-  background: var(--u-hover);
+  background: var(--u-state-hover-layer);
   font-family: var(--u-font-sans);
   z-index: 0;
 }
 
 .u-geo-map .u-geo-map__boundary {
-  fill: var(--u-line);
-  stroke: var(--u-muted);
+  fill: var(--u-color-border);
+  stroke: var(--u-color-on-surface-muted);
 }
 
 .u-geo-map .leaflet-bar a {
-  background: var(--u-bg);
-  color: var(--u-fg);
-  border-color: var(--u-line);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  border-color: var(--u-color-border);
   width: 44px;
   height: 44px;
   line-height: 44px;
 }
 
 .u-geo-map .leaflet-control-attribution {
-  background: var(--u-bg);
-  color: var(--u-muted);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface-muted);
   font-size: 10px;
 }
 
 .u-geo-map .leaflet-control-attribution a {
-  color: var(--u-link);
+  color: var(--u-color-link);
 }
 
 .u-geo-map__zoom {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   overflow: hidden;
 }
@@ -47,8 +47,8 @@
   width: 44px;
   height: 44px;
   border: 0;
-  background: var(--u-bg);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
   font: 24px var(--u-font-sans);
   cursor: pointer;
 }
@@ -62,17 +62,17 @@
 }
 
 .u-geo-map__zoom button + button {
-  border-top: 1px solid var(--u-line);
+  border-top: 1px solid var(--u-color-border);
 }
 
 .u-geo-map .maplibregl-ctrl-attrib {
-  background: var(--u-bg);
-  color: var(--u-muted);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface-muted);
   font: 10px/1.5 var(--u-font-sans);
 }
 
 .u-geo-map .maplibregl-ctrl-attrib a {
-  color: var(--u-link);
+  color: var(--u-color-link);
 }
 
 .u-geo-map .u-map-marker[aria-pressed="true"] {
@@ -81,9 +81,9 @@
 
 @media (hover: hover) and (pointer: fine) {
   .u-geo-map .leaflet-bar a:hover {
-    background: var(--u-hover);
+    background: var(--u-state-hover-layer);
   }
   .u-geo-map__zoom button:hover {
-    background: var(--u-hover);
+    background: var(--u-state-hover-layer);
   }
 }

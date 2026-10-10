@@ -1,0 +1,78 @@
+{
+  "name": "Uniform Design tokens",
+  "version": "2025.10",
+  "description": "Brand, mode and contrast axes. Resolve with inputs such as { \"brand\": \"uniform\", \"mode\": \"dark\", \"contrast\": \"more\" }. The theme.* and mode.* groups are intermediate; read color.*, state.*, glass.* and the base groups.",
+  "sets": {
+    "base": {
+      "sources": [
+        {
+          "$ref": "base.tokens.json"
+        }
+      ]
+    }
+  },
+  "modifiers": {
+    "brand": {
+      "description": "Brand theme. Meaning roles (focus and status) are system-owned and identical in intent across brands.",
+      "contexts": {
+        "neutral": [
+          {
+            "$ref": "brand-neutral.tokens.json"
+          }
+        ],
+        "uniform": [
+          {
+            "$ref": "brand-uniform.tokens.json"
+          }
+        ]
+      },
+      "default": "neutral"
+    },
+    "mode": {
+      "description": "Light or dark.",
+      "contexts": {
+        "light": [
+          {
+            "$ref": "mode-light.tokens.json"
+          }
+        ],
+        "dark": [
+          {
+            "$ref": "mode-dark.tokens.json"
+          }
+        ]
+      },
+      "default": "light"
+    },
+    "contrast": {
+      "description": "Standard or more contrast.",
+      "contexts": {
+        "standard": [
+          {
+            "$ref": "contrast-standard.tokens.json"
+          }
+        ],
+        "more": [
+          {
+            "$ref": "contrast-more.tokens.json"
+          }
+        ]
+      },
+      "default": "standard"
+    }
+  },
+  "resolutionOrder": [
+    {
+      "$ref": "#/sets/base"
+    },
+    {
+      "$ref": "#/modifiers/brand"
+    },
+    {
+      "$ref": "#/modifiers/mode"
+    },
+    {
+      "$ref": "#/modifiers/contrast"
+    }
+  ]
+}

@@ -2,10 +2,10 @@
 .u-eyebrow {
   display: block;
   margin: 0 0 var(--u-space-3);
-  font: 500 11px/1.5 var(--u-font-mono);
+  font: 500 var(--u-font-size-label)/1.5 var(--u-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-title {
@@ -18,7 +18,7 @@
 }
 
 .u-heading {
-  font-size: 17px;
+  font-size: var(--u-font-size-heading);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
@@ -28,13 +28,13 @@
 .u-lede {
   margin: 0;
   max-width: 560px;
-  font-size: 16px;
-  color: var(--u-muted);
+  font-size: var(--u-font-size-lede);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-meta {
-  color: var(--u-muted);
-  font-size: 13px;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
 }
 
 .u-code {
@@ -43,8 +43,8 @@
 }
 
 .u-hint {
-  color: var(--u-muted);
-  font-size: 13px;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
   font-weight: 400;
 }
 
@@ -57,6 +57,6 @@
 
 .u-section-heading {
   margin: 0 0 var(--u-space-3);
-  font-size: 19px;
+  font-size: var(--u-font-size-section);
   letter-spacing: -0.02em;
 }

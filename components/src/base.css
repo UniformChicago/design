@@ -11,19 +11,19 @@
 
 .u-root {
   margin: 0;
-  background: var(--u-bg);
-  color: var(--u-fg);
-  font: 400 15px/1.6 var(--u-font-sans);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 400 var(--u-font-size-body)/1.6 var(--u-font-sans);
 }
 
 .u-root a {
-  color: var(--u-link);
+  color: var(--u-color-link);
   text-underline-offset: 4px;
 }
 
 .u-root :focus-visible {
-  outline: 2px solid var(--u-accent);
-  outline-offset: 4px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
 }
 
 .u-root pre {
@@ -85,6 +85,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 @media (any-hover: hover) {
   .u-root a:hover {
-    color: var(--u-fg);
+    color: var(--u-color-on-surface);
   }
 }

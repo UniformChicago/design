@@ -10,7 +10,7 @@
   justify-content: space-between;
   gap: var(--u-space-4);
   padding-block: var(--u-space-3);
-  border-bottom: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-color-border);
 }
 
 .u-task-list li:last-child {
@@ -28,7 +28,7 @@
 }
 
 .u-task-list input {
-  accent-color: var(--u-link);
+  accent-color: var(--u-color-link);
   width: 18px;
   height: 18px;
 }
@@ -47,8 +47,8 @@
   justify-content: space-between;
   align-items: flex-start;
   padding: var(--u-space-3);
-  background: var(--u-bg);
-  border: 1px solid var(--u-line);
+  background: var(--u-color-surface);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   gap: var(--u-space-4);
 }

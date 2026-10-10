@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-u-theme="dark" data-u-brand="uniform">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -9,6 +9,7 @@
       content="Uniform Design: brand tokens, CSS components, and self-hosted fonts for websites, applications and documents."
     />
     <link rel="stylesheet" href="dist/design.css" />
+    <link rel="stylesheet" href="dist/uniform.css" />
     <link rel="stylesheet" href="dist/widgets.css" />
     <link rel="stylesheet" href="dist/maplibre-gl.css" />
     <link rel="stylesheet" href="dist/map.css" />
@@ -103,9 +104,10 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="usage" aria-labelledby="usage-h">
           <h2 id="usage-h" class="s-h2">Usage</h2>
           <p>
-            Put <code class="u-code">u-root</code> on the body and compose with native elements. Dark is the
-            default; set <code class="u-code">data-u-theme="light"</code> on any element to switch it and
-            everything inside.
+            Put <code class="u-code">u-root</code> on the body and compose with native elements. Pages follow
+            the device's light or dark setting; set <code class="u-code">data-u-theme="light"</code> or
+            <code class="u-code">"dark"</code> on any element to force a mode for it and everything inside.
+            Apps are dark-first: put <code class="u-code">data-u-theme="dark"</code> on the root.
           </p>
           <!--code:html
 <body class="u-root" data-u-theme="light">
@@ -119,8 +121,8 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
           <p>For your own components, use the theme variables and the spacing and radius tokens:</p>
           <!--code:css
 .record-card {
-  background: var(--u-surface);
-  color: var(--u-fg);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
   padding: var(--u-space-5);
   border-radius: var(--u-radius-lg);
 }
@@ -130,9 +132,12 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="color" aria-labelledby="color-h">
           <h2 id="color-h" class="s-h2">Color</h2>
           <p>
-            The brand palette, from <code class="u-code">tokens/tokens.json</code>. It's also available as
-            JavaScript (<code class="u-code">@uniformchicago/design/tokens</code>) and Python. Consumers never
-            hard-code hex values.
+            Color roles, generated from <code class="u-code">tokens/</code> for every brand, mode and contrast
+            level, so each swatch follows this page's settings. Brand roles change with
+            <code class="u-code">data-u-brand</code>; system roles (focus and status) keep their meaning in
+            every brand. The values are also published as DTCG files, JavaScript (<code class="u-code"
+              >@uniformchicago/design/tokens</code
+            >) and Python. Consumers never hard-code hex values.
           </p>
           <ul class="s-swatches">
             <!--colors-->
@@ -142,8 +147,8 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="theme" aria-labelledby="theme-h">
           <h2 id="theme-h" class="s-h2">Theme variables</h2>
           <p>
-            Build with these, not the palette. They switch with the theme, so each swatch below changes when
-            you switch between dark and light.
+            Interaction states come from state layers: primary mixed at a fixed opacity over whatever surface
+            a control sits on, rather than a hover color per role.
           </p>
           <div class="u-table-wrap">
             <table class="u-table s-theme-table">

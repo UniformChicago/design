@@ -8,8 +8,8 @@
   padding: var(--u-space-3) 18px;
   border: 1px solid transparent;
   border-radius: var(--u-radius-md);
-  background: var(--u-button-bg);
-  color: var(--u-button-fg);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
   font: 600 13px/1.5 var(--u-font-sans);
   text-decoration: none;
   cursor: pointer;
@@ -17,25 +17,25 @@
 }
 
 .u-root a.u-button {
-  color: var(--u-button-fg);
+  color: var(--u-color-on-primary);
 }
 
 .u-root a.u-button--quiet {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-button--quiet {
   background: transparent;
-  border-color: var(--u-line);
-  color: var(--u-muted);
+  border-color: var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-button:disabled,
 .u-button[aria-disabled="true"] {
   cursor: not-allowed;
-  background: var(--u-surface);
-  color: var(--u-muted);
-  border-color: var(--u-line);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface-muted);
+  border-color: var(--u-color-border);
 }
 
 .u-icon-button {
@@ -49,9 +49,9 @@
 }
 
 .u-button--danger {
-  background: var(--u-bg);
-  border-color: var(--u-accent);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  border-color: var(--u-color-danger);
+  color: var(--u-color-on-surface);
 }
 
 /* Busy: the button keeps focus and stays in the tab order (aria-disabled, never disabled); the script or
@@ -62,52 +62,52 @@
 
 @media (any-hover: hover) {
   .u-root a.u-button--quiet:hover {
-    color: var(--u-fg);
+    color: var(--u-color-on-surface);
   }
   .u-button:hover {
-    background: var(--u-fg);
-    color: var(--u-bg);
+    background: var(--u-color-on-surface);
+    color: var(--u-color-surface);
   }
   .u-button--quiet:hover {
     background: transparent;
-    color: var(--u-fg);
-    border-color: var(--u-muted);
+    color: var(--u-color-on-surface);
+    border-color: var(--u-color-on-surface-muted);
   }
   .u-icon-button:hover {
-    background: var(--u-hover);
+    background: var(--u-state-hover-layer);
   }
   .u-button--danger:hover {
-    background: var(--u-hover);
-    color: var(--u-fg);
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
   }
   .u-button:disabled:hover,
   .u-button[aria-disabled="true"]:hover {
-    background: var(--u-surface);
-    color: var(--u-muted);
-    border-color: var(--u-line);
+    background: var(--u-color-surface-raised);
+    color: var(--u-color-on-surface-muted);
+    border-color: var(--u-color-border);
   }
 }
 
 /* Pressed: responds on touch as well as mouse, and is the only feedback a touch screen gets. */
 .u-button:active:not(:disabled, [aria-disabled="true"]) {
-  background: var(--u-fg);
-  color: var(--u-bg);
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
   transform: scale(0.97);
 }
 
 .u-root a.u-button:active:not([aria-disabled="true"]) {
-  color: var(--u-bg);
+  color: var(--u-color-surface);
 }
 
 .u-button--quiet:active:not(:disabled, [aria-disabled="true"]),
 .u-icon-button:active:not(:disabled),
 .u-button--danger:active:not(:disabled, [aria-disabled="true"]) {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
 }
 
 .u-root a.u-button--quiet:active:not([aria-disabled="true"]) {
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {

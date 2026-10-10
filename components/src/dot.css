@@ -6,6 +6,6 @@
   height: var(--u-dot-size);
   margin-left: var(--u-dot-gap);
   border-radius: 50%;
-  background: var(--u-accent);
+  background: var(--u-color-brand);
   vertical-align: baseline;
 }

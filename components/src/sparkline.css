@@ -1,8 +1,8 @@
 .u-sparkline {
   --u-chart-width: 24rem;
-  --u-series-1: var(--u-link);
-  --u-series-2: var(--u-accent);
-  --u-series-3: var(--u-fg);
+  --u-series-1: var(--u-color-chart-1);
+  --u-series-2: var(--u-color-chart-2);
+  --u-series-3: var(--u-color-chart-3);
   display: block;
   inline-size: 100%;
   max-inline-size: var(--u-chart-width);
@@ -17,7 +17,7 @@
 
 .u-sparkline__axis {
   fill: none;
-  stroke: var(--u-muted);
+  stroke: var(--u-color-on-surface-muted);
   stroke-width: 1;
 }
 
@@ -30,7 +30,7 @@
 }
 
 .u-sparkline__point {
-  fill: var(--u-bg);
+  fill: var(--u-color-surface);
   stroke: var(--u-series-1);
   stroke-width: 2;
 }
@@ -50,14 +50,14 @@
   font-size: 11px;
   font-variant-numeric: tabular-nums;
   text-anchor: middle;
-  fill: var(--u-muted);
+  fill: var(--u-color-on-surface-muted);
 }
 
 .u-sparkline__value {
-  fill: var(--u-fg);
+  fill: var(--u-color-on-surface);
   font-weight: 600;
   paint-order: stroke;
-  stroke: var(--u-bg);
+  stroke: var(--u-color-surface);
   stroke-width: 3px;
 }
 

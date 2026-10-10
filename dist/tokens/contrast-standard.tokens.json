@@ -1,0 +1,133 @@
+{
+  "$description": "Contrast context \"standard\": the public tokens, read from mode.standard.",
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": "{mode.standard.color.surface}"
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "{mode.standard.color.surface-raised}"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "{mode.standard.color.on-surface}"
+    },
+    "on-surface-muted": {
+      "$type": "color",
+      "$value": "{mode.standard.color.on-surface-muted}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{mode.standard.color.border}"
+    },
+    "border-strong": {
+      "$type": "color",
+      "$value": "{mode.standard.color.border-strong}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{mode.standard.color.primary}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{mode.standard.color.on-primary}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{mode.standard.color.link}"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{mode.standard.color.brand}"
+    },
+    "inverse-surface": {
+      "$type": "color",
+      "$value": "{mode.standard.color.inverse-surface}"
+    },
+    "on-inverse-surface": {
+      "$type": "color",
+      "$value": "{mode.standard.color.on-inverse-surface}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{mode.standard.color.scrim}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{mode.standard.color.focus}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{mode.standard.color.success}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{mode.standard.color.warning}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{mode.standard.color.danger}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{mode.standard.color.info}"
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-1}"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-2}"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-3}"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-4}"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-5}"
+    },
+    "chart-other": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-other}"
+    }
+  },
+  "state": {
+    "hover-opacity": {
+      "$type": "number",
+      "$value": "{mode.standard.state.hover-opacity}"
+    },
+    "pressed-opacity": {
+      "$type": "number",
+      "$value": "{mode.standard.state.pressed-opacity}"
+    },
+    "hover-layer": {
+      "$type": "color",
+      "$value": "{mode.standard.state.hover-layer}"
+    },
+    "pressed-layer": {
+      "$type": "color",
+      "$value": "{mode.standard.state.pressed-layer}"
+    }
+  },
+  "glass": {
+    "tint": {
+      "$type": "color",
+      "$value": "{mode.standard.glass.tint}"
+    },
+    "tint-alpha-glass": {
+      "$type": "number",
+      "$value": "{mode.standard.glass.tint-alpha-glass}"
+    },
+    "tint-alpha-frosted": {
+      "$type": "number",
+      "$value": "{mode.standard.glass.tint-alpha-frosted}"
+    }
+  }
+}

@@ -6,7 +6,7 @@
 
 .u-property__facts dt {
   font-size: 12px;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-property__facts dd {
@@ -37,7 +37,7 @@
 
 .u-property__overview {
   align-self: start;
-  border-left: 1px solid var(--u-line);
+  border-left: 1px solid var(--u-color-border);
   padding-left: var(--u-space-6);
 }
 
@@ -51,7 +51,7 @@
 
 .u-property__overview summary {
   cursor: pointer;
-  color: var(--u-link);
+  color: var(--u-color-link);
   font-size: 13px;
 }
 
@@ -66,7 +66,7 @@
   }
   .u-property__overview {
     border-left: 0;
-    border-top: 1px solid var(--u-line);
+    border-top: 1px solid var(--u-color-border);
     padding: var(--u-space-4) 0 0;
   }
 }

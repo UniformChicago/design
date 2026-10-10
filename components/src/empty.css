@@ -1,10 +1,10 @@
 .u-empty {
   padding: var(--u-space-5);
   text-align: center;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  background: var(--u-surface);
-  color: var(--u-muted);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-empty p {
@@ -13,7 +13,7 @@
 
 .u-empty .u-heading,
 .u-empty .u-section-heading {
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   margin: 0;
   font-size: 19px;
 }

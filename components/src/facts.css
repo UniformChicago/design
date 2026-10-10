@@ -7,7 +7,7 @@
 }
 
 .u-facts dt {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-size: 12px;
   padding-top: 3px;
 }

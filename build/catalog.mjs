@@ -48,7 +48,10 @@ export function cssSources(root, source) {
   return [...owners.values()].sort((a, b) => a.file.localeCompare(b.file));
 }
 
-export function buildCatalog(root, source, css, tokens) {
+// options.internal: custom properties the stylesheets declare but that are not public API (the token
+// build's axis companions); they never appear in the catalog's customProperties.
+export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) {
+  const hidden = new Set(internal);
   const version = JSON.parse(readFileSync(`${root}/package.json`, "utf8")).version;
   const entries = [...source.components, ...source.patterns];
   const ids = new Set();
@@ -100,7 +103,9 @@ export function buildCatalog(root, source, css, tokens) {
     ...source,
     version,
     tokens,
-    customProperties: [...new Set([...css.matchAll(/(--u-[\w-]+)\s*:/g)].map((match) => match[1]))].sort(),
+    customProperties: [...new Set([...css.matchAll(/(--u-[\w-]+)\s*:/g)].map((match) => match[1]))]
+      .filter((name) => !hidden.has(name))
+      .sort(),
     classes: [...new Set(css.match(/\.u-[\w-]+/g))].map((x) => x.slice(1)).sort(),
     verification: {
       browser:

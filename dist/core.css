@@ -2,22 +2,16 @@
 @layer u.reset, u.tokens, u.base, u.composition, u.blocks, u.utilities;
 @layer u.tokens {
 :where(:root, .u-root) {
-  --u-ink: #14212b;
-  --u-paper: #f3f5f6;
-  --u-slate: #5e6e79;
-  --u-signal: #c8402a;
-  --u-signal-on-dark: #e3654d;
-  --u-lake: #1f5f7a;
-  --u-lake-light: #8fc3d9;
-  --u-night: #0e171e;
-  --u-mist: #9dacb6;
-  --u-rule: #d5dce0;
-  --u-rule-dark: #22313b;
+  --u-state-focus-width: 2px;
+  --u-state-focus-offset: 4px;
   --u-font-sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
   --u-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --u-radius-sm: 4px;
-  --u-radius-md: 6px;
-  --u-radius-lg: 10px;
+  --u-font-size-label: 11px;
+  --u-font-size-small: 13px;
+  --u-font-size-body: 15px;
+  --u-font-size-lede: 16px;
+  --u-font-size-heading: 17px;
+  --u-font-size-section: 19px;
   --u-space-1: 4px;
   --u-space-2: 8px;
   --u-space-3: 12px;
@@ -25,8 +19,284 @@
   --u-space-5: 24px;
   --u-space-6: 32px;
   --u-space-7: 48px;
+  --u-radius-sm: 4px;
+  --u-radius-md: 6px;
+  --u-radius-lg: 10px;
   --u-dot-size: 0.19em;
   --u-dot-gap: 0.05em;
+  --u-glass-tint-sheen: 0.06;
+}
+:where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]),
+[data-u-brand="neutral"] :where(.u-root, [data-u-theme], [data-u-brand], [data-u-contrast]),
+[data-u-brand="neutral"][data-u-brand] {
+  --u-light-color-surface: #ffffff;
+  --u-dark-color-surface: #0a0b0d;
+  --u-light-color-surface-raised: #f6f9fc;
+  --u-dark-color-surface-raised: #151618;
+  --u-light-color-on-surface: #151618;
+  --u-dark-color-on-surface: #eceff2;
+  --u-light-color-on-surface-muted: #616265;
+  --u-light-more-color-on-surface-muted: #444649;
+  --u-dark-color-on-surface-muted: #9d9ea2;
+  --u-dark-more-color-on-surface-muted: #c4c5c9;
+  --u-light-color-border: #dcdee1;
+  --u-light-more-color-border: #8f9094;
+  --u-dark-color-border: #2c2e30;
+  --u-dark-more-color-border: #616365;
+  --u-light-color-border-strong: #7e8083;
+  --u-light-more-color-border-strong: #717376;
+  --u-dark-color-border-strong: #616366;
+  --u-dark-more-color-border-strong: #7d7f81;
+  --u-light-color-primary: #151618;
+  --u-dark-color-primary: #dcdee1;
+  --u-light-color-on-primary: #ffffff;
+  --u-dark-color-on-primary: #0a0b0d;
+  --u-light-color-link: #145ec1;
+  --u-light-more-color-link: #004295;
+  --u-dark-color-link: #95c0ff;
+  --u-dark-more-color-link: #a2c8ff;
+  --u-light-color-brand: #151618;
+  --u-light-more-color-brand: #151618;
+  --u-dark-color-brand: #eceff2;
+  --u-dark-more-color-brand: #eceff2;
+  --u-light-color-inverse-surface: #151618;
+  --u-dark-color-inverse-surface: #eceff2;
+  --u-light-color-on-inverse-surface: #eceff2;
+  --u-dark-color-on-inverse-surface: #151618;
+  --u-light-color-scrim: #030304;
+  --u-dark-color-scrim: #030304;
+  --u-light-color-success: #077133;
+  --u-light-more-color-success: #005122;
+  --u-dark-color-success: #5cb572;
+  --u-dark-more-color-success: #7fd994;
+  --u-light-color-warning: #8a5600;
+  --u-light-more-color-warning: #643d00;
+  --u-dark-color-warning: #f7ac4d;
+  --u-dark-more-color-warning: #ffb75c;
+  --u-light-color-danger: #b71824;
+  --u-light-more-color-danger: #910014;
+  --u-dark-color-danger: #ff716a;
+  --u-dark-more-color-danger: #ffb2aa;
+  --u-light-color-info: #006d72;
+  --u-light-more-color-info: #004e52;
+  --u-dark-color-info: #2bb3b9;
+  --u-dark-more-color-info: #5ad7dd;
+  --u-light-color-chart-other: #616366;
+  --u-dark-color-chart-other: #9d9ea2;
+  --u-light-glass-tint-alpha-glass: 0.47;
+  --u-light-more-glass-tint-alpha-glass: 0.61;
+  --u-dark-glass-tint-alpha-glass: 0.64;
+  --u-dark-more-glass-tint-alpha-glass: 0.77;
+  --u-light-glass-tint-alpha-frosted: 0.87;
+  --u-light-more-glass-tint-alpha-frosted: 0.87;
+  --u-dark-glass-tint-alpha-frosted: 0.88;
+  --u-dark-more-glass-tint-alpha-frosted: 0.88;
+}
+:where(:root, .u-root, [data-u-brand], [data-u-contrast]) {
+  --u-color-surface: var(--u-light-color-surface);
+  --u-color-surface-raised: var(--u-light-color-surface-raised);
+  --u-color-on-surface: var(--u-light-color-on-surface);
+  --u-color-on-surface-muted: var(--u-light-color-on-surface-muted);
+  --u-more-color-on-surface-muted: var(--u-light-more-color-on-surface-muted);
+  --u-color-border: var(--u-light-color-border);
+  --u-more-color-border: var(--u-light-more-color-border);
+  --u-color-border-strong: var(--u-light-color-border-strong);
+  --u-more-color-border-strong: var(--u-light-more-color-border-strong);
+  --u-color-primary: var(--u-light-color-primary);
+  --u-color-on-primary: var(--u-light-color-on-primary);
+  --u-color-link: var(--u-light-color-link);
+  --u-more-color-link: var(--u-light-more-color-link);
+  --u-color-brand: var(--u-light-color-brand);
+  --u-more-color-brand: var(--u-light-more-color-brand);
+  --u-color-inverse-surface: var(--u-light-color-inverse-surface);
+  --u-color-on-inverse-surface: var(--u-light-color-on-inverse-surface);
+  --u-color-scrim: var(--u-light-color-scrim);
+  --u-color-focus: #5e45cd;
+  --u-color-success: var(--u-light-color-success);
+  --u-more-color-success: var(--u-light-more-color-success);
+  --u-color-warning: var(--u-light-color-warning);
+  --u-more-color-warning: var(--u-light-more-color-warning);
+  --u-color-danger: var(--u-light-color-danger);
+  --u-more-color-danger: var(--u-light-more-color-danger);
+  --u-color-info: var(--u-light-color-info);
+  --u-more-color-info: var(--u-light-more-color-info);
+  --u-color-chart-1: #1f68bc;
+  --u-color-chart-2: #a75c00;
+  --u-color-chart-3: #740e54;
+  --u-color-chart-4: #585200;
+  --u-color-chart-5: #502684;
+  --u-color-chart-other: var(--u-light-color-chart-other);
+  --u-color-scheme: light;
+  --u-state-hover-opacity: 0.06;
+  --u-state-pressed-opacity: 0.12;
+  --u-glass-tint-alpha-glass: var(--u-light-glass-tint-alpha-glass);
+  --u-more-glass-tint-alpha-glass: var(--u-light-more-glass-tint-alpha-glass);
+  --u-glass-tint-alpha-frosted: var(--u-light-glass-tint-alpha-frosted);
+  --u-more-glass-tint-alpha-frosted: var(--u-light-more-glass-tint-alpha-frosted);
+}
+@media (prefers-color-scheme: dark) {
+  :where(:root, .u-root, [data-u-brand], [data-u-contrast]) {
+    --u-color-surface: var(--u-dark-color-surface);
+    --u-color-surface-raised: var(--u-dark-color-surface-raised);
+    --u-color-on-surface: var(--u-dark-color-on-surface);
+    --u-color-on-surface-muted: var(--u-dark-color-on-surface-muted);
+    --u-more-color-on-surface-muted: var(--u-dark-more-color-on-surface-muted);
+    --u-color-border: var(--u-dark-color-border);
+    --u-more-color-border: var(--u-dark-more-color-border);
+    --u-color-border-strong: var(--u-dark-color-border-strong);
+    --u-more-color-border-strong: var(--u-dark-more-color-border-strong);
+    --u-color-primary: var(--u-dark-color-primary);
+    --u-color-on-primary: var(--u-dark-color-on-primary);
+    --u-color-link: var(--u-dark-color-link);
+    --u-more-color-link: var(--u-dark-more-color-link);
+    --u-color-brand: var(--u-dark-color-brand);
+    --u-more-color-brand: var(--u-dark-more-color-brand);
+    --u-color-inverse-surface: var(--u-dark-color-inverse-surface);
+    --u-color-on-inverse-surface: var(--u-dark-color-on-inverse-surface);
+    --u-color-scrim: var(--u-dark-color-scrim);
+    --u-color-focus: #968cff;
+    --u-color-success: var(--u-dark-color-success);
+    --u-more-color-success: var(--u-dark-more-color-success);
+    --u-color-warning: var(--u-dark-color-warning);
+    --u-more-color-warning: var(--u-dark-more-color-warning);
+    --u-color-danger: var(--u-dark-color-danger);
+    --u-more-color-danger: var(--u-dark-more-color-danger);
+    --u-color-info: var(--u-dark-color-info);
+    --u-more-color-info: var(--u-dark-more-color-info);
+    --u-color-chart-1: #4087de;
+    --u-color-chart-2: #d0750a;
+    --u-color-chart-3: #ffa7d9;
+    --u-color-chart-4: #e0d653;
+    --u-color-chart-5: #c29fff;
+    --u-color-chart-other: var(--u-dark-color-chart-other);
+    --u-color-scheme: dark;
+    --u-state-hover-opacity: 0.08;
+    --u-state-pressed-opacity: 0.16;
+    --u-glass-tint-alpha-glass: var(--u-dark-glass-tint-alpha-glass);
+    --u-more-glass-tint-alpha-glass: var(--u-dark-more-glass-tint-alpha-glass);
+    --u-glass-tint-alpha-frosted: var(--u-dark-glass-tint-alpha-frosted);
+    --u-more-glass-tint-alpha-frosted: var(--u-dark-more-glass-tint-alpha-frosted);
+  }
+}
+:where([data-u-theme="dark"] :is(.u-root, [data-u-brand], [data-u-contrast])),
+[data-u-theme="dark"] {
+  --u-color-surface: var(--u-dark-color-surface);
+  --u-color-surface-raised: var(--u-dark-color-surface-raised);
+  --u-color-on-surface: var(--u-dark-color-on-surface);
+  --u-color-on-surface-muted: var(--u-dark-color-on-surface-muted);
+  --u-more-color-on-surface-muted: var(--u-dark-more-color-on-surface-muted);
+  --u-color-border: var(--u-dark-color-border);
+  --u-more-color-border: var(--u-dark-more-color-border);
+  --u-color-border-strong: var(--u-dark-color-border-strong);
+  --u-more-color-border-strong: var(--u-dark-more-color-border-strong);
+  --u-color-primary: var(--u-dark-color-primary);
+  --u-color-on-primary: var(--u-dark-color-on-primary);
+  --u-color-link: var(--u-dark-color-link);
+  --u-more-color-link: var(--u-dark-more-color-link);
+  --u-color-brand: var(--u-dark-color-brand);
+  --u-more-color-brand: var(--u-dark-more-color-brand);
+  --u-color-inverse-surface: var(--u-dark-color-inverse-surface);
+  --u-color-on-inverse-surface: var(--u-dark-color-on-inverse-surface);
+  --u-color-scrim: var(--u-dark-color-scrim);
+  --u-color-focus: #968cff;
+  --u-color-success: var(--u-dark-color-success);
+  --u-more-color-success: var(--u-dark-more-color-success);
+  --u-color-warning: var(--u-dark-color-warning);
+  --u-more-color-warning: var(--u-dark-more-color-warning);
+  --u-color-danger: var(--u-dark-color-danger);
+  --u-more-color-danger: var(--u-dark-more-color-danger);
+  --u-color-info: var(--u-dark-color-info);
+  --u-more-color-info: var(--u-dark-more-color-info);
+  --u-color-chart-1: #4087de;
+  --u-color-chart-2: #d0750a;
+  --u-color-chart-3: #ffa7d9;
+  --u-color-chart-4: #e0d653;
+  --u-color-chart-5: #c29fff;
+  --u-color-chart-other: var(--u-dark-color-chart-other);
+  --u-color-scheme: dark;
+  --u-state-hover-opacity: 0.08;
+  --u-state-pressed-opacity: 0.16;
+  --u-glass-tint-alpha-glass: var(--u-dark-glass-tint-alpha-glass);
+  --u-more-glass-tint-alpha-glass: var(--u-dark-more-glass-tint-alpha-glass);
+  --u-glass-tint-alpha-frosted: var(--u-dark-glass-tint-alpha-frosted);
+  --u-more-glass-tint-alpha-frosted: var(--u-dark-more-glass-tint-alpha-frosted);
+}
+:where([data-u-theme="light"] :is(.u-root, [data-u-brand], [data-u-contrast])),
+[data-u-theme="light"] {
+  --u-color-surface: var(--u-light-color-surface);
+  --u-color-surface-raised: var(--u-light-color-surface-raised);
+  --u-color-on-surface: var(--u-light-color-on-surface);
+  --u-color-on-surface-muted: var(--u-light-color-on-surface-muted);
+  --u-more-color-on-surface-muted: var(--u-light-more-color-on-surface-muted);
+  --u-color-border: var(--u-light-color-border);
+  --u-more-color-border: var(--u-light-more-color-border);
+  --u-color-border-strong: var(--u-light-color-border-strong);
+  --u-more-color-border-strong: var(--u-light-more-color-border-strong);
+  --u-color-primary: var(--u-light-color-primary);
+  --u-color-on-primary: var(--u-light-color-on-primary);
+  --u-color-link: var(--u-light-color-link);
+  --u-more-color-link: var(--u-light-more-color-link);
+  --u-color-brand: var(--u-light-color-brand);
+  --u-more-color-brand: var(--u-light-more-color-brand);
+  --u-color-inverse-surface: var(--u-light-color-inverse-surface);
+  --u-color-on-inverse-surface: var(--u-light-color-on-inverse-surface);
+  --u-color-scrim: var(--u-light-color-scrim);
+  --u-color-focus: #5e45cd;
+  --u-color-success: var(--u-light-color-success);
+  --u-more-color-success: var(--u-light-more-color-success);
+  --u-color-warning: var(--u-light-color-warning);
+  --u-more-color-warning: var(--u-light-more-color-warning);
+  --u-color-danger: var(--u-light-color-danger);
+  --u-more-color-danger: var(--u-light-more-color-danger);
+  --u-color-info: var(--u-light-color-info);
+  --u-more-color-info: var(--u-light-more-color-info);
+  --u-color-chart-1: #1f68bc;
+  --u-color-chart-2: #a75c00;
+  --u-color-chart-3: #740e54;
+  --u-color-chart-4: #585200;
+  --u-color-chart-5: #502684;
+  --u-color-chart-other: var(--u-light-color-chart-other);
+  --u-color-scheme: light;
+  --u-state-hover-opacity: 0.06;
+  --u-state-pressed-opacity: 0.12;
+  --u-glass-tint-alpha-glass: var(--u-light-glass-tint-alpha-glass);
+  --u-more-glass-tint-alpha-glass: var(--u-light-more-glass-tint-alpha-glass);
+  --u-glass-tint-alpha-frosted: var(--u-light-glass-tint-alpha-frosted);
+  --u-more-glass-tint-alpha-frosted: var(--u-light-more-glass-tint-alpha-frosted);
+}
+@media (prefers-contrast: more) {
+  :is(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
+    --u-color-on-surface-muted: var(--u-more-color-on-surface-muted);
+    --u-color-border: var(--u-more-color-border);
+    --u-color-border-strong: var(--u-more-color-border-strong);
+    --u-color-link: var(--u-more-color-link);
+    --u-color-brand: var(--u-more-color-brand);
+    --u-color-success: var(--u-more-color-success);
+    --u-color-warning: var(--u-more-color-warning);
+    --u-color-danger: var(--u-more-color-danger);
+    --u-color-info: var(--u-more-color-info);
+    --u-glass-tint-alpha-glass: var(--u-more-glass-tint-alpha-glass);
+    --u-glass-tint-alpha-frosted: var(--u-more-glass-tint-alpha-frosted);
+  }
+}
+[data-u-contrast="more"],
+[data-u-contrast="more"] :where(.u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
+  --u-color-on-surface-muted: var(--u-more-color-on-surface-muted);
+  --u-color-border: var(--u-more-color-border);
+  --u-color-border-strong: var(--u-more-color-border-strong);
+  --u-color-link: var(--u-more-color-link);
+  --u-color-brand: var(--u-more-color-brand);
+  --u-color-success: var(--u-more-color-success);
+  --u-color-warning: var(--u-more-color-warning);
+  --u-color-danger: var(--u-more-color-danger);
+  --u-color-info: var(--u-more-color-info);
+  --u-glass-tint-alpha-glass: var(--u-more-glass-tint-alpha-glass);
+  --u-glass-tint-alpha-frosted: var(--u-more-glass-tint-alpha-frosted);
+}
+:where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
+  --u-state-hover-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-hover-opacity) * 100%), transparent);
+  --u-state-pressed-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-pressed-opacity) * 100%), transparent);
+  --u-glass-tint: var(--u-color-surface);
 }
 }
 @font-face {
@@ -96,41 +366,6 @@
   display: none !important;
 }
 }
-@layer u.tokens {
-:where(:root, .u-root),
-[data-u-theme="dark"] {
-  --u-color-scheme: dark;
-  --u-bg: var(--u-night);
-  --u-fg: var(--u-paper);
-  --u-muted: var(--u-mist);
-  --u-link: var(--u-lake-light);
-  --u-accent: var(--u-signal-on-dark);
-  --u-line: color-mix(in srgb, var(--u-mist) 22%, transparent);
-  --u-surface: color-mix(in srgb, var(--u-ink) 68%, var(--u-night));
-  --u-hover: color-mix(in srgb, var(--u-lake-light) 8%, transparent);
-  --u-ok: var(--u-lake-light);
-  --u-warn: var(--u-signal-on-dark);
-  --u-button-bg: var(--u-lake-light);
-  --u-button-fg: var(--u-night);
-}
-
-:where([data-u-theme="light"] .u-root),
-[data-u-theme="light"] {
-  --u-color-scheme: light;
-  --u-bg: #fff;
-  --u-fg: var(--u-ink);
-  --u-muted: var(--u-slate);
-  --u-link: var(--u-lake);
-  --u-accent: var(--u-signal);
-  --u-line: var(--u-rule);
-  --u-surface: var(--u-paper);
-  --u-hover: color-mix(in srgb, var(--u-lake) 6%, transparent);
-  --u-ok: var(--u-lake);
-  --u-warn: var(--u-signal);
-  --u-button-bg: var(--u-lake);
-  --u-button-fg: #fff;
-}
-}
 @layer u.base {
 :where(.u-root, [data-u-theme]) {
   color-scheme: var(--u-color-scheme);
@@ -142,19 +377,19 @@
 
 .u-root {
   margin: 0;
-  background: var(--u-bg);
-  color: var(--u-fg);
-  font: 400 15px/1.6 var(--u-font-sans);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 400 var(--u-font-size-body)/1.6 var(--u-font-sans);
 }
 
 .u-root a {
-  color: var(--u-link);
+  color: var(--u-color-link);
   text-underline-offset: 4px;
 }
 
 .u-root :focus-visible {
-  outline: 2px solid var(--u-accent);
-  outline-offset: 4px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
 }
 
 .u-root pre {
@@ -212,7 +447,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 @media (any-hover: hover) {
   .u-root a:hover {
-    color: var(--u-fg);
+    color: var(--u-color-on-surface);
   }
 }
 }
@@ -309,8 +544,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   padding: var(--u-space-3) 18px;
   border: 1px solid transparent;
   border-radius: var(--u-radius-md);
-  background: var(--u-button-bg);
-  color: var(--u-button-fg);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
   font: 600 13px/1.5 var(--u-font-sans);
   text-decoration: none;
   cursor: pointer;
@@ -318,25 +553,25 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-root a.u-button {
-  color: var(--u-button-fg);
+  color: var(--u-color-on-primary);
 }
 
 .u-root a.u-button--quiet {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-button--quiet {
   background: transparent;
-  border-color: var(--u-line);
-  color: var(--u-muted);
+  border-color: var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-button:disabled,
 .u-button[aria-disabled="true"] {
   cursor: not-allowed;
-  background: var(--u-surface);
-  color: var(--u-muted);
-  border-color: var(--u-line);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface-muted);
+  border-color: var(--u-color-border);
 }
 
 .u-icon-button {
@@ -350,9 +585,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-button--danger {
-  background: var(--u-bg);
-  border-color: var(--u-accent);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  border-color: var(--u-color-danger);
+  color: var(--u-color-on-surface);
 }
 
 .u-button[aria-busy="true"] {
@@ -361,51 +596,51 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 @media (any-hover: hover) {
   .u-root a.u-button--quiet:hover {
-    color: var(--u-fg);
+    color: var(--u-color-on-surface);
   }
   .u-button:hover {
-    background: var(--u-fg);
-    color: var(--u-bg);
+    background: var(--u-color-on-surface);
+    color: var(--u-color-surface);
   }
   .u-button--quiet:hover {
     background: transparent;
-    color: var(--u-fg);
-    border-color: var(--u-muted);
+    color: var(--u-color-on-surface);
+    border-color: var(--u-color-on-surface-muted);
   }
   .u-icon-button:hover {
-    background: var(--u-hover);
+    background: var(--u-state-hover-layer);
   }
   .u-button--danger:hover {
-    background: var(--u-hover);
-    color: var(--u-fg);
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
   }
   .u-button:disabled:hover,
   .u-button[aria-disabled="true"]:hover {
-    background: var(--u-surface);
-    color: var(--u-muted);
-    border-color: var(--u-line);
+    background: var(--u-color-surface-raised);
+    color: var(--u-color-on-surface-muted);
+    border-color: var(--u-color-border);
   }
 }
 
 .u-button:active:not(:disabled, [aria-disabled="true"]) {
-  background: var(--u-fg);
-  color: var(--u-bg);
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
   transform: scale(0.97);
 }
 
 .u-root a.u-button:active:not([aria-disabled="true"]) {
-  color: var(--u-bg);
+  color: var(--u-color-surface);
 }
 
 .u-button--quiet:active:not(:disabled, [aria-disabled="true"]),
 .u-icon-button:active:not(:disabled),
 .u-button--danger:active:not(:disabled, [aria-disabled="true"]) {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
 }
 
 .u-root a.u-button--quiet:active:not([aria-disabled="true"]) {
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -416,9 +651,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-callout {
   position: relative;
   padding: 18px 20px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   overflow-wrap: anywhere;
   overflow: hidden;
 }
@@ -434,15 +669,15 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   left: 0;
   bottom: 0;
   width: 2px;
-  background: var(--u-ok);
+  background: var(--u-color-info);
 }
 
 .u-callout--danger {
-  color: var(--u-warn);
+  color: var(--u-color-danger);
 }
 
 .u-callout--danger::before {
-  background: var(--u-warn);
+  background: var(--u-color-danger);
 }
 .u-check {
   display: grid;
@@ -450,7 +685,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   gap: var(--u-space-3) var(--u-space-4);
   align-items: start;
   padding: var(--u-space-4) 0;
-  border-top: 1px solid var(--u-line);
+  border-top: 1px solid var(--u-color-border);
 }
 
 .u-check:first-child {
@@ -461,19 +696,19 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   width: 16px;
   height: 16px;
   margin-top: 3px;
-  border: 1.5px solid var(--u-muted);
+  border: 1.5px solid var(--u-color-on-surface-muted);
   border-radius: 50%;
 }
 
 .u-check[data-u-state="done"] .u-check__status {
-  border-color: var(--u-ok);
-  background: var(--u-ok);
-  box-shadow: inset 0 0 0 3px var(--u-surface);
+  border-color: var(--u-color-success);
+  background: var(--u-color-success);
+  box-shadow: inset 0 0 0 3px var(--u-color-surface-raised);
 }
 
 .u-check[data-u-state="progress"] .u-check__status {
-  border-color: var(--u-warn);
-  background: linear-gradient(90deg, var(--u-warn) 50%, transparent 50%);
+  border-color: var(--u-color-warning);
+  background: linear-gradient(90deg, var(--u-color-warning) 50%, transparent 50%);
 }
 
 .u-check__title {
@@ -482,7 +717,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 .u-check__detail {
   display: block;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-size: 13px;
 }
 .u-choice-group {
@@ -490,7 +725,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   flex-wrap: wrap;
   gap: var(--u-space-4);
   padding: var(--u-space-4);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   margin-bottom: var(--u-space-4);
 }
@@ -505,7 +740,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 .u-choice input,
 .u-choice-group input {
-  accent-color: var(--u-link);
+  accent-color: var(--u-color-link);
   width: 18px;
   height: 18px;
 }
@@ -515,15 +750,15 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   max-height: calc(100dvh - 48px);
   overflow: auto;
   padding: var(--u-space-6);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  color: var(--u-fg);
-  background: var(--u-bg);
+  color: var(--u-color-on-surface);
+  background: var(--u-color-surface);
   font-family: var(--u-font-sans);
 }
 
 .u-dialog::backdrop {
-  background: color-mix(in srgb, var(--u-night) 75%, transparent);
+  background: color-mix(in srgb, var(--u-color-scrim) 75%, transparent);
 }
 
 .u-dialog .u-actions {
@@ -535,16 +770,16 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   height: var(--u-dot-size);
   margin-left: var(--u-dot-gap);
   border-radius: 50%;
-  background: var(--u-accent);
+  background: var(--u-color-brand);
   vertical-align: baseline;
 }
 .u-empty {
   padding: var(--u-space-5);
   text-align: center;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  background: var(--u-surface);
-  color: var(--u-muted);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-empty p {
@@ -553,7 +788,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 .u-empty .u-heading,
 .u-empty .u-section-heading {
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   margin: 0;
   font-size: 19px;
 }
@@ -565,7 +800,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-facts dt {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font-size: 12px;
   padding-top: 3px;
 }
@@ -605,7 +840,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   display: block;
   min-width: 0;
   margin-bottom: 18px;
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
   font-weight: 600;
 }
 
@@ -621,18 +856,18 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   min-height: 48px;
   margin-top: var(--u-space-2);
   padding: 11px var(--u-space-3);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: var(--u-bg);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
   font: inherit;
-  font-size: 16px;
+  font-size: var(--u-font-size-lede);
   font-weight: 400;
   line-height: 1.5;
 }
 
 .u-field input::placeholder {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-field .u-hint {
@@ -643,42 +878,42 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-field input[type="file"]::file-selector-button {
   margin-right: var(--u-space-3);
   padding: 6px 10px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
-  background: var(--u-surface);
-  color: var(--u-fg);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
   font: inherit;
   cursor: pointer;
 }
 
 .u-field [aria-invalid="true"] {
-  border-color: var(--u-accent);
+  border-color: var(--u-color-danger);
 }
 
 .u-field__error {
   display: block;
   margin-top: var(--u-space-2);
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
   font-size: 13px;
 }
 
 .u-field input:read-only {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-field :is(input, select, textarea):disabled {
   cursor: not-allowed;
-  color: var(--u-muted);
-  background: var(--u-surface);
+  color: var(--u-color-on-surface-muted);
+  background: var(--u-color-surface-raised);
   opacity: 1;
 }
 
 .u-field textarea:read-only {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-field [aria-invalid="true"] {
-  border-color: var(--u-accent);
+  border-color: var(--u-color-danger);
 }
 .u-nav {
   font-size: 14px;
@@ -697,10 +932,10 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   min-height: 44px;
   padding: 6px 10px;
   border: 0;
-  border-left: 2px solid var(--u-line);
+  border-left: 2px solid var(--u-color-border);
   border-radius: 0;
   background: transparent;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font: inherit;
   text-align: left;
   text-decoration: none;
@@ -708,29 +943,29 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-nav :is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-left-color: var(--u-accent);
-  background: var(--u-hover);
-  color: var(--u-fg);
+  border-left-color: var(--u-color-brand);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
   font-weight: 600;
 }
 
 @media (any-hover: hover) {
   .u-nav :is(a, button):hover {
-    background: var(--u-hover);
-    color: var(--u-fg);
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
   }
 }
 
 .u-nav :is(a, button):active {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  color: var(--u-color-on-surface);
 }
 .u-panel {
   min-width: 0;
   padding: 20px;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 .u-panel > :last-child {
@@ -742,7 +977,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-panel--accent {
-  border-top: 2px solid var(--u-accent);
+  border-top: 2px solid var(--u-color-brand);
 }
 
 @media (max-width: 700px) {
@@ -755,7 +990,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   --u-progress: 1;
   height: 6px;
   border-radius: 999px;
-  background: var(--u-line);
+  background: var(--u-color-border);
   overflow: hidden;
 }
 
@@ -764,7 +999,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   width: 100%;
   height: 100%;
   border-radius: inherit;
-  background: var(--u-ok);
+  background: var(--u-color-primary);
   transform: translateX(calc((1 - var(--u-progress)) * -100%));
   transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -787,23 +1022,23 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   border: 0;
   border-radius: 999px;
   overflow: hidden;
-  background: var(--u-line);
-  accent-color: var(--u-ok);
+  background: var(--u-color-border);
+  accent-color: var(--u-color-primary);
 }
 
 .u-meter::-webkit-progress-bar {
   border-radius: inherit;
-  background: var(--u-line);
+  background: var(--u-color-border);
 }
 
 .u-meter::-webkit-progress-value {
   border-radius: inherit;
-  background: var(--u-ok);
+  background: var(--u-color-primary);
 }
 
 .u-meter::-moz-progress-bar {
   border-radius: inherit;
-  background: var(--u-ok);
+  background: var(--u-color-primary);
 }
 .u-select {
   position: relative;
@@ -837,8 +1072,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   top: 50%;
   width: 7px;
   height: 7px;
-  border-right: 1.5px solid var(--u-muted);
-  border-bottom: 1.5px solid var(--u-muted);
+  border-right: 1.5px solid var(--u-color-on-surface-muted);
+  border-bottom: 1.5px solid var(--u-color-on-surface-muted);
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
@@ -852,9 +1087,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     display: none;
   }
   .u-field .u-select select::picker(select) {
-    color: var(--u-fg);
-    background: var(--u-bg);
-    border: 1px solid var(--u-line);
+    color: var(--u-color-on-surface);
+    background: var(--u-color-surface);
+    border: 1px solid var(--u-color-border);
     border-radius: var(--u-radius-md);
     padding: var(--u-space-1);
     font: 400 14px/1.5 var(--u-font-sans);
@@ -864,13 +1099,13 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     border-radius: var(--u-radius-sm);
   }
   .u-field .u-select select option:is(:focus, :active, :checked) {
-    background: var(--u-hover);
-    color: var(--u-fg);
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
   }
   @media (any-hover: hover) {
     .u-field .u-select select option:hover {
-      background: var(--u-hover);
-      color: var(--u-fg);
+      background: var(--u-state-hover-layer);
+      color: var(--u-color-on-surface);
     }
   }
 }
@@ -884,7 +1119,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   top: var(--u-space-3);
   z-index: 100;
   padding: var(--u-space-3);
-  background: var(--u-bg);
+  background: var(--u-color-surface);
 }
 .u-table {
   overflow-x: auto;
@@ -893,8 +1128,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-table:focus-visible {
-  outline: 2px solid var(--u-accent);
-  outline-offset: 4px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
 }
 
 .u-table table {
@@ -907,12 +1142,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-table td {
   text-align: left;
   padding: var(--u-space-2) var(--u-space-3);
-  border-bottom: 1px solid var(--u-line);
+  border-bottom: 1px solid var(--u-color-border);
   vertical-align: top;
 }
 
 .u-table th {
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   font: 500 10px/1.5 var(--u-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -936,7 +1171,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   text-transform: none;
   letter-spacing: normal;
   font: 600 13px/1.5 var(--u-font-sans);
-  color: var(--u-fg);
+  color: var(--u-color-on-surface);
 }
 
 .u-table details {
@@ -974,29 +1209,85 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-tag {
   display: inline-block;
   padding: var(--u-space-1) var(--u-space-2);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
   font: 500 10px/1.5 var(--u-font-mono);
   letter-spacing: 0.03em;
   text-transform: uppercase;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
   white-space: nowrap;
 }
 
 .u-tag--ok {
-  color: var(--u-ok);
+  color: var(--u-color-success);
 }
 
 .u-tag--warn {
-  color: var(--u-warn);
+  color: var(--u-color-warning);
+}
+.u-status {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  vertical-align: -0.3em;
+  border-radius: 2px;
+  background: var(--u-color-info);
+  color: var(--u-color-surface);
+  font: 700 0.8em/1 var(--u-font-sans);
+}
+
+.u-status::before {
+  content: "i";
+}
+
+.u-status[data-u-status="success"] {
+  border-radius: 50%;
+  background: var(--u-color-success);
+}
+
+.u-status[data-u-status="success"]::before {
+  content: "\2713";
+}
+
+.u-status[data-u-status="warning"] {
+  padding-block-start: 0.35em;
+  border-radius: 0;
+  background: var(--u-color-warning);
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.u-status[data-u-status="warning"]::before {
+  content: "!";
+}
+
+.u-status[data-u-status="danger"] {
+  border-radius: 0;
+  background: var(--u-color-danger);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+.u-status[data-u-status="danger"]::before {
+  content: "\00d7";
+}
+
+@media (forced-colors: active) {
+  .u-status,
+  .u-status[data-u-status] {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+    clip-path: none;
+  }
 }
 .u-eyebrow {
   display: block;
   margin: 0 0 var(--u-space-3);
-  font: 500 11px/1.5 var(--u-font-mono);
+  font: 500 var(--u-font-size-label)/1.5 var(--u-font-mono);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--u-muted);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-title {
@@ -1009,7 +1300,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-heading {
-  font-size: 17px;
+  font-size: var(--u-font-size-heading);
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: -0.015em;
@@ -1019,13 +1310,13 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-lede {
   margin: 0;
   max-width: 560px;
-  font-size: 16px;
-  color: var(--u-muted);
+  font-size: var(--u-font-size-lede);
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-meta {
-  color: var(--u-muted);
-  font-size: 13px;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
 }
 
 .u-code {
@@ -1034,8 +1325,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-hint {
-  color: var(--u-muted);
-  font-size: 13px;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
   font-weight: 400;
 }
 
@@ -1048,7 +1339,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 .u-section-heading {
   margin: 0 0 var(--u-space-3);
-  font-size: 19px;
+  font-size: var(--u-font-size-section);
   letter-spacing: -0.02em;
 }
 }

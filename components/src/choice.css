@@ -3,7 +3,7 @@
   flex-wrap: wrap;
   gap: var(--u-space-4);
   padding: var(--u-space-4);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   margin-bottom: var(--u-space-4);
 }
@@ -18,7 +18,7 @@
 
 .u-choice input,
 .u-choice-group input {
-  accent-color: var(--u-link);
+  accent-color: var(--u-color-link);
   width: 18px;
   height: 18px;
 }

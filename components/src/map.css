@@ -66,10 +66,10 @@
   min-height: 0;
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
   overflow: hidden;
-  background: var(--u-hover);
+  background: var(--u-state-hover-layer);
 }
 
 .u-map__canvas {
@@ -81,13 +81,13 @@
 }
 
 .u-map__canvas a rect {
-  fill: var(--u-bg);
-  stroke: var(--u-link);
+  fill: var(--u-color-surface);
+  stroke: var(--u-color-link);
   stroke-width: 2;
 }
 
 .u-map__canvas a text {
-  fill: var(--u-fg);
+  fill: var(--u-color-on-surface);
   font: 600 14px var(--u-font-sans);
 }
 
@@ -96,8 +96,8 @@
 }
 
 .u-map__selection {
-  border-top: 1px solid var(--u-line);
-  background: var(--u-bg);
+  border-top: 1px solid var(--u-color-border);
+  background: var(--u-color-surface);
   padding: var(--u-space-5);
   box-sizing: border-box;
   height: auto;
@@ -126,9 +126,9 @@
     margin-bottom: var(--u-space-4);
   }
   .u-map__views [aria-pressed="true"] {
-    background: var(--u-hover);
-    color: var(--u-fg);
-    border-color: var(--u-link);
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+    border-color: var(--u-color-link);
   }
   .u-map__layout[data-u-view="list"] .u-map__surface,
   .u-map__layout[data-u-view="map"] .u-map__results {
@@ -144,17 +144,17 @@
 }
 
 .u-map__canvas a[aria-current="true"] rect {
-  fill: var(--u-fg);
-  stroke: var(--u-fg);
+  fill: var(--u-color-on-surface);
+  stroke: var(--u-color-on-surface);
 }
 
 .u-map__canvas a[aria-current="true"] text {
-  fill: var(--u-bg);
+  fill: var(--u-color-surface);
 }
 
 .u-map__selection {
   margin-block: var(--u-space-4);
-  border: 1px solid var(--u-line);
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
 }
 
@@ -176,7 +176,7 @@
   top: var(--u-space-2);
   right: var(--u-space-2);
   z-index: 1;
-  background: var(--u-bg);
+  background: var(--u-color-surface);
 }
 
 .u-map__sheet > [data-u-selection-empty] {
@@ -218,13 +218,13 @@
     content: "";
     display: block;
     height: 240px;
-    background: color-mix(in srgb, var(--u-night) 55%, transparent);
+    background: color-mix(in srgb, var(--u-color-scrim) 55%, transparent);
     scroll-snap-align: start;
   }
   .u-map__sheet {
     min-height: 100%;
     border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
-    background: var(--u-bg);
+    background: var(--u-color-surface);
     scroll-snap-align: start;
   }
   /* The grab handle: a visible signifier that the sheet can be dragged down to dismiss it. */
@@ -235,7 +235,7 @@
     height: 5px;
     margin: var(--u-space-2) auto;
     border-radius: 999px;
-    background: var(--u-muted);
+    background: var(--u-color-on-surface-muted);
   }
   .u-map__sheet > [data-u-selection-empty] {
     padding: var(--u-space-5);
@@ -272,7 +272,7 @@
     right: auto;
     display: grid;
     margin: var(--u-space-3) var(--u-space-3) calc(-44px - var(--u-space-3)) auto;
-    box-shadow: 0 0 0 1px var(--u-line);
+    box-shadow: 0 0 0 1px var(--u-color-border);
   }
 }
 
@@ -281,18 +281,18 @@
     stroke-width: 5;
   }
   .u-map__dismiss:hover {
-    background: var(--u-surface);
+    background: var(--u-color-surface-raised);
   }
 }
 
 /* Pressed */
 .u-map__canvas a:active rect {
   stroke-width: 5;
-  fill: var(--u-hover);
+  fill: var(--u-state-hover-layer);
 }
 
 .u-map__dismiss:active {
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
 }
 
 /* Compact property rows: keep photo and metadata aligned instead of stretching grid tracks. */
@@ -329,7 +329,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: var(--u-hover);
+  background: var(--u-state-hover-layer);
 }
 
 .u-map__canvas[data-u-obscured="true"] {
@@ -345,9 +345,9 @@
 }
 
 .u-map__views [aria-pressed="true"] {
-  background: var(--u-hover);
-  border-color: var(--u-link);
-  color: var(--u-fg);
+  background: var(--u-state-hover-layer);
+  border-color: var(--u-color-link);
+  color: var(--u-color-on-surface);
 }
 
 .u-map__layout[data-u-view="gallery"] {
