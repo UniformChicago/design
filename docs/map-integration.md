@@ -86,7 +86,7 @@ The attribution control is the kit's own. It is built with `createElement` and `
 
 - The default provider shows OpenFreeMap, OpenMapTiles and OpenStreetMap.
 - `provider.attribution`, a list of `{ text, href? }` entries, is an explicit override and always wins.
-- Without it, the control shows the credits the loaded style declares in `sources[*].attribution` (and the loaded TileJSON's attribution), without duplicates, and updates when the style or its sources change. Those values are HTML strings, so the kit reads them with a small tokenizer instead of an HTML parser: text is kept, `<a href="http(s)://...">` becomes a link, every other tag is dropped, `<script>` and `<style>` content is dropped, and an unclosed tag ends the input. Links with any other scheme render as plain text. If the style declares nothing, the control stays hidden, so check that your provider's terms are met by what the style declares or pass `provider.attribution`.
+- Without it, the control shows the credits the loaded style declares in `sources[*].attribution` (and the loaded TileJSON's attribution), without duplicates, and updates when the style or its sources change. Those values are HTML strings, so the kit reads them with a small tokenizer instead of an HTML parser: text is kept, `<a href="http(s)://...">` becomes a link, every other tag is dropped, `<script>` and `<style>` content is dropped, and an unclosed tag ends the input. Links with any other scheme render as plain text. If the style declares nothing, there is nothing true to show: the control stays empty and the kit logs a console warning once the map loads, naming `provider.attribution`. Pass the credits your provider's terms require.
 
 The Leaflet renderer takes `attribution` as a string or the same list.
 

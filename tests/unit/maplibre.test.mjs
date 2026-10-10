@@ -118,7 +118,9 @@ function harness() {
       }
     },
   };
+  const warnings = [];
   const scope = {
+    console: { warn: (message) => warnings.push(message) },
     AbortController,
     setTimeout,
     clearTimeout,
@@ -152,6 +154,7 @@ function harness() {
     markers,
     themeRoot,
     observers,
+    warnings,
   };
 }
 const records = [
@@ -373,6 +376,9 @@ test("without explicit attribution the control follows the style's sources and u
     const element = h.maps[0].controls[0].element;
     const inner = element.children[0];
     assert.equal(element.hidden, true, "nothing to show until the style declares credits");
+    h.maps[0].fire("load");
+    assert.equal(h.warnings.length, 1, "a style without credits is reported, never dropped silently");
+    assert.match(h.warnings[0], /provider\.attribution/);
     h.maps[0].styleSpec = {
       sources: {
         a: { attribution: '<a href="https://www.openstreetmap.org/copyright">&copy; OpenStreetMap</a>' },

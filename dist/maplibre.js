@@ -110,6 +110,13 @@
           map.on("styledata", update);
           map.on("sourcedata", update);
           update();
+          // Never drop a provider's credit silently: say how to supply it.
+          map.on("load", () => {
+            if (!styleCredits(map).length)
+              globalThis.console?.warn(
+                "Uniform map: the style declares no attribution. Pass provider.attribution with the credits its terms require.",
+              );
+          });
         }
         return element;
       },
