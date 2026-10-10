@@ -14,7 +14,7 @@
   "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
   "limitations": ["Fixture values for tax and insurance are examples, not quotes."],
   "verification": ["npm run test:a11y"],
-  "introduced": "0.1.12-local",
+  "introduced": "1.0.0",
   "module": "widgets",
   "css": ["calculator.css"],
   "blocks": ["u-calculator"]

@@ -187,7 +187,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "app",
       "css": [
         "activity.css",
@@ -241,7 +241,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "button.css"
@@ -284,7 +284,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "widgets",
       "css": [
         "bar-chart.css",
@@ -343,7 +343,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "widgets",
       "css": [
         "context-menu.css"
@@ -393,7 +393,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "dialog.css"
@@ -440,7 +440,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "empty.css"
@@ -484,7 +484,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "facts.css"
@@ -526,7 +526,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "callout.css"
@@ -574,7 +574,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "field.css",
@@ -624,7 +624,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [],
       "markup": "<div class=\"u-field\"><label for=\"example-file\">Sample PDF</label><input id=\"example-file\" type=\"file\" accept=\"application/pdf,.pdf\" data-u-file aria-describedby=\"example-file-status\"><span id=\"example-file-status\" role=\"status\" class=\"u-hint\">No file selected.</span></div>\n",
@@ -662,7 +662,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "app",
       "css": [
         "identity.css"
@@ -706,7 +706,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "nav.css",
@@ -750,7 +750,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "panel.css"
@@ -796,7 +796,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "progress.css",
@@ -847,7 +847,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "site",
       "css": [
         "property.css",
@@ -900,7 +900,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "select.css"
@@ -946,7 +946,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "widgets",
       "css": [
         "slider.css"
@@ -988,7 +988,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "tag.css"
@@ -1035,7 +1035,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [
         "table.css"
@@ -1082,7 +1082,7 @@
         "npm run test:contracts",
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "widgets",
       "css": [
         "viewer.css"
@@ -1131,7 +1131,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "app",
       "css": [
         "app.css",
@@ -1202,7 +1202,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "widgets",
       "css": [
         "calculator.css"
@@ -1285,7 +1285,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "core",
       "css": [],
       "markup": "<div class=\"u-page-header\">\n  <div>\n    <span class=\"u-tag\">Preview · state fixtures</span>\n    <h1 class=\"u-page-title\">Small details, complete states<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n    <p class=\"u-lede\">Reference implementations for forms, feedback, collections and review.</p>\n  </div>\n</div>\n<div class=\"u-stack\">\n  <section class=\"u-panel\">\n    <h2 class=\"u-section-heading\">Actions</h2>\n    <div class=\"u-actions\">\n      <button type=\"button\" class=\"u-button\">Primary action</button\n      ><button type=\"button\" class=\"u-button u-button--quiet\">Secondary action</button\n      ><button type=\"button\" class=\"u-button u-button--danger\" data-u-dialog-open=\"confirm-example\">\n        Remove sample</button\n      ><button type=\"button\" class=\"u-button\" disabled>Unavailable</button\n      ><button type=\"button\" class=\"u-button\" disabled aria-busy=\"true\">Saving…</button>\n    </div>\n    <p class=\"u-hint\">\n      Disabled controls need a nearby explanation. “Saving” is a static busy-state example.\n    </p>\n  </section>\n  <section class=\"u-panel\">\n    <h2 class=\"u-section-heading\">Fields &amp; selection</h2>\n    <div class=\"u-form-grid\">\n      <div class=\"u-field\">\n        <label for=\"state-name\">Record title</label\n        ><input id=\"state-name\" placeholder=\"Enter a title\" aria-describedby=\"state-help\" /><span\n          id=\"state-help\"\n          class=\"u-hint\"\n          >Use a short, descriptive title.</span\n        >\n      </div>\n      <div class=\"u-field\">\n        <label for=\"state-invalid\">Required category</label\n        ><input id=\"state-invalid\" required aria-invalid=\"true\" aria-describedby=\"state-error\" /><span\n          class=\"u-field__error\"\n          id=\"state-error\"\n          >Choose a category before continuing.</span\n        >\n      </div>\n      <div class=\"u-field\">\n        <label for=\"state-readonly\">Reference (read only)</label\n        ><input id=\"state-readonly\" value=\"Sample reference\" readonly />\n      </div>\n      <div class=\"u-field\">\n        <label for=\"state-disabled\">Assignment (unavailable)</label\n        ><input\n          id=\"state-disabled\"\n          disabled\n          value=\"Not available in this example\"\n          aria-describedby=\"state-disabled-help\"\n        /><span id=\"state-disabled-help\" class=\"u-hint\">Choose a firm before assigning this record.</span>\n      </div>\n      <div class=\"u-field\">\n        <label for=\"state-select\">Record status</label\n        ><span class=\"u-select\"\n          ><select id=\"state-select\">\n            <option>Draft</option>\n            <option>In review</option>\n            <option>Complete</option>\n          </select></span\n        >\n      </div>\n      <div class=\"u-field\">\n        <label for=\"state-date\">Personal check-in</label\n        ><input id=\"state-date\" type=\"date\" aria-describedby=\"date-help\" /><span id=\"date-help\" class=\"u-hint\"\n          >A personal reminder, not an official deadline.</span\n        >\n      </div>\n    </div>\n    <fieldset class=\"u-choice-group\">\n      <legend>Preferred view</legend>\n      <label><input type=\"radio\" name=\"view\" checked /> Comfortable</label\n      ><label><input type=\"radio\" name=\"view\" /> Compact</label>\n    </fieldset>\n    <label class=\"u-choice\"><input type=\"checkbox\" /> Include archived records</label>\n  </section>\n  <section class=\"u-panel\">\n    <h2 class=\"u-section-heading\">Local document selection</h2>\n    <div class=\"u-field\">\n      <label for=\"sample-file\">Choose a sample PDF</label\n      ><input\n        id=\"sample-file\"\n        type=\"file\"\n        accept=\"application/pdf,.pdf\"\n        data-u-file\n        aria-describedby=\"file-help file-status\"\n      /><span class=\"u-hint\" id=\"file-help\"\n        >PDF only, up to 5 MiB. This example inspects metadata locally; it never uploads the file.</span\n      ><span id=\"file-status\" class=\"u-hint\" role=\"status\">No file selected.</span>\n    </div>\n  </section>\n  <div class=\"u-columns\">\n    <section class=\"u-panel\">\n      <h2 class=\"u-section-heading\">Collection states</h2>\n      <div class=\"u-empty\">\n        <h3 class=\"u-section-heading\">Nothing here yet</h3>\n        <p>Add the first record when you are ready.</p>\n      </div>\n      <p class=\"u-hint\" role=\"status\" aria-busy=\"true\">Loading records…</p>\n      <div class=\"u-callout u-callout--danger\">\n        <strong>Records could not be loaded</strong>\n        <p>Your existing records have not changed. Retry when your connection returns.</p>\n      </div>\n    </section>\n    <section class=\"u-panel\">\n      <h2 class=\"u-section-heading\">Status &amp; provenance</h2>\n      <div class=\"u-actions\">\n        <span class=\"u-tag\">Draft</span><span class=\"u-tag u-tag--warn\">Needs review</span\n        ><span class=\"u-tag u-tag--ok\">Complete</span>\n      </div>\n      <dl class=\"u-facts u-facts--stacked\">\n        <dt>Source</dt>\n        <dd>User-provided sample</dd>\n        <dt>Verification</dt>\n        <dd>Not independently verified</dd>\n        <dt>Last checked</dt>\n        <dd>Not checked</dd>\n      </dl>\n      <p class=\"u-hint\">Use text labels as well as color. Unknown values are not zero.</p>\n    </section>\n  </div>\n  <section class=\"u-panel\">\n    <h2 class=\"u-section-heading\">Review summary</h2>\n    <dl class=\"u-facts\">\n      <dt>Record</dt>\n      <dd>Sample document</dd>\n      <dt>Requested change</dt>\n      <dd>Confirm its category</dd>\n      <dt>Outcome</dt>\n      <dd>Pending review</dd>\n    </dl>\n    <p class=\"u-hint\" id=\"dialog-result\" role=\"status\">No action taken.</p>\n  </section>\n</div>\n<dialog\n  class=\"u-dialog\"\n  id=\"confirm-example\"\n  aria-labelledby=\"dialog-heading\"\n  aria-describedby=\"dialog-description\"\n>\n  <h2 class=\"u-section-heading\" id=\"dialog-heading\">Remove this sample?</h2>\n  <p id=\"dialog-description\">This is a local confirmation example. No record will be deleted.</p>\n  <div class=\"u-actions\">\n    <button class=\"u-button u-button--quiet\" type=\"button\" data-u-dialog-close autofocus>Keep sample</button\n    ><button class=\"u-button u-button--danger\" type=\"button\" data-u-dialog-close=\"confirmed\">\n      Confirm example\n    </button>\n  </div>\n</dialog>\n",
@@ -1394,7 +1394,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "integration": {
         "styles": [
           "design.css",
@@ -1545,7 +1545,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "map",
       "css": [],
       "markup": "<div class=\"u-map__surface\" aria-busy=\"false\" data-u-state=\"ready\">\n  <div\n    class=\"u-map__canvas u-geo-map\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Property location map\"\n    data-lat=\"41.94\"\n    data-lng=\"-87.67\"\n  ></div>\n</div>\n",
@@ -1596,7 +1596,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "app",
       "css": [
         "step-list.css",
@@ -1675,7 +1675,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "app",
       "css": [
         "toolbar.css"
@@ -1755,7 +1755,7 @@
       "verification": [
         "npm run test:a11y"
       ],
-      "introduced": "0.1.12-local",
+      "introduced": "1.0.0",
       "module": "app",
       "css": [
         "stats.css"

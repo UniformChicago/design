@@ -18,7 +18,7 @@
     "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
   ],
   "verification": ["npm run test:a11y"],
-  "introduced": "0.1.12-local",
+  "introduced": "1.0.0",
   "module": "app",
   "css": ["step-list.css", "form.css"],
   "blocks": ["u-form-footer", "u-form-grid", "u-step-list"]

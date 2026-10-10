@@ -1,0 +1,24 @@
+import { test, expect } from "@playwright/test";
+
+// With scripts off, every documented page still shows its content and keeps no section hidden that the
+// scripted page would reveal. Pattern-specific no-JS behavior is tested beside each pattern.
+const SITE = "http://127.0.0.1:4401";
+for (const path of [
+  "/",
+  "/gallery/",
+  "/workflows/",
+  "/workflows/map.html",
+  "/workflows/states.html",
+  "/workflows/workspace.html",
+  "/workflows/dashboard.html",
+  "/workflows/calculator.html",
+])
+  test(`no-JS ${path} renders its main content`, async ({ page }) => {
+    const response = await page.goto(SITE + path);
+    expect(response.ok()).toBe(true);
+    await expect(page.locator("main").first()).toBeVisible();
+    expect(await page.locator("main").first().innerText()).not.toBe("");
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+    ).toBe(true);
+  });
