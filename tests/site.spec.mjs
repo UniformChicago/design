@@ -4,7 +4,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, readdirSync } from "node:fs";
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
-const tokens = JSON.parse(readFileSync(new URL("../tokens/tokens.json", import.meta.url), "utf8"));
+const registry = JSON.parse(readFileSync(new URL("../tokens/registry.json", import.meta.url), "utf8"));
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const axe = async (page) =>
@@ -134,7 +134,9 @@ test("copy buttons appear with JavaScript and copy the code", async ({ page, con
 test("docs show the current version and every color token", async ({ page }) => {
   await page.goto(SITE + "/");
   await expect(page.locator("#install pre code").first()).toContainText(`design#v${version}`);
-  expect(await page.locator("#color .s-card").count()).toBe(Object.keys(tokens.color).length);
+  expect(await page.locator("#color .s-card").count()).toBe(
+    Object.values(registry.roles).filter((role) => role.category === "color" && role.type === "color").length,
+  );
 });
 
 test("menus retain native scrolling with hidden scrollbars", async ({ page }) => {
