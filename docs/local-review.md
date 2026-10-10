@@ -27,7 +27,7 @@ Checked by `npm run build && npm run check` and `npm run test:a11y`:
 
 Not verified:
 
-- Screen-reader and other assistive-technology behavior. Every catalog component lists this as pending.
+- Screen-reader and other assistive-technology behavior: no component has a recorded pass yet.
 - Browser-native WebMCP interoperability and autonomous-agent usability evaluation.
 - Live-provider map rendering, which needs a separate human review. Browser tests intercept style requests, so they do not depend on public tile availability.
 - Consumer upgrades and migration sign-off.

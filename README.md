@@ -162,7 +162,7 @@ The canvas uses viewport dimensions. Animation pauses for reduced-motion prefere
 
 Current CI checks formatting, exact agreement between sources and committed `dist/`, AA text contrast for explicitly listed token pairs, brand SVG colors, the brand-asset allowlist, a limited credential-pattern scan, and GitHub Actions workflow security linting. Playwright runs automated axe checks (rule sets for WCAG 2.0 to 2.2 A and AA, plus axe best practices), keyboard focus, horizontal-scroll and broken-link checks on the gallery and the docs site, at desktop and mobile sizes.
 
-That is the whole of what is verified. Automated checks find only a subset of accessibility problems. No screen-reader pass has been recorded, and every catalog component lists assistive-technology verification as pending. The checks also do not cover every rendered component state or browser. Test actual pages in both themes, including focus, errors, zoom, and reduced motion, and with the assistive technology your users rely on. Verify CSP compatibility against the consuming application's policy.
+That is the whole of what is verified. Automated checks find only a subset of accessibility problems. No component has a recorded screen-reader pass yet. The checks also do not cover every rendered component state or browser. Test actual pages in both themes, including focus, errors, zoom, and reduced motion, and with the assistive technology your users rely on. Verify CSP compatibility against the consuming application's policy.
 
 ## Contribute
 
@@ -226,4 +226,4 @@ Generated `dist/catalog.json`, `dist/AGENTS.md` and `dist/patterns/` ship with t
 
 `patterns/` holds canonical body fragments and a shared review shell. Build regenerates `workflows/*.html`; edit the sources, not those generated files. `node build/site.mjs` produces `_site/agent/` and `_site/workflows/` for local review. The documentation build registers read-only WebMCP tools on `/agent/` when supported; local files and CLI remain available without that API.
 
-Patterns are **preview**: assistive-technology review is pending, and build, contract and automated axe checks are not a substitute for it. Asset gzip budgets run in `npm run check`; browser projects cover Chromium desktop/mobile and new patterns in Firefox/WebKit when run on a supported host.
+Patterns are **preview**: no screen-reader review has been recorded, and build, contract and automated axe checks are not a substitute for it. Asset gzip budgets run in `npm run check`; every browser spec runs on Chromium (desktop and Android), WebKit (desktop and iPhone) and Firefox.
