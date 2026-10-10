@@ -4,5 +4,16 @@
   "purpose": "Headings, lede, eyebrow, meta, hint and code styles.",
   "layer": "blocks",
   "module": "core",
-  "css": ["type.css"]
+  "css": ["type.css"],
+  "blocks": [
+    "u-code",
+    "u-eyebrow",
+    "u-heading",
+    "u-hint",
+    "u-lede",
+    "u-meta",
+    "u-page-title",
+    "u-section-heading",
+    "u-title"
+  ]
 }

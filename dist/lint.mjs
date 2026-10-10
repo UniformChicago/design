@@ -57,5 +57,40 @@ export function lintDesign(source, catalog) {
         "Associate a visible label using for/id (or supply an accessible name when appropriate).",
       );
   }
+  // Glass material: read-only tint, valid materials, never nested, never on content containers.
+  const reserved = catalog.reserved || {};
+  for (const prefix of reserved.readOnlyProperties || [])
+    for (const m of source.matchAll(new RegExp(`(${prefix}[\\w-]*)\\s*:`, "g")))
+      add(
+        m.index,
+        "read-only-token",
+        `${m[1]} is computed for contrast; set --u-glass-blur or a theme instead.`,
+      );
+  for (const [attribute, values] of Object.entries(reserved.attributes || {}))
+    for (const m of source.matchAll(new RegExp(`${attribute}\\s*=\\s*["']([^"']*)["']`, "g")))
+      if (!values.includes(m[1]))
+        add(m.index, "unknown-value", `${attribute}="${m[1]}" is not one of ${values.join(", ")}.`);
+  const VOID = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+  const stack = [];
+  for (const m of source.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g)) {
+    const [, closing, name, attributes, selfClosing] = m;
+    const tag = name.toLowerCase();
+    if (closing) {
+      const at = stack.map((item) => item.tag).lastIndexOf(tag);
+      if (at >= 0) stack.length = at;
+      continue;
+    }
+    const classes = (/\bclass\s*=\s*["']([^"']*)["']/.exec(attributes)?.[1] || "").split(/\s+/);
+    const glass = classes.includes("u-glass");
+    if (glass && stack.some((item) => item.glass))
+      add(m.index, "glass-nested", "Glass never sits on glass; make the inner surface solid.");
+    if (glass && (/^(?:ul|ol|dl|table|form)$/.test(tag) || classes.includes("u-map-marker")))
+      add(
+        m.index,
+        "glass-placement",
+        "Glass is for floating chrome (bars, search, chips, map controls); lists, tables, forms and map pins stay solid.",
+      );
+    if (!VOID.test(tag) && !selfClosing) stack.push({ tag, glass });
+  }
   return findings;
 }

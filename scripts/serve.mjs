@@ -26,7 +26,11 @@ createServer(async (req, res) => {
   const path = clean.endsWith("/") ? clean + "index.html" : clean;
   try {
     const body = await readFile(join(ROOT, path));
-    res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream" });
+    // An exact length lets the browser tell a complete response from one cut short under load.
+    res.writeHead(200, {
+      "Content-Type": TYPES[extname(path)] ?? "application/octet-stream",
+      "Content-Length": body.length,
+    });
     res.end(body);
   } catch {
     res.writeHead(404).end("not found");

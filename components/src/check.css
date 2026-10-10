@@ -20,13 +20,13 @@
   border-radius: 50%;
 }
 
-.u-check--done .u-check__status {
+.u-check[data-u-state="done"] .u-check__status {
   border-color: var(--u-ok);
   background: var(--u-ok);
   box-shadow: inset 0 0 0 3px var(--u-surface);
 }
 
-.u-check--progress .u-check__status {
+.u-check[data-u-state="progress"] .u-check__status {
   border-color: var(--u-warn);
   background: linear-gradient(90deg, var(--u-warn) 50%, transparent 50%);
 }

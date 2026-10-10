@@ -12,5 +12,6 @@
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "0.1.12-local",
   "module": "app",
-  "css": ["identity.css"]
+  "css": ["identity.css"],
+  "blocks": ["u-avatar", "u-identity"]
 }

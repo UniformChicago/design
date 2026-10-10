@@ -1,4 +1,4 @@
-// Optional context actions using native popovers and a linked stylesheet for CSP-safe positioning.
+// Optional context actions using native popovers and a constructed stylesheet for CSP-safe positioning.
 (() => {
   const mounts = new WeakMap();
   function mount(scope = document) {
@@ -8,27 +8,46 @@
     const listen = (node, event, handler, options = {}) =>
       node.addEventListener(event, handler, { signal: abort.signal, ...options });
     const menus = new Map();
+    const openMenus = () => [...menus.values()].filter((state) => state.menu.matches(":popover-open"));
+    // Light dismiss: a press anywhere outside the open menu and its trigger closes it, as does Escape.
+    listen(
+      document,
+      "pointerdown",
+      (event) => {
+        for (const state of openMenus())
+          if (!state.menu.contains(event.target) && !state.trigger?.contains(event.target)) state.close();
+      },
+      { capture: true },
+    );
+    listen(document, "keydown", (event) => {
+      if (event.key !== "Escape") return;
+      for (const state of openMenus()) {
+        event.preventDefault();
+        state.close(true);
+      }
+    });
     for (const trigger of scope.querySelectorAll("[data-u-context-menu]")) {
       const menu = scope.querySelector(`#${CSS.escape(trigger.dataset.uContextMenu)}`);
       if (!menu || typeof menu.showPopover !== "function") continue;
       let state = menus.get(menu);
       if (!state) {
+        // Positions live in a constructed stylesheet: CSP-safe (no inline styles) and it never mutates a
+        // linked stylesheet, which browsers may share between documents.
         let sheet, rule;
-        for (const candidate of document.styleSheets) {
-          try {
-            // Keep dynamic positions in a linked, same-origin sheet; never add inline styles.
-            if (!candidate.href || !new URL(candidate.href).pathname.endsWith(".css")) continue;
-            const index = candidate.insertRule(`#${CSS.escape(menu.id)} {}`, candidate.cssRules.length);
-            sheet = candidate;
-            rule = candidate.cssRules[index];
-            break;
-          } catch {
-            /* Unreadable stylesheets leave the browser menu available. */
-          }
+        try {
+          sheet = new CSSStyleSheet();
+          rule = sheet.cssRules[sheet.insertRule(`#${CSS.escape(menu.id)} {}`)];
+          document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+        } catch {
+          /* Without constructed stylesheets the browser menu stays available. */
         }
         if (!rule) continue;
         state = { trigger: null, rule, menu };
         menus.set(menu, state);
+        // The kit dismisses the menu itself rather than relying on the browser's light dismiss, whose
+        // timing differs by engine: WebKit on iOS closes the popover on touch before the tap reaches the
+        // trigger, so the trigger could never close its own menu.
+        menu.popover = "manual";
         const items = () =>
           [...menu.querySelectorAll('[role="menuitem"]')].filter((item) => !item.disabled && !item.hidden);
         const close = (restore = false) => {
@@ -72,15 +91,23 @@
         listen(menu, "toggle", (event) => {
           if (event.newState === "closed") state.trigger?.setAttribute("aria-expanded", "false");
         });
-        const outside = (event) => {
-          if (menu.matches(":popover-open") && !menu.contains(event.target)) close();
-        };
-        listen(document, "scroll", outside, { capture: true });
+        // The menu is fixed to the viewport, so it closes once a scroll moves its trigger. Scroll events
+        // that leave the trigger in place (WebKit fires one during a tap) keep it open.
+        listen(
+          document,
+          "scroll",
+          (event) => {
+            if (!menu.matches(":popover-open") || menu.contains(event.target) || !state.anchor) return;
+            const now = state.trigger.getBoundingClientRect();
+            if (Math.abs(now.top - state.anchor.top) > 1 || Math.abs(now.left - state.anchor.left) > 1)
+              close();
+          },
+          { capture: true },
+        );
         listen(window, "resize", () => close());
         cleanups.push(() => {
           close();
-          const index = [...sheet.cssRules].indexOf(rule);
-          if (index >= 0) sheet.deleteRule(index);
+          document.adoptedStyleSheets = document.adoptedStyleSheets.filter((item) => item !== sheet);
         });
       }
       trigger.setAttribute("aria-haspopup", "menu");
@@ -99,8 +126,17 @@
         menu.showPopover();
         const box = menu.getBoundingClientRect();
         const anchor = trigger.getBoundingClientRect();
-        const x = keyboard ? anchor.left : event.clientX;
-        const y = keyboard ? anchor.bottom : event.clientY;
+        state.anchor = anchor;
+        // Open below and to the right of the anchor (or pointer); flip to the other side when there is
+        // no room, so the menu never covers the trigger that toggles it.
+        const place = (start, end, size, limit) =>
+          start + size + 8 <= limit || end - size < 8 ? start : end - size;
+        const x = keyboard
+          ? place(anchor.left, anchor.right, box.width, innerWidth)
+          : place(event.clientX, event.clientX, box.width, innerWidth);
+        const y = keyboard
+          ? place(anchor.bottom, anchor.top, box.height, innerHeight)
+          : place(event.clientY, event.clientY, box.height, innerHeight);
         state.rule.style.left = `${Math.max(8, Math.min(x, innerWidth - box.width - 8))}px`;
         state.rule.style.top = `${Math.max(8, Math.min(y, innerHeight - box.height - 8))}px`;
         trigger.setAttribute("aria-expanded", "true");
@@ -131,13 +167,8 @@
         if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) open(event, true);
       });
       if (trigger.hasAttribute("data-u-context-open")) {
-        let wasOpen = false;
-        listen(trigger, "pointerdown", () => {
-          wasOpen = state.trigger === trigger && menu.matches(":popover-open");
-        });
         listen(trigger, "click", (event) => {
-          if (wasOpen || (state.trigger === trigger && menu.matches(":popover-open"))) {
-            wasOpen = false;
+          if (state.trigger === trigger && menu.matches(":popover-open")) {
             event.preventDefault();
             state.close();
           } else

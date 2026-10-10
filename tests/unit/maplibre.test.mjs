@@ -157,7 +157,7 @@ test("default provider needs no key; theme/retry retain camera, filter and selec
     assert.equal(states.length, readyCount, "later idle frames do not overwrite the controller state");
     api.select("a");
     assert.equal(h.markers[0].button.attrs["aria-pressed"], "true");
-    h.themeRoot.dataset.theme = "light";
+    h.themeRoot.dataset.uTheme = "light";
     h.observers[0].fn();
     assert.equal(h.maps[1].options.style, "https://tiles.openfreemap.org/styles/positron");
     assert.equal(h.maps[1].options.zoom, 7);
@@ -189,7 +189,7 @@ test("custom provider style and authentication hook are passed through without f
   try {
     assert.equal(h.maps[0].options.style, "https://maps.example/style.json");
     assert.equal(h.maps[0].options.transformRequest, transformRequest);
-    h.themeRoot.dataset.theme = "light";
+    h.themeRoot.dataset.uTheme = "light";
     h.observers[0].fn();
     assert.equal(h.maps.length, 1);
     api.reload();

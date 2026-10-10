@@ -32,8 +32,8 @@
 
         <div class="u-field">
           <label for="calc-price">Home price</label>
-          <div class="u-calc-input-wrapper">
-            <span class="u-calc-input-prefix">$</span>
+          <div class="u-calculator__input">
+            <span class="u-calculator__prefix">$</span>
             <input
               type="number"
               min="0"
@@ -41,13 +41,13 @@
               id="calc-price"
               value="450000"
               step="5000"
-              class="u-calc-input-with-prefix"
+              class="u-calculator__control"
             />
           </div>
         </div>
 
         <div class="u-field">
-          <div class="u-calc-label-row">
+          <div class="u-calculator__label-row">
             <label for="calc-down">Down payment</label>
             <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
           </div>
@@ -75,7 +75,7 @@
           <label for="calc-hoa-input">Monthly HOA fees ($)</label>
           <input type="number" id="calc-hoa-input" min="0" max="1000000" step="25" value="250" />
         </div>
-        <label class="u-choice u-calc-choice">
+        <label class="u-choice u-calculator__choice">
           <input type="checkbox" id="calc-taxes" checked />
           Include taxes and insurance
         </label>
@@ -86,39 +86,39 @@
       <section class="u-panel">
         <h3 class="u-section-heading">Payment breakdown</h3>
         <p class="u-hint">
-          Estimated monthly total: <strong id="calc-payment" class="u-calc-total-strong">$3,200</strong>
+          Estimated monthly total: <strong id="calc-payment" class="u-calculator__total">$3,200</strong>
         </p>
 
-        <div class="u-calculator-breakdown">
+        <div class="u-calculator__breakdown">
           <svg
             class="u-donut-chart"
             role="img"
             aria-label="Estimated monthly payment breakdown"
             viewBox="0 0 100 100"
           >
-            <circle class="u-donut-chart-track" cx="50" cy="50" r="42"></circle>
+            <circle class="u-donut-chart__track" cx="50" cy="50" r="42"></circle>
             <!-- Principal & Interest (Blue) -->
-            <path class="u-donut-chart-segment" fill="var(--u-link)" fill-rule="evenodd" d=""></path>
+            <path class="u-donut-chart__segment" fill="var(--u-link)" fill-rule="evenodd" d=""></path>
             <!-- Taxes & Insurance (Green/Accent) -->
-            <path class="u-donut-chart-segment" fill="var(--u-accent)" fill-rule="evenodd" d=""></path>
+            <path class="u-donut-chart__segment" fill="var(--u-accent)" fill-rule="evenodd" d=""></path>
             <!-- HOA (Gray) -->
-            <path class="u-donut-chart-segment" fill="var(--u-fg)" fill-rule="evenodd" d=""></path>
+            <path class="u-donut-chart__segment" fill="var(--u-fg)" fill-rule="evenodd" d=""></path>
 
-            <text class="u-donut-chart-text" x="50" y="47">$0</text>
-            <text class="u-donut-chart-label" x="50" y="62">/ month</text>
+            <text class="u-donut-chart__text" x="50" y="47">$0</text>
+            <text class="u-donut-chart__label" x="50" y="62">/ month</text>
           </svg>
 
           <ul class="u-legend">
             <li>
-              <span><span class="u-legend-color u-legend-color--pi"></span> Principal & interest</span>
+              <span><span class="u-legend__swatch" data-u-series="1"></span> Principal & interest</span>
               <strong id="calc-principal">$0</strong>
             </li>
             <li id="calc-taxes-label">
-              <span><span class="u-legend-color u-legend-color--taxes"></span> Taxes & insurance</span>
+              <span><span class="u-legend__swatch" data-u-series="2"></span> Taxes & insurance</span>
               <strong id="calc-taxes-val">$0</strong>
             </li>
             <li>
-              <span><span class="u-legend-color u-legend-color--hoa"></span> HOA fees</span>
+              <span><span class="u-legend__swatch" data-u-series="3"></span> HOA fees</span>
               <strong id="calc-hoa">$250</strong>
             </li>
           </ul>

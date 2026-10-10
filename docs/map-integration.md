@@ -13,7 +13,7 @@ import * as maplibre from "./dist/vendor/maplibre/maplibre-gl.mjs";
 maplibre.setWorkerUrl(
   new URL("./dist/vendor/maplibre/maplibre-gl-worker.mjs?v=6.13.0", import.meta.url).href,
 );
-const root = document.querySelector("[data-map-preview]");
+const root = document.querySelector("[data-u-map-list]");
 const connection = UniformMapList.connect(root, {
   maplibre,
   records: [{ id: "example", title: "Example property", label: "$425,000", location: [41.94, -87.67] }],
@@ -24,7 +24,7 @@ const connection = UniformMapList.connect(root, {
 
 Styles, in order: `design.css`, `maplibre-gl.css` (MapLibre styles in the lowest kit layer), `map.css`. Classic scripts: `maplibre.js`, `map-list.js`. Serve over HTTP(S); workers and module imports need a normal web origin. The package contains the pinned upstream runtime, worker, CSS, license and provenance hashes; no CDN script dependency is needed.
 
-Record locations use `[latitude, longitude]`, converted internally for MapLibre. IDs must match the `data-property` cards. Records without locations stay in the list. Replace the example cards and data together. Records are fixed for a mount; destroy/remount to replace the dataset. Use unique HTML IDs across instances. The optional state controls inside “Pattern reference” can be omitted.
+Record locations use `[latitude, longitude]`, converted internally for MapLibre. IDs must match the `data-u-record` cards. Records without locations stay in the list. Replace the example cards and data together. Records are fixed for a mount; destroy/remount to replace the dataset. Use unique HTML IDs across instances. The optional state controls inside “Pattern reference” can be omitted.
 
 ## Choose a different provider
 
@@ -57,7 +57,7 @@ The earlier Leaflet boundary renderer remains available explicitly. Load `vendor
 - Markers and list cards share selection/hover state. Selection scrolls only the results pane.
 - Map loading/error overlays keep the renderer's dimensions stable. The list remains usable if WebGL or the provider fails.
 - Initial framing uses located records. Retry and theme changes preserve the camera, visible records and selection.
-- Default theme follows the containing `data-theme` element. Reduced motion disables zoom-control animation.
+- Default theme follows the containing `data-u-theme` element. Reduced motion disables zoom-control animation.
 - Retry recreates the provider map; stale events from a removed instance cannot update state. Teardown removes map resources, listeners, timers and observers.
 - Overlapping marker hit areas cluster by default. Activate a count to zoom in; shared coordinates or maximum zoom open a native dialog of members. Counts and selection indicators follow filters. Pass `clustering: false` to opt out.
 - Clustering runs in screen space on movement completion, resize and filter changes; it is intended for modest client collections, not server-scale datasets.
@@ -83,7 +83,7 @@ Selecting a record without coordinates replaces the geographic view with an expl
 
 ## Listing share previews
 
-Set `data-share-url` on each `[data-property]` card to its public listing page. The Share property action uses that URL with the native share sheet, or copies the link when native sharing is unavailable. Without this attribute, it uses the current page with a property-selection hash.
+Set `data-u-share-url` on each `[data-u-record]` card to its public listing page. The Share property action uses that URL with the native share sheet, or copies the link when native sharing is unavailable. Without this attribute, it uses the current page with a property-selection hash.
 
 The destination page must serve Open Graph metadata in its initial HTML: an absolute `og:url`, `og:title`, and an absolute `og:image` pointing to the property photo, with a default branded image when no photo is available. A hash selects a record in the browser but does not provide distinct metadata to share crawlers. The docs build demonstrates this with five static sample listing pages and labeled, watermarked photo cards. Consumers provide their own listing routes and image assets.
 

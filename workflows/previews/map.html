@@ -20,12 +20,12 @@
     <p class="u-lede">Explore properties with linked map, results and details.</p>
   </div>
 </div>
-<section data-map-preview aria-label="Sample property explorer">
-  <div class="u-toolbar u-map-toolbar">
+<section data-u-map-list aria-label="Sample property explorer">
+  <div class="u-toolbar u-map__toolbar">
     <div class="u-field">
       <label for="property-kind">Property type</label
       ><span class="u-select"
-        ><select id="property-kind" data-map-filter>
+        ><select id="property-kind" data-u-map-filter>
           <option value="all">All properties</option>
           <option>House</option>
           <option>Apartment</option>
@@ -33,31 +33,31 @@
         </select></span
       >
     </div>
-    <button type="button" class="u-button u-button--quiet" data-map-clear>Clear filter</button>
-    <div class="u-map-views" role="group" aria-label="View">
-      <button type="button" class="u-button u-button--quiet" data-map-view="both" aria-pressed="true">
+    <button type="button" class="u-button u-button--quiet" data-u-map-clear>Clear filter</button>
+    <div class="u-map__views" role="group" aria-label="View">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="both" aria-pressed="true">
         Map and list
       </button>
-      <button type="button" class="u-button u-button--quiet" data-map-view="list" aria-pressed="false">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="list" aria-pressed="false">
         List only
       </button>
-      <button type="button" class="u-button u-button--quiet" data-map-view="map" aria-pressed="false">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="map" aria-pressed="false">
         Map only
       </button>
-      <button type="button" class="u-button u-button--quiet" data-map-view="gallery" aria-pressed="false">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="gallery" aria-pressed="false">
         Gallery
       </button>
     </div>
-    <p class="u-hint" data-map-count role="status">5 properties · 4 on map</p>
+    <p class="u-hint" data-u-map-count role="status">5 properties · 4 on map</p>
   </div>
-  <p class="u-sr" data-map-announcement role="status"></p>
-  <details data-map-gallery-controls hidden>
+  <p class="u-sr" data-u-map-announcement role="status"></p>
+  <details data-u-map-gallery-controls hidden>
     <summary>Gallery settings</summary>
     <div class="u-toolbar">
       <div class="u-field">
         <label for="gallery-columns">Columns</label
         ><span class="u-select"
-          ><select id="gallery-columns" data-map-columns>
+          ><select id="gallery-columns" data-u-map-columns>
             <option value="auto">Automatic</option>
             <option value="2">Two</option>
             <option value="3">Three</option>
@@ -67,7 +67,7 @@
       <div class="u-field">
         <label for="gallery-density">Card style</label
         ><span class="u-select"
-          ><select id="gallery-density" data-map-density>
+          ><select id="gallery-density" data-u-map-card-size>
             <option value="roomy">Photo cards</option>
             <option value="compact">Compact cards</option>
           </select></span
@@ -75,11 +75,11 @@
       </div>
     </div>
   </details>
-  <div class="u-map-layout" data-view="both">
-    <div class="u-map-results" aria-label="Property results" data-columns="auto" data-density="roomy">
+  <div class="u-map__layout" data-u-view="both">
+    <div class="u-map__results" aria-label="Property results" data-u-columns="auto" data-u-card-size="roomy">
       <article
         class="u-map-card"
-        data-property="courtyard"
+        data-u-record="courtyard"
         data-area="1,840 sq ft"
         data-description="Private courtyard, a flexible main-floor workspace and a detached two-car garage."
         data-review="Confirm roof age, garage condition and recent maintenance."
@@ -87,7 +87,7 @@
         data-lng="-87.67"
         data-kind="House"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="../../gallery/img/house_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -98,8 +98,8 @@
         <p class="u-hint">Sample location</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="courtyard"
+          class="u-map-card__select"
+          data-u-select="courtyard"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -117,7 +117,7 @@
       </article>
       <article
         class="u-map-card"
-        data-property="terrace"
+        data-u-record="terrace"
         data-area="1,260 sq ft"
         data-description="A corner apartment with an open living area, a covered terrace and dedicated parking."
         data-review="Review association documents, monthly dues and rental restrictions."
@@ -125,7 +125,7 @@
         data-lng="-87.64"
         data-kind="Apartment"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="../../gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -136,8 +136,8 @@
         <p class="u-hint">Sample location</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="terrace"
+          class="u-map-card__select"
+          data-u-select="terrace"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -155,7 +155,7 @@
       </article>
       <article
         class="u-map-card"
-        data-property="garden"
+        data-u-record="garden"
         data-area="2,420 sq ft"
         data-description="Four bedrooms, a generous backyard and a separate lower-level living area."
         data-review="Confirm lower-level permits, drainage and mechanical service history."
@@ -163,7 +163,7 @@
         data-lng="-87.68"
         data-kind="House"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="../../gallery/img/house_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -174,8 +174,8 @@
         <p class="u-hint">Sample location</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="garden"
+          class="u-map-card__select"
+          data-u-select="garden"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -193,7 +193,7 @@
       </article>
       <article
         class="u-map-card"
-        data-property="courtyard-flat"
+        data-u-record="courtyard-flat"
         data-area="980 sq ft"
         data-description="A compact two-bedroom layout near the courtyard house, with shared outdoor space."
         data-review="Review reserves, shared-space rules and recent building improvements."
@@ -201,7 +201,7 @@
         data-lng="-87.6685"
         data-kind="Apartment"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="../../gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -212,8 +212,8 @@
         <p class="u-hint">Nearby sample location · About 180 m from Courtyard house</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="courtyard-flat"
+          class="u-map-card__select"
+          data-u-select="courtyard-flat"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -231,13 +231,13 @@
       </article>
       <article
         class="u-map-card"
-        data-property="studio"
+        data-u-record="studio"
         data-area="540 sq ft"
         data-description="An efficient studio with an independent kitchen and built-in storage."
         data-review="Request the location before planning a visit; review building documents."
         data-kind="Apartment"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="../../gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -248,8 +248,8 @@
         <p class="u-hint" id="studio-location"><span class="u-tag u-tag--warn">Location unknown</span></p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="studio"
+          class="u-map-card__select"
+          data-u-select="studio"
           aria-pressed="false"
           aria-describedby="studio-location"
         >
@@ -265,29 +265,29 @@
           <span aria-hidden="true">⋯</span>
         </button>
       </article>
-      <div class="u-empty" data-map-empty hidden>
+      <div class="u-empty" data-u-map-empty hidden>
         <h2 class="u-section-heading">No matching properties</h2>
         <p>Choose another property type or clear the filter.</p>
       </div>
     </div>
-    <div class="u-map-surface" aria-busy="false">
-      <div class="u-map-notice" data-map-notice hidden>
-        <div class="u-map-state-art" aria-hidden="true">
+    <div class="u-map__surface" aria-busy="false">
+      <div class="u-map-state" data-u-map-notice hidden>
+        <div class="u-map-state__art" aria-hidden="true">
           <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
             <path
-              class="u-map-state-block"
+              class="u-map-state__block"
               d="M40 35h130v115H40zM200 35h150v115H200zM40 180h130v130H40zM200 180h150v130H200zM380 35h90v275h-90zM40 340h310v140H40z"
             />
-            <path class="u-map-state-river" d="M570-20Q450 150 560 280T570 550" />
-            <g class="u-map-state-markers">
+            <path class="u-map-state__river" d="M570-20Q450 150 560 280T570 550" />
+            <g class="u-map-state__markers">
               <rect x="120" y="120" width="90" height="34" rx="17" />
               <rect x="320" y="220" width="90" height="34" rx="17" />
               <rect x="200" y="360" width="90" height="34" rx="17" />
             </g>
           </svg>
         </div>
-        <div class="u-map-state-card">
-          <span class="u-map-state-icon" aria-hidden="true"
+        <div class="u-map-state__card">
+          <span class="u-map-state__icon" aria-hidden="true"
             ><svg
               viewBox="0 0 24 24"
               width="24"
@@ -298,13 +298,13 @@
             >
               <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15" /></svg
           ></span>
-          <div class="u-map-state-message">
-            <span class="u-eyebrow" data-map-notice-label>MAP VIEW</span>
-            <h3 class="u-section-heading" data-map-notice-title></h3>
-            <p data-map-notice-copy></p>
+          <div class="u-map-state__message">
+            <span class="u-eyebrow" data-u-map-notice-label>MAP VIEW</span>
+            <h3 class="u-section-heading" data-u-map-notice-title></h3>
+            <p data-u-map-notice-copy></p>
           </div>
-          <div class="u-map-state-actions">
-            <button type="button" class="u-button" data-map-retry hidden>
+          <div class="u-map-state__actions">
+            <button type="button" class="u-button" data-u-map-retry hidden>
               <svg
                 aria-hidden="true"
                 width="16"
@@ -316,22 +316,22 @@
               >
                 <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
               >Retry map</button
-            ><button type="button" class="u-button u-button--quiet" data-map-show-list>
+            ><button type="button" class="u-button u-button--quiet" data-u-map-show-list>
               View results <span aria-hidden="true">→</span>
             </button>
           </div>
-          <span class="u-map-loading-track" aria-hidden="true"></span>
+          <span class="u-map-state__track" aria-hidden="true"></span>
         </div>
       </div>
       <div
-        class="u-map-notice"
-        data-map-location-status
+        class="u-map-state"
+        data-u-map-location-status
         role="region"
         aria-labelledby="unknown-location-title"
         hidden
       >
-        <div class="u-map-state-card">
-          <span class="u-map-state-icon" aria-hidden="true"
+        <div class="u-map-state__card">
+          <span class="u-map-state__icon" aria-hidden="true"
             ><svg
               width="24"
               height="24"
@@ -342,35 +342,35 @@
             >
               <path d="M9 3a7 7 0 0 1 10 6c0 5-7 12-7 12l-4-5M5 6a7 7 0 0 0 0 7 M3 3l18 18" /></svg
           ></span>
-          <div class="u-map-state-message">
-            <span class="u-eyebrow" data-map-location-name></span>
+          <div class="u-map-state__message">
+            <span class="u-eyebrow" data-u-map-location-name></span>
             <h3 class="u-section-heading" id="unknown-location-title">Location unknown</h3>
             <p>This property has no address or coordinates yet. There is no map pin to show.</p>
           </div>
-          <div class="u-map-state-actions">
+          <div class="u-map-state__actions">
             <a class="u-button" href="#map-selection">View property details</a>
           </div>
         </div>
       </div>
       <div
-        class="u-map-canvas u-geo-map"
+        class="u-map__canvas u-geo-map"
         tabindex="0"
         role="region"
         aria-label="Property map. Use arrow keys to pan, plus and minus to zoom."
       ></div>
     </div>
   </div>
-  <section class="u-map-selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
-    <p class="u-sr" data-map-selection role="status">Select a marker or result to inspect it.</p>
-    <p class="u-hint" data-selection-empty>
+  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
+    <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
+    <p class="u-hint" data-u-selection-empty>
       Select a property to explore its photos, features and review notes.
     </p>
-    <div data-selection-facts hidden>
-      <div class="u-property-gallery" aria-label="Sample property photo placeholders">
+    <div data-u-selection-facts hidden>
+      <div class="u-gallery" aria-label="Sample property photo placeholders">
         <button
           type="button"
-          class="u-button u-button--quiet u-shell-icon u-property-dismiss"
-          data-map-dismiss
+          class="u-button u-button--quiet u-button--icon u-map__dismiss"
+          data-u-map-dismiss
           aria-label="Clear selection"
           title="Clear selection"
           hidden
@@ -388,13 +388,13 @@
           </svg>
         </button>
         <div
-          class="u-property-photos"
+          class="u-gallery__photos"
           tabindex="0"
           role="group"
           aria-label="Property photos. Swipe or use arrow keys to browse three images."
         >
           <figure>
-            <img data-selection-photo src="../../gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+            <img data-u-selection-photo src="../../gallery/img/house_exterior.jpg" alt="" loading="lazy" />
             <figcaption>Exterior · 1 of 3</figcaption>
           </figure>
           <figure>
@@ -407,30 +407,30 @@
           </figure>
         </div>
       </div>
-      <div class="u-property-summary">
+      <div class="u-property">
         <div>
-          <h2 class="u-section-heading" data-selection-title>Property details</h2>
-          <span class="u-tag" data-selection-kind></span>
-          <p class="u-property-price" data-selection-price></p>
-          <dl class="u-property-facts">
+          <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+          <span class="u-tag" data-u-selection-kind></span>
+          <p class="u-property__price" data-u-selection-price></p>
+          <dl class="u-property__facts">
             <div>
               <dt>Layout</dt>
-              <dd data-selection-layout></dd>
+              <dd data-u-selection-layout></dd>
             </div>
             <div>
               <dt>Interior</dt>
-              <dd data-selection-area></dd>
+              <dd data-u-selection-area></dd>
             </div>
             <div>
               <dt>Location</dt>
-              <dd data-selection-location></dd>
+              <dd data-u-selection-location></dd>
             </div>
           </dl>
         </div>
-        <div class="u-property-overview">
+        <div class="u-property__overview">
           <h3 class="u-section-heading">Property snapshot</h3>
-          <p data-selection-description></p>
-          <div class="u-callout" data-selection-location-notice hidden>
+          <p data-u-selection-description></p>
+          <div class="u-callout" data-u-selection-location-notice hidden>
             <strong>Address not provided</strong>
             <p class="u-hint">
               Request a confirmed location before planning a visit. Photos and property details are still
@@ -438,9 +438,9 @@
             </p>
           </div>
           <h3 class="u-section-heading">Before a tour</h3>
-          <p class="u-hint" data-selection-review></p>
+          <p class="u-hint" data-u-selection-review></p>
           <div class="u-actions">
-            <button type="button" class="u-button" data-selection-save aria-pressed="false">
+            <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
               Save property
             </button>
             <span class="u-hint">Sample shortlist · this page only.</span>
@@ -449,13 +449,19 @@
       </div>
     </div>
   </section>
-  <div id="property-context" class="u-context-menu" popover="auto" role="menu" aria-label="Property actions">
+  <div
+    id="property-context"
+    class="u-context-menu"
+    popover="manual"
+    role="menu"
+    aria-label="Property actions"
+  >
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="view">View details</button>
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="save">Save property</button>
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="share">Share property</button>
   </div>
   <p class="u-hint">Fictional listings with illustrative state-of-the-art AI-generated placeholder images.</p>
-  <details class="u-panel u-map-guide">
+  <details class="u-panel u-map__guide">
     <summary id="map-contract-title">Pattern reference</summary>
     <div class="u-columns">
       <section aria-labelledby="map-behavior-title">
@@ -475,12 +481,12 @@
           </dd>
         </dl>
       </section>
-      <section class="u-map-review-controls" aria-labelledby="map-review-title">
+      <section class="u-map__review" aria-labelledby="map-review-title">
         <h2 class="u-section-heading" id="map-review-title">State previews</h2>
         <div class="u-field">
           <label for="map-state">Simulated renderer state</label>
           <span class="u-select"
-            ><select id="map-state" data-map-state>
+            ><select id="map-state" data-u-map-state>
               <option value="ready">Ready</option>
               <option value="loading">Loading</option>
               <option value="error">Unavailable</option>
@@ -502,25 +508,25 @@
   </details>
 </section>
 
-<dialog id="gallery-modal" class="u-gallery-modal" aria-label="Property photo gallery">
-  <div class="u-gallery-modal-content">
-    <button type="button" class="u-gallery-modal-close" aria-label="Close gallery">
+<dialog id="gallery-modal" class="u-viewer" aria-label="Property photo gallery">
+  <div class="u-viewer__content">
+    <button type="button" class="u-viewer__close" aria-label="Close gallery">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
-    <button type="button" class="u-gallery-modal-nav u-gallery-modal-prev" aria-label="Previous image">
+    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous image">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M15 18l-6-6 6-6" />
       </svg>
     </button>
     <img id="gallery-image" src="" alt="" />
-    <button type="button" class="u-gallery-modal-nav u-gallery-modal-next" aria-label="Next image">
+    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next image">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M9 18l6-6-6-6" />
       </svg>
     </button>
-    <div id="gallery-caption" class="u-gallery-modal-caption"></div>
+    <div id="gallery-caption" class="u-viewer__caption"></div>
   </div>
 </dialog>
 </main></div><script src="../../dist/map-list.js"></script><script src="../../dist/maplibre.js"></script><script type="module" src="../../workflows/map-preview.js"></script></body></html>

@@ -8,10 +8,10 @@
   display: block;
 }
 .s-logo--light,
-[data-theme="light"] .s-logo--dark {
+[data-u-theme="light"] .s-logo--dark {
   display: none;
 }
-[data-theme="light"] .s-logo--light {
+[data-u-theme="light"] .s-logo--light {
   display: block;
 }
 .s-theme[hidden] {
@@ -57,7 +57,7 @@ html {
 }
 .s-brand,
 .s-version,
-.u-shell-header-actions {
+.u-shell-header__actions {
   align-self: center;
 }
 .s-brand {
@@ -76,7 +76,7 @@ html {
 .s-pattern-layout > .u-workspace {
   padding: var(--u-space-5);
 }
-.s-pattern-layout > .u-app-nav {
+.s-pattern-layout > .u-app__nav {
   top: var(--s-header-height);
   height: auto;
   max-height: calc(100svh - var(--s-header-height) - var(--u-space-4));
@@ -95,14 +95,14 @@ html {
   overflow-x: auto;
 }
 @media (max-width: 900px) {
-  .s-pattern-layout > .u-app-nav {
+  .s-pattern-layout > .u-app__nav {
     top: auto;
     height: auto;
     max-height: none;
     border-right: 0;
     padding-block: var(--u-space-3);
   }
-  .s-pattern-layout > .u-app-nav > .u-eyebrow {
+  .s-pattern-layout > .u-app__nav > .u-eyebrow {
     /* The collapsed menu below already names this section; keep the mobile masthead compact. */
     display: none;
   }
@@ -129,17 +129,17 @@ html {
 /* Keep native scrolling in menus, result lists and code panes while hiding scrollbar chrome. */
 .s-side,
 .s-pages,
-.s-pattern-layout > .u-app-nav,
+.s-pattern-layout > .u-app__nav,
 .u-root pre,
-.u-map-results,
+.u-map__results,
 .g-editor textarea {
   scrollbar-width: none;
 }
 .s-side::-webkit-scrollbar,
 .s-pages::-webkit-scrollbar,
-.s-pattern-layout > .u-app-nav::-webkit-scrollbar,
+.s-pattern-layout > .u-app__nav::-webkit-scrollbar,
 .u-root pre::-webkit-scrollbar,
-.u-map-results::-webkit-scrollbar,
+.u-map__results::-webkit-scrollbar,
 .g-editor textarea::-webkit-scrollbar {
   display: none;
 }
@@ -153,7 +153,7 @@ html {
 .s-pages > a {
   scroll-snap-align: start;
 }
-.u-map-results {
+.u-map__results {
   scroll-snap-type: y proximity;
   overscroll-behavior-y: contain;
 }
@@ -180,14 +180,14 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   .s-pages,
-  .u-map-results {
+  .u-map__results {
     scroll-behavior: smooth;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .s-pages,
   .s-side,
-  .u-map-results {
+  .u-map__results {
     scroll-behavior: auto;
     scroll-snap-type: none;
   }
@@ -199,17 +199,17 @@ html {
   }
 }
 
-.u-app .u-map-guide {
+.u-app .u-map__guide {
   padding: var(--u-space-4);
 }
-.u-map-guide .u-map-review-controls,
-.u-map-guide .u-map-review-controls > :last-child {
+.u-map__guide .u-map__review,
+.u-map__guide .u-map__review > :last-child {
   margin-bottom: 0;
 }
-.u-map-guide .u-map-review-controls .u-field {
+.u-map__guide .u-map__review .u-field {
   max-width: none;
 }
-.u-map-guide .u-map-review-controls .u-hint + .u-section-heading {
+.u-map__guide .u-map__review .u-hint + .u-section-heading {
   margin-top: var(--u-space-5);
 }
 
@@ -238,12 +238,12 @@ html {
 .u-table[data-u-results] details > ul {
   padding-left: var(--u-space-4);
 }
-.u-property-overview > .u-hint + .u-section-heading,
-.u-property-overview > .u-callout + .u-section-heading {
+.u-property__overview > .u-hint + .u-section-heading,
+.u-property__overview > .u-callout + .u-section-heading {
   margin-top: var(--u-space-4);
 }
 
-.u-shell-header-actions {
+.u-shell-header__actions {
   order: 1;
 }
 .s-resource-footer {
@@ -276,12 +276,12 @@ html {
 
 /* Shared destinations stay at identical positions in the lab and workflow pages. */
 .g-library > .u-nav,
-.s-pattern-layout > .u-app-nav > .u-nav {
+.s-pattern-layout > .u-app__nav > .u-nav {
   margin-block: 0;
 }
 
 /* Header icons polish */
-.u-shell-header-actions .u-button.u-shell-icon {
+.u-shell-header__actions .u-button.u-button--icon {
   background: transparent;
   border-color: transparent;
   padding: var(--u-space-2);
@@ -356,7 +356,7 @@ html {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .u-shell-header-actions .u-button.u-shell-icon:hover {
+  .u-shell-header__actions .u-button.u-button--icon:hover {
     color: var(--u-fg);
     background: transparent;
   }

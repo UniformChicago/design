@@ -34,7 +34,7 @@
     "Loading and renderer failure must preserve the list, filters and selected record. Announce renderer status separately from result counts.",
     "Retry changes renderer state only; restore focus when the retry control is removed.",
     "Call UniformMapList.connect(root, options) once per root; destroy the returned connection before removing its DOM.",
-    "Provide unique record ids matching data-property attributes; nullable [latitude, longitude] locations; text-only title and label.",
+    "Provide unique record ids matching data-u-record attributes; nullable [latitude, longitude] locations; text-only title and label.",
     "Omit provider to use OpenFreeMap. Override provider.style or provider.lightStyle/darkStyle and optionally provider.transformRequest for another service.",
     "Keep source attribution visible. Allow the chosen provider origins in CSP; never put secret server credentials in frontend configuration.",
     "Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.",
@@ -87,5 +87,6 @@
     ]
   },
   "module": "map",
-  "css": ["map.css", "map-card.css", "map-state.css", "geo-map.css", "map-marker.css", "map-members.css"]
+  "css": ["map.css", "map-card.css", "map-state.css", "geo-map.css", "map-marker.css", "map-members.css"],
+  "blocks": ["u-geo-map", "u-map", "u-map-card", "u-map-marker", "u-map-members", "u-map-state"]
 }

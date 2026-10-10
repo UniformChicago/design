@@ -81,12 +81,12 @@
   box-shadow: 0 0 0 4px var(--u-hover);
 }
 
-.u-step-list [data-complete="true"]::before {
+.u-step-list [data-u-complete="true"]::before {
   content: "✓";
   color: var(--u-link);
   border-color: var(--u-link);
 }
 
-.u-step-list [data-complete="true"]::after {
+.u-step-list [data-u-complete="true"]::after {
   background: var(--u-link);
 }

@@ -71,7 +71,7 @@ test("all full workflows are starters with canonical markup and isolated live pr
     );
     assert.equal(presets.find((preset) => preset.id === starter.id)?.live, starter.live);
     const preview = readFileSync(new URL(`../../_site/playground/${starter.live}`, import.meta.url), "utf8");
-    assert.ok(!preview.includes("u-app-nav"), starter.id);
+    assert.ok(!preview.includes("u-app__nav"), starter.id);
     assert.ok(preview.includes('src="../../workflows/workflow.js'), starter.id);
     assert.ok(!/\sstyle="/.test(preview), starter.id);
     const previewURL = new URL(`../../_site/playground/${starter.live}`, import.meta.url);
@@ -81,9 +81,9 @@ test("all full workflows are starters with canonical markup and isolated live pr
     }
     if (starter.id === "map-list") {
       assert.ok(preview.indexOf("dist/design.css") < preview.indexOf("dist/map.css"));
-      assert.ok(preview.includes('data-view="both"'));
+      assert.ok(preview.includes('data-u-view="both"'));
       for (const view of ["both", "list", "map", "gallery"])
-        assert.ok(preview.includes(`data-map-view="${view}"`));
+        assert.ok(preview.includes(`data-u-map-view="${view}"`));
     }
   }
   const map = presets.find((preset) => preset.id === "map-list");

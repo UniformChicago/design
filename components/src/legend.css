@@ -14,7 +14,7 @@
   align-items: center;
 }
 
-.u-legend-color {
+.u-legend__swatch {
   display: inline-block;
   width: 12px;
   height: 12px;
@@ -22,18 +22,18 @@
   margin-right: var(--u-space-2);
 }
 
-.u-legend-color--pi {
+.u-legend__swatch[data-u-series="1"] {
   background: var(--u-link);
 }
 
-.u-legend-color--taxes {
+.u-legend__swatch[data-u-series="2"] {
   background: var(--u-accent);
 }
 
-.u-legend-color--hoa {
+.u-legend__swatch[data-u-series="3"] {
   background: var(--u-fg);
 }
 
-.u-legend-item--excluded {
+.u-legend [data-u-state="excluded"] {
   opacity: 0.5;
 }

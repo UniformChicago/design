@@ -4,7 +4,7 @@
   try {
     saved = localStorage.getItem("u-docs-theme");
   } catch {}
-  document.documentElement.dataset.theme =
+  document.documentElement.dataset.uTheme =
     saved === "dark" || saved === "light"
       ? saved
       : matchMedia("(prefers-color-scheme: dark)").matches

@@ -1,18 +1,18 @@
 @media (max-width: 700px) {
-  .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
+  .u-viewer[data-u-state="dismissing"] > .u-viewer__content {
     animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
     pointer-events: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
+  .u-viewer[data-u-state="dismissing"] > .u-viewer__content {
     animation: none;
   }
 }
 
 /* Full-screen Gallery Modal */
-.u-gallery-modal {
+.u-viewer {
   padding: 0;
   border: 0;
   margin: auto;
@@ -28,16 +28,16 @@
   transition: opacity 0.3s ease;
 }
 
-.u-gallery-modal[open] {
+.u-viewer[open] {
   display: flex;
   opacity: 1;
 }
 
-.u-gallery-modal::backdrop {
+.u-viewer::backdrop {
   background: transparent;
 }
 
-.u-gallery-modal-content {
+.u-viewer__content {
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -47,13 +47,13 @@
   position: relative;
 }
 
-.u-gallery-modal img {
+.u-viewer img {
   max-width: 100%;
   max-height: calc(100dvh - 144px);
   object-fit: contain;
 }
 
-.u-gallery-modal-close {
+.u-viewer__close {
   position: absolute;
   top: var(--u-space-5);
   right: var(--u-space-5);
@@ -68,15 +68,15 @@
   align-items: center;
   justify-content: center;
   z-index: 10;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
 }
 
-.u-gallery-modal-close svg {
+.u-viewer__close svg {
   width: 24px;
   height: 24px;
 }
 
-.u-gallery-modal-nav {
+.u-viewer__nav {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
@@ -91,23 +91,23 @@
   align-items: center;
   justify-content: center;
   z-index: 10;
-  transition: background 0.2s;
+  transition: background-color 0.2s;
 }
 
-.u-gallery-modal-nav[disabled] {
+.u-viewer__nav[disabled] {
   opacity: 0;
   pointer-events: none;
 }
 
-.u-gallery-modal-prev {
+.u-viewer__nav--prev {
   left: var(--u-space-5);
 }
 
-.u-gallery-modal-next {
+.u-viewer__nav--next {
   right: var(--u-space-5);
 }
 
-.u-gallery-modal-caption {
+.u-viewer__caption {
   position: absolute;
   bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
   padding: var(--u-space-3);
@@ -121,60 +121,60 @@
 }
 
 @media (max-width: 700px) {
-  .u-gallery-modal-nav {
+  .u-viewer__nav {
     display: none;
   }
-  .u-gallery-modal-content {
+  .u-viewer__content {
     justify-content: flex-start;
   }
-  .u-gallery-modal img {
+  .u-viewer img {
     width: 100%;
     height: auto;
     flex-shrink: 0;
   }
-  .u-gallery-modal-caption {
+  .u-viewer__caption {
     position: static;
     padding-bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
   }
 }
 
 @media (hover: none) and (pointer: coarse) {
-  .u-gallery-modal-nav {
+  .u-viewer__nav {
     display: none;
   }
 }
 
-.u-gallery-mobile {
+.u-viewer__stack {
   display: none;
 }
 
 @media (max-width: 700px) {
-  .u-gallery-modal {
+  .u-viewer {
     overflow-y: auto;
     overscroll-behavior: contain;
   }
-  .u-gallery-modal-content:has(.u-gallery-mobile) {
+  .u-viewer__content:has(.u-viewer__stack) {
     height: auto;
   }
-  .u-gallery-modal-content:has(.u-gallery-mobile) > :is(img, .u-gallery-modal-caption) {
+  .u-viewer__content:has(.u-viewer__stack) > :is(img, .u-viewer__caption) {
     display: none;
   }
-  .u-gallery-mobile {
+  .u-viewer__stack {
     display: block;
     width: 100%;
   }
-  .u-gallery-mobile figure {
+  .u-viewer__stack figure {
     margin: 0;
   }
-  .u-gallery-mobile img {
+  .u-viewer__stack img {
     display: block;
     max-height: none;
   }
-  .u-gallery-mobile figcaption {
+  .u-viewer__stack figcaption {
     padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
     font-size: 13px;
   }
-  .u-gallery-modal-close {
+  .u-viewer__close {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -183,7 +183,7 @@
     clip-path: inset(50%);
     white-space: nowrap;
   }
-  :is(.u-gallery-modal, .u-property-thumbnail, .u-property-photos) img {
+  :is(.u-viewer, .u-carousel, .u-gallery__photos) img {
     user-select: none;
     -webkit-user-select: none;
     -webkit-touch-callout: none;
@@ -191,10 +191,10 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .u-gallery-modal-close:hover {
+  .u-viewer__close:hover {
     background: var(--u-surface);
   }
-  .u-gallery-modal-nav:hover {
+  .u-viewer__nav:hover {
     background: var(--u-surface);
   }
 }

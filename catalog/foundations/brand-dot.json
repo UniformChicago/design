@@ -4,5 +4,6 @@
   "purpose": "The brand dot: a drawn circle, never a typed period.",
   "layer": "blocks",
   "module": "core",
-  "css": ["dot.css"]
+  "css": ["dot.css"],
+  "blocks": ["u-dot"]
 }

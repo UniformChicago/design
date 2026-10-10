@@ -4,5 +4,6 @@
   "purpose": "A deliberately small set of single-purpose classes.",
   "layer": "utilities",
   "module": "core",
-  "css": ["utilities.css"]
+  "css": ["utilities.css"],
+  "blocks": ["u-flow", "u-sr"]
 }

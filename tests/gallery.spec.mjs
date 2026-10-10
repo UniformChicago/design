@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { tabKey } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
 
 // The built Playground, as deployed (its header is injected at build time).
@@ -13,12 +14,15 @@ test("Playground shell has zero axe violations (WCAG 2.2 AA + best practices)", 
   expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
 });
 
-test("keyboard: skip link first, and every control shows a visible focus ring", async ({ page }) => {
+test("keyboard: skip link first, and every control shows a visible focus ring", async ({
+  page,
+  browserName,
+}) => {
   await page.goto(GALLERY);
-  await page.keyboard.press("Tab");
+  await page.keyboard.press(tabKey(browserName));
   await expect(page.locator(".u-skip")).toBeFocused();
   for (let i = 0; i < 8; i++) {
-    await page.keyboard.press("Tab");
+    await page.keyboard.press(tabKey(browserName));
     const outline = await page.evaluate(() => {
       const el = document.activeElement;
       return el && el !== document.body ? getComputedStyle(el).outlineStyle : "none";

@@ -1,6 +1,8 @@
 /* Optional calculator, range and photo viewer components. Load after design.css. */
 /* Slider Component */
 .u-slider {
+  /* Filled share of the track; interactions.js keeps it in step with the value. */
+  --u-slider-progress: 50%;
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -15,8 +17,8 @@
   height: 6px;
   background: linear-gradient(
     to right,
-    var(--u-link) var(--progress, 50%),
-    color-mix(in srgb, var(--u-fg) 20%, transparent) var(--progress, 50%)
+    var(--u-link) var(--u-slider-progress),
+    color-mix(in srgb, var(--u-fg) 20%, transparent) var(--u-slider-progress)
   );
   border-radius: 999px;
 }
@@ -26,8 +28,8 @@
   height: 6px;
   background: linear-gradient(
     to right,
-    var(--u-link) var(--progress, 50%),
-    color-mix(in srgb, var(--u-fg) 20%, transparent) var(--progress, 50%)
+    var(--u-link) var(--u-slider-progress),
+    color-mix(in srgb, var(--u-fg) 20%, transparent) var(--u-slider-progress)
   );
   border-radius: 999px;
 }

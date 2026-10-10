@@ -7,17 +7,17 @@
   margin: 0 auto;
 }
 
-.u-donut-chart-segment {
+.u-donut-chart__segment {
   stroke: none;
 }
 
-.u-donut-chart-track {
+.u-donut-chart__track {
   fill: transparent;
   stroke: var(--u-line);
   stroke-width: 16;
 }
 
-.u-donut-chart-text {
+.u-donut-chart__text {
   fill: var(--u-fg);
   font-size: 18px;
   font-weight: 600;
@@ -25,7 +25,7 @@
   dominant-baseline: middle;
 }
 
-.u-donut-chart-label {
+.u-donut-chart__label {
   fill: var(--u-muted);
   font-size: 10px;
   text-anchor: middle;

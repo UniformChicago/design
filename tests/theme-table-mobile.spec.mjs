@@ -1,8 +1,13 @@
 import { test, expect } from "@playwright/test";
+import { allowClipboard } from "./support/browser.mjs";
 
 for (const width of [320, 390]) {
-  test(`theme variables stay readable and copy resets at ${width}px`, async ({ page, context }) => {
-    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  test(`theme variables stay readable and copy resets at ${width}px`, async ({
+    page,
+    context,
+    browserName,
+  }) => {
+    await allowClipboard(context, browserName);
     await page.setViewportSize({ width, height: 844 });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
@@ -24,7 +29,7 @@ for (const width of [320, 390]) {
     await expect(copy).not.toHaveAttribute("data-copied", "true");
     expect(errors).toEqual([]);
     for (const theme of ["dark", "light"]) {
-      await page.evaluate((value) => (document.documentElement.dataset.theme = value), theme);
+      await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);
       await table.screenshot({ path: test.info().outputPath(`tokens-${theme}.png`) });
     }
   });

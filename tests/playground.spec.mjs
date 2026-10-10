@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { allowClipboard } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
 const SITE = "http://127.0.0.1:4401/playground/";
 const openSettings = async (page) => {
@@ -12,8 +13,12 @@ const chooseStarter = async (page, id) => {
   else await page.locator(`[data-preset="${id}"]`).click();
 };
 
-test("patterns preserve edits, reset, change states and copy the current HTML", async ({ page, context }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+test("patterns preserve edits, reset, change states and copy the current HTML", async ({
+  page,
+  context,
+  browserName,
+}) => {
+  await allowClipboard(context, browserName);
   await page.goto(SITE + "#records");
   await openSettings(page);
   const preview = page.frameLocator("#preview");
@@ -48,7 +53,7 @@ test("all starter states render accessibly in both themes", async ({ page }) => 
       const states = await page.locator("#variant option").allTextContents();
       for (const state of states) {
         await page.locator("#variant").selectOption(state);
-        await expect(page.frameLocator("#preview").locator("html")).toHaveAttribute("data-theme", theme);
+        await expect(page.frameLocator("#preview").locator("html")).toHaveAttribute("data-u-theme", theme);
         // Audit the exact preview document separately so its no-script sandbox
         // cannot prevent axe from inspecting component content.
         await specimen.setContent(
@@ -207,14 +212,16 @@ test("live and markup use matching page, control and map geometry", async ({ pag
   await expect(live.getByRole("heading", { name: "Map and list", exact: true })).toBeVisible();
   const boxes = (frame) =>
     frame.locator("body").evaluate(async (body) => {
+      // Measure a finished frame: loaded stylesheets and fonts.
+      if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done));
       await document.fonts.ready;
       return [
         ".u-page-header",
-        ".u-map-toolbar",
-        ".u-map-views",
-        ".u-map-layout",
-        ".u-map-results",
-        ".u-map-surface",
+        ".u-map__toolbar",
+        ".u-map__views",
+        ".u-map__layout",
+        ".u-map__results",
+        ".u-map__surface",
       ].map((selector) => {
         const rect = body.querySelector(selector).getBoundingClientRect();
         return [rect.x, rect.y + window.scrollY, rect.width, rect.height].map(Math.round);
@@ -223,7 +230,8 @@ test("live and markup use matching page, control and map geometry", async ({ pag
   const initial = await boxes(live);
   await page.getByRole("button", { name: "Markup", exact: true }).click();
   await expect(page.locator("#preview")).toBeVisible();
-  expect(await boxes(page.frameLocator("#preview"))).toEqual(initial);
+  await expect(page.frameLocator("#preview").locator(".u-map__surface")).toBeVisible();
+  await expect.poll(() => boxes(page.frameLocator("#preview"))).toEqual(initial);
 });
 
 test("phone starter picker shows full names and stacks customization fields", async ({ page }) => {
@@ -257,7 +265,7 @@ for (const width of [320, 390, 430, 700]) {
     await page.goto(SITE + "#map-list");
     const live = page.frameLocator("#live-preview");
     const frame = page.locator("#live-preview");
-    const photo = live.locator(".u-property-thumbnail").first();
+    const photo = live.locator(".u-carousel").first();
     await expect(photo).toBeVisible();
     await expect
       .poll(() =>
@@ -271,13 +279,15 @@ for (const width of [320, 390, 430, 700]) {
     // A reserved desktop scrollbar gutter can be included in html.clientWidth.
     const availableWidth = await page.evaluate(() => document.body.getBoundingClientRect().width);
     expect(canvas.width).toBe(availableWidth);
-    const bounds = await photo.boundingBox();
-    expect(bounds.width).toBeGreaterThanOrEqual(availableWidth - 34);
-    expect(bounds.y).toBeLessThan(500);
+    // The frame lays out after its resize; wait for it to settle as the frame-height check above does.
+    await expect
+      .poll(async () => (await photo.boundingBox()).width)
+      .toBeGreaterThanOrEqual(availableWidth - 34);
+    expect((await photo.boundingBox()).y).toBeLessThan(500);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath("phone-preview.png") });
-    await live.locator('[data-select="courtyard"]').click();
-    const photos = live.locator(".u-property-photos");
+    await live.locator('[data-u-select="courtyard"]').click();
+    const photos = live.locator(".u-gallery__photos");
     await expect(photos).toBeVisible();
     await expect.poll(async () => (await photos.boundingBox()).y).toBeGreaterThanOrEqual(0);
     await expect.poll(async () => (await photos.boundingBox()).y).toBeLessThan(32);
@@ -288,7 +298,13 @@ for (const width of [320, 390, 430, 700]) {
       return target;
     });
     await expect.poll(() => photos.evaluate((el) => el.scrollLeft)).toBeCloseTo(snap, 0);
-    if (width === 390) {
+    // A native finger drag needs CDP input, which only Chromium offers; on WebKit the drag is verified on
+    // a real iPhone at each device checkpoint.
+    if (
+      width === 390 &&
+      info.project.use.defaultBrowserType !== "webkit" &&
+      info.project.use.defaultBrowserType !== "firefox"
+    ) {
       await photos.evaluate((el) => {
         el.scrollLeft = 0;
       });
@@ -324,8 +340,8 @@ for (const width of [320, 390, 430, 700]) {
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
       await page.locator(`[data-theme-choice="${theme}"]`).click();
-      await live.locator('[data-select="courtyard"]').click();
-      await expect(live.locator("html")).toHaveAttribute("data-theme", theme);
+      await live.locator('[data-u-select="courtyard"]').click();
+      await expect(live.locator("html")).toHaveAttribute("data-u-theme", theme);
       await photos.scrollIntoViewIfNeeded();
       await page.screenshot({ path: info.outputPath(`phone-photos-${theme}.png`) });
       await live.locator("#map-selection").focus();
@@ -336,11 +352,11 @@ for (const width of [320, 390, 430, 700]) {
     await filter.scrollIntoViewIfNeeded();
     const filterPosition = await page.evaluate(() => scrollY);
     await filter.selectOption("House");
-    await expect(live.locator("[data-map-count]")).toHaveText("2 properties · 2 on map");
+    await expect(live.locator("[data-u-map-count]")).toHaveText("2 properties · 2 on map");
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     );
     expect(await page.evaluate(() => scrollY)).toBe(filterPosition);
-    await expect(live.locator("[data-selection-facts]")).toBeHidden();
+    await expect(live.locator("[data-u-selection-facts]")).toBeHidden();
   });
 }

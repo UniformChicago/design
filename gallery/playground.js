@@ -5,7 +5,7 @@ let active = presets[0];
 let mode = "live";
 const liveFrame = $("live-preview");
 // The preview starts in the page theme; its own Light/Dark control changes only the preview.
-let theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+let theme = document.documentElement.dataset.uTheme === "light" ? "light" : "dark";
 let renderTimer;
 let copyTimer;
 $("customize-toggle").addEventListener("click", () => {
@@ -28,7 +28,7 @@ function updatePreview() {
   const doc = frame.contentDocument;
   const content = doc?.querySelector(".p-content");
   if (!previewReady || !content || !pendingContent) return;
-  doc.documentElement.dataset.theme = theme;
+  doc.documentElement.dataset.uTheme = theme;
   content.replaceChildren(doc.importNode(pendingContent, true));
 }
 frame.addEventListener("load", () => {
@@ -36,8 +36,16 @@ frame.addEventListener("load", () => {
   updatePreview();
 });
 const policy = `default-src 'none'; img-src 'self' ${new URL("../gallery/img/", location.href).href}; style-src ${css} ${previewCss} ${mapCss} ${widgetsCss}; font-src ${new URL("../dist/fonts/", location.href).href}; base-uri 'none'; form-action 'none'`;
-if (!frame.getAttribute("srcdoc"))
-  frame.srcdoc = `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${escapeAttribute(policy)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="${widgetsCss}"><link rel="stylesheet" href="${previewCss}"><link rel="stylesheet" href="${mapCss}"><link rel="stylesheet" href="${contextCss}"><title>Pattern preview</title></head><body class="u-root"><main class="p-content" aria-label="Component preview"></main></body></html>`;
+// Firefox does not match 'self' inside an about:srcdoc document, so the preview's policy always names
+// the exact stylesheet, image and font URLs. The built page's initial preview keeps its content.
+const previewShell =
+  frame.getAttribute("srcdoc") ||
+  `<!doctype html><html lang="en" data-u-theme="${theme}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content=""><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="${widgetsCss}"><link rel="stylesheet" href="${previewCss}"><link rel="stylesheet" href="${mapCss}"><title>Pattern preview</title></head><body class="u-root"><main class="p-content" aria-label="Component preview"></main></body></html>`;
+const previewDocument = previewShell.replace(
+  /(<meta http-equiv="Content-Security-Policy" content=")[^"]*(")/,
+  `$1${escapeAttribute(policy)}$2`,
+);
+if (previewDocument !== frame.getAttribute("srcdoc")) frame.srcdoc = previewDocument;
 
 function syncPreview() {
   const live = Boolean(active.live && mode === "live");
@@ -61,7 +69,7 @@ function syncPreview() {
       f.id = f === targetFrame ? "live-preview" : "live-preview-cache-" + index;
     });
     if (targetFrame.contentDocument?.documentElement)
-      targetFrame.contentDocument.documentElement.dataset.theme = theme;
+      targetFrame.contentDocument.documentElement.dataset.uTheme = theme;
   } else {
     document.querySelectorAll("#canvas iframe:not(#preview)").forEach((f) => {
       f.hidden = true;
@@ -89,7 +97,7 @@ function syncMobileOverlay() {
       phone.matches &&
       !target.hidden &&
       Boolean(
-        doc?.querySelector(".u-gallery-modal[open], .u-map-selection [data-selection-facts]:not([hidden])"),
+        doc?.querySelector(".u-viewer[open], .u-map__selection [data-u-selection-facts]:not([hidden])"),
       );
     locked ||= !target.hidden && Boolean(doc?.querySelector("dialog[open], [popover]:popover-open"));
     if (expanded && !target.classList.contains("g-preview-fullscreen")) {
@@ -107,7 +115,7 @@ function syncMobileOverlay() {
     } else if (!expanded && target.classList.contains("g-preview-fullscreen")) {
       // Restore the embedded viewport before returning the frame to document flow.
       const position = overlayPositions.get(target);
-      doc.querySelector(".u-map-selection")?.scrollTo({ top: 0, behavior: "instant" });
+      doc.querySelector(".u-map__selection")?.scrollTo({ top: 0, behavior: "instant" });
       if (position) {
         target.height = position.height;
         target.contentWindow.scrollTo({ left: position.x, top: position.y, behavior: "instant" });
@@ -201,7 +209,7 @@ function render(forceMarkup = true) {
   } else content.append(...parsed.body.childNodes);
   pendingContent = content;
   updatePreview();
-  $("canvas").dataset.theme = theme;
+  $("canvas").dataset.uTheme = theme;
   syncPreview();
 }
 function save() {

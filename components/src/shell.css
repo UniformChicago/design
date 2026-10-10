@@ -14,14 +14,14 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
-.u-shell-header-actions {
+.u-shell-header__actions {
   display: flex;
   align-items: center;
   gap: var(--u-space-2);
   margin-left: auto;
 }
 
-.u-shell-icon {
+.u-button--icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -33,7 +33,7 @@
   font-size: 0;
 }
 
-.u-shell-header-actions .u-button {
+.u-shell-header__actions .u-button {
   margin: 0;
 }
 
@@ -49,7 +49,7 @@
     padding-inline: var(--u-space-4);
     gap: var(--u-space-2);
   }
-  .u-shell-header-actions {
+  .u-shell-header__actions {
     gap: var(--u-space-1);
   }
 }

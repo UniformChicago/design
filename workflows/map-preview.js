@@ -3,9 +3,9 @@ maplibre.setWorkerUrl(
   new URL("../dist/vendor/maplibre/maplibre-gl-worker.mjs?v=6.13.0", import.meta.url).href,
 );
 (() => {
-  const root = document.querySelector("[data-map-preview]");
-  const records = [...root.querySelectorAll("[data-property]")].map((card) => ({
-    id: card.dataset.property,
+  const root = document.querySelector("[data-u-map-list]");
+  const records = [...root.querySelectorAll("[data-u-record]")].map((card) => ({
+    id: card.dataset.uRecord,
     title: card.querySelector("h2").textContent,
     label: card.querySelector("strong").textContent,
     location: card.hasAttribute("data-lat") ? [Number(card.dataset.lat), Number(card.dataset.lng)] : null,
@@ -24,15 +24,15 @@ const modal = document.getElementById("gallery-modal");
 if (modal) {
   const modalImg = document.getElementById("gallery-image");
   const modalCaption = document.getElementById("gallery-caption");
-  const closeBtn = modal.querySelector(".u-gallery-modal-close");
-  const prevBtn = modal.querySelector(".u-gallery-modal-prev");
-  const nextBtn = modal.querySelector(".u-gallery-modal-next");
+  const closeBtn = modal.querySelector(".u-viewer__close");
+  const prevBtn = modal.querySelector(".u-viewer__nav--prev");
+  const nextBtn = modal.querySelector(".u-viewer__nav--next");
   const mobile = matchMedia("(max-width: 700px)");
   const photoList = document.createElement("div");
-  photoList.className = "u-gallery-mobile";
-  modal.querySelector(".u-gallery-modal-content").append(photoList);
+  photoList.className = "u-viewer__stack";
+  modal.querySelector(".u-viewer__content").append(photoList);
   modalImg.draggable = false;
-  document.querySelectorAll(".u-property-thumbnail img, .u-property-photos img").forEach((img) => {
+  document.querySelectorAll(".u-carousel img, .u-gallery__photos img").forEach((img) => {
     img.draggable = false;
   });
   let currentImages = [];
@@ -53,14 +53,12 @@ if (modal) {
   };
 
   document.addEventListener("click", (e) => {
-    if (e.target.matches(".u-property-thumbnail img, .u-property-photos img")) {
+    if (e.target.matches(".u-carousel img, .u-gallery__photos img")) {
       const figure = e.target.closest("figure");
-      const gallery = figure.closest(".u-property-gallery") || figure.closest(".u-map-card");
+      const gallery = figure.closest(".u-gallery") || figure.closest(".u-map-card");
 
       if (gallery) {
-        currentImages = Array.from(
-          gallery.querySelectorAll(".u-property-thumbnail img, .u-property-photos img"),
-        );
+        currentImages = Array.from(gallery.querySelectorAll(".u-carousel img, .u-gallery__photos img"));
       } else {
         currentImages = [e.target];
       }
@@ -87,7 +85,7 @@ if (modal) {
 
   closeBtn.addEventListener("click", () => modal.close());
   modal.addEventListener("click", (e) => {
-    if (e.target === modal || e.target === modal.querySelector(".u-gallery-modal-content")) {
+    if (e.target === modal || e.target === modal.querySelector(".u-viewer__content")) {
       modal.close();
     }
   });
@@ -107,21 +105,21 @@ if (modal) {
   });
 
   function dismissWithMotion() {
-    if (modal.classList.contains("u-swipe-dismiss")) return;
+    if (modal.dataset.uState === "dismissing") return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       modal.close();
       return;
     }
     const finish = (event) => {
-      if (event && event.target !== modal.querySelector(".u-gallery-modal-content")) return;
+      if (event && event.target !== modal.querySelector(".u-viewer__content")) return;
       clearTimeout(timer);
       modal.removeEventListener("animationend", finish);
       modal.close();
-      modal.classList.remove("u-swipe-dismiss");
+      delete modal.dataset.uState;
     };
     modal.addEventListener("animationend", finish);
     const timer = setTimeout(finish, 400);
-    modal.classList.add("u-swipe-dismiss");
+    modal.dataset.uState = "dismissing";
   }
   let touchStartX = 0;
   let swipeStart;

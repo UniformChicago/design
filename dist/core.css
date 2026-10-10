@@ -1,7 +1,7 @@
 /* Generated from tokens/tokens.json by build/build.mjs. Do not edit. */
 @layer u.reset, u.tokens, u.base, u.composition, u.blocks, u.utilities;
 @layer u.tokens {
-:root {
+:where(:root, .u-root) {
   --u-ink: #14212b;
   --u-paper: #f3f5f6;
   --u-slate: #5e6e79;
@@ -97,9 +97,9 @@
 }
 }
 @layer u.tokens {
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
+:where(:root, .u-root),
+[data-u-theme="dark"] {
+  --u-color-scheme: dark;
   --u-bg: var(--u-night);
   --u-fg: var(--u-paper);
   --u-muted: var(--u-mist);
@@ -114,8 +114,9 @@
   --u-button-fg: var(--u-night);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+:where([data-u-theme="light"] .u-root),
+[data-u-theme="light"] {
+  --u-color-scheme: light;
   --u-bg: #fff;
   --u-fg: var(--u-ink);
   --u-muted: var(--u-slate);
@@ -131,6 +132,10 @@
 }
 }
 @layer u.base {
+:where(.u-root, [data-u-theme]) {
+  color-scheme: var(--u-color-scheme);
+}
+
 .u-root {
   box-sizing: border-box;
 }
@@ -185,19 +190,19 @@
 }
 
 @media (max-width: 700px) {
-  .u-swipe-dismiss:not(.u-gallery-modal) {
+  [data-u-state="dismissing"]:not(.u-viewer) {
     animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
     pointer-events: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .u-swipe-dismiss:not(.u-gallery-modal) {
+  [data-u-state="dismissing"]:not(.u-viewer) {
     animation: none;
   }
 }
 
-html:has(dialog[open], [popover]:popover-open) {
+html:has(dialog:modal) {
   overflow: hidden;
 }
 
@@ -216,6 +221,20 @@ html[data-u-touch] .u-root :focus-visible {
 }
 }
 @layer u.composition {
+.u-stack {
+  --u-stack-space: var(--u-space-5);
+  display: grid;
+  gap: var(--u-stack-space);
+}
+
+.u-cluster {
+  --u-cluster-space: var(--u-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-cluster-space);
+}
+
 .u-actions {
   display: flex;
   align-items: center;
@@ -223,9 +242,51 @@ html[data-u-touch] .u-root :focus-visible {
   gap: var(--u-space-2) var(--u-space-3);
 }
 
-.u-stack {
+.u-grid {
+  --u-grid-min: 240px;
+  --u-grid-space: var(--u-space-5);
   display: grid;
-  gap: var(--u-space-5);
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--u-grid-min), 100%), 1fr));
+  gap: var(--u-grid-space);
+}
+
+.u-sidebar {
+  --u-sidebar-width: 240px;
+  --u-sidebar-content-min: 50%;
+  --u-sidebar-space: var(--u-space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-sidebar-space);
+}
+.u-sidebar > :first-child {
+  flex-basis: var(--u-sidebar-width);
+  flex-grow: 1;
+}
+.u-sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--u-sidebar-content-min);
+}
+
+.u-switcher {
+  --u-switcher-threshold: 640px;
+  --u-switcher-space: var(--u-space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-switcher-space);
+}
+.u-switcher > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--u-switcher-threshold) - 100%) * 999);
+}
+
+.u-center {
+  --u-center-max: 1240px;
+  --u-center-gutter: var(--u-space-5);
+  box-sizing: content-box;
+  max-inline-size: var(--u-center-max);
+  margin-inline: auto;
+  padding-inline: var(--u-center-gutter);
 }
 
 .u-columns {
@@ -373,13 +434,13 @@ html[data-u-touch] .u-root :focus-visible {
   border-radius: 50%;
 }
 
-.u-check--done .u-check__status {
+.u-check[data-u-state="done"] .u-check__status {
   border-color: var(--u-ok);
   background: var(--u-ok);
   box-shadow: inset 0 0 0 3px var(--u-surface);
 }
 
-.u-check--progress .u-check__status {
+.u-check[data-u-state="progress"] .u-check__status {
   border-color: var(--u-warn);
   background: linear-gradient(90deg, var(--u-warn) 50%, transparent 50%);
 }
@@ -563,7 +624,7 @@ html[data-u-touch] .u-root :focus-visible {
   border-color: var(--u-accent);
 }
 
-.u-field-error {
+.u-field__error {
   display: block;
   margin-top: var(--u-space-2);
   color: var(--u-fg);
@@ -846,7 +907,7 @@ html[data-u-touch] .u-root :focus-visible {
   cursor: pointer;
 }
 
-.u-table-detail {
+.u-table__detail {
   width: 40px;
   min-height: 40px;
   padding: 0;
@@ -943,5 +1004,12 @@ html[data-u-touch] .u-root :focus-visible {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.u-flow > * + * {
+  margin-block-start: var(--u-flow-space, 1em);
+}
+.u-flow {
+  --u-flow-space: 1em;
 }
 }

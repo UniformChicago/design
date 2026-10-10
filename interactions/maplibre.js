@@ -81,9 +81,9 @@
       currentStyle;
     let visible = new Set(records.map((record) => record.id));
     const markers = new Map();
-    const themeRoot = root.closest("[data-theme]") || document.documentElement;
+    const themeRoot = root.closest("[data-u-theme]") || document.documentElement;
     const style = () =>
-      provider.style || (themeRoot.dataset.theme === "light" ? provider.lightStyle : provider.darkStyle);
+      provider.style || (themeRoot.dataset.uTheme === "light" ? provider.lightStyle : provider.darkStyle);
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     let memberDialog;
     function closeMembers(restoreFocus = true) {
@@ -108,7 +108,7 @@
       hint.className = "u-hint";
       hint.textContent = "Choose a property to see its details.";
       const list = document.createElement("div");
-      list.className = "u-map-member-list";
+      list.className = "u-map-members__list";
       for (const record of members) {
         const button = document.createElement("button");
         button.type = "button";
@@ -166,7 +166,7 @@
           const button = document.createElement("button");
           button.type = "button";
           const clustered = members.length > 1;
-          button.className = clustered ? "u-map-price u-map-cluster" : "u-map-price";
+          button.className = clustered ? "u-map-marker u-map-marker--cluster" : "u-map-marker";
           button.textContent = clustered ? String(members.length) : members[0].label;
           button.setAttribute(
             "aria-label",
@@ -290,7 +290,7 @@
         const controls = {
           onAdd(instance) {
             const group = document.createElement("div");
-            group.className = "u-map-zoom maplibregl-ctrl";
+            group.className = "u-geo-map__zoom maplibregl-ctrl";
             for (const [label, text, action] of [
               [
                 "Fit all results",
@@ -358,7 +358,7 @@
     const theme = new MutationObserver(() => {
       if (style() !== currentStyle) reload();
     });
-    theme.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme"] });
+    theme.observe(themeRoot, { attributes: true, attributeFilter: ["data-u-theme"] });
     const api = {
       reload,
       select(id) {
@@ -377,7 +377,7 @@
       },
       preview(id) {
         for (const { button, members } of markers.values())
-          button.dataset.preview = String(members.some((record) => record.id === id));
+          button.dataset.uPreview = String(members.some((record) => record.id === id));
       },
       filter(visibleIds) {
         closeMembers();

@@ -18,5 +18,6 @@
   "verification": ["npm run test:a11y"],
   "introduced": "0.1.12-local",
   "module": "app",
-  "css": ["stats.css"]
+  "css": ["stats.css"],
+  "blocks": ["u-stat", "u-stats"]
 }

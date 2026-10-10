@@ -25,7 +25,7 @@ Uniform Design brings brand tokens, CSS components, and self-hosted typography i
 
 - **HTML first.** Plain `u-*` CSS classes. No framework or component JavaScript required.
 - **Shared brand values.** Tokens generate CSS variables, TypeScript constants, and Python constants.
-- **Two themes.** Dark by default; light wherever you set `data-theme="light"`.
+- **Two themes.** Dark by default; light wherever you set `data-u-theme="light"`.
 - **Self-hosted assets.** Fonts, logos, styles, and optional animation ship together. Ordinary components require no runtime CDN requests; the optional map requests its configured tile provider.
 - **CSP-conscious.** External CSS, with no inline styles or `data:` assets required for components.
 - **Small dependency surface.** No runtime package dependencies; a Node build produces committed assets and a SHA-256 manifest.
@@ -68,7 +68,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 ### 3. Compose with semantic HTML
 
 ```html
-<body class="u-root" data-theme="light">
+<body class="u-root" data-u-theme="light">
   <main class="u-panel">
     <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
     <p class="u-lede">A clear place to begin.</p>
@@ -77,7 +77,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 </body>
 ```
 
-Omit `data-theme="light"` for dark mode. Theme attributes can also be applied to individual sections. Styles define root-level theme variables and `color-scheme`; evaluate those global defaults when embedding the kit in an existing application.
+Omit `data-u-theme="light"` for dark mode. Theme attributes can also be applied to individual sections. Styles define root-level theme variables and `color-scheme`; evaluate those global defaults when embedding the kit in an existing application.
 
 Use native elements for their behavior: anchors for navigation, buttons for actions, and labels associated with form controls. CSS supplies presentation; your markup and application supply semantics and behavior.
 

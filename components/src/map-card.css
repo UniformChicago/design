@@ -6,7 +6,7 @@
   background: var(--u-bg);
 }
 
-.u-map-card[data-selected="true"] {
+.u-map-card[data-u-selected="true"] {
   border-color: var(--u-link);
   box-shadow: inset 3px 0 var(--u-link);
 }
@@ -15,11 +15,11 @@
   margin-block: var(--u-space-2);
 }
 
-.u-map-card[data-preview="true"] {
+.u-map-card[data-u-preview="true"] {
   border-color: var(--u-link);
 }
 
-.u-map-card-select {
+.u-map-card__select {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -31,7 +31,7 @@
   cursor: pointer;
 }
 
-.u-map-card-select:focus-visible {
+.u-map-card__select:focus-visible {
   outline-offset: -3px;
 }
 

@@ -1,7 +1,7 @@
 /* Generated from tokens/tokens.json by build/build.mjs. Do not edit. */
 @layer u.reset, u.tokens, u.base, u.composition, u.blocks, u.utilities;
 @layer u.tokens {
-:root {
+:where(:root, .u-root) {
   --u-ink: #14212b;
   --u-paper: #f3f5f6;
   --u-slate: #5e6e79;

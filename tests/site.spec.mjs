@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { allowClipboard } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, readdirSync } from "node:fs";
 
@@ -37,6 +38,12 @@ for (const path of [
     // Axe injects its own script into the deliberately script-free preview.
     // Check application console output before that instrumentation.
     page.off("console", consoleError);
+    // Scripts may navigate a preview frame after the page loads; audit once every frame has finished.
+    await page.waitForFunction(() =>
+      [...document.querySelectorAll("iframe")].every(
+        (frame) => frame.contentDocument?.readyState === "complete",
+      ),
+    );
     expect(await axe(page)).toEqual([]);
   });
 
@@ -58,11 +65,11 @@ test("the light theme also has zero axe violations, and the choice survives a re
   const toggle = page.locator("#s-theme");
   await expect(toggle).toHaveAccessibleName("Switch to light theme");
   await toggle.click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-u-theme", "light");
   await expect(toggle).toHaveAccessibleName("Switch to dark theme");
   expect(await axe(page)).toEqual([]);
   await page.reload();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("html")).toHaveAttribute("data-u-theme", "light");
 });
 
 test("docs and Playground share one header: same position, size and controls", async ({ page }) => {
@@ -77,7 +84,7 @@ test("docs and Playground share one header: same position, size and controls", a
       return {
         header: box(document.querySelector(".u-shell-header")),
         brand: box(document.querySelector(".s-brand")),
-        controls: [...document.querySelectorAll(".u-shell-header-actions > *")].map(box),
+        controls: [...document.querySelectorAll(".u-shell-header__actions > *")].map(box),
       };
     });
   };
@@ -113,7 +120,7 @@ test("each live example renders its source exactly, and the code block shows tha
 });
 
 test("copy buttons appear with JavaScript and copy the code", async ({ page, context, browserName }) => {
-  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await allowClipboard(context, browserName);
   await page.goto(SITE + "/");
   const first = page.locator("#install button[data-copy]").first();
   await expect(first).toBeVisible();

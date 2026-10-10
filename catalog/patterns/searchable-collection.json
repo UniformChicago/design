@@ -19,5 +19,6 @@
   "verification": ["npm run test:a11y"],
   "introduced": "0.1.12-local",
   "module": "app",
-  "css": ["toolbar.css"]
+  "css": ["toolbar.css"],
+  "blocks": ["u-toolbar"]
 }

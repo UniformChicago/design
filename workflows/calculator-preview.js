@@ -39,8 +39,8 @@ export function connectCalculator(root) {
   const taxesLabel = root.querySelector("#calc-taxes-label");
   const hoaOutput = root.querySelector("#calc-hoa");
 
-  const segments = root.querySelectorAll(".u-donut-chart-segment");
-  const totalText = root.querySelector(".u-donut-chart-text");
+  const segments = root.querySelectorAll(".u-donut-chart__segment");
+  const totalText = root.querySelector(".u-donut-chart__text");
 
   function calculate() {
     const price = Math.min(1e12, Math.max(0, Number(priceInput.value) || 0));
@@ -74,7 +74,8 @@ export function connectCalculator(root) {
 
     if (taxesOutput) {
       taxesOutput.textContent = `$${Math.round(monthlyTaxes).toLocaleString()}`;
-      taxesLabel.classList.toggle("u-legend-item--excluded", !includeTaxes.checked);
+      if (includeTaxes.checked) delete taxesLabel.dataset.uState;
+      else taxesLabel.dataset.uState = "excluded";
     }
 
     if (hoaOutput) hoaOutput.textContent = `$${monthlyHOA.toLocaleString()}`;

@@ -58,7 +58,7 @@
       if (!record.location) continue;
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "u-map-price";
+      button.className = "u-map-marker";
       button.textContent = record.label;
       button.setAttribute("aria-label", `Select ${record.title}, ${record.label}`);
       button.setAttribute("aria-pressed", "false");
@@ -77,7 +77,7 @@
       const marker = L.marker(record.location, {
         icon: L.divIcon({
           html: button,
-          className: "u-map-marker",
+          className: "u-geo-map__marker",
           iconSize: [108, 44],
           iconAnchor: [54, 22],
         }),
@@ -105,7 +105,7 @@
           throw new TypeError("Source must return GeoJSON");
         const next = L.geoJSON(data, {
           interactive: false,
-          style: () => ({ className: "u-map-boundary", weight: 1, fillOpacity: 0.45 }),
+          style: () => ({ className: "u-geo-map__boundary", weight: 1, fillOpacity: 0.45 }),
         });
         if (geography) map.removeLayer(geography);
         geography = next.addTo(map);
@@ -127,7 +127,7 @@
     const api = {
       reload,
       preview(id) {
-        for (const [key, { button }] of markers) button.dataset.preview = String(key === id);
+        for (const [key, { button }] of markers) button.dataset.uPreview = String(key === id);
       },
       select(id) {
         selected = id;

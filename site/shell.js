@@ -6,7 +6,7 @@ const toggle = document.getElementById("s-theme");
 if (toggle) {
   // The label names the current theme; clicking switches to the other one.
   const sync = () => {
-    const light = root.dataset.theme === "light";
+    const light = root.dataset.uTheme === "light";
     toggle.innerHTML = icon(light ? "moon" : "sun");
     toggle.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} theme`);
     toggle.title = toggle.getAttribute("aria-label");
@@ -14,16 +14,16 @@ if (toggle) {
   sync();
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+    root.dataset.uTheme = root.dataset.uTheme === "light" ? "dark" : "light";
     try {
-      localStorage.setItem("u-docs-theme", root.dataset.theme);
+      localStorage.setItem("u-docs-theme", root.dataset.uTheme);
     } catch {}
     sync();
     const status = document.getElementById("s-status");
     if (status) {
       status.textContent = "";
       setTimeout(
-        () => (status.textContent = `${root.dataset.theme === "light" ? "Light" : "Dark"} theme`),
+        () => (status.textContent = `${root.dataset.uTheme === "light" ? "Light" : "Dark"} theme`),
         50,
       );
     }

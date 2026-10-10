@@ -4,5 +4,15 @@
   "purpose": "Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.",
   "layer": "composition",
   "module": "core",
-  "css": ["composition.css"]
+  "css": ["composition.css"],
+  "blocks": [
+    "u-actions",
+    "u-center",
+    "u-cluster",
+    "u-columns",
+    "u-grid",
+    "u-sidebar",
+    "u-stack",
+    "u-switcher"
+  ]
 }

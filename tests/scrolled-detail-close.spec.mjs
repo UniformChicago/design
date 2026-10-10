@@ -6,13 +6,13 @@ test("scrolled mobile details close without moving the preview or leaving header
   await page.goto("http://127.0.0.1:4401/playground/#map-list");
   const preview = page.locator("#live-preview");
   const live = page.frameLocator("#live-preview");
-  const card = live.locator('[data-select="courtyard"]');
+  const card = live.locator('[data-u-select="courtyard"]');
   await card.scrollIntoViewIfNeeded();
   const before = await preview.boundingBox();
   const scroll = await page.evaluate(() => scrollY);
   await card.click();
   await expect(preview).toHaveClass(/g-preview-fullscreen/);
-  const details = live.locator(".u-map-selection");
+  const details = live.locator(".u-map__selection");
   await page.waitForTimeout(350);
   await details.evaluate((e) => (e.scrollTop = e.scrollHeight));
   expect(await details.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
@@ -32,7 +32,7 @@ test("scrolled mobile details close without moving the preview or leaving header
 test("touch clears outlines and sticky hover while keyboard focus remains visible", async ({
   page,
 }, info) => {
-  test.skip(info.project.name !== "mobile", "Requires a touch pointer");
+  test.skip(!info.project.use.hasTouch, "Requires a touch pointer");
   await page.goto("http://127.0.0.1:4401/workflows/map.html");
   const filter = page.getByRole("button", { name: "Clear filter", exact: true });
   const baseline = await filter.evaluate((e) => ({
@@ -65,7 +65,7 @@ test("property share pages expose photo metadata without scripts and generic pag
     expect(html).toContain(
       `property="og:image" content="https://design.uniformrealestate.com/share/${photo}.jpg"`,
     );
-    expect(html).toContain(`data-initial-property="${id}"`);
+    expect(html).toContain(`data-u-initial-record="${id}"`);
     const image = await page.request.get(`http://127.0.0.1:4401/share/${photo}.jpg`);
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toContain("image/jpeg");

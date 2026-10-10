@@ -1,4 +1,4 @@
-.u-property-thumbnail {
+.u-carousel {
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -7,8 +7,8 @@
   background: var(--u-surface);
 }
 
-.u-property-thumbnail svg,
-.u-property-thumbnail img {
+.u-carousel svg,
+.u-carousel img {
   object-fit: cover;
   position: absolute;
   inset: 0;
@@ -17,7 +17,7 @@
   height: 100%;
 }
 
-.u-property-thumbnail {
+.u-carousel {
   display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
@@ -31,17 +31,17 @@
   margin-bottom: var(--u-space-3);
 }
 
-.u-property-thumbnail::-webkit-scrollbar {
+.u-carousel::-webkit-scrollbar {
   display: none;
 }
 
-.u-property-thumbnail > img {
+.u-carousel > img {
   position: static;
   flex: 0 0 100%;
   scroll-snap-align: center;
 }
 
-.u-property-thumbnail figcaption {
+.u-carousel figcaption {
   position: absolute;
   inset: auto auto var(--u-space-2) var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
@@ -51,6 +51,6 @@
   font-size: 11px;
 }
 
-.u-property-thumbnail img {
+.u-carousel img {
   cursor: zoom-in;
 }

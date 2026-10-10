@@ -52,7 +52,7 @@
         const max = slider.max === "" ? 100 : Number(slider.max);
         const progress =
           max > min ? Math.max(0, Math.min(100, ((Number(slider.value) - min) / (max - min)) * 100)) : 0;
-        slider.style.setProperty("--progress", `${progress}%`);
+        slider.style.setProperty("--u-slider-progress", `${progress}%`);
       };
       update();
       listen(slider, "input", update);
@@ -62,7 +62,7 @@
       const dialog = scope.querySelector(`#${CSS.escape(trigger.dataset.uDialogOpen)}`);
       if (!dialog || typeof dialog.showModal !== "function") continue;
       trigger.hidden = false;
-      if (dialog.classList.contains("u-gallery-modal")) {
+      if (dialog.classList.contains("u-viewer")) {
         let start;
         listen(dialog, "touchstart", (event) => {
           start = dialog.scrollTop <= 1 && event.touches.length === 1 ? event.touches[0] : null;
@@ -77,16 +77,16 @@
           if (!swipe || !end || !root.matchMedia("(max-width: 700px)").matches) return;
           if (end.clientY - swipe.clientY <= 80 || Math.abs(end.clientX - swipe.clientX) >= 50) return;
           if (root.matchMedia("(prefers-reduced-motion: reduce)").matches) return dialog.close();
-          if (dialog.classList.contains("u-swipe-dismiss")) return;
+          if (dialog.dataset.uState === "dismissing") return;
           const finish = () => {
             clearTimeout(timer);
             dialog.removeEventListener("animationend", finish);
             dialog.close();
-            dialog.classList.remove("u-swipe-dismiss");
+            delete dialog.dataset.uState;
           };
           dialog.addEventListener("animationend", finish);
           const timer = setTimeout(finish, 400);
-          dialog.classList.add("u-swipe-dismiss");
+          dialog.dataset.uState = "dismissing";
         });
       }
       listen(trigger, "click", () => {
@@ -141,7 +141,7 @@
           step.hidden = i !== index;
         });
         markers.forEach((marker, i) => {
-          marker.dataset.complete = String(i < index);
+          marker.dataset.uComplete = String(i < index);
           if (i === index) marker.setAttribute("aria-current", "step");
           else marker.removeAttribute("aria-current");
         });
@@ -197,7 +197,7 @@
           const title = row.querySelector("th")?.textContent || "";
           row.hidden = !(
             title.toLocaleLowerCase().includes(query) &&
-            (filter.value === "all" || row.dataset.state === filter.value)
+            (filter.value === "all" || row.dataset.uState === filter.value)
           );
           if (!row.hidden) matches++;
         }

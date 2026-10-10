@@ -102,10 +102,10 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
       <a href="${root}" class="s-brand" aria-label="Uniform Design components" title="Components"${current === "docs" ? ' aria-current="page"' : ""}
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
-      <span class="u-shell-header-actions">
-        <nav class="s-pages" aria-label="Site navigation"><a class="u-button u-button--quiet u-shell-icon" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
-        <button type="button" class="u-button u-button--quiet s-theme u-shell-icon" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
-        <a class="u-button u-button--quiet u-shell-icon" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
+      <span class="u-shell-header__actions">
+        <nav class="s-pages" aria-label="Site navigation"><a class="u-button u-button--quiet u-button--icon" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
+        <button type="button" class="u-button u-button--quiet s-theme u-button--icon" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
+        <a class="u-button u-button--quiet u-button--icon" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
       </span>
 
     </header>`;
@@ -173,7 +173,7 @@ const marks = ["wordmark", "real-estate", "transaction", "icon"]
   .filter(([f]) => svgs.includes(f))
   .map(
     ([f, theme, label]) =>
-      `<li><div class="s-mark-preview" data-theme="${theme}"><img src="dist/svg/${f}" alt="" width="200" height="56" /></div><div class="s-mark-info"><strong>${f.includes("wordmark") ? "Wordmark" : f.includes("real-estate") ? "Real estate" : f.includes("transaction") ? "Transaction" : "Symbol"} · ${label}</strong><a href="dist/svg/${f}" download aria-label="Download ${esc(f)}">Download SVG <span aria-hidden="true">↓</span></a></div></li>`,
+      `<li><div class="s-mark-preview" data-u-theme="${theme}"><img src="dist/svg/${f}" alt="" width="200" height="56" /></div><div class="s-mark-info"><strong>${f.includes("wordmark") ? "Wordmark" : f.includes("real-estate") ? "Real estate" : f.includes("transaction") ? "Transaction" : "Symbol"} · ${label}</strong><a href="dist/svg/${f}" download aria-label="Download ${esc(f)}">Download SVG <span aria-hidden="true">↓</span></a></div></li>`,
   );
 
 // --- Page
@@ -239,7 +239,10 @@ cpSync(join(ROOT, "gallery"), join(OUT, "playground"), { recursive: true });
 // Ship the initial lab as HTML; enhancement must not reveal an entire hidden page.
 const initialPreset = presets[0];
 const initialCode = initialPreset.render(initialPreset.title, initialPreset.states[0]);
-const initialPreview = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../dist/design.css?v=${createHash(
+// Firefox does not match 'self' inside about:srcdoc, so this static first preview allows http(s)
+// stylesheets, images and fonts while still blocking every script, inline style and frame. The Playground
+// script swaps in a policy naming the exact URLs before any edit is shown.
+const initialPreview = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src http: https:; style-src http: https:; font-src http: https:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="../dist/design.css?v=${createHash(
   "sha256",
 )
   .update(readFileSync(join(ROOT, "dist/design.css")))
@@ -311,15 +314,15 @@ for (const page of routes.map((route) => route.file)) {
       '<div class="u-app">',
       `${makeHeader("../", false, "patterns")}<div class="u-shell-layout u-shell-main s-explore"><div class="u-app u-workbench s-pattern-layout">`,
     )
-    .replace(/<a class="u-app-brand"[\s\S]*?<\/a>/, '<p class="u-eyebrow">Reference patterns</p>')
-    .replace(/<div class="u-app-utility">[\s\S]*?<\/div>/, "")
+    .replace(/<a class="u-app__brand"[\s\S]*?<\/a>/, '<p class="u-eyebrow">Reference patterns</p>')
+    .replace(/<div class="u-app__utility">[\s\S]*?<\/div>/, "")
     .replace(
       /<span class="u-eyebrow" style="[^"]*">Resources<\/span>[\s\S]*?<a href="..\/playground\/">Playground<\/a>/g,
       "",
     )
     .replace(
-      /<nav class="u-nav u-desktop-nav"[\s\S]*?<\/nav>/,
-      workspaceNav("../", page).replace('class="u-nav"', 'class="u-nav u-desktop-nav"'),
+      /<nav class="u-nav u-app__desktop-nav"[\s\S]*?<\/nav>/,
+      workspaceNav("../", page).replace('class="u-nav"', 'class="u-nav u-app__desktop-nav"'),
     )
     .replace(
       /<nav class="u-nav" aria-label="Mobile patterns">[\s\S]*?<\/nav>/,
@@ -363,7 +366,7 @@ const mapFile = join(OUT, "workflows/map.html");
 let mapPage = readFileSync(mapFile, "utf8");
 for (const match of mapPage.matchAll(/<article\b[\s\S]*?<\/article>/g)) {
   const card = match[0];
-  const id = card.match(/data-property="([^"]+)"/)?.[1];
+  const id = card.match(/data-u-record="([^"]+)"/)?.[1];
   if (!id) continue;
   const title = card.match(/<h2[^>]*>([^<]+)<\/h2>/)[1];
   const price = card.match(/<strong>([^<]+)<\/strong>/)[1];
@@ -381,8 +384,8 @@ for (const [path, property] of propertyShares) {
   const link = `/${path}`;
   for (const file of [mapFile, join(OUT, "workflows/previews/map.html")]) {
     const source = readFileSync(file, "utf8").replace(
-      `data-property="${property.id}"`,
-      `data-property="${property.id}" data-share-url="${link}"`,
+      `data-u-record="${property.id}"`,
+      `data-u-record="${property.id}" data-u-share-url="${link}"`,
     );
     writeFileSync(file, source);
   }
@@ -397,7 +400,7 @@ for (const [path, property] of propertyShares) {
         "</head>",
         `<meta name="description" content="${esc(`${property.title} · ${property.price}. Fictional listing with an AI-generated sample photo.`)}"></head>`,
       )
-      .replace("data-map-preview", `data-map-preview data-initial-property="${property.id}"`),
+      .replace("data-u-map-list", `data-u-map-list data-u-initial-record="${property.id}"`),
   );
 }
 for (const f of ["og.png", "apple-touch-icon.png"]) cpSync(join(SITE, f), join(OUT, f));

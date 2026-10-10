@@ -98,20 +98,20 @@ Limitations: Static markup; values are drawn by the author, not from data.
 <figure class="u-stack">
   <svg viewBox="0 0 100 100" class="u-donut-chart" role="img" aria-label="30 percent complete">
     <path
-      class="u-donut-chart-segment"
+      class="u-donut-chart__segment"
       fill="var(--u-link)"
       d="M50.000000 0.000000 A50 50 0 0 1 97.552826 65.450850 L82.335922 60.506578 A34 34 0 0 0 50.000000 16.000000 Z"
     ></path>
     <path
-      class="u-donut-chart-segment"
+      class="u-donut-chart__segment"
       fill="var(--u-line)"
       d="M97.552826 65.450850 A50 50 0 1 1 50.000000 0.000000 L50.000000 16.000000 A34 34 0 1 0 82.335922 60.506578 Z"
     ></path>
-    <text x="50" y="50" class="u-donut-chart-text">30%</text>
+    <text x="50" y="50" class="u-donut-chart__text">30%</text>
   </svg>
   <ul class="u-legend">
     <li>
-      <span class="u-meta"><span class="u-legend-color u-legend-color--pi"></span>Complete</span>
+      <span class="u-meta"><span class="u-legend__swatch" data-u-series="1"></span>Complete</span>
       <strong>30%</strong>
     </li>
   </ul>
@@ -145,7 +145,7 @@ Limitations: Browser and assistive-technology verification pending.
 
 ```html
 <button type="button" class="u-button" data-u-context-menu="example-context" data-u-context-open>Open actions</button>
-<div id="example-context" class="u-context-menu" popover="auto" role="menu" aria-label="Example actions">
+<div id="example-context" class="u-context-menu" popover="manual" role="menu" aria-label="Example actions">
   <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review sample</button>
   <button type="button" role="menuitem" tabindex="-1" disabled>Unavailable action</button>
 </div>
@@ -403,14 +403,14 @@ Limitations: Browser and assistive-technology verification pending for this loca
 
 ```html
 <progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
-<div class="u-check u-check--done">
+<div class="u-check" data-u-state="done">
   <span class="u-check__status" aria-hidden="true"></span>
   <span>
     <span class="u-check__title">Example document</span>
     <span class="u-check__detail">Done</span>
   </span>
 </div>
-<div class="u-check u-check--progress">
+<div class="u-check" data-u-state="progress">
   <span class="u-check__status" aria-hidden="true"></span>
   <span>
     <span class="u-check__title">Example step</span>
@@ -437,7 +437,7 @@ Limitations: Browser and assistive-technology verification pending for this loca
 
 ```html
 <article class="u-map-card">
-  <figure class="u-property-thumbnail">
+  <figure class="u-carousel">
     <img
       src="/design/gallery/img/house_exterior.jpg"
       alt="Illustrative house exterior"
@@ -576,9 +576,9 @@ Limitations: Swipe to dismiss plays an animation on release.
 
 ```html
 <button type="button" class="u-button" data-u-dialog-open="photo-viewer" hidden>Open photos</button>
-<dialog id="photo-viewer" class="u-gallery-modal" aria-label="Photos">
-  <div class="u-gallery-modal-content">
-    <button type="button" data-u-dialog-close class="u-gallery-modal-close" aria-label="Close">
+<dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
+  <div class="u-viewer__content">
+    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
@@ -589,7 +589,7 @@ Limitations: Swipe to dismiss plays an animation on release.
       width="640"
       height="400"
     />
-    <div class="u-gallery-modal-caption">Living room · AI-generated sample photo</div>
+    <div class="u-viewer__caption">Living room · AI-generated sample photo</div>
   </div>
 </dialog>
 ```
@@ -612,28 +612,28 @@ Limitations: Theme toggle requires client-side JavaScript (e.g. theme.js) for lo
 
 ```html
 <div class="u-app">
-  <aside class="u-app-nav" aria-label="Workflows">
-    <a class="u-app-brand" href="#" aria-label="Uniform Design">
+  <aside class="u-app__nav" aria-label="Workflows">
+    <a class="u-app__brand" href="#" aria-label="Uniform Design">
       <img
-        class="u-app-brand-dark"
+        class="u-app__brand-dark"
         src="../dist/svg/uniform-wordmark-on-dark.svg"
         width="136"
         height="30"
         alt="Uniform"
       />
       <img
-        class="u-app-brand-light"
+        class="u-app__brand-light"
         src="../dist/svg/uniform-wordmark-color.svg"
         width="136"
         height="30"
         alt="Uniform"
       />
     </a>
-    <nav class="u-nav u-desktop-nav" aria-label="Application navigation">
+    <nav class="u-nav u-app__desktop-nav" aria-label="Application navigation">
       <a href="#" aria-current="page"><span>Dashboard</span></a>
       <a href="#"><span>Listings</span></a>
     </nav>
-    <details class="u-mobile-nav">
+    <details class="u-app__mobile-nav">
       <summary aria-label="Menu">
         <svg
           viewBox="0 0 24 24"
@@ -653,8 +653,8 @@ Limitations: Theme toggle requires client-side JavaScript (e.g. theme.js) for lo
         <a href="#"><span>Listings</span></a>
       </nav>
     </details>
-    <div class="u-app-utility">
-      <span class="u-app-utility-label">Appearance</span>
+    <div class="u-app__utility">
+      <span class="u-app__utility-label">Appearance</span>
       <button type="button" class="u-button u-button--quiet u-icon-button" aria-label="Switch theme">
         <svg
           viewBox="0 0 24 24"
@@ -719,8 +719,8 @@ Limitations: Fixture values for tax and insurance are examples, not quotes.
 
         <div class="u-field">
           <label for="calc-price">Home price</label>
-          <div class="u-calc-input-wrapper">
-            <span class="u-calc-input-prefix">$</span>
+          <div class="u-calculator__input">
+            <span class="u-calculator__prefix">$</span>
             <input
               type="number"
               min="0"
@@ -728,13 +728,13 @@ Limitations: Fixture values for tax and insurance are examples, not quotes.
               id="calc-price"
               value="450000"
               step="5000"
-              class="u-calc-input-with-prefix"
+              class="u-calculator__control"
             />
           </div>
         </div>
 
         <div class="u-field">
-          <div class="u-calc-label-row">
+          <div class="u-calculator__label-row">
             <label for="calc-down">Down payment</label>
             <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
           </div>
@@ -762,7 +762,7 @@ Limitations: Fixture values for tax and insurance are examples, not quotes.
           <label for="calc-hoa-input">Monthly HOA fees ($)</label>
           <input type="number" id="calc-hoa-input" min="0" max="1000000" step="25" value="250" />
         </div>
-        <label class="u-choice u-calc-choice">
+        <label class="u-choice u-calculator__choice">
           <input type="checkbox" id="calc-taxes" checked />
           Include taxes and insurance
         </label>
@@ -773,39 +773,39 @@ Limitations: Fixture values for tax and insurance are examples, not quotes.
       <section class="u-panel">
         <h3 class="u-section-heading">Payment breakdown</h3>
         <p class="u-hint">
-          Estimated monthly total: <strong id="calc-payment" class="u-calc-total-strong">$3,200</strong>
+          Estimated monthly total: <strong id="calc-payment" class="u-calculator__total">$3,200</strong>
         </p>
 
-        <div class="u-calculator-breakdown">
+        <div class="u-calculator__breakdown">
           <svg
             class="u-donut-chart"
             role="img"
             aria-label="Estimated monthly payment breakdown"
             viewBox="0 0 100 100"
           >
-            <circle class="u-donut-chart-track" cx="50" cy="50" r="42"></circle>
+            <circle class="u-donut-chart__track" cx="50" cy="50" r="42"></circle>
             <!-- Principal & Interest (Blue) -->
-            <path class="u-donut-chart-segment" fill="var(--u-link)" fill-rule="evenodd" d=""></path>
+            <path class="u-donut-chart__segment" fill="var(--u-link)" fill-rule="evenodd" d=""></path>
             <!-- Taxes & Insurance (Green/Accent) -->
-            <path class="u-donut-chart-segment" fill="var(--u-accent)" fill-rule="evenodd" d=""></path>
+            <path class="u-donut-chart__segment" fill="var(--u-accent)" fill-rule="evenodd" d=""></path>
             <!-- HOA (Gray) -->
-            <path class="u-donut-chart-segment" fill="var(--u-fg)" fill-rule="evenodd" d=""></path>
+            <path class="u-donut-chart__segment" fill="var(--u-fg)" fill-rule="evenodd" d=""></path>
 
-            <text class="u-donut-chart-text" x="50" y="47">$0</text>
-            <text class="u-donut-chart-label" x="50" y="62">/ month</text>
+            <text class="u-donut-chart__text" x="50" y="47">$0</text>
+            <text class="u-donut-chart__label" x="50" y="62">/ month</text>
           </svg>
 
           <ul class="u-legend">
             <li>
-              <span><span class="u-legend-color u-legend-color--pi"></span> Principal & interest</span>
+              <span><span class="u-legend__swatch" data-u-series="1"></span> Principal & interest</span>
               <strong id="calc-principal">$0</strong>
             </li>
             <li id="calc-taxes-label">
-              <span><span class="u-legend-color u-legend-color--taxes"></span> Taxes & insurance</span>
+              <span><span class="u-legend__swatch" data-u-series="2"></span> Taxes & insurance</span>
               <strong id="calc-taxes-val">$0</strong>
             </li>
             <li>
-              <span><span class="u-legend-color u-legend-color--hoa"></span> HOA fees</span>
+              <span><span class="u-legend__swatch" data-u-series="3"></span> HOA fees</span>
               <strong id="calc-hoa">$250</strong>
             </li>
           </ul>
@@ -868,7 +868,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
       <div class="u-field">
         <label for="state-invalid">Required category</label
         ><input id="state-invalid" required aria-invalid="true" aria-describedby="state-error" /><span
-          class="u-field-error"
+          class="u-field__error"
           id="state-error"
           >Choose a category before continuing.</span
         >
@@ -1001,7 +1001,7 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - Loading and renderer failure must preserve the list, filters and selected record. Announce renderer status separately from result counts.
 - Retry changes renderer state only; restore focus when the retry control is removed.
 - Call UniformMapList.connect(root, options) once per root; destroy the returned connection before removing its DOM.
-- Provide unique record ids matching data-property attributes; nullable [latitude, longitude] locations; text-only title and label.
+- Provide unique record ids matching data-u-record attributes; nullable [latitude, longitude] locations; text-only title and label.
 - Omit provider to use OpenFreeMap. Override provider.style or provider.lightStyle/darkStyle and optionally provider.transformRequest for another service.
 - Keep source attribution visible. Allow the chosen provider origins in CSP; never put secret server credentials in frontend configuration.
 - Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.
@@ -1064,12 +1064,12 @@ Integration:
     <p class="u-lede">Explore properties with linked map, results and details.</p>
   </div>
 </div>
-<section data-map-preview aria-label="Sample property explorer">
-  <div class="u-toolbar u-map-toolbar">
+<section data-u-map-list aria-label="Sample property explorer">
+  <div class="u-toolbar u-map__toolbar">
     <div class="u-field">
       <label for="property-kind">Property type</label
       ><span class="u-select"
-        ><select id="property-kind" data-map-filter>
+        ><select id="property-kind" data-u-map-filter>
           <option value="all">All properties</option>
           <option>House</option>
           <option>Apartment</option>
@@ -1077,31 +1077,31 @@ Integration:
         </select></span
       >
     </div>
-    <button type="button" class="u-button u-button--quiet" data-map-clear>Clear filter</button>
-    <div class="u-map-views" role="group" aria-label="View">
-      <button type="button" class="u-button u-button--quiet" data-map-view="both" aria-pressed="true">
+    <button type="button" class="u-button u-button--quiet" data-u-map-clear>Clear filter</button>
+    <div class="u-map__views" role="group" aria-label="View">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="both" aria-pressed="true">
         Map and list
       </button>
-      <button type="button" class="u-button u-button--quiet" data-map-view="list" aria-pressed="false">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="list" aria-pressed="false">
         List only
       </button>
-      <button type="button" class="u-button u-button--quiet" data-map-view="map" aria-pressed="false">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="map" aria-pressed="false">
         Map only
       </button>
-      <button type="button" class="u-button u-button--quiet" data-map-view="gallery" aria-pressed="false">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="gallery" aria-pressed="false">
         Gallery
       </button>
     </div>
-    <p class="u-hint" data-map-count role="status">5 properties · 4 on map</p>
+    <p class="u-hint" data-u-map-count role="status">5 properties · 4 on map</p>
   </div>
-  <p class="u-sr" data-map-announcement role="status"></p>
-  <details data-map-gallery-controls hidden>
+  <p class="u-sr" data-u-map-announcement role="status"></p>
+  <details data-u-map-gallery-controls hidden>
     <summary>Gallery settings</summary>
     <div class="u-toolbar">
       <div class="u-field">
         <label for="gallery-columns">Columns</label
         ><span class="u-select"
-          ><select id="gallery-columns" data-map-columns>
+          ><select id="gallery-columns" data-u-map-columns>
             <option value="auto">Automatic</option>
             <option value="2">Two</option>
             <option value="3">Three</option>
@@ -1111,7 +1111,7 @@ Integration:
       <div class="u-field">
         <label for="gallery-density">Card style</label
         ><span class="u-select"
-          ><select id="gallery-density" data-map-density>
+          ><select id="gallery-density" data-u-map-card-size>
             <option value="roomy">Photo cards</option>
             <option value="compact">Compact cards</option>
           </select></span
@@ -1119,11 +1119,11 @@ Integration:
       </div>
     </div>
   </details>
-  <div class="u-map-layout" data-view="both">
-    <div class="u-map-results" aria-label="Property results" data-columns="auto" data-density="roomy">
+  <div class="u-map__layout" data-u-view="both">
+    <div class="u-map__results" aria-label="Property results" data-u-columns="auto" data-u-card-size="roomy">
       <article
         class="u-map-card"
-        data-property="courtyard"
+        data-u-record="courtyard"
         data-area="1,840 sq ft"
         data-description="Private courtyard, a flexible main-floor workspace and a detached two-car garage."
         data-review="Confirm roof age, garage condition and recent maintenance."
@@ -1131,7 +1131,7 @@ Integration:
         data-lng="-87.67"
         data-kind="House"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -1142,8 +1142,8 @@ Integration:
         <p class="u-hint">Sample location</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="courtyard"
+          class="u-map-card__select"
+          data-u-select="courtyard"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -1161,7 +1161,7 @@ Integration:
       </article>
       <article
         class="u-map-card"
-        data-property="terrace"
+        data-u-record="terrace"
         data-area="1,260 sq ft"
         data-description="A corner apartment with an open living area, a covered terrace and dedicated parking."
         data-review="Review association documents, monthly dues and rental restrictions."
@@ -1169,7 +1169,7 @@ Integration:
         data-lng="-87.64"
         data-kind="Apartment"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -1180,8 +1180,8 @@ Integration:
         <p class="u-hint">Sample location</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="terrace"
+          class="u-map-card__select"
+          data-u-select="terrace"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -1199,7 +1199,7 @@ Integration:
       </article>
       <article
         class="u-map-card"
-        data-property="garden"
+        data-u-record="garden"
         data-area="2,420 sq ft"
         data-description="Four bedrooms, a generous backyard and a separate lower-level living area."
         data-review="Confirm lower-level permits, drainage and mechanical service history."
@@ -1207,7 +1207,7 @@ Integration:
         data-lng="-87.68"
         data-kind="House"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -1218,8 +1218,8 @@ Integration:
         <p class="u-hint">Sample location</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="garden"
+          class="u-map-card__select"
+          data-u-select="garden"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -1237,7 +1237,7 @@ Integration:
       </article>
       <article
         class="u-map-card"
-        data-property="courtyard-flat"
+        data-u-record="courtyard-flat"
         data-area="980 sq ft"
         data-description="A compact two-bedroom layout near the courtyard house, with shared outdoor space."
         data-review="Review reserves, shared-space rules and recent building improvements."
@@ -1245,7 +1245,7 @@ Integration:
         data-lng="-87.6685"
         data-kind="Apartment"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -1256,8 +1256,8 @@ Integration:
         <p class="u-hint">Nearby sample location · About 180 m from Courtyard house</p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="courtyard-flat"
+          class="u-map-card__select"
+          data-u-select="courtyard-flat"
           data-u-context-menu="property-context"
           aria-pressed="false"
         >
@@ -1275,13 +1275,13 @@ Integration:
       </article>
       <article
         class="u-map-card"
-        data-property="studio"
+        data-u-record="studio"
         data-area="540 sq ft"
         data-description="An efficient studio with an independent kitchen and built-in storage."
         data-review="Request the location before planning a visit; review building documents."
         data-kind="Apartment"
       >
-        <figure class="u-property-thumbnail">
+        <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
@@ -1292,8 +1292,8 @@ Integration:
         <p class="u-hint" id="studio-location"><span class="u-tag u-tag--warn">Location unknown</span></p>
         <button
           type="button"
-          class="u-map-card-select"
-          data-select="studio"
+          class="u-map-card__select"
+          data-u-select="studio"
           aria-pressed="false"
           aria-describedby="studio-location"
         >
@@ -1309,29 +1309,29 @@ Integration:
           <span aria-hidden="true">⋯</span>
         </button>
       </article>
-      <div class="u-empty" data-map-empty hidden>
+      <div class="u-empty" data-u-map-empty hidden>
         <h2 class="u-section-heading">No matching properties</h2>
         <p>Choose another property type or clear the filter.</p>
       </div>
     </div>
-    <div class="u-map-surface" aria-busy="false">
-      <div class="u-map-notice" data-map-notice hidden>
-        <div class="u-map-state-art" aria-hidden="true">
+    <div class="u-map__surface" aria-busy="false">
+      <div class="u-map-state" data-u-map-notice hidden>
+        <div class="u-map-state__art" aria-hidden="true">
           <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
             <path
-              class="u-map-state-block"
+              class="u-map-state__block"
               d="M40 35h130v115H40zM200 35h150v115H200zM40 180h130v130H40zM200 180h150v130H200zM380 35h90v275h-90zM40 340h310v140H40z"
             />
-            <path class="u-map-state-river" d="M570-20Q450 150 560 280T570 550" />
-            <g class="u-map-state-markers">
+            <path class="u-map-state__river" d="M570-20Q450 150 560 280T570 550" />
+            <g class="u-map-state__markers">
               <rect x="120" y="120" width="90" height="34" rx="17" />
               <rect x="320" y="220" width="90" height="34" rx="17" />
               <rect x="200" y="360" width="90" height="34" rx="17" />
             </g>
           </svg>
         </div>
-        <div class="u-map-state-card">
-          <span class="u-map-state-icon" aria-hidden="true"
+        <div class="u-map-state__card">
+          <span class="u-map-state__icon" aria-hidden="true"
             ><svg
               viewBox="0 0 24 24"
               width="24"
@@ -1342,13 +1342,13 @@ Integration:
             >
               <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15" /></svg
           ></span>
-          <div class="u-map-state-message">
-            <span class="u-eyebrow" data-map-notice-label>MAP VIEW</span>
-            <h3 class="u-section-heading" data-map-notice-title></h3>
-            <p data-map-notice-copy></p>
+          <div class="u-map-state__message">
+            <span class="u-eyebrow" data-u-map-notice-label>MAP VIEW</span>
+            <h3 class="u-section-heading" data-u-map-notice-title></h3>
+            <p data-u-map-notice-copy></p>
           </div>
-          <div class="u-map-state-actions">
-            <button type="button" class="u-button" data-map-retry hidden>
+          <div class="u-map-state__actions">
+            <button type="button" class="u-button" data-u-map-retry hidden>
               <svg
                 aria-hidden="true"
                 width="16"
@@ -1360,22 +1360,22 @@ Integration:
               >
                 <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
               >Retry map</button
-            ><button type="button" class="u-button u-button--quiet" data-map-show-list>
+            ><button type="button" class="u-button u-button--quiet" data-u-map-show-list>
               View results <span aria-hidden="true">→</span>
             </button>
           </div>
-          <span class="u-map-loading-track" aria-hidden="true"></span>
+          <span class="u-map-state__track" aria-hidden="true"></span>
         </div>
       </div>
       <div
-        class="u-map-notice"
-        data-map-location-status
+        class="u-map-state"
+        data-u-map-location-status
         role="region"
         aria-labelledby="unknown-location-title"
         hidden
       >
-        <div class="u-map-state-card">
-          <span class="u-map-state-icon" aria-hidden="true"
+        <div class="u-map-state__card">
+          <span class="u-map-state__icon" aria-hidden="true"
             ><svg
               width="24"
               height="24"
@@ -1386,35 +1386,35 @@ Integration:
             >
               <path d="M9 3a7 7 0 0 1 10 6c0 5-7 12-7 12l-4-5M5 6a7 7 0 0 0 0 7 M3 3l18 18" /></svg
           ></span>
-          <div class="u-map-state-message">
-            <span class="u-eyebrow" data-map-location-name></span>
+          <div class="u-map-state__message">
+            <span class="u-eyebrow" data-u-map-location-name></span>
             <h3 class="u-section-heading" id="unknown-location-title">Location unknown</h3>
             <p>This property has no address or coordinates yet. There is no map pin to show.</p>
           </div>
-          <div class="u-map-state-actions">
+          <div class="u-map-state__actions">
             <a class="u-button" href="#map-selection">View property details</a>
           </div>
         </div>
       </div>
       <div
-        class="u-map-canvas u-geo-map"
+        class="u-map__canvas u-geo-map"
         tabindex="0"
         role="region"
         aria-label="Property map. Use arrow keys to pan, plus and minus to zoom."
       ></div>
     </div>
   </div>
-  <section class="u-map-selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
-    <p class="u-sr" data-map-selection role="status">Select a marker or result to inspect it.</p>
-    <p class="u-hint" data-selection-empty>
+  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
+    <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
+    <p class="u-hint" data-u-selection-empty>
       Select a property to explore its photos, features and review notes.
     </p>
-    <div data-selection-facts hidden>
-      <div class="u-property-gallery" aria-label="Sample property photo placeholders">
+    <div data-u-selection-facts hidden>
+      <div class="u-gallery" aria-label="Sample property photo placeholders">
         <button
           type="button"
-          class="u-button u-button--quiet u-shell-icon u-property-dismiss"
-          data-map-dismiss
+          class="u-button u-button--quiet u-button--icon u-map__dismiss"
+          data-u-map-dismiss
           aria-label="Clear selection"
           title="Clear selection"
           hidden
@@ -1432,13 +1432,13 @@ Integration:
           </svg>
         </button>
         <div
-          class="u-property-photos"
+          class="u-gallery__photos"
           tabindex="0"
           role="group"
           aria-label="Property photos. Swipe or use arrow keys to browse three images."
         >
           <figure>
-            <img data-selection-photo src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+            <img data-u-selection-photo src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
             <figcaption>Exterior · 1 of 3</figcaption>
           </figure>
           <figure>
@@ -1451,30 +1451,30 @@ Integration:
           </figure>
         </div>
       </div>
-      <div class="u-property-summary">
+      <div class="u-property">
         <div>
-          <h2 class="u-section-heading" data-selection-title>Property details</h2>
-          <span class="u-tag" data-selection-kind></span>
-          <p class="u-property-price" data-selection-price></p>
-          <dl class="u-property-facts">
+          <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+          <span class="u-tag" data-u-selection-kind></span>
+          <p class="u-property__price" data-u-selection-price></p>
+          <dl class="u-property__facts">
             <div>
               <dt>Layout</dt>
-              <dd data-selection-layout></dd>
+              <dd data-u-selection-layout></dd>
             </div>
             <div>
               <dt>Interior</dt>
-              <dd data-selection-area></dd>
+              <dd data-u-selection-area></dd>
             </div>
             <div>
               <dt>Location</dt>
-              <dd data-selection-location></dd>
+              <dd data-u-selection-location></dd>
             </div>
           </dl>
         </div>
-        <div class="u-property-overview">
+        <div class="u-property__overview">
           <h3 class="u-section-heading">Property snapshot</h3>
-          <p data-selection-description></p>
-          <div class="u-callout" data-selection-location-notice hidden>
+          <p data-u-selection-description></p>
+          <div class="u-callout" data-u-selection-location-notice hidden>
             <strong>Address not provided</strong>
             <p class="u-hint">
               Request a confirmed location before planning a visit. Photos and property details are still
@@ -1482,9 +1482,9 @@ Integration:
             </p>
           </div>
           <h3 class="u-section-heading">Before a tour</h3>
-          <p class="u-hint" data-selection-review></p>
+          <p class="u-hint" data-u-selection-review></p>
           <div class="u-actions">
-            <button type="button" class="u-button" data-selection-save aria-pressed="false">
+            <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
               Save property
             </button>
             <span class="u-hint">Sample shortlist · this page only.</span>
@@ -1493,13 +1493,19 @@ Integration:
       </div>
     </div>
   </section>
-  <div id="property-context" class="u-context-menu" popover="auto" role="menu" aria-label="Property actions">
+  <div
+    id="property-context"
+    class="u-context-menu"
+    popover="manual"
+    role="menu"
+    aria-label="Property actions"
+  >
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="view">View details</button>
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="save">Save property</button>
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="share">Share property</button>
   </div>
   <p class="u-hint">Fictional listings with illustrative state-of-the-art AI-generated placeholder images.</p>
-  <details class="u-panel u-map-guide">
+  <details class="u-panel u-map__guide">
     <summary id="map-contract-title">Pattern reference</summary>
     <div class="u-columns">
       <section aria-labelledby="map-behavior-title">
@@ -1519,12 +1525,12 @@ Integration:
           </dd>
         </dl>
       </section>
-      <section class="u-map-review-controls" aria-labelledby="map-review-title">
+      <section class="u-map__review" aria-labelledby="map-review-title">
         <h2 class="u-section-heading" id="map-review-title">State previews</h2>
         <div class="u-field">
           <label for="map-state">Simulated renderer state</label>
           <span class="u-select"
-            ><select id="map-state" data-map-state>
+            ><select id="map-state" data-u-map-state>
               <option value="ready">Ready</option>
               <option value="loading">Loading</option>
               <option value="error">Unavailable</option>
@@ -1546,25 +1552,25 @@ Integration:
   </details>
 </section>
 
-<dialog id="gallery-modal" class="u-gallery-modal" aria-label="Property photo gallery">
-  <div class="u-gallery-modal-content">
-    <button type="button" class="u-gallery-modal-close" aria-label="Close gallery">
+<dialog id="gallery-modal" class="u-viewer" aria-label="Property photo gallery">
+  <div class="u-viewer__content">
+    <button type="button" class="u-viewer__close" aria-label="Close gallery">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
-    <button type="button" class="u-gallery-modal-nav u-gallery-modal-prev" aria-label="Previous image">
+    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous image">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M15 18l-6-6 6-6" />
       </svg>
     </button>
     <img id="gallery-image" src="" alt="" />
-    <button type="button" class="u-gallery-modal-nav u-gallery-modal-next" aria-label="Next image">
+    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next image">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M9 18l6-6-6-6" />
       </svg>
     </button>
-    <div id="gallery-caption" class="u-gallery-modal-caption"></div>
+    <div id="gallery-caption" class="u-viewer__caption"></div>
   </div>
 </dialog>
 ```
@@ -1585,9 +1591,9 @@ Customization: Coordinates, Provider styles.
 Limitations: Does not include clustering or linked list filtering.
 
 ```html
-<div class="u-map-surface" aria-busy="false" data-state="ready">
+<div class="u-map__surface" aria-busy="false" data-u-state="ready">
   <div
-    class="u-map-canvas u-geo-map"
+    class="u-map__canvas u-geo-map"
     tabindex="0"
     role="region"
     aria-label="Property location map"
@@ -1638,7 +1644,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
               <option>Preparing an application</option>
               <option>Managing an existing license</option>
             </select></span
-          ><span class="u-field-error" id="stage-error" hidden>Choose your current stage to continue.</span>
+          ><span class="u-field__error" id="stage-error" hidden>Choose your current stage to continue.</span>
         </div>
         <div class="u-field">
           <label for="goal">Your next goal</label
@@ -1789,7 +1795,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
           </tr>
         </thead>
         <tbody>
-          <tr data-u-row data-state="ready">
+          <tr data-u-row data-u-state="ready">
             <th scope="row">
               <span data-document-title>Education certificate</span>
               <p class="u-hint">Sample PDF record • No file attached</p>
@@ -1802,7 +1808,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             <td>
               <button
                 type="button"
-                class="u-button u-button--quiet u-table-detail"
+                class="u-button u-button--quiet u-table__detail"
                 data-u-dialog-open="document-details-0"
                 title="
                 File information"
@@ -1825,7 +1831,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
               </button>
             </td>
           </tr>
-          <tr data-u-row data-state="review">
+          <tr data-u-row data-u-state="review">
             <th scope="row">
               <span data-document-title>Application checklist</span>
               <p class="u-hint">Sample internal form</p>
@@ -1838,7 +1844,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             <td>
               <button
                 type="button"
-                class="u-button u-button--quiet u-table-detail"
+                class="u-button u-button--quiet u-table__detail"
                 data-u-dialog-open="document-details-1"
                 title="
                 Review items"
@@ -1860,7 +1866,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
               </button>
             </td>
           </tr>
-          <tr data-u-row data-state="requested">
+          <tr data-u-row data-u-state="requested">
             <th scope="row">
               <span data-document-title>Firm confirmation</span>
               <p class="u-hint">Sample request • Awaiting signature</p>
@@ -1873,7 +1879,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             <td>
               <button
                 type="button"
-                class="u-button u-button--quiet u-table-detail"
+                class="u-button u-button--quiet u-table__detail"
                 data-u-dialog-open="document-details-2"
                 title="
                 Request information"
@@ -1935,7 +1941,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
         <span class="u-eyebrow">PROPERTY SUMMARY</span>
         <h2 class="u-section-heading">Example property</h2>
         <p class="u-hint">Address not supplied</p>
-        <dl class="u-property-facts">
+        <dl class="u-property__facts">
           <div>
             <dt>Property type</dt>
             <dd>Residential</dd>

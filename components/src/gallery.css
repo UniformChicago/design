@@ -1,5 +1,5 @@
 /* Listing photos */
-.u-property-gallery {
+.u-gallery {
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
@@ -9,7 +9,7 @@
   margin-top: 0;
 }
 
-.u-property-gallery figure {
+.u-gallery figure {
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -18,12 +18,12 @@
   background: var(--u-surface);
 }
 
-.u-property-gallery figure:first-of-type {
+.u-gallery figure:first-of-type {
   grid-row: span 2;
 }
 
-.u-property-gallery svg,
-.u-property-gallery img {
+.u-gallery svg,
+.u-gallery img {
   object-fit: cover;
   position: absolute;
   inset: 0;
@@ -32,12 +32,12 @@
   height: 100%;
 }
 
-.u-property-gallery figure {
+.u-gallery figure {
   min-width: 0;
   min-height: 0;
 }
 
-.u-property-gallery figcaption {
+.u-gallery figcaption {
   position: absolute;
   inset: auto auto var(--u-space-2) var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
@@ -48,44 +48,44 @@
 }
 
 @media (max-width: 700px) {
-  .u-property-gallery {
+  .u-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: auto;
     height: auto;
   }
-  .u-property-gallery figure {
+  .u-gallery figure {
     aspect-ratio: 4 / 3;
   }
-  .u-property-gallery figure:first-of-type {
+  .u-gallery figure:first-of-type {
     grid-column: 1 / -1;
     grid-row: auto;
     aspect-ratio: 4 / 3;
   }
-  .u-property-gallery {
+  .u-gallery {
     border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
     overflow: hidden;
     margin-bottom: var(--u-space-4);
   }
-  .u-property-gallery figure {
+  .u-gallery figure {
     border-radius: 0;
     border: none;
     border-bottom: 1px solid var(--u-line);
   }
 }
 
-.u-property-photos img {
+.u-gallery__photos img {
   cursor: zoom-in;
 }
 
-.u-property-photos {
+.u-gallery__photos {
   display: contents;
 }
 
 @media (max-width: 700px) {
-  .u-property-gallery {
+  .u-gallery {
     display: block;
   }
-  .u-property-photos {
+  .u-gallery__photos {
     display: flex;
     gap: var(--u-space-3);
     overflow-x: auto;
@@ -94,15 +94,15 @@
     scrollbar-width: none;
     border-radius: var(--u-radius-md);
   }
-  .u-property-photos::-webkit-scrollbar {
+  .u-gallery__photos::-webkit-scrollbar {
     display: none;
   }
-  .u-property-photos figure {
+  .u-gallery__photos figure {
     flex: 0 0 100%;
     scroll-snap-align: start;
     scroll-snap-stop: always;
   }
-  .u-property-photos figcaption {
+  .u-gallery__photos figcaption {
     left: auto;
     right: var(--u-space-2);
   }

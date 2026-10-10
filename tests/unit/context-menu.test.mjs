@@ -23,7 +23,10 @@ function harness({ supported = true } = {}) {
       doc.activeElement = this;
     }
     getBoundingClientRect() {
-      return { left: 30, bottom: 80, width: 220, height: 140 };
+      return { left: 30, right: 74, top: 36, bottom: 80, width: 220, height: 140 };
+    }
+    contains(target) {
+      return target === this;
     }
   }
   const trigger = new Element();
@@ -50,18 +53,14 @@ function harness({ supported = true } = {}) {
     item.closest = () => item;
   });
   menu.querySelectorAll = () => items;
-  const sheet = {
-    href: "https://example.test/dist/context-menu.css?v=test",
-    cssRules: [],
+  class CSSStyleSheet {
+    cssRules = [];
     insertRule() {
       this.cssRules.push({ style: {} });
       return this.cssRules.length - 1;
-    },
-    deleteRule(index) {
-      this.cssRules.splice(index, 1);
-    },
-  };
-  doc.styleSheets = [sheet];
+    }
+  }
+  doc.adoptedStyleSheets = [];
   doc.querySelectorAll = () => [trigger];
   doc.querySelector = () => menu;
   const win = new EventTarget();
@@ -76,6 +75,7 @@ function harness({ supported = true } = {}) {
     setTimeout,
     CustomEvent,
     CSS: { escape: (value) => value },
+    CSSStyleSheet,
   };
   vm.runInNewContext(
     readFileSync(new URL("../../interactions/context-menu.js", import.meta.url), "utf8"),
@@ -87,9 +87,20 @@ function harness({ supported = true } = {}) {
     target.dispatchEvent(event);
     return event;
   };
-  return { doc, win, menu, trigger, items, sheet, dispatch, api: scope.UniformContextMenu };
+  return {
+    doc,
+    win,
+    menu,
+    trigger,
+    items,
+    get sheet() {
+      return doc.adoptedStyleSheets[0];
+    },
+    dispatch,
+    api: scope.UniformContextMenu,
+  };
 }
-test("context menu clamps to the viewport, skips disabled actions and restores keyboard focus", () => {
+test("context menu flips away from the viewport edge, skips disabled actions and restores keyboard focus", () => {
   const h = harness();
   const dispose = h.api.mount(h.doc);
   assert.equal(h.api.mount(h.doc), dispose);
@@ -97,7 +108,9 @@ test("context menu clamps to the viewport, skips disabled actions and restores k
   const event = h.dispatch(h.trigger, "contextmenu", { clientX: 310, clientY: 235 });
   assert.equal(event.defaultPrevented, true);
   assert.equal(h.menu.open, true);
-  assert.equal(h.sheet.cssRules[0].style.left, "92px");
+  // No room below or right of the pointer, so the menu opens above and to its left, ending at it (then
+  // kept 8px inside the viewport).
+  assert.equal(h.sheet.cssRules[0].style.left, "90px");
   assert.equal(h.sheet.cssRules[0].style.top, "92px");
   assert.equal(h.doc.activeElement, h.items[0]);
   h.dispatch(h.menu, "keydown", { key: "ArrowDown" });
@@ -107,7 +120,7 @@ test("context menu clamps to the viewport, skips disabled actions and restores k
   assert.equal(h.doc.activeElement, h.trigger);
   assert.equal(h.trigger.attrs.style, undefined);
   dispose();
-  assert.equal(h.sheet.cssRules.length, 0);
+  assert.equal(h.doc.adoptedStyleSheets.length, 0, "dispose removes the position sheet");
   assert.equal(h.trigger.hidden, true);
   assert.equal(h.dispatch(h.trigger, "contextmenu").defaultPrevented, false);
 });
@@ -145,17 +158,24 @@ test("a right-click that is still held opens after release, so the release canno
   dispose();
 });
 
-test("the same trigger closes an open menu even after native pointer light-dismiss", () => {
+test("the menu is a manual popover that the trigger toggles and an outside press or Escape closes", () => {
   const h = harness();
   h.api.mount(h.doc);
+  assert.equal(h.menu.popover, "manual", "browser light dismiss timing differs by engine");
   h.dispatch(h.trigger, "click", { detail: 1 });
   assert.equal(h.menu.open, true);
-  h.dispatch(h.trigger, "pointerdown");
-  h.menu.hidePopover();
+  h.dispatch(h.doc, "pointerdown", { target: h.trigger });
+  assert.equal(h.menu.open, true, "a press on the trigger leaves the closing to its click");
   h.dispatch(h.trigger, "click", { detail: 1 });
   assert.equal(h.menu.open, false);
   assert.equal(h.trigger.attrs["aria-expanded"], "false");
-  h.dispatch(h.trigger, "pointerdown");
   h.dispatch(h.trigger, "click", { detail: 1 });
-  assert.equal(h.menu.open, true);
+  h.dispatch(h.doc, "pointerdown", { target: h.items[0] });
+  assert.equal(h.menu.open, true, "a press inside the menu keeps it open");
+  h.dispatch(h.doc, "pointerdown", { target: new EventTarget() });
+  assert.equal(h.menu.open, false, "a press elsewhere closes it");
+  h.dispatch(h.trigger, "click", { detail: 1 });
+  h.dispatch(h.doc, "keydown", { key: "Escape" });
+  assert.equal(h.menu.open, false);
+  assert.equal(h.doc.activeElement, h.trigger, "Escape returns focus to the trigger");
 });

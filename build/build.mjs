@@ -52,7 +52,9 @@ const faces = [
   .join("\n");
 const ORDER = `@layer ${LAYERS.map((layer) => `u.${layer}`).join(", ")};\n`;
 const layer = (name, css) => (css.trim() ? `@layer u.${name} {\n${css.trim()}\n}\n` : "");
-const varsBlock = `:root {\n${vars.join("\n")}\n}\n`;
+// Token values sit on the root and on every .u-root, so an embedded .u-root and overlays appended to
+// <body> both resolve them without styling the host page.
+const varsBlock = `:where(:root, .u-root) {\n${vars.join("\n")}\n}\n`;
 // vars.css: variables only, for projects that self-host fonts their own way.
 put("vars.css", HEADER + ORDER + layer("tokens", varsBlock));
 const tokensCss = HEADER + ORDER + layer("tokens", varsBlock) + faces + "\n";

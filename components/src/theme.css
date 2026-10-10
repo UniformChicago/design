@@ -1,9 +1,13 @@
-/* Uniform components. Plain CSS classes (u-*), framework-agnostic: Astro, server-rendered
-TypeScript and PDF HTML all use the same markup. Built from tokens.css (brand values) via
-semantic variables, so every component works on dark (default) and light (data-theme="light"). */
-:root,
-[data-theme="dark"] {
-  color-scheme: dark;
+/* Semantic roles for each mode, built from the token values. Variables only: they render nothing by
+   themselves. Dark is the default; data-u-theme="light" or "dark" on any element switches the roles for
+   that subtree.
+   The roles are set on the root, so overlays appended to <body> resolve them, and on every .u-root as
+   well, rather than only inherited: mobile WebKit can leave <body> with a stale inherited set when the
+   root's theme resolves during load. A theme on the element itself always wins (specificity 0,1,0); the
+   ancestor forms sit inside :where() so they never outrank it. */
+:where(:root, .u-root),
+[data-u-theme="dark"] {
+  --u-color-scheme: dark;
   --u-bg: var(--u-night);
   --u-fg: var(--u-paper);
   --u-muted: var(--u-mist);
@@ -18,8 +22,9 @@ semantic variables, so every component works on dark (default) and light (data-t
   --u-button-fg: var(--u-night);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
+:where([data-u-theme="light"] .u-root),
+[data-u-theme="light"] {
+  --u-color-scheme: light;
   --u-bg: #fff;
   --u-fg: var(--u-ink);
   --u-muted: var(--u-slate);

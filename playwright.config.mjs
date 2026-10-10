@@ -5,19 +5,16 @@ export default defineConfig({
   testIgnore: "**/unit/**",
   reporter: "list",
   use: { baseURL: "http://127.0.0.1:4400" },
+  // Every spec runs on WebKit, desktop and iPhone, because iOS Safari is the primary audience.
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "mobile", use: { ...devices["Pixel 7"] } },
-    {
-      name: "firefox-patterns",
-      testMatch: ["workflows.spec.mjs", "scrolled-detail-close.spec.mjs"],
-      use: { ...devices["Desktop Firefox"] },
-    },
-    {
-      name: "webkit-patterns",
-      testMatch: ["workflows.spec.mjs", "scrolled-detail-close.spec.mjs"],
-      use: { ...devices["Desktop Safari"] },
-    },
+    { name: "webkit", use: { ...devices["Desktop Safari"] } },
+    { name: "iphone", use: { ...devices["iPhone 15"] } },
+    // Firefox occasionally serves an empty or stale cached copy of a stylesheet to a Playground preview
+    // frame (status 0, nothing transferred) while a fresh fetch of the same URL is correct. One retry keeps
+    // that browser cache race from failing the run; Playwright still reports such a test as flaky.
+    { name: "firefox", use: { ...devices["Desktop Firefox"] }, retries: 1 },
   ],
   webServer: [
     {

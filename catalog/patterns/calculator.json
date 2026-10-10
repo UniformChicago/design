@@ -16,5 +16,6 @@
   "verification": ["npm run test:a11y"],
   "introduced": "0.1.12-local",
   "module": "widgets",
-  "css": ["calculator.css"]
+  "css": ["calculator.css"],
+  "blocks": ["u-calculator"]
 }

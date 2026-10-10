@@ -22,13 +22,13 @@
   min-height: 100dvh;
 }
 
-.u-app-nav {
+.u-app__nav {
   padding: var(--u-space-6) var(--u-space-5);
   border-right: 1px solid var(--u-line);
   background: var(--u-surface);
 }
 
-.u-app-nav nav {
+.u-app__nav nav {
   margin-block: var(--u-space-7);
 }
 
@@ -36,17 +36,17 @@
   .u-app {
     grid-template-columns: 1fr;
   }
-  .u-app-nav {
+  .u-app__nav {
     border-right: 0;
     border-bottom: 1px solid var(--u-line);
     padding: var(--u-space-4) var(--u-space-5);
   }
-  .u-app-nav nav {
+  .u-app__nav nav {
     display: flex;
     flex-wrap: wrap;
     margin: var(--u-space-3) 0 0;
   }
-  .u-app-nav > .u-meta {
+  .u-app__nav > .u-meta {
     display: none;
   }
 }
@@ -57,32 +57,32 @@
 }
 
 /* Workflow identity and quieter utility controls. */
-.u-root .u-app-brand {
+.u-root .u-app__brand {
   display: inline-grid;
   gap: var(--u-space-3);
   text-decoration: none;
 }
 
-.u-app-brand img {
+.u-app__brand img {
   display: block;
   max-width: 100%;
 }
 
-.u-app-brand span {
+.u-app__brand span {
   color: var(--u-muted);
   font: 500 10px/1.5 var(--u-font-mono);
   letter-spacing: 0.12em;
 }
 
-.u-app-brand .u-app-brand-light {
+.u-app__brand .u-app__brand-light {
   display: none;
 }
 
-[data-theme="light"] .u-app-brand .u-app-brand-dark {
+[data-u-theme="light"] .u-app__brand .u-app__brand-dark {
   display: none;
 }
 
-[data-theme="light"] .u-app-brand .u-app-brand-light {
+[data-u-theme="light"] .u-app__brand .u-app__brand-light {
   display: block;
 }
 
@@ -104,20 +104,20 @@
   }
 }
 
-.u-mobile-nav {
+.u-app__mobile-nav {
   display: none;
 }
 
 @media (max-width: 900px) {
-  .u-app-nav .u-desktop-nav {
+  .u-app__nav .u-app__desktop-nav {
     display: none;
   }
-  .u-mobile-nav {
+  .u-app__mobile-nav {
     display: block;
     margin-top: var(--u-space-4);
     border-top: 1px solid var(--u-line);
   }
-  .u-mobile-nav summary {
+  .u-app__mobile-nav summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -128,25 +128,25 @@
     font-size: 13px;
     font-weight: 600;
   }
-  .u-mobile-nav summary::-webkit-details-marker {
+  .u-app__mobile-nav summary::-webkit-details-marker {
     display: none;
   }
-  .u-mobile-nav summary::after {
+  .u-app__mobile-nav summary::after {
     content: "+";
     font-size: 20px;
     font-weight: 400;
   }
-  .u-mobile-nav[open] summary::after {
+  .u-app__mobile-nav[open] summary::after {
     content: "−";
   }
-  .u-app-nav .u-mobile-nav nav {
+  .u-app__nav .u-app__mobile-nav nav {
     display: grid;
     margin: 0 0 var(--u-space-3);
   }
 }
 
 /* Utility controls share the compact mobile masthead. */
-.u-app-utility {
+.u-app__utility {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -155,13 +155,13 @@
   padding-top: var(--u-space-3);
 }
 
-.u-app-utility-label {
+.u-app__utility-label {
   color: var(--u-muted);
   font-size: 12px;
 }
 
 @media (min-width: 901px) {
-  .u-app-nav {
+  .u-app__nav {
     display: flex;
     flex-direction: column;
     height: 100dvh;
@@ -169,13 +169,13 @@
     top: 0;
     overflow-y: auto;
   }
-  .u-app-nav .u-desktop-nav {
+  .u-app__nav .u-app__desktop-nav {
     margin-block: var(--u-space-6);
   }
 }
 
 @media (max-width: 900px) {
-  .u-app-nav {
+  .u-app__nav {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr) 44px auto;
@@ -183,36 +183,36 @@
     gap: var(--u-space-2);
     padding: var(--u-space-3) var(--u-space-4);
   }
-  .u-app-brand span {
+  .u-app__brand span {
     display: none;
   }
-  .u-app-brand img {
+  .u-app__brand img {
     width: 112px;
     height: auto;
   }
-  .u-app-utility {
+  .u-app__utility {
     margin: 0;
     padding: 0;
     border: 0;
     grid-column: 2;
     grid-row: 1;
   }
-  .u-app-utility-label {
+  .u-app__utility-label {
     display: none;
   }
-  .u-mobile-nav {
+  .u-app__mobile-nav {
     grid-column: 3;
     grid-row: 1;
   }
-  .u-mobile-nav {
+  .u-app__mobile-nav {
     margin: 0;
     border: 0;
   }
-  .u-mobile-nav summary {
+  .u-app__mobile-nav summary {
     gap: var(--u-space-2);
     padding-inline: var(--u-space-2);
   }
-  .u-app-nav .u-mobile-nav nav {
+  .u-app__nav .u-app__mobile-nav nav {
     position: absolute;
     z-index: 10;
     top: 100%;
@@ -228,15 +228,15 @@
   }
 }
 
-.u-mobile-nav summary::after {
+.u-app__mobile-nav summary::after {
   content: none !important;
 }
 
-.u-mobile-nav summary {
+.u-app__mobile-nav summary {
   justify-content: center;
   min-width: 44px;
 }
 
-.u-mobile-nav summary svg {
+.u-app__mobile-nav summary svg {
   display: block;
 }

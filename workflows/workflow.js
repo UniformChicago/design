@@ -15,24 +15,24 @@ if (theme) {
     manualTheme = ["dark", "light"].includes(localStorage.getItem("u-docs-theme"));
   } catch {}
   const syncTheme = () => {
-    const label = `Switch to ${document.documentElement.dataset.theme === "dark" ? "light" : "dark"} theme`;
+    const label = `Switch to ${document.documentElement.dataset.uTheme === "dark" ? "light" : "dark"} theme`;
     theme.setAttribute("aria-label", label);
     theme.title = label;
   };
   syncTheme();
   theme.hidden = false;
   theme.addEventListener("click", () => {
-    document.documentElement.dataset.theme =
-      document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.uTheme =
+      document.documentElement.dataset.uTheme === "dark" ? "light" : "dark";
     manualTheme = true;
     try {
-      localStorage.setItem("u-docs-theme", document.documentElement.dataset.theme);
+      localStorage.setItem("u-docs-theme", document.documentElement.dataset.uTheme);
     } catch {}
     syncTheme();
   });
   preference.addEventListener("change", (event) => {
     if (!manualTheme) {
-      document.documentElement.dataset.theme = event.matches ? "dark" : "light";
+      document.documentElement.dataset.uTheme = event.matches ? "dark" : "light";
       syncTheme();
     }
   });

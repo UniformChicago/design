@@ -53,7 +53,7 @@
   border-color: var(--u-accent);
 }
 
-.u-field-error {
+.u-field__error {
   display: block;
   margin-top: var(--u-space-2);
   color: var(--u-fg);
