@@ -1,0 +1,28 @@
+{
+  "$description": "The default theme: no brand colors. Gray surfaces and text, near-black actions, a plain blue link, and the brand dot drawn in the text color.",
+  "name": "neutral",
+  "keys": {
+    "gray": [0.55, 0.005, 260],
+    "blue": [0.5, 0.17, 258]
+  },
+  "palettes": {
+    "neutral": "gray",
+    "primary": "gray",
+    "link": "blue"
+  },
+  "roles": {
+    "surface": { "light": "{palette.neutral.100}", "dark": "{palette.neutral.15}" },
+    "surface-raised": { "light": "{palette.neutral.98}", "dark": "{palette.neutral.20}" },
+    "on-surface": { "light": "{palette.neutral.20}", "dark": "{palette.neutral.95}" },
+    "on-surface-muted": { "light": "{palette.neutral.50}", "dark": "{palette.neutral.70}" },
+    "border": { "light": "{palette.neutral.90}", "dark": "{palette.neutral.30}" },
+    "border-strong": { "light": "{palette.neutral.60}", "dark": "{palette.neutral.50}" },
+    "primary": { "light": "{palette.primary.20}", "dark": "{palette.primary.90}" },
+    "on-primary": { "light": "{palette.neutral.100}", "dark": "{palette.neutral.15}" },
+    "link": { "light": "{palette.link.50}", "dark": "{palette.link.80}" },
+    "brand": { "light": "{color.on-surface}", "dark": "{color.on-surface}" },
+    "inverse-surface": { "light": "{palette.neutral.20}", "dark": "{palette.neutral.95}" },
+    "on-inverse-surface": { "light": "{palette.neutral.95}", "dark": "{palette.neutral.20}" },
+    "scrim": { "light": "{palette.neutral.10}", "dark": "{palette.neutral.10}" }
+  }
+}

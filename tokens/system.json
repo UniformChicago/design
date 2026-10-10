@@ -1,0 +1,56 @@
+{
+  "$description": "System-owned inputs to the color engine: the tone scale, the contrast policy, the meaning roles (focus and status), the data-visualization palette and the glass material. A brand theme cannot change anything in this file.",
+  "tones": [10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 95, 98, 100],
+  "contrast": {
+    "$description": "Minimum WCAG 2 contrast ratio per role kind and contrast level. Decorative hairlines need none at standard contrast and become 3:1 boundaries at more contrast.",
+    "standard": { "text": 4.5, "ui": 3, "decorative": 0 },
+    "more": { "text": 7, "ui": 4.5, "decorative": 3 }
+  },
+  "palettes": {
+    "$description": "Key colors of the system palettes, as OKLCH [lightness 0-1, chroma, hue in degrees].",
+    "focus": [0.52, 0.2, 285],
+    "success": [0.52, 0.13, 150],
+    "warning": [0.62, 0.14, 70],
+    "danger": [0.52, 0.19, 25],
+    "info": [0.52, 0.11, 200]
+  },
+  "roles": {
+    "$description": "Preferred tone per mode for each meaning role. The solver keeps the preferred tone when it already meets the contrast policy and otherwise moves lightness only as far as the policy needs.",
+    "focus": { "light": "{palette.focus.50}", "dark": "{palette.focus.70}" },
+    "success": { "light": "{palette.success.50}", "dark": "{palette.success.70}" },
+    "warning": { "light": "{palette.warning.50}", "dark": "{palette.warning.80}" },
+    "danger": { "light": "{palette.danger.50}", "dark": "{palette.danger.70}" },
+    "info": { "light": "{palette.info.50}", "dark": "{palette.info.70}" }
+  },
+  "states": {
+    "$description": "State-layer opacities per mode. Hover and pressed fills are primary at these opacities over whatever surface the control sits on.",
+    "hover-opacity": { "light": 0.06, "dark": 0.08 },
+    "pressed-opacity": { "light": 0.12, "dark": 0.16 }
+  },
+  "dataviz": {
+    "$description": "Categorical chart colors. The engine searches these hue candidates for the set whose smallest pairwise difference, with and without simulated color-vision deficiency, is largest, keeps hues at least minHueGap degrees apart and each color at least minStatusDifference away from every status role, and solves each color's lightness against the surfaces it is drawn on.",
+    "count": 5,
+    "chroma": 0.15,
+    "hues": [
+      0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315,
+      330, 345
+    ],
+    "minHueGap": 40,
+    "shortlist": 120,
+    "lightness": {
+      "light": [0.38, 0.4, 0.43, 0.46, 0.49, 0.52, 0.55, 0.58, 0.61],
+      "dark": [0.62, 0.65, 0.68, 0.71, 0.74, 0.77, 0.8, 0.83, 0.86]
+    },
+    "minDifference": 0.075,
+    "minDifferenceWithOther": 0.07,
+    "minStatusDifference": 0.05,
+    "other": { "light": "{palette.neutral.50}", "dark": "{palette.neutral.70}" }
+  },
+  "glass": {
+    "$description": "Glass materials: a tint of the surface over any backdrop, with a white sheen layer (glass.tint-sheen in base.tokens.json) on top. Each material lists the text roles allowed on it; accent-colored text never sits on glass. Solid is opaque.",
+    "materials": {
+      "glass": ["color.on-surface"],
+      "frosted": ["color.on-surface", "color.on-surface-muted"]
+    }
+  }
+}

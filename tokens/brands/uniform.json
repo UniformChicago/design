@@ -1,0 +1,25 @@
+{
+  "$description": "The Uniform brand theme. Its key colors (tokens/tokens.json) keep their brand names only in the theme's inputs; everything downstream uses role names. Opt in with data-u-brand=\"uniform\" and dist/uniform.css.",
+  "name": "uniform",
+  "keys": { "$ref": "../tokens.json#/color" },
+  "palettes": {
+    "neutral": "slate",
+    "primary": "lake",
+    "accent": "signal"
+  },
+  "roles": {
+    "surface": { "light": "{key.white}", "dark": "{key.night}" },
+    "surface-raised": { "light": "{key.paper}", "dark": "{key.night-raised}" },
+    "on-surface": { "light": "{key.ink}", "dark": "{key.paper}" },
+    "on-surface-muted": { "light": "{key.slate}", "dark": "{key.mist}" },
+    "border": { "light": "{key.rule}", "dark": { "ref": "{key.mist}", "alpha": 0.22 } },
+    "border-strong": { "light": "{palette.neutral.60}", "dark": "{palette.neutral.50}" },
+    "primary": { "light": "{key.lake}", "dark": "{key.lake-light}" },
+    "on-primary": { "light": "{key.white}", "dark": "{key.night}" },
+    "link": { "light": "{key.lake}", "dark": "{key.lake-light}" },
+    "brand": { "light": "{key.signal}", "dark": "{key.signal-on-dark}" },
+    "inverse-surface": { "light": "{key.ink}", "dark": "{key.paper}" },
+    "on-inverse-surface": { "light": "{key.paper}", "dark": "{key.ink}" },
+    "scrim": { "light": "{key.night}", "dark": "{key.night}" }
+  }
+}

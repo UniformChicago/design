@@ -1,0 +1,49 @@
+{
+  "$description": "Tokens that do not change with brand, mode or contrast, in the DTCG 2025.10 format. Scale styles: space uses numbered steps (1 smallest), radius uses size names (sm, md, lg), font-size uses usage names.",
+  "font": {
+    "$type": "fontFamily",
+    "sans": { "$value": ["Public Sans", "Helvetica Neue", "Arial", "sans-serif"] },
+    "mono": { "$value": ["IBM Plex Mono", "ui-monospace", "Menlo", "monospace"] }
+  },
+  "font-size": {
+    "$type": "dimension",
+    "label": { "$value": { "value": 11, "unit": "px" } },
+    "small": { "$value": { "value": 13, "unit": "px" } },
+    "body": { "$value": { "value": 15, "unit": "px" } },
+    "lede": { "$value": { "value": 16, "unit": "px" } },
+    "heading": { "$value": { "value": 17, "unit": "px" } },
+    "section": { "$value": { "value": 19, "unit": "px" } }
+  },
+  "space": {
+    "$type": "dimension",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 12, "unit": "px" } },
+    "4": { "$value": { "value": 16, "unit": "px" } },
+    "5": { "$value": { "value": 24, "unit": "px" } },
+    "6": { "$value": { "value": 32, "unit": "px" } },
+    "7": { "$value": { "value": 48, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": { "value": 4, "unit": "px" } },
+    "md": { "$value": { "value": 6, "unit": "px" } },
+    "lg": { "$value": { "value": 10, "unit": "px" } }
+  },
+  "state": {
+    "focus-width": { "$type": "dimension", "$value": { "value": 2, "unit": "px" } },
+    "focus-offset": { "$type": "dimension", "$value": { "value": 4, "unit": "px" } }
+  },
+  "dot": {
+    "$type": "number",
+    "$description": "The brand dot, sized in em of the text it follows. DTCG dimensions allow only px and rem, so these are numbers; CSS output appends em.",
+    "size": {
+      "$value": 0.19,
+      "$description": "Logo proportion: radius 10.5 against an 81-unit cap height"
+    },
+    "gap": { "$value": 0.05 }
+  },
+  "glass": {
+    "tint-sheen": { "$type": "number", "$value": 0.06 }
+  }
+}
