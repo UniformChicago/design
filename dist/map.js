@@ -33,6 +33,7 @@
     }
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const map = L.map(root, {
+      attributionControl: false,
       scrollWheelZoom: false,
       zoomAnimation: !reduced.matches,
       fadeAnimation: !reduced.matches,
@@ -49,10 +50,28 @@
     const markers = new Map();
     const points = L.layerGroup().addTo(map);
     if (attribution) {
-      // Attribution is plain text supplied by the caller, never raw HTML.
-      const span = document.createElement("span");
-      span.textContent = attribution;
-      map.attributionControl.addAttribution(span.innerHTML);
+      // Attribution is text, or a list of {text, href} entries, supplied by the caller and built as
+      // DOM nodes by the kit's own control; Leaflet's markup-string attribution API is never used.
+      const entries = typeof attribution === "string" ? [{ text: attribution }] : attribution;
+      const Attribution = L.Control.extend({
+        onAdd() {
+          const element = document.createElement("div");
+          element.className = "leaflet-control-attribution leaflet-control";
+          entries.forEach((entry, index) => {
+            if (index) element.append(" | ");
+            if (typeof entry.href === "string" && /^https?:\/\//i.test(entry.href)) {
+              const link = document.createElement("a");
+              link.href = entry.href;
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              link.textContent = entry.text;
+              element.append(link);
+            } else element.append(String(entry.text));
+          });
+          return element;
+        },
+      });
+      new Attribution({ position: "bottomright" }).addTo(map);
     }
     for (const record of records) {
       if (!record.location) continue;

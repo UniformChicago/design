@@ -833,6 +833,13 @@
   font: 24px var(--u-font-sans);
   cursor: pointer;
   }
+  .u-map-zoom svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  }
   .u-map-zoom button + button {
   border-top: 1px solid var(--u-line);
   }

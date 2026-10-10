@@ -16,6 +16,10 @@ function harness() {
     append(...children) {
       this.children.push(...children);
     }
+    // Kit scripts must never use markup strings: any assignment fails the test.
+    set innerHTML(value) {
+      throw new Error(`innerHTML assigned: ${value}`);
+    }
     remove() {}
     focus() {}
     showModal() {
@@ -39,8 +43,9 @@ function harness() {
     fire(name, data) {
       this.events.get(name)?.(data);
     }
-    addControl(control) {
-      control.onAdd?.(this);
+    controls = [];
+    addControl(control, position) {
+      this.controls.push({ position, element: control.onAdd?.(this) });
     }
     flyTo(options) {
       this.flyOptions = options;
@@ -98,7 +103,6 @@ function harness() {
   const M = {
     Map: FakeMap,
     Marker,
-    AttributionControl: class {},
     LngLatBounds: class {
       extend() {}
       getCenter() {
@@ -111,7 +115,11 @@ function harness() {
     setTimeout,
     clearTimeout,
     matchMedia: () => ({ matches: true }),
-    document: { documentElement: themeRoot, createElement: () => new Element() },
+    document: {
+      documentElement: themeRoot,
+      createElement: () => new Element(),
+      createElementNS: (ns, name) => Object.assign(new Element(), { ns, name }),
+    },
     ResizeObserver: class {
       observe() {}
       disconnect() {}
@@ -299,4 +307,39 @@ test("selecting a record without coordinates clears marker selection without mov
   } finally {
     api.destroy();
   }
+});
+test("controls are DOM nodes: svg icon in the fit button, attribution as real links", () => {
+  const h = harness();
+  const api = h.adapter.mount(h.root, { maplibre: h.M, records });
+  try {
+    const [attribution, zoom] = h.maps[0].controls;
+    assert.equal(attribution.position, "bottom-right");
+    const links = attribution.element.children[0].children.filter((node) => node.href);
+    assert.deepEqual(
+      links.map((link) => link.textContent),
+      ["OpenFreeMap", "\u00a9 OpenMapTiles", "\u00a9 OpenStreetMap contributors"],
+    );
+    assert.ok(links.every((link) => link.rel === "noopener noreferrer" && link.href.startsWith("https://")));
+    const fit = zoom.element.children[0];
+    assert.equal(fit.children[0].ns, "http://www.w3.org/2000/svg");
+    assert.equal(fit.children[0].children[0].attrs.d.startsWith("M4 14"), true);
+    assert.equal(zoom.element.children[1].textContent, "+");
+  } finally {
+    api.destroy();
+  }
+});
+test("a custom provider shows only the attribution it supplies, as text", () => {
+  const h = harness();
+  const mounted = (provider) => {
+    const api = h.adapter.mount({ ...h.root }, { maplibre: h.M, records, provider });
+    return api;
+  };
+  mounted({ style: "https://maps.example/s.json" }).destroy();
+  assert.equal(h.maps[0].controls.length, 1, "no attribution control without supplied entries");
+  mounted({
+    style: "https://maps.example/s.json",
+    attribution: [{ text: "<img src=x onerror=1>", href: "javascript:alert(1)" }],
+  }).destroy();
+  const inner = h.maps[1].controls[0].element.children[0];
+  assert.deepEqual(inner.children, ["<img src=x onerror=1>"]);
 });

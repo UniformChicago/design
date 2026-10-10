@@ -3,22 +3,26 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 function harness() {
-  const state = { layers: new Set(), removed: 0, disconnected: 0, buttons: [] };
+  const state = { layers: new Set(), removed: 0, disconnected: 0, buttons: [], controls: [] };
   class Element extends EventTarget {
     attrs = {};
     dataset = {};
+    children = [];
     setAttribute(key, value) {
       this.attrs[key] = value;
     }
-    get innerHTML() {
-      return this.textContent;
+    append(...nodes) {
+      this.children.push(...nodes);
+    }
+    // Kit scripts must never use markup strings: any assignment fails the test.
+    set innerHTML(value) {
+      throw new Error(`innerHTML assigned: ${value}`);
     }
   }
   const map = {
     setView() {
       return this;
     },
-    attributionControl: { addAttribution() {} },
     removeLayer(layer) {
       state.layers.delete(layer);
     },
@@ -29,7 +33,22 @@ function harness() {
     },
   };
   const L = {
-    map: () => map,
+    Control: {
+      extend: (proto) =>
+        class {
+          constructor(options) {
+            this.options = options;
+          }
+          addTo() {
+            state.controls.push({ options: this.options, element: proto.onAdd.call(this) });
+            return this;
+          }
+        },
+    },
+    map: (root, options) => {
+      state.mapOptions = options;
+      return map;
+    },
     layerGroup: () => ({
       addTo() {
         return this;
@@ -157,4 +176,39 @@ test("stale map responses cannot replace a newer request or update a destroyed m
   pending[2].resolve(data);
   await last;
   assert.equal(states.length, afterDestroy);
+});
+test("attribution is built as text and real links by the kit's own control", () => {
+  const h = harness();
+  const api = h.mount(h.root, {
+    leaflet: h.L,
+    records,
+    source: async () => data,
+    attribution: [
+      { text: "Data <b>x</b>", href: "https://example.com/a" },
+      { text: "Plain" },
+      { text: "Bad", href: "javascript:alert(1)" },
+    ],
+  });
+  assert.equal(h.state.mapOptions.attributionControl, false);
+  const [control] = h.state.controls;
+  assert.equal(control.options.position, "bottomright");
+  const [link, sep, plain, , bad] = control.element.children;
+  assert.equal(link.textContent, "Data <b>x</b>");
+  assert.equal(link.href, "https://example.com/a");
+  assert.equal(link.rel, "noopener noreferrer");
+  assert.equal(sep, " | ");
+  assert.equal(plain, "Plain");
+  assert.equal(bad, "Bad", "non-http(s) hrefs render as plain text");
+  api.destroy();
+});
+test("a string attribution renders as a single text node", () => {
+  const h = harness();
+  const api = h.mount(h.root, {
+    leaflet: h.L,
+    records,
+    source: async () => data,
+    attribution: "<img src=x>",
+  });
+  assert.deepEqual(h.state.controls[0].element.children, ["<img src=x>"]);
+  api.destroy();
 });

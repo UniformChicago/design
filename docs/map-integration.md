@@ -65,7 +65,43 @@ The earlier Leaflet boundary renderer remains available explicitly. Load `vendor
 
 ## CSP and verification
 
-The default page allows same-origin scripts/workers, `connect-src https://tiles.openfreemap.org` and same-origin/blob/provider images. It uses custom HTML zoom controls instead of MapLibre's data-URI toolbar icons. Core styles keep the existing strict policy; only the map page gains the necessary network origins. Browser/CSP verification remains pending—MapLibre's upstream general CSP guidance also permits data images, while this integration keeps them disallowed.
+### Content Security Policy for a map page
+
+The default map page runs under this policy (`workflows/map.html`), with no `unsafe-inline`, `unsafe-eval` or `data:` source:
+
+```
+default-src 'self'; script-src 'self'; style-src 'self';
+img-src 'self' blob: https://tiles.openfreemap.org;
+font-src 'self'; connect-src 'self' https://tiles.openfreemap.org;
+worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'
+```
+
+- `worker-src 'self'`: MapLibre runs tile parsing in a worker. Serve `maplibre-gl-worker.mjs` from your own origin and point `setWorkerUrl` at it. No `blob:` worker is needed.
+- `img-src`: `'self'` for the kit's images, `blob:` for decoded map imagery, and the tile provider origin for sprites and raster tiles. Add your provider's image and sprite origins.
+- `connect-src`: `'self'` plus every origin the style fetches from: the style JSON, TileJSON, vector tiles, glyphs and sprites. For OpenFreeMap that is `https://tiles.openfreemap.org`. A custom provider replaces it; a provider that serves tiles from a separate CDN host needs that host as well.
+- `style-src 'self'`: the kit and MapLibre position elements through the CSSOM, so no inline `style` attribute or `<style>` element is created. The zoom controls are plain buttons with an SVG icon built as DOM nodes, so MapLibre's `data:` toolbar images are never used.
+- `font-src 'self'`: map labels are drawn from glyph PBFs fetched under `connect-src`, not from font files.
+
+The attribution control is the kit's own. It is built with `createElement` and `textContent` and renders real links; only `http(s)` links become anchors. The default provider shows OpenFreeMap, OpenMapTiles and OpenStreetMap. A custom provider supplies its required credit as `provider.attribution`, a list of `{ text, href? }` entries; without it no attribution is drawn, so always supply the credit your provider's terms require. The Leaflet renderer takes `attribution` as a string or the same list.
+
+### Trusted Types
+
+Kit scripts (`interactions/*.js`, `atmosphere/*.js`, `agent/*.mjs`) contain no HTML or code injection sinks, and `scripts/lint-sinks.mjs` enforces that. A page can enforce `require-trusted-types-for 'script'` for the kit with no policy of its own; a test mounts the dialogs, stepper, collection filter, context menu and map list under that header and asserts zero violations in Chromium. Other engines ignore the directive and run the same behaviors.
+
+MapLibre is third-party code and is not covered by that guarantee. With the default style, its worker constructor receives the worker URL as a string, which Trusted Types treats as a script URL sink. Pages that enforce Trusted Types install a default policy that admits only a same-origin script URL, before MapLibre loads:
+
+```js
+if (window.trustedTypes?.createPolicy) {
+  trustedTypes.createPolicy("default", {
+    createScriptURL(value) {
+      if (new URL(value, location.href).origin === location.origin) return value;
+      throw new TypeError("Blocked a cross-origin script URL: " + value);
+    },
+  });
+}
+```
+
+Serve this from your own origin as an external script that loads first. If you list policy names with a `trusted-types` directive, include `default`. A report-only run of the map page (`require-trusted-types-for 'script'` in `Content-Security-Policy-Report-Only`) reports one sink in the vendored runtime: the `Worker constructor` call in `vendor/maplibre/maplibre-gl.mjs`. Nothing is reported from kit scripts. With the default policy installed and the header enforced, the map renders, zooms and selects with zero violations. These runs use an intercepted style with no tile sources; a provider style that adds sprites, glyphs or tiles was not run in report-only mode, so confirm your own provider under report-only first.
 
 Node tests cover provider override, coordinate conversion, theme/retry state preservation, stale events, cleanup and package assets using renderer test doubles. Browser integration tests use an intercepted style for deterministic checks, not public tile downloads. This session cannot bind the preview server, so real rendering, GPU/gesture compatibility and native WebMCP verification remain outstanding. The public light/dark style and TileJSON endpoints were fetched successfully; that is not a browser rendering test.
 

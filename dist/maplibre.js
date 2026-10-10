@@ -4,7 +4,40 @@
   const openFreeMap = Object.freeze({
     lightStyle: "https://tiles.openfreemap.org/styles/positron",
     darkStyle: "https://tiles.openfreemap.org/styles/dark",
+    attribution: [
+      { text: "OpenFreeMap", href: "https://openfreemap.org" },
+      { text: "\u00a9 OpenMapTiles", href: "https://openmaptiles.org" },
+      { text: "\u00a9 OpenStreetMap contributors", href: "https://www.openstreetmap.org/copyright" },
+    ],
   });
+  const SVG = "http://www.w3.org/2000/svg";
+  // DOM nodes only; no markup strings.
+  function fitIcon() {
+    const svg = document.createElementNS(SVG, "svg");
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", "M4 14v6h6M20 14v6h-6M4 10V4h6M20 10V4h-6");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(path);
+    return svg;
+  }
+  // Credits are {text, href?}: text, or a real link when href is http(s).
+  function attributionControl(entries) {
+    const element = document.createElement("div");
+    const inner = document.createElement("div");
+    element.className = "maplibregl-ctrl maplibregl-ctrl-attrib u-geo-map__attribution";
+    inner.className = "maplibregl-ctrl-attrib-inner";
+    entries.forEach(({ text, href }, index) => {
+      if (index) inner.append(" | ");
+      if (!/^https?:/i.test(href)) return inner.append(text);
+      const rel = "noopener noreferrer";
+      inner.append(
+        Object.assign(document.createElement("a"), { href, target: "_blank", rel, textContent: text }),
+      );
+    });
+    element.append(inner);
+    return { onAdd: () => element, onRemove: () => element.remove() };
+  }
   // A price marker's hit area in pixels; markers closer than this are grouped.
   const MARKER_WIDTH = 116;
   const MARKER_HEIGHT = 52;
@@ -85,6 +118,11 @@
     const style = () =>
       provider.style || (themeRoot.dataset.uTheme === "light" ? provider.lightStyle : provider.darkStyle);
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const extent = (list) => {
+      const bounds = new M.LngLatBounds();
+      for (const record of list) bounds.extend([record.location[1], record.location[0]]);
+      return bounds;
+    };
     let memberDialog;
     function closeMembers(restoreFocus = true) {
       if (memberDialog) {
@@ -191,10 +229,7 @@
                 showMembers(members, button);
                 return;
               }
-              const bounds = new M.LngLatBounds();
-              for (const record of members) bounds.extend([record.location[1], record.location[0]]);
-              // Zoom just far enough that no two members overlap, so one step back regroups them.
-              // Screen distances double with each zoom level.
+              // Zoom just far enough that no two members overlap; distances double per zoom level.
               const projected = members.map((record) =>
                 map.project([record.location[1], record.location[0]]),
               );
@@ -209,7 +244,7 @@
                   );
                 }
               map.easeTo({
-                center: bounds.getCenter(),
+                center: extent(members).getCenter(),
                 zoom: Math.min(map.getMaxZoom(), map.getZoom() + Math.log2(factor) + 0.1),
                 duration: reduced() ? 0 : 300,
               });
@@ -282,11 +317,12 @@
           transformRequest: provider.transformRequest,
         });
         map.on("styleimagemissing", (event) => {
-          // External styles (like OpenFreeMap) sometimes reference missing sprite patterns
-          // like "wood-pattern". Provide an empty 1x1 image to silence console warnings.
+          // Styles may reference sprite patterns they lack; an empty image silences the warning.
           map.addImage(event.id, { width: 1, height: 1, data: new Uint8Array(4) });
         });
-        map.addControl(new M.AttributionControl({ compact: false }), "bottom-right");
+        const attribution = provider.attribution;
+        if (Array.isArray(attribution) && attribution.length)
+          map.addControl(attributionControl(attribution), "bottom-right");
         const controls = {
           onAdd(instance) {
             const group = document.createElement("div");
@@ -294,13 +330,15 @@
             for (const [label, text, action] of [
               [
                 "Fit all results",
-                `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 14v6h6M20 14v6h-6M4 10V4h6M20 10V4h-6"/></svg>`,
+                fitIcon,
                 () => {
                   const located = records.filter((record) => visible.has(record.id) && record.location);
                   if (located.length) {
-                    const bounds = new M.LngLatBounds();
-                    for (const record of located) bounds.extend([record.location[1], record.location[0]]);
-                    instance.fitBounds(bounds, { padding: 50, maxZoom: 14, duration: reduced() ? 0 : 300 });
+                    instance.fitBounds(extent(located), {
+                      padding: 50,
+                      maxZoom: 14,
+                      duration: reduced() ? 0 : 300,
+                    });
                   }
                 },
               ],
@@ -309,7 +347,7 @@
             ]) {
               const button = document.createElement("button");
               button.type = "button";
-              if (text.startsWith("<")) button.innerHTML = text;
+              if (typeof text === "function") button.append(text());
               else button.textContent = text;
               button.setAttribute("aria-label", label);
               button.addEventListener("click", action, { signal: listeners.signal });
@@ -326,18 +364,15 @@
         if (!camera) {
           const located = records.filter((record) => record.location);
           if (located.length) {
-            const bounds = new M.LngLatBounds();
-            for (const record of located) bounds.extend([record.location[1], record.location[0]]);
-            map.fitBounds(bounds, { padding: 50, maxZoom: 14, duration: 0 });
+            map.fitBounds(extent(located), { padding: 50, maxZoom: 14, duration: 0 });
           }
         }
         syncMarkers();
-        map.on("moveend", () => {
+        const sync = () => {
           if (!disposed && epoch === generation) syncMarkers();
-        });
-        map.on("resize", () => {
-          if (!disposed && epoch === generation) syncMarkers();
-        });
+        };
+        map.on("moveend", sync);
+        map.on("resize", sync);
         map.on("error", (event) => fail(event.error));
         map.on("idle", () => {
           if (!disposed && epoch === generation && !failed && !ready) {
