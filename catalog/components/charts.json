@@ -1,16 +1,31 @@
 {
   "id": "charts",
   "title": "Charts",
-  "purpose": "Small bar, sparkline and donut charts with a legend for summary figures.",
+  "purpose": "Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.",
   "source": "catalog/examples/charts.html",
-  "states": ["default"],
+  "states": ["default", "empty"],
   "requirements": [
-    "Give every chart a text alternative that states the values.",
-    "Label values directly; color is never the only cue."
+    "Draw from data with charts.js: UniformCharts.draw(element, { type, title, labels, series }) for live data, or UniformCharts.render(spec) to write static SVG at build time. The rendered markup works without JavaScript.",
+    "Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series; bars start at zero and take no negative values.",
+    "Every mark carries data-u-value and data-u-label; the chart declares its scale in data-u-domain and data-u-range, and the lint checks each drawn mark against it.",
+    "The svg is role img with an aria-label that states every value. Give each chart a visible caption that names the unit and the period.",
+    "Label series with a legend; color is never the only cue. Series colors are tokens, never status colors; to change them set --u-series-1 to --u-series-3 on the chart and on its legend.",
+    "Format numbers with the spec format option (Intl.NumberFormat options); the locale comes from the nearest lang attribute. Override the built-in words with the strings option."
   ],
-  "customization": ["Data", "Labels"],
-  "dependencies": ["design.css", "widgets.css"],
-  "limitations": ["Static markup; values are drawn by the author, not from data."],
+  "customization": [
+    "Data",
+    "Labels",
+    "Number format",
+    "--u-series-1",
+    "--u-series-2",
+    "--u-series-3",
+    "--u-chart-width"
+  ],
+  "dependencies": ["design.css", "widgets.css", "charts.js (only to draw from live data)"],
+  "limitations": [
+    "At most three series and about a dozen categories; stacked bars label the total, not each segment.",
+    "Hover details and zoom are not provided; every value is in the aria-label."
+  ],
   "maturity": "preview",
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",

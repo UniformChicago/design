@@ -1,4 +1,7 @@
 .u-legend {
+  --u-series-1: var(--u-link);
+  --u-series-2: var(--u-accent);
+  --u-series-3: var(--u-fg);
   width: 100%;
   list-style: none;
   padding: 0;
@@ -14,6 +17,11 @@
   align-items: center;
 }
 
+/* A label that follows its swatch directly (charts drawn from data) sits beside it, not at the far edge. */
+.u-legend li:has(> .u-legend__swatch) {
+  justify-content: flex-start;
+}
+
 .u-legend__swatch {
   display: inline-block;
   width: 12px;
@@ -23,17 +31,33 @@
 }
 
 .u-legend__swatch[data-u-series="1"] {
-  background: var(--u-link);
+  background: var(--u-series-1);
 }
 
 .u-legend__swatch[data-u-series="2"] {
-  background: var(--u-accent);
+  background: var(--u-series-2);
 }
 
 .u-legend__swatch[data-u-series="3"] {
-  background: var(--u-fg);
+  background: var(--u-series-3);
 }
 
 .u-legend [data-u-state="excluded"] {
   opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+  .u-legend__swatch,
+  .u-legend__swatch[data-u-series="1"] {
+    background: Highlight;
+    border: 1px solid CanvasText;
+  }
+
+  .u-legend__swatch[data-u-series="2"] {
+    background: CanvasText;
+  }
+
+  .u-legend__swatch[data-u-series="3"] {
+    background: Canvas;
+  }
 }

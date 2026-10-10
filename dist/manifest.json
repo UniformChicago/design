@@ -2,12 +2,12 @@
   "name": "@uniformchicago/design",
   "files": {
     "agent-api.mjs": "2ba579769f96a6a22a79fa9867deebae6323f7db7011c7316c086c99b6b553b6",
-    "AGENTS.md": "1b11a7621a9895686b2d7b3c8ae4b524d6885c490f13face75c66791ce847b52",
+    "AGENTS.md": "6edabfec146f87084176cfdfd7c178d3cdf573918819100426bc15c1455062da",
     "app.css": "7718ebc5e59a3dc5da7e5a934b672509a4504dd8b7f93807e5c335b005f66e62",
     "atmosphere.js": "2975faaf299d17a906f14fc1f70e06db72559063b1fe7ff80b89bcb4b4d36306",
-    "catalog.js": "4070fc0e94381a698ade1f6b20c681127f515b6690c58b45d72f18d8cd0a5017",
-    "catalog.json": "7c8b70e89c1255815caec7ee8013fbff74da8c0439134b96a9519fc3797a3af3",
-    "compat.css": "603227631d9c783c8edcc8b3a2c775f2b8fe10a5331f8ff7bbd3138a6931fbbc",
+    "catalog.js": "f8511d55e26cc9e2d9f4a71c2f30715415d86a9c4c74bffb21811714c94490cd",
+    "catalog.json": "d467d8fdc514fa8517ce7998223e9bbfd1d92f4ed72d6cf96374fd2ed2858852",
+    "compat.css": "0c6b8211c95de8f3772213a0d8dd0503de1b493c8d8f669100160ac26d4fae74",
     "context-menu.js": "58099f2c3f4f9f698f86d294530911c9401a9a6d202e455a0ac0dd1a0f5ea4a0",
     "core.css": "a5a05c624a1dc0a53ecbd7a316fdc935281738f536821ec9f35a49a79cc0205d",
     "design.css": "ef248c3afedd2f290e5e8f6835cdfc2b438b8f7d9949adaaa44100a7e3b2d21a",
@@ -27,7 +27,7 @@
     "gallery/img/outdoor_space.jpg": "be9043fa4530dfaf4b20d7b52aab61a4c89bf12be277bff220434ca2f1bd7bd0",
     "interactions.js": "04d54cd045c41f06dea1a9981463bbccdf89770040e2fa58c28bc1c93f83ef13",
     "leaflet.css": "6eb31706dbe57a3d45a8e1479312a348ce1658dc69ee3baa66f1204280e9e3f5",
-    "lint.mjs": "0bb86cecaee8fe5ef13a47173266bc6a8686a70064c97767795063d9780fd6b7",
+    "lint.mjs": "47b6dcf6a520c3160894d01183135c0b2b1fd265ffcef43c408dc30714f2dc32",
     "map-list.js": "c0e4f588741af6c2a4a7e141aa8a334054fa078ed4018e093f4636c4fe81a7f7",
     "map.css": "0a4fee52638f3781385aa44def0b9d979aa3a9896436886e00486582b8314d52",
     "map.js": "57fe168f56ae1e1e87c8dc0df4d76c182ed357ab7b2e009038180c8bf9c2045d",
@@ -88,6 +88,6 @@
     "waves.js": "624a1527da8d5ef74190cab67d3d12b6eeb2d09c59e42187bd73e38a7c3448b9",
     "waves/band-light.svg": "0c5ae745d05929b9429d8b0e2961610fc8c013f309670e13a4aa0b21393ce501",
     "waves/cover-dark.svg": "4807ea6c62fcd519ac842e4ce20a28b3480fb59986101a306b89bf77487f6ba5",
-    "widgets.css": "ffc0bef992f87cd06b5c4bf807b1f3aae5c1be7db917a49e14968cfbb26e9c21"
+    "widgets.css": "0642677656d5899a5e05bb64991ca323ce85af96fef9b48452d7c1dd2033a63f"
   }
 }

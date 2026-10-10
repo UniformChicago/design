@@ -1,46 +1,73 @@
 .u-bar-chart {
-  display: flex;
-  align-items: flex-end;
-  height: 140px;
-  margin-top: var(--u-space-4);
+  --u-chart-width: 40rem;
+  --u-series-1: var(--u-link);
+  --u-series-2: var(--u-accent);
+  --u-series-3: var(--u-fg);
+  display: block;
+  inline-size: 100%;
+  max-inline-size: var(--u-chart-width);
+  block-size: auto;
+  margin-block: var(--u-space-4) var(--u-space-2);
+  overflow: visible;
 }
 
-.u-bar-chart__col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  height: 100%;
-}
-
-.u-bar-chart__track {
-  flex: 1;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 1px solid var(--u-line);
+.u-bar-chart__axis {
+  fill: none;
+  stroke: var(--u-muted);
+  stroke-width: 1;
 }
 
 .u-bar-chart__bar {
-  width: 100%;
-  max-width: 40px;
-  background: var(--u-link);
-  border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
-  transition: background-color 0.2s;
+  fill: var(--u-series-1);
 }
 
-.u-bar-chart__label {
-  margin-top: var(--u-space-2);
+.u-bar-chart__bar[data-u-series="2"] {
+  fill: var(--u-series-2);
+}
+
+.u-bar-chart__bar[data-u-series="3"] {
+  fill: var(--u-series-3);
+}
+
+.u-bar-chart--stacked .u-bar-chart__bar {
+  stroke: var(--u-bg);
+  stroke-width: 1;
+}
+
+.u-bar-chart__label,
+.u-bar-chart__value {
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--u-muted);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  fill: var(--u-muted);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .u-bar-chart__bar:hover {
-    background: var(--u-accent);
+.u-bar-chart__value {
+  fill: var(--u-fg);
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .u-bar-chart__axis {
+    stroke: CanvasText;
+  }
+
+  .u-bar-chart__bar {
+    fill: Highlight;
+    stroke: CanvasText;
+    stroke-width: 1.5;
+  }
+
+  .u-bar-chart__bar[data-u-series="2"] {
+    fill: CanvasText;
+  }
+
+  .u-bar-chart__bar[data-u-series="3"] {
+    fill: Canvas;
+  }
+
+  .u-bar-chart__label,
+  .u-bar-chart__value {
+    fill: CanvasText;
   }
 }

@@ -92,5 +92,52 @@ export function lintDesign(source, catalog) {
       );
     if (!VOID.test(tag) && !selfClosing) stack.push({ tag, glass });
   }
+  // Chart honesty: a mark's drawn geometry must equal its value on the scale the chart declares
+  // (data-u-domain "min max" for values, data-u-range "top bottom" for the plot's y span, in SVG units).
+  const attr = (text, name) => new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`).exec(text)?.[1];
+  for (const svg of source.matchAll(/<svg\b([^>]*)>([\s\S]*?)<\/svg>/gi)) {
+    const marks = [...svg[2].matchAll(/<(rect|circle)\b([^>]*\bdata-u-value\s*=[^>]*)>/gi)];
+    if (!marks.length) continue;
+    const at = (mark) => svg.index + svg[0].indexOf(">") + 1 + mark.index;
+    const [lo, hi] = (attr(svg[1], "data-u-domain") || "").split(/\s+/).map(Number);
+    const [top, bottom] = (attr(svg[1], "data-u-range") || "").split(/\s+/).map(Number);
+    if (![lo, hi, top, bottom].every(Number.isFinite) || !(hi > lo) || !(bottom > top)) {
+      add(
+        svg.index,
+        "chart-scale",
+        'Declare data-u-domain="min max" and data-u-range="top bottom" so drawn marks can be checked against their values.',
+      );
+      continue;
+    }
+    const unit = (bottom - top) / (hi - lo);
+    const stacked = /\bdata-u-stack\b/.test(svg[1]);
+    for (const mark of marks) {
+      const value = Number(attr(mark[2], "data-u-value"));
+      const label = attr(mark[2], "data-u-label") || mark[1];
+      const num = (name) => Number(attr(mark[2], name));
+      const fail = (message) => add(at(mark), "chart-honesty", message);
+      if (!Number.isFinite(value)) {
+        fail(`${label}: data-u-value must be a number.`);
+        continue;
+      }
+      if (mark[1].toLowerCase() === "circle") {
+        const expected = bottom - (value - lo) * unit;
+        if (!(Math.abs(num("cy") - expected) <= 0.5))
+          fail(
+            `${label}: point is drawn at y=${num("cy")} but ${value} is at y=${+expected.toFixed(2)} on this scale.`,
+          );
+        continue;
+      }
+      if (lo !== 0) fail(`${label}: bars start at zero; the declared domain starts at ${lo}.`);
+      const height = num("height");
+      if (!(Math.abs(height - Math.abs(value) * unit) <= 0.5))
+        fail(
+          `${label}: bar is drawn ${height} tall but ${value} is ${+(Math.abs(value) * unit).toFixed(2)} tall on this scale.`,
+        );
+      const y = bottom - (0 - lo) * unit - value * unit;
+      if (!stacked && !(Math.abs(num("y") - y) <= 0.5))
+        fail(`${label}: bar top is at y=${num("y")} but should be at y=${+y.toFixed(2)}.`);
+    }
+  }
   return findings;
 }

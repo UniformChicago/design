@@ -2,49 +2,76 @@
 @layer u.reset, u.tokens, u.base, u.composition, u.blocks, u.utilities;
 @layer u.blocks {
 .u-bar-chart {
-  display: flex;
-  align-items: flex-end;
-  height: 140px;
-  margin-top: var(--u-space-4);
+  --u-chart-width: 40rem;
+  --u-series-1: var(--u-link);
+  --u-series-2: var(--u-accent);
+  --u-series-3: var(--u-fg);
+  display: block;
+  inline-size: 100%;
+  max-inline-size: var(--u-chart-width);
+  block-size: auto;
+  margin-block: var(--u-space-4) var(--u-space-2);
+  overflow: visible;
 }
 
-.u-bar-chart__col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  height: 100%;
-}
-
-.u-bar-chart__track {
-  flex: 1;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 1px solid var(--u-line);
+.u-bar-chart__axis {
+  fill: none;
+  stroke: var(--u-muted);
+  stroke-width: 1;
 }
 
 .u-bar-chart__bar {
-  width: 100%;
-  max-width: 40px;
-  background: var(--u-link);
-  border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
-  transition: background-color 0.2s;
+  fill: var(--u-series-1);
 }
 
-.u-bar-chart__label {
-  margin-top: var(--u-space-2);
+.u-bar-chart__bar[data-u-series="2"] {
+  fill: var(--u-series-2);
+}
+
+.u-bar-chart__bar[data-u-series="3"] {
+  fill: var(--u-series-3);
+}
+
+.u-bar-chart--stacked .u-bar-chart__bar {
+  stroke: var(--u-bg);
+  stroke-width: 1;
+}
+
+.u-bar-chart__label,
+.u-bar-chart__value {
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--u-muted);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  fill: var(--u-muted);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .u-bar-chart__bar:hover {
-    background: var(--u-accent);
+.u-bar-chart__value {
+  fill: var(--u-fg);
+  font-weight: 600;
+}
+
+@media (forced-colors: active) {
+  .u-bar-chart__axis {
+    stroke: CanvasText;
+  }
+
+  .u-bar-chart__bar {
+    fill: Highlight;
+    stroke: CanvasText;
+    stroke-width: 1.5;
+  }
+
+  .u-bar-chart__bar[data-u-series="2"] {
+    fill: CanvasText;
+  }
+
+  .u-bar-chart__bar[data-u-series="3"] {
+    fill: Canvas;
+  }
+
+  .u-bar-chart__label,
+  .u-bar-chart__value {
+    fill: CanvasText;
   }
 }
 .u-calculator__breakdown {
@@ -178,6 +205,9 @@
   dominant-baseline: middle;
 }
 .u-legend {
+  --u-series-1: var(--u-link);
+  --u-series-2: var(--u-accent);
+  --u-series-3: var(--u-fg);
   width: 100%;
   list-style: none;
   padding: 0;
@@ -193,6 +223,10 @@
   align-items: center;
 }
 
+.u-legend li:has(> .u-legend__swatch) {
+  justify-content: flex-start;
+}
+
 .u-legend__swatch {
   display: inline-block;
   width: 12px;
@@ -202,19 +236,35 @@
 }
 
 .u-legend__swatch[data-u-series="1"] {
-  background: var(--u-link);
+  background: var(--u-series-1);
 }
 
 .u-legend__swatch[data-u-series="2"] {
-  background: var(--u-accent);
+  background: var(--u-series-2);
 }
 
 .u-legend__swatch[data-u-series="3"] {
-  background: var(--u-fg);
+  background: var(--u-series-3);
 }
 
 .u-legend [data-u-state="excluded"] {
   opacity: 0.5;
+}
+
+@media (forced-colors: active) {
+  .u-legend__swatch,
+  .u-legend__swatch[data-u-series="1"] {
+    background: Highlight;
+    border: 1px solid CanvasText;
+  }
+
+  .u-legend__swatch[data-u-series="2"] {
+    background: CanvasText;
+  }
+
+  .u-legend__swatch[data-u-series="3"] {
+    background: Canvas;
+  }
 }
 .u-slider {
 
@@ -281,19 +331,103 @@
   transform: scale(1.1);
 }
 .u-sparkline {
+  --u-chart-width: 24rem;
+  --u-series-1: var(--u-link);
+  --u-series-2: var(--u-accent);
+  --u-series-3: var(--u-fg);
   display: block;
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  max-inline-size: var(--u-chart-width);
+  block-size: auto;
+  margin-block: var(--u-space-2);
   overflow: visible;
-  padding: var(--u-space-2) 0;
 }
 
-.u-sparkline path {
+.u-sparkline--plot {
+  --u-chart-width: 40rem;
+}
+
+.u-sparkline__axis {
   fill: none;
-  stroke: var(--u-link);
+  stroke: var(--u-muted);
+  stroke-width: 1;
+}
+
+.u-sparkline__line {
+  fill: none;
+  stroke: var(--u-series-1);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.u-sparkline__point {
+  fill: var(--u-bg);
+  stroke: var(--u-series-1);
+  stroke-width: 2;
+}
+
+.u-sparkline__line[data-u-series="2"],
+.u-sparkline__point[data-u-series="2"] {
+  stroke: var(--u-series-2);
+}
+
+.u-sparkline__line[data-u-series="3"],
+.u-sparkline__point[data-u-series="3"] {
+  stroke: var(--u-series-3);
+}
+
+.u-sparkline__label,
+.u-sparkline__value {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  fill: var(--u-muted);
+}
+
+.u-sparkline__value {
+  fill: var(--u-fg);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--u-bg);
+  stroke-width: 3px;
+}
+
+@media (forced-colors: active) {
+  .u-sparkline__axis {
+    stroke: CanvasText;
+  }
+
+  .u-sparkline__line,
+  .u-sparkline__point {
+    stroke: Highlight;
+  }
+
+  .u-sparkline__line[data-u-series="2"],
+  .u-sparkline__point[data-u-series="2"] {
+    stroke: CanvasText;
+    stroke-dasharray: 6 3;
+  }
+
+  .u-sparkline__line[data-u-series="3"],
+  .u-sparkline__point[data-u-series="3"] {
+    stroke: LinkText;
+    stroke-dasharray: 2 3;
+  }
+
+  .u-sparkline__point {
+    fill: Canvas;
+    stroke-dasharray: none;
+  }
+
+  .u-sparkline__label,
+  .u-sparkline__value {
+    fill: CanvasText;
+  }
+
+  .u-sparkline__value {
+    stroke: Canvas;
+  }
 }
 @media (max-width: 700px) {
   .u-viewer[data-u-state="dismissing"] > .u-viewer__content {

@@ -523,39 +523,39 @@
   }
 }
 @layer u.blocks {
-  .u-bar-chart-col {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-  height: 100%;
-  }
-  .u-bar-chart-bar-wrap {
-  flex: 1;
-  width: 100%;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  border-bottom: 1px solid var(--u-line);
-  }
   .u-bar {
-  width: 100%;
-  max-width: 40px;
-  background: var(--u-link);
-  border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
-  transition: background-color 0.2s;
+  fill: var(--u-series-1);
+  }
+  .u-bar.u-legend-color--taxes {
+  fill: var(--u-series-2);
+  }
+  .u-bar.u-legend-color--hoa {
+  fill: var(--u-series-3);
+  }
+  .u-bar-chart--stacked .u-bar {
+  stroke: var(--u-bg);
+  stroke-width: 1;
   }
   .u-bar-chart-label {
-  margin-top: var(--u-space-2);
   font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--u-muted);
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  fill: var(--u-muted);
   }
-  @media (hover: hover) and (pointer: fine) {
-    .u-bar:hover {
-    background: var(--u-accent);
+  @media (forced-colors: active) {
+    .u-bar {
+    fill: Highlight;
+    stroke: CanvasText;
+    stroke-width: 1.5;
+    }
+    .u-bar.u-legend-color--taxes {
+    fill: CanvasText;
+    }
+    .u-bar.u-legend-color--hoa {
+    fill: Canvas;
+    }
+    .u-bar-chart-label {
+    fill: CanvasText;
     }
   }
   .u-calculator-breakdown {
@@ -608,6 +608,9 @@
   text-anchor: middle;
   dominant-baseline: middle;
   }
+  .u-legend li:has(> .u-legend-color) {
+  justify-content: flex-start;
+  }
   .u-legend-color {
   display: inline-block;
   width: 12px;
@@ -616,16 +619,49 @@
   margin-right: var(--u-space-2);
   }
   .u-legend-color.u-legend-color--pi {
-  background: var(--u-link);
+  background: var(--u-series-1);
   }
   .u-legend-color.u-legend-color--taxes {
-  background: var(--u-accent);
+  background: var(--u-series-2);
   }
   .u-legend-color.u-legend-color--hoa {
-  background: var(--u-fg);
+  background: var(--u-series-3);
   }
   .u-legend .u-legend-item--excluded {
   opacity: 0.5;
+  }
+  @media (forced-colors: active) {
+    .u-legend-color,
+.u-legend-color.u-legend-color--pi {
+    background: Highlight;
+    border: 1px solid CanvasText;
+    }
+    .u-legend-color.u-legend-color--taxes {
+    background: CanvasText;
+    }
+    .u-legend-color.u-legend-color--hoa {
+    background: Canvas;
+    }
+  }
+  .u-sparkline__line.u-legend-color--taxes,
+.u-sparkline__point.u-legend-color--taxes {
+  stroke: var(--u-series-2);
+  }
+  .u-sparkline__line.u-legend-color--hoa,
+.u-sparkline__point.u-legend-color--hoa {
+  stroke: var(--u-series-3);
+  }
+  @media (forced-colors: active) {
+    .u-sparkline__line.u-legend-color--taxes,
+.u-sparkline__point.u-legend-color--taxes {
+    stroke: CanvasText;
+    stroke-dasharray: 6 3;
+    }
+    .u-sparkline__line.u-legend-color--hoa,
+.u-sparkline__point.u-legend-color--hoa {
+    stroke: LinkText;
+    stroke-dasharray: 2 3;
+    }
   }
   @media (max-width: 700px) {
     .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
