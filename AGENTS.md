@@ -10,4 +10,24 @@ This is a **public** repository. Keep it to design: tokens, assets, components, 
 4. **Accessibility is enforced.** Every text/background pair in `tokens.json → contrast.pairs` must meet WCAG AA; add a pair whenever a new combination is used.
 5. **Components are plain CSS** (`u-*` classes) that work without JavaScript and under a strict CSP: no inline styles, no `data:` URIs, no third-party resources.
 6. **The brand dot is `.u-dot`,** never a typed period.
-7. Before saying done: `npm run build && npm run check`, and look at `gallery/index.html` in both themes.
+7. **One component, one source.** Each `components/src/<name>.css` is owned by exactly one catalog fragment (`catalog/{foundations,components,patterns}/<id>.json`), which sets its module (`core`, `app`, `site`, `widgets`, `map`) and lists the blocks it defines. The build wraps everything in `@layer u.{reset,tokens,base,composition,blocks,utilities}`; sources never declare layers.
+8. **Public names follow one pattern** (enforced by `npm run lint:api`): classes `u-block`, `u-block__element`, `u-block--modifier`, with the block registered in its fragment; runtime state in ARIA or `data-u-state`, never a class; kit attributes `data-u-*` (adopter record fields go through a field configuration); custom properties `--u-*`; events `uniform:*`; globals `Uniform*`.
+9. **Stay on the browser floor** (Baseline "widely available", enforced by `npm run lint:css`). Anything newer goes inside `@supports` with a working fallback. Animate only `transform` and `opacity`.
+10. **Strings are drop-in.** Never hard-code user-visible text in kit scripts: take it from the string catalog, with an English default an adopter can override for any language. Format numbers, currency and dates with `Intl`. The kit ships English only.
+11. Before saying done: `npm run gate` (build, `npm run check`, Playwright on Chromium, WebKit desktop and iPhone, and Firefox), and look at `gallery/index.html` in both themes.
+
+## Contributor tooling
+
+Skills follow the open Agent Skills format and live in `.claude/skills/`; subagent definitions live in `.claude/agents/`. Tools that do not load them directly can read the `SKILL.md` and agent files as instructions.
+
+| Skill            | Use it to                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| `new-component`  | scaffold a component (`npm run new-component -- <id>`) and build it to the checklists          |
+| `component-gate` | run and report every gate                                                                      |
+| `panel-review`   | review a change through five design lenses                                                     |
+| `stage-run`      | run parallel tasks with owned files, task branches and a git-derived ledger (`npm run ledger`) |
+| `release`        | cut and publish a version                                                                      |
+
+Agents: `component-builder`, `gatekeeper`, and the reviewers `panel-typography`, `panel-honesty`, `panel-systems`, `panel-governance`, `panel-interaction`. The quality bar for every component is `docs/quality-checklists.md`.
+
+Every commit made for a planned task ends with a `Task-Id: stage-N-of-8/<name>` trailer in its final paragraph.

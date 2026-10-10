@@ -40,7 +40,10 @@
     "lint:design": "node scripts/lint-design.mjs",
     "render:share": "node scripts/render-share.mjs",
     "lint:api": "node scripts/lint-api.mjs",
-    "lint:css": "node scripts/lint-css.mjs"
+    "lint:css": "node scripts/lint-css.mjs",
+    "gate": "npm run build && npm run check && playwright test",
+    "new-component": "node scripts/new-component.mjs",
+    "ledger": "node scripts/ledger.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.13.0",
