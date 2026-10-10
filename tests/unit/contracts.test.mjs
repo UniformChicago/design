@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createDesignApi, registerDesignTools } from "../../agent/api.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
@@ -149,7 +149,8 @@ test("agent validation catches missing tokens and authored styles reference decl
       .findings.some((x) => x.rule === "unknown-token"),
   );
   assert.deepEqual(api.validate_markup({ source: ".example { margin: var(--u-space-6); }" }).findings, []);
-  for (const file of ["components/components.css", "components/map.css"]) {
+  for (const name of readdirSync(`${root}/components/src`)) {
+    const file = `components/src/${name}`;
     const source = readFileSync(`${root}/${file}`, "utf8");
     for (const match of source.matchAll(/var\(\s*(--u-[\w-]+)/g))
       assert.ok(catalog.customProperties.includes(match[1]), `${file}: ${match[1]}`);

@@ -1,0 +1,20 @@
+{
+  "id": "dialog",
+  "title": "Confirmation dialog",
+  "purpose": "Review a consequential action in a native modal dialog.",
+  "maturity": "preview",
+  "source": "site/examples/dialog.html",
+  "states": ["closed", "open", "cancelled", "confirmed"],
+  "requirements": [
+    "Use showModal through the optional interaction controller.",
+    "Provide aria-labelledby and an explicit cancel button.",
+    "Initialize focus on the least destructive action."
+  ],
+  "customization": ["Title", "Description", "Action labels"],
+  "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["dialog.css"]
+}

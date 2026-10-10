@@ -451,7 +451,7 @@ html {
   padding: var(--u-space-4);
   gap: var(--u-space-2);
 }
-.s-property-content > * {
+.s-property-content > :not(p) {
   margin: 0;
 }
 .s-property-content .u-button {

@@ -37,7 +37,7 @@ export function renderPatterns(root) {
         .replace(
           "<!--pattern-head-->",
           route.id === "map-list"
-            ? '<link rel="stylesheet" href="../dist/vendor/maplibre/maplibre-gl.css" /><link rel="stylesheet" href="../dist/map.css" />'
+            ? '<link rel="stylesheet" href="../dist/maplibre-gl.css" /><link rel="stylesheet" href="../dist/map.css" />'
             : "",
         )
         .replace(

@@ -1,0 +1,16 @@
+{
+  "id": "facts",
+  "title": "Labeled facts",
+  "purpose": "Display stable details including financial and property information.",
+  "maturity": "preview",
+  "source": "site/examples/facts.html",
+  "states": ["known", "unknown", "not-applicable"],
+  "requirements": ["Unknown and missing are not zero.", "Keep units and estimated values explicit."],
+  "customization": ["Labels", "Values", "Units"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["facts.css"]
+}

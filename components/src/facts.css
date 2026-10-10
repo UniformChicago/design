@@ -1,0 +1,45 @@
+/* Definition list of facts */
+.u-facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--u-space-4) var(--u-space-5);
+  margin: 0;
+}
+
+.u-facts dt {
+  color: var(--u-muted);
+  font-size: 12px;
+  padding-top: 3px;
+}
+
+.u-facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-facts--stacked {
+  grid-template-columns: 1fr;
+  gap: 2px;
+}
+
+.u-facts--stacked dt {
+  padding-top: 0;
+}
+
+.u-facts--stacked dd {
+  margin-bottom: var(--u-space-3);
+}
+
+.u-facts--stacked dd:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .u-facts {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+  .u-facts dd {
+    margin-bottom: 14px;
+  }
+}

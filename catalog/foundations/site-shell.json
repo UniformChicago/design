@@ -1,0 +1,8 @@
+{
+  "id": "site-shell",
+  "title": "Site shell",
+  "purpose": "Sticky site header, page width and main spacing for documentation-style sites.",
+  "layer": "blocks",
+  "module": "site",
+  "css": ["shell.css"]
+}

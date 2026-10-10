@@ -1,0 +1,26 @@
+/* Surfaces */
+.u-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-surface);
+}
+
+.u-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.u-panel > .u-actions + .u-facts {
+  margin-top: var(--u-space-4);
+}
+
+.u-panel--accent {
+  border-top: 2px solid var(--u-accent);
+}
+
+@media (max-width: 700px) {
+  .u-panel {
+    padding: 20px;
+  }
+}

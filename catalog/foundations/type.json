@@ -1,0 +1,8 @@
+{
+  "id": "type",
+  "title": "Type",
+  "purpose": "Headings, lede, eyebrow, meta, hint and code styles.",
+  "layer": "blocks",
+  "module": "core",
+  "css": ["type.css"]
+}

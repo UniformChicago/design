@@ -1,0 +1,62 @@
+/* Type */
+.u-eyebrow {
+  display: block;
+  margin: 0 0 var(--u-space-3);
+  font: 500 11px/1.5 var(--u-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--u-muted);
+}
+
+.u-title {
+  font-size: clamp(36px, 4.2vw, 58px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  margin: 0 0 var(--u-space-4);
+  overflow-wrap: anywhere;
+}
+
+.u-heading {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.015em;
+  margin: 0 0 var(--u-space-5);
+}
+
+.u-lede {
+  margin: 0;
+  max-width: 560px;
+  font-size: 16px;
+  color: var(--u-muted);
+}
+
+.u-meta {
+  color: var(--u-muted);
+  font-size: 13px;
+}
+
+.u-code {
+  font: 500 12px/1.6 var(--u-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.u-hint {
+  color: var(--u-muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.u-page-title {
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  margin: var(--u-space-2) 0 var(--u-space-3);
+}
+
+.u-section-heading {
+  margin: 0 0 var(--u-space-3);
+  font-size: 19px;
+  letter-spacing: -0.02em;
+}

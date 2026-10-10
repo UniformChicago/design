@@ -1,0 +1,19 @@
+{
+  "id": "charts",
+  "title": "Charts",
+  "purpose": "Small bar, sparkline and donut charts with a legend for summary figures.",
+  "source": "catalog/examples/charts.html",
+  "states": ["default"],
+  "requirements": [
+    "Give every chart a text alternative that states the values.",
+    "Label values directly; color is never the only cue."
+  ],
+  "customization": ["Data", "Labels"],
+  "dependencies": ["design.css", "widgets.css"],
+  "limitations": ["Static markup; values are drawn by the author, not from data."],
+  "maturity": "preview",
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "widgets",
+  "css": ["bar-chart.css", "sparkline.css", "donut-chart.css", "legend.css"]
+}

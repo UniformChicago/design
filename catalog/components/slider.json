@@ -1,0 +1,19 @@
+{
+  "id": "slider",
+  "title": "Slider",
+  "purpose": "Choose a value in a range with a native range input.",
+  "source": "site/examples/sliders.html",
+  "states": ["default", "focus", "disabled"],
+  "requirements": [
+    "Use a native input type=range inside a labelled u-field.",
+    "Show the chosen value as text next to the control when it matters."
+  ],
+  "customization": ["Range limits", "Step"],
+  "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": ["The filled track needs interactions.js; without it the track shows a neutral fill."],
+  "maturity": "preview",
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "widgets",
+  "css": ["slider.css"]
+}

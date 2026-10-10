@@ -1,0 +1,16 @@
+{
+  "id": "status",
+  "title": "Status",
+  "purpose": "Communicate state with text, not color alone.",
+  "maturity": "preview",
+  "source": "site/examples/tags.html",
+  "states": ["neutral", "attention", "complete"],
+  "requirements": ["Do not infer verification or authorization from a status color."],
+  "customization": ["Text", "Documented status variants"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["tag.css"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "theme",
+  "title": "Theme roles",
+  "purpose": "Semantic color roles for each mode, built from the token values.",
+  "layer": "tokens",
+  "module": "core",
+  "css": ["theme.css"]
+}

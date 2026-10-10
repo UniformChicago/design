@@ -1,0 +1,27 @@
+.u-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr));
+  gap: var(--u-space-4);
+}
+
+.u-stat {
+  margin: 0;
+}
+
+.u-stat dt {
+  color: var(--u-muted);
+  font-size: 13px;
+}
+
+.u-stat dd {
+  margin: var(--u-space-2) 0 0;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 540px) {
+  .u-stats {
+    grid-template-columns: 1fr;
+  }
+}

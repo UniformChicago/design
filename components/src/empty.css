@@ -1,0 +1,19 @@
+.u-empty {
+  padding: var(--u-space-5);
+  text-align: center;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-surface);
+  color: var(--u-muted);
+}
+
+.u-empty p {
+  margin: var(--u-space-2) 0 0;
+}
+
+.u-empty .u-heading,
+.u-empty .u-section-heading {
+  color: var(--u-fg);
+  margin: 0;
+  font-size: 19px;
+}

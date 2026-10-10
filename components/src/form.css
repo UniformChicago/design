@@ -1,0 +1,21 @@
+.u-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-space-4);
+}
+
+.u-form-footer {
+  border-top: 1px solid var(--u-line);
+  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
+  display: flex;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 540px) {
+  .u-form-grid {
+    grid-template-columns: 1fr;
+  }
+}

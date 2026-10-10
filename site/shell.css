@@ -193,7 +193,7 @@ html {
   }
 }
 @media (max-width: 700px) {
-  .u-field :is(input, select, textarea) {
+  .u-field :is(textarea, input[type="range"]) {
     font-size: 16px;
     padding-block: var(--u-space-2);
   }

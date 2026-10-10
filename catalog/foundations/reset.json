@@ -1,0 +1,8 @@
+{
+  "id": "reset",
+  "title": "Reset",
+  "purpose": "Box sizing, the hidden attribute and reduced motion inside .u-root.",
+  "layer": "reset",
+  "module": "core",
+  "css": ["reset.css"]
+}

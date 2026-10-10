@@ -1,0 +1,79 @@
+.u-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u-space-2);
+  min-height: 48px;
+  vertical-align: middle;
+  padding: var(--u-space-3) 18px;
+  border: 1px solid transparent;
+  border-radius: var(--u-radius-md);
+  background: var(--u-button-bg);
+  color: var(--u-button-fg);
+  font: 600 13px/1.5 var(--u-font-sans);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.u-root a.u-button {
+  color: var(--u-button-fg);
+}
+
+.u-root a.u-button--quiet {
+  color: var(--u-muted);
+}
+
+.u-button--quiet {
+  background: transparent;
+  border-color: var(--u-line);
+  color: var(--u-muted);
+}
+
+.u-button:disabled {
+  cursor: not-allowed;
+  background: var(--u-surface);
+  color: var(--u-muted);
+  border-color: var(--u-line);
+}
+
+.u-icon-button {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-color: transparent;
+  border-radius: 50%;
+}
+
+.u-button--danger {
+  background: var(--u-bg);
+  border-color: var(--u-accent);
+  color: var(--u-fg);
+}
+
+.u-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-root a.u-button--quiet:hover {
+    color: var(--u-fg);
+  }
+  .u-button:hover {
+    background: var(--u-fg);
+    color: var(--u-bg);
+  }
+  .u-button--quiet:hover {
+    background: transparent;
+    color: var(--u-fg);
+    border-color: var(--u-muted);
+  }
+  .u-icon-button:hover {
+    background: var(--u-hover);
+  }
+  .u-button--danger:hover {
+    background: var(--u-hover);
+    color: var(--u-fg);
+  }
+}

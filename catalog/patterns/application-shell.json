@@ -1,0 +1,21 @@
+{
+  "id": "application-shell",
+  "title": "Application Shell",
+  "purpose": "Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.",
+  "maturity": "preview",
+  "source": "patterns/application-shell.html",
+  "components": ["button"],
+  "states": ["initial"],
+  "requirements": [
+    "Always use u-app as the top-level container.",
+    "Mobile navigation uses a <details> element for the collapsible menu.",
+    "Include both light and dark theme brand marks."
+  ],
+  "customization": ["Content", "Navigation links"],
+  "dependencies": ["design.css"],
+  "limitations": ["Theme toggle requires client-side JavaScript (e.g. theme.js) for logic."],
+  "verification": ["npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "app",
+  "css": ["app.css", "workspace.css"]
+}

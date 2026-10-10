@@ -1,0 +1,20 @@
+{
+  "id": "map-preview",
+  "title": "Map Preview",
+  "purpose": "A simple, read-only map embed for displaying a single property location.",
+  "maturity": "preview",
+  "source": "patterns/map-preview.html",
+  "components": [],
+  "states": ["ready", "loading", "error"],
+  "requirements": [
+    "Provide data-lat and data-lng attributes on the canvas.",
+    "Initialize with UniformMapLibre or Leaflet adapter."
+  ],
+  "customization": ["Coordinates", "Provider styles"],
+  "dependencies": ["design.css", "map.css"],
+  "limitations": ["Does not include clustering or linked list filtering."],
+  "verification": ["npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "map",
+  "css": []
+}

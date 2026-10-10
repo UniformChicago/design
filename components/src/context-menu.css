@@ -16,6 +16,7 @@
   box-shadow: 0 8px 24px color-mix(in srgb, var(--u-night) 20%, transparent);
   overscroll-behavior: contain;
 }
+
 .u-context-menu [role="menuitem"] {
   display: block;
   width: 100%;
@@ -29,13 +30,16 @@
   text-align: start;
   cursor: pointer;
 }
+
 .u-context-menu [role="menuitem"]:focus-visible {
   background: var(--u-hover);
 }
+
 .u-context-menu [role="menuitem"]:disabled {
   color: var(--u-muted);
   cursor: not-allowed;
 }
+
 .u-context-trigger {
   display: inline-grid;
   place-items: center;
@@ -47,11 +51,6 @@
   color: var(--u-fg);
   font: 600 20px/1 var(--u-font-sans);
   cursor: pointer;
-}
-.u-map-card > .u-context-trigger {
-  position: absolute;
-  top: var(--u-space-3);
-  right: var(--u-space-3);
 }
 
 .u-context-menu:popover-open {

@@ -1,0 +1,19 @@
+{
+  "id": "navigation",
+  "title": "Navigation",
+  "purpose": "Locate the current view and expose destinations.",
+  "maturity": "preview",
+  "source": "site/examples/navigation.html",
+  "states": ["default", "current"],
+  "requirements": [
+    "Use aria-current=page for the current route and aria-current=location for the current section.",
+    "Use aria-pressed for buttons that select an in-page preview."
+  ],
+  "customization": ["Destinations", "Labels"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["nav.css", "skip.css"]
+}

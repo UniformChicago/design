@@ -1,0 +1,20 @@
+{
+  "id": "context-menu",
+  "title": "Context menu",
+  "purpose": "Offer contextual actions through a native popover.",
+  "maturity": "preview",
+  "source": "site/examples/context-menu.html",
+  "states": ["closed", "open", "disabled"],
+  "requirements": [
+    "Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).",
+    "Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.",
+    "Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls."
+  ],
+  "customization": ["Actions", "Labels"],
+  "dependencies": ["design.css", "widgets.css", "context-menu.js"],
+  "limitations": ["Browser and assistive-technology verification pending."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "widgets",
+  "css": ["context-menu.css"]
+}

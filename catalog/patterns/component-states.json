@@ -1,0 +1,22 @@
+{
+  "id": "component-states",
+  "title": "Component state fixtures",
+  "purpose": "State examples are fixtures; only labeled interactions perform local actions.",
+  "maturity": "preview",
+  "source": "patterns/component-states.html",
+  "components": ["button", "field", "select", "dialog", "file", "feedback"],
+  "states": ["invalid", "disabled", "readonly", "busy", "empty", "error", "confirmation"],
+  "requirements": [
+    "State examples are fixtures; only labeled interactions perform local actions.",
+    "Replace fixture copy and persistence with application-owned data and policy."
+  ],
+  "customization": ["Content", "Data bindings", "Composition using documented components"],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
+  ],
+  "verification": ["npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": []
+}

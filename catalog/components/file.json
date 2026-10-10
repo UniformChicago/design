@@ -1,0 +1,20 @@
+{
+  "id": "file",
+  "title": "Document selection",
+  "purpose": "Inspect a locally selected document before application upload.",
+  "maturity": "preview",
+  "source": "site/examples/file.html",
+  "states": ["empty", "selected", "invalid"],
+  "requirements": [
+    "This controller validates metadata only, never file contents.",
+    "Applications must validate and authorize files on the server.",
+    "Announce selection and errors."
+  ],
+  "customization": ["Label", "Help"],
+  "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": []
+}

@@ -1,12 +1,62 @@
-import { readFileSync } from "node:fs";
-export function buildCatalog(root, css, tokens) {
-  const source = JSON.parse(readFileSync(`${root}/catalog/catalog.json`, "utf8"));
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+
+export const LAYERS = ["reset", "tokens", "base", "composition", "blocks", "utilities"];
+export const MODULES = ["core", "app", "site", "widgets", "map"];
+const KINDS = ["foundations", "components", "patterns"];
+
+// Reads catalog/meta.json plus one fragment per entry (catalog/<kind>/<id>.json), sorted by id so the
+// output never depends on file-system order. Each fragment owns its CSS sources in components/src/.
+export function loadCatalog(root) {
+  const meta = JSON.parse(readFileSync(`${root}/catalog/meta.json`, "utf8"));
+  const source = { ...meta };
+  for (const kind of KINDS) {
+    const dir = `${root}/catalog/${kind}`;
+    source[kind] = (existsSync(dir) ? readdirSync(dir) : [])
+      .filter((f) => f.endsWith(".json"))
+      .sort()
+      .map((f) => {
+        const item = JSON.parse(readFileSync(`${dir}/${f}`, "utf8"));
+        if (`${item.id}.json` !== f) throw new Error(`catalog/${kind}/${f}: id must match the file name`);
+        return item;
+      });
+  }
+  return source;
+}
+
+// Every components/src/*.css file belongs to exactly one catalog entry, which sets its module and layer.
+export function cssSources(root, source) {
+  const owners = new Map();
+  for (const kind of KINDS)
+    for (const item of source[kind]) {
+      if (!MODULES.includes(item.module))
+        throw new Error(`${item.id}: module must be one of ${MODULES.join(", ")}`);
+      const layer = item.layer || "blocks";
+      if (!LAYERS.includes(layer)) throw new Error(`${item.id}: layer must be one of ${LAYERS.join(", ")}`);
+      if (kind !== "foundations" && layer !== "blocks")
+        throw new Error(`${item.id}: only foundations set a layer`);
+      for (const file of item.css || []) {
+        if (owners.has(file))
+          throw new Error(`components/src/${file}: claimed by ${owners.get(file).id} and ${item.id}`);
+        owners.set(file, { id: item.id, module: item.module, layer, file });
+      }
+    }
+  const files = readdirSync(`${root}/components/src`).filter((f) => f.endsWith(".css"));
+  for (const f of files)
+    if (!owners.has(f)) throw new Error(`components/src/${f}: no catalog entry lists it in css`);
+  for (const f of owners.keys())
+    if (!files.includes(f)) throw new Error(`components/src/${f}: listed in the catalog but missing`);
+  return [...owners.values()].sort((a, b) => a.file.localeCompare(b.file));
+}
+
+export function buildCatalog(root, source, css, tokens) {
   const version = JSON.parse(readFileSync(`${root}/package.json`, "utf8")).version;
   const entries = [...source.components, ...source.patterns];
   const ids = new Set();
-  for (const item of entries) {
+  for (const item of [...source.foundations, ...entries]) {
     if (ids.has(item.id)) throw new Error(`Duplicate catalog id: ${item.id}`);
     ids.add(item.id);
+  }
+  for (const item of entries) {
     for (const key of [
       "title",
       "purpose",

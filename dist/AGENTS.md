@@ -10,6 +10,54 @@ Read catalog.json for machine-readable contracts and exact markup. These are pre
 - Do not assume a preview component is certified or stable.
 - Keep application policy and server authorization out of the design package.
 
+## activity: Activity timeline
+
+Display a sequence of labeled events.
+
+Maturity: preview. States: populated, empty.
+
+- Use real timestamps in applications and distinguish them from due dates.
+
+Dependencies: design.css.
+
+Customization: Event labels, Descriptions, Times.
+
+Limitations: Browser and assistive-technology verification pending for this local change.
+
+```html
+<h3 class="u-section-heading">Timelines</h3>
+<ol class="u-activity">
+  <li>
+    <strong>Event completed</strong>
+    <p>Uploaded the necessary forms</p>
+    <small>Today, 9:00 AM</small>
+  </li>
+  <li>
+    <strong>Event started</strong>
+    <p>Initial processing</p>
+    <small>Yesterday</small>
+  </li>
+</ol>
+
+<h3 class="u-section-heading">Task Lists</h3>
+<ul class="u-task-list">
+  <li>
+    <div>
+      <strong>Complete application</strong>
+      <p class="u-hint">Required before next steps</p>
+    </div>
+    <span class="u-tag u-tag--ok">Done</span>
+  </li>
+  <li>
+    <div>
+      <strong>Sign agreements</strong>
+      <p class="u-hint">Awaiting signature</p>
+    </div>
+    <span class="u-tag u-tag--warn">Pending</span>
+  </li>
+</ul>
+```
+
 ## button: Actions
 
 Trigger an action or navigate using a correctly typed element.
@@ -31,61 +79,78 @@ Limitations: Browser and assistive-technology verification pending for this loca
 <button class="u-button u-button--quiet" type="button">Quiet action</button>
 ```
 
-## field: Fields
+## charts: Charts
 
-Collect a labeled value with help and error feedback.
+Small bar, sparkline and donut charts with a legend for summary figures.
 
-Maturity: preview. States: default, required, invalid, disabled, readonly.
+Maturity: preview. States: default.
 
-- Associate a visible label with each control.
-- Link help and error text through aria-describedby.
-- Use aria-invalid=true only for an actual error.
+- Give every chart a text alternative that states the values.
+- Label values directly; color is never the only cue.
 
-Dependencies: design.css.
+Dependencies: design.css, widgets.css.
 
-Customization: Label, Help text, Input type, Validation message.
+Customization: Data, Labels.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Static markup; values are drawn by the author, not from data.
 
 ```html
-<div class="u-field">
-  <label for="ex-deal">Transaction</label>
-  <input id="ex-deal" type="text" placeholder="e.g. 100 Example St" />
-</div>
-<div class="u-field">
-  <label for="ex-category">Category</label>
-  <span class="u-select">
-    <select id="ex-category" aria-describedby="ex-category-hint">
-      <option>agreement</option>
-      <option>disclosure</option>
-    </select>
-  </span>
-  <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
-</div>
-<div class="u-field">
-  <label for="ex-file">File</label>
-  <input id="ex-file" type="file" />
-</div>
+<figure class="u-stack">
+  <svg viewBox="0 0 100 100" class="u-donut-chart" role="img" aria-label="30 percent complete">
+    <path
+      class="u-donut-chart-segment"
+      fill="var(--u-link)"
+      d="M50.000000 0.000000 A50 50 0 0 1 97.552826 65.450850 L82.335922 60.506578 A34 34 0 0 0 50.000000 16.000000 Z"
+    ></path>
+    <path
+      class="u-donut-chart-segment"
+      fill="var(--u-line)"
+      d="M97.552826 65.450850 A50 50 0 1 1 50.000000 0.000000 L50.000000 16.000000 A34 34 0 1 0 82.335922 60.506578 Z"
+    ></path>
+    <text x="50" y="50" class="u-donut-chart-text">30%</text>
+  </svg>
+  <ul class="u-legend">
+    <li>
+      <span class="u-meta"><span class="u-legend-color u-legend-color--pi"></span>Complete</span>
+      <strong>30%</strong>
+    </li>
+  </ul>
+  <svg
+    viewBox="0 0 400 60"
+    class="u-sparkline"
+    role="img"
+    aria-label="Weekly views, from 10 in week 1 to 52 in week 11"
+  >
+    <path d="M0,50 L40,40 L80,45 L120,30 L160,35 L200,15 L240,25 L280,10 L320,20 L360,5 L400,8"></path>
+  </svg>
+  <figcaption class="u-hint">Sample values</figcaption>
+</figure>
 ```
 
-## select: Select
+## context-menu: Context menu
 
-Choose one option using native keyboard and form behavior.
+Offer contextual actions through a native popover.
 
-Maturity: preview. States: default, required, invalid, disabled.
+Maturity: preview. States: closed, open, disabled.
 
-- Wrap the select in u-select within u-field.
-- Browser picker styling is progressive; unsupported browsers retain native menus.
-- Searchable combobox behavior is not included.
+- Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).
+- Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.
+- Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.
 
-Dependencies: design.css.
+Dependencies: design.css, widgets.css, context-menu.js.
 
-Customization: Label, Options, Required/disabled state.
+Customization: Actions, Labels.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Browser and assistive-technology verification pending.
 
 ```html
-<div class="u-field"><label for="example-status">Status</label><span class="u-select"><select id="example-status"><option>Draft</option><option>Complete</option></select></span></div>
+<button type="button" class="u-button" data-u-context-menu="example-context" data-u-context-open>Open actions</button>
+<div id="example-context" class="u-context-menu" popover="auto" role="menu" aria-label="Example actions">
+  <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review sample</button>
+  <button type="button" role="menuitem" tabindex="-1" disabled>Unavailable action</button>
+</div>
+<p class="u-hint">Right-click the button, use Shift+F10, or open its actions directly.</p>
+<p class="u-hint" id="example-context-status" role="status">No action taken.</p>
 ```
 
 ## dialog: Confirmation dialog
@@ -122,113 +187,6 @@ Limitations: Browser and assistive-technology verification pending for this loca
     <button type="button" class="u-button" data-u-dialog-close="confirmed">Confirm</button>
   </div>
 </dialog>
-```
-
-## table: Data table
-
-Display comparable records with column and row semantics.
-
-Maturity: preview. States: populated, loading, empty, error, filtered-empty.
-
-- Use headers with scope and a named keyboard-reachable scroll region.
-- Optional collection controller supplies title search, status filtering and title sorting. Pagination remains application-owned.
-
-Dependencies: design.css.
-
-Customization: Columns, Cell content, Row actions.
-
-Limitations: Browser and assistive-technology verification pending for this local change.
-
-```html
-<div class="u-table" tabindex="0" role="region" aria-label="Example registry">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Role</th>
-        <th scope="col">Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Jordan Rivera</td>
-        <td>Example role</td>
-        <td><span class="u-tag u-tag--ok">Active</span></td>
-      </tr>
-      <tr>
-        <td>Sam Lee</td>
-        <td>Example role</td>
-        <td><span class="u-tag">Pending</span></td>
-      </tr>
-    </tbody>
-  </table>
-</div>
-```
-
-## panel: Panel
-
-Group related content into a readable surface.
-
-Maturity: preview. States: default, accent.
-
-- Provide a heading for meaningful sections.
-- Avoid nested cards when a divider would suffice.
-
-Dependencies: design.css.
-
-Customization: Heading, Content, Accent variant.
-
-Limitations: Browser and assistive-technology verification pending for this local change.
-
-```html
-<div class="u-panel">
-  <p class="u-heading">Panel</p>
-  <p>A surface for grouped content.</p>
-</div>
-<div class="u-panel u-panel--accent">
-  <p class="u-heading">Accent panel</p>
-  <p>The accent edge marks the primary panel on a page.</p>
-</div>
-```
-
-## status: Status
-
-Communicate state with text, not color alone.
-
-Maturity: preview. States: neutral, attention, complete.
-
-- Do not infer verification or authorization from a status color.
-
-Dependencies: design.css.
-
-Customization: Text, Documented status variants.
-
-Limitations: Browser and assistive-technology verification pending for this local change.
-
-```html
-<span class="u-tag">Neutral</span>
-<span class="u-tag u-tag--ok">Final</span>
-<span class="u-tag u-tag--warn">Inbox</span>
-```
-
-## feedback: Feedback
-
-Explain an outcome or recovery action.
-
-Maturity: preview. States: informational, error.
-
-- Describe what happened and what the user can do next.
-- Use live announcements for dynamic events only.
-
-Dependencies: design.css.
-
-Customization: Message, Recovery action.
-
-Limitations: Browser and assistive-technology verification pending for this local change.
-
-```html
-<p class="u-callout">Audit chain verified: 42 entries.</p>
-<p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
 ```
 
 ## empty: Empty state
@@ -282,61 +240,61 @@ Limitations: Browser and assistive-technology verification pending for this loca
 </dl>
 ```
 
-## progress: Progress
+## feedback: Feedback
 
-Show task completion without relying on color.
+Explain an outcome or recovery action.
 
-Maturity: preview. States: incomplete, complete, reduced-motion.
+Maturity: preview. States: informational, error.
 
-- Use accessible progress values and text.
-- Respect reduced motion. For animated native progress, use optional UniformInteractions.setProgress(element, value); accessible values update immediately.
-- Progress is not license approval.
+- Describe what happened and what the user can do next.
+- Use live announcements for dynamic events only.
 
 Dependencies: design.css.
 
-Customization: Label, Value, Maximum.
+Customization: Message, Recovery action.
 
 Limitations: Browser and assistive-technology verification pending for this local change.
 
 ```html
-<progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
-<div class="u-check u-check--done">
-  <span class="u-check__status" aria-hidden="true"></span>
-  <span>
-    <span class="u-check__title">Example document</span>
-    <span class="u-check__detail">Done</span>
-  </span>
-</div>
-<div class="u-check u-check--progress">
-  <span class="u-check__status" aria-hidden="true"></span>
-  <span>
-    <span class="u-check__title">Example step</span>
-    <span class="u-check__detail">In progress</span>
-  </span>
-</div>
+<p class="u-callout">Audit chain verified: 42 entries.</p>
+<p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
 ```
 
-## navigation: Navigation
+## field: Fields
 
-Locate the current view and expose destinations.
+Collect a labeled value with help and error feedback.
 
-Maturity: preview. States: default, current.
+Maturity: preview. States: default, required, invalid, disabled, readonly.
 
-- Use aria-current=page for the current route and aria-current=location for the current section.
-- Use aria-pressed for buttons that select an in-page preview.
+- Associate a visible label with each control.
+- Link help and error text through aria-describedby.
+- Use aria-invalid=true only for an actual error.
 
 Dependencies: design.css.
 
-Customization: Destinations, Labels.
+Customization: Label, Help text, Input type, Validation message.
 
 Limitations: Browser and assistive-technology verification pending for this local change.
 
 ```html
-<nav class="u-nav" aria-label="Example navigation">
-  <a href="#navigation" aria-current="page"><span>Office</span></a>
-  <a href="#navigation"><span>Records</span></a>
-  <a href="#navigation"><span>Activity</span></a>
-</nav>
+<div class="u-field">
+  <label for="ex-deal">Transaction</label>
+  <input id="ex-deal" type="text" placeholder="e.g. 100 Example St" />
+</div>
+<div class="u-field">
+  <label for="ex-category">Category</label>
+  <span class="u-select">
+    <select id="ex-category" aria-describedby="ex-category-hint">
+      <option>agreement</option>
+      <option>disclosure</option>
+    </select>
+  </span>
+  <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
+</div>
+<div class="u-field">
+  <label for="ex-file">File</label>
+  <input id="ex-file" type="file" />
+</div>
 ```
 
 ## file: Document selection
@@ -378,52 +336,87 @@ Limitations: Browser and assistive-technology verification pending for this loca
 <div class="u-identity"><span class="u-avatar" aria-hidden="true">E</span><div><strong>Example contact</strong><p class="u-hint">Primary contact · Pending</p></div></div>
 ```
 
-## activity: Activity timeline
+## navigation: Navigation
 
-Display a sequence of labeled events.
+Locate the current view and expose destinations.
 
-Maturity: preview. States: populated, empty.
+Maturity: preview. States: default, current.
 
-- Use real timestamps in applications and distinguish them from due dates.
+- Use aria-current=page for the current route and aria-current=location for the current section.
+- Use aria-pressed for buttons that select an in-page preview.
 
 Dependencies: design.css.
 
-Customization: Event labels, Descriptions, Times.
+Customization: Destinations, Labels.
 
 Limitations: Browser and assistive-technology verification pending for this local change.
 
 ```html
-<h3 class="u-section-heading">Timelines</h3>
-<ol class="u-activity">
-  <li>
-    <strong>Event completed</strong>
-    <p>Uploaded the necessary forms</p>
-    <small>Today, 9:00 AM</small>
-  </li>
-  <li>
-    <strong>Event started</strong>
-    <p>Initial processing</p>
-    <small>Yesterday</small>
-  </li>
-</ol>
+<nav class="u-nav" aria-label="Example navigation">
+  <a href="#navigation" aria-current="page"><span>Office</span></a>
+  <a href="#navigation"><span>Records</span></a>
+  <a href="#navigation"><span>Activity</span></a>
+</nav>
+```
 
-<h3 class="u-section-heading">Task Lists</h3>
-<ul class="u-task-list">
-  <li>
-    <div>
-      <strong>Complete application</strong>
-      <p class="u-hint">Required before next steps</p>
-    </div>
-    <span class="u-tag u-tag--ok">Done</span>
-  </li>
-  <li>
-    <div>
-      <strong>Sign agreements</strong>
-      <p class="u-hint">Awaiting signature</p>
-    </div>
-    <span class="u-tag u-tag--warn">Pending</span>
-  </li>
-</ul>
+## panel: Panel
+
+Group related content into a readable surface.
+
+Maturity: preview. States: default, accent.
+
+- Provide a heading for meaningful sections.
+- Avoid nested cards when a divider would suffice.
+
+Dependencies: design.css.
+
+Customization: Heading, Content, Accent variant.
+
+Limitations: Browser and assistive-technology verification pending for this local change.
+
+```html
+<div class="u-panel">
+  <p class="u-heading">Panel</p>
+  <p>A surface for grouped content.</p>
+</div>
+<div class="u-panel u-panel--accent">
+  <p class="u-heading">Accent panel</p>
+  <p>The accent edge marks the primary panel on a page.</p>
+</div>
+```
+
+## progress: Progress
+
+Show task completion without relying on color.
+
+Maturity: preview. States: incomplete, complete, reduced-motion.
+
+- Use accessible progress values and text.
+- Respect reduced motion. For animated native progress, use optional UniformInteractions.setProgress(element, value); accessible values update immediately.
+- Progress is not license approval.
+
+Dependencies: design.css.
+
+Customization: Label, Value, Maximum.
+
+Limitations: Browser and assistive-technology verification pending for this local change.
+
+```html
+<progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
+<div class="u-check u-check--done">
+  <span class="u-check__status" aria-hidden="true"></span>
+  <span>
+    <span class="u-check__title">Example document</span>
+    <span class="u-check__detail">Done</span>
+  </span>
+</div>
+<div class="u-check u-check--progress">
+  <span class="u-check__status" aria-hidden="true"></span>
+  <span>
+    <span class="u-check__title">Example step</span>
+    <span class="u-check__detail">In progress</span>
+  </span>
+</div>
 ```
 
 ## property: Property facts
@@ -463,593 +456,364 @@ Limitations: Browser and assistive-technology verification pending for this loca
 </article>
 ```
 
-## context-menu: Context menu
+## select: Select
 
-Offer contextual actions through a native popover.
+Choose one option using native keyboard and form behavior.
 
-Maturity: preview. States: closed, open, disabled.
+Maturity: preview. States: default, required, invalid, disabled.
 
-- Load context-menu.css and context-menu.js; call UniformContextMenu.mount(root).
-- Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.
-- Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.
-
-Dependencies: design.css, context-menu.css, context-menu.js.
-
-Customization: Actions, Labels.
-
-Limitations: Browser and assistive-technology verification pending.
-
-```html
-<button type="button" class="u-button" data-u-context-menu="example-context" data-u-context-open>Open actions</button>
-<div id="example-context" class="u-context-menu" popover="auto" role="menu" aria-label="Example actions">
-  <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review sample</button>
-  <button type="button" role="menuitem" tabindex="-1" disabled>Unavailable action</button>
-</div>
-<p class="u-hint">Right-click the button, use Shift+F10, or open its actions directly.</p>
-<p class="u-hint" id="example-context-status" role="status">No action taken.</p>
-```
-
-## multi-step-intake: Multi-step intake
-
-Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
-
-Maturity: preview. States: initial, invalid, draft-saved, review.
-
-- Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
-- Replace fixture copy and persistence with application-owned data and policy.
-- Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.
-- Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects.
-
-Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
-
-Customization: Content, Data bindings, Composition using documented components.
-
-Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
-
-```html
-<div class="u-page-header">
-  <div>
-    <span class="u-tag">Preview · onboarding</span>
-    <h1 class="u-page-title">Your next chapter starts here<span class="u-dot" aria-hidden="true"></span></h1>
-    <p class="u-lede">Start with where you are. Build a plan you can come back to.</p>
-  </div>
-</div>
-<div class="u-columns">
-  <section class="u-panel">
-    <form id="onboarding" data-u-stepper novalidate>
-      <p class="u-meta" id="step-count" data-u-step-count>Step 1 of 3</p>
-      <div data-u-step="0">
-        <h2 class="u-section-heading" tabindex="-1">Your starting point</h2>
-        <p class="u-hint">Choose a starting point for this sample plan.</p>
-        <div class="u-field">
-          <label for="stage">Where are you in your journey?</label
-          ><span class="u-select"
-            ><select id="stage" name="stage" required aria-describedby="stage-error">
-              <option value="">Choose your current stage</option>
-              <option>Exploring a first license</option>
-              <option>Preparing an application</option>
-              <option>Managing an existing license</option>
-            </select></span
-          ><span class="u-field-error" id="stage-error" hidden>Choose your current stage to continue.</span>
-        </div>
-        <div class="u-field">
-          <label for="goal">Your next goal</label
-          ><span class="u-select"
-            ><select id="goal" name="goal">
-              <option>Get organized</option>
-              <option>Find a sponsoring firm</option>
-              <option>Prepare for renewal</option>
-            </select></span
-          >
-        </div>
-      </div>
-      <div data-u-step="1" hidden>
-        <h2 class="u-section-heading" tabindex="-1">Make room for progress</h2>
-        <p class="u-hint">Set a personal check-in. This is not a regulatory deadline.</p>
-        <div class="u-field">
-          <label for="checkin">Check-in date (optional)</label
-          ><input id="checkin" name="checkin" type="date" />
-        </div>
-        <div class="u-field">
-          <label for="notes">What would help you move forward? (optional)</label
-          ><textarea
-            id="notes"
-            name="notes"
-            rows="4"
-            maxlength="500"
-            placeholder="For example, gathering my education records"
-          ></textarea>
-        </div>
-      </div>
-      <div data-u-step="2" hidden>
-        <h2 class="u-section-heading" tabindex="-1">Your plan, at a glance</h2>
-        <p class="u-hint">Review your choices before opening the sample dashboard.</p>
-        <dl id="review" class="u-facts u-facts--stacked"></dl>
-      </div>
-      <div class="u-form-footer">
-        <button type="button" class="u-button u-button--quiet" id="back" data-u-back disabled>Back</button>
-        <div class="u-actions">
-          <button type="button" class="u-button u-button--quiet" id="save">Save draft</button
-          ><button type="submit" class="u-button" id="next" data-u-next data-u-final-label="Open dashboard">
-            Continue
-          </button>
-        </div>
-      </div>
-      <p id="form-status" class="u-hint" role="status"></p>
-    </form>
-    <noscript
-      ><p>
-        The fields above are available to explore. Enable JavaScript to navigate the example, or
-        <a href="dashboard.html">view the dashboard</a>.
-      </p></noscript
-    >
-  </section>
-  <aside class="u-stack">
-    <section class="u-panel">
-      <h2 class="u-section-heading">Your route</h2>
-      <ol class="u-step-list" data-u-step-list>
-        <li aria-current="step">
-          <span>Starting point<small>Your experience and next goal</small></span>
-        </li>
-        <li>
-          <span>Personal check-in<small>A pace that works for you</small></span>
-        </li>
-        <li>
-          <span>Review your plan<small>Everything in one place</small></span>
-        </li>
-      </ol>
-    </section>
-    <section class="u-panel">
-      <h2 class="u-section-heading">One step at a time</h2>
-      <p class="u-hint">
-        A useful plan makes the next action clear, while keeping the bigger picture in view.
-      </p>
-      <p class="u-hint">Drafts stay in this browser session. Use only sample information.</p>
-    </section>
-  </aside>
-</div>
-```
-
-## status-dashboard: Status dashboard
-
-Update task counts and progress together; do not treat personal reminders as official deadlines.
-
-Maturity: preview. States: in-progress, complete, documents-empty, deadlines-unknown.
-
-- Update task counts and progress together; do not treat personal reminders as official deadlines.
-- Replace fixture copy and persistence with application-owned data and policy.
+- Wrap the select in u-select within u-field.
+- Browser picker styling is progressive; unsupported browsers retain native menus.
+- Searchable combobox behavior is not included.
 
 Dependencies: design.css.
 
-Customization: Content, Data bindings, Composition using documented components.
+Customization: Label, Options, Required/disabled state.
 
-Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
+Limitations: Browser and assistive-technology verification pending for this local change.
 
 ```html
-<div class="u-page-header">
-  <div>
-    <span class="u-tag">Preview · management</span>
-    <h1 class="u-page-title">Your license, in focus<span class="u-dot" aria-hidden="true"></span></h1>
-    <p class="u-lede">Your next steps, documents and milestones in one place.</p>
-  </div>
-  <a href="index.html" class="u-button u-button--quiet">Edit sample plan</a>
-</div>
-<div class="u-stack">
-  <section class="u-panel u-stats" aria-label="At a glance">
-    <dl class="u-stat">
-      <dt>Plan status</dt>
-      <dd>In progress</dd>
-    </dl>
-    <dl class="u-stat">
-      <dt>Sample tasks</dt>
-      <dd id="task-count">1 of 3</dd>
-    </dl>
-    <dl class="u-stat">
-      <dt>Personal check-in</dt>
-      <dd id="checkin-display">Not set</dd>
-    </dl>
-    <dl class="u-stat">
-      <dt>Next milestone</dt>
-      <dd>Oct 24</dd>
-    </dl>
-  </section>
-  <div class="u-columns">
-    <div class="u-stack">
-      <section class="u-panel u-panel--accent">
-        <span class="u-eyebrow">NEXT ACTION</span>
-        <h2 class="u-section-heading">Bring your records together</h2>
-        <p class="u-hint">
-          Make a list of the documents you already have, and identify anything you still need to request.
-        </p>
-        <a class="u-button" href="#tasks">Review your checklist</a>
-      </section>
-      <section class="u-panel" id="tasks">
-        <h2 class="u-section-heading">Your working checklist</h2>
-        <p class="u-hint">Sample tasks for exploring the interface.</p>
-        <progress class="u-meter" value="1" max="3" aria-label="Sample checklist progress"></progress>
-        <ul class="u-task-list">
-          <li>
-            <label><input type="checkbox" data-task checked /> Set your starting point</label
-            ><span class="u-tag">Planning</span>
-          </li>
-          <li>
-            <label><input type="checkbox" data-task /> Gather education records</label
-            ><span class="u-tag">Documents</span>
-          </li>
-          <li>
-            <label><input type="checkbox" data-task /> Review questions with your firm</label
-            ><span class="u-tag">Follow-up</span>
-          </li>
-        </ul>
-        <p class="u-hint" id="task-status" role="status">Changes are for this preview only.</p>
-      </section>
-      <section class="u-panel">
-        <h2 class="u-section-heading">Documents</h2>
-        <p class="u-hint">No documents added yet. Your supporting records will appear here.</p>
-        <p class="u-hint">Keep education certificates and application receipts together.</p>
-        <a class="u-button u-button--quiet" href="workspace.html">Browse document examples</a>
-      </section>
-    </div>
-    <aside class="u-stack">
-      <section class="u-panel">
-        <h2 class="u-section-heading">Plan details</h2>
-        <dl class="u-facts u-facts--stacked">
-          <dt>Starting point</dt>
-          <dd id="stage-display">Exploring a first license</dd>
-          <dt>Next goal</dt>
-          <dd id="goal-display">Get organized</dd>
-          <dt>Verification</dt>
-          <dd>Sample information · not verified</dd>
-        </dl>
-      </section>
-      <section class="u-panel">
-        <p class="u-eyebrow">Property context</p>
-        <h2 class="u-section-heading">Courtyard house</h2>
-        <dl class="u-facts u-facts--stacked">
-          <dt>Layout</dt>
-          <dd>3 bedrooms · 2 bathrooms</dd>
-          <dt>Workspace stage</dt>
-          <dd>Document review</dd>
-          <dt>Reference</dt>
-          <dd>Fictional purchase workspace</dd>
-        </dl>
-      </section>
-      <section class="u-panel">
-        <h2 class="u-section-heading">Recent activity</h2>
-        <ul class="u-activity">
-          <li>
-            <strong>Review started</strong>
-            <p>Supporting records organized</p>
-            <small>Sample event · Today</small>
-          </li>
-          <li>
-            <strong>Contact added</strong>
-            <p>Sample coordinator joined the workspace</p>
-            <small>Sample event · Yesterday</small>
-          </li>
-          <li>
-            <strong>Plan created</strong>
-            <p>Starting point and next goal recorded</p>
-            <small>Sample event · Earlier</small>
-          </li>
-        </ul>
-      </section>
-    </aside>
-  </div>
-</div>
+<div class="u-field"><label for="example-status">Status</label><span class="u-select"><select id="example-status"><option>Draft</option><option>Complete</option></select></span></div>
 ```
 
-## searchable-collection: Searchable collection
+## slider: Slider
 
-Combine search and status filters; announce result count; Clear restores all records and focuses search.
+Choose a value in a range with a native range input.
 
-Maturity: preview. States: populated, filtered, filtered-empty.
+Maturity: preview. States: default, focus, disabled.
 
-- Combine search and status filters; announce result count; Clear restores all records and focuses search.
-- Replace fixture copy and persistence with application-owned data and policy.
-- Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM.
+- Use a native input type=range inside a labelled u-field.
+- Show the chosen value as text next to the control when it matters.
 
 Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
 
-Customization: Content, Data bindings, Composition using documented components.
+Customization: Range limits, Step.
 
-Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
+Limitations: The filled track needs interactions.js; without it the track shows a neutral fill.
+
+```html
+<div class="u-field">
+  <label for="slider-demo">Estimated amount</label>
+  <input type="range" id="slider-demo" class="u-slider" min="0" max="100" value="50" />
+</div>
+```
+
+## status: Status
+
+Communicate state with text, not color alone.
+
+Maturity: preview. States: neutral, attention, complete.
+
+- Do not infer verification or authorization from a status color.
+
+Dependencies: design.css.
+
+Customization: Text, Documented status variants.
+
+Limitations: Browser and assistive-technology verification pending for this local change.
+
+```html
+<span class="u-tag">Neutral</span>
+<span class="u-tag u-tag--ok">Final</span>
+<span class="u-tag u-tag--warn">Inbox</span>
+```
+
+## table: Data table
+
+Display comparable records with column and row semantics.
+
+Maturity: preview. States: populated, loading, empty, error, filtered-empty.
+
+- Use headers with scope and a named keyboard-reachable scroll region.
+- Optional collection controller supplies title search, status filtering and title sorting. Pagination remains application-owned.
+
+Dependencies: design.css.
+
+Customization: Columns, Cell content, Row actions.
+
+Limitations: Browser and assistive-technology verification pending for this local change.
+
+```html
+<div class="u-table" tabindex="0" role="region" aria-label="Example registry">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Name</th>
+        <th scope="col">Role</th>
+        <th scope="col">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Jordan Rivera</td>
+        <td>Example role</td>
+        <td><span class="u-tag u-tag--ok">Active</span></td>
+      </tr>
+      <tr>
+        <td>Sam Lee</td>
+        <td>Example role</td>
+        <td><span class="u-tag">Pending</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+```
+
+## viewer: Photo viewer
+
+Full-screen photo viewer in a native modal dialog.
+
+Maturity: preview. States: closed, open.
+
+- Use a native dialog opened with data-u-dialog-open.
+- Keep a visible close control and a caption for each photo.
+
+Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
+
+Customization: Photos, Captions.
+
+Limitations: Swipe to dismiss plays an animation on release.
+
+```html
+<button type="button" class="u-button" data-u-dialog-open="photo-viewer" hidden>Open photos</button>
+<dialog id="photo-viewer" class="u-gallery-modal" aria-label="Photos">
+  <div class="u-gallery-modal-content">
+    <button type="button" data-u-dialog-close class="u-gallery-modal-close" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <img
+      src="/design/gallery/img/modern_interior.jpg"
+      alt="Living room with large windows"
+      width="640"
+      height="400"
+    />
+    <div class="u-gallery-modal-caption">Living room · AI-generated sample photo</div>
+  </div>
+</dialog>
+```
+
+## application-shell: Application Shell
+
+Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.
+
+Maturity: preview. States: initial.
+
+- Always use u-app as the top-level container.
+- Mobile navigation uses a <details> element for the collapsible menu.
+- Include both light and dark theme brand marks.
+
+Dependencies: design.css.
+
+Customization: Content, Navigation links.
+
+Limitations: Theme toggle requires client-side JavaScript (e.g. theme.js) for logic.
+
+```html
+<div class="u-app">
+  <aside class="u-app-nav" aria-label="Workflows">
+    <a class="u-app-brand" href="#" aria-label="Uniform Design">
+      <img
+        class="u-app-brand-dark"
+        src="../dist/svg/uniform-wordmark-on-dark.svg"
+        width="136"
+        height="30"
+        alt="Uniform"
+      />
+      <img
+        class="u-app-brand-light"
+        src="../dist/svg/uniform-wordmark-color.svg"
+        width="136"
+        height="30"
+        alt="Uniform"
+      />
+    </a>
+    <nav class="u-nav u-desktop-nav" aria-label="Application navigation">
+      <a href="#" aria-current="page"><span>Dashboard</span></a>
+      <a href="#"><span>Listings</span></a>
+    </nav>
+    <details class="u-mobile-nav">
+      <summary aria-label="Menu">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span class="u-sr">Menu</span>
+      </summary>
+      <nav class="u-nav" aria-label="Mobile navigation">
+        <a href="#" aria-current="page"><span>Dashboard</span></a>
+        <a href="#"><span>Listings</span></a>
+      </nav>
+    </details>
+    <div class="u-app-utility">
+      <span class="u-app-utility-label">Appearance</span>
+      <button type="button" class="u-button u-button--quiet u-icon-button" aria-label="Switch theme">
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
+        </svg>
+      </button>
+    </div>
+  </aside>
+  <main class="u-workspace">
+    <header class="u-page-header">
+      <div>
+        <h1 class="u-page-title">Dashboard<span class="u-dot" aria-hidden="true"></span></h1>
+      </div>
+    </header>
+    <div class="u-stack">
+      <p>Workspace content goes here.</p>
+    </div>
+  </main>
+</div>
+```
+
+## calculator: Payment calculator
+
+Estimate a monthly payment from price, down payment, rate and term, with a breakdown.
+
+Maturity: preview. States: default, adjusted.
+
+- Label every assumption and show it next to the result.
+- Use application-owned rates; the fixture values are examples.
+
+Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
+
+Customization: Inputs, Assumptions.
+
+Limitations: Fixture values for tax and insurance are examples, not quotes.
 
 ```html
 <div class="u-page-header">
   <div>
-    <span class="u-tag">Preview · workspace</span>
-    <h1 class="u-page-title">Document collection<span class="u-dot" aria-hidden="true"></span></h1>
-    <p class="u-lede">Find records, review their status and inspect supporting details.</p>
+    <span class="u-tag">Pattern · components</span>
+    <h1 class="u-page-title">Financial calculator<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Interactive estimation for monthly costs with dynamic charting.</p>
   </div>
 </div>
-<div class="u-stack">
-  <section class="u-panel" data-u-collection>
-    <h2 class="u-section-heading">Documents</h2>
-    <p class="u-hint">Illustrative records; no files are attached or requests sent.</p>
-    <div class="u-toolbar">
-      <div class="u-field">
-        <label for="document-search">Find a document</label
-        ><input
-          type="search"
-          enterkeyhint="search"
-          spellcheck="false"
-          id="document-search"
-          data-u-search
-          placeholder="Search titles"
-        />
-      </div>
-      <div class="u-field">
-        <label for="document-status">Status</label
-        ><span class="u-select"
-          ><select id="document-status" data-u-filter>
-            <option value="all">All statuses</option>
-            <option value="ready">Ready</option>
-            <option value="review">Needs review</option>
-            <option value="requested">Requested</option>
-          </select></span
-        >
-      </div>
-      <button class="u-button u-button--quiet" id="clear-filters" data-u-clear type="button">
-        Clear filters
-      </button>
-    </div>
-    <p class="u-hint" id="document-count" data-u-count role="status">3 documents</p>
-    <div class="u-table" data-u-results tabindex="0" role="region" aria-label="Sample documents">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button" class="u-sort" data-u-sort>
-                Document <span aria-hidden="true">↕</span>
-              </button>
-            </th>
-            <th scope="col">Category</th>
-            <th scope="col">Status</th>
-            <th scope="col">Details</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr data-u-row data-state="ready">
-            <th scope="row">
-              <span data-document-title>Education certificate</span>
-              <p class="u-hint">Sample PDF record • No file attached</p>
-            </th>
-            <td>
-              Education
-              <p class="u-hint">Pre-license requirement</p>
-            </td>
-            <td><span class="u-tag u-tag--ok">Ready</span></td>
-            <td>
-              <button
-                type="button"
-                class="u-button u-button--quiet u-table-detail"
-                data-u-dialog-open="document-details-0"
-                title="
-                File information"
-                hidden
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 11v6m0-10v1" /></svg
-                ><span class="u-sr"> File information: Education certificate </span>
-              </button>
-            </td>
-          </tr>
-          <tr data-u-row data-state="review">
-            <th scope="row">
-              <span data-document-title>Application checklist</span>
-              <p class="u-hint">Sample internal form</p>
-            </th>
-            <td>
-              Application
-              <p class="u-hint">State documentation</p>
-            </td>
-            <td><span class="u-tag u-tag--warn">Needs review</span></td>
-            <td>
-              <button
-                type="button"
-                class="u-button u-button--quiet u-table-detail"
-                data-u-dialog-open="document-details-1"
-                title="
-                Review items"
-                hidden
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="m4 6 2 2 4-4m-6 9 2 2 4-4m3-4h7m-7 7h7m-7 6h7" /></svg
-                ><span class="u-sr"> Review items: Application checklist </span>
-              </button>
-            </td>
-          </tr>
-          <tr data-u-row data-state="requested">
-            <th scope="row">
-              <span data-document-title>Firm confirmation</span>
-              <p class="u-hint">Sample request • Awaiting signature</p>
-            </th>
-            <td>
-              Sponsorship
-              <p class="u-hint">Brokerage verification</p>
-            </td>
-            <td><span class="u-tag">Requested</span></td>
-            <td>
-              <button
-                type="button"
-                class="u-button u-button--quiet u-table-detail"
-                data-u-dialog-open="document-details-2"
-                title="
-                Request information"
-                hidden
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
-                  <path d="M21 11a8 8 0 0 1-8 8H5l-3 3V11a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z" />
-                  <path d="M7 10h10m-10 4h6" /></svg
-                ><span class="u-sr"> Request information: Firm confirmation </span>
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-    <div id="document-empty" data-u-empty class="u-empty" hidden>
-      <h3 class="u-section-heading">No matching documents</h3>
-      <p>Try a different title or clear the status filter.</p>
-    </div>
-  </section>
+<section data-calculator aria-label="Sample calculator">
   <div class="u-columns">
     <div class="u-stack">
-      <section class="u-panel">
-        <h2 class="u-section-heading">People &amp; firms</h2>
-        <ul class="u-task-list">
-          <li>
-            <div class="u-identity">
-              <span class="u-avatar" aria-hidden="true">A</span>
-              <div>
-                <strong>Example agent</strong>
-                <p class="u-hint">Primary contact · Invitation accepted</p>
-              </div>
-            </div>
-            <span class="u-tag">Member</span>
-          </li>
-          <li>
-            <div class="u-identity">
-              <span class="u-avatar" aria-hidden="true">F</span>
-              <div>
-                <strong>Sample firm</strong>
-                <p class="u-hint">Organization · Relationship pending</p>
-              </div>
-            </div>
-            <span class="u-tag">Pending</span>
-          </li>
-        </ul>
-      </section>
-      <section class="u-panel">
-        <span class="u-eyebrow">PROPERTY SUMMARY</span>
-        <h2 class="u-section-heading">Example property</h2>
-        <p class="u-hint">Address not supplied</p>
-        <dl class="u-property-facts">
-          <div>
-            <dt>Property type</dt>
-            <dd>Residential</dd>
+      <section class="u-panel u-panel--accent">
+        <h2 class="u-section-heading">Estimate your payments</h2>
+        <p class="u-hint">
+          Adjust the variables to explore an illustrative monthly payment. Estimate only, not an offer of
+          credit.
+        </p>
+
+        <div class="u-field">
+          <label for="calc-price">Home price</label>
+          <div class="u-calc-input-wrapper">
+            <span class="u-calc-input-prefix">$</span>
+            <input
+              type="number"
+              min="0"
+              max="1000000000000"
+              id="calc-price"
+              value="450000"
+              step="5000"
+              class="u-calc-input-with-prefix"
+            />
           </div>
-          <div>
-            <dt>Bedrooms</dt>
-            <dd>3</dd>
+        </div>
+
+        <div class="u-field">
+          <div class="u-calc-label-row">
+            <label for="calc-down">Down payment</label>
+            <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
           </div>
-          <div>
-            <dt>Bathrooms</dt>
-            <dd>2</dd>
+          <input type="range" class="u-slider" id="calc-down" min="0" max="100" value="20" step="1" />
+        </div>
+
+        <div class="u-form-grid">
+          <div class="u-field">
+            <label for="calc-term">Loan program</label>
+            <span class="u-select">
+              <select id="calc-term">
+                <option value="30">30-year fixed</option>
+                <option value="15">15-year fixed</option>
+                <option value="5">5 years</option>
+              </select>
+            </span>
           </div>
-          <div>
-            <dt>Area</dt>
-            <dd>Not provided</dd>
+          <div class="u-field">
+            <label for="calc-rate">Interest rate (%)</label>
+            <input type="number" min="0" max="100" id="calc-rate" value="6.5" step="0.1" />
           </div>
-        </dl>
-        <p class="u-hint">Illustrative property details · Not a listing</p>
+        </div>
+
+        <div class="u-field">
+          <label for="calc-hoa-input">Monthly HOA fees ($)</label>
+          <input type="number" id="calc-hoa-input" min="0" max="1000000" step="25" value="250" />
+        </div>
+        <label class="u-choice u-calc-choice">
+          <input type="checkbox" id="calc-taxes" checked />
+          Include taxes and insurance
+        </label>
       </section>
     </div>
+
     <div class="u-stack">
       <section class="u-panel">
-        <h2 class="u-section-heading">Recent activity</h2>
-        <ol class="u-activity">
-          <li>
-            <strong>Document added</strong>
-            <p>Education certificate</p>
-            <small>Sample event · Today</small>
-          </li>
-          <li>
-            <strong>Review started</strong>
-            <p>Application checklist</p>
-            <small>Sample event · Yesterday</small>
-          </li>
-          <li>
-            <strong>Workspace created</strong>
-            <p>Example workspace</p>
-            <small>Sample event · Earlier</small>
-          </li>
-        </ol>
-      </section>
-      <section class="u-panel">
-        <h2 class="u-section-heading">Cost summary</h2>
-        <p class="u-hint">Illustrative amounts, not actual fees.</p>
-        <dl class="u-facts">
-          <dt>Sample service</dt>
-          <dd>$120.00</dd>
-          <dt>Sample processing</dt>
-          <dd>$30.00</dd>
-          <dt>Estimated total</dt>
-          <dd><strong>$150.00</strong></dd>
-        </dl>
+        <h3 class="u-section-heading">Payment breakdown</h3>
+        <p class="u-hint">
+          Estimated monthly total: <strong id="calc-payment" class="u-calc-total-strong">$3,200</strong>
+        </p>
+
+        <div class="u-calculator-breakdown">
+          <svg
+            class="u-donut-chart"
+            role="img"
+            aria-label="Estimated monthly payment breakdown"
+            viewBox="0 0 100 100"
+          >
+            <circle class="u-donut-chart-track" cx="50" cy="50" r="42"></circle>
+            <!-- Principal & Interest (Blue) -->
+            <path class="u-donut-chart-segment" fill="var(--u-link)" fill-rule="evenodd" d=""></path>
+            <!-- Taxes & Insurance (Green/Accent) -->
+            <path class="u-donut-chart-segment" fill="var(--u-accent)" fill-rule="evenodd" d=""></path>
+            <!-- HOA (Gray) -->
+            <path class="u-donut-chart-segment" fill="var(--u-fg)" fill-rule="evenodd" d=""></path>
+
+            <text class="u-donut-chart-text" x="50" y="47">$0</text>
+            <text class="u-donut-chart-label" x="50" y="62">/ month</text>
+          </svg>
+
+          <ul class="u-legend">
+            <li>
+              <span><span class="u-legend-color u-legend-color--pi"></span> Principal & interest</span>
+              <strong id="calc-principal">$0</strong>
+            </li>
+            <li id="calc-taxes-label">
+              <span><span class="u-legend-color u-legend-color--taxes"></span> Taxes & insurance</span>
+              <strong id="calc-taxes-val">$0</strong>
+            </li>
+            <li>
+              <span><span class="u-legend-color u-legend-color--hoa"></span> HOA fees</span>
+              <strong id="calc-hoa">$250</strong>
+            </li>
+          </ul>
+        </div>
       </section>
     </div>
   </div>
-</div>
-
-<dialog id="document-details-0" class="u-dialog" aria-labelledby="document-details-0-title">
-  <h2 id="document-details-0-title" class="u-section-heading">File information — Education certificate</h2>
-  <dl class="u-facts u-facts--stacked">
-    <dt>Format</dt>
-    <dd>PDF</dd>
-    <dt>Version</dt>
-    <dd>1</dd>
-    <dt>Attachment</dt>
-    <dd>Not supplied</dd>
-  </dl>
-  <div class="u-actions">
-    <button type="button" class="u-button" data-u-dialog-close autofocus>Close</button>
-  </div>
-</dialog>
-<dialog id="document-details-1" class="u-dialog" aria-labelledby="document-details-1-title">
-  <h2 id="document-details-1-title" class="u-section-heading">Review items — Application checklist</h2>
-  <ul class="u-hint">
-    <li>Confirm the document category.</li>
-    <li>Check that every required item is complete.</li>
-  </ul>
-  <div class="u-actions">
-    <button type="button" class="u-button" data-u-dialog-close autofocus>Close</button>
-  </div>
-</dialog>
-<dialog id="document-details-2" class="u-dialog" aria-labelledby="document-details-2-title">
-  <h2 id="document-details-2-title" class="u-section-heading">Request information — Firm confirmation</h2>
-  <dl class="u-facts u-facts--stacked">
-    <dt>Contact</dt>
-    <dd>Sample firm</dd>
-    <dt>Next update</dt>
-    <dd>Written confirmation</dd>
-  </dl>
-  <div class="u-actions">
-    <button type="button" class="u-button" data-u-dialog-close autofocus>Close</button>
-  </div>
-</dialog>
+</section>
 ```
 
 ## component-states: Component state fixtures
@@ -1243,7 +1007,7 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.
 - Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices.
 
-Dependencies: design.css, vendor/maplibre/maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, context-menu.css, context-menu.js.
+Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
 
 Customization: Application-owned records, Renderer and tile service.
 
@@ -1255,9 +1019,8 @@ Integration:
 {
   "styles": [
     "design.css",
-    "vendor/maplibre/maplibre-gl.css",
+    "maplibre-gl.css",
     "map.css",
-    "context-menu.css",
     "widgets.css"
   ],
   "scripts": [
@@ -1284,7 +1047,7 @@ Integration:
   "csp": "script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self' https://tiles.openfreemap.org; img-src 'self' blob: https://tiles.openfreemap.org",
   "notes": [
     "Serve over HTTP(S). Network map requests are enabled by the default provider.",
-    "Leaflet alternative: load vendor/leaflet.js, vendor/leaflet.css and map.js, then pass renderer: UniformMap, leaflet: L and an abortable GeoJSON source function.",
+    "Leaflet alternative: load vendor/leaflet.js, leaflet.css and map.js, then pass renderer: UniformMap, leaflet: L and an abortable GeoJSON source function.",
     "Use unique HTML ids when composing multiple roots.",
     "Provider styles are trusted application configuration. Custom providers may require public API keys, attribution and additional CSP origins.",
     "Map libraries remain optional assets, separate from core design.css.",
@@ -1806,96 +1569,6 @@ Integration:
 </dialog>
 ```
 
-## application-shell: Application Shell
-
-Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.
-
-Maturity: preview. States: initial.
-
-- Always use u-app as the top-level container.
-- Mobile navigation uses a <details> element for the collapsible menu.
-- Include both light and dark theme brand marks.
-
-Dependencies: design.css.
-
-Customization: Content, Navigation links.
-
-Limitations: Theme toggle requires client-side JavaScript (e.g. theme.js) for logic.
-
-```html
-<div class="u-app">
-  <aside class="u-app-nav" aria-label="Workflows">
-    <a class="u-app-brand" href="#" aria-label="Uniform Design">
-      <img
-        class="u-app-brand-dark"
-        src="../dist/svg/uniform-wordmark-on-dark.svg"
-        width="136"
-        height="30"
-        alt="Uniform"
-      />
-      <img
-        class="u-app-brand-light"
-        src="../dist/svg/uniform-wordmark-color.svg"
-        width="136"
-        height="30"
-        alt="Uniform"
-      />
-    </a>
-    <nav class="u-nav u-desktop-nav" aria-label="Application navigation">
-      <a href="#" aria-current="page"><span>Dashboard</span></a>
-      <a href="#"><span>Listings</span></a>
-    </nav>
-    <details class="u-mobile-nav">
-      <summary aria-label="Menu">
-        <svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
-          <path d="M4 6h16M4 12h16M4 18h16" />
-        </svg>
-        <span class="u-sr">Menu</span>
-      </summary>
-      <nav class="u-nav" aria-label="Mobile navigation">
-        <a href="#" aria-current="page"><span>Dashboard</span></a>
-        <a href="#"><span>Listings</span></a>
-      </nav>
-    </details>
-    <div class="u-app-utility">
-      <span class="u-app-utility-label">Appearance</span>
-      <button type="button" class="u-button u-button--quiet u-icon-button" aria-label="Switch theme">
-        <svg
-          viewBox="0 0 24 24"
-          width="20"
-          height="20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />
-        </svg>
-      </button>
-    </div>
-  </aside>
-  <main class="u-workspace">
-    <header class="u-page-header">
-      <div>
-        <h1 class="u-page-title">Dashboard<span class="u-dot" aria-hidden="true"></span></h1>
-      </div>
-    </header>
-    <div class="u-stack">
-      <p>Workspace content goes here.</p>
-    </div>
-  </main>
-</div>
-```
-
 ## map-preview: Map Preview
 
 A simple, read-only map embed for displaying a single property location.
@@ -1921,5 +1594,568 @@ Limitations: Does not include clustering or linked list filtering.
     data-lat="41.94"
     data-lng="-87.67"
   ></div>
+</div>
+```
+
+## multi-step-intake: Multi-step intake
+
+Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
+
+Maturity: preview. States: initial, invalid, draft-saved, review.
+
+- Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
+- Replace fixture copy and persistence with application-owned data and policy.
+- Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.
+- Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects.
+
+Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
+
+Customization: Content, Data bindings, Composition using documented components.
+
+Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
+
+```html
+<div class="u-page-header">
+  <div>
+    <span class="u-tag">Preview · onboarding</span>
+    <h1 class="u-page-title">Your next chapter starts here<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Start with where you are. Build a plan you can come back to.</p>
+  </div>
+</div>
+<div class="u-columns">
+  <section class="u-panel">
+    <form id="onboarding" data-u-stepper novalidate>
+      <p class="u-meta" id="step-count" data-u-step-count>Step 1 of 3</p>
+      <div data-u-step="0">
+        <h2 class="u-section-heading" tabindex="-1">Your starting point</h2>
+        <p class="u-hint">Choose a starting point for this sample plan.</p>
+        <div class="u-field">
+          <label for="stage">Where are you in your journey?</label
+          ><span class="u-select"
+            ><select id="stage" name="stage" required aria-describedby="stage-error">
+              <option value="">Choose your current stage</option>
+              <option>Exploring a first license</option>
+              <option>Preparing an application</option>
+              <option>Managing an existing license</option>
+            </select></span
+          ><span class="u-field-error" id="stage-error" hidden>Choose your current stage to continue.</span>
+        </div>
+        <div class="u-field">
+          <label for="goal">Your next goal</label
+          ><span class="u-select"
+            ><select id="goal" name="goal">
+              <option>Get organized</option>
+              <option>Find a sponsoring firm</option>
+              <option>Prepare for renewal</option>
+            </select></span
+          >
+        </div>
+      </div>
+      <div data-u-step="1" hidden>
+        <h2 class="u-section-heading" tabindex="-1">Make room for progress</h2>
+        <p class="u-hint">Set a personal check-in. This is not a regulatory deadline.</p>
+        <div class="u-field">
+          <label for="checkin">Check-in date (optional)</label
+          ><input id="checkin" name="checkin" type="date" />
+        </div>
+        <div class="u-field">
+          <label for="notes">What would help you move forward? (optional)</label
+          ><textarea
+            id="notes"
+            name="notes"
+            rows="4"
+            maxlength="500"
+            placeholder="For example, gathering my education records"
+          ></textarea>
+        </div>
+      </div>
+      <div data-u-step="2" hidden>
+        <h2 class="u-section-heading" tabindex="-1">Your plan, at a glance</h2>
+        <p class="u-hint">Review your choices before opening the sample dashboard.</p>
+        <dl id="review" class="u-facts u-facts--stacked"></dl>
+      </div>
+      <div class="u-form-footer">
+        <button type="button" class="u-button u-button--quiet" id="back" data-u-back disabled>Back</button>
+        <div class="u-actions">
+          <button type="button" class="u-button u-button--quiet" id="save">Save draft</button
+          ><button type="submit" class="u-button" id="next" data-u-next data-u-final-label="Open dashboard">
+            Continue
+          </button>
+        </div>
+      </div>
+      <p id="form-status" class="u-hint" role="status"></p>
+    </form>
+    <noscript
+      ><p>
+        The fields above are available to explore. Enable JavaScript to navigate the example, or
+        <a href="dashboard.html">view the dashboard</a>.
+      </p></noscript
+    >
+  </section>
+  <aside class="u-stack">
+    <section class="u-panel">
+      <h2 class="u-section-heading">Your route</h2>
+      <ol class="u-step-list" data-u-step-list>
+        <li aria-current="step">
+          <span>Starting point<small>Your experience and next goal</small></span>
+        </li>
+        <li>
+          <span>Personal check-in<small>A pace that works for you</small></span>
+        </li>
+        <li>
+          <span>Review your plan<small>Everything in one place</small></span>
+        </li>
+      </ol>
+    </section>
+    <section class="u-panel">
+      <h2 class="u-section-heading">One step at a time</h2>
+      <p class="u-hint">
+        A useful plan makes the next action clear, while keeping the bigger picture in view.
+      </p>
+      <p class="u-hint">Drafts stay in this browser session. Use only sample information.</p>
+    </section>
+  </aside>
+</div>
+```
+
+## searchable-collection: Searchable collection
+
+Combine search and status filters; announce result count; Clear restores all records and focuses search.
+
+Maturity: preview. States: populated, filtered, filtered-empty.
+
+- Combine search and status filters; announce result count; Clear restores all records and focuses search.
+- Replace fixture copy and persistence with application-owned data and policy.
+- Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM.
+
+Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
+
+Customization: Content, Data bindings, Composition using documented components.
+
+Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
+
+```html
+<div class="u-page-header">
+  <div>
+    <span class="u-tag">Preview · workspace</span>
+    <h1 class="u-page-title">Document collection<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Find records, review their status and inspect supporting details.</p>
+  </div>
+</div>
+<div class="u-stack">
+  <section class="u-panel" data-u-collection>
+    <h2 class="u-section-heading">Documents</h2>
+    <p class="u-hint">Illustrative records; no files are attached or requests sent.</p>
+    <div class="u-toolbar">
+      <div class="u-field">
+        <label for="document-search">Find a document</label
+        ><input
+          type="search"
+          enterkeyhint="search"
+          spellcheck="false"
+          id="document-search"
+          data-u-search
+          placeholder="Search titles"
+        />
+      </div>
+      <div class="u-field">
+        <label for="document-status">Status</label
+        ><span class="u-select"
+          ><select id="document-status" data-u-filter>
+            <option value="all">All statuses</option>
+            <option value="ready">Ready</option>
+            <option value="review">Needs review</option>
+            <option value="requested">Requested</option>
+          </select></span
+        >
+      </div>
+      <button class="u-button u-button--quiet" id="clear-filters" data-u-clear type="button">
+        Clear filters
+      </button>
+    </div>
+    <p class="u-hint" id="document-count" data-u-count role="status">3 documents</p>
+    <div class="u-table" data-u-results tabindex="0" role="region" aria-label="Sample documents">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col" aria-sort="none">
+              <button type="button" class="u-sort" data-u-sort>
+                Document <span aria-hidden="true">↕</span>
+              </button>
+            </th>
+            <th scope="col">Category</th>
+            <th scope="col">Status</th>
+            <th scope="col">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-u-row data-state="ready">
+            <th scope="row">
+              <span data-document-title>Education certificate</span>
+              <p class="u-hint">Sample PDF record • No file attached</p>
+            </th>
+            <td>
+              Education
+              <p class="u-hint">Pre-license requirement</p>
+            </td>
+            <td><span class="u-tag u-tag--ok">Ready</span></td>
+            <td>
+              <button
+                type="button"
+                class="u-button u-button--quiet u-table-detail"
+                data-u-dialog-open="document-details-0"
+                title="
+                File information"
+                hidden
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 11v6m0-10v1" /></svg
+                ><span class="u-sr"> File information: Education certificate </span>
+              </button>
+            </td>
+          </tr>
+          <tr data-u-row data-state="review">
+            <th scope="row">
+              <span data-document-title>Application checklist</span>
+              <p class="u-hint">Sample internal form</p>
+            </th>
+            <td>
+              Application
+              <p class="u-hint">State documentation</p>
+            </td>
+            <td><span class="u-tag u-tag--warn">Needs review</span></td>
+            <td>
+              <button
+                type="button"
+                class="u-button u-button--quiet u-table-detail"
+                data-u-dialog-open="document-details-1"
+                title="
+                Review items"
+                hidden
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m4 6 2 2 4-4m-6 9 2 2 4-4m3-4h7m-7 7h7m-7 6h7" /></svg
+                ><span class="u-sr"> Review items: Application checklist </span>
+              </button>
+            </td>
+          </tr>
+          <tr data-u-row data-state="requested">
+            <th scope="row">
+              <span data-document-title>Firm confirmation</span>
+              <p class="u-hint">Sample request • Awaiting signature</p>
+            </th>
+            <td>
+              Sponsorship
+              <p class="u-hint">Brokerage verification</p>
+            </td>
+            <td><span class="u-tag">Requested</span></td>
+            <td>
+              <button
+                type="button"
+                class="u-button u-button--quiet u-table-detail"
+                data-u-dialog-open="document-details-2"
+                title="
+                Request information"
+                hidden
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="20"
+                  height="20"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M21 11a8 8 0 0 1-8 8H5l-3 3V11a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z" />
+                  <path d="M7 10h10m-10 4h6" /></svg
+                ><span class="u-sr"> Request information: Firm confirmation </span>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div id="document-empty" data-u-empty class="u-empty" hidden>
+      <h3 class="u-section-heading">No matching documents</h3>
+      <p>Try a different title or clear the status filter.</p>
+    </div>
+  </section>
+  <div class="u-columns">
+    <div class="u-stack">
+      <section class="u-panel">
+        <h2 class="u-section-heading">People &amp; firms</h2>
+        <ul class="u-task-list">
+          <li>
+            <div class="u-identity">
+              <span class="u-avatar" aria-hidden="true">A</span>
+              <div>
+                <strong>Example agent</strong>
+                <p class="u-hint">Primary contact · Invitation accepted</p>
+              </div>
+            </div>
+            <span class="u-tag">Member</span>
+          </li>
+          <li>
+            <div class="u-identity">
+              <span class="u-avatar" aria-hidden="true">F</span>
+              <div>
+                <strong>Sample firm</strong>
+                <p class="u-hint">Organization · Relationship pending</p>
+              </div>
+            </div>
+            <span class="u-tag">Pending</span>
+          </li>
+        </ul>
+      </section>
+      <section class="u-panel">
+        <span class="u-eyebrow">PROPERTY SUMMARY</span>
+        <h2 class="u-section-heading">Example property</h2>
+        <p class="u-hint">Address not supplied</p>
+        <dl class="u-property-facts">
+          <div>
+            <dt>Property type</dt>
+            <dd>Residential</dd>
+          </div>
+          <div>
+            <dt>Bedrooms</dt>
+            <dd>3</dd>
+          </div>
+          <div>
+            <dt>Bathrooms</dt>
+            <dd>2</dd>
+          </div>
+          <div>
+            <dt>Area</dt>
+            <dd>Not provided</dd>
+          </div>
+        </dl>
+        <p class="u-hint">Illustrative property details · Not a listing</p>
+      </section>
+    </div>
+    <div class="u-stack">
+      <section class="u-panel">
+        <h2 class="u-section-heading">Recent activity</h2>
+        <ol class="u-activity">
+          <li>
+            <strong>Document added</strong>
+            <p>Education certificate</p>
+            <small>Sample event · Today</small>
+          </li>
+          <li>
+            <strong>Review started</strong>
+            <p>Application checklist</p>
+            <small>Sample event · Yesterday</small>
+          </li>
+          <li>
+            <strong>Workspace created</strong>
+            <p>Example workspace</p>
+            <small>Sample event · Earlier</small>
+          </li>
+        </ol>
+      </section>
+      <section class="u-panel">
+        <h2 class="u-section-heading">Cost summary</h2>
+        <p class="u-hint">Illustrative amounts, not actual fees.</p>
+        <dl class="u-facts">
+          <dt>Sample service</dt>
+          <dd>$120.00</dd>
+          <dt>Sample processing</dt>
+          <dd>$30.00</dd>
+          <dt>Estimated total</dt>
+          <dd><strong>$150.00</strong></dd>
+        </dl>
+      </section>
+    </div>
+  </div>
+</div>
+
+<dialog id="document-details-0" class="u-dialog" aria-labelledby="document-details-0-title">
+  <h2 id="document-details-0-title" class="u-section-heading">File information — Education certificate</h2>
+  <dl class="u-facts u-facts--stacked">
+    <dt>Format</dt>
+    <dd>PDF</dd>
+    <dt>Version</dt>
+    <dd>1</dd>
+    <dt>Attachment</dt>
+    <dd>Not supplied</dd>
+  </dl>
+  <div class="u-actions">
+    <button type="button" class="u-button" data-u-dialog-close autofocus>Close</button>
+  </div>
+</dialog>
+<dialog id="document-details-1" class="u-dialog" aria-labelledby="document-details-1-title">
+  <h2 id="document-details-1-title" class="u-section-heading">Review items — Application checklist</h2>
+  <ul class="u-hint">
+    <li>Confirm the document category.</li>
+    <li>Check that every required item is complete.</li>
+  </ul>
+  <div class="u-actions">
+    <button type="button" class="u-button" data-u-dialog-close autofocus>Close</button>
+  </div>
+</dialog>
+<dialog id="document-details-2" class="u-dialog" aria-labelledby="document-details-2-title">
+  <h2 id="document-details-2-title" class="u-section-heading">Request information — Firm confirmation</h2>
+  <dl class="u-facts u-facts--stacked">
+    <dt>Contact</dt>
+    <dd>Sample firm</dd>
+    <dt>Next update</dt>
+    <dd>Written confirmation</dd>
+  </dl>
+  <div class="u-actions">
+    <button type="button" class="u-button" data-u-dialog-close autofocus>Close</button>
+  </div>
+</dialog>
+```
+
+## status-dashboard: Status dashboard
+
+Update task counts and progress together; do not treat personal reminders as official deadlines.
+
+Maturity: preview. States: in-progress, complete, documents-empty, deadlines-unknown.
+
+- Update task counts and progress together; do not treat personal reminders as official deadlines.
+- Replace fixture copy and persistence with application-owned data and policy.
+
+Dependencies: design.css.
+
+Customization: Content, Data bindings, Composition using documented components.
+
+Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.
+
+```html
+<div class="u-page-header">
+  <div>
+    <span class="u-tag">Preview · management</span>
+    <h1 class="u-page-title">Your license, in focus<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Your next steps, documents and milestones in one place.</p>
+  </div>
+  <a href="index.html" class="u-button u-button--quiet">Edit sample plan</a>
+</div>
+<div class="u-stack">
+  <section class="u-panel u-stats" aria-label="At a glance">
+    <dl class="u-stat">
+      <dt>Plan status</dt>
+      <dd>In progress</dd>
+    </dl>
+    <dl class="u-stat">
+      <dt>Sample tasks</dt>
+      <dd id="task-count">1 of 3</dd>
+    </dl>
+    <dl class="u-stat">
+      <dt>Personal check-in</dt>
+      <dd id="checkin-display">Not set</dd>
+    </dl>
+    <dl class="u-stat">
+      <dt>Next milestone</dt>
+      <dd>Oct 24</dd>
+    </dl>
+  </section>
+  <div class="u-columns">
+    <div class="u-stack">
+      <section class="u-panel u-panel--accent">
+        <span class="u-eyebrow">NEXT ACTION</span>
+        <h2 class="u-section-heading">Bring your records together</h2>
+        <p class="u-hint">
+          Make a list of the documents you already have, and identify anything you still need to request.
+        </p>
+        <a class="u-button" href="#tasks">Review your checklist</a>
+      </section>
+      <section class="u-panel" id="tasks">
+        <h2 class="u-section-heading">Your working checklist</h2>
+        <p class="u-hint">Sample tasks for exploring the interface.</p>
+        <progress class="u-meter" value="1" max="3" aria-label="Sample checklist progress"></progress>
+        <ul class="u-task-list">
+          <li>
+            <label><input type="checkbox" data-task checked /> Set your starting point</label
+            ><span class="u-tag">Planning</span>
+          </li>
+          <li>
+            <label><input type="checkbox" data-task /> Gather education records</label
+            ><span class="u-tag">Documents</span>
+          </li>
+          <li>
+            <label><input type="checkbox" data-task /> Review questions with your firm</label
+            ><span class="u-tag">Follow-up</span>
+          </li>
+        </ul>
+        <p class="u-hint" id="task-status" role="status">Changes are for this preview only.</p>
+      </section>
+      <section class="u-panel">
+        <h2 class="u-section-heading">Documents</h2>
+        <p class="u-hint">No documents added yet. Your supporting records will appear here.</p>
+        <p class="u-hint">Keep education certificates and application receipts together.</p>
+        <a class="u-button u-button--quiet" href="workspace.html">Browse document examples</a>
+      </section>
+    </div>
+    <aside class="u-stack">
+      <section class="u-panel">
+        <h2 class="u-section-heading">Plan details</h2>
+        <dl class="u-facts u-facts--stacked">
+          <dt>Starting point</dt>
+          <dd id="stage-display">Exploring a first license</dd>
+          <dt>Next goal</dt>
+          <dd id="goal-display">Get organized</dd>
+          <dt>Verification</dt>
+          <dd>Sample information · not verified</dd>
+        </dl>
+      </section>
+      <section class="u-panel">
+        <p class="u-eyebrow">Property context</p>
+        <h2 class="u-section-heading">Courtyard house</h2>
+        <dl class="u-facts u-facts--stacked">
+          <dt>Layout</dt>
+          <dd>3 bedrooms · 2 bathrooms</dd>
+          <dt>Workspace stage</dt>
+          <dd>Document review</dd>
+          <dt>Reference</dt>
+          <dd>Fictional purchase workspace</dd>
+        </dl>
+      </section>
+      <section class="u-panel">
+        <h2 class="u-section-heading">Recent activity</h2>
+        <ul class="u-activity">
+          <li>
+            <strong>Review started</strong>
+            <p>Supporting records organized</p>
+            <small>Sample event · Today</small>
+          </li>
+          <li>
+            <strong>Contact added</strong>
+            <p>Sample coordinator joined the workspace</p>
+            <small>Sample event · Yesterday</small>
+          </li>
+          <li>
+            <strong>Plan created</strong>
+            <p>Starting point and next goal recorded</p>
+            <small>Sample event · Earlier</small>
+          </li>
+        </ul>
+      </section>
+    </aside>
+  </div>
 </div>
 ```

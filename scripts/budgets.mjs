@@ -1,21 +1,29 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
-// Initial local budgets for shipped assets, not a claim about runtime latency.
+// Gzip budgets per shipped module. The published targets are core CSS ≤ 12 KB and core + app + site
+// (design.css) ≤ 30 KB; optional modules carry their own budgets. A budget measures download size, not
+// runtime latency.
 const budgets = {
-  "design.css": 8000,
-  "widgets.css": 2000,
+  "core.css": 12000,
+  "app.css": 8000,
+  "site.css": 10000,
+  "design.css": 30000,
+  "widgets.css": 8000,
+  "map.css": 8000,
+  "tokens.css": 1500,
+  "vars.css": 1000,
+  "maplibre-gl.css": 400,
+  "leaflet.css": 400,
   "interactions.js": 3500,
   "context-menu.js": 3500,
-  "context-menu.css": 1500,
   "agent-api.mjs": 3500,
-  "catalog.json": 20000,
+  "catalog.json": 40000,
   "map.js": 5000,
   "maplibre.js": 5000,
+  "map-list.js": 6000,
   "vendor/maplibre/maplibre-gl.mjs": 350000,
   "vendor/maplibre/maplibre-gl-worker.mjs": 170000,
   "vendor/maplibre/maplibre-gl.css": 14000,
-  "map-list.js": 6000,
-  "map.css": 2000,
   "vendor/leaflet.js": 45000,
   "vendor/leaflet.css": 5000,
 };

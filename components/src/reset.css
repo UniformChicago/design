@@ -1,0 +1,18 @@
+/* Base */
+.u-root * {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-root *,
+  .u-root *::before,
+  .u-root *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Core state coverage. Interaction semantics remain native HTML. */
+.u-root [hidden] {
+  display: none !important;
+}

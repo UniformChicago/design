@@ -1,0 +1,35 @@
+/* Uniform components. Plain CSS classes (u-*), framework-agnostic: Astro, server-rendered
+TypeScript and PDF HTML all use the same markup. Built from tokens.css (brand values) via
+semantic variables, so every component works on dark (default) and light (data-theme="light"). */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --u-bg: var(--u-night);
+  --u-fg: var(--u-paper);
+  --u-muted: var(--u-mist);
+  --u-link: var(--u-lake-light);
+  --u-accent: var(--u-signal-on-dark);
+  --u-line: color-mix(in srgb, var(--u-mist) 22%, transparent);
+  --u-surface: color-mix(in srgb, var(--u-ink) 68%, var(--u-night));
+  --u-hover: color-mix(in srgb, var(--u-lake-light) 8%, transparent);
+  --u-ok: var(--u-lake-light);
+  --u-warn: var(--u-signal-on-dark);
+  --u-button-bg: var(--u-lake-light);
+  --u-button-fg: var(--u-night);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --u-bg: #fff;
+  --u-fg: var(--u-ink);
+  --u-muted: var(--u-slate);
+  --u-link: var(--u-lake);
+  --u-accent: var(--u-signal);
+  --u-line: var(--u-rule);
+  --u-surface: var(--u-paper);
+  --u-hover: color-mix(in srgb, var(--u-lake) 6%, transparent);
+  --u-ok: var(--u-lake);
+  --u-warn: var(--u-signal);
+  --u-button-bg: var(--u-lake);
+  --u-button-fg: #fff;
+}

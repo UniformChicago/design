@@ -1,0 +1,19 @@
+{
+  "id": "feedback",
+  "title": "Feedback",
+  "purpose": "Explain an outcome or recovery action.",
+  "maturity": "preview",
+  "source": "site/examples/callouts.html",
+  "states": ["informational", "error"],
+  "requirements": [
+    "Describe what happened and what the user can do next.",
+    "Use live announcements for dynamic events only."
+  ],
+  "customization": ["Message", "Recovery action"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["callout.css"]
+}

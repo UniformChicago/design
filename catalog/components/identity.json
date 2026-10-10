@@ -1,0 +1,16 @@
+{
+  "id": "identity",
+  "title": "Person or firm",
+  "purpose": "Summarize a person or organization and their relationship.",
+  "maturity": "preview",
+  "source": "site/examples/identity.html",
+  "states": ["known", "pending"],
+  "requirements": ["Use placeholder identity data in fixtures.", "Show role and relationship explicitly."],
+  "customization": ["Name", "Relationship", "Avatar initials"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "app",
+  "css": ["identity.css"]
+}

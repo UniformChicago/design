@@ -1,0 +1,176 @@
+.u-map-notice {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--u-space-5);
+  overflow: auto;
+  isolation: isolate;
+}
+
+.u-map-state-art {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.u-map-state-art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.u-map-state-block {
+  fill: var(--u-line);
+  opacity: 0.55;
+}
+
+.u-map-state-river {
+  fill: none;
+  stroke: var(--u-line);
+  stroke-width: 65;
+}
+
+.u-map-state-markers {
+  fill: var(--u-bg);
+  stroke: var(--u-line);
+  stroke-width: 2;
+}
+
+.u-map-state-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--u-space-3);
+  width: 100%;
+  padding: var(--u-space-5);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-bg);
+  overflow: hidden;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--u-night) 15%, transparent);
+}
+
+.u-map-state-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-lg);
+  color: var(--u-link);
+}
+
+.u-map-state-message .u-eyebrow {
+  font-size: 10px;
+}
+
+.u-map-state-message .u-section-heading {
+  font-size: 17px;
+  line-height: 1.35;
+  margin: var(--u-space-2) 0;
+}
+
+.u-map-state-message p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--u-muted);
+  margin: 0;
+}
+
+.u-map-state-actions {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+}
+
+.u-map-state-actions .u-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  font-size: 13px;
+}
+
+.u-map-loading-track {
+  display: none;
+}
+
+[data-state="loading"] .u-map-loading-track {
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--u-line);
+}
+
+[data-state="loading"] .u-map-loading-track::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--u-link);
+  animation: u-map-loading 2s ease-in-out infinite alternate;
+}
+
+[data-state="loading"] .u-map-state-markers {
+  animation: u-map-placeholder 2s ease-in-out infinite alternate;
+}
+
+[data-state="error"] .u-map-state-art {
+  opacity: 0.45;
+}
+
+@keyframes u-map-loading {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+@keyframes u-map-placeholder {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 0.85;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-state="loading"] .u-map-state-markers,
+  [data-state="loading"] .u-map-loading-track::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 700px) {
+  .u-map-notice {
+    padding: var(--u-space-3);
+  }
+  .u-map-state-card {
+    padding: var(--u-space-4);
+  }
+}
+
+[data-state="loading"]
+  [data-map-notice]
+  :is(.u-map-state-art, .u-map-state-icon, .u-map-state-message, .u-map-state-actions) {
+  display: none;
+}
+
+[data-state="loading"] [data-map-notice] .u-map-state-card {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-state="loading"] [data-map-notice] .u-map-loading-track {
+  inset: 0 0 auto;
+}

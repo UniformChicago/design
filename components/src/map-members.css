@@ -1,0 +1,17 @@
+.u-map-members {
+  width: min(400px, calc(100vw - 32px));
+}
+
+.u-map-member-list {
+  display: grid;
+  gap: var(--u-space-2);
+  margin-block: var(--u-space-4);
+}
+
+.u-map-member-list .u-button {
+  text-align: start;
+}
+
+.u-map-member-list [aria-pressed="true"] {
+  border-color: var(--u-link);
+}

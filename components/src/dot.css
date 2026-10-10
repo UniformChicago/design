@@ -1,0 +1,11 @@
+/* The brand dot: a circle, never a typed period (Public Sans draws the period square).
+<h1 class="u-title">Office<span class="u-dot" aria-hidden="true"></span></h1> */
+.u-dot {
+  display: inline-block;
+  width: var(--u-dot-size);
+  height: var(--u-dot-size);
+  margin-left: var(--u-dot-gap);
+  border-radius: 50%;
+  background: var(--u-accent);
+  vertical-align: baseline;
+}

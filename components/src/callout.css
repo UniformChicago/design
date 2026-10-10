@@ -1,0 +1,31 @@
+.u-callout {
+  position: relative;
+  padding: 18px 20px;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-md);
+  background: var(--u-surface);
+  overflow-wrap: anywhere;
+  overflow: hidden;
+}
+
+.u-callout p {
+  margin: var(--u-space-2) 0 0;
+}
+
+.u-callout::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--u-ok);
+}
+
+.u-callout--danger {
+  color: var(--u-warn);
+}
+
+.u-callout--danger::before {
+  background: var(--u-warn);
+}

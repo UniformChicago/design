@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "1.0.0",
+  "rules": [
+    "Use semantic --u-* variables and documented u-* classes.",
+    "Use the native element that supplies the required semantics.",
+    "Use textContent for user-controlled values.",
+    "Do not assume a preview component is certified or stable.",
+    "Keep application policy and server authorization out of the design package."
+  ]
+}

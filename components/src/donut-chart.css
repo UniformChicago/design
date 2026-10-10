@@ -1,0 +1,33 @@
+/* Donut Chart Component */
+.u-donut-chart {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.u-donut-chart-segment {
+  stroke: none;
+}
+
+.u-donut-chart-track {
+  fill: transparent;
+  stroke: var(--u-line);
+  stroke-width: 16;
+}
+
+.u-donut-chart-text {
+  fill: var(--u-fg);
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.u-donut-chart-label {
+  fill: var(--u-muted);
+  font-size: 10px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}

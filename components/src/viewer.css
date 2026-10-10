@@ -1,0 +1,200 @@
+@media (max-width: 700px) {
+  .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
+    animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
+    animation: none;
+  }
+}
+
+/* Full-screen Gallery Modal */
+.u-gallery-modal {
+  padding: 0;
+  border: 0;
+  margin: auto;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  background: color-mix(in srgb, var(--u-bg) 95%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  color: var(--u-fg);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.u-gallery-modal[open] {
+  display: flex;
+  opacity: 1;
+}
+
+.u-gallery-modal::backdrop {
+  background: transparent;
+}
+
+.u-gallery-modal-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.u-gallery-modal img {
+  max-width: 100%;
+  max-height: calc(100dvh - 144px);
+  object-fit: contain;
+}
+
+.u-gallery-modal-close {
+  position: absolute;
+  top: var(--u-space-5);
+  right: var(--u-space-5);
+  background: var(--u-bg);
+  border: 0;
+  color: var(--u-fg);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.u-gallery-modal-close svg {
+  width: 24px;
+  height: 24px;
+}
+
+.u-gallery-modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--u-bg);
+  border: 0;
+  color: var(--u-fg);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  transition: background 0.2s;
+}
+
+.u-gallery-modal-nav[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.u-gallery-modal-prev {
+  left: var(--u-space-5);
+}
+
+.u-gallery-modal-next {
+  right: var(--u-space-5);
+}
+
+.u-gallery-modal-caption {
+  position: absolute;
+  bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
+  padding: var(--u-space-3);
+  line-height: 1.5;
+  left: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 16px;
+  font-weight: 500;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+@media (max-width: 700px) {
+  .u-gallery-modal-nav {
+    display: none;
+  }
+  .u-gallery-modal-content {
+    justify-content: flex-start;
+  }
+  .u-gallery-modal img {
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .u-gallery-modal-caption {
+    position: static;
+    padding-bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .u-gallery-modal-nav {
+    display: none;
+  }
+}
+
+.u-gallery-mobile {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .u-gallery-modal {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .u-gallery-modal-content:has(.u-gallery-mobile) {
+    height: auto;
+  }
+  .u-gallery-modal-content:has(.u-gallery-mobile) > :is(img, .u-gallery-modal-caption) {
+    display: none;
+  }
+  .u-gallery-mobile {
+    display: block;
+    width: 100%;
+  }
+  .u-gallery-mobile figure {
+    margin: 0;
+  }
+  .u-gallery-mobile img {
+    display: block;
+    max-height: none;
+  }
+  .u-gallery-mobile figcaption {
+    padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
+    font-size: 13px;
+  }
+  .u-gallery-modal-close {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  :is(.u-gallery-modal, .u-property-thumbnail, .u-property-photos) img {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-gallery-modal-close:hover {
+    background: var(--u-surface);
+  }
+  .u-gallery-modal-nav:hover {
+    background: var(--u-surface);
+  }
+}

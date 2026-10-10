@@ -1,0 +1,92 @@
+.u-step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--u-space-5);
+  counter-reset: step;
+}
+
+.u-step-list li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--u-space-3);
+  color: var(--u-muted);
+}
+
+.u-step-list li::before {
+  content: counter(step);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-md);
+  text-align: center;
+  padding-block: var(--u-space-1);
+  align-self: start;
+}
+
+.u-step-list [aria-current="step"] {
+  color: var(--u-fg);
+  font-weight: 600;
+}
+
+.u-step-list [aria-current="step"]::before {
+  background: var(--u-button-bg);
+  color: var(--u-button-fg);
+}
+
+.u-step-list {
+  gap: 0;
+}
+
+.u-step-list li {
+  position: relative;
+  grid-template-columns: 28px 1fr;
+  padding-bottom: var(--u-space-6);
+  gap: var(--u-space-4);
+}
+
+.u-step-list li:last-child {
+  padding-bottom: 0;
+}
+
+.u-step-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 34px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--u-line);
+}
+
+.u-step-list li::before {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  padding: 0;
+  line-height: 26px;
+  font-size: 12px;
+}
+
+.u-step-list small {
+  display: block;
+  margin-top: var(--u-space-1);
+  color: var(--u-muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.u-step-list [aria-current="step"]::before {
+  box-shadow: 0 0 0 4px var(--u-hover);
+}
+
+.u-step-list [data-complete="true"]::before {
+  content: "✓";
+  color: var(--u-link);
+  border-color: var(--u-link);
+}
+
+.u-step-list [data-complete="true"]::after {
+  background: var(--u-link);
+}

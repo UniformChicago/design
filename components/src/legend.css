@@ -1,0 +1,39 @@
+.u-legend {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-space-3);
+}
+
+.u-legend li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.u-legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: var(--u-space-2);
+}
+
+.u-legend-color--pi {
+  background: var(--u-link);
+}
+
+.u-legend-color--taxes {
+  background: var(--u-accent);
+}
+
+.u-legend-color--hoa {
+  background: var(--u-fg);
+}
+
+.u-legend-item--excluded {
+  opacity: 0.5;
+}

@@ -1,0 +1,20 @@
+{
+  "id": "calculator",
+  "title": "Payment calculator",
+  "purpose": "Estimate a monthly payment from price, down payment, rate and term, with a breakdown.",
+  "maturity": "preview",
+  "source": "patterns/calculator.html",
+  "components": ["field", "select", "panel", "charts"],
+  "states": ["default", "adjusted"],
+  "requirements": [
+    "Label every assumption and show it next to the result.",
+    "Use application-owned rates; the fixture values are examples."
+  ],
+  "customization": ["Inputs", "Assumptions"],
+  "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": ["Fixture values for tax and insurance are examples, not quotes."],
+  "verification": ["npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "widgets",
+  "css": ["calculator.css"]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "atmosphere",
+  "title": "Atmosphere",
+  "purpose": "The optional animated contour background canvas.",
+  "layer": "blocks",
+  "module": "site",
+  "css": ["atmosphere.css"]
+}

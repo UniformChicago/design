@@ -1,5 +1,221 @@
-/* Optional calculator, range and photo viewer components. Load after design.css. */
-/* Slider Component */
+/* Generated from tokens/tokens.json by build/build.mjs. Do not edit. */
+@layer u.reset, u.tokens, u.base, u.composition, u.blocks, u.utilities;
+@layer u.blocks {
+.u-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 140px;
+  margin-top: var(--u-space-4);
+}
+
+.u-bar-chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.u-bar-chart-bar-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--u-line);
+}
+
+.u-bar {
+  width: 100%;
+  max-width: 40px;
+  background: var(--u-link);
+  border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
+  transition: background-color 0.2s;
+}
+
+.u-bar-chart-label {
+  margin-top: var(--u-space-2);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--u-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-bar:hover {
+    background: var(--u-accent);
+  }
+}
+.u-calculator-breakdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--u-space-5);
+}
+
+.u-calc-input-wrapper {
+  position: relative;
+}
+
+.u-calc-input-prefix {
+  position: absolute;
+  left: var(--u-space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--u-muted);
+}
+
+.u-calc-input-with-prefix {
+  padding-left: var(--u-space-6) !important;
+}
+
+.u-calc-label-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.u-calc-choice {
+  margin-top: var(--u-space-5);
+}
+
+.u-calc-total-strong {
+  color: var(--u-fg);
+}
+.u-context-menu {
+  display: none;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 220px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: var(--u-space-1);
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-md);
+  background: var(--u-bg);
+  color: var(--u-fg);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--u-night) 20%, transparent);
+  overscroll-behavior: contain;
+}
+
+.u-context-menu [role="menuitem"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--u-space-2) var(--u-space-3);
+  border: 0;
+  border-radius: var(--u-radius-sm);
+  background: transparent;
+  color: inherit;
+  font: 400 13px/1.5 var(--u-font-sans);
+  text-align: start;
+  cursor: pointer;
+}
+
+.u-context-menu [role="menuitem"]:focus-visible {
+  background: var(--u-hover);
+}
+
+.u-context-menu [role="menuitem"]:disabled {
+  color: var(--u-muted);
+  cursor: not-allowed;
+}
+
+.u-context-trigger {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-md);
+  background: var(--u-bg);
+  color: var(--u-fg);
+  font: 600 20px/1 var(--u-font-sans);
+  cursor: pointer;
+}
+
+.u-context-menu:popover-open {
+  display: block;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-context-menu [role="menuitem"]:hover {
+    background: var(--u-hover);
+  }
+}
+.u-donut-chart {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+}
+
+.u-donut-chart-segment {
+  stroke: none;
+}
+
+.u-donut-chart-track {
+  fill: transparent;
+  stroke: var(--u-line);
+  stroke-width: 16;
+}
+
+.u-donut-chart-text {
+  fill: var(--u-fg);
+  font-size: 18px;
+  font-weight: 600;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.u-donut-chart-label {
+  fill: var(--u-muted);
+  font-size: 10px;
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+.u-legend {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-space-3);
+}
+
+.u-legend li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.u-legend-color {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  margin-right: var(--u-space-2);
+}
+
+.u-legend-color--pi {
+  background: var(--u-link);
+}
+
+.u-legend-color--taxes {
+  background: var(--u-accent);
+}
+
+.u-legend-color--hoa {
+  background: var(--u-fg);
+}
+
+.u-legend-item--excluded {
+  opacity: 0.5;
+}
 .u-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -9,6 +225,7 @@
   cursor: pointer;
   margin-block: var(--u-space-3);
 }
+
 .u-slider::-webkit-slider-runnable-track {
   width: 100%;
   height: 6px;
@@ -19,6 +236,7 @@
   );
   border-radius: 999px;
 }
+
 .u-slider::-moz-range-track {
   width: 100%;
   height: 6px;
@@ -29,6 +247,7 @@
   );
   border-radius: 999px;
 }
+
 .u-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
@@ -41,6 +260,7 @@
   margin-top: -9px;
   transition: transform 0.1s;
 }
+
 .u-slider::-moz-range-thumb {
   width: 24px;
   height: 24px;
@@ -50,106 +270,42 @@
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   transition: transform 0.1s;
 }
+
 .u-slider:active::-webkit-slider-thumb {
   transform: scale(1.1);
 }
+
 .u-slider:active::-moz-range-thumb {
   transform: scale(1.1);
 }
-
-/* Donut Chart Component */
-.u-donut-chart {
+.u-sparkline {
   display: block;
   width: 100%;
-  max-width: 240px;
-  aspect-ratio: 1;
-  margin: 0 auto;
-}
-.u-donut-chart-segment {
-  stroke: none;
-}
-.u-donut-chart-track {
-  fill: transparent;
-  stroke: var(--u-line);
-  stroke-width: 16;
-}
-.u-donut-chart-text {
-  fill: var(--u-fg);
-  font-size: 18px;
-  font-weight: 600;
-  text-anchor: middle;
-  dominant-baseline: middle;
-}
-.u-donut-chart-label {
-  fill: var(--u-muted);
-  font-size: 10px;
-  text-anchor: middle;
-  dominant-baseline: middle;
+  height: auto;
+  overflow: visible;
+  padding: var(--u-space-2) 0;
 }
 
-/* Calculator specific styles */
-.u-calculator-breakdown {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--u-space-5);
+.u-sparkline path {
+  fill: none;
+  stroke: var(--u-link);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-.u-legend {
-  width: 100%;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: var(--u-space-3);
-}
-.u-legend li {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.u-legend-color {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  margin-right: var(--u-space-2);
+@media (max-width: 700px) {
+  .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
+    animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
+    pointer-events: none;
+  }
 }
 
-.u-calc-input-wrapper {
-  position: relative;
-}
-.u-calc-input-prefix {
-  position: absolute;
-  left: var(--u-space-3);
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--u-muted);
-}
-.u-calc-input-with-prefix {
-  padding-left: var(--u-space-6) !important;
-}
-.u-calc-label-row {
-  display: flex;
-  justify-content: space-between;
-}
-.u-calc-choice {
-  margin-top: var(--u-space-5);
-}
-.u-calc-total-strong {
-  color: var(--u-fg);
-}
-.u-legend-color--pi {
-  background: var(--u-link);
-}
-.u-legend-color--taxes {
-  background: var(--u-accent);
-}
-.u-legend-color--hoa {
-  background: var(--u-fg);
+@media (prefers-reduced-motion: reduce) {
+  .u-gallery-modal.u-swipe-dismiss > .u-gallery-modal-content {
+    animation: none;
+  }
 }
 
-/* Full-screen Gallery Modal */
 .u-gallery-modal {
   padding: 0;
   border: 0;
@@ -165,13 +321,16 @@
   opacity: 0;
   transition: opacity 0.3s ease;
 }
+
 .u-gallery-modal[open] {
   display: flex;
   opacity: 1;
 }
+
 .u-gallery-modal::backdrop {
   background: transparent;
 }
+
 .u-gallery-modal-content {
   display: flex;
   flex-direction: column;
@@ -181,11 +340,13 @@
   justify-content: center;
   position: relative;
 }
+
 .u-gallery-modal img {
   max-width: 100%;
   max-height: calc(100dvh - 144px);
   object-fit: contain;
 }
+
 .u-gallery-modal-close {
   position: absolute;
   top: var(--u-space-5);
@@ -208,6 +369,7 @@
   width: 24px;
   height: 24px;
 }
+
 .u-gallery-modal-nav {
   position: absolute;
   top: 50%;
@@ -230,12 +392,15 @@
   opacity: 0;
   pointer-events: none;
 }
+
 .u-gallery-modal-prev {
   left: var(--u-space-5);
 }
+
 .u-gallery-modal-next {
   right: var(--u-space-5);
 }
+
 .u-gallery-modal-caption {
   position: absolute;
   bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
@@ -247,45 +412,6 @@
   font-size: 16px;
   font-weight: 500;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
-}
-
-.u-property-thumbnail img,
-.u-property-photos img {
-  cursor: zoom-in;
-}
-
-/* Compact property rows: keep photo and metadata aligned instead of stretching grid tracks. */
-.u-map-layout[data-view="list"] .u-map-card {
-  align-content: start;
-  row-gap: var(--u-space-1);
-}
-.u-map-layout[data-view="list"] .u-map-card > :is(h2, p, strong, .u-eyebrow) {
-  margin: 0;
-}
-.u-map-layout[data-view="list"] .u-map-card h2 {
-  padding-right: 48px;
-  font-size: 17px;
-  line-height: 1.3;
-}
-.u-map-layout[data-view="list"] .u-property-thumbnail {
-  aspect-ratio: 6 / 5;
-}
-.u-map-layout[data-view="list"] .u-map-card p {
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.u-table-detail {
-  width: 40px;
-  min-height: 40px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.u-legend-item--excluded {
-  opacity: 0.5;
 }
 
 @media (max-width: 700px) {
@@ -305,6 +431,7 @@
     padding-bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
   }
 }
+
 @media (hover: none) and (pointer: coarse) {
   .u-gallery-modal-nav {
     display: none;
@@ -314,6 +441,7 @@
 .u-gallery-mobile {
   display: none;
 }
+
 @media (max-width: 700px) {
   .u-gallery-modal {
     overflow-y: auto;
@@ -340,8 +468,7 @@
     padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
     font-size: 13px;
   }
-  .u-gallery-modal-close,
-  .u-property-dismiss {
+  .u-gallery-modal-close {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -364,4 +491,5 @@
   .u-gallery-modal-nav:hover {
     background: var(--u-surface);
   }
+}
 }

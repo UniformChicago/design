@@ -1,0 +1,20 @@
+{
+  "id": "field",
+  "title": "Fields",
+  "purpose": "Collect a labeled value with help and error feedback.",
+  "maturity": "preview",
+  "source": "site/examples/forms.html",
+  "states": ["default", "required", "invalid", "disabled", "readonly"],
+  "requirements": [
+    "Associate a visible label with each control.",
+    "Link help and error text through aria-describedby.",
+    "Use aria-invalid=true only for an actual error."
+  ],
+  "customization": ["Label", "Help text", "Input type", "Validation message"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["field.css", "choice.css"]
+}

@@ -1,0 +1,68 @@
+/* Shell */
+.u-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  height: 64px; /* fixed, border included: sticky elements below it use top: 64px */
+  padding: 0 var(--u-space-5);
+  border-bottom: 1px solid var(--u-line);
+  background: color-mix(in srgb, var(--u-bg) 86%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.u-shell-header-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  margin-left: auto;
+}
+
+.u-shell-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  flex: none;
+  padding: 0;
+  font-size: 0;
+}
+
+.u-shell-header-actions .u-button {
+  margin: 0;
+}
+
+.u-shell-layout {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: var(--u-space-5);
+}
+
+@media (max-width: 800px) {
+  .u-shell-header {
+    padding-inline: var(--u-space-4);
+    gap: var(--u-space-2);
+  }
+  .u-shell-header-actions {
+    gap: var(--u-space-1);
+  }
+}
+
+.u-shell-main {
+  padding-block: var(--u-space-7);
+}
+
+@media (max-width: 800px) {
+  .u-shell-layout {
+    padding-inline: var(--u-space-4);
+  }
+  .u-shell-main {
+    padding-block: var(--u-space-6);
+  }
+}

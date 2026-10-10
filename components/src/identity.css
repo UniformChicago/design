@@ -1,0 +1,34 @@
+.u-identity {
+  display: flex;
+  gap: var(--u-space-3);
+  align-items: center;
+  min-width: 0;
+}
+
+.u-identity > div {
+  display: grid;
+  gap: var(--u-space-1);
+  min-width: 0;
+}
+
+.u-identity strong {
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.u-identity .u-hint {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.u-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 40px;
+  height: 40px;
+  line-height: 1;
+  border-radius: 50%;
+  background: var(--u-hover);
+  color: var(--u-fg);
+  font-weight: 600;
+}

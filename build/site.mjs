@@ -247,7 +247,7 @@ const initialPreview = `<!doctype html><html lang="en"><head><meta charset="utf-
   .slice(
     0,
     10,
-  )}"><link rel="stylesheet" href="../dist/widgets.css"><link rel="stylesheet" href="../dist/map.css"><link rel="stylesheet" href="../dist/context-menu.css"><link rel="stylesheet" href="preview.css?v=${createHash(
+  )}"><link rel="stylesheet" href="../dist/widgets.css"><link rel="stylesheet" href="../dist/map.css"><link rel="stylesheet" href="preview.css?v=${createHash(
   "sha256",
 )
   .update(readFileSync(join(ROOT, "gallery/preview.css")))
@@ -300,10 +300,12 @@ for (const p of ["gallery/index.html", "playground/index.html"]) {
 for (const page of routes.map((route) => route.file)) {
   const path = join(OUT, "workflows", page);
   let source = readFileSync(path, "utf8")
-    .replace('<script src="theme.js"></script>', '<script src="../theme.js"></script>')
+    // The theme script runs after every stylesheet: WebKit can keep stale inherited styles on <body>
+    // when a blocking script precedes the stylesheets.
+    .replace('<script src="theme.js"></script>', "")
     .replace(
       "</head>",
-      `<link rel="stylesheet" href="../shell.css" />${headExtras("../", "../playground/", false)}`,
+      `<link rel="stylesheet" href="../shell.css" /><script src="../theme.js"></script>${headExtras("../", "../playground/", false)}`,
     )
     .replace(
       '<div class="u-app">',
@@ -336,10 +338,10 @@ for (const page of routes.map((route) => route.file)) {
 {
   const path = join(OUT, "agent/index.html");
   const source = readFileSync(path, "utf8")
-    .replace('src="../workflows/theme.js"', 'src="../theme.js"')
+    .replace('<script src="../workflows/theme.js"></script>', "")
     .replace(
       "</head>",
-      `<link rel="stylesheet" href="../shell.css" />${headExtras("../", "../playground/", false)}`,
+      `<link rel="stylesheet" href="../shell.css" /><script src="../theme.js"></script>${headExtras("../", "../playground/", false)}`,
     )
     .replace(
       '<main class="u-workspace">',

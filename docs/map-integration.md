@@ -22,7 +22,7 @@ const connection = UniformMapList.connect(root, {
 // connection.destroy() runs before removing the root.
 ```
 
-Styles, in order: `design.css`, `vendor/maplibre/maplibre-gl.css`, `map.css`. Classic scripts: `maplibre.js`, `map-list.js`. Serve over HTTP(S); workers and module imports need a normal web origin. The package contains the pinned upstream runtime, worker, CSS, license and provenance hashes; no CDN script dependency is needed.
+Styles, in order: `design.css`, `maplibre-gl.css` (MapLibre styles in the lowest kit layer), `map.css`. Classic scripts: `maplibre.js`, `map-list.js`. Serve over HTTP(S); workers and module imports need a normal web origin. The package contains the pinned upstream runtime, worker, CSS, license and provenance hashes; no CDN script dependency is needed.
 
 Record locations use `[latitude, longitude]`, converted internally for MapLibre. IDs must match the `data-property` cards. Records without locations stay in the list. Replace the example cards and data together. Records are fixed for a mount; destroy/remount to replace the dataset. Use unique HTML IDs across instances. The optional state controls inside “Pattern reference” can be omitted.
 
@@ -49,7 +49,7 @@ Provider keys, usage limits, browser-origin restrictions, attribution and CSP or
 
 `renderer` accepts an adapter with `mount(root, options)` returning `select(id)`, `preview(id)`, `filter(ids)`, `reload()`, `resize()` and `destroy()`. The adapter calls `onState("loading"|"ready"|"error")`, `onPreview(id|null)` and `onSelect(id, keyboard, originatingElement)`.
 
-The earlier Leaflet boundary renderer remains available explicitly. Load `vendor/leaflet.js`, `vendor/leaflet.css` and `map.js`, then pass `renderer: UniformMap`, `leaflet: L`, records and an abortable `source({signal})` returning GeoJSON. This alternative does not use OpenFreeMap. Its local Chicago data fixture is retained for testing; it is no longer the default basemap.
+The earlier Leaflet boundary renderer remains available explicitly. Load `vendor/leaflet.js`, `leaflet.css` and `map.js`, then pass `renderer: UniformMap`, `leaflet: L`, records and an abortable `source({signal})` returning GeoJSON. This alternative does not use OpenFreeMap. Its local Chicago data fixture is retained for testing; it is no longer the default basemap.
 
 ## Interaction and failure behavior
 
@@ -75,7 +75,7 @@ Sources: [OpenFreeMap](https://openfreemap.org/), [provider integration guide](h
 
 The preview switches between the split map/list surface and a full-width gallery. Gallery settings offer automatic, two or three columns plus photo or compact cards. Mobile galleries use one column. These controls preserve filters, selection and the sample shortlist.
 
-Context actions are optional. Load `context-menu.css` after `design.css`, load `context-menu.js`, and call `UniformContextMenu.mount(root)`. Opt in only intended controls with `data-u-context-menu="menu-id"`; include a visible button with `data-u-context-open` for touch and keyboard users. Native menus remain available elsewhere and on unsupported hosts. Shift-right-click also preserves the native browser menu where the browser delivers that event.
+Context actions are optional. Load `widgets.css` after `design.css`, load `context-menu.js`, and call `UniformContextMenu.mount(root)`. Opt in only intended controls with `data-u-context-menu="menu-id"`; include a visible button with `data-u-context-open` for touch and keyboard users. Native menus remain available elsewhere and on unsupported hosts. Shift-right-click also preserves the native browser menu where the browser delivers that event.
 
 Menus use native auto popovers, viewport-clamped cursor placement, arrow/Home/End navigation and Escape dismissal. Their position lives in the linked stylesheet through CSSOM; no inline style attribute or style element is added. Menu items dispatch `uniform:context-action` with `{action, trigger}`. Consumers provide the action handlers. The property fixture implements detail navigation, shortlist toggling and price copying, with clipboard failure announcements. Dispose the function returned by `mount` before removing a root.
 

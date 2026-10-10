@@ -1,0 +1,8 @@
+{
+  "id": "utilities",
+  "title": "Utilities",
+  "purpose": "A deliberately small set of single-purpose classes.",
+  "layer": "utilities",
+  "module": "core",
+  "css": ["utilities.css"]
+}

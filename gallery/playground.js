@@ -16,7 +16,6 @@ $("customize-toggle").addEventListener("click", () => {
 const css = new URL("../dist/design.css", location.href).href;
 const widgetsCss = new URL("../dist/widgets.css", location.href).href;
 const mapCss = new URL("../dist/map.css", location.href).href;
-const contextCss = new URL("../dist/context-menu.css", location.href).href;
 const previewCss = new URL("preview.css", location.href).href;
 const escapeAttribute = (s) => s.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
 
@@ -36,7 +35,7 @@ frame.addEventListener("load", () => {
   previewReady = true;
   updatePreview();
 });
-const policy = `default-src 'none'; img-src 'self' ${new URL("../gallery/img/", location.href).href}; style-src ${css} ${previewCss} ${mapCss} ${contextCss} ${widgetsCss}; font-src ${new URL("../dist/fonts/", location.href).href}; base-uri 'none'; form-action 'none'`;
+const policy = `default-src 'none'; img-src 'self' ${new URL("../gallery/img/", location.href).href}; style-src ${css} ${previewCss} ${mapCss} ${widgetsCss}; font-src ${new URL("../dist/fonts/", location.href).href}; base-uri 'none'; form-action 'none'`;
 if (!frame.getAttribute("srcdoc"))
   frame.srcdoc = `<!doctype html><html lang="en" data-theme="${theme}"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${escapeAttribute(policy)}"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="${css}"><link rel="stylesheet" href="${widgetsCss}"><link rel="stylesheet" href="${previewCss}"><link rel="stylesheet" href="${mapCss}"><link rel="stylesheet" href="${contextCss}"><title>Pattern preview</title></head><body class="u-root"><main class="p-content" aria-label="Component preview"></main></body></html>`;
 

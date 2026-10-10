@@ -1,0 +1,20 @@
+{
+  "id": "progress",
+  "title": "Progress",
+  "purpose": "Show task completion without relying on color.",
+  "maturity": "preview",
+  "source": "catalog/examples/progress.html",
+  "states": ["incomplete", "complete", "reduced-motion"],
+  "requirements": [
+    "Use accessible progress values and text.",
+    "Respect reduced motion. For animated native progress, use optional UniformInteractions.setProgress(element, value); accessible values update immediately.",
+    "Progress is not license approval."
+  ],
+  "customization": ["Label", "Value", "Maximum"],
+  "dependencies": ["design.css"],
+  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "core",
+  "css": ["progress.css", "check.css"]
+}

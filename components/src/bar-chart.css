@@ -1,0 +1,46 @@
+.u-bar-chart {
+  display: flex;
+  align-items: flex-end;
+  height: 140px;
+  margin-top: var(--u-space-4);
+}
+
+.u-bar-chart-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  height: 100%;
+}
+
+.u-bar-chart-bar-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  border-bottom: 1px solid var(--u-line);
+}
+
+.u-bar {
+  width: 100%;
+  max-width: 40px;
+  background: var(--u-link);
+  border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
+  transition: background-color 0.2s;
+}
+
+.u-bar-chart-label {
+  margin-top: var(--u-space-2);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--u-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-bar:hover {
+    background: var(--u-accent);
+  }
+}

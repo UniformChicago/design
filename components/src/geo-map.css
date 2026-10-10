@@ -1,0 +1,81 @@
+/* Optional Leaflet integration; load after Leaflet and design.css. */
+.u-root .u-geo-map {
+  min-height: 0;
+  flex: 1;
+  width: 100%;
+  background: var(--u-hover);
+  font-family: var(--u-font-sans);
+  z-index: 0;
+}
+
+.u-geo-map .u-map-boundary {
+  fill: var(--u-line);
+  stroke: var(--u-muted);
+}
+
+.u-geo-map .leaflet-bar a {
+  background: var(--u-bg);
+  color: var(--u-fg);
+  border-color: var(--u-line);
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+}
+
+.u-geo-map .leaflet-control-attribution {
+  background: var(--u-bg);
+  color: var(--u-muted);
+  font-size: 10px;
+}
+
+.u-geo-map .leaflet-control-attribution a {
+  color: var(--u-link);
+}
+
+.u-map-zoom {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-md);
+  overflow: hidden;
+}
+
+.u-map-zoom button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: var(--u-bg);
+  color: var(--u-fg);
+  font: 24px var(--u-font-sans);
+  cursor: pointer;
+}
+
+.u-map-zoom button + button {
+  border-top: 1px solid var(--u-line);
+}
+
+.u-geo-map .maplibregl-ctrl-attrib {
+  background: var(--u-bg);
+  color: var(--u-muted);
+  font: 10px/1.5 var(--u-font-sans);
+}
+
+.u-geo-map .maplibregl-ctrl-attrib a {
+  color: var(--u-link);
+}
+
+.u-geo-map .u-map-price[aria-pressed="true"] {
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-geo-map .leaflet-bar a:hover {
+    background: var(--u-hover);
+  }
+  .u-map-zoom button:hover {
+    background: var(--u-hover);
+  }
+}

@@ -1,0 +1,109 @@
+/* Listing photos */
+.u-property-gallery {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  height: clamp(220px, 28vw, 320px);
+  gap: var(--u-space-3);
+  margin-top: 0;
+}
+
+.u-property-gallery figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--u-line);
+  border-radius: var(--u-radius-md);
+  background: var(--u-surface);
+}
+
+.u-property-gallery figure:first-of-type {
+  grid-row: span 2;
+}
+
+.u-property-gallery svg,
+.u-property-gallery img {
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.u-property-gallery figure {
+  min-width: 0;
+  min-height: 0;
+}
+
+.u-property-gallery figcaption {
+  position: absolute;
+  inset: auto auto var(--u-space-2) var(--u-space-2);
+  padding: var(--u-space-1) var(--u-space-2);
+  border-radius: var(--u-radius-sm);
+  background: var(--u-bg);
+  color: var(--u-muted);
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .u-property-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    height: auto;
+  }
+  .u-property-gallery figure {
+    aspect-ratio: 4 / 3;
+  }
+  .u-property-gallery figure:first-of-type {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 4 / 3;
+  }
+  .u-property-gallery {
+    border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
+    overflow: hidden;
+    margin-bottom: var(--u-space-4);
+  }
+  .u-property-gallery figure {
+    border-radius: 0;
+    border: none;
+    border-bottom: 1px solid var(--u-line);
+  }
+}
+
+.u-property-photos img {
+  cursor: zoom-in;
+}
+
+.u-property-photos {
+  display: contents;
+}
+
+@media (max-width: 700px) {
+  .u-property-gallery {
+    display: block;
+  }
+  .u-property-photos {
+    display: flex;
+    gap: var(--u-space-3);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    border-radius: var(--u-radius-md);
+  }
+  .u-property-photos::-webkit-scrollbar {
+    display: none;
+  }
+  .u-property-photos figure {
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+  .u-property-photos figcaption {
+    left: auto;
+    right: var(--u-space-2);
+  }
+}

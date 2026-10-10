@@ -1,0 +1,24 @@
+{
+  "id": "multi-step-intake",
+  "title": "Multi-step intake",
+  "purpose": "Validate before advancing; retain values on Back; focus each new step heading; announce save failure.",
+  "maturity": "preview",
+  "source": "patterns/multi-step-intake.html",
+  "components": ["field", "select", "button", "progress", "panel"],
+  "states": ["initial", "invalid", "draft-saved", "review"],
+  "requirements": [
+    "Validate before advancing; retain values on Back; focus each new step heading; announce save failure.",
+    "Replace fixture copy and persistence with application-owned data and policy.",
+    "Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.",
+    "Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects."
+  ],
+  "customization": ["Content", "Data bindings", "Composition using documented components"],
+  "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": [
+    "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
+  ],
+  "verification": ["npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "app",
+  "css": ["step-list.css", "form.css"]
+}

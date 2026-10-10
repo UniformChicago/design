@@ -1,0 +1,23 @@
+{
+  "id": "searchable-collection",
+  "title": "Searchable collection",
+  "purpose": "Combine search and status filters; announce result count; Clear restores all records and focuses search.",
+  "maturity": "preview",
+  "source": "patterns/searchable-collection.html",
+  "components": ["table", "field", "select", "empty", "identity", "activity", "property", "facts"],
+  "states": ["populated", "filtered", "filtered-empty"],
+  "requirements": [
+    "Combine search and status filters; announce result count; Clear restores all records and focuses search.",
+    "Replace fixture copy and persistence with application-owned data and policy.",
+    "Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM."
+  ],
+  "customization": ["Content", "Data bindings", "Composition using documented components"],
+  "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": [
+    "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
+  ],
+  "verification": ["npm run test:a11y"],
+  "introduced": "0.1.12-local",
+  "module": "app",
+  "css": ["toolbar.css"]
+}

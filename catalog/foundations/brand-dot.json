@@ -1,0 +1,8 @@
+{
+  "id": "brand-dot",
+  "title": "Brand dot",
+  "purpose": "The brand dot: a drawn circle, never a typed period.",
+  "layer": "blocks",
+  "module": "core",
+  "css": ["dot.css"]
+}

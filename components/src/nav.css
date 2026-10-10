@@ -1,0 +1,41 @@
+/* Navigation rail */
+.u-nav {
+  font-size: 14px;
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-nav :is(a, button) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 0;
+  border-left: 2px solid var(--u-line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--u-muted);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.u-nav :is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
+  border-left-color: var(--u-accent);
+  background: var(--u-hover);
+  color: var(--u-fg);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-nav :is(a, button):hover {
+    background: var(--u-hover);
+    color: var(--u-fg);
+  }
+}

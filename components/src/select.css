@@ -1,0 +1,64 @@
+/* Select with a CSS caret (no data: URIs, so it works under strict CSPs). */
+.u-select {
+  position: relative;
+  display: block;
+}
+
+.u-field .u-select {
+  margin-top: var(--u-space-2);
+}
+
+.u-select select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline: var(--u-space-3) var(--u-space-7);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.u-field .u-select select {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding-block: 0;
+  margin-top: 0;
+}
+
+.u-select::after {
+  content: "";
+  position: absolute;
+  right: var(--u-space-4);
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  border-right: 1.5px solid var(--u-muted);
+  border-bottom: 1.5px solid var(--u-muted);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+@supports (appearance: base-select) {
+  .u-field .u-select select,
+  .u-field .u-select select::picker(select) {
+    appearance: base-select;
+  }
+  .u-field .u-select select::picker-icon {
+    display: none;
+  }
+  .u-field .u-select select::picker(select) {
+    color: var(--u-fg);
+    background: var(--u-bg);
+    border: 1px solid var(--u-line);
+    border-radius: var(--u-radius-md);
+    padding: var(--u-space-1);
+    font: 400 14px/1.5 var(--u-font-sans);
+  }
+  .u-field .u-select select option {
+    padding: var(--u-space-3);
+    border-radius: var(--u-radius-sm);
+  }
+  .u-field .u-select select option:is(:hover, :focus, :checked) {
+    background: var(--u-hover);
+    color: var(--u-fg);
+  }
+}

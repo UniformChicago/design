@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
 import { contoursSvg } from "../atmosphere/waves.js";
 
-import { buildCatalog, catalogMarkdown } from "./catalog.mjs";
+import { buildCatalog, catalogMarkdown, loadCatalog, cssSources, LAYERS, MODULES } from "./catalog.mjs";
 import { renderPatterns } from "./patterns.mjs";
 import { workflowStarters, livePreview } from "./starters.mjs";
 
@@ -50,19 +50,45 @@ const faces = [
       `@font-face {\n  font-family: "${family}";\n  font-weight: ${weight};\n  font-style: ${style};\n  font-display: swap;\n  src: url(fonts/${file}.woff2) format("woff2");\n}`,
   )
   .join("\n");
-const tokensCss = `${HEADER}:root {\n${vars.join("\n")}\n}\n${faces}\n`;
+const ORDER = `@layer ${LAYERS.map((layer) => `u.${layer}`).join(", ")};\n`;
+const layer = (name, css) => (css.trim() ? `@layer u.${name} {\n${css.trim()}\n}\n` : "");
+const varsBlock = `:root {\n${vars.join("\n")}\n}\n`;
 // vars.css: variables only, for projects that self-host fonts their own way.
-put("vars.css", `${HEADER}:root {\n${vars.join("\n")}\n}\n`);
+put("vars.css", HEADER + ORDER + layer("tokens", varsBlock));
+const tokensCss = HEADER + ORDER + layer("tokens", varsBlock) + faces + "\n";
 put("tokens.css", tokensCss);
-// Keep explanatory comments in source; omit them from the shipped stylesheet.
-put(
-  "design.css",
-  tokensCss +
-    "\n" +
-    readFileSync(join(ROOT, "components/components.css"), "utf8")
-      .replace(/\/\*[\s\S]*?\*\//g, "")
-      .replace(/[ \t]+$/gm, ""),
-);
+
+// Modules: each catalog entry owns its components/src files and sets their module and layer.
+// Within a module, files are ordered by layer, then by name, so no component depends on file order.
+const catalogSource = loadCatalog(ROOT);
+const sources = cssSources(ROOT, catalogSource);
+// Keep explanatory comments in source; omit them from the shipped stylesheets.
+const strip = (css) =>
+  css
+    .replace(/\/\*[\s\S]*?\*\//g, "")
+    .replace(/[ \t]+$/gm, "")
+    .replace(/\n{3,}/g, "\n\n");
+const moduleCss = (module) =>
+  LAYERS.map((name) =>
+    layer(
+      name,
+      sources
+        .filter((src) => src.module === module && src.layer === name)
+        .map((src) => strip(readFileSync(join(ROOT, "components/src", src.file), "utf8")).trim())
+        .join("\n"),
+    ),
+  ).join("");
+const modules = Object.fromEntries(MODULES.map((module) => [module, moduleCss(module)]));
+put("core.css", tokensCss + modules.core);
+put("app.css", HEADER + ORDER + modules.app);
+put("site.css", HEADER + ORDER + modules.site);
+put("widgets.css", HEADER + ORDER + modules.widgets);
+put("map.css", HEADER + ORDER + modules.map);
+// design.css: core, app and site in one file, the default for pages.
+put("design.css", tokensCss + modules.core + modules.app + modules.site);
+// Third-party renderer styles go in the lowest layer, so kit rules override them without specificity tricks.
+put("maplibre-gl.css", `${HEADER}${ORDER}@import url("vendor/maplibre/maplibre-gl.css") layer(u.reset);\n`);
+put("leaflet.css", `${HEADER}${ORDER}@import url("vendor/leaflet.css") layer(u.reset);\n`);
 
 // tokens.js/.d.ts and tokens.py for code that can't read CSS (canvas, PDF builder)
 const plain = { color, font: val("font"), radius: val("radius"), space: val("space"), dot: val("dot") };
@@ -124,20 +150,11 @@ put(
 );
 
 // Contracts and optional interactions are shipped with the same pinned package.
-const css = readFileSync(join(ROOT, "components/components.css"), "utf8");
-const catalog = buildCatalog(
-  ROOT,
-  tokensCss +
-    css +
-    readFileSync(join(ROOT, "components/widgets.css"), "utf8") +
-    readFileSync(join(ROOT, "components/map.css"), "utf8") +
-    readFileSync(join(ROOT, "components/context-menu.css"), "utf8"),
-  plain,
-);
+const allCss = tokensCss + MODULES.map((module) => modules[module]).join("");
+const catalog = buildCatalog(ROOT, catalogSource, allCss, plain);
 put("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
 put("catalog.js", "globalThis.UniformDesignCatalog = " + JSON.stringify(catalog) + ";\n");
 put("AGENTS.md", catalogMarkdown(catalog));
-put("context-menu.css", readFileSync(join(ROOT, "components/context-menu.css")));
 put("context-menu.js", readFileSync(join(ROOT, "interactions/context-menu.js")));
 put("interactions.js", readFileSync(join(ROOT, "interactions/interactions.js")));
 put("map-list.js", readFileSync(join(ROOT, "interactions/map-list.js")));
@@ -159,8 +176,6 @@ for (const name of [
   "outdoor_space.jpg",
 ])
   put(`gallery/img/${name}`, readFileSync(join(ROOT, "gallery/img", name)));
-put("widgets.css", readFileSync(join(ROOT, "components/widgets.css")));
-put("map.css", readFileSync(join(ROOT, "components/map.css")));
 put("vendor/leaflet.js", readFileSync(join(ROOT, "node_modules/leaflet/dist/leaflet.js")));
 put("vendor/leaflet.css", readFileSync(join(ROOT, "node_modules/leaflet/dist/leaflet.css")));
 put("vendor/LEAFLET-LICENSE", readFileSync(join(ROOT, "node_modules/leaflet/LICENSE")));

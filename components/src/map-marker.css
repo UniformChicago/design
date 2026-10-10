@@ -1,0 +1,43 @@
+.u-map-price {
+  display: block;
+  box-sizing: border-box;
+  width: 108px;
+  height: 44px;
+  border: 2px solid var(--u-link);
+  border-radius: 22px;
+  background: var(--u-bg);
+  color: var(--u-fg);
+  font: 600 13px var(--u-font-sans);
+  cursor: pointer;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--u-night) 15%, transparent);
+}
+
+.u-map-price[aria-pressed="true"] {
+  background: var(--u-fg);
+  color: var(--u-bg);
+  border-color: var(--u-fg);
+}
+
+.u-map-price:focus-visible {
+  outline: 3px solid var(--u-link);
+  outline-offset: 3px;
+}
+
+.u-map-price[data-preview="true"] {
+  outline: 2px solid var(--u-link);
+  outline-offset: 2px;
+}
+
+.u-map-cluster {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  outline: 5px solid color-mix(in srgb, var(--u-link) 18%, transparent);
+  font-size: 16px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .u-map-price[data-preview="true"] {
+    outline: none;
+  }
+}

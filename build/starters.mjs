@@ -24,11 +24,11 @@ export function livePreview(route) {
   const head = route.html
     .match(/<head>([\s\S]*?)<\/head>/)[1]
     .replaceAll("../dist/", "../../dist/")
-    .replace('src="theme.js"', 'src="../../workflows/theme.js"')
+    .replace('<script src="theme.js"></script>', "")
     .replace('src="workflow.js"', 'src="../../workflows/workflow.js"');
   const scripts = route.script
     ? `${route.id === "map-list" ? '<script src="../../dist/map-list.js"></script><script src="../../dist/maplibre.js"></script>' : ""}<script type="module" src="../../workflows/${route.script}"></script>`
     : "";
   const body = route.body.replaceAll("../gallery/img/", "../../gallery/img/");
-  return `<!doctype html><html lang="en"><head>${head}<link rel="stylesheet" href="../../gallery/preview.css" /></head><body class="u-root p-live"><div class="u-app"><main class="u-workspace" aria-label="Live preview">${body}</main></div>${scripts}</body></html>`;
+  return `<!doctype html><html lang="en"><head>${head}<link rel="stylesheet" href="../../gallery/preview.css" /><script src="../../workflows/theme.js"></script></head><body class="u-root p-live"><div class="u-app"><main class="u-workspace" aria-label="Live preview">${body}</main></div>${scripts}</body></html>`;
 }

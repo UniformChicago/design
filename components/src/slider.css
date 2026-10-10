@@ -1,0 +1,64 @@
+/* Optional calculator, range and photo viewer components. Load after design.css. */
+/* Slider Component */
+.u-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  outline: none;
+  cursor: pointer;
+  margin-block: var(--u-space-3);
+}
+
+.u-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--u-link) var(--progress, 50%),
+    color-mix(in srgb, var(--u-fg) 20%, transparent) var(--progress, 50%)
+  );
+  border-radius: 999px;
+}
+
+.u-slider::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--u-link) var(--progress, 50%),
+    color-mix(in srgb, var(--u-fg) 20%, transparent) var(--progress, 50%)
+  );
+  border-radius: 999px;
+}
+
+.u-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--u-link);
+  border: 2px solid var(--u-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-top: -9px;
+  transition: transform 0.1s;
+}
+
+.u-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--u-link);
+  border: 2px solid var(--u-bg);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  transition: transform 0.1s;
+}
+
+.u-slider:active::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.u-slider:active::-moz-range-thumb {
+  transform: scale(1.1);
+}
