@@ -7,7 +7,6 @@
   appearance: none;
   width: 100%;
   background: transparent;
-  outline: none;
   cursor: pointer;
   margin-block: var(--u-space-3);
 }

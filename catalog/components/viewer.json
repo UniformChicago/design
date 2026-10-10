@@ -6,11 +6,14 @@
   "states": ["closed", "open"],
   "requirements": [
     "Use a native dialog opened with data-u-dialog-open.",
-    "Keep a visible close control and a caption for each photo."
+    "Keep a visible close control and a caption for each photo.",
+    "On phones the viewer is a sheet on CSS scroll snap with a visible grab handle and close control: the browser's own scroll physics drag, reverse and spring it back, and the script only opens, closes and places it. Photos keep the system long-press save and share menu."
   ],
   "customization": ["Photos", "Captions"],
   "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
-  "limitations": ["Swipe to dismiss plays an animation on release."],
+  "limitations": [
+    "Dismissing past the snap threshold closes the dialog with a short exit animation; real-device feel (momentum, rubber-banding) is verified by hand."
+  ],
   "maturity": "preview",
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",

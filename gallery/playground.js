@@ -99,7 +99,7 @@ function syncMobileOverlay() {
       Boolean(
         doc?.querySelector(".u-viewer[open], .u-map__selection [data-u-selection-facts]:not([hidden])"),
       );
-    locked ||= !target.hidden && Boolean(doc?.querySelector("dialog[open], [popover]:popover-open"));
+    locked ||= !target.hidden && Boolean(doc?.querySelector("dialog:modal"));
     if (expanded && !target.classList.contains("g-preview-fullscreen")) {
       overlayPositions.set(target, {
         height: target.height,

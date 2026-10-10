@@ -360,90 +360,98 @@
       ></div>
     </div>
   </div>
-  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
-    <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
-    <p class="u-hint" data-u-selection-empty>
-      Select a property to explore its photos, features and review notes.
-    </p>
-    <div data-u-selection-facts hidden>
-      <div class="u-gallery" aria-label="Sample property photo placeholders">
-        <button
-          type="button"
-          class="u-button u-button--quiet u-button--icon u-map__dismiss"
-          data-u-map-dismiss
-          aria-label="Clear selection"
-          title="Clear selection"
-          hidden
+  <section
+    class="u-map__selection"
+    id="map-selection"
+    tabindex="-1"
+    aria-label="Selected property details"
+    data-u-scroll-lock
+  >
+    <div class="u-map__sheet">
+      <button
+        type="button"
+        class="u-button u-button--quiet u-button--icon u-map__dismiss"
+        data-u-map-dismiss
+        aria-label="Clear selection"
+        title="Clear selection"
+        hidden
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            aria-hidden="true"
+          <path d="M6 6L18 18M18 6L6 18" />
+        </svg>
+      </button>
+      <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
+      <p class="u-hint" data-u-selection-empty>
+        Select a property to explore its photos, features and review notes.
+      </p>
+      <div data-u-selection-facts hidden>
+        <div class="u-gallery" aria-label="Sample property photo placeholders">
+          <div
+            class="u-gallery__photos"
+            tabindex="0"
+            role="group"
+            aria-label="Property photos. Swipe or use arrow keys to browse three images."
           >
-            <path d="M6 6L18 18M18 6L6 18" />
-          </svg>
-        </button>
-        <div
-          class="u-gallery__photos"
-          tabindex="0"
-          role="group"
-          aria-label="Property photos. Swipe or use arrow keys to browse three images."
-        >
-          <figure>
-            <img data-u-selection-photo src="../../gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-            <figcaption>Exterior · 1 of 3</figcaption>
-          </figure>
-          <figure>
-            <img src="../../gallery/img/modern_interior.jpg" alt="" loading="lazy" />
-            <figcaption>Living space · 2 of 3</figcaption>
-          </figure>
-          <figure>
-            <img src="../../gallery/img/outdoor_space.jpg" alt="" loading="lazy" />
-            <figcaption>Outdoor space · 3 of 3</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="u-property">
-        <div>
-          <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
-          <span class="u-tag" data-u-selection-kind></span>
-          <p class="u-property__price" data-u-selection-price></p>
-          <dl class="u-property__facts">
-            <div>
-              <dt>Layout</dt>
-              <dd data-u-selection-layout></dd>
-            </div>
-            <div>
-              <dt>Interior</dt>
-              <dd data-u-selection-area></dd>
-            </div>
-            <div>
-              <dt>Location</dt>
-              <dd data-u-selection-location></dd>
-            </div>
-          </dl>
-        </div>
-        <div class="u-property__overview">
-          <h3 class="u-section-heading">Property snapshot</h3>
-          <p data-u-selection-description></p>
-          <div class="u-callout" data-u-selection-location-notice hidden>
-            <strong>Address not provided</strong>
-            <p class="u-hint">
-              Request a confirmed location before planning a visit. Photos and property details are still
-              available.
-            </p>
+            <figure>
+              <img data-u-selection-photo src="../../gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+              <figcaption>Exterior · 1 of 3</figcaption>
+            </figure>
+            <figure>
+              <img src="../../gallery/img/modern_interior.jpg" alt="" loading="lazy" />
+              <figcaption>Living space · 2 of 3</figcaption>
+            </figure>
+            <figure>
+              <img src="../../gallery/img/outdoor_space.jpg" alt="" loading="lazy" />
+              <figcaption>Outdoor space · 3 of 3</figcaption>
+            </figure>
           </div>
-          <h3 class="u-section-heading">Before a tour</h3>
-          <p class="u-hint" data-u-selection-review></p>
-          <div class="u-actions">
-            <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
-              Save property
-            </button>
-            <span class="u-hint">Sample shortlist · this page only.</span>
+        </div>
+        <div class="u-property">
+          <div>
+            <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+            <span class="u-tag" data-u-selection-kind></span>
+            <p class="u-property__price" data-u-selection-price></p>
+            <dl class="u-property__facts">
+              <div>
+                <dt>Layout</dt>
+                <dd data-u-selection-layout></dd>
+              </div>
+              <div>
+                <dt>Interior</dt>
+                <dd data-u-selection-area></dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd data-u-selection-location></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="u-property__overview">
+            <h3 class="u-section-heading">Property snapshot</h3>
+            <p data-u-selection-description></p>
+            <div class="u-callout" data-u-selection-location-notice hidden>
+              <strong>Address not provided</strong>
+              <p class="u-hint">
+                Request a confirmed location before planning a visit. Photos and property details are still
+                available.
+              </p>
+            </div>
+            <h3 class="u-section-heading">Before a tour</h3>
+            <p class="u-hint" data-u-selection-review></p>
+            <div class="u-actions">
+              <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
+                Save property
+              </button>
+              <span class="u-hint">Sample shortlist · this page only.</span>
+            </div>
           </div>
         </div>
       </div>

@@ -35,7 +35,7 @@
   outline-offset: -3px;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .u-map-card:hover {
     background: var(--u-hover);
   }
@@ -45,4 +45,35 @@
   position: absolute;
   top: var(--u-space-3);
   right: var(--u-space-3);
+}
+
+/* Pressed: the whole card responds while its select control is held down, on touch as on mouse. */
+.u-map-card {
+  transition: transform 90ms ease-out;
+}
+
+.u-map-card:has(.u-map-card__select:active) {
+  background: var(--u-hover);
+  transform: scale(0.99);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-map-card {
+    transition: none;
+  }
+}
+
+/* A short result shown beside the control the user used. The status line announces it. */
+.u-map-card__note {
+  position: absolute;
+  top: var(--u-space-3);
+  right: calc(44px + var(--u-space-3) * 2);
+  z-index: 2;
+  max-width: calc(100% - 44px - var(--u-space-3) * 3);
+  padding: var(--u-space-1) var(--u-space-3);
+  border-radius: var(--u-radius-md);
+  background: var(--u-fg);
+  color: var(--u-bg);
+  font: 600 13px/1.5 var(--u-font-sans);
+  pointer-events: none;
 }

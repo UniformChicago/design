@@ -24,22 +24,92 @@ export async function allowClipboard(context, browserName) {
 // Safari moves focus to links only with Option+Tab (its default "Press Tab to highlight" setting is off).
 export const tabKey = (browserName) => (browserName === "webkit" ? "Alt+Tab" : "Tab");
 
-// A vertical swipe as the kit's handlers see it: touchstart then touchend, read through touches and
-// changedTouches. WebKit has no Touch constructor, so plain events carry the touch lists on every engine.
-// Self-contained so it can be passed straight to locator.evaluate(). This stands in for the gesture; real
-// finger tracking is verified on devices.
-export function swipeElement(element, { x = 100, from = 50, to = 200 } = {}) {
-  element.scrollTop = 0;
-  const point = (y) => ({ identifier: 1, target: element, clientX: x, clientY: y });
-  const fire = (type, touches, changedTouches) => {
-    const event = new Event(type, { bubbles: true, cancelable: true });
-    Object.defineProperties(event, {
-      touches: { value: touches },
-      changedTouches: { value: changedTouches },
-    });
-    element.dispatchEvent(event);
+// A real finger in Chromium: CDP touch events that the browser turns into native scrolling, so scroll
+// physics (drag, reversal, snap, momentum) run exactly as they do for a user. Only Chromium projects can
+// drive it; WebKit and Firefox have no equivalent, so those engines keep portable checks and the feel itself
+// is verified on a device.
+export async function finger(page) {
+  const session = await page.context().newCDPSession(page);
+  const send = (type, touchPoints) => session.send("Input.dispatchTouchEvent", { type, touchPoints });
+  const frame = () => page.waitForTimeout(16);
+  let at = null;
+  return {
+    async down(x, y) {
+      at = { x, y };
+      await send("touchStart", [at]);
+      await frame();
+    },
+    // Move to (x, y) in equal steps over successive display frames.
+    async moveTo(x, y, steps = 8) {
+      const from = at;
+      for (let step = 1; step <= steps; step++) {
+        at = { x: from.x + ((x - from.x) * step) / steps, y: from.y + ((y - from.y) * step) / steps };
+        await send("touchMove", [at]);
+        await frame();
+      }
+    },
+    async up() {
+      await send("touchEnd", []);
+      await session.detach();
+    },
   };
-  fire("touchstart", [point(from)], [point(from)]);
-  fire("touchend", [], [point(to)]);
-  return { animating: element.dataset.uState === "dismissing", open: element.open ?? null };
+}
+
+// The scroll position a sheet reaches when a finger drags it past the threshold and the browser snaps it
+// to its dismissed position. Self-contained so it can be passed to locator.evaluate(). The drag itself is
+// driven by a real finger in the Chromium tests; this is the portable stand-in for the other engines.
+export function scrollToDismissed(element) {
+  element.scrollTo({ top: 0, behavior: "instant" });
+}
+
+// Whether a `:hover` rule anywhere in the page's stylesheets applies outside a hover media query. Self-
+// contained so it can be passed to page.evaluate(). Returns the offending selectors.
+export function stickyHoverRules() {
+  const found = [];
+  const visit = (rules, hoverOnly) => {
+    for (const rule of rules) {
+      if (rule.cssRules && !rule.selectorText) {
+        const guarded = hoverOnly || (rule.media && /hover:\s*hover/.test(rule.media.mediaText));
+        visit(rule.cssRules, guarded);
+      } else if (rule.selectorText && !hoverOnly && /:hover/.test(rule.selectorText)) {
+        found.push(rule.selectorText);
+      }
+      if (rule.cssRules && rule.selectorText) visit(rule.cssRules, hoverOnly);
+    }
+  };
+  for (const sheet of document.styleSheets) {
+    try {
+      visit(sheet.cssRules, false);
+    } catch {
+      /* cross-origin sheets cannot be read */
+    }
+  }
+  return found;
+}
+
+// Every `:active` rule in the page's stylesheets, and which of them sit behind a hover query (none may:
+// a touch screen reports no hover). Self-contained so it can be passed to page.evaluate().
+export function pressedRules() {
+  const selectors = [];
+  const behindHover = [];
+  const visit = (rules, hoverOnly) => {
+    for (const rule of rules) {
+      if (rule.selectorText) {
+        if (/:active/.test(rule.selectorText)) {
+          selectors.push(rule.selectorText);
+          if (hoverOnly) behindHover.push(rule.selectorText);
+        }
+      }
+      if (rule.cssRules)
+        visit(rule.cssRules, hoverOnly || Boolean(rule.media && /hover/.test(rule.media.mediaText)));
+    }
+  };
+  for (const sheet of document.styleSheets) {
+    try {
+      visit(sheet.cssRules, false);
+    } catch {
+      /* cross-origin sheets cannot be read */
+    }
+  }
+  return { selectors, behindHover };
 }

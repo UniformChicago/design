@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { SITE, swipeElement } from "./support/browser.mjs";
-const swipeDown = (locator) => locator.evaluate(swipeElement, { x: 160, from: 80, to: 220 });
+import { SITE, scrollToDismissed } from "./support/browser.mjs";
+const dismissBySnap = (locator) => locator.evaluate(scrollToDismissed);
 test.describe("phone overlays", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
   test.use({ hasTouch: true });
@@ -31,15 +31,17 @@ test.describe("phone overlays", () => {
     const images = modal.locator(".u-viewer__stack img");
     await expect(images).toHaveCount(3);
     await expect(live.locator("#gallery-image")).toBeHidden();
-    expect((await images.first().boundingBox()).y).toBeLessThan(2);
+    // The first photo sits right under the grab handle at the top of the sheet.
+    expect((await images.first().boundingBox()).y).toBeLessThan(32);
     await expect(images.first()).toHaveCSS("user-select", "none");
     await expect(images.first()).toHaveAttribute("draggable", "false");
     await images.last().scrollIntoViewIfNeeded();
     await expect(images.last()).toBeInViewport();
-    await expect(modal.locator(".u-viewer__close")).toHaveCSS("clip-path", "inset(50%)");
+    await expect(modal.locator(".u-viewer__close")).toBeVisible();
+    await expect(modal.locator(".u-viewer__close")).toHaveCSS("clip-path", "none");
     await page.screenshot({ path: test.info().outputPath("mobile-gallery.png") });
-    expect(await swipeDown(modal)).toEqual({ animating: true, open: true });
-    await page.waitForTimeout(80);
+    // Settling on the dismissed snap position closes the viewer; the sheet sits below the top meanwhile.
+    await dismissBySnap(modal);
     expect((await modal.locator(".u-viewer__content").boundingBox()).y).toBeGreaterThan(5);
     expect((await modal.boundingBox()).y).toBe(0);
     await expect(modal).toBeHidden();
@@ -59,7 +61,7 @@ test.describe("phone overlays", () => {
           record();
         }),
     );
-    expect(await swipeDown(details)).toEqual({ animating: true, open: null });
+    await dismissBySnap(details);
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     const frames = await closingFrames;
     expect(frames.some((frame) => frame.closed)).toBe(true);
@@ -67,7 +69,8 @@ test.describe("phone overlays", () => {
     await expect(page.locator("body")).not.toHaveClass(/g-preview-open/);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await live.locator('[data-u-select="courtyard"]').click();
-    expect(await swipeDown(live.locator(".u-map__selection"))).toEqual({ animating: false, open: null });
+    await expect(frame).toHaveClass(/g-preview-fullscreen/);
+    await dismissBySnap(live.locator(".u-map__selection"));
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
       await page.goto("/gallery/index.html");

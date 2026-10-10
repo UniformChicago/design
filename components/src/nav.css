@@ -33,9 +33,14 @@
   font-weight: 600;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .u-nav :is(a, button):hover {
     background: var(--u-hover);
     color: var(--u-fg);
   }
+}
+
+.u-nav :is(a, button):active {
+  background: var(--u-hover);
+  color: var(--u-fg);
 }

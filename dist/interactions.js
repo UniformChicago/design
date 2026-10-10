@@ -38,13 +38,24 @@
       target.addEventListener(event, fn);
       cleanups.push(() => target.removeEventListener(event, fn));
     };
-    const doc = scope.ownerDocument || scope;
-    if (doc.documentElement) {
-      listen(doc, "pointerdown", (event) => {
-        doc.documentElement.toggleAttribute("data-u-touch", event.pointerType === "touch");
-      });
-      listen(doc, "keydown", () => doc.documentElement.removeAttribute("data-u-touch"));
-      cleanups.push(() => doc.documentElement.removeAttribute("data-u-touch"));
+    for (const bar of scope.querySelectorAll('.u-progress[role="progressbar"]')) {
+      const update = () => {
+        const min = Number(bar.getAttribute("aria-valuemin")) || 0;
+        const max = Number(bar.getAttribute("aria-valuemax") || 100);
+        const value = Number(bar.getAttribute("aria-valuenow"));
+        const share =
+          max > min && Number.isFinite(value) ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0;
+        bar.style.setProperty("--u-progress", String(share));
+      };
+      update();
+      if (root.MutationObserver) {
+        const observer = new root.MutationObserver(update);
+        observer.observe(bar, {
+          attributes: true,
+          attributeFilter: ["aria-valuenow", "aria-valuemin", "aria-valuemax"],
+        });
+        cleanups.push(() => observer.disconnect());
+      }
     }
     for (const slider of scope.querySelectorAll('input.u-slider[type="range"]')) {
       const update = () => {
@@ -58,37 +69,52 @@
       listen(slider, "input", update);
       listen(slider, "change", update);
     }
+    // On phones a photo viewer is a sheet on CSS scroll snap: the browser's own scroll physics drag it,
+    // coast it and spring it back. The script only places it when it opens and closes it once it has
+    // settled on the dismissed snap position.
+    for (const dialog of scope.querySelectorAll("dialog.u-viewer")) {
+      const panel = dialog.querySelector(".u-viewer__content");
+      if (!panel || !root.MutationObserver) continue;
+      let armed = false;
+      let timer;
+      const place = () => {
+        if (!dialog.open || !root.matchMedia("(max-width: 700px)").matches) return;
+        dialog.scrollTop = panel.offsetTop;
+        armed = true;
+      };
+      const settle = () => {
+        if (!armed || !dialog.open || dialog.scrollTop > 1) return;
+        armed = false;
+        if (root.matchMedia("(prefers-reduced-motion: reduce)").matches) return dialog.close();
+        const finish = () => {
+          clearTimeout(fallback);
+          dialog.removeEventListener("animationend", finish);
+          dialog.close();
+          delete dialog.dataset.uState;
+        };
+        dialog.addEventListener("animationend", finish);
+        const fallback = setTimeout(finish, 400);
+        dialog.dataset.uState = "dismissing";
+      };
+      const observer = new root.MutationObserver(place);
+      observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
+      listen(dialog, "scroll", () => {
+        clearTimeout(timer);
+        if (armed) timer = setTimeout(settle, 120);
+      });
+      listen(dialog, "close", () => {
+        armed = false;
+        clearTimeout(timer);
+      });
+      cleanups.push(() => {
+        observer.disconnect();
+        clearTimeout(timer);
+      });
+    }
     for (const trigger of scope.querySelectorAll("[data-u-dialog-open]")) {
       const dialog = scope.querySelector(`#${CSS.escape(trigger.dataset.uDialogOpen)}`);
       if (!dialog || typeof dialog.showModal !== "function") continue;
       trigger.hidden = false;
-      if (dialog.classList.contains("u-viewer")) {
-        let start;
-        listen(dialog, "touchstart", (event) => {
-          start = dialog.scrollTop <= 1 && event.touches.length === 1 ? event.touches[0] : null;
-        });
-        listen(dialog, "touchcancel", () => {
-          start = null;
-        });
-        listen(dialog, "touchend", (event) => {
-          const end = event.changedTouches[0];
-          const swipe = start;
-          start = null;
-          if (!swipe || !end || !root.matchMedia("(max-width: 700px)").matches) return;
-          if (end.clientY - swipe.clientY <= 80 || Math.abs(end.clientX - swipe.clientX) >= 50) return;
-          if (root.matchMedia("(prefers-reduced-motion: reduce)").matches) return dialog.close();
-          if (dialog.dataset.uState === "dismissing") return;
-          const finish = () => {
-            clearTimeout(timer);
-            dialog.removeEventListener("animationend", finish);
-            dialog.close();
-            delete dialog.dataset.uState;
-          };
-          dialog.addEventListener("animationend", finish);
-          const timer = setTimeout(finish, 400);
-          dialog.dataset.uState = "dismissing";
-        });
-      }
       listen(trigger, "click", () => {
         dialog.returnValue = "";
         dialog.showModal();

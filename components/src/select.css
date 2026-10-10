@@ -57,8 +57,14 @@
     padding: var(--u-space-3);
     border-radius: var(--u-radius-sm);
   }
-  .u-field .u-select select option:is(:hover, :focus, :checked) {
+  .u-field .u-select select option:is(:focus, :active, :checked) {
     background: var(--u-hover);
     color: var(--u-fg);
+  }
+  @media (any-hover: hover) {
+    .u-field .u-select select option:hover {
+      background: var(--u-hover);
+      color: var(--u-fg);
+    }
   }
 }

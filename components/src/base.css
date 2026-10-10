@@ -72,20 +72,18 @@
   }
 }
 
-/* Modal dialogs lock the page behind them; popovers (menus, tooltips) never do. */
-html:has(dialog:modal) {
+/* Scroll lock is opt-in and only for modal surfaces. The kit's own dialogs (.u-dialog, .u-viewer) and any
+   modal dialog marked data-u-scroll-lock lock the page while open; popovers, menus and tooltips never do.
+   A page that holds such a dialog reserves its scrollbar gutter, so locking cannot shift the layout. */
+html:has(dialog.u-dialog, dialog.u-viewer, dialog[data-u-scroll-lock]) {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock]:modal) {
   overflow: hidden;
 }
 
-.u-root :focus:not(:focus-visible) {
-  outline: none;
-}
-
-html[data-u-touch] .u-root :focus-visible {
-  outline: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .u-root a:hover {
     color: var(--u-fg);
   }

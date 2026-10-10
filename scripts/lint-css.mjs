@@ -5,6 +5,9 @@
 //                  working fallback outside it.
 //   Animation      Transitions animate only transform and opacity, or color/background-color for at most
 //                  200ms; keyframes change only transform and opacity. Layout properties never animate.
+//   Focus          A rule may remove an outline (outline: none or 0) only when the same rule draws another
+//                  indicator (box-shadow or border). Keyboard focus is never hidden by a viewport or input flag.
+//   Hover          :hover styles sit behind a hover media query, so touch screens never keep a sticky hover.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
@@ -27,14 +30,7 @@ for (const key of status.keys())
 
 // Known findings that a later stage removes. An entry that no longer matches is itself an error, so the
 // list can only shrink.
-const KNOWN = [
-  {
-    file: "progress.css",
-    rule: "animation",
-    match: "transition: width",
-    why: "the progress bar is rebuilt on transform in stage 2 of 8",
-  },
-];
+const KNOWN = [];
 
 // Features that fail safe: a browser without them ignores the declaration and renders its default, so no
 // @supports fallback is needed. Anything that changes layout or meaning never belongs here.
@@ -101,7 +97,31 @@ for (const name of readdirSync(join(ROOT, "components/src")).sort()) {
       for (const selector of splitSelectors(rule.selector))
         for (const m of selector.matchAll(/(::?)([a-z][a-z-]*)/g))
           floor(file, `css.selectors.${m[2]}`, `${m[1]}${m[2]} in ${selector}`);
-    for (const [property, value] of declarations(rule.body)) {
+    const own = declarations(rule.body);
+    const removesOutline = own.some(
+      ([property, value]) =>
+        (property === "outline" && /^(none|0)(\s|$)/.test(value.trim())) ||
+        (property === "outline-style" && value.trim() === "none") ||
+        (property === "outline-width" && /^0(px)?$/.test(value.trim())),
+    );
+    const indicator = own.some(
+      ([property, value]) =>
+        (property === "box-shadow" && value.trim() !== "none") ||
+        (/^border(-(top|right|bottom|left|inline|block)(-(start|end))?)?(-width)?$/.test(property) &&
+          !/^(none|0)(\s|$)/.test(value.trim())),
+    );
+    if (removesOutline && !indicator)
+      report(
+        file,
+        "focus",
+        `${rule.selector} removes the outline without a box-shadow or border in the same rule`,
+      );
+    if (
+      !context.some((at) => at.name === "media" && /\bhover\s*:\s*hover\b/.test(at.prelude)) &&
+      splitSelectors(rule.selector).some((selector) => /:hover\b/.test(selector))
+    )
+      report(file, "hover", `${rule.selector} styles :hover outside a hover media query`);
+    for (const [property, value] of own) {
       if (property.startsWith("--") || property.startsWith("-")) continue;
       if (!enhanced) {
         floor(file, `css.properties.${property}`, property);
@@ -136,5 +156,6 @@ if (problems.length) {
   process.exit(1);
 }
 console.log(
-  `Stylesheets meet the browser floor and the animation rules (${KNOWN.length} known finding(s) scheduled).`,
+  "Stylesheets meet the browser floor, the animation rules, the focus rule and the hover rule" +
+    (KNOWN.length ? ` (${KNOWN.length} known finding(s) scheduled).` : "."),
 );

@@ -73,6 +73,7 @@ function harness({ supported = true } = {}) {
     AbortController,
     AbortSignal,
     setTimeout,
+    clearTimeout,
     CustomEvent,
     CSS: { escape: (value) => value },
     CSSStyleSheet,
@@ -143,18 +144,67 @@ test("context actions retain their origin and native menus survive unsupported h
   assert.equal(fallback.dispatch(fallback.trigger, "contextmenu").defaultPrevented, false);
   assert.equal(fallback.trigger.hidden, true);
 });
-test("a right-click that is still held opens after release, so the release cannot light-dismiss it", async () => {
+test("a right-click opens the menu while the button is still held", () => {
   const h = harness();
   const dispose = h.api.mount(h.doc);
   const event = h.dispatch(h.trigger, "contextmenu", { clientX: 40, clientY: 50, buttons: 2 });
   assert.equal(event.defaultPrevented, true);
-  assert.equal(h.menu.open, false);
-  h.dispatch(h.win, "pointerup");
-  assert.equal(h.menu.open, false);
-  await new Promise((resolve) => setTimeout(resolve));
-  assert.equal(h.menu.open, true);
+  assert.equal(h.menu.open, true, "opens on press, not on release");
   assert.equal(h.sheet.cssRules[0].style.left, "40px");
   assert.equal(h.doc.activeElement, h.items[0]);
+  dispose();
+});
+
+const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const touch = { pointerType: "touch", isPrimary: true, clientX: 40, clientY: 50 };
+
+test("a touch held past the long-press delay opens the menu while the finger is down, without a click", async () => {
+  const h = harness();
+  const dispose = h.api.mount(h.doc);
+  h.dispatch(h.trigger, "pointerdown", touch);
+  assert.equal(h.menu.open, false, "a press that has just started is a tap so far");
+  await wait(620);
+  assert.equal(h.menu.open, true, "open while still held");
+  assert.equal(h.doc.activeElement, h.items[0]);
+  assert.equal(h.sheet.cssRules[0].style.left, "40px");
+  assert.equal(h.sheet.cssRules[0].style.top, "66px", "kept clear of the finger");
+  h.dispatch(h.trigger, "pointerup", touch);
+  assert.equal(h.menu.open, true, "lifting the finger leaves it open");
+  // The click that lifting would produce is swallowed so it cannot select the control under the menu.
+  assert.equal(
+    h.dispatch(h.win, "click", { target: h.items[0] }).defaultPrevented,
+    false,
+    "menu items stay usable",
+  );
+  const click = h.dispatch(h.win, "click", { target: h.trigger });
+  assert.equal(click.defaultPrevented, true);
+  dispose();
+});
+
+test("moving, lifting early or a mouse press never starts a long press", async () => {
+  const h = harness();
+  const dispose = h.api.mount(h.doc);
+  h.dispatch(h.trigger, "pointerdown", touch);
+  h.dispatch(h.trigger, "pointermove", { ...touch, clientY: 80 });
+  await wait(620);
+  assert.equal(h.menu.open, false, "a drag is a scroll");
+  h.dispatch(h.trigger, "pointerdown", touch);
+  h.dispatch(h.trigger, "pointerup", touch);
+  await wait(620);
+  assert.equal(h.menu.open, false, "a tap is a tap");
+  h.dispatch(h.trigger, "pointerdown", { ...touch, pointerType: "mouse" });
+  await wait(620);
+  assert.equal(h.menu.open, false, "a held mouse button is not a long press");
+  dispose();
+});
+
+test("a contextmenu event raised by a touch long press brings the same open forward", () => {
+  const h = harness();
+  const dispose = h.api.mount(h.doc);
+  h.dispatch(h.trigger, "pointerdown", touch);
+  const event = h.dispatch(h.trigger, "contextmenu", { clientX: 40, clientY: 50 });
+  assert.equal(event.defaultPrevented, true);
+  assert.equal(h.menu.open, true);
   dispose();
 });
 

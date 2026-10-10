@@ -37,6 +37,45 @@
     let selected = null;
     let trigger = null;
     const summary = root.querySelector("[data-u-map-selection]");
+    const sheet = root.querySelector(".u-map__sheet");
+    const phone = matchMedia("(max-width: 700px)");
+    let sheetReady = false;
+    let settle;
+    let pointerType = "";
+    let noteTimer;
+    function placeSheet() {
+      if (!sheet || !phone.matches) return;
+      details.scrollTop = sheet.offsetTop;
+      sheetReady = true;
+    }
+    function settleSheet() {
+      if (sheetReady && selected && details.scrollTop <= 1) {
+        sheetReady = false;
+        dismissWithMotion();
+      }
+    }
+    // Show a result where the user acted, beside the card they used. The status line announces it.
+    function feedback(origin, text, announce = text) {
+      if (announce) summary.textContent = announce;
+      const card = origin?.closest("[data-u-record]");
+      if (!card) return;
+      root.querySelectorAll(".u-map-card__note").forEach((item) => {
+        item.hidden = true;
+      });
+      let note = card.querySelector(".u-map-card__note");
+      if (!note) {
+        note = card.ownerDocument.createElement("span");
+        note.className = "u-map-card__note";
+        note.setAttribute("aria-hidden", "true");
+        card.append(note);
+      }
+      note.textContent = text;
+      note.hidden = false;
+      clearTimeout(noteTimer);
+      noteTimer = setTimeout(() => {
+        note.hidden = true;
+      }, 3500);
+    }
     function revealResult(card) {
       const pane = root.querySelector(".u-map__results");
       if (!card || !pane.getClientRects().length) return;
@@ -78,7 +117,10 @@
       canvas.setAttribute("aria-hidden", String(obscured));
     }
     function select(id) {
+      // Opening from nothing puts the sheet at its open snap position; switching records keeps scroll.
+      const opening = id !== null && selected === null;
       selected = id;
+      if (id === null) sheetReady = false;
       cards.forEach((card) => {
         const active = card.dataset.uRecord === id;
         card.dataset.uSelected = String(active);
@@ -135,6 +177,7 @@
         root.querySelector("[data-u-selection-location]").textContent =
           card.querySelector(".u-hint").textContent;
       }
+      if (opening && card) placeSheet();
       root.dispatchEvent(new CustomEvent("uniform:map-select", { detail: { id }, bubbles: true }));
     }
     function update() {
@@ -179,6 +222,13 @@
       } else if (event.detail.action === "save") {
         select(id);
         saveButton?.click();
+        // The save button announces in full; the card shows a short result beside the control used.
+        if (saveButton)
+          feedback(
+            event.detail.trigger,
+            saved.has(id) ? "Saved to shortlist." : "Removed from shortlist.",
+            "",
+          );
       } else if (event.detail.action === "share") {
         const url = new URL(card.dataset.uShareUrl || location.href, location.href);
         if (!card.dataset.uShareUrl) {
@@ -193,11 +243,9 @@
         const native = typeof navigator.share === "function";
         const result = native ? navigator.share(data) : navigator.clipboard.writeText(data.url);
         result.then(
-          () => {
-            summary.textContent = native ? "Property shared." : "Property link copied.";
-          },
+          () => feedback(event.detail.trigger, native ? "Property shared." : "Property link copied."),
           (error) => {
-            if (error.name !== "AbortError") summary.textContent = "Property could not be shared.";
+            if (error.name !== "AbortError") feedback(event.detail.trigger, "Property could not be shared.");
           },
         );
       }
@@ -305,25 +353,12 @@
       const timer = setTimeout(finish, 400);
       details.dataset.uState = "dismissing";
     }
-    let swipeStart;
-    listen(details, "touchstart", (event) => {
-      swipeStart =
-        selected &&
-        matchMedia("(max-width: 700px)").matches &&
-        details.scrollTop <= 1 &&
-        event.touches.length === 1
-          ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
-          : null;
-    });
-    listen(details, "touchcancel", () => {
-      swipeStart = null;
-    });
-    listen(details, "touchend", (event) => {
-      const start = swipeStart;
-      swipeStart = null;
-      const end = event.changedTouches[0];
-      if (start && end && end.clientY - start.y > 80 && Math.abs(end.clientX - start.x) < 50)
-        dismissWithMotion();
+    // On phones the details are a sheet on CSS scroll snap: the browser's own scroll physics drag it,
+    // coast it and spring it back. The script places it when it opens and dismisses it once the scroll
+    // has settled on the dismissed snap position.
+    listen(details, "scroll", () => {
+      clearTimeout(settle);
+      if (sheetReady) settle = setTimeout(settleSheet, 120);
     });
     listen(root, "keydown", (event) => {
       if (event.target.closest("dialog[open]")) return;
@@ -364,15 +399,20 @@
         item.dataset.uPreview = String((item.dataset.uRecord || item.dataset.uPin) === id);
       });
     }
+    listen(root, "pointerdown", (event) => {
+      pointerType = event.pointerType;
+    });
+    listen(root, "keydown", () => {
+      pointerType = "";
+    });
     [...cards, ...pins].forEach((item) => {
       const id = item.dataset.uRecord || item.dataset.uPin;
       listen(item, "pointerenter", (event) => {
         if (event.pointerType !== "touch") preview(id);
       });
       listen(item, "pointerleave", () => preview(null));
-      listen(item, "focusin", () =>
-        preview(root.ownerDocument.documentElement.hasAttribute("data-u-touch") ? null : id),
-      );
+      // A tap focuses what it touches; only keyboard and pointer focus previews the counterpart.
+      listen(item, "focusin", () => preview(pointerType === "touch" ? null : id));
       listen(item, "focusout", () => preview(null));
     });
     const api = {
@@ -390,6 +430,8 @@
       refresh: update,
       destroy() {
         abort.abort();
+        clearTimeout(settle);
+        clearTimeout(noteTimer);
         mounts.delete(root);
       },
     };

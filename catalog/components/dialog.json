@@ -8,7 +8,8 @@
   "requirements": [
     "Use showModal through the optional interaction controller.",
     "Provide aria-labelledby and an explicit cancel button.",
-    "Initialize focus on the least destructive action."
+    "Initialize focus on the least destructive action.",
+    "Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in."
   ],
   "customization": ["Title", "Description", "Action labels"],
   "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],

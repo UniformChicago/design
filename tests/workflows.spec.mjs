@@ -590,7 +590,7 @@ test("mobile property photos stay large and scroll without moving the dismiss co
   const dismissPosition = () =>
     dismiss.evaluate((button) => {
       const bounds = button.getBoundingClientRect();
-      const gallery = button.closest(".u-gallery").getBoundingClientRect();
+      const gallery = button.closest(".u-map__sheet").getBoundingClientRect();
       return { x: bounds.x - gallery.x, y: bounds.y - gallery.y, width: bounds.width, height: bounds.height };
     });
   const before = await dismissPosition();

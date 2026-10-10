@@ -38,7 +38,9 @@
     "Omit provider to use OpenFreeMap. Override provider.style or provider.lightStyle/darkStyle and optionally provider.transformRequest for another service.",
     "Keep source attribution visible. Allow the chosen provider origins in CSP; never put secret server credentials in frontend configuration.",
     "Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.",
-    "Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices."
+    "Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices.",
+    "On phones the selection details are a sheet on CSS scroll snap with a visible grab handle and a visible Clear selection control. The browser's own scroll physics drag, reverse and spring it back; the script only places it and clears the selection once it settles dismissed. Mark the details data-u-scroll-lock so the expanded sheet locks page scroll.",
+    "Share and shortlist results appear beside the card the user acted on and are also announced through the status line."
   ],
   "customization": ["Application-owned records", "Renderer and tile service"],
   "dependencies": [

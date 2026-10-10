@@ -48,6 +48,12 @@
     animation: none;
     }
   }
+  html:has(dialog.u-dialog, dialog.u-gallery-modal, dialog[data-u-scroll-lock]) {
+  scrollbar-gutter: stable;
+  }
+  html:has(dialog.u-dialog:modal, dialog.u-gallery-modal:modal, dialog[data-u-scroll-lock]:modal) {
+  overflow: hidden;
+  }
 }
 @layer u.blocks {
   .u-check.u-check--done .u-check__status {
@@ -784,9 +790,37 @@
     .u-gallery-modal {
     overflow-y: auto;
     overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     }
-    .u-gallery-modal-content:has(.u-gallery-mobile) {
+    .u-gallery-modal[open] {
+    display: block;
+    }
+    .u-gallery-modal::before {
+    content: "";
+    display: block;
+    height: 240px;
+    background: color-mix(in srgb, var(--u-night) 55%, transparent);
+    scroll-snap-align: start;
+    }
+    .u-gallery-modal-content {
     height: auto;
+    min-height: 100%;
+    justify-content: flex-start;
+    border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
+    background: var(--u-bg);
+    scroll-snap-align: start;
+    }
+    .u-gallery-modal-content::before {
+    content: "";
+    flex: none;
+    width: 40px;
+    height: 5px;
+    margin: var(--u-space-2) auto var(--u-space-1);
+    border-radius: 999px;
+    background: var(--u-muted);
     }
     .u-gallery-modal-content:has(.u-gallery-mobile) > :is(img, .u-gallery-modal-caption) {
     display: none;
@@ -807,27 +841,33 @@
     font-size: 13px;
     }
     .u-gallery-modal-close {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
+    position: sticky;
+    top: var(--u-space-3);
+    align-self: flex-end;
+    flex: none;
+    margin: var(--u-space-3) var(--u-space-3) calc(-48px - var(--u-space-3));
+    box-shadow: 0 0 0 1px var(--u-line);
     }
     :is(.u-gallery-modal, .u-property-thumbnail, .u-property-photos) img {
     user-select: none;
     -webkit-user-select: none;
-    -webkit-touch-callout: none;
     }
   }
-  @media (hover: hover) and (pointer: fine) {
+  @media (any-hover: hover) {
     .u-gallery-modal-close:hover {
     background: var(--u-surface);
     }
     .u-gallery-modal-nav:hover {
     background: var(--u-surface);
     }
+  }
+  .u-gallery-modal-close:active {
+  background: var(--u-surface);
+  transform: scale(0.94);
+  }
+  .u-gallery-modal-nav:active:not([disabled]) {
+  background: var(--u-surface);
+  transform: translateY(-50%) scale(0.94);
   }
 }
 @layer u.blocks {
@@ -893,6 +933,10 @@
   .u-map-card-select:focus-visible {
   outline-offset: -3px;
   }
+  .u-map-card:has(.u-map-card-select:active) {
+  background: var(--u-hover);
+  transform: scale(0.99);
+  }
   .u-map-price {
   display: block;
   box-sizing: border-box;
@@ -926,10 +970,13 @@
   outline: 5px solid color-mix(in srgb, var(--u-link) 18%, transparent);
   font-size: 16px;
   }
-  @media (hover: none) and (pointer: coarse) {
-    .u-map-price[data-preview="true"] {
-    outline: none;
-    }
+  .u-map-price:active:not([aria-pressed="true"]) {
+  background: var(--u-hover);
+  border-color: var(--u-fg);
+  box-shadow: inset 0 0 0 2px var(--u-fg);
+  }
+  .u-map-price[aria-pressed="true"]:active {
+  opacity: 0.8;
   }
   .u-map-member-list {
   display: grid;
@@ -1166,9 +1213,6 @@
   height: auto;
   overflow: visible;
   }
-  .u-map-selection > p {
-  margin-bottom: 0;
-  }
   .u-map-views {
   display: none;
   }
@@ -1226,7 +1270,7 @@
   z-index: 1;
   background: var(--u-bg);
   }
-  .u-map-selection > [data-selection-empty] {
+  .u-map__sheet > [data-selection-empty] {
   margin: 0;
   }
   .u-property-dismiss svg {
@@ -1237,23 +1281,32 @@
   @media (max-width: 700px) {
     .u-map-selection {
     position: fixed;
-    bottom: 0;
+    top: 0;
     left: 0;
     right: 0;
     z-index: 100;
-    margin: 0 !important;
-    padding: 0 !important;
-    border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0 !important;
-    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.2) !important;
-    background: var(--u-bg);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
     height: 100dvh;
     max-height: none;
     overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
     transform: translateY(100%);
-    box-shadow: none !important;
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
-    .u-map-selection > [data-selection-empty] {
+    .u-map-selection::before {
+    content: "";
+    display: block;
+    height: 240px;
+    background: color-mix(in srgb, var(--u-night) 55%, transparent);
+    scroll-snap-align: start;
+    }
+    .u-map__sheet > [data-selection-empty] {
     padding: var(--u-space-5);
     }
     .u-map-selection .u-property-summary {
@@ -1270,20 +1323,38 @@
     visibility: hidden;
     transition: none;
     }
-    html:has(.u-map-selection [data-selection-facts]:not([hidden])) {
+    html:has(.u-map-selection[data-u-scroll-lock] [data-selection-facts]:not([hidden])) {
     overflow: hidden;
     }
+    html:has(.u-map-selection[data-u-scroll-lock]) {
+    scrollbar-gutter: stable;
+    }
     .u-map-selection:focus-visible {
-    outline: none;
+    outline-offset: -4px;
+    }
+    .u-property-dismiss {
+    position: sticky;
+    top: var(--u-space-3);
+    right: auto;
+    display: grid;
+    margin: var(--u-space-3) var(--u-space-3) calc(-44px - var(--u-space-3)) auto;
+    box-shadow: 0 0 0 1px var(--u-line);
     }
   }
-  @media (hover: hover) and (pointer: fine) {
+  @media (any-hover: hover) {
     .u-map-canvas a:hover rect {
     stroke-width: 5;
     }
     .u-property-dismiss:hover {
     background: var(--u-surface);
     }
+  }
+  .u-map-canvas a:active rect {
+  stroke-width: 5;
+  fill: var(--u-hover);
+  }
+  .u-property-dismiss:active {
+  background: var(--u-surface);
   }
   .u-map-layout[data-view="list"] .u-map-card {
   align-content: start;
@@ -1303,17 +1374,6 @@
   .u-map-layout[data-view="list"] .u-map-card p {
   font-size: 13px;
   line-height: 1.5;
-  }
-  @media (max-width: 700px) {
-    .u-property-dismiss {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-    }
   }
   .u-map-surface {
   position: relative;

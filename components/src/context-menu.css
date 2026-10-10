@@ -57,8 +57,27 @@
   display: block;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .u-context-menu [role="menuitem"]:hover {
     background: var(--u-hover);
+  }
+}
+
+.u-context-menu [role="menuitem"]:active:not(:disabled) {
+  background: var(--u-hover);
+}
+
+.u-context-trigger {
+  transition: transform 90ms ease-out;
+}
+
+.u-context-trigger:active {
+  background: var(--u-hover);
+  transform: scale(0.94);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-context-trigger {
+    transition: none;
   }
 }

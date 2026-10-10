@@ -534,6 +534,7 @@ Maturity: preview. States: closed, open, disabled.
 - Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).
 - Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.
 - Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.
+- A touch or pen press held for 500 ms opens the menu while the finger is still down; moving more than 10 px or lifting first cancels it. Right-click, the ContextMenu key, Shift+F10 and the visible opener keep working.
 
 Dependencies: design.css, widgets.css, context-menu.js.
 
@@ -560,6 +561,7 @@ Maturity: preview. States: closed, open, cancelled, confirmed.
 - Use showModal through the optional interaction controller.
 - Provide aria-labelledby and an explicit cancel button.
 - Initialize focus on the least destructive action.
+- Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
 
 Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
 
@@ -795,7 +797,7 @@ Maturity: preview. States: incomplete, complete, reduced-motion.
 
 Dependencies: design.css.
 
-Customization: Label, Value, Maximum.
+Customization: Label, Value, Maximum, Fill share of a custom bar (--u-progress, 0 to 1).
 
 Limitations: Browser and assistive-technology verification pending for this local change.
 
@@ -965,12 +967,13 @@ Maturity: preview. States: closed, open.
 
 - Use a native dialog opened with data-u-dialog-open.
 - Keep a visible close control and a caption for each photo.
+- On phones the viewer is a sheet on CSS scroll snap with a visible grab handle and close control: the browser's own scroll physics drag, reverse and spring it back, and the script only opens, closes and places it. Photos keep the system long-press save and share menu.
 
 Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
 
 Customization: Photos, Captions.
 
-Limitations: Swipe to dismiss plays an animation on release.
+Limitations: Dismissing past the snap threshold closes the dialog with a short exit animation; real-device feel (momentum, rubber-banding) is verified by hand.
 
 ```html
 <button type="button" class="u-button" data-u-dialog-open="photo-viewer" hidden>Open photos</button>
@@ -1489,6 +1492,8 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - Keep source attribution visible. Allow the chosen provider origins in CSP; never put secret server credentials in frontend configuration.
 - Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.
 - Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices.
+- On phones the selection details are a sheet on CSS scroll snap with a visible grab handle and a visible Clear selection control. The browser's own scroll physics drag, reverse and spring it back; the script only places it and clears the selection once it settles dismissed. Mark the details data-u-scroll-lock so the expanded sheet locks page scroll.
+- Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
 
 Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
 
@@ -1887,90 +1892,98 @@ Integration:
       ></div>
     </div>
   </div>
-  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
-    <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
-    <p class="u-hint" data-u-selection-empty>
-      Select a property to explore its photos, features and review notes.
-    </p>
-    <div data-u-selection-facts hidden>
-      <div class="u-gallery" aria-label="Sample property photo placeholders">
-        <button
-          type="button"
-          class="u-button u-button--quiet u-button--icon u-map__dismiss"
-          data-u-map-dismiss
-          aria-label="Clear selection"
-          title="Clear selection"
-          hidden
+  <section
+    class="u-map__selection"
+    id="map-selection"
+    tabindex="-1"
+    aria-label="Selected property details"
+    data-u-scroll-lock
+  >
+    <div class="u-map__sheet">
+      <button
+        type="button"
+        class="u-button u-button--quiet u-button--icon u-map__dismiss"
+        data-u-map-dismiss
+        aria-label="Clear selection"
+        title="Clear selection"
+        hidden
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
         >
-          <svg
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.75"
-            aria-hidden="true"
+          <path d="M6 6L18 18M18 6L6 18" />
+        </svg>
+      </button>
+      <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
+      <p class="u-hint" data-u-selection-empty>
+        Select a property to explore its photos, features and review notes.
+      </p>
+      <div data-u-selection-facts hidden>
+        <div class="u-gallery" aria-label="Sample property photo placeholders">
+          <div
+            class="u-gallery__photos"
+            tabindex="0"
+            role="group"
+            aria-label="Property photos. Swipe or use arrow keys to browse three images."
           >
-            <path d="M6 6L18 18M18 6L6 18" />
-          </svg>
-        </button>
-        <div
-          class="u-gallery__photos"
-          tabindex="0"
-          role="group"
-          aria-label="Property photos. Swipe or use arrow keys to browse three images."
-        >
-          <figure>
-            <img data-u-selection-photo src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-            <figcaption>Exterior · 1 of 3</figcaption>
-          </figure>
-          <figure>
-            <img src="/design/gallery/img/modern_interior.jpg" alt="" loading="lazy" />
-            <figcaption>Living space · 2 of 3</figcaption>
-          </figure>
-          <figure>
-            <img src="/design/gallery/img/outdoor_space.jpg" alt="" loading="lazy" />
-            <figcaption>Outdoor space · 3 of 3</figcaption>
-          </figure>
-        </div>
-      </div>
-      <div class="u-property">
-        <div>
-          <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
-          <span class="u-tag" data-u-selection-kind></span>
-          <p class="u-property__price" data-u-selection-price></p>
-          <dl class="u-property__facts">
-            <div>
-              <dt>Layout</dt>
-              <dd data-u-selection-layout></dd>
-            </div>
-            <div>
-              <dt>Interior</dt>
-              <dd data-u-selection-area></dd>
-            </div>
-            <div>
-              <dt>Location</dt>
-              <dd data-u-selection-location></dd>
-            </div>
-          </dl>
-        </div>
-        <div class="u-property__overview">
-          <h3 class="u-section-heading">Property snapshot</h3>
-          <p data-u-selection-description></p>
-          <div class="u-callout" data-u-selection-location-notice hidden>
-            <strong>Address not provided</strong>
-            <p class="u-hint">
-              Request a confirmed location before planning a visit. Photos and property details are still
-              available.
-            </p>
+            <figure>
+              <img data-u-selection-photo src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+              <figcaption>Exterior · 1 of 3</figcaption>
+            </figure>
+            <figure>
+              <img src="/design/gallery/img/modern_interior.jpg" alt="" loading="lazy" />
+              <figcaption>Living space · 2 of 3</figcaption>
+            </figure>
+            <figure>
+              <img src="/design/gallery/img/outdoor_space.jpg" alt="" loading="lazy" />
+              <figcaption>Outdoor space · 3 of 3</figcaption>
+            </figure>
           </div>
-          <h3 class="u-section-heading">Before a tour</h3>
-          <p class="u-hint" data-u-selection-review></p>
-          <div class="u-actions">
-            <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
-              Save property
-            </button>
-            <span class="u-hint">Sample shortlist · this page only.</span>
+        </div>
+        <div class="u-property">
+          <div>
+            <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+            <span class="u-tag" data-u-selection-kind></span>
+            <p class="u-property__price" data-u-selection-price></p>
+            <dl class="u-property__facts">
+              <div>
+                <dt>Layout</dt>
+                <dd data-u-selection-layout></dd>
+              </div>
+              <div>
+                <dt>Interior</dt>
+                <dd data-u-selection-area></dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd data-u-selection-location></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="u-property__overview">
+            <h3 class="u-section-heading">Property snapshot</h3>
+            <p data-u-selection-description></p>
+            <div class="u-callout" data-u-selection-location-notice hidden>
+              <strong>Address not provided</strong>
+              <p class="u-hint">
+                Request a confirmed location before planning a visit. Photos and property details are still
+                available.
+              </p>
+            </div>
+            <h3 class="u-section-heading">Before a tour</h3>
+            <p class="u-hint" data-u-selection-review></p>
+            <div class="u-actions">
+              <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
+                Save property
+              </button>
+              <span class="u-hint">Sample shortlist · this page only.</span>
+            </div>
           </div>
         </div>
       </div>

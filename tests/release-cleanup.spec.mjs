@@ -1,10 +1,10 @@
 import { test, expect } from "@playwright/test";
-import { SITE, swipeElement } from "./support/browser.mjs";
-const swipe = (node) => node.evaluate(swipeElement);
+import { SITE, scrollToDismissed } from "./support/browser.mjs";
+const swipe = (node) => node.evaluate(scrollToDismissed);
 test.describe("gallery swipe", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
   test.use({ hasTouch: true });
-  test("component gallery locks scrolling and closes by swipe; compact code and timeline stay clean", async ({
+  test("component gallery locks scrolling and closes once it settles dismissed; compact code and timeline stay clean", async ({
     page,
     browserName,
     isMobile,
@@ -24,6 +24,14 @@ test.describe("gallery swipe", () => {
       await page.waitForTimeout(100);
       expect(await page.evaluate(() => scrollY)).toBe(before);
     }
+    // Let the wheel's smooth scroll finish, so the jump to the dismissed position is the last scroll.
+    await expect
+      .poll(async () => {
+        const first = await modal.evaluate((element) => element.scrollTop);
+        await page.waitForTimeout(150);
+        return first === (await modal.evaluate((element) => element.scrollTop));
+      })
+      .toBe(true);
     await swipe(modal);
     await expect(modal).toBeHidden();
     await expect(page.locator("html")).not.toHaveCSS("overflow-y", "hidden");

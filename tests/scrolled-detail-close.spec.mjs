@@ -27,10 +27,13 @@ test("scrolled mobile details close without moving the preview or leaving header
   expect(Math.abs((await page.evaluate(() => scrollY)) - scroll)).toBeLessThan(2);
   await expect(details).toBeHidden();
   await card.click();
-  await expect.poll(() => details.evaluate((e) => e.scrollTop)).toBe(0);
+  // Reopening places the sheet at its open snap position, with its first content at the top of the screen.
+  await expect
+    .poll(() => details.locator(".u-map__sheet").evaluate((e) => e.getBoundingClientRect().top))
+    .toBe(0);
 });
 
-test("touch clears outlines and sticky hover while keyboard focus remains visible", async ({
+test("a tap leaves no sticky hover and no flag, and keyboard focus is visible afterwards", async ({
   page,
 }, info) => {
   test.skip(!info.project.use.hasTouch, "Requires a touch pointer");
@@ -41,8 +44,7 @@ test("touch clears outlines and sticky hover while keyboard focus remains visibl
     background: getComputedStyle(e).backgroundColor,
   }));
   await filter.tap();
-  await expect(page.locator("html")).toHaveAttribute("data-u-touch", "");
-  await expect(filter).toHaveCSS("outline-style", "none");
+  await expect(page.locator("html")).not.toHaveAttribute("data-u-touch", /.*/);
   expect(
     await filter.evaluate((e) => ({
       color: getComputedStyle(e).color,
@@ -50,7 +52,6 @@ test("touch clears outlines and sticky hover while keyboard focus remains visibl
     })),
   ).toEqual(baseline);
   await page.keyboard.press("Tab");
-  await expect(page.locator("html")).not.toHaveAttribute("data-u-touch", "");
   await expect(page.locator(":focus")).toHaveCSS("outline-style", "solid");
 });
 test("property share pages expose photo metadata without scripts and generic pages retain the default", async ({

@@ -431,8 +431,12 @@ body.g-preview-open {
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .g-segment button:hover {
     background: var(--u-hover);
   }
+}
+
+.g-segment button:active {
+  background: var(--u-hover);
 }

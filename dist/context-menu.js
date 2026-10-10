@@ -1,5 +1,7 @@
 // Optional context actions using native popovers and a constructed stylesheet for CSP-safe positioning.
 (() => {
+  const HOLD_MS = 500;
+  const SLOP = 10;
   const mounts = new WeakMap();
   function mount(scope = document) {
     if (mounts.has(scope)) return mounts.get(scope);
@@ -113,9 +115,10 @@
       trigger.setAttribute("aria-haspopup", "menu");
       trigger.setAttribute("aria-controls", menu.id);
       if (trigger.hasAttribute("data-u-context-open")) trigger.hidden = false;
-      const open = (event, keyboard = false, focus = true) => {
-        if (event.shiftKey && event.type === "contextmenu") return;
-        event.preventDefault();
+      // A touch or pen press held for HOLD_MS opens the menu while the finger is still down; moving more
+      // than SLOP or lifting first is a tap or a scroll and leaves the menu closed.
+      let hold = null;
+      const open = ({ x, y }, { keyboard = false, focus = true, gap = 0 } = {}) => {
         for (const other of menus.values()) other.close();
         state.trigger = trigger;
         trigger.dispatchEvent(
@@ -128,43 +131,79 @@
         const anchor = trigger.getBoundingClientRect();
         state.anchor = anchor;
         // Open below and to the right of the anchor (or pointer); flip to the other side when there is
-        // no room, so the menu never covers the trigger that toggles it.
+        // no room, so the menu never covers the trigger that toggles it. A held finger keeps a gap so the
+        // menu does not open under it.
         const place = (start, end, size, limit) =>
           start + size + 8 <= limit || end - size < 8 ? start : end - size;
-        const x = keyboard
+        const left = keyboard
           ? place(anchor.left, anchor.right, box.width, innerWidth)
-          : place(event.clientX, event.clientX, box.width, innerWidth);
-        const y = keyboard
+          : place(x, x, box.width, innerWidth);
+        const top = keyboard
           ? place(anchor.bottom, anchor.top, box.height, innerHeight)
-          : place(event.clientY, event.clientY, box.height, innerHeight);
-        state.rule.style.left = `${Math.max(8, Math.min(x, innerWidth - box.width - 8))}px`;
-        state.rule.style.top = `${Math.max(8, Math.min(y, innerHeight - box.height - 8))}px`;
+          : place(y + gap, y - gap, box.height, innerHeight);
+        state.rule.style.left = `${Math.max(8, Math.min(left, innerWidth - box.width - 8))}px`;
+        state.rule.style.top = `${Math.max(8, Math.min(top, innerHeight - box.height - 8))}px`;
         trigger.setAttribute("aria-expanded", "true");
         if (focus)
           [...menu.querySelectorAll('[role="menuitem"]')]
             .find((item) => !item.disabled && !item.hidden)
             ?.focus({ preventScroll: true });
       };
+      const fire = () => {
+        if (!hold || hold.fired) return;
+        clearTimeout(hold.timer);
+        hold.fired = true;
+        open({ x: hold.x, y: hold.y }, { gap: 16 });
+      };
+      const endHold = () => {
+        const held = hold;
+        hold = null;
+        if (!held) return;
+        clearTimeout(held.timer);
+        if (!held.fired) return;
+        // Lifting the finger after a long press must not also activate what is under it.
+        const stop = new AbortController();
+        listen(
+          window,
+          "click",
+          (event) => {
+            if (!trigger.contains(event.target)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            stop.abort();
+          },
+          { capture: true, signal: AbortSignal.any([abort.signal, stop.signal]) },
+        );
+        setTimeout(() => stop.abort(), 400);
+      };
+      listen(trigger, "pointerdown", (event) => {
+        if (event.pointerType === "mouse" || event.isPrimary === false) return;
+        clearTimeout(hold?.timer);
+        hold = { x: event.clientX, y: event.clientY, fired: false };
+        hold.timer = setTimeout(fire, HOLD_MS);
+      });
+      listen(trigger, "pointermove", (event) => {
+        if (hold && !hold.fired && Math.hypot(event.clientX - hold.x, event.clientY - hold.y) > SLOP) {
+          clearTimeout(hold.timer);
+          hold = null;
+        }
+      });
+      listen(trigger, "pointerup", endHold);
+      listen(trigger, "pointercancel", endHold);
       listen(trigger, "contextmenu", (event) => {
-        const keyboard = event.detail === 0 && event.clientX === 0 && event.clientY === 0;
-        if (keyboard || !event.buttons || event.shiftKey) return open(event, keyboard);
-        // macOS, Linux and touch long-press fire contextmenu while the pointer is still down; the
-        // release would light-dismiss a popover opened now, so open once it has been handled.
+        // Shift + right-click keeps the browser's own menu.
+        if (event.shiftKey) return;
         event.preventDefault();
-        const release = new AbortController();
-        const show = () => {
-          release.abort();
-          setTimeout(() => open(event));
-        };
-        for (const type of ["pointerup", "pointercancel"])
-          listen(window, type, show, {
-            capture: true,
-            once: true,
-            signal: AbortSignal.any([abort.signal, release.signal]),
-          });
+        // Touch browsers that raise contextmenu for a long press only bring the same moment forward.
+        if (hold) return fire();
+        const keyboard = event.detail === 0 && event.clientX === 0 && event.clientY === 0;
+        open({ x: event.clientX, y: event.clientY }, { keyboard });
       });
       listen(trigger, "keydown", (event) => {
-        if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) open(event, true);
+        if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+          event.preventDefault();
+          open({ x: 0, y: 0 }, { keyboard: true });
+        }
       });
       if (trigger.hasAttribute("data-u-context-open")) {
         listen(trigger, "click", (event) => {
@@ -172,10 +211,17 @@
             event.preventDefault();
             state.close();
           } else
-            open(event, true, event.detail === 0 || !globalThis.matchMedia?.("(pointer: coarse)").matches);
+            open(
+              { x: 0, y: 0 },
+              {
+                keyboard: true,
+                focus: event.detail === 0 || !globalThis.matchMedia?.("(pointer: coarse)").matches,
+              },
+            );
         });
       }
       cleanups.push(() => {
+        clearTimeout(hold?.timer);
         trigger.removeAttribute("aria-haspopup");
         trigger.removeAttribute("aria-controls");
         trigger.removeAttribute("aria-expanded");
