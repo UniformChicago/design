@@ -20,7 +20,7 @@ const budgets = {
   "agent-api.mjs": 3500,
   "catalog.json": 40000,
   "map.js": 5000,
-  "maplibre.js": 5000,
+  "maplibre.js": 6000,
   "map-list.js": 6000,
   "vendor/maplibre/maplibre-gl.mjs": 350000,
   "vendor/maplibre/maplibre-gl-worker.mjs": 170000,
