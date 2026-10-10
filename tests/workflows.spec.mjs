@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
+import { SITE } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
-const base = "http://127.0.0.1:4401/workflows/";
+const base = SITE + "/workflows/";
 const dismissSelection = async (page) => {
   if (page.viewportSize().width <= 700) {
     await page.locator("#map-selection").focus();

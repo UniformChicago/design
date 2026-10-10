@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { allowClipboard } from "./support/browser.mjs";
+import { SITE, allowClipboard } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, readdirSync } from "node:fs";
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const tokens = JSON.parse(readFileSync(new URL("../tokens/tokens.json", import.meta.url), "utf8"));
-const SITE = "http://127.0.0.1:4401";
+
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const axe = async (page) =>
   (await new AxeBuilder({ page }).setLegacyMode().withTags(TAGS).analyze()).violations.map(

@@ -1,3 +1,6 @@
+// The built docs site under test (set by playwright.config.mjs; see UNIFORM_TEST_PORT).
+export const SITE = process.env.UNIFORM_SITE_URL || "http://127.0.0.1:4401";
+
 // Cross-engine test helpers: every spec runs on Chromium, WebKit (desktop and iPhone) and Firefox.
 
 // Clipboard permissions exist only in Chromium automation. Elsewhere a page-local clipboard stands in, so

@@ -1,5 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
 
+// Ports are configurable so builds in separate worktrees can test at the same time:
+// UNIFORM_TEST_PORT=4410 serves the repository on 4410 and the built docs site on 4411.
+const port = Number(process.env.UNIFORM_TEST_PORT || 4400);
+process.env.UNIFORM_SITE_URL = `http://127.0.0.1:${port + 1}`;
+
 // Script-off specs run only in the no-js project; unit tests run under node --test.
 const withScripts = ["**/unit/**", "**/no-js/**"];
 
@@ -7,7 +12,7 @@ export default defineConfig({
   testDir: "tests",
   testIgnore: ["**/unit/**"],
   reporter: "list",
-  use: { baseURL: "http://127.0.0.1:4400" },
+  use: { baseURL: `http://127.0.0.1:${port}` },
   // Every spec runs on WebKit, desktop and iPhone, because iOS Safari is the primary audience.
   projects: [
     { name: "desktop", testIgnore: withScripts, use: { ...devices["Desktop Chrome"] } },
@@ -15,9 +20,9 @@ export default defineConfig({
     { name: "webkit", testIgnore: withScripts, use: { ...devices["Desktop Safari"] } },
     { name: "iphone", testIgnore: withScripts, use: { ...devices["iPhone 15"] } },
     // Firefox occasionally serves an empty or stale cached copy of a stylesheet to a Playground preview
-    // frame (status 0, nothing transferred) while a fresh fetch of the same URL is correct. One retry keeps
+    // frame (status 0, nothing transferred) while a fresh fetch of the same URL is correct. Two retries keep
     // that browser cache race from failing the run; Playwright still reports such a test as flaky.
-    { name: "firefox", testIgnore: withScripts, use: { ...devices["Desktop Firefox"] }, retries: 1 },
+    { name: "firefox", testIgnore: withScripts, use: { ...devices["Desktop Firefox"] }, retries: 2 },
     // The no-JavaScript contract: every page and pattern keeps working with scripts off.
     {
       name: "no-js",
@@ -27,14 +32,14 @@ export default defineConfig({
   ],
   webServer: [
     {
-      command: "node scripts/serve.mjs 4400",
-      url: "http://127.0.0.1:4400/gallery/index.html",
+      command: `node scripts/serve.mjs ${port}`,
+      url: `http://127.0.0.1:${port}/gallery/index.html`,
       reuseExistingServer: !process.env.CI,
     },
     {
       // The docs site exactly as deployed: built into _site/ and served from there.
-      command: "node build/site.mjs && node scripts/serve.mjs 4401 ../_site/",
-      url: "http://127.0.0.1:4401/",
+      command: `node build/site.mjs && node scripts/serve.mjs ${port + 1} ../_site/`,
+      url: `http://127.0.0.1:${port + 1}/`,
       reuseExistingServer: false, // always rebuild, so tests never see a stale _site/
     },
   ],

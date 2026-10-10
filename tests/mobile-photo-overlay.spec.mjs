@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { swipeElement } from "./support/browser.mjs";
+import { SITE, swipeElement } from "./support/browser.mjs";
 const swipeDown = (locator) => locator.evaluate(swipeElement, { x: 160, from: 80, to: 220 });
 test.describe("phone overlays", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
@@ -9,7 +9,7 @@ test.describe("phone overlays", () => {
     await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
       route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
     );
-    await page.goto("http://127.0.0.1:4401/playground/#map-list");
+    await page.goto(SITE + "/playground/#map-list");
     const frame = page.locator("#live-preview");
     const live = page.frameLocator("#live-preview");
     await expect(live.locator("[data-u-map-filter]")).toHaveCSS("white-space", "nowrap");
@@ -70,7 +70,7 @@ test.describe("phone overlays", () => {
     expect(await swipeDown(live.locator(".u-map__selection"))).toEqual({ animating: false, open: null });
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
-      await page.goto("http://127.0.0.1:4400/gallery/index.html");
+      await page.goto("/gallery/index.html");
       await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);
       await page.locator(`[data-theme-choice="${theme}"]`).click();
       await page.screenshot({ path: test.info().outputPath(`gallery-${theme}.png`) });
@@ -80,7 +80,7 @@ test.describe("phone overlays", () => {
 
 test("desktop photo viewer retains one photo and arrow navigation", async ({ page }, info) => {
   test.skip(Boolean(info.project.use.hasTouch), "Desktop pointer controls");
-  await page.goto("http://127.0.0.1:4401/workflows/map.html");
+  await page.goto(SITE + "/workflows/map.html");
   await page.locator('[data-u-select="courtyard"]').click();
   await page.locator("[data-u-selection-photo]").click();
   const image = page.locator("#gallery-image");

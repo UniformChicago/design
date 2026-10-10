@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { allowClipboard } from "./support/browser.mjs";
+import { SITE, allowClipboard } from "./support/browser.mjs";
 
 for (const width of [320, 390]) {
   test(`theme variables stay readable and copy resets at ${width}px`, async ({
@@ -11,7 +11,7 @@ for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto("http://127.0.0.1:4401/#theme");
+    await page.goto(SITE + "/#theme");
     const table = page.locator(".s-theme-table");
     await table.scrollIntoViewIfNeeded();
     const names = await table.locator("code").evaluateAll((codes) =>

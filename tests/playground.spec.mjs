@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
-import { allowClipboard } from "./support/browser.mjs";
+import { SITE, allowClipboard } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
-const SITE = "http://127.0.0.1:4401/playground/";
+const PLAYGROUND = SITE + "/playground/";
 const openSettings = async (page) => {
   const toggle = page.locator("#customize-toggle");
   if ((await toggle.isVisible()) && (await toggle.getAttribute("aria-expanded")) === "false")
@@ -19,7 +19,7 @@ test("patterns preserve edits, reset, change states and copy the current HTML", 
   browserName,
 }) => {
   await allowClipboard(context, browserName);
-  await page.goto(SITE + "#records");
+  await page.goto(PLAYGROUND + "#records");
   await openSettings(page);
   const preview = page.frameLocator("#preview");
   await expect(preview.getByRole("heading", { name: "Your documents" })).toBeVisible();
@@ -44,7 +44,7 @@ test("patterns preserve edits, reset, change states and copy the current HTML", 
 test("all starter states render accessibly in both themes", async ({ page }) => {
   test.setTimeout(90_000);
   const specimen = await page.context().newPage();
-  await page.goto(SITE + "#records");
+  await page.goto(PLAYGROUND + "#records");
   await openSettings(page);
   for (const theme of ["dark", "light"]) {
     await page.locator(`[data-theme-choice="${theme}"]`).click();
@@ -87,7 +87,7 @@ test("edited HTML cannot execute scripts, navigate links, or load external resou
   page.on("request", (request) => {
     if (request.url().startsWith("https://example.com")) external.push(request.url());
   });
-  await page.goto(SITE + "#records");
+  await page.goto(PLAYGROUND + "#records");
   await openSettings(page);
   await page.locator("summary").click();
   await page
@@ -104,7 +104,7 @@ test("edited HTML cannot execute scripts, navigate links, or load external resou
 });
 
 test("switching lab starters and states keeps the frame and controls in place", async ({ page }) => {
-  await page.goto(SITE + "#records");
+  await page.goto(PLAYGROUND + "#records");
   await openSettings(page);
   await expect(page.frameLocator("#preview").getByRole("heading", { name: "Your documents" })).toBeVisible();
   await page.evaluate(async () => {
@@ -152,7 +152,7 @@ test("switching lab starters and states keeps the frame and controls in place", 
 test("the initial lab is visible and keeps its geometry while JavaScript initializes", async ({ page }) => {
   const script = "**/playground/playground.js*";
   await page.route(script, (route) => route.abort());
-  await page.goto(SITE);
+  await page.goto(PLAYGROUND);
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(
     page.frameLocator("#live-preview").getByRole("heading", { name: "Map and list", exact: true }),
@@ -185,7 +185,7 @@ test("the initial lab is visible and keeps its geometry while JavaScript initial
 });
 
 test("complete workflows are editable starters with working isolated previews", async ({ page }) => {
-  await page.goto(SITE + "#status-dashboard");
+  await page.goto(PLAYGROUND + "#status-dashboard");
   await openSettings(page);
   const live = page.frameLocator("#live-preview");
   await expect(live.locator("#task-count")).toHaveText("1 of 3");
@@ -207,7 +207,7 @@ test("complete workflows are editable starters with working isolated previews", 
 });
 
 test("live and markup use matching page, control and map geometry", async ({ page }) => {
-  await page.goto(SITE + "#map-list");
+  await page.goto(PLAYGROUND + "#map-list");
   const live = page.frameLocator("#live-preview");
   await expect(live.getByRole("heading", { name: "Map and list", exact: true })).toBeVisible();
   const boxes = (frame) =>
@@ -236,7 +236,7 @@ test("live and markup use matching page, control and map geometry", async ({ pag
 
 test("phone starter picker shows full names and stacks customization fields", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(SITE);
+  await page.goto(PLAYGROUND);
   const picker = page.getByRole("combobox", { name: "Starter", exact: true });
   await expect(picker).toBeVisible();
   await expect(page.locator("#presets")).toBeHidden();
@@ -262,7 +262,7 @@ for (const width of [320, 390, 430, 700]) {
   }, info) => {
     await page.setViewportSize({ width, height: 844 });
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(SITE + "#map-list");
+    await page.goto(PLAYGROUND + "#map-list");
     const live = page.frameLocator("#live-preview");
     const frame = page.locator("#live-preview");
     const photo = live.locator(".u-carousel").first();

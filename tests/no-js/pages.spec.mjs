@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
+import { SITE } from "../support/browser.mjs";
 
 // With scripts off, every documented page still shows its content and keeps no section hidden that the
 // scripted page would reveal. Pattern-specific no-JS behavior is tested beside each pattern.
-const SITE = "http://127.0.0.1:4401";
+
 for (const path of [
   "/",
   "/gallery/",

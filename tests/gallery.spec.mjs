@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
-import { tabKey } from "./support/browser.mjs";
+import { SITE, tabKey } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
 
 // The built Playground, as deployed (its header is injected at build time).
-const GALLERY = "http://127.0.0.1:4401/playground/";
+const GALLERY = SITE + "/playground/";
 
 test("Playground shell has zero axe violations (WCAG 2.2 AA + best practices)", async ({ page }) => {
   await page.goto(GALLERY);

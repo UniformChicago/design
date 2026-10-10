@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
-const site = "http://127.0.0.1:4401";
+import { SITE } from "./support/browser.mjs";
+const site = SITE;
 
 test("calculator draws finite complete segments and keeps large totals inside the ring", async ({ page }) => {
   const errors = [];

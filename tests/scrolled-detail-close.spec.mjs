@@ -1,9 +1,10 @@
 import { test, expect } from "@playwright/test";
+import { SITE } from "./support/browser.mjs";
 test("scrolled mobile details close without moving the preview or leaving header content", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 600 });
-  await page.goto("http://127.0.0.1:4401/playground/#map-list");
+  await page.goto(SITE + "/playground/#map-list");
   const preview = page.locator("#live-preview");
   const live = page.frameLocator("#live-preview");
   const card = live.locator('[data-u-select="courtyard"]');
@@ -33,7 +34,7 @@ test("touch clears outlines and sticky hover while keyboard focus remains visibl
   page,
 }, info) => {
   test.skip(!info.project.use.hasTouch, "Requires a touch pointer");
-  await page.goto("http://127.0.0.1:4401/workflows/map.html");
+  await page.goto(SITE + "/workflows/map.html");
   const filter = page.getByRole("button", { name: "Clear filter", exact: true });
   const baseline = await filter.evaluate((e) => ({
     color: getComputedStyle(e).color,
@@ -59,18 +60,18 @@ test("property share pages expose photo metadata without scripts and generic pag
     ["courtyard", "house_exterior"],
     ["terrace", "apartment_exterior"],
   ]) {
-    const response = await page.request.get(`http://127.0.0.1:4401/workflows/property-${id}.html`);
+    const response = await page.request.get(`${SITE}/workflows/property-${id}.html`);
     expect(response.status()).toBe(200);
     const html = await response.text();
     expect(html).toContain(
       `property="og:image" content="https://design.uniformrealestate.com/share/${photo}.jpg"`,
     );
     expect(html).toContain(`data-u-initial-record="${id}"`);
-    const image = await page.request.get(`http://127.0.0.1:4401/share/${photo}.jpg`);
+    const image = await page.request.get(`${SITE}/share/${photo}.jpg`);
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toContain("image/jpeg");
   }
-  const home = await page.request.get("http://127.0.0.1:4401/");
+  const home = await page.request.get(SITE + "/");
   expect(await home.text()).toContain(
     'property="og:image" content="https://design.uniformrealestate.com/og.png"',
   );

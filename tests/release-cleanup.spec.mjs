@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { swipeElement } from "./support/browser.mjs";
+import { SITE, swipeElement } from "./support/browser.mjs";
 const swipe = (node) => node.evaluate(swipeElement);
 test.describe("gallery swipe", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
@@ -10,7 +10,7 @@ test.describe("gallery swipe", () => {
     isMobile,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("http://127.0.0.1:4401/");
+    await page.goto(SITE + "/");
     await expect(page.locator(".s-code--single code").first()).toHaveCSS("font-size", "13px");
     await expect(page.locator(".u-activity").first()).toHaveCSS("border-left-width", "0px");
     await page.getByRole("button", { name: "Open Gallery", exact: true }).click();
@@ -53,7 +53,7 @@ test("context trigger toggles, native sharing uses the selected property and fal
       },
     });
   });
-  await page.goto("http://127.0.0.1:4401/workflows/map.html");
+  await page.goto(SITE + "/workflows/map.html");
   const trigger = page.locator('[data-u-record="courtyard"] .u-context-trigger');
   const menu = page.locator("#property-context");
   await trigger.click();
@@ -66,7 +66,7 @@ test("context trigger toggles, native sharing uses the selected property and fal
   await menu.getByRole("menuitem", { name: "Share property" }).click();
   const data = await page.evaluate(() => window.shared);
   expect(data.title).toBe("Courtyard house");
-  expect(data.url).toBe("http://127.0.0.1:4401/workflows/property-courtyard.html");
+  expect(data.url).toBe(SITE + "/workflows/property-courtyard.html");
   await expect(menu).toBeHidden();
   await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
   await trigger.click();
@@ -80,7 +80,7 @@ test.describe("details swipe", () => {
   test.use({ hasTouch: true });
   test("closing mobile details leaves the Playground background in place", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto("http://127.0.0.1:4401/playground/#map-list");
+    await page.goto(SITE + "/playground/#map-list");
     const preview = page.locator("#live-preview");
     const live = page.frameLocator("#live-preview");
     await live.locator('[data-u-select="courtyard"]').scrollIntoViewIfNeeded();
