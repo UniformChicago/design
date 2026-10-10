@@ -1,5 +1,5 @@
 {
-  "name": "@uniform/design",
+  "name": "@uniformchicago/design",
   "version": "0.3.3",
   "description": "Uniform design system: tokens, brand assets, CSS components",
   "license": "SEE LICENSE IN LICENSE",
@@ -48,5 +48,9 @@
     "leaflet": "1.9.4",
     "prettier": "3.9.9",
     "web-features": "3.42.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/UniformChicago/design.git"
   }
 }

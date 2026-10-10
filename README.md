@@ -44,15 +44,15 @@ The direction is a shared foundation for more real estate experiences. Today, ro
 npm install --save-exact github:UniformChicago/design#v0.2.2
 ```
 
-The package name is `@uniform/design`. It installs from a Git tag; there is no registry package ([why](docs/adr/0001-releases-not-a-registry.md)). Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
+The package name is `@uniformchicago/design`. Releases are published to npm with provenance from 1.0.0 ([ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md)); earlier tags install from Git. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
 
 ### 2. Serve the assets
 
-Copy the **contents** of `node_modules/@uniform/design/dist/` into your application's static directory. For an application serving `public/` at its root:
+Copy the **contents** of `node_modules/@uniformchicago/design/dist/` into your application's static directory. For an application serving `public/` at its root:
 
 ```sh
 mkdir -p public/design
-cp -R node_modules/@uniform/design/dist/. public/design/
+cp -R node_modules/@uniformchicago/design/dist/. public/design/
 ```
 
 Keep the directory structure intact: CSS references fonts through relative paths. Link the stylesheet:
@@ -112,16 +112,16 @@ Provide application-specific validation, error announcements, loading states, an
 
 ## Tokens and assets
 
-| Entry                        | Use                                                                          |
-| ---------------------------- | ---------------------------------------------------------------------------- |
-| `@uniform/design/design.css` | Tokens, font faces, and components together                                  |
-| `@uniform/design/tokens.css` | Brand variables and font faces                                               |
-| `@uniform/design/vars.css`   | Brand variables only, for applications managing their own fonts              |
-| `dist/tokens.js` + `.d.ts`   | `import { tokens } from "@uniform/design/tokens"`: plain JS with exact types |
-| `dist/tokens.py`             | Constants for Python consumers                                               |
-| `@uniform/design/waves`      | Contour math, SVG generation, and browser animation                          |
-| `dist/svg/`, `dist/fonts/`   | Brand marks and self-hosted fonts; separate licenses apply                   |
-| `dist/manifest.json`         | SHA-256 hashes for generated files                                           |
+| Entry                               | Use                                                                                 |
+| ----------------------------------- | ----------------------------------------------------------------------------------- |
+| `@uniformchicago/design/design.css` | Tokens, font faces, and components together                                         |
+| `@uniformchicago/design/tokens.css` | Brand variables and font faces                                                      |
+| `@uniformchicago/design/vars.css`   | Brand variables only, for applications managing their own fonts                     |
+| `dist/tokens.js` + `.d.ts`          | `import { tokens } from "@uniformchicago/design/tokens"`: plain JS with exact types |
+| `dist/tokens.py`                    | Constants for Python consumers                                                      |
+| `@uniformchicago/design/waves`      | Contour math, SVG generation, and browser animation                                 |
+| `dist/svg/`, `dist/fonts/`          | Brand marks and self-hosted fonts; separate licenses apply                          |
+| `dist/manifest.json`                | SHA-256 hashes for generated files                                                  |
 
 For your own components, use semantic variables from `design.css`, plus spacing and radius tokens:
 
@@ -148,7 +148,7 @@ The optional wave effect shares one implementation between animated canvas and s
 For application-controlled mounting:
 
 ```js
-import { mountAtmosphere } from "@uniform/design/waves";
+import { mountAtmosphere } from "@uniformchicago/design/waves";
 
 const dispose = mountAtmosphere(document.querySelector("#atmosphere"));
 // Call dispose() when the owning view unmounts.

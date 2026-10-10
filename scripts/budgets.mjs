@@ -8,6 +8,7 @@ const budgets = {
   "app.css": 8000,
   "site.css": 10000,
   "design.css": 30000,
+  "design.embed.css": 30000,
   "widgets.css": 8000,
   "map.css": 8000,
   "tokens.css": 1500,
