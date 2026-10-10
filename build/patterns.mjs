@@ -50,6 +50,11 @@ export function renderPatterns(root) {
           "img-src 'self'",
           route.id === "map-list" ? "img-src 'self' blob: https://tiles.openfreemap.org" : "img-src 'self'",
         )
+        // The intake form's no-JavaScript path submits natively to a same-origin page.
+        .replace(
+          "form-action 'none'",
+          route.id === "multi-step-intake" ? "form-action 'self'" : "form-action 'none'",
+        )
         .replaceAll("<!--pattern-nav-->", nav)
         .replace("<!--pattern-body-->", body)
         .replace(

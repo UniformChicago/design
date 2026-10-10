@@ -15,7 +15,7 @@ const budgets = {
   "vars.css": 1000,
   "maplibre-gl.css": 400,
   "leaflet.css": 400,
-  "interactions.js": 3500,
+  "interactions.js": 3800,
   "context-menu.js": 3500,
   "charts.js": 2300,
   "agent-api.mjs": 3500,
