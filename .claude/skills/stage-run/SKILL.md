@@ -27,7 +27,8 @@ The integrator plans, assigns, merges and gates. Agents build.
 
 ## Merge
 
-7. Run the `gatekeeper` agent on the branch. It must report every gate passing.
+7. Before review, confirm the branch reverts nothing: `git diff --stat <integration-branch> <task>` lists only the task's files.
+   Run the `gatekeeper` agent on the branch. It must report every gate passing.
 8. `npm run ledger -- verify <task>`, then `npm run ledger -- merge <task> --into <integration-branch>`. The merge
    fast-forwards only when the branch already contains the current integration tip; otherwise rebase and gate
    again.

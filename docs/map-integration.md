@@ -130,3 +130,7 @@ Set `data-u-share-url` on each `[data-u-record]` card to its public listing page
 The destination page must serve Open Graph metadata in its initial HTML: an absolute `og:url`, `og:title`, and an absolute `og:image` pointing to the property photo, with a default branded image when no photo is available. A hash selects a record in the browser but does not provide distinct metadata to share crawlers. The docs build demonstrates this with five static sample listing pages and labeled, watermarked photo cards. Consumers provide their own listing routes and image assets.
 
 To regenerate the docs photo cards after changing sample photos or branding, run `node scripts/render-property-share.mjs`. Generated files in `site/share/` are committed; releases do not rerender them.
+
+## Phone details sheet
+
+On phones the selected record's details open as a sheet built on CSS scroll snap: wrap the details in `.u-map__sheet` inside `.u-map__selection`, with the dismiss control as the sheet's first child. The browser's own scrolling tracks the finger, reverses and springs back; scrolling to the dimmed strip dismisses. Add `data-u-scroll-lock` to the selection to lock page scrolling while the sheet is expanded; menus and tooltips never lock.
