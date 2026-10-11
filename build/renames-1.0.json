@@ -97,6 +97,7 @@
   ],
   "attributes": {
     "data-theme": "data-u-theme",
+    "data-calculator": "data-u-calculator",
     "data-state": "data-u-state",
     "data-view": "data-u-view",
     "data-selected": "data-u-selected",

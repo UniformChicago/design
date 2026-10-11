@@ -128,7 +128,8 @@ test("tracking has three values: tight for display sizes, none for text, wide fo
   expect(await px(page, "eyebrow", "letterSpacing")).toBeCloseTo(0.08 * (await px(page, "eyebrow")), 1);
 });
 
-// No text a person reads falls under 12px at the default size, on the pages the kit ships.
+// No text a person reads falls under 12px at the default size, on the pages the kit ships. SVG text counts: a
+// chart label drawn in a scaled viewBox is measured at the size it renders.
 const FLOOR_PAGES = [
   ["gallery", (_site) => "/gallery/index.html"],
   ["docs", (site) => `${site}/`],
@@ -146,13 +147,15 @@ for (const [name, url] of FLOOR_PAGES)
       for (let node = walker.nextNode(); node; node = walker.nextNode()) {
         if (!node.textContent.trim()) continue;
         const el = node.parentElement;
-        if (el.closest("script, style, noscript, template, [hidden], svg")) continue;
+        if (el.closest("script, style, noscript, template, [hidden]")) continue;
         const style = getComputedStyle(el);
         if (style.display === "none" || style.visibility === "hidden") continue;
         const rect = el.getBoundingClientRect();
         // Visually hidden text (a 1px clip, or font-size 0) is announced, not read.
         if (rect.width <= 1 || rect.height <= 1) continue;
-        const size = parseFloat(style.fontSize);
+        // SVG text is measured as rendered: its font size times the scale of the coordinate space it sits in.
+        const matrix = el instanceof SVGGraphicsElement ? el.getScreenCTM() : null;
+        const size = parseFloat(style.fontSize) * (matrix ? Math.hypot(matrix.a, matrix.b) : 1);
         if (size === 0) continue;
         if (size < 11.99)
           found.push(

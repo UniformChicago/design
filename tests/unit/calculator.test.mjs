@@ -1,12 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import {
-  monthlyPayment,
-  breakdown,
-  parseNumber,
-  defaultStrings,
-  PMI_THRESHOLD_PERCENT,
-} from "../../workflows/calculator-preview.js";
+import { readFileSync } from "node:fs";
+import "../../interactions/format.js";
+import "../../interactions/calculator.js";
+
+const { monthlyPayment, breakdown, parseNumber, defaultStrings, PMI_THRESHOLD_PERCENT } =
+  globalThis.UniformCalculator;
 
 test("mortgage payment remains finite at zero, tiny rates and long terms", () => {
   assert.ok(Math.abs(monthlyPayment(360000, 6.5, 30) - 2275.44488) < 0.01);
@@ -141,3 +140,26 @@ test("a minus sign parses as a negative value for the range check to refuse", ()
 test("every user-visible string has an English default", () => {
   for (const [key, value] of Object.entries(defaultStrings)) assert.ok(value.length > 0, key);
 });
+
+test("the calculator behavior ships in the package, and the catalog says how to load it", () => {
+  const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
+  assert.equal(read("dist/calculator.js"), read("interactions/calculator.js"));
+  assert.ok(
+    "calculator.js" in JSON.parse(read("dist/manifest.json")).files,
+    "calculator.js is in the manifest",
+  );
+  const fragment = JSON.parse(read("catalog/patterns/calculator.json"));
+  assert.ok(fragment.dependencies.includes("calculator.js"));
+  assert.ok(fragment.dependencies.includes("format.js"));
+  assert.ok(!fragment.dependencies.some((item) => item.startsWith("interactions.js")));
+  assert.match(budgets(), /"calculator\.js": \d+/);
+  // The workflow page only loads the shipped files; the behavior is not in it.
+  const preview = read("workflows/calculator-preview.js")
+    .replace(/\/\/.*$/gm, "")
+    .trim();
+  assert.equal(preview, 'import "../dist/format.js";\nimport "../dist/calculator.js";');
+  const { UniformCalculator } = globalThis;
+  for (const name of ["connect", "breakdown", "monthlyPayment", "parseNumber"])
+    assert.equal(typeof UniformCalculator[name], "function", name);
+});
+const budgets = () => readFileSync(new URL("../../scripts/budgets.mjs", import.meta.url), "utf8");

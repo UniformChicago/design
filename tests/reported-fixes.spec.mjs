@@ -22,10 +22,12 @@ test("calculator stays finite and complete at extreme inputs", async ({ page }) 
     }, String(down));
     await expect(page.locator("#calc-price")).not.toHaveAttribute("aria-invalid", "true");
     await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
-    await expect(page.locator("[data-calculator] table")).not.toContainText(/NaN|Infinity/);
+    await expect(page.locator("[data-u-calculator] table")).not.toContainText(/NaN|Infinity/);
   }
   await page.locator("#calc-hoa-input").fill("0");
-  await expect(page.locator("#calc-hoa")).toHaveText("$0");
+  // A real zero keeps its amount on screen and is announced as "$0, none".
+  await expect(page.locator("#calc-hoa [aria-hidden=true]")).toHaveText("$0");
+  await expect(page.locator("#calc-hoa .u-sr")).toHaveText("$0, none");
   expect(errors).toEqual([]);
 });
 

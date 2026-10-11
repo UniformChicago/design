@@ -29,32 +29,46 @@
     return e;
   };
   function layout(o) {
-    const { type = "bar", labels: L = [], series: R = [], locale = "en" } = o,
+    const { type = "bar", labels: L = [], series: R = [], locale = "en", format: F = {} } = o,
       s = words(locale, o.strings),
       stack = type == "stacked",
       line = type == "line",
       spark = line && o.spark,
       B = line ? "u-sparkline" : "u-bar-chart",
-      fmt = new Intl.NumberFormat(locale, o.format).format,
+      fmt = new Intl.NumberFormat(locale, { ...F, roundingMode: "trunc" }).format,
       N = L.length;
-    for (const r of R)
-      if (r.values.length != N || r.values.some((v) => !Number.isFinite(v) || (!line && v < 0)))
-        throw new RangeError("Invalid chart data");
+    if (
+      R.length > 3 ||
+      R.some((r) => r.values.length != N || r.values.some((v) => !Number.isFinite(v) || (!line && v < 0)))
+    )
+      throw new RangeError("Invalid chart data");
     const [W, H, x0, x1, y0, y1] = spark ? [240, 56, 20, 220, 22, 46] : [320, 180, 8, 312, 18, 156],
       all = R.flatMap((r) => r.values),
+      none = !all.length,
       max = Math.max(...(stack ? L.map((_, i) => R.reduce((a, r) => a + r.values[i], 0)) : all)),
       min = Math.min(...all),
-      lo = spark && all.length ? min : Math.min(0, min);
-    let hi = spark && all.length ? max : Math.max(0, max);
+      lo = spark && !none ? min : Math.min(0, min);
+    let hi = spark && !none ? max : Math.max(0, max);
     if (!(hi > lo)) hi = lo + 1;
     const k = (y1 - y0) / (hi - lo),
       Y = (v) => f(y1 - (v - lo) * k),
       cw = (x1 - x0) / N,
       X = (i) => (line ? x0 + (i * (x1 - x0)) / (N - 1 || 1) : x0 + (i + 0.5) * cw),
       kids = [],
+      T = [],
       A = [],
       add = (...a) => kids.push(a),
-      t = (c, x, y, v) => add("text", { class: `${B}__${c}`, x: f(x), y: f(y) }, v),
+      t = (c, x, y, v, raw) =>
+        T.push([
+          "text",
+          {
+            class: `${B}__${c}`,
+            x: f((x / W) * 100) + "%",
+            y: f((y / H) * 100) + "%",
+            ...(raw != null && { "data-u-states": raw }),
+          },
+          v,
+        ]),
       m = (tag, r, j, i, a) =>
         add(tag, {
           class: `${B}__${line ? "point" : "bar"}`,
@@ -63,37 +77,35 @@
           "data-u-label": `${r.label}: ${L[i]}`,
           ...a,
         });
-    if (!N || !R.length) t("label", W / 2, H / 2, s("none"));
-    if (!spark) add("path", { class: `${B}__axis`, d: `M${x0} ${Y(0)}H${x1}` });
-    L.forEach((l, i) => !spark && i % Math.ceil(N / 6) == 0 && t("label", X(i), y1 + 16, l));
-    R.forEach((r, j) => {
-      if (line) {
-        add("path", {
-          class: `${B}__line`,
-          "data-u-series": j + 1,
-          d: r.values.map((v, i) => `${i ? "L" : "M"}${f(X(i))} ${Y(v)}`).join(""),
-        });
-        const K = new Set([0, N - 1, r.values.indexOf(min), r.values.indexOf(max)]);
-        for (const i of spark ? K : r.values.keys()) {
-          const v = r.values[i];
-          m("circle", r, j, i, { cx: f(X(i)), cy: Y(v), r: 3 });
-          if (K.has(i))
-            t(
-              "value",
-              X(i),
-              Y(v) - 8,
-              (v == max ? s("high") + " " : v == min ? s("low") + " " : "") + fmt(v),
-            );
-        }
-      } else
-        r.values.forEach((v, i) => {
-          const w = (cw * 0.7) / (stack ? 1 : R.length),
-            x = x0 + i * cw + cw * 0.15 + (stack ? 0 : j * w),
-            top = stack ? (A[i] = (A[i] || 0) + v) : v;
-          m("rect", r, j, i, { x: f(x), y: Y(top), width: f(w), height: f(v * k) });
-          if (!stack || j == R.length - 1) t("value", x + w / 2, Y(top) - 4, fmt(top));
-        });
-    });
+    if (none) t("label", W / 2, H / 2, s("none"));
+    else {
+      if (!spark) add("path", { class: `${B}__axis`, d: `M${x0} ${Y(0)}H${x1}` });
+      L.forEach((l, i) => !spark && i % Math.ceil(N / 6) == 0 && t("label", X(i), y1, l));
+      R.forEach((r, j) => {
+        if (line) {
+          add("path", {
+            class: `${B}__line`,
+            "data-u-series": j + 1,
+            d: r.values.map((v, i) => `${i ? "L" : "M"}${f(X(i))} ${Y(v)}`).join(""),
+          });
+          const [a, z] = [Math.min(...r.values), Math.max(...r.values)],
+            K = new Set([0, N - 1, r.values.indexOf(a), r.values.indexOf(z)]);
+          for (const i of spark ? K : r.values.keys()) {
+            const v = r.values[i];
+            m("circle", r, j, i, { cx: f(X(i)), cy: Y(v), r: 3 });
+            if (K.has(i))
+              t("value", X(i), Y(v), (v == z ? s("high") + " " : v == a ? s("low") + " " : "") + fmt(v), v);
+          }
+        } else
+          r.values.forEach((v, i) => {
+            const w = (cw * 0.7) / (stack ? 1 : R.length),
+              x = x0 + i * cw + cw * 0.15 + (stack ? 0 : j * w),
+              top = stack ? (A[i] = (A[i] || 0) + v) : v;
+            m("rect", r, j, i, { x: f(x), y: Y(top), width: f(w), height: f(v * k) });
+            if (!stack || j == R.length - 1) t("value", x + w / 2, Y(top), fmt(top), top);
+          });
+      });
+    }
     const desc = L.map((l, i) => `${l} ${R.map((r) => r.label + " " + fmt(r.values[i])).join(", ")}`).join(
       "; ",
     );
@@ -103,14 +115,14 @@
           "svg",
           {
             class: B + (line && !spark ? ` ${B}--plot` : stack ? ` ${B}--stacked` : ""),
-            viewBox: `0 0 ${W} ${H}`,
             role: "img",
             "aria-label": `${o.title ?? s("title")}: ${desc || s("none")}`,
             "data-u-domain": `${f(lo)} ${f(hi)}`,
             "data-u-range": `${y0} ${y1}`,
             ...(stack && { "data-u-stack": "" }),
           },
-          ...kids,
+          ["svg", { viewBox: `0 0 ${W} ${H}` }, ...kids],
+          ...T,
         ],
         ...(R.length > 1
           ? [

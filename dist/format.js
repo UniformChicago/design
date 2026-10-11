@@ -1,6 +1,5 @@
-// Uniform formatters: numbers, money, percentages, compact prices, empty values, timestamps and number
-// parsing, all through Intl and the page locale (the nearest [lang]). Values stay raw in data and URLs; these
-// functions only produce what a person reads. Dependency-free; works with or without strings.js.
+// Uniform formatters: numbers, money, dates and number parsing through Intl in the page locale (the nearest [lang]).
+// Values stay raw in data and URLs; these only produce what a person reads. Works with or without strings.js.
 (function (root) {
   // English defaults for the few words this file writes. UniformStrings.add() overrides any of them.
   const EN = {
@@ -66,28 +65,31 @@
     const step = 10 ** (exponent - digits + 1);
     return Math.trunc(value / step) * step;
   };
-  // A marker price never overstates: $999,999 reads $999K, never $1M. `label` is the full value for
-  // assistive technology and tooltips.
+  // A marker price never overstates: $999,999 reads $999K. `label` is the full value for assistive technology.
   function markerPrice(value, { currency: code = "USD", ...options } = {}) {
     finite(value);
     const whole = Number.isInteger(value) ? 0 : undefined;
+    // Caller options come first: the notation, digits and rounding that keep a price honest are not theirs.
     return {
       text: currency(truncate(value, 3), {
+        ...options,
         currency: code,
         notation: "compact",
         maximumSignificantDigits: 3,
         roundingMode: "trunc",
-        ...options,
       }),
-      label: currency(value, { currency: code, digits: whole, ...options }),
+      label: currency(value, {
+        currency: code,
+        locale: options.locale,
+        scope: options.scope,
+        minimumFractionDigits: whole,
+        maximumFractionDigits: whole,
+        roundingMode: "trunc",
+      }),
     };
   }
 
-  // Four different empty values, each with its own wording; a dash alone is never the only signal.
-  //   unknown         not known: an aria-hidden dash with the visually hidden word "Unknown"
-  //   not-applicable  does not apply to this record
-  //   zero            a real value of nothing: the amount stays visible
-  //   withheld        known but deliberately not shown
+  // Four empty values, four wordings (unknown, not-applicable, zero, withheld); a dash is never the only signal.
   function empty(kind, options = {}) {
     const t = words(options.scope, options);
     if (kind === "unknown") return { kind, text: "—", srText: t("format.unknown") };
@@ -97,9 +99,8 @@
       return { kind, text: options.amount, srText: t("format.zero", { amount: options.amount }) };
     throw new RangeError(`Unknown empty state: ${kind}`);
   }
-  // Writes a formatted value, or its empty state, into an element. `value` is a finite number, null or
-  // undefined (unknown), or { state: "unknown" | "not-applicable" | "withheld" }. `as` picks the format:
-  // "number" (default), "currency", "percent", "compact", "price" (marker price).
+  // Writes a value (finite number, or null/undefined for unknown) or { state } into an element; `as` picks the
+  // format: number (default), currency, percent, compact or price (marker price).
   function put(element, value, { as = "number", ...options } = {}) {
     options = { scope: element, ...options };
     let shown;
@@ -128,8 +129,12 @@
 
   // RFC 9557 timestamps carry a zone: 2026-10-09T14:30:00-05:00[America/Chicago]. The record's own zone is
   // always the one shown; the viewer's zone is never assumed. A timestamp with no offset is refused.
+  const real = (year, month, day) => {
+    const check = new Date(Date.UTC(year, month - 1, day));
+    return check.getUTCFullYear() === year && check.getUTCMonth() === month - 1 && check.getUTCDate() === day;
+  };
   const STAMP =
-    /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|z|[+-]\d{2}:\d{2})(?:\[!?([A-Za-z0-9_+\-./]+)\])?(?:\[[^\]]*\])*$/;
+    /^(\d{4})-(\d{2})-(\d{2})[Tt](\d{2}):(\d{2})(?::(\d{2})(?:\.(\d{1,9}))?)?(Z|z|[+-]\d{2}:\d{2})(?:\[(!?)([A-Za-z0-9_+\-./]+)\])?(?:\[(?!!)[^\]]*\])*$/;
   function parseTimestamp(text) {
     const m = STAMP.exec(String(text).trim());
     if (!m)
@@ -149,21 +154,36 @@
       second,
       Math.floor(Number((m[7] ?? "0").padEnd(3, "0").slice(0, 3))),
     );
-    const check = new Date(wall);
-    if (
-      check.getUTCFullYear() !== year ||
-      check.getUTCMonth() !== month - 1 ||
-      check.getUTCDate() !== day ||
-      hour > 23 ||
-      minute > 59 ||
-      second > 59 ||
-      oh > 23 ||
-      om > 59
-    )
+    if (!real(year, month, day) || hour > 23 || minute > 59 || second > 59 || oh > 23 || om > 59)
       throw new RangeError(`Not a real date and time: ${text}`);
     const offset = sign * (oh * 60 + om);
-    return { instant: new Date(wall - offset * 60000), offset, zone: m[9] ?? null };
+    const instant = new Date(wall - offset * 60000);
+    let zone = m[10] ?? null;
+    // The offset and the zone must agree: a critical zone ([!Zone]) that does not is refused, else the offset wins.
+    if (zone && zoneOffset(zone, instant.getTime()) !== offset) {
+      if (m[9]) throw new RangeError(`The offset does not match the zone: ${text}`);
+      zone = null;
+    }
+    return { instant, offset, zone };
   }
+  // The zone's UTC offset in minutes at a time, or undefined for an unknown zone.
+  function zoneOffset(zone, time) {
+    try {
+      const name = memo(Intl.DateTimeFormat, "en", { timeZone: zone, timeZoneName: "longOffset" })
+        .formatToParts(time)
+        .find((part) => part.type === "timeZoneName").value;
+      const [, sign, hours = 0, minutes = 0] = /^GMT(?:([+−-])(\d{1,2})(?::(\d{2}))?)?$/.exec(name);
+      return (sign === "+" ? 1 : sign ? -1 : 0) * (hours * 60 + +minutes);
+    } catch {
+      return undefined;
+    }
+  }
+  // True when the zone shows this wall time twice (clocks went back).
+  const repeated = (zone, time, offset) =>
+    [-1, 1].some((day) => {
+      const other = zoneOffset(zone, time + day * 864e5);
+      return other !== offset && zoneOffset(zone, time + (offset - other) * 6e4) === other;
+    });
   const FIELDS = {
     date: { year: "numeric", month: "short", day: "numeric" },
     time: { hour: "numeric", minute: "2-digit" },
@@ -179,7 +199,9 @@
         return memo(Intl.DateTimeFormat, tag, {
           ...fields,
           timeZone: zone,
-          ...(rest.zoneName === false ? null : { timeZoneName: "longGeneric" }),
+          ...(rest.zoneName === false
+            ? null
+            : { timeZoneName: repeated(zone, instant.getTime(), offset) ? "long" : "longGeneric" }),
         }).format(instant);
       } catch {
         // An unknown zone ID falls through to the written offset.
@@ -200,6 +222,7 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(String(input).trim())) {
       const [year, month, day] = String(input).split("-").map(Number);
       const [tag] = split(options);
+      if (!real(year, month, day)) throw new RangeError(`Not a real date: ${input}`);
       return memo(Intl.DateTimeFormat, tag, { ...FIELDS.date, timeZone: "UTC" }).format(
         Date.UTC(year, month - 1, day),
       );
@@ -228,10 +251,8 @@
   }
   const SPACES = /[\s\u00a0\u202f]/g;
 
-  // Parse typed text in the given locale. Never guesses: text that cannot be read, or that could mean two
-  // different numbers, comes back as a failure with a reason ("empty", "invalid" or "ambiguous").
-  //   kind "whole": whole units with optional grouping ("450,000")
-  //   kind "rate":  a plain decimal with no grouping ("6.5")
+  // Parse typed text in the page locale; never guesses. Failure reasons: empty, invalid, ambiguous.
+  // kind "whole": whole units, grouping optional; kind "rate": a plain decimal.
   function parseNumber(text, tag, kind = "whole", currencySymbol = "") {
     const fail = (reason) => ({ ok: false, reason });
     tag = locale(null, tag);

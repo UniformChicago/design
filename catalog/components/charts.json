@@ -6,8 +6,9 @@
   "states": ["default", "empty"],
   "requirements": [
     "Draw from data with charts.js: UniformCharts.draw(element, { type, title, labels, series }) for live data, or UniformCharts.render(spec) to write static SVG at build time. The rendered markup works without JavaScript.",
-    "Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series; bars start at zero and take no negative values.",
-    "Every mark carries data-u-value and data-u-label; the chart declares its scale in data-u-domain and data-u-range, and the lint checks each drawn mark against it.",
+    "Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series (a fourth throws a RangeError rather than reusing a color); bars start at zero and take no negative values.",
+    "The chart declares its scale in data-u-domain and data-u-range, and every value text carries data-u-states, the number it states. The lint (lintDesign, rule chart-honesty) checks these and nothing else: every rect and circle carries a numeric data-u-value inside the domain; each bar is as tall as its value, starts at zero and ends where its value puts it (a stacked bar on the sum of the segments below it); each point is at the y its value gives; every line vertex lies inside the plot and each point sits on a vertex of its own line; each value text states the value of the mark under it (a stack's total) and its digits read as that number to within one unit of the last digit. It does not check axis labels, colors, legends or the text alternative.",
+    "Marks are scaled with the chart; text is drawn outside the scaled plot, so labels and values stay at the label type size at every width. Numbers are truncated to the digits shown, never rounded up, so a compact label reads 1.9K for 1,999.",
     "The svg is role img with an aria-label that states every value. Give each chart a visible caption that names the unit and the period.",
     "Label series with a legend; color is never the only cue. Series colors are tokens, never status colors; to change them set --u-series-1 to --u-series-3 on the chart and on its legend.",
     "Format numbers with the spec format option (Intl.NumberFormat options); the locale comes from the nearest lang attribute. Override the built-in words with the strings option."
@@ -23,7 +24,7 @@
   ],
   "dependencies": ["design.css", "widgets.css", "charts.js (only to draw from live data)"],
   "limitations": [
-    "At most three series and about a dozen categories; stacked bars label the total, not each segment.",
+    "At most three series (more throws a RangeError) and about a dozen categories; stacked bars label the total, not each segment.",
     "Hover details and zoom are not provided; every value is in the aria-label."
   ],
   "maturity": "preview",

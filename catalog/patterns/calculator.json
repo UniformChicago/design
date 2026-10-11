@@ -11,10 +11,18 @@
     "Use application-owned rates; the fixture values are examples the adopter replaces.",
     "Numeric fields are text inputs with inputmode; they are parsed with the page locale and never reformatted while invalid.",
     "Show an error beside its field with aria-invalid and a described-by message, never as a live region.",
-    "Override script text with window.UniformCalculatorStrings or connectCalculator(root, { strings })."
+    "A part that does not apply (property tax and insurance switched off, no mortgage insurance at 20% down or more) reads Not applicable, with the reason in the assumption column; it is never shown as $0.",
+    "An invalid field leaves the parts that do not depend on it as they are. The parts that do, and the total, read Unknown (a dash with the word for assistive technology) until the field is fixed; the assumption of every field that parsed stays.",
+    "Load format.js, then calculator.js. Elements with data-u-calculator connect themselves; UniformCalculator.connect(root, { locale, strings }) connects one by hand. Override script text with window.UniformCalculatorStrings or the strings option."
   ],
   "customization": ["Inputs", "Assumptions", "Currency (data-u-currency)", "Strings"],
-  "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "dependencies": [
+    "design.css",
+    "widgets.css",
+    "format.js",
+    "calculator.js",
+    "strings.js (only to add languages)"
+  ],
   "limitations": [
     "Fixture values for tax, insurance and mortgage insurance are examples, not quotes.",
     "Mortgage insurance applies below a 20% down payment; real programs differ."
@@ -25,7 +33,6 @@
   "css": ["calculator.css"],
   "blocks": ["u-calculator"],
   "strings": [
-    "calculator.unavailable",
     "calculator.empty",
     "calculator.invalid",
     "calculator.ambiguous",

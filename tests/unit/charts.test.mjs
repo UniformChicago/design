@@ -26,7 +26,7 @@ const bars = { type: "bar", labels: ["a", "b", "c"], series: [{ label: "S", valu
 
 test("the renderer stays within its gzip budget", () => {
   const bytes = gzipSync(readFileSync(new URL("../../interactions/charts.js", import.meta.url))).length;
-  assert.ok(bytes <= 2300, `${bytes} gzip bytes`);
+  assert.ok(bytes <= 2450, `${bytes} gzip bytes`);
 });
 
 test("bars start at zero and are drawn in proportion to their values", () => {
@@ -285,5 +285,264 @@ test("the examples are the renderer's output for the placeholder data and pass t
     const findings = lintDesign(actual, { ...catalog, classes: [...catalog.classes, "s-chart-stack"] });
     assert.deepEqual(findings, [], path);
     assert.doesNotMatch(actual, /gradient|\sstyle=|↑/);
+  }
+});
+
+// Honesty lint: every part of a chart that states or shows a value is checked.
+const honesty = (html) => lintDesign(html, catalog).filter((f) => f.rule === "chart-honesty");
+const swap = (html, from, to) => {
+  assert.ok(html.includes(from), `fixture lost ${from}`);
+  return html.replace(from, to);
+};
+
+test("every rect and circle in a chart must carry its value", () => {
+  const missing = (html) =>
+    honesty(html).filter((f) => /every rect and circle in a chart carries data-u-value/.test(f.message));
+  const html = render(specs.revenue);
+  assert.equal(missing(html).length, 0);
+  const june = html.match(/<rect[^>]*data-u-value="50"[^>]*>/)[0];
+  assert.equal(missing(swap(html, june, june.replace(' data-u-value="50"', ""))).length, 1);
+  const spark = render(specs.views);
+  const point = spark.match(/<circle[^>]*data-u-value="52"[^>]*>/)[0];
+  assert.equal(missing(swap(spark, point, point.replace(/ data-u-value="52"/, ""))).length, 1);
+  // A decoration with no value is a rect nobody can check: refused inside a chart, fine outside one.
+  assert.equal(
+    missing(swap(html, "</svg><text", '<rect x="0" y="0" width="5" height="5"></rect></svg><text')).length,
+    1,
+  );
+  assert.deepEqual(
+    lintDesign('<svg viewBox="0 0 9 9"><rect width="4" height="4"></rect></svg>', catalog),
+    [],
+  );
+});
+
+test("stacked segments are checked against the running sum of the segments below them", () => {
+  const html = render(specs.listings);
+  assert.deepEqual(honesty(html), []);
+  // Pending Q1 is 5 on top of Active Q1 (12): its top must be at the 17 mark.
+  const pending = html.match(/<rect[^>]*data-u-series="2"[^>]*data-u-value="5"[^>]*>/)[0];
+  const y = +/ y="([\d.]+)"/.exec(pending)[1];
+  const lifted = honesty(swap(html, pending, pending.replace(/ y="[\d.]+"/, ` y="${y - 4}"`)));
+  assert.equal(lifted.length, 1);
+  assert.match(lifted[0].message, /Pending: Q1.*sum of the segments below/);
+  // Standing on the wrong base (as if drawn from zero) is caught too.
+  const grounded = pending.replace(/ y="[\d.]+"/, ` y="${156 - +/height="([\d.]+)"/.exec(pending)[1]}"`);
+  assert.equal(honesty(swap(html, pending, grounded)).length, 1);
+});
+
+test("each value text is checked against its mark, its stack and the digits it shows", () => {
+  const html = render(specs.revenue);
+  // The label says 55, the bar is 50 and the text still states 50.
+  const forged = swap(html, ">50</text>", ">55</text>");
+  const readings = honesty(forged);
+  assert.equal(readings.length, 1);
+  assert.match(readings[0].message, /"55" does not read as 50/);
+  // The text states a number the mark under it does not have.
+  const wrongState = swap(html, 'data-u-states="50"', 'data-u-states="51"');
+  assert.match(honesty(wrongState)[0].message, /states 51 but the mark under it is 50/);
+  // A value text with no stated number cannot be checked.
+  assert.match(honesty(swap(html, ' data-u-states="50"', ""))[0].message, /carries data-u-states/);
+  // A text with no mark under it.
+  const first = /class="u-bar-chart__value" x="[\d.]+%/.exec(html)[0];
+  assert.match(
+    honesty(swap(html, first, 'class="u-bar-chart__value" x="2%'))[0].message,
+    /no mark sits under/,
+  );
+  // A stack's total is what the text above it states.
+  const stacks = render(specs.listings);
+  assert.deepEqual(honesty(stacks), []);
+  assert.match(honesty(swap(stacks, ">25</text>", ">23</text>"))[0].message, /"23" does not read as 25/);
+  assert.match(
+    honesty(swap(stacks, 'data-u-states="25"', 'data-u-states="12"'))[0].message,
+    /states 12 but the mark/,
+  );
+  // High and Low words around the number are fine, and a sparkline's labels are checked like any other.
+  const spark = render(specs.views);
+  assert.deepEqual(honesty(spark), []);
+  assert.match(honesty(swap(spark, ">High 52<", ">High 59<"))[0].message, /does not read as 52/);
+  // Several formats, all read back: grouping, decimals, other locales, currency and compact suffixes.
+  const read = (values, format, locale = "en") => {
+    const spec = {
+      type: "bar",
+      labels: values.map((_, i) => `L${i}`),
+      series: [{ label: "S", values }],
+      format,
+      locale,
+    };
+    assert.deepEqual(honesty(render(spec)), [], `${locale} ${JSON.stringify(format)}`);
+    return render(spec);
+  };
+  read([1234.5, 2000], undefined, "de");
+  read([1234.5, 2000], { style: "currency", currency: "USD" });
+  read([1234.5, 2000], { style: "currency", currency: "EUR" }, "fr");
+  read([1999, 25000, 1500000], { notation: "compact" });
+  read([1999, 25000, 1500000], { notation: "compact" }, "ja");
+  read([1999, 25000, 1500000], { notation: "compact" }, "de");
+  read([1234.5, 2000], undefined, "ar-EG");
+  read([0.5, 0.25], { style: "percent" });
+  const compact = read([1999, 25000], { notation: "compact" });
+  assert.match(honesty(swap(compact, ">1.9K<", ">2.9K<"))[0].message, /does not read as 1999/);
+  // A label that moves the decimal point is not a compact label.
+  assert.match(honesty(swap(compact, ">25K<", ">25<"))[0].message, /does not read as 25000/);
+});
+
+test("line paths are checked vertex by vertex, and values outside the domain are flagged", () => {
+  const html = render(specs.visits);
+  assert.deepEqual(honesty(html), []);
+  const path = html.match(/<path class="u-sparkline__line" data-u-series="1" d="([^"]*)"/);
+  // Move one vertex of the line away from its point.
+  const moved = path[1].replace(/L(\S+) (\S+)/, (_, x, y) => `L${x} ${+y + 6}`);
+  const off = honesty(swap(html, path[1], moved));
+  assert.ok(
+    off.some((f) => /not on a vertex of its line/.test(f.message)),
+    "the point lost its vertex",
+  );
+  // A vertex that leaves the plot would be a value beyond the scale.
+  const out = honesty(swap(html, path[1], path[1].replace(/ [\d.]+$/, " 400")));
+  assert.ok(out.some((f) => /outside the plot/.test(f.message)));
+  // A sparkline's intermediate vertices have no point, but they are still held inside the plot.
+  const spark = render(specs.views);
+  const line = spark.match(/class="u-sparkline__line" data-u-series="1" d="([^"]*)"/)[1];
+  assert.ok(
+    honesty(swap(spark, line, line.replace(/L100 [\d.]+/, "L100 90"))).some((f) =>
+      /outside the plot/.test(f.message),
+    ),
+  );
+  // A value outside the declared domain, even with geometry that agrees with it.
+  const narrow = swap(html, /data-u-domain="0 210"/.exec(html)[0], 'data-u-domain="0 150"');
+  const beyond = honesty(narrow).filter((f) => /outside the declared domain/.test(f.message));
+  assert.ok(beyond.length >= 1);
+  const bars = render(specs.revenue);
+  assert.ok(
+    honesty(swap(bars, 'data-u-domain="0 90"', 'data-u-domain="0 80"')).some((f) =>
+      /outside the declared domain/.test(f.message),
+    ),
+  );
+  assert.ok(honesty(swap(bars, 'data-u-domain="0 90"', 'data-u-domain="0 90"')).length === 0);
+});
+
+test("the catalog states exactly what the lint checks", () => {
+  const sentence = JSON.parse(
+    readFileSync(new URL("../../catalog/components/charts.json", import.meta.url), "utf8"),
+  ).requirements.find((item) => /lint/.test(item));
+  for (const claim of [
+    /data-u-value/,
+    /domain/,
+    /stack/i,
+    /vertex|vertices/,
+    /value text|data-u-states/,
+    /not check|does not/,
+  ])
+    assert.match(sentence, claim);
+});
+
+// Sparklines and lines with no points, and with more than one series.
+test("a series with no points is an empty state, never NaN", () => {
+  for (const spec of [
+    { type: "line", spark: true, labels: [], series: [{ label: "S", values: [] }] },
+    {
+      type: "line",
+      spark: true,
+      labels: [],
+      series: [
+        { label: "S", values: [] },
+        { label: "T", values: [] },
+      ],
+    },
+    { type: "line", labels: [], series: [{ label: "S", values: [] }] },
+    { type: "bar", labels: [], series: [{ label: "S", values: [] }] },
+    { type: "stacked", labels: [], series: [{ label: "S", values: [] }] },
+  ]) {
+    const html = render(spec);
+    assert.match(html, /No data/);
+    assert.doesNotMatch(html, /NaN|Infinity|undefined/);
+    assert.equal(marks(spec).length, 0);
+    assert.deepEqual(domain(spec), [0, 1]);
+    assert.deepEqual(honesty(html), []);
+  }
+});
+
+test("a sparkline of several series labels each series by its own extremes, with no NaN", () => {
+  const spec = {
+    type: "line",
+    spark: true,
+    labels: ["a", "b", "c", "d"],
+    series: [
+      { label: "A", values: [20, 5, 50, 30] },
+      { label: "B", values: [100, 90, 95, 80] },
+    ],
+  };
+  const html = render(spec);
+  assert.doesNotMatch(html, /NaN|Infinity|undefined/);
+  const texts = all(spec).filter((n) => n[1].class === "u-sparkline__value");
+  const labels = texts.map((n) => n[2]);
+  for (const expected of ["20", "30", "High 50", "Low 5", "High 100", "Low 80"])
+    assert.ok(labels.includes(expected), `${expected} in ${labels}`);
+  // One shared scale across the series, so they stay comparable.
+  assert.deepEqual(domain(spec), [5, 100]);
+  assert.deepEqual(honesty(html), []);
+  // Series B's first point is its highest and its last its lowest: two points, both labeled.
+  assert.equal(marks(spec).filter((m) => m[1]["data-u-series"] == 2).length, 2);
+  assert.equal(marks(spec).filter((m) => m[1]["data-u-series"] == 1).length, 4);
+  for (const n of all(spec))
+    for (const value of Object.values(n[1])) assert.ok(!/NaN|undefined/.test(String(value)), String(value));
+  // A plain line with several series has no NaN either.
+  assert.doesNotMatch(render(specs.visits), /NaN|Infinity|undefined/);
+});
+
+test("more series than the palette supports throw instead of reusing a color", () => {
+  const many = (count, type) => ({
+    type,
+    labels: ["a", "b"],
+    series: Array.from({ length: count }, (_, i) => ({ label: `S${i}`, values: [1, 2] })),
+  });
+  for (const type of ["bar", "stacked", "line"]) {
+    assert.doesNotThrow(() => layout(many(3, type)));
+    assert.throws(() => layout(many(4, type)), RangeError, type);
+    assert.throws(() => render(many(5, type)), RangeError, type);
+  }
+  assert.throws(() => layout({ ...many(4, "line"), spark: true }), RangeError);
+});
+
+// Compact labels never read higher than the value.
+test("compact chart labels truncate and never round up, in every locale", () => {
+  const spec = (values, locale = "en") => ({
+    type: "bar",
+    labels: values.map((_, i) => `L${i}`),
+    series: [{ label: "S", values }],
+    format: { notation: "compact" },
+    locale,
+  });
+  const texts = (s) =>
+    all(s)
+      .filter((n) => n[1].class === "u-bar-chart__value")
+      .map((n) => n[2]);
+  assert.deepEqual(texts(spec([1999, 999999, 1950, 19999])), ["1.9K", "999K", "1.9K", "19K"]);
+  assert.match(svg(spec([1999, 999999]))[1]["aria-label"], /1\.9K.*999K/);
+  assert.doesNotMatch(svg(spec([1999, 999999]))[1]["aria-label"], /\b2K|1M/);
+  const scales = (locale) => {
+    const out = new Map();
+    for (let e = 3; e <= 12; e++) {
+      const parts = new Intl.NumberFormat(locale, { notation: "compact" }).formatToParts(10 ** e);
+      const word = parts.find((p) => p.type === "compact")?.value;
+      if (word) out.set(word, 10 ** e / Number(parts.find((p) => p.type === "integer").value));
+    }
+    return out;
+  };
+  const values = [999, 1999, 9999, 19999, 99999, 999999, 1999999, 12345678, 999999999];
+  for (const locale of ["en", "de", "fr", "ja", "es", "ko"]) {
+    const map = scales(locale);
+    const symbols = new Intl.NumberFormat(locale).formatToParts(12345.6);
+    const decimal = symbols.find((p) => p.type === "decimal").value;
+    const group = symbols.find((p) => p.type === "group").value;
+    texts(spec(values, locale)).forEach((text, i) => {
+      const number = new RegExp(
+        `\\d+(?:${group.replace(".", "\\.")}\\d{3})*(?:${decimal.replace(".", "\\.")}\\d+)?`,
+      ).exec(text)[0];
+      const word = text.replace(number, "").replace(/[\s  ]/g, "");
+      assert.ok(word === "" || map.has(word), `${locale}: ${text}`);
+      const read = Number(number.split(group).join("").replace(decimal, ".")) * (map.get(word) ?? 1);
+      assert.ok(read <= values[i], `${locale}: ${text} overstates ${values[i]}`);
+    });
   }
 });

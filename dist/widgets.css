@@ -10,7 +10,12 @@
   inline-size: 100%;
   max-inline-size: var(--u-chart-width);
   block-size: auto;
+  aspect-ratio: 320 / 180;
   margin-block: var(--u-space-4) var(--u-space-2);
+  overflow: visible;
+}
+
+.u-bar-chart > svg {
   overflow: visible;
 }
 
@@ -45,9 +50,14 @@
   fill: var(--u-color-on-surface-muted);
 }
 
+.u-bar-chart__label {
+  transform: translateY(1.33em);
+}
+
 .u-bar-chart__value {
   fill: var(--u-color-on-surface);
   font-weight: 600;
+  transform: translateY(-0.33em);
 }
 
 @media (forced-colors: active) {
@@ -395,12 +405,18 @@
   inline-size: 100%;
   max-inline-size: var(--u-chart-width);
   block-size: auto;
+  aspect-ratio: 240 / 56;
   margin-block: var(--u-space-2);
   overflow: visible;
 }
 
 .u-sparkline--plot {
   --u-chart-width: 40rem;
+  aspect-ratio: 320 / 180;
+}
+
+.u-sparkline > svg {
+  overflow: visible;
 }
 
 .u-sparkline__axis {
@@ -441,7 +457,12 @@
   fill: var(--u-color-on-surface-muted);
 }
 
+.u-sparkline--plot .u-sparkline__label {
+  transform: translateY(1.33em);
+}
+
 .u-sparkline__value {
+  transform: translateY(-0.66em);
   fill: var(--u-color-on-surface);
   font-weight: 600;
   paint-order: stroke;

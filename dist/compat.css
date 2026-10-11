@@ -547,6 +547,9 @@
   text-anchor: middle;
   fill: var(--u-color-on-surface-muted);
   }
+  .u-bar-chart-label {
+  transform: translateY(1.33em);
+  }
   @media (forced-colors: active) {
     .u-bar {
     fill: Highlight;

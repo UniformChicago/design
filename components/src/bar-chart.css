@@ -7,7 +7,13 @@
   inline-size: 100%;
   max-inline-size: var(--u-chart-width);
   block-size: auto;
+  aspect-ratio: 320 / 180;
   margin-block: var(--u-space-4) var(--u-space-2);
+  overflow: visible;
+}
+
+/* The marks scale with the chart; the text sits outside that scaling so it keeps the type tokens' real size. */
+.u-bar-chart > svg {
   overflow: visible;
 }
 
@@ -42,9 +48,14 @@
   fill: var(--u-color-on-surface-muted);
 }
 
+.u-bar-chart__label {
+  transform: translateY(1.33em);
+}
+
 .u-bar-chart__value {
   fill: var(--u-color-on-surface);
   font-weight: 600;
+  transform: translateY(-0.33em);
 }
 
 @media (forced-colors: active) {

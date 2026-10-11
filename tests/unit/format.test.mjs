@@ -114,3 +114,107 @@ test("number parsing flags ambiguous input instead of guessing", () => {
   assert.deepEqual(F.parseNumber("", "en"), { ok: false, reason: "empty" });
   assert.deepEqual(F.parseNumber("4,50,000", "en"), { ok: false, reason: "invalid" });
 });
+
+// Reads a compact currency label back to a number in the label's own locale, so a sweep can compare it with
+// the value it was made from.
+function readCompact(text, locale) {
+  const symbols = new Intl.NumberFormat(locale).formatToParts(12345.6);
+  const decimal = symbols.find((p) => p.type === "decimal").value;
+  const group = symbols.find((p) => p.type === "group").value;
+  const escape = (value) => value.replace(/[.]/g, "\\.");
+  const scales = new Map();
+  for (let exponent = 3; exponent <= 12; exponent++) {
+    const parts = new Intl.NumberFormat(locale, { notation: "compact" }).formatToParts(10 ** exponent);
+    const word = parts.find((p) => p.type === "compact")?.value;
+    if (word) scales.set(word, 10 ** exponent / Number(parts.find((p) => p.type === "integer").value));
+  }
+  const number = new RegExp(`\\d+(?:${escape(group)}\\d{3})*(?:${escape(decimal)}\\d+)?`).exec(text)[0];
+  const word = text.replace(number, "").replace(/US\$|\$US|\$|[\s  ]/g, "");
+  assert.ok(word === "" || scales.has(word), `${text}: unknown suffix ${word} in ${locale}`);
+  return Number(number.split(group).join("").replace(decimal, ".")) * (scales.get(word) ?? 1);
+}
+const SWEEP = [
+  999, 1000, 1999, 9999, 19999, 99999, 999999, 1000001, 1999999, 12345678, 999999999, 1999999999,
+];
+
+test("marker prices never overstate in any locale, and callers cannot change that", () => {
+  for (const locale of ["en", "de", "fr", "ja", "es", "pt-BR", "ko"])
+    for (const value of SWEEP) {
+      const { text } = F.markerPrice(value, { locale });
+      assert.ok(readCompact(text, locale) <= value, `${locale}: ${text} overstates ${value}`);
+    }
+  // Caller options cannot loosen the notation, the three digits or the rounding.
+  const hostile = {
+    notation: "standard",
+    roundingMode: "halfExpand",
+    maximumSignificantDigits: 7,
+    minimumFractionDigits: 2,
+  };
+  assert.equal(F.markerPrice(999999, hostile).text, "$999K");
+  assert.equal(F.markerPrice(1999999, hostile).text, "$1.99M");
+  assert.equal(F.markerPrice(999999.99, { notation: "compact", roundingMode: "ceil" }).label, "$999,999.99");
+  assert.equal(
+    F.markerPrice(999999.999, { currency: "USD" }).label,
+    "$999,999.99",
+    "the label is not rounded up",
+  );
+});
+
+test("a date-only value that is not on the calendar is refused, never rolled over", () => {
+  for (const bad of ["2026-02-30", "2026-04-31", "2026-13-01", "2026-00-10", "2026-02-29", "2026-06-00"])
+    assert.throws(() => F.date(bad), RangeError, bad);
+  assert.equal(F.date("2028-02-29"), "Feb 29, 2028", "a real leap day is accepted");
+  assert.equal(F.date("2026-02-28"), "Feb 28, 2026");
+});
+
+test("an offset that disagrees with the zone is not silently re-zoned", () => {
+  // January in Chicago is UTC-6; -05:00 is wrong for it.
+  const wrong = "2026-01-09T14:30:00-05:00[America/Chicago]";
+  assert.equal(F.dateTime(wrong), "Jan 9, 2026, 2:30 PM UTC−05:00", "the stated offset is shown");
+  assert.equal(F.machine(wrong), "2026-01-09T14:30:00-05:00");
+  assert.equal(F.parseTimestamp(wrong).zone, null);
+  assert.throws(() => F.dateTime("2026-01-09T14:30:00-05:00[!America/Chicago]"), RangeError);
+  assert.throws(() => F.time("2026-01-09T14:30:00-05:00[!America/Chicago]"), RangeError);
+  assert.throws(
+    () => F.dateTime("2026-10-09T14:30:00-05:00[!Mars/Olympus]"),
+    RangeError,
+    "a critical unknown zone",
+  );
+  // The matching offset keeps its zone, with or without the critical flag.
+  assert.equal(F.dateTime("2026-01-09T14:30:00-06:00[America/Chicago]"), "Jan 9, 2026, 2:30 PM Central Time");
+  assert.equal(
+    F.dateTime("2026-01-09T14:30:00-06:00[!America/Chicago]"),
+    "Jan 9, 2026, 2:30 PM Central Time",
+  );
+  assert.equal(F.dateTime("2026-07-09T14:30:00-05:00[America/Chicago]"), "Jul 9, 2026, 2:30 PM Central Time");
+  assert.equal(
+    F.dateTime("2026-10-09T14:30:00+05:30[Asia/Kolkata]"),
+    "Oct 9, 2026, 2:30 PM India Standard Time",
+  );
+  // A critical unknown suffix tag is an error; an ordinary one is ignored.
+  assert.throws(() => F.dateTime("2026-10-09T14:30:00Z[!foo=bar]"), RangeError);
+  assert.match(F.dateTime("2026-10-09T14:30:00Z[u-ca=hebrew]"), /UTC$/);
+});
+
+test("the two 1:30 AM instants of a fall-back hour read differently", () => {
+  const first = "2026-11-01T01:30:00-05:00[America/Chicago]";
+  const second = "2026-11-01T01:30:00-06:00[America/Chicago]";
+  assert.notEqual(F.time(first), F.time(second));
+  assert.equal(F.time(first), "1:30 AM Central Daylight Time");
+  assert.equal(F.time(second), "1:30 AM Central Standard Time");
+  assert.match(F.dateTime(first), /Central Daylight Time$/);
+  assert.match(F.dateTime(second), /Central Standard Time$/);
+  assert.equal(F.date(first), "Nov 1, 2026", "a date carries no zone name");
+  // Times that happen once keep the short generic name.
+  assert.equal(F.time("2026-11-01T03:30:00-06:00[America/Chicago]"), "3:30 AM Central Time");
+  assert.equal(F.time("2026-11-01T00:30:00-05:00[America/Chicago]"), "12:30 AM Central Time");
+  assert.equal(F.time("2026-03-08T03:30:00-05:00[America/Chicago]"), "3:30 AM Central Time");
+  assert.equal(F.time("2026-10-09T14:30:00-05:00[America/Chicago]"), "2:30 PM Central Time");
+  // The same holds in a zone that changes clocks the other way and in another language.
+  const sydney = [
+    "2026-04-05T02:30:00+11:00[Australia/Sydney]",
+    "2026-04-05T02:30:00+10:00[Australia/Sydney]",
+  ];
+  assert.notEqual(F.time(sydney[0]), F.time(sydney[1]));
+  assert.notEqual(F.time(first, { locale: "de" }), F.time(second, { locale: "de" }));
+});

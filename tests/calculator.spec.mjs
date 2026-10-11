@@ -1,7 +1,10 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { SITE } from "./support/browser.mjs";
-import { breakdown } from "../workflows/calculator-preview.js";
+import "../interactions/format.js";
+import "../interactions/calculator.js";
+
+const { breakdown } = globalThis.UniformCalculator;
 
 const PAGE = `${SITE}/workflows/calculator.html`;
 const PREVIEW = `${SITE}/workflows/previews/calculator.html`;
@@ -57,7 +60,7 @@ test.describe("assumptions", () => {
 
   test("mortgage insurance appears below 20% down and not at 20%", async ({ page }) => {
     await page.goto(PAGE);
-    await expect(cell(page, "pmi", "amount")).toHaveText("$0");
+    await expect(cell(page, "pmi", "amount")).toHaveText("Not applicable");
     await setDown(page, 19);
     const expected = breakdown({ ...DEFAULTS, downPercent: 19 });
     expect(expected.parts.pmi).toBeGreaterThan(0);
@@ -66,10 +69,10 @@ test.describe("assumptions", () => {
       "0.5% of the loan per year, because the down payment is under 20%",
     );
     await setDown(page, 20);
-    await expect(cell(page, "pmi", "amount")).toHaveText("$0");
+    await expect(cell(page, "pmi", "amount")).toHaveText("Not applicable");
     await expect(cell(page, "pmi", "assumption")).toContainText("Not applied");
     await setDown(page, 21);
-    await expect(cell(page, "pmi", "amount")).toHaveText("$0");
+    await expect(cell(page, "pmi", "amount")).toHaveText("Not applicable");
     await page.getByLabel(/Mortgage insurance rate/).fill("1");
     await setDown(page, 5);
     const five = breakdown({ ...DEFAULTS, downPercent: 5, pmiRate: 1 });
@@ -80,8 +83,11 @@ test.describe("assumptions", () => {
     await page.goto(PAGE);
     await setDown(page, 10);
     await page.getByLabel("Include property tax and home insurance").uncheck();
-    await expect(cell(page, "tax", "amount")).toHaveText("$0");
+    await expect(cell(page, "tax", "amount")).toHaveText("Not applicable");
+    await expect(cell(page, "insurance", "amount")).toHaveText("Not applicable");
     await expect(cell(page, "tax", "assumption")).toHaveText("Not included");
+    await expect(cell(page, "insurance", "assumption")).toHaveText("Not included");
+    await expect(page.locator("[data-u-calculator]")).not.toContainText("$0");
     await expect(page.locator('[data-u-part="tax"]')).toHaveAttribute("data-u-state", "excluded");
     expect(Number((await cell(page, "pmi", "amount").innerText()).replace(/\D/g, ""))).toBeGreaterThan(0);
   });
@@ -90,7 +96,7 @@ test.describe("assumptions", () => {
 test.describe("numeric input", () => {
   test("fields are text inputs with the right keyboard hint, never type=number", async ({ page }) => {
     await page.goto(PAGE);
-    expect(await page.locator("[data-calculator] input[type=number]").count()).toBe(0);
+    expect(await page.locator("[data-u-calculator] input[type=number]").count()).toBe(0);
     for (const id of ["calc-price", "calc-hoa-input", "calc-insurance"]) {
       await expect(page.locator(`#${id}`)).toHaveAttribute("type", "text");
       await expect(page.locator(`#${id}`)).toHaveAttribute("inputmode", "numeric");
@@ -124,11 +130,14 @@ test.describe("numeric input", () => {
       expect(await input.getAttribute("aria-describedby")).toContain(`${id}-error`);
       // Errors are announced through the description, never a live region.
       expect(
-        await page.locator("[data-calculator] [aria-live], [data-calculator] [role=alert]").count(),
+        await page.locator("[data-u-calculator] [aria-live], [data-u-calculator] [role=alert]").count(),
       ).toBe(0);
       await input.blur();
       await expect(input).toHaveValue(text);
-      await expect(page.locator("#calc-payment")).toHaveText("—");
+      // The total cannot be worked out: a dash for the eye and the word Unknown for assistive technology.
+      await expect(page.locator("#calc-payment")).toHaveText("—Unknown");
+      await expect(page.locator("#calc-payment [aria-hidden=true]")).toHaveText("—");
+      await expect(page.locator("#calc-payment .u-sr")).toHaveText("Unknown");
       // Fixing the value clears the error and the results return.
       await input.fill(id === "calc-rate" ? "6.5" : "1000");
       await input.blur();
@@ -136,6 +145,34 @@ test.describe("numeric input", () => {
       await expect(message).toBeHidden();
       await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
     });
+
+  test("one invalid field blanks only the parts that depend on it, and says so", async ({ page }) => {
+    await page.goto(PAGE);
+    await page.locator("#calc-tax-rate").fill("abc");
+    // Property tax depends on the bad rate; the total depends on property tax.
+    await expect(cell(page, "tax", "amount")).toHaveText("—Unknown");
+    await expect(cell(page, "tax", "amount").locator(".u-sr")).toHaveText("Unknown");
+    await expect(page.locator("#calc-payment")).toHaveText("—Unknown");
+    // Everything that does not depend on it keeps its figure and its assumption.
+    const expected = breakdown(DEFAULTS);
+    for (const part of ["pi", "insurance", "hoa"])
+      await expect(cell(page, part, "amount")).toHaveText(money(expected.parts[part]));
+    await expect(cell(page, "pi", "assumption")).toHaveText("6.5% over 30 years, $360,000 borrowed");
+    await expect(cell(page, "insurance", "assumption")).toHaveText("$1,000 per year");
+    await expect(cell(page, "hoa", "assumption")).toHaveText("$250 per month, as entered");
+    await expect(cell(page, "pmi", "amount")).toHaveText("Not applicable");
+    // A bad price blanks what is computed from the price, not the HOA fee or the insurance premium.
+    await page.locator("#calc-tax-rate").fill("1.2");
+    await page.locator("#calc-price").fill("abc");
+    await expect(cell(page, "pi", "amount")).toHaveText("—Unknown");
+    await expect(cell(page, "tax", "amount")).toHaveText("—Unknown");
+    await expect(cell(page, "tax", "assumption")).toHaveText("1.2% of the home price per year");
+    await expect(cell(page, "hoa", "amount")).toHaveText(money(250));
+    await expect(cell(page, "insurance", "amount")).toHaveText(money(83));
+    // No cell is left as a bare dash: every dash is paired with its spoken word.
+    for (const text of await page.locator("[data-u-calculator] [data-u-cell], #calc-payment").allInnerTexts())
+      if (text.includes("—")) expect(text).toContain("Unknown");
+  });
 
   test("valid input is formatted for the page locale only after it is committed", async ({ page }) => {
     await page.goto(PAGE);
@@ -157,12 +194,8 @@ test.describe("numeric input", () => {
       document.documentElement.lang = "de";
       window.UniformCalculatorStrings = {};
     });
-    // Re-mount the preview script against the German page.
-    await page.evaluate(async () => {
-      const module = await import("/workflows/calculator-preview.js?de");
-      const root = document.querySelector("[data-calculator]");
-      module.connectCalculator(root);
-    });
+    // Connect again against the German page.
+    await page.evaluate(() => UniformCalculator.connect(document.querySelector("[data-u-calculator]")));
     await expect(page.locator("#calc-price")).toHaveValue("450.000");
     await expect(page.locator("#calc-rate")).toHaveValue("6,5");
     await expect(page.locator("#calc-payment")).toHaveText(/^3\.\d{3}\s\$$/);
@@ -197,8 +230,22 @@ test.describe("breakdown", () => {
       await page.locator("#calc-taxes").setChecked(input.includeTaxes);
       await setDown(page, input.downPercent);
       const expected = breakdown(input);
-      for (const part of ["pi", "tax", "insurance", "pmi", "hoa"])
-        await expect(cell(page, part, "amount")).toHaveText(money(expected.parts[part]));
+      for (const part of ["pi", "tax", "insurance", "pmi", "hoa"]) {
+        const applies =
+          part === "pmi"
+            ? expected.pmiApplies
+            : part === "tax" || part === "insurance"
+              ? expected.included
+              : true;
+        // A real zero keeps its amount on screen and is announced as "$0, none".
+        if (applies && expected.parts[part] === 0) {
+          await expect(cell(page, part, "amount").locator("[aria-hidden=true]")).toHaveText("$0");
+          await expect(cell(page, part, "amount").locator(".u-sr")).toHaveText("$0, none");
+        } else
+          await expect(cell(page, part, "amount")).toHaveText(
+            applies ? money(expected.parts[part]) : "Not applicable",
+          );
+      }
       await expect(page.locator("#calc-payment")).toHaveText(money(expected.total));
       const shown = await page
         .locator('[data-u-cell="amount"]')
@@ -217,32 +264,47 @@ test.describe("breakdown", () => {
     const plain = await browser.newContext({ javaScriptEnabled: false });
     const bare = await plain.newPage();
     await bare.goto(PAGE);
-    const staticText = await bare.locator("[data-calculator] table").innerText();
+    const staticText = await bare.locator("[data-u-calculator] table").innerText();
     const staticTotal = await bare.locator("#calc-payment").innerText();
     const staticInputs = await bare
-      .locator("[data-calculator] input[type=text]")
+      .locator("[data-u-calculator] input[type=text]")
       .evaluateAll((items) => items.map((item) => item.value));
     await plain.close();
     await page.goto(PAGE);
     await expect(page.locator("#calc-payment")).toHaveText(staticTotal);
-    expect((await page.locator("[data-calculator] table").innerText()).replace(/\s+/g, " ")).toBe(
+    expect((await page.locator("[data-u-calculator] table").innerText()).replace(/\s+/g, " ")).toBe(
       staticText.replace(/\s+/g, " "),
     );
     await expect(page.locator("#calc-payment")).toHaveText(staticTotal);
     expect(
       await page
-        .locator("[data-calculator] input[type=text]")
+        .locator("[data-u-calculator] input[type=text]")
         .evaluateAll((items) => items.map((item) => item.value)),
     ).toEqual(staticInputs);
   });
 
+  test("the shipped files alone run the calculator, with no workflow page script", async ({ page }) => {
+    // The pattern markup plus dist/format.js and dist/calculator.js: what an adopter loads.
+    await page.goto("/dist/patterns/calculator.html");
+    await expect(page.locator("#calc-payment")).toHaveText(money(breakdown(DEFAULTS).total));
+    await page.addScriptTag({ url: "/dist/format.js" });
+    await page.addScriptTag({ url: "/dist/calculator.js" });
+    await page.locator("#calc-price").fill("abc");
+    await expect(page.locator("#calc-price")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#calc-payment .u-sr")).toHaveText("Unknown");
+    await page.locator("#calc-price").fill("500000");
+    await expect(page.locator("#calc-payment")).toHaveText(
+      money(breakdown({ ...DEFAULTS, price: 500000 }).total),
+    );
+  });
+
   test("script text comes from the strings object and can be overridden", async ({ page }) => {
     await page.goto(PAGE);
-    await page.evaluate(async () => {
-      const module = await import("/workflows/calculator-preview.js?strings");
-      const root = document.querySelector("[data-calculator]");
-      module.connectCalculator(root, { strings: { notIncluded: "Omitted", empty: "Required" } });
-    });
+    await page.evaluate(() =>
+      UniformCalculator.connect(document.querySelector("[data-u-calculator]"), {
+        strings: { notIncluded: "Omitted", empty: "Required" },
+      }),
+    );
     await page.locator("#calc-taxes").uncheck();
     await expect(cell(page, "tax", "assumption")).toHaveText("Omitted");
     await page.locator("#calc-price").fill("");
@@ -256,12 +318,13 @@ test.describe("without JavaScript", () => {
   test("the static breakdown lists every part, assumption and total", async ({ page }) => {
     await page.goto(PAGE);
     const expected = breakdown(DEFAULTS);
-    for (const part of ["pi", "tax", "insurance", "pmi", "hoa"])
+    for (const part of ["pi", "tax", "insurance", "hoa"])
       await expect(cell(page, part, "amount")).toHaveText(money(expected.parts[part]));
+    await expect(cell(page, "pmi", "amount")).toHaveText("Not applicable");
     await expect(page.locator("#calc-payment")).toHaveText(money(expected.total));
     await expect(cell(page, "tax", "assumption")).toHaveText("1.2% of the home price per year");
     await expect(page.getByLabel(/Mortgage insurance rate/)).toHaveValue("0.5");
-    await expect(page.locator("[data-calculator] .u-table")).toBeVisible();
+    await expect(page.locator("[data-u-calculator] .u-table")).toBeVisible();
     expect(await page.locator(".u-donut-chart").count()).toBe(0);
   });
 });

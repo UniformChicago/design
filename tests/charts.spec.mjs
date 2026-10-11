@@ -106,7 +106,7 @@ test.describe("drawn from data in the browser", () => {
   test("every chart states its data in a text alternative", async ({ page }) => {
     await drawAll(page);
     for (const [name, id] of Object.entries(IDS)) {
-      const svg = page.locator(`#${id} svg`);
+      const svg = page.locator(`#${id} svg[role="img"]`);
       await expect(svg).toHaveAttribute("role", "img");
       const label = await svg.getAttribute("aria-label");
       expect(label.startsWith(specs[name].title)).toBe(true);
@@ -133,7 +133,7 @@ test.describe("drawn from data in the browser", () => {
         series: [{ label: "S", values: [3] }],
       }),
     );
-    expect(await page.locator("#german svg").count()).toBe(1);
+    expect(await page.locator("#german svg[role=img]").count()).toBe(1);
     expect(await page.locator("#german rect").count()).toBe(1);
     // Live data that cannot be drawn honestly throws instead of drawing.
     expect(
@@ -157,7 +157,7 @@ test.describe("drawn from data in the browser", () => {
     await page.evaluate(() =>
       UniformCharts.draw(document.getElementById("bar"), { type: "bar", labels: [], series: [] }),
     );
-    await expect(page.locator("#bar svg")).toContainText("No data");
+    await expect(page.locator("#bar svg[role=img]")).toContainText("No data");
     expect(await page.locator("#bar rect").count()).toBe(0);
   });
 
@@ -176,6 +176,61 @@ test.describe("drawn from data in the browser", () => {
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
     ).toBe(true);
+  });
+
+  // Text is drawn outside the scaled plot: a label is the type token's size on a phone and on a desktop, not
+  // the size of the viewBox unit it was placed in.
+  for (const width of [320, 375, 768, 1280])
+    test(`chart text renders at the label type size at ${width}px wide`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await drawAll(page);
+      const token = await page.evaluate(() => {
+        const probe = document.createElement("div");
+        probe.style.fontSize = "var(--u-font-size-label)";
+        document.body.append(probe);
+        const size = parseFloat(getComputedStyle(probe).fontSize);
+        probe.remove();
+        return size;
+      });
+      expect(token).toBeGreaterThanOrEqual(12);
+      const sizes = await page.$$eval("svg[role=img] text", (nodes) =>
+        nodes.map((node) => {
+          const matrix = node.getScreenCTM();
+          return {
+            text: node.textContent,
+            cls: node.getAttribute("class"),
+            size: parseFloat(getComputedStyle(node).fontSize) * Math.hypot(matrix.a, matrix.b),
+          };
+        }),
+      );
+      expect(sizes.length).toBeGreaterThan(20);
+      for (const { text, cls, size } of sizes) {
+        expect(size, `${cls} "${text}"`).toBeGreaterThanOrEqual(12 - 0.01);
+        expect(size, `${cls} "${text}"`).toBeCloseTo(token, 1);
+      }
+    });
+
+  test("value text stays over its mark as the chart is resized", async ({ page }) => {
+    await drawAll(page);
+    const offsets = async () =>
+      page.$$eval("#bar text.u-bar-chart__value", (texts) =>
+        texts.map((text, i) => {
+          const bar = document.querySelectorAll("#bar rect")[i].getBoundingClientRect();
+          const box = text.getBoundingClientRect();
+          return {
+            centre: Math.abs(box.left + box.width / 2 - (bar.left + bar.width / 2)),
+            gap: bar.top - box.bottom,
+          };
+        }),
+      );
+    for (const width of [375, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const { centre, gap } of await offsets()) {
+        expect(centre).toBeLessThan(1.5);
+        expect(gap, "the value sits just above its bar, never inside it").toBeGreaterThanOrEqual(-2);
+        expect(gap).toBeLessThan(16);
+      }
+    }
   });
 
   test("forced colors keep the series distinguishable", async ({ page }) => {
@@ -202,7 +257,7 @@ test.describe("drawn from data in the browser", () => {
     // Marks stay visible: every bar has an outline even where fills collapse to the page color.
     for (const width of await style("#stacked rect", ["strokeWidth"]))
       expect(parseFloat(width)).toBeGreaterThan(0);
-    await expect(page.locator("#bar svg")).toHaveAttribute("role", "img");
+    await expect(page.locator("#bar svg[role=img]")).toHaveAttribute("role", "img");
   });
 });
 
