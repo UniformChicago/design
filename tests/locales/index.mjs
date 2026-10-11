@@ -154,7 +154,7 @@ export function clippedText(sideways = true) {
     if (
       !node.data.trim() ||
       !el.checkVisibility?.({ visibilityProperty: true }) ||
-      el.closest("script,style,.u-sr,.maplibregl-marker")
+      el.closest("script,style,.u-sr,.u-skip:not(:focus),.maplibregl-marker")
     )
       continue;
     const range = document.createRange();

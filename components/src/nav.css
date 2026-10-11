@@ -16,12 +16,12 @@
   min-height: var(--u-density-row);
   padding: 6px 10px;
   border: 0;
-  border-left: 2px solid var(--u-color-border);
+  border-inline-start: 2px solid var(--u-color-border);
   border-radius: 0;
   background: transparent;
   color: var(--u-color-on-surface-muted);
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
   transition-property: background-color;
@@ -43,7 +43,7 @@
 
 /* Selected: the pressed layer, which the current item keeps while it is hovered. */
 .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-left-color: var(--u-color-brand);
+  border-inline-start-color: var(--u-color-brand);
   background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
   font-weight: 600;

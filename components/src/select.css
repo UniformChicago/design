@@ -27,12 +27,15 @@
 .u-select::after {
   content: "";
   position: absolute;
-  right: var(--u-space-4);
+  inset-inline-end: var(--u-space-4);
   top: 50%;
   width: 7px;
   height: 7px;
+  /* lint-allow physical: the caret is two borders of a square turned 45deg, so it looks the same in both
+     directions; its place follows the writing direction through inset-inline-end. */
   border-right: 1.5px solid var(--u-color-on-surface-muted);
   border-bottom: 1.5px solid var(--u-color-on-surface-muted);
+  /* lint-allow physical: rotation of that symmetric caret; the vertical shift is not horizontal. */
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }

@@ -1,0 +1,88 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { lintStylesheet, physicalProblems } from "../../scripts/lint-css.mjs";
+
+const rules = (source) =>
+  lintStylesheet("components/src/x.css", source).map((p) => p.match(/\[([a-z-]+)\]/)[1]);
+
+test("physical sides are rejected, one finding per declaration", () => {
+  const bad = [
+    ".a { left: 0; }",
+    ".a { right: 1px; }",
+    ".a { margin-left: 1px; }",
+    ".a { padding-right: 1px; }",
+    ".a { border-left: 1px solid red; }",
+    ".a { border-right-color: red; }",
+    ".a { border-top-left-radius: 2px; }",
+    ".a { scroll-margin-left: 2px; }",
+    ".a { text-align: left; }",
+    ".a { text-align: right; }",
+    ".a { float: right; }",
+    ".a { margin: 0 1px 0 2px; }",
+    ".a { inset: auto auto 1px 1px; }",
+    ".a { border-radius: 4px 0 0 4px; }",
+    ".a { background: linear-gradient(to right, red, blue); }",
+    ".a { background-position: left center; }",
+    ".a { justify-content: right; }",
+    ".a { transform: translateX(calc((1 - var(--x)) * -100%)); }",
+    ".a { transform: translateY(-70%) rotate(45deg); }",
+  ];
+  for (const css of bad)
+    assert.deepEqual(
+      rules(css).filter((r) => r === "logical"),
+      ["logical"],
+      css,
+    );
+});
+
+test("logical sides and symmetric shorthands pass", () => {
+  const good = [
+    ".a { inset-inline-start: 0; margin-inline: auto 1px; padding-inline-end: 2px; }",
+    ".a { text-align: start; text-align: end; text-align: center; float: inline-end; }",
+    ".a { margin: 0 auto; padding: 1px 2px 3px; inset: 0 0 auto; border-radius: 4px 4px 0 0; }",
+    ".a { transform: translateY(-50%); }",
+  ];
+  for (const css of good) assert.deepEqual(physicalProblems("x.css", css), [], css);
+});
+
+test("an allow comment with a reason documents an exception; one without a reason does not", () => {
+  assert.deepEqual(
+    physicalProblems("x.css", ".a {\n  /* lint-allow physical: the renderer pins it */\n  left: 0;\n}"),
+    [],
+  );
+  assert.deepEqual(
+    physicalProblems("x.css", ".a {\n  /* lint-allow physical: two lines\n     of reason */\n  left: 0;\n}"),
+    [],
+  );
+  assert.equal(physicalProblems("x.css", ".a {\n  /* lint-allow physical: */\n  left: 0;\n}").length, 1);
+  assert.equal(
+    physicalProblems("x.css", ".a {\n  /* lint-allow physical: why */\n  color: red;\n}\n.b {\n  left: 0;\n}")
+      .length,
+    1,
+  );
+});
+
+test("comment prose is not read as a declaration", () => {
+  assert.deepEqual(physicalProblems("x.css", "/* left: 0 and text-align: left */\n.a { color: red; }"), []);
+});
+
+test("a tokenized color transition over 200ms is rejected like a literal one", () => {
+  const slow = [
+    ".a { transition-property: background-color; transition-duration: var(--u-motion-duration-slow); }",
+    ".a { transition: color var(--u-motion-duration-slow) ease; }",
+    ".a { transition: color 0.3s ease; }",
+    ".a { transition-property: opacity, color; transition-duration: var(--u-motion-duration-fast), var(--u-motion-duration-loop); }",
+  ];
+  for (const css of slow) assert.ok(rules(css).includes("animation"), css);
+  const fine = [
+    ".a { transition-property: background-color; transition-duration: var(--u-motion-duration-fast); }",
+    ".a { transition-property: background-color; transition-duration: var(--u-motion-duration-base); }",
+    ".a { transition-property: transform; transition-duration: var(--u-motion-duration-slow); }",
+    ".a { transition: color var(--u-motion-duration-fast) ease, opacity var(--u-motion-duration-slow) ease; }",
+  ];
+  for (const css of fine) assert.ok(!rules(css).includes("animation"), css);
+});
+
+test("a color transition whose duration is not a motion token is rejected", () => {
+  assert.ok(rules(".a { transition: color var(--my-time) ease; }").includes("animation"));
+});

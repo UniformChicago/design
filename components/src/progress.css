@@ -16,6 +16,7 @@
   height: 100%;
   border-radius: inherit;
   background: var(--u-color-primary);
+  /* lint-allow physical: slides along the bar from its start; the :dir(rtl) rule below mirrors it. */
   transform: translateX(calc((1 - var(--u-progress)) * -100%));
   transition-property: transform;
   transition-duration: var(--u-motion-duration-slow);
@@ -23,6 +24,7 @@
 }
 
 .u-progress > span:dir(rtl) {
+  /* lint-allow physical: the mirror of the slide above. */
   transform: translateX(calc((1 - var(--u-progress)) * 100%));
 }
 

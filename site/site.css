@@ -43,7 +43,9 @@ html {
 }
 .s-main {
   min-width: 0;
-  padding: 0 0 var(--u-space-7) var(--u-space-6);
+  padding: 0;
+  padding-block-end: var(--u-space-7);
+  padding-inline-start: var(--u-space-6);
 }
 .s-main > section {
   padding-top: calc(var(--u-space-7) * 1.5);
@@ -105,7 +107,8 @@ html {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 var(--u-space-2) 0 var(--u-space-5);
+  padding: 0;
+  padding-inline: var(--u-space-5) var(--u-space-2);
   border-bottom: 1px solid var(--u-color-border);
   color: var(--u-color-on-surface-muted);
   font: 500 var(--u-font-size-label)/var(--u-line-height-none) var(--u-font-mono);
@@ -217,7 +220,7 @@ html {
   overflow-wrap: anywhere;
 }
 .s-card .s-token-heading {
-  padding-right: var(--u-space-2);
+  padding-inline-end: var(--u-space-2);
 }
 .s-copy {
   display: inline-flex;
@@ -352,7 +355,8 @@ html {
   }
   .s-side {
     gap: var(--u-space-2);
-    padding: var(--u-space-3) var(--u-space-4) var(--u-space-3) 0;
+    padding: var(--u-space-3) 0;
+    padding-inline-end: var(--u-space-4);
   }
   .s-side ul {
     display: contents;
@@ -473,7 +477,7 @@ html {
     var(--u-color-on-surface-muted) 85%,
     var(--u-color-on-surface)
   ); /* less lightened */
-  border-left-width: 1px; /* narrower active indicator */
+  border-inline-start-width: 1px; /* narrower active indicator */
 }
 .s-side .u-nav a[aria-current] {
   color: var(--u-color-on-surface);
@@ -509,7 +513,7 @@ html {
 .s-code--single .s-code-bar {
   min-height: 0;
   border-bottom: 0;
-  border-right: 1px solid var(--u-color-border);
+  border-inline-end: 1px solid var(--u-color-border);
   padding: var(--u-space-2) var(--u-space-3);
 }
 .s-code--single pre {
@@ -518,7 +522,7 @@ html {
   flex: 1;
 }
 .s-code--single .s-copy {
-  margin-left: auto;
+  margin-inline-start: auto;
   min-height: 0;
   height: auto;
   align-self: stretch;
@@ -681,7 +685,7 @@ html {
   font-size: var(--u-font-size-body);
 }
 .s-spec-listing-end {
-  margin-left: auto;
+  margin-inline-start: auto;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -766,16 +770,16 @@ html {
 /* Opinionated Rules */
 .s-rule {
   padding: var(--u-space-3) var(--u-space-4);
-  border-left: 2px solid var(--u-color-border);
+  border-inline-start: 2px solid var(--u-color-border);
   margin-bottom: var(--u-space-4);
   font-size: var(--u-font-size-body);
   background: var(--u-bg-raised);
 }
 .s-rule--do {
-  border-left-color: var(--u-color-success);
+  border-inline-start-color: var(--u-color-success);
 }
 .s-rule--dont {
-  border-left-color: var(--u-color-danger);
+  border-inline-start-color: var(--u-color-danger);
 }
 
 .s-spacing-demo {
@@ -793,7 +797,7 @@ html {
 }
 .s-spacing-anno {
   position: absolute;
-  left: -100px;
+  inset-inline-start: -100px;
   font-family: var(--u-font-mono);
   font-size: var(--u-font-size-label);
   color: var(--u-color-brand);

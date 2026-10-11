@@ -24,7 +24,7 @@
 
 .u-app__nav {
   padding: var(--u-space-6) var(--u-space-5);
-  border-right: 1px solid var(--u-color-border);
+  border-inline-end: 1px solid var(--u-color-border);
   background: var(--u-color-surface-raised);
 }
 
@@ -37,7 +37,7 @@
     grid-template-columns: 1fr;
   }
   .u-app__nav {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--u-color-border);
     padding: var(--u-space-4) var(--u-space-5);
   }
@@ -215,8 +215,8 @@
     position: absolute;
     z-index: var(--u-z-sticky);
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     padding: var(--u-space-3) var(--u-space-4);
     margin: 0;
     background: var(--u-color-surface);

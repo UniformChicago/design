@@ -141,7 +141,7 @@
 .u-map-card > .u-context-trigger {
   position: absolute;
   top: var(--u-space-3);
-  right: var(--u-space-3);
+  inset-inline-end: var(--u-space-3);
 }
 
 .u-map-card {
@@ -158,7 +158,7 @@
 .u-map-card__note {
   position: absolute;
   top: var(--u-space-3);
-  right: calc(44px + var(--u-space-3) * 2);
+  inset-inline-end: calc(44px + var(--u-space-3) * 2);
   z-index: var(--u-z-float);
   max-width: calc(100% - 44px - var(--u-space-3) * 3);
   padding: var(--u-space-1) var(--u-space-3);
@@ -355,6 +355,10 @@
   animation: u-map-loading var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
 
+[data-u-state="loading"] .u-map-state__track:dir(rtl)::after {
+  animation-name: u-map-loading-rtl;
+}
+
 [data-u-state="loading"] .u-map-state__markers {
   animation: u-map-placeholder var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
@@ -365,10 +369,23 @@
 
 @keyframes u-map-loading {
   from {
+
     transform: translateX(-100%);
   }
   to {
+
     transform: translateX(290%);
+  }
+}
+
+@keyframes u-map-loading-rtl {
+  from {
+
+    transform: translateX(100%);
+  }
+  to {
+
+    transform: translateX(-290%);
   }
 }
 
@@ -427,7 +444,8 @@
   display: flex;
   align-items: center;
   height: 48px;
-  margin: 0 0 0 auto;
+  margin: 0;
+  margin-inline-start: auto;
 }
 
 .u-map__guide {
@@ -589,7 +607,7 @@
 .u-map__dismiss {
   position: absolute;
   top: var(--u-space-2);
-  right: var(--u-space-2);
+  inset-inline-end: var(--u-space-2);
   z-index: var(--u-z-raised);
   background: var(--u-color-surface);
 }
@@ -608,8 +626,8 @@
   .u-map__selection {
     position: fixed;
     top: 0;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     z-index: var(--u-z-overlay);
     margin: 0;
     padding: 0;
@@ -681,9 +699,10 @@
   .u-map__dismiss {
     position: sticky;
     top: var(--u-space-3);
-    right: auto;
+    inset-inline-end: auto;
     display: grid;
-    margin: var(--u-space-3) var(--u-space-3) calc(-44px - var(--u-space-3)) auto;
+    margin-block: var(--u-space-3) calc(-44px - var(--u-space-3));
+    margin-inline: auto var(--u-space-3);
     box-shadow: 0 0 0 1px var(--u-color-border);
   }
 }
@@ -716,7 +735,7 @@
 }
 
 .u-map__layout[data-u-view="list"] .u-map-card h2 {
-  padding-right: 48px;
+  padding-inline-end: 48px;
   font-size: var(--u-font-size-heading);
   line-height: var(--u-line-height-snug);
 }

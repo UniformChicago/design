@@ -239,7 +239,7 @@
   width: 12px;
   height: 12px;
   border-radius: var(--u-radius-full);
-  margin-right: var(--u-space-2);
+  margin-inline-end: var(--u-space-2);
 }
 
 .u-legend__swatch[data-u-series="1"] {
@@ -288,6 +288,7 @@
 .u-slider::-webkit-slider-runnable-track {
   width: 100%;
   height: 6px;
+
   background: linear-gradient(
     to right,
     var(--u-color-link) var(--u-slider-progress),
@@ -296,15 +297,34 @@
   border-radius: var(--u-radius-full);
 }
 
+.u-slider:dir(rtl)::-webkit-slider-runnable-track {
+
+  background: linear-gradient(
+    to left,
+    var(--u-color-link) var(--u-slider-progress),
+    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+  );
+}
+
 .u-slider::-moz-range-track {
   width: 100%;
   height: 6px;
+
   background: linear-gradient(
     to right,
     var(--u-color-link) var(--u-slider-progress),
     color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
   );
   border-radius: var(--u-radius-full);
+}
+
+.u-slider:dir(rtl)::-moz-range-track {
+
+  background: linear-gradient(
+    to left,
+    var(--u-color-link) var(--u-slider-progress),
+    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+  );
 }
 
 .u-slider::-webkit-slider-thumb {
@@ -524,7 +544,7 @@
 .u-viewer__close {
   position: absolute;
   top: var(--u-space-5);
-  right: var(--u-space-5);
+  inset-inline-end: var(--u-space-5);
   background: var(--u-color-surface);
   border: 0;
   color: var(--u-color-on-surface);
@@ -572,11 +592,11 @@
 }
 
 .u-viewer__nav--prev {
-  left: var(--u-space-5);
+  inset-inline-start: var(--u-space-5);
 }
 
 .u-viewer__nav--next {
-  right: var(--u-space-5);
+  inset-inline-end: var(--u-space-5);
 }
 
 .u-viewer__caption {
@@ -584,7 +604,7 @@
   bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
   padding: var(--u-space-3);
   line-height: var(--u-line-height-normal);
-  left: 0;
+  inset-inline-start: 0;
   width: 100%;
   text-align: center;
   font-size: var(--u-font-size-lede);

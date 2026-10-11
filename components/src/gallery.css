@@ -39,7 +39,9 @@
 
 .u-gallery figcaption {
   position: absolute;
-  inset: auto auto var(--u-space-2) var(--u-space-2);
+  inset: auto;
+  inset-block-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
@@ -103,7 +105,7 @@
     scroll-snap-stop: always;
   }
   .u-gallery__photos figcaption {
-    left: auto;
-    right: var(--u-space-2);
+    inset-inline-start: auto;
+    inset-inline-end: var(--u-space-2);
   }
 }

@@ -39,7 +39,7 @@
 }
 
 .u-field input[type="file"]::file-selector-button {
-  margin-right: var(--u-space-3);
+  margin-inline-end: var(--u-space-3);
   padding: 6px 10px;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);

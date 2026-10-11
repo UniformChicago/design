@@ -66,7 +66,9 @@
 
 .u-carousel figcaption {
   position: absolute;
-  inset: auto auto var(--u-space-2) var(--u-space-2);
+  inset: auto;
+  inset-block-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
@@ -117,7 +119,9 @@
 
 .u-gallery figcaption {
   position: absolute;
-  inset: auto auto var(--u-space-2) var(--u-space-2);
+  inset: auto;
+  inset-block-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
@@ -181,8 +185,8 @@
     scroll-snap-stop: always;
   }
   .u-gallery__photos figcaption {
-    left: auto;
-    right: var(--u-space-2);
+    inset-inline-start: auto;
+    inset-inline-end: var(--u-space-2);
   }
 }
 .u-property__facts {
@@ -224,8 +228,8 @@
 
 .u-property__overview {
   align-self: start;
-  border-left: 1px solid var(--u-color-border);
-  padding-left: var(--u-space-6);
+  border-inline-start: 1px solid var(--u-color-border);
+  padding-inline-start: var(--u-space-6);
 }
 
 .u-property__overview .u-section-heading {
@@ -252,7 +256,7 @@
     gap: var(--u-space-5);
   }
   .u-property__overview {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--u-color-border);
     padding: var(--u-space-4) 0 0;
   }
@@ -310,7 +314,7 @@
   display: flex;
   align-items: center;
   gap: var(--u-space-2);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 
 .u-button--icon {

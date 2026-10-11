@@ -6,7 +6,7 @@
   display: inline-block;
   width: var(--u-dot-size);
   height: var(--u-dot-size);
-  margin-left: var(--u-dot-gap);
+  margin-inline-start: var(--u-dot-gap);
   border-radius: 50%;
   background: var(--u-color-brand);
   vertical-align: baseline;

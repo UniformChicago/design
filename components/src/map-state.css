@@ -115,6 +115,10 @@
   animation: u-map-loading var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
 
+[data-u-state="loading"] .u-map-state__track:dir(rtl)::after {
+  animation-name: u-map-loading-rtl;
+}
+
 [data-u-state="loading"] .u-map-state__markers {
   animation: u-map-placeholder var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
@@ -123,12 +127,27 @@
   opacity: 0.45;
 }
 
+/* The loading bar sweeps from the start side to the end side, so the keyframes are written once per
+   direction. */
 @keyframes u-map-loading {
   from {
+    /* lint-allow physical: left-to-right sweep; u-map-loading-rtl is its mirror. */
     transform: translateX(-100%);
   }
   to {
+    /* lint-allow physical: left-to-right sweep. */
     transform: translateX(290%);
+  }
+}
+
+@keyframes u-map-loading-rtl {
+  from {
+    /* lint-allow physical: right-to-left sweep. */
+    transform: translateX(100%);
+  }
+  to {
+    /* lint-allow physical: right-to-left sweep. */
+    transform: translateX(-290%);
   }
 }
 

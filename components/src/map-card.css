@@ -44,7 +44,7 @@
 .u-map-card > .u-context-trigger {
   position: absolute;
   top: var(--u-space-3);
-  right: var(--u-space-3);
+  inset-inline-end: var(--u-space-3);
 }
 
 /* Pressed: the whole card responds while its select control is held down, on touch as on mouse. */
@@ -63,7 +63,7 @@
 .u-map-card__note {
   position: absolute;
   top: var(--u-space-3);
-  right: calc(44px + var(--u-space-3) * 2);
+  inset-inline-end: calc(44px + var(--u-space-3) * 2);
   z-index: var(--u-z-float);
   max-width: calc(100% - 44px - var(--u-space-3) * 3);
   padding: var(--u-space-1) var(--u-space-3);

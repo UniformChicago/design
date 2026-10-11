@@ -10,7 +10,7 @@
   min-width: 0;
   background: var(--u-color-surface-raised);
   padding: var(--u-space-5) var(--u-space-4);
-  border-right: 1px solid var(--u-color-border);
+  border-inline-end: 1px solid var(--u-color-border);
 }
 .g-presets.u-nav button {
   display: grid;
@@ -125,7 +125,7 @@
   font-size: var(--u-font-size-body);
 }
 .g-editor summary span {
-  float: right;
+  float: inline-end;
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-label);
 }
@@ -178,7 +178,7 @@
     grid-template-columns: 1fr;
   }
   .g-library {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--u-color-border);
   }
   .g-customize {

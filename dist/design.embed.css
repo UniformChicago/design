@@ -746,7 +746,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   content: "";
   position: absolute;
   top: 0;
-  left: 0;
+  inset-inline-start: 0;
   bottom: 0;
   width: 2px;
   background: var(--u-color-info);
@@ -836,7 +836,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   display: inline-block;
   width: var(--u-dot-size);
   height: var(--u-dot-size);
-  margin-left: var(--u-dot-gap);
+  margin-inline-start: var(--u-dot-gap);
   border-radius: 50%;
   background: var(--u-color-brand);
   vertical-align: baseline;
@@ -936,7 +936,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   margin-top: 6px;
 }
 .u-root .u-field input[type="file"]::file-selector-button {
-  margin-right: var(--u-space-3);
+  margin-inline-end: var(--u-space-3);
   padding: 6px 10px;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
@@ -985,12 +985,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   min-height: var(--u-density-row);
   padding: 6px 10px;
   border: 0;
-  border-left: 2px solid var(--u-color-border);
+  border-inline-start: 2px solid var(--u-color-border);
   border-radius: 0;
   background: transparent;
   color: var(--u-color-on-surface-muted);
   font: inherit;
-  text-align: left;
+  text-align: start;
   text-decoration: none;
   cursor: pointer;
   transition-property: background-color;
@@ -1008,7 +1008,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   color: var(--u-color-on-surface);
 }
 .u-root .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-left-color: var(--u-color-brand);
+  border-inline-start-color: var(--u-color-brand);
   background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
   font-weight: 600;
@@ -1048,12 +1048,14 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   height: 100%;
   border-radius: inherit;
   background: var(--u-color-primary);
+
   transform: translateX(calc((1 - var(--u-progress)) * -100%));
   transition-property: transform;
   transition-duration: var(--u-motion-duration-slow);
   transition-timing-function: var(--u-motion-easing-enter);
 }
 .u-root .u-progress > span:dir(rtl) {
+
   transform: translateX(calc((1 - var(--u-progress)) * 100%));
 }
 .u-root .u-meter {
@@ -1103,12 +1105,14 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-select::after {
   content: "";
   position: absolute;
-  right: var(--u-space-4);
+  inset-inline-end: var(--u-space-4);
   top: 50%;
   width: 7px;
   height: 7px;
+
   border-right: 1.5px solid var(--u-color-on-surface-muted);
   border-bottom: 1.5px solid var(--u-color-on-surface-muted);
+
   transform: translateY(-70%) rotate(45deg);
   pointer-events: none;
 }
@@ -1149,10 +1153,19 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-skip {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .u-root .u-skip:focus {
-  left: var(--u-space-5);
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  inset-inline-start: var(--u-space-5);
   top: var(--u-space-3);
   z-index: var(--u-z-modal);
   padding: var(--u-space-3);
@@ -1175,7 +1188,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-table th,
 .u-root .u-table td {
-  text-align: left;
+  text-align: start;
   padding: var(--u-density-cell) var(--u-space-3);
   border-bottom: 1px solid var(--u-color-border);
   vertical-align: top;
@@ -1189,7 +1202,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-table th:first-child,
 .u-root .u-table td:first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 .u-root .u-table tbody tr:last-child > :is(th, td),
 .u-root .u-table tbody tr:nth-last-child(1 of :not([hidden])) > :is(th, td) {
@@ -1432,7 +1445,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-activity {
   list-style: none;
-  padding: 0 0 0 var(--u-space-4);
+  padding: 0;
+  padding-inline-start: var(--u-space-4);
   margin: var(--u-space-4) 0 0;
 }
 .u-root .u-activity li {
@@ -1445,7 +1459,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-activity li::before {
   content: "";
   position: absolute;
-  left: -21px;
+  inset-inline-start: -21px;
   top: 6px;
   width: 8px;
   height: 8px;
@@ -1468,13 +1482,13 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-activity li {
   position: relative;
-  padding-left: var(--u-space-5);
+  padding-inline-start: var(--u-space-5);
   padding-bottom: var(--u-space-5);
 }
 .u-root .u-activity li::before {
   content: "";
   position: absolute;
-  left: 5px;
+  inset-inline-start: 5px;
   top: 6px;
   width: 10px;
   height: 10px;
@@ -1485,7 +1499,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-activity li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 9px;
+  inset-inline-start: 9px;
   top: 16px;
   bottom: -6px;
   width: 2px;
@@ -1523,7 +1537,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-app__nav {
   padding: var(--u-space-6) var(--u-space-5);
-  border-right: 1px solid var(--u-color-border);
+  border-inline-end: 1px solid var(--u-color-border);
   background: var(--u-color-surface-raised);
 }
 .u-root .u-app__nav nav {
@@ -1534,7 +1548,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     grid-template-columns: 1fr;
   }
   .u-root .u-app__nav {
-    border-right: 0;
+    border-inline-end: 0;
     border-bottom: 1px solid var(--u-color-border);
     padding: var(--u-space-4) var(--u-space-5);
   }
@@ -1692,8 +1706,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     position: absolute;
     z-index: var(--u-z-sticky);
     top: 100%;
-    left: 0;
-    right: 0;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
     padding: var(--u-space-3) var(--u-space-4);
     margin: 0;
     background: var(--u-color-surface);
@@ -1851,7 +1865,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-step-list li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 13px;
+  inset-inline-start: 13px;
   top: 34px;
   bottom: 6px;
   width: 1px;
@@ -2058,7 +2072,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-carousel figcaption {
   position: absolute;
-  inset: auto auto var(--u-space-2) var(--u-space-2);
+  inset: auto;
+  inset-block-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
@@ -2103,7 +2119,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-gallery figcaption {
   position: absolute;
-  inset: auto auto var(--u-space-2) var(--u-space-2);
+  inset: auto;
+  inset-block-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
@@ -2163,8 +2181,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     scroll-snap-stop: always;
   }
   .u-root .u-gallery__photos figcaption {
-    left: auto;
-    right: var(--u-space-2);
+    inset-inline-start: auto;
+    inset-inline-end: var(--u-space-2);
   }
 }
 .u-root .u-property__facts {
@@ -2200,8 +2218,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-property__overview {
   align-self: start;
-  border-left: 1px solid var(--u-color-border);
-  padding-left: var(--u-space-6);
+  border-inline-start: 1px solid var(--u-color-border);
+  padding-inline-start: var(--u-space-6);
 }
 .u-root .u-property__overview .u-section-heading {
   font-size: var(--u-font-size-body);
@@ -2223,7 +2241,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     gap: var(--u-space-5);
   }
   .u-root .u-property__overview {
-    border-left: 0;
+    border-inline-start: 0;
     border-top: 1px solid var(--u-color-border);
     padding: var(--u-space-4) 0 0;
   }
@@ -2278,7 +2296,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   display: flex;
   align-items: center;
   gap: var(--u-space-2);
-  margin-left: auto;
+  margin-inline-start: auto;
 }
 .u-root .u-button--icon {
   display: inline-flex;

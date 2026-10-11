@@ -27,7 +27,7 @@
   width: 12px;
   height: 12px;
   border-radius: var(--u-radius-full);
-  margin-right: var(--u-space-2);
+  margin-inline-end: var(--u-space-2);
 }
 
 .u-legend__swatch[data-u-series="1"] {

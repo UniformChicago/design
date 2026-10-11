@@ -15,6 +15,7 @@
 .u-slider::-webkit-slider-runnable-track {
   width: 100%;
   height: 6px;
+  /* lint-allow physical: fill direction of a left-to-right slider; the :dir(rtl) rule below mirrors it. */
   background: linear-gradient(
     to right,
     var(--u-color-link) var(--u-slider-progress),
@@ -23,15 +24,36 @@
   border-radius: var(--u-radius-full);
 }
 
+/* The fill grows from the start side: a right-to-left slider is filled from the right. */
+.u-slider:dir(rtl)::-webkit-slider-runnable-track {
+  /* lint-allow physical: mirror of the left-to-right fill above. */
+  background: linear-gradient(
+    to left,
+    var(--u-color-link) var(--u-slider-progress),
+    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+  );
+}
+
 .u-slider::-moz-range-track {
   width: 100%;
   height: 6px;
+  /* lint-allow physical: fill direction of a left-to-right slider; the :dir(rtl) rule below mirrors it. */
   background: linear-gradient(
     to right,
     var(--u-color-link) var(--u-slider-progress),
     color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
   );
   border-radius: var(--u-radius-full);
+}
+
+/* The fill grows from the start side: a right-to-left slider is filled from the right. */
+.u-slider:dir(rtl)::-moz-range-track {
+  /* lint-allow physical: mirror of the left-to-right fill above. */
+  background: linear-gradient(
+    to left,
+    var(--u-color-link) var(--u-slider-progress),
+    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+  );
 }
 
 .u-slider::-webkit-slider-thumb {

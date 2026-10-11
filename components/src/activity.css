@@ -1,6 +1,7 @@
 .u-activity {
   list-style: none;
-  padding: 0 0 0 var(--u-space-4);
+  padding: 0;
+  padding-inline-start: var(--u-space-4);
   margin: var(--u-space-4) 0 0;
 }
 
@@ -16,7 +17,7 @@
 .u-activity li::before {
   content: "";
   position: absolute;
-  left: -21px;
+  inset-inline-start: -21px;
   top: 6px;
   width: 8px;
   height: 8px;
@@ -45,14 +46,14 @@
 
 .u-activity li {
   position: relative;
-  padding-left: var(--u-space-5);
+  padding-inline-start: var(--u-space-5);
   padding-bottom: var(--u-space-5);
 }
 
 .u-activity li::before {
   content: "";
   position: absolute;
-  left: 5px;
+  inset-inline-start: 5px;
   top: 6px;
   width: 10px;
   height: 10px;
@@ -64,7 +65,7 @@
 .u-activity li:not(:last-child)::after {
   content: "";
   position: absolute;
-  left: 9px;
+  inset-inline-start: 9px;
   top: 16px;
   bottom: -6px;
   width: 2px;

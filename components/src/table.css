@@ -20,7 +20,7 @@
 
 .u-table th,
 .u-table td {
-  text-align: left;
+  text-align: start;
   padding: var(--u-density-cell) var(--u-space-3);
   border-bottom: 1px solid var(--u-color-border);
   vertical-align: top;
@@ -37,7 +37,7 @@
 
 .u-table th:first-child,
 .u-table td:first-child {
-  padding-left: 0;
+  padding-inline-start: 0;
 }
 
 .u-table tbody tr:last-child > :is(th, td),

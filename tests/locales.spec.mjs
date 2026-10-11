@@ -80,10 +80,6 @@ for (const [name, pattern] of Object.entries(patterns))
   for (const locale of ["pseudo", "rtl"])
     for (const [size, width, height] of WIDTHS)
       test(`${name} under ${locale} at ${size}: catalog text only, nothing clipped`, async ({ page }) => {
-        test.fixme(
-          locale === "rtl" && test.info().project.name === "mobile",
-          "Right-to-left on a touch viewport leaves controls outside the page (physical offsets in the stylesheets)",
-        );
         await page.setViewportSize({ width, height });
         await speak(page, locale);
         await page.goto(base + pattern.path);
@@ -97,13 +93,11 @@ for (const [name, pattern] of Object.entries(patterns))
         expect(await page.evaluate(clippedText, false)).toEqual([]);
       });
 
-// The page itself must not scroll sideways. Right-to-left currently does: the stylesheets position the skip
-// link and similar parts with physical offsets (left/right) instead of logical ones. Marked as an expected
-// failure so it turns red the moment the stylesheets are fixed.
+// The page itself must not scroll sideways in either direction: nothing may be parked past the start or the
+// end edge (the skip link, offset parts, transforms).
 for (const [name, pattern] of Object.entries(patterns))
   for (const [size, width, height] of WIDTHS)
     test(`${name} does not scroll sideways under rtl at ${size}`, async ({ page }) => {
-      test.fail(true, "physical left/right offsets in the stylesheets");
       await page.setViewportSize({ width, height });
       await speak(page, "rtl");
       await page.goto(base + pattern.path);
@@ -136,6 +130,95 @@ for (const [name, [path, first, second]] of Object.entries(mirrored))
     expect(await leftToRight("english")).toBe(true);
     expect(await leftToRight("rtl")).toBe(false);
   });
+
+// The main controls of each pattern stay on the page and swap sides at phone width, where a part parked
+// past an edge by a physical offset is out of reach rather than merely misplaced.
+test("main controls are reachable and mirrored in right-to-left on a phone", async ({ browser }) => {
+  const measure = async (locale, path, selectors, after) => {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    const page = await context.newPage();
+    await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
+      route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) }),
+    );
+    await speak(page, locale);
+    await page.goto(base + path);
+    if (after) await after(page);
+    const boxes = {};
+    for (const selector of selectors) {
+      const target = page.locator(selector).first();
+      await target.scrollIntoViewIfNeeded();
+      boxes[selector] = await target.boundingBox();
+    }
+    const width = await page.evaluate(() => innerWidth);
+    const handle = await page.evaluate(() => {
+      const sheet = document.querySelector(".u-map__sheet");
+      if (!sheet) return null;
+      const style = getComputedStyle(sheet, "::before");
+      return {
+        start: parseFloat(style.marginLeft),
+        end: parseFloat(style.marginRight),
+        width: parseFloat(style.width),
+      };
+    });
+    await context.close();
+    return { boxes, width, handle };
+  };
+  const inside = (box, width) => box && box.x >= -0.5 && box.x + box.width <= width + 0.5;
+  const centre = (box) => box.x + box.width / 2;
+
+  const intake = ["[data-u-back]", "[data-u-next]"];
+  const calculator = [".u-calculator__prefix", "#calc-price"];
+  const map = [".u-map__results", ".u-map__surface", "[data-u-map-count]"];
+  const sheet = ["[data-u-map-dismiss]", ".u-map__sheet"];
+  const select = async (page) => {
+    await page.locator("[data-u-select]").first().click();
+    await page.locator("[data-u-map-dismiss]").waitFor({ state: "visible" });
+  };
+  for (const [path, selectors, after] of [
+    ["", intake],
+    ["calculator.html", calculator],
+    ["map.html", map],
+    ["map.html", sheet, select],
+  ]) {
+    const ltr = await measure("english", path, selectors, after);
+    const rtl = await measure("rtl", path, selectors, after);
+    for (const [name, result] of [
+      ["left-to-right", ltr],
+      ["right-to-left", rtl],
+    ])
+      for (const selector of selectors)
+        expect(inside(result.boxes[selector], result.width), `${selector} on screen, ${name}`).toBe(true);
+    // Controls that sit side by side swap places.
+    for (const [first, second] of [
+      [intake[0], intake[1]],
+      [calculator[0], calculator[1]],
+    ])
+      if (selectors.includes(first)) {
+        expect(
+          centre(ltr.boxes[first]) < centre(ltr.boxes[second]),
+          `${first} before ${second}, left-to-right`,
+        ).toBe(true);
+        expect(
+          centre(rtl.boxes[first]) > centre(rtl.boxes[second]),
+          `${first} after ${second}, right-to-left`,
+        ).toBe(true);
+      }
+    if (selectors.includes("[data-u-map-dismiss]")) {
+      // The close button sits at the end of the sheet; the handle stays centred whichever way it faces.
+      const place = (r) => centre(r.boxes["[data-u-map-dismiss]"]);
+      expect(place(ltr)).toBeGreaterThan(ltr.width / 2);
+      expect(place(rtl)).toBeLessThan(rtl.width / 2);
+      expect(
+        Math.abs(place(ltr) + place(rtl) - ltr.width),
+        "close button mirrors across the page",
+      ).toBeLessThan(2);
+      for (const result of [ltr, rtl]) {
+        expect(result.handle.width).toBeGreaterThan(0);
+        expect(Math.abs(result.handle.start - result.handle.end)).toBeLessThan(1);
+      }
+    }
+  }
+});
 
 // With the catalog loaded but no language registered, English is exactly what the pages showed before.
 test("english through the catalog matches the built-in text", async ({ page }) => {

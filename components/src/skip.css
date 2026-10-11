@@ -1,10 +1,21 @@
+/* Hidden until focused with the visually-hidden technique (a 1px clipped box), never an off-screen offset: an
+   offset past either edge makes a right-to-left page scroll sideways. */
 .u-skip {
   position: absolute;
-  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .u-skip:focus {
-  left: var(--u-space-5);
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+  inset-inline-start: var(--u-space-5);
   top: var(--u-space-3);
   z-index: var(--u-z-modal);
   padding: var(--u-space-3);
