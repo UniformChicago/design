@@ -201,6 +201,8 @@ put("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
 put("catalog.js", "globalThis.UniformDesignCatalog = " + JSON.stringify(catalog) + ";\n");
 put("AGENTS.md", catalogMarkdown(catalog));
 put("context-menu.js", readFileSync(join(ROOT, "interactions/context-menu.js")));
+put("strings.js", readFileSync(join(ROOT, "interactions/strings.js")));
+put("format.js", readFileSync(join(ROOT, "interactions/format.js")));
 put("charts.js", readFileSync(join(ROOT, "interactions/charts.js")));
 put("interactions.js", readFileSync(join(ROOT, "interactions/interactions.js")));
 put("map-list.js", readFileSync(join(ROOT, "interactions/map-list.js")));

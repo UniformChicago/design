@@ -1,6 +1,17 @@
 // Honest SVG charts: layout() is pure, render() gives markup, draw() writes the DOM.
 (function (root) {
-  const S = { low: "Low", high: "High", none: "No data", title: "Chart data" };
+  // Words: the strings option, else UniformStrings (strings.js), else English.
+  const EN = {
+    "chart.low": "Low",
+    "chart.high": "High",
+    "chart.none": "No data",
+    "chart.title": "Chart data",
+  };
+  root.UniformStrings?.define(EN);
+  const words = (locale, own = {}) => {
+    const t = root.UniformStrings?.translator(undefined, { locale, defaults: EN });
+    return (k) => own[k] ?? own[`chart.${k}`] ?? (t ? t(`chart.${k}`) : EN[`chart.${k}`]);
+  };
   const f = (v) => +v.toFixed(2);
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt()};`);
   const ser = (d) =>
@@ -19,7 +30,7 @@
   };
   function layout(o) {
     const { type = "bar", labels: L = [], series: R = [], locale = "en" } = o,
-      s = { ...S, ...o.strings },
+      s = words(locale, o.strings),
       stack = type == "stacked",
       line = type == "line",
       spark = line && o.spark,
@@ -52,7 +63,7 @@
           "data-u-label": `${r.label}: ${L[i]}`,
           ...a,
         });
-    if (!N || !R.length) t("label", W / 2, H / 2, s.none);
+    if (!N || !R.length) t("label", W / 2, H / 2, s("none"));
     if (!spark) add("path", { class: `${B}__axis`, d: `M${x0} ${Y(0)}H${x1}` });
     L.forEach((l, i) => !spark && i % Math.ceil(N / 6) == 0 && t("label", X(i), y1 + 16, l));
     R.forEach((r, j) => {
@@ -67,7 +78,12 @@
           const v = r.values[i];
           m("circle", r, j, i, { cx: f(X(i)), cy: Y(v), r: 3 });
           if (K.has(i))
-            t("value", X(i), Y(v) - 8, (v == max ? s.high + " " : v == min ? s.low + " " : "") + fmt(v));
+            t(
+              "value",
+              X(i),
+              Y(v) - 8,
+              (v == max ? s("high") + " " : v == min ? s("low") + " " : "") + fmt(v),
+            );
         }
       } else
         r.values.forEach((v, i) => {
@@ -89,7 +105,7 @@
             class: B + (line && !spark ? ` ${B}--plot` : stack ? ` ${B}--stacked` : ""),
             viewBox: `0 0 ${W} ${H}`,
             role: "img",
-            "aria-label": `${o.title ?? s.title}: ${desc || s.none}`,
+            "aria-label": `${o.title ?? s("title")}: ${desc || s("none")}`,
             "data-u-domain": `${f(lo)} ${f(hi)}`,
             "data-u-range": `${y0} ${y1}`,
             ...(stack && { "data-u-stack": "" }),

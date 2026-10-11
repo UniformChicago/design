@@ -1,5 +1,48 @@
 // Optional, dependency-free enhancements. No networking or automatic mounting on import.
 (function (root) {
+  // Every user-visible string this file writes. Add a language with UniformStrings.add(locale, { key: text })
+  // or override a key for one mount with mount(scope, { strings }); markup attributes still win for the
+  // stepper's final and busy labels.
+  const EN = {
+    "file.none": "No file selected.",
+    "file.invalid": "Choose a PDF no larger than 5 MiB.",
+    "file.selected": "{name} · {size} KiB · Selected locally, not uploaded",
+    "file.rejected": "Choose a PDF no larger than 5 MiB. File contents have not been validated.",
+    "stepper.counter": "Step {current} of {total}",
+    "stepper.continue": "Continue",
+    "stepper.finish": "Finish",
+    "stepper.busy": "Working…",
+    "collection.count": { one: "{count} record", other: "{count} records" },
+    "collection.sortedAscending": {
+      one: "{count} record, sorted ascending",
+      other: "{count} records, sorted ascending",
+    },
+    "collection.sortedDescending": {
+      one: "{count} record, sorted descending",
+      other: "{count} records, sorted descending",
+    },
+  };
+  root.UniformStrings?.define(EN);
+  // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
+  const translate = (element, options = {}) => {
+    if (root.UniformStrings) return root.UniformStrings.translator(element, { ...options, defaults: EN });
+    let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
+    try {
+      lang = Intl.getCanonicalLocales(lang)[0];
+    } catch {
+      lang = "en";
+    }
+    const t = (key, values = {}) => {
+      let text = options.strings?.[key] ?? EN[key];
+      if (typeof text === "object")
+        text = text[new Intl.PluralRules(lang).select(values.count)] ?? text.other;
+      return text.replace(/\{(\w+)\}/g, (_, name) =>
+        typeof values[name] === "number" ? values[name].toLocaleString(lang) : (values[name] ?? ""),
+      );
+    };
+    t.locale = lang;
+    return t;
+  };
   const mounted = new WeakMap();
   const progressAnimations = new WeakMap();
   function setProgress(meter, value) {
@@ -31,7 +74,7 @@
     state.frame = root.requestAnimationFrame(tick);
     return target;
   }
-  function mount(scope = document) {
+  function mount(scope = document, options = {}) {
     if (mounted.has(scope)) return mounted.get(scope);
     const cleanups = [];
     const listen = (target, event, fn) => {
@@ -138,6 +181,7 @@
         .map((id) => scope.querySelector(`#${CSS.escape(id)}`))
         .find((el) => el?.getAttribute("role") === "status");
       if (!output) continue;
+      const t = translate(field, options);
       listen(field, "change", () => {
         const file = field.files?.[0];
         const valid =
@@ -146,12 +190,18 @@
             (!file.type || file.type === "application/pdf") &&
             file.size <= 5 * 1024 * 1024);
         field.setAttribute("aria-invalid", String(!valid));
-        field.setCustomValidity(valid ? "" : "Choose a PDF no larger than 5 MiB.");
+        field.setCustomValidity(valid ? "" : t("file.invalid"));
         output.textContent = !file
-          ? "No file selected."
+          ? t("file.none")
           : valid
-            ? `${file.name} · ${(file.size / 1024).toFixed(1)} KiB · Selected locally, not uploaded`
-            : "Choose a PDF no larger than 5 MiB. File contents have not been validated.";
+            ? t("file.selected", {
+                name: file.name,
+                size: new Intl.NumberFormat(t.locale, {
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                }).format(file.size / 1024),
+              })
+            : t("file.rejected");
       });
     }
     for (const form of scope.querySelectorAll("[data-u-stepper]")) {
@@ -162,13 +212,14 @@
       const markers = [...form.querySelectorAll("[data-u-step-list] li")];
       if (!steps.length || !next || !back || !counter) continue;
       const status = form.querySelector("[role=status]");
+      const t = translate(form, options);
       let index = 0,
         working;
       const busy = (on) => {
         working = on;
         next.setAttribute("aria-busy", on);
         next.setAttribute("aria-disabled", on);
-        if (status) status.textContent = on ? next.dataset.uBusy : "";
+        if (status) status.textContent = on ? next.dataset.uBusy || t("stepper.busy") : "";
       };
       const show = (focus = true) => {
         steps.forEach((step, i) => {
@@ -180,8 +231,11 @@
           else marker.removeAttribute("aria-current");
         });
         back.disabled = !index;
-        next.textContent = index === steps.length - 1 ? next.dataset.uFinalLabel || "Finish" : "Continue";
-        counter.textContent = `Step ${index + 1} of ${steps.length}`;
+        next.textContent =
+          index === steps.length - 1
+            ? next.dataset.uFinalLabel || t("stepper.finish")
+            : t("stepper.continue");
+        counter.textContent = t("stepper.counter", { current: index + 1, total: steps.length });
         form.dispatchEvent(
           new CustomEvent("uniform:step-change", { bubbles: true, detail: { index, total: steps.length } }),
         );
@@ -231,18 +285,19 @@
       const rows = [...collection.querySelectorAll("[data-u-row]")];
       const sort = collection.querySelector("[data-u-sort]");
       if (!search || !filter || !clear || !count || !empty || !results) continue;
+      const t = translate(collection, options);
       const update = () => {
-        const query = search.value.trim().toLocaleLowerCase();
+        const query = search.value.trim().toLocaleLowerCase(t.locale);
         let matches = 0;
         for (const row of rows) {
           const title = row.querySelector("th")?.textContent || "";
           row.hidden = !(
-            title.toLocaleLowerCase().includes(query) &&
+            title.toLocaleLowerCase(t.locale).includes(query) &&
             (filter.value === "all" || row.dataset.uState === filter.value)
           );
           if (!row.hidden) matches++;
         }
-        count.textContent = `${matches} record${matches === 1 ? "" : "s"}`;
+        count.textContent = t("collection.count", { count: matches });
         empty.hidden = matches !== 0;
         results.hidden = matches === 0;
       };
@@ -264,10 +319,13 @@
               (a, b) =>
                 (a.querySelector("th")?.textContent || "").localeCompare(
                   b.querySelector("th")?.textContent || "",
+                  t.locale,
                 ) * (ascending ? 1 : -1),
             )
             .forEach((row) => row.parentElement.append(row));
-          count.textContent = `${rows.filter((row) => !row.hidden).length} records, sorted ${ascending ? "ascending" : "descending"}`;
+          count.textContent = t(ascending ? "collection.sortedAscending" : "collection.sortedDescending", {
+            count: rows.filter((row) => !row.hidden).length,
+          });
         });
       update();
     }
