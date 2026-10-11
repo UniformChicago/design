@@ -28,20 +28,20 @@
   margin-top: var(--u-space-5);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-map__toolbar {
     gap: var(--u-space-3);
   }
   .u-map__toolbar [data-u-map-clear] {
     padding-inline: var(--u-space-3);
-    font-size: 13px;
+    font-size: var(--u-font-size-small);
     white-space: nowrap;
   }
   .u-map__toolbar [data-u-map-count] {
     flex-basis: 100%;
     height: auto;
     margin: 0;
-    font-size: 13px;
+    font-size: var(--u-font-size-small);
   }
 }
 
@@ -88,7 +88,7 @@
 
 .u-map__canvas a text {
   fill: var(--u-color-on-surface);
-  font: 600 14px var(--u-font-sans);
+  font: 600 var(--u-font-size-body) var(--u-font-sans);
 }
 
 .u-map__canvas a:is(:focus-visible, [aria-current="true"]) rect {
@@ -116,7 +116,7 @@
   display: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-map__layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -193,7 +193,7 @@
    dimmed strip (the dismissed snap position) above the sheet (the open one). Dragging the sheet down
    scrolls the strip into view, so the browser's own scroll physics follow the finger, coast, reverse and
    spring back; once the scroll settles on the strip the script clears the selection. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-map__selection {
     position: fixed;
     top: 0;
@@ -307,8 +307,8 @@
 
 .u-map__layout[data-u-view="list"] .u-map-card h2 {
   padding-right: 48px;
-  font-size: 17px;
-  line-height: 1.3;
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
 }
 
 .u-map__layout[data-u-view="list"] .u-carousel {
@@ -316,8 +316,8 @@
 }
 
 .u-map__layout[data-u-view="list"] .u-map-card p {
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
 }
 
 /* Keep the renderer sized behind loading/error overlays. */
@@ -400,7 +400,7 @@
 }
 
 .u-map__layout[data-u-view="gallery"] [data-u-card-size="compact"] h2 {
-  font-size: 17px;
+  font-size: var(--u-font-size-heading);
 }
 
 .u-map__toolbar .u-map__views {
@@ -415,7 +415,7 @@
   margin-bottom: var(--u-space-5);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-map__layout[data-u-view="gallery"] .u-map__results {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -440,7 +440,7 @@
   scroll-snap-type: none;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-map__layout[data-u-view="both"] {
     height: auto;
   }
@@ -474,7 +474,7 @@
   grid-column: 2;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .u-map__layout[data-u-view="list"] .u-map-card {
     grid-template-columns: 120px minmax(0, 1fr);
     padding: var(--u-space-2);
@@ -482,7 +482,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   /* Phones: the filter and its reset share a row; views scroll as one row of chips. */
   .u-map__toolbar .u-field {
     flex: 1 1 0;

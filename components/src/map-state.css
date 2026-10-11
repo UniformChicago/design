@@ -64,18 +64,18 @@
 }
 
 .u-map-state__message .u-eyebrow {
-  font-size: 10px;
+  font-size: var(--u-font-size-label);
 }
 
 .u-map-state__message .u-section-heading {
-  font-size: 17px;
-  line-height: 1.35;
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
   margin: var(--u-space-2) 0;
 }
 
 .u-map-state__message p {
-  font-size: 13px;
-  line-height: 1.6;
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-relaxed);
   color: var(--u-color-on-surface-muted);
   margin: 0;
 }
@@ -91,7 +91,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--u-space-2);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 .u-map-state__track {
@@ -148,7 +148,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-map-state {
     padding: var(--u-space-3);
   }

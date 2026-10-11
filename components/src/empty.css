@@ -15,5 +15,5 @@
 .u-empty .u-section-heading {
   color: var(--u-color-on-surface);
   margin: 0;
-  font-size: 19px;
+  font-size: var(--u-font-size-section);
 }

@@ -1,7 +1,7 @@
 /* Playground shell; all brand values come from the design tokens. */
 .g-heading .u-section-heading {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--u-font-size-section);
 }
 .g-heading .u-hint {
   margin: var(--u-space-1) 0 0;
@@ -21,7 +21,7 @@
   font-weight: 600;
 }
 .g-presets button span {
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
   font-weight: 400;
 }
@@ -40,7 +40,7 @@
 .g-doc-link {
   display: block;
   margin-top: var(--u-space-5);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 .g-stage {
   min-width: 0;
@@ -73,7 +73,7 @@
   color: var(--u-color-on-surface-muted);
   border: 0;
   border-radius: var(--u-radius-sm);
-  font: 500 12px var(--u-font-sans);
+  font: 500 var(--u-font-size-label) var(--u-font-sans);
   cursor: pointer;
 }
 .g-segment button[aria-pressed="true"] {
@@ -110,7 +110,7 @@
   padding: var(--u-space-3) var(--u-space-5);
   border-top: 1px solid var(--u-color-border);
   color: var(--u-color-on-surface-muted);
-  font: 500 11px var(--u-font-mono);
+  font: 500 var(--u-font-size-label) var(--u-font-mono);
 }
 .g-editor {
   border-top: 1px solid var(--u-color-border);
@@ -119,12 +119,12 @@
 .g-editor summary {
   padding: var(--u-space-4) var(--u-space-5);
   cursor: pointer;
-  font-size: 14px;
+  font-size: var(--u-font-size-body);
 }
 .g-editor summary span {
   float: right;
   color: var(--u-color-on-surface-muted);
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
 }
 .g-editor-bar {
   display: flex;
@@ -136,7 +136,7 @@
   border-top: 1px solid var(--u-color-border);
 }
 .g-editor-bar label {
-  font: 500 12px var(--u-font-mono);
+  font: 500 var(--u-font-size-label) var(--u-font-mono);
   color: var(--u-color-on-surface-muted);
 }
 .g-editor textarea {
@@ -150,7 +150,7 @@
   border: 0;
   border-block: 1px solid var(--u-color-border);
   padding: var(--u-space-5);
-  font: 500 13px/1.7 var(--u-font-mono);
+  font: 500 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
   tab-size: 2;
 }
 .g-editor > p {
@@ -168,9 +168,9 @@
   padding-top: var(--u-space-4);
   border-top: 1px solid var(--u-color-border);
   color: var(--u-color-on-surface-muted);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .g-workspace {
     grid-template-columns: 1fr;
   }
@@ -201,7 +201,7 @@
   }
 }
 /* On a phone the preview is already narrower than the mobile width (390px), so the width toggle does nothing. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .g-width {
     display: none;
   }
@@ -226,7 +226,7 @@
   gap: var(--u-space-2);
 }
 
-@media (min-width: 901px) {
+@media (min-width: 56.3125em) {
   .g-library {
     position: sticky;
     top: calc(var(--s-header-height) + var(--u-space-4));
@@ -239,7 +239,7 @@
     display: none;
   }
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .g-presets.u-nav {
     display: flex;
     overflow-x: auto;
@@ -262,7 +262,7 @@
 .g-mobile-starter {
   display: none;
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .g-library {
     padding: var(--u-space-4);
   }
@@ -285,14 +285,14 @@
   }
   .g-customize .u-hint,
   #preview-hint {
-    font-size: 12px;
+    font-size: var(--u-font-size-label);
   }
 }
 
 .g-mobile-customize {
   display: none;
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .g-library {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -322,7 +322,7 @@
 }
 
 /* Phones use the viewport as the canvas, with one page scroll instead of a framed app. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .g-main.u-shell-layout {
     padding-inline: 0;
     padding-top: 0;
@@ -357,7 +357,7 @@
   .g-segment button {
     min-height: 44px;
     padding-inline: var(--u-space-3);
-    font-size: 13px;
+    font-size: var(--u-font-size-small);
   }
   .g-width {
     display: none;
@@ -387,19 +387,19 @@
   }
 }
 
-@media (min-width: 701px) {
+@media (min-width: 43.8125em) {
   .g-canvas iframe {
     height: 640px;
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .g-mobile-starter {
     font-size: 0;
     gap: 0;
   }
   .g-mobile-starter select {
-    font-size: 15px;
+    font-size: var(--u-font-size-body);
   }
 }
 
@@ -415,7 +415,7 @@ body.g-preview-open {
 }
 
 /* Mobile overlays use the phone viewport, not the expanded document height. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   body.g-preview-open {
     overflow: hidden;
   }

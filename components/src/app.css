@@ -8,7 +8,7 @@
   overflow: clip;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-workbench,
   .u-app.u-workbench {
     grid-template-columns: 1fr;
@@ -32,7 +32,7 @@
   margin-block: var(--u-space-7);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-app {
     grid-template-columns: 1fr;
   }
@@ -70,8 +70,7 @@
 
 .u-app__brand span {
   color: var(--u-color-on-surface-muted);
-  font: 500 10px/1.5 var(--u-font-mono);
-  letter-spacing: 0.12em;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
 .u-app__brand .u-app__brand-light {
@@ -98,7 +97,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-app .u-panel {
     padding: var(--u-space-5);
   }
@@ -108,7 +107,7 @@
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-app__nav .u-app__desktop-nav {
     display: none;
   }
@@ -125,7 +124,7 @@
     cursor: pointer;
     list-style: none;
     color: var(--u-color-on-surface);
-    font-size: 13px;
+    font-size: var(--u-font-size-small);
     font-weight: 600;
   }
   .u-app__mobile-nav summary::-webkit-details-marker {
@@ -133,7 +132,7 @@
   }
   .u-app__mobile-nav summary::after {
     content: "+";
-    font-size: 20px;
+    font-size: var(--u-font-size-section);
     font-weight: 400;
   }
   .u-app__mobile-nav[open] summary::after {
@@ -157,10 +156,10 @@
 
 .u-app__utility-label {
   color: var(--u-color-on-surface-muted);
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
 }
 
-@media (min-width: 901px) {
+@media (min-width: 56.3125em) {
   .u-app__nav {
     display: flex;
     flex-direction: column;
@@ -174,7 +173,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-app__nav {
     position: relative;
     display: grid;

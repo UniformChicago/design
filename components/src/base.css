@@ -13,7 +13,7 @@
   margin: 0;
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font: 400 var(--u-font-size-body)/1.6 var(--u-font-sans);
+  font: 400 var(--u-font-size-body)/var(--u-line-height-relaxed) var(--u-font-sans);
 }
 
 .u-root a {
@@ -59,7 +59,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   [data-u-state="dismissing"]:not(.u-viewer) {
     animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
     pointer-events: none;

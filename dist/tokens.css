@@ -4,14 +4,26 @@
 :where(:root, .u-root) {
   --u-state-focus-width: 2px;
   --u-state-focus-offset: 4px;
-  --u-font-sans: "Public Sans", "Helvetica Neue", Arial, sans-serif;
-  --u-font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
-  --u-font-size-label: 11px;
-  --u-font-size-small: 13px;
-  --u-font-size-body: 15px;
-  --u-font-size-lede: 16px;
-  --u-font-size-heading: 17px;
-  --u-font-size-section: 19px;
+  --u-font-sans: "Public Sans", "Public Sans Fallback Android", "Public Sans Fallback", "Helvetica Neue", Arial, sans-serif;
+  --u-font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, Menlo, monospace;
+  --u-font-size-label: calc(var(--u-rem-scale, 1) * 0.7513rem);
+  --u-font-size-small: calc(var(--u-rem-scale, 1) * 0.8264rem);
+  --u-font-size-body: calc(var(--u-rem-scale, 1) * 0.9091rem);
+  --u-font-size-lede: calc(var(--u-rem-scale, 1) * 1rem);
+  --u-font-size-heading: calc(var(--u-rem-scale, 1) * 1.1rem);
+  --u-font-size-section: calc(var(--u-rem-scale, 1) * 1.21rem);
+  --u-font-size-display-1: calc(var(--u-rem-scale, 1) * 1.7716rem);
+  --u-font-size-display-2: calc(var(--u-rem-scale, 1) * 2.5937rem);
+  --u-font-size-display-3: calc(var(--u-rem-scale, 1) * 3.7975rem);
+  --u-font-size-display-4: calc(var(--u-rem-scale, 1) * 5.5599rem);
+  --u-letter-spacing-tight: -0.04em;
+  --u-letter-spacing-normal: 0em;
+  --u-letter-spacing-wide: 0.08em;
+  --u-line-height-none: 1;
+  --u-line-height-tight: 1.15;
+  --u-line-height-snug: 1.35;
+  --u-line-height-normal: 1.5;
+  --u-line-height-relaxed: 1.65;
   --u-space-1: 4px;
   --u-space-2: 8px;
   --u-space-3: 12px;
@@ -298,6 +310,56 @@
   --u-state-pressed-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-pressed-opacity) * 100%), transparent);
   --u-glass-tint: var(--u-color-surface);
 }
+}
+@font-face {
+  font-family: "Public Sans Fallback Android";
+  font-weight: 400;
+  font-style: normal;
+  src: local("Roboto"), local("Roboto-Regular");
+  size-adjust: 105.12%;
+  ascent-override: 90.37%;
+  descent-override: 21.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans Fallback Android";
+  font-weight: 600 700;
+  font-style: normal;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 104.89%;
+  ascent-override: 90.57%;
+  descent-override: 21.45%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans Fallback";
+  font-weight: 400;
+  font-style: normal;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 105.59%;
+  ascent-override: 89.97%;
+  descent-override: 21.31%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Public Sans Fallback";
+  font-weight: 600 700;
+  font-style: normal;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 98.74%;
+  ascent-override: 96.21%;
+  descent-override: 22.79%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "IBM Plex Mono Fallback";
+  font-weight: 500;
+  font-style: normal;
+  src: local("Menlo"), local("Menlo-Regular"), local("Courier New"), local("CourierNewPSMT");
+  size-adjust: 100%;
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Public Sans";

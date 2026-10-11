@@ -1,4 +1,4 @@
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-viewer[data-u-state="dismissing"] > .u-viewer__content {
     animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
     pointer-events: none;
@@ -111,16 +111,16 @@
   position: absolute;
   bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
   padding: var(--u-space-3);
-  line-height: 1.5;
+  line-height: var(--u-line-height-normal);
   left: 0;
   width: 100%;
   text-align: center;
-  font-size: 16px;
+  font-size: var(--u-font-size-lede);
   font-weight: 500;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-viewer__nav {
     display: none;
   }
@@ -152,7 +152,7 @@
    the sheet; dragging the sheet down scrolls that strip into view, and the browser's own scroll physics
    follow the finger, coast, reverse and spring back to the nearest of the two snap positions (open or
    dismissed). Once the scroll settles on the dismissed position the script closes the dialog. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-viewer {
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -205,7 +205,7 @@
   }
   .u-viewer__stack figcaption {
     padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
-    font-size: 13px;
+    font-size: var(--u-font-size-small);
   }
   /* The close control stays visible and reachable while the photos scroll: it sticks to the top of the
      sheet, takes no space of its own and travels with the sheet while it is dragged. */

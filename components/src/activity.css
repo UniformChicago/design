@@ -26,7 +26,7 @@
 
 .u-activity p {
   margin: var(--u-space-1) 0;
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 .u-activity small {
@@ -82,5 +82,5 @@
 
 .u-activity small {
   color: var(--u-color-on-surface-muted);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }

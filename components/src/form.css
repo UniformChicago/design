@@ -14,7 +14,7 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-form-grid {
     grid-template-columns: 1fr;
   }

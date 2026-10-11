@@ -14,7 +14,8 @@
 .u-table table {
   border-collapse: collapse;
   width: 100%;
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
 }
 
 .u-table th,
@@ -27,9 +28,7 @@
 
 .u-table th {
   color: var(--u-color-on-surface-muted);
-  font: 500 10px/1.5 var(--u-font-mono);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
 .u-table thead th {
@@ -47,9 +46,7 @@
 }
 
 .u-table tbody th {
-  text-transform: none;
-  letter-spacing: normal;
-  font: 600 13px/1.5 var(--u-font-sans);
+  font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
   color: var(--u-color-on-surface);
 }
 

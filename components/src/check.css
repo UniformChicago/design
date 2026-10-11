@@ -38,5 +38,5 @@
 .u-check__detail {
   display: block;
   color: var(--u-color-on-surface-muted);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }

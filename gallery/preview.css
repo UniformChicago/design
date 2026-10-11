@@ -18,7 +18,7 @@ html {
 .p-content:not(:has(.p-markup)) .u-button {
   margin-top: var(--u-space-3);
 }
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .p-content {
     padding: var(--u-space-4);
   }
@@ -36,8 +36,8 @@ html {
 /* Starter markup is workspace content: match the live preview's workspace title scale. */
 .p-markup .u-page-title {
   max-width: 19ch;
-  font-size: clamp(32px, 3.5vw, 48px);
-  letter-spacing: -0.045em;
+  font-size: clamp(var(--u-font-size-display-1), 3.5vw, var(--u-font-size-display-2));
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 html {
   scrollbar-width: none;
@@ -53,14 +53,14 @@ html::-webkit-scrollbar {
 .p-markup .u-map__results::-webkit-scrollbar {
   display: none;
 }
-@media (max-width: 480px) {
+@media (max-width: 30em) {
   .p-live .u-workspace {
     padding: var(--u-space-4);
   }
 }
 
 /* Remove preview framing on phones; the starter remains the actual interface. */
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .p-content,
   .p-live .u-workspace {
     padding: var(--u-space-4);
@@ -78,11 +78,11 @@ html::-webkit-scrollbar {
     display: none;
   }
   :is(.p-live, .p-markup) .u-page-title {
-    font-size: 26px;
+    font-size: var(--u-font-size-display-1);
     margin-block: 0 var(--u-space-2);
   }
   :is(.p-live, .p-markup) .u-lede {
-    font-size: 14px;
+    font-size: var(--u-font-size-body);
     margin-block: 0;
   }
   :is(.p-live, .p-markup) .u-map-card {
@@ -127,7 +127,7 @@ html::-webkit-scrollbar {
   }
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   :is(.p-live, .p-markup) .u-page-header .u-lede {
     display: none;
   }

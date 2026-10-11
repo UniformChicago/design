@@ -51,7 +51,7 @@
     border: 1px solid var(--u-color-border);
     border-radius: var(--u-radius-md);
     padding: var(--u-space-1);
-    font: 400 14px/1.5 var(--u-font-sans);
+    font: 400 var(--u-font-size-body)/var(--u-line-height-normal) var(--u-font-sans);
   }
   .u-field .u-select select option {
     padding: var(--u-space-3);

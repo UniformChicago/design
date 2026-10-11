@@ -5,7 +5,7 @@
 }
 
 .u-property__facts dt {
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
 }
 
@@ -24,10 +24,11 @@
 
 .u-property .u-property__price {
   margin-block: var(--u-space-2) var(--u-space-4);
-  font-size: 32px;
+  font-size: var(--u-font-size-display-1);
   font-weight: 600;
-  line-height: 1.15;
-  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 
 .u-property .u-property__facts {
@@ -42,7 +43,7 @@
 }
 
 .u-property__overview .u-section-heading {
-  font-size: 15px;
+  font-size: var(--u-font-size-body);
 }
 
 .u-property__overview p {
@@ -52,14 +53,14 @@
 .u-property__overview summary {
   cursor: pointer;
   color: var(--u-color-link);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 .u-property__overview .u-actions {
   margin-top: var(--u-space-4);
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-property {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--u-space-5);
@@ -75,7 +76,7 @@
   grid-column: 1 / -1;
 }
 
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-property > div:first-child {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -86,7 +87,7 @@
     margin: 0;
   }
   .u-property .u-tag {
-    font-size: 10px;
+    font-size: var(--u-font-size-label);
   }
   .u-property .u-property__price,
   .u-property .u-property__facts {
@@ -94,7 +95,7 @@
   }
   .u-property .u-property__price {
     margin: 0 0 var(--u-space-2);
-    font-size: 30px;
+    font-size: var(--u-font-size-display-1);
   }
   .u-property__overview .u-actions {
     display: grid;

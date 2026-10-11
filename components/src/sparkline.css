@@ -47,7 +47,7 @@
 
 .u-sparkline__label,
 .u-sparkline__value {
-  font-size: 11px;
+  font-size: var(--u-font-size-label);
   font-variant-numeric: tabular-nums;
   text-anchor: middle;
   fill: var(--u-color-on-surface-muted);

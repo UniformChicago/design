@@ -25,7 +25,7 @@
 .u-geo-map .leaflet-control-attribution {
   background: var(--u-color-surface);
   color: var(--u-color-on-surface-muted);
-  font-size: 10px;
+  font-size: var(--u-font-size-label);
 }
 
 .u-geo-map .leaflet-control-attribution a {
@@ -49,7 +49,7 @@
   border: 0;
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font: 24px var(--u-font-sans);
+  font: var(--u-font-size-section) var(--u-font-sans);
   cursor: pointer;
 }
 
@@ -68,7 +68,7 @@
 .u-geo-map .maplibregl-ctrl-attrib {
   background: var(--u-color-surface);
   color: var(--u-color-on-surface-muted);
-  font: 10px/1.5 var(--u-font-sans);
+  font: var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
 }
 
 .u-geo-map .maplibregl-ctrl-attrib a {

@@ -29,7 +29,7 @@
 
 .u-activity p {
   margin: var(--u-space-1) 0;
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 .u-activity small {
@@ -83,7 +83,7 @@
 
 .u-activity small {
   color: var(--u-color-on-surface-muted);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 .u-workbench,
 .u-app.u-workbench {
@@ -94,7 +94,7 @@
   overflow: clip;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-workbench,
   .u-app.u-workbench {
     grid-template-columns: 1fr;
@@ -117,7 +117,7 @@
   margin-block: var(--u-space-7);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-app {
     grid-template-columns: 1fr;
   }
@@ -153,8 +153,7 @@
 
 .u-app__brand span {
   color: var(--u-color-on-surface-muted);
-  font: 500 10px/1.5 var(--u-font-mono);
-  letter-spacing: 0.12em;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
 .u-app__brand .u-app__brand-light {
@@ -181,7 +180,7 @@
   cursor: pointer;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-app .u-panel {
     padding: var(--u-space-5);
   }
@@ -191,7 +190,7 @@
   display: none;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-app__nav .u-app__desktop-nav {
     display: none;
   }
@@ -208,7 +207,7 @@
     cursor: pointer;
     list-style: none;
     color: var(--u-color-on-surface);
-    font-size: 13px;
+    font-size: var(--u-font-size-small);
     font-weight: 600;
   }
   .u-app__mobile-nav summary::-webkit-details-marker {
@@ -216,7 +215,7 @@
   }
   .u-app__mobile-nav summary::after {
     content: "+";
-    font-size: 20px;
+    font-size: var(--u-font-size-section);
     font-weight: 400;
   }
   .u-app__mobile-nav[open] summary::after {
@@ -239,10 +238,10 @@
 
 .u-app__utility-label {
   color: var(--u-color-on-surface-muted);
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
 }
 
-@media (min-width: 901px) {
+@media (min-width: 56.3125em) {
   .u-app__nav {
     display: flex;
     flex-direction: column;
@@ -256,7 +255,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-app__nav {
     position: relative;
     display: grid;
@@ -338,7 +337,7 @@
   flex-wrap: wrap;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-form-grid {
     grid-template-columns: 1fr;
   }
@@ -364,12 +363,12 @@
 
 .u-identity strong {
   font-weight: 600;
-  line-height: 1.35;
+  line-height: var(--u-line-height-snug);
 }
 
 .u-identity .u-hint {
   margin: 0;
-  line-height: 1.4;
+  line-height: var(--u-line-height-snug);
 }
 
 .u-avatar {
@@ -377,7 +376,7 @@
   place-items: center;
   flex: 0 0 40px;
   height: 40px;
-  line-height: 1;
+  line-height: var(--u-line-height-none);
   border-radius: 50%;
   background: var(--u-state-hover-layer);
   color: var(--u-color-on-surface);
@@ -395,17 +394,18 @@
 
 .u-stat dt {
   color: var(--u-color-on-surface-muted);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 .u-stat dd {
   margin: var(--u-space-2) 0 0;
-  font-size: 28px;
+  font-size: var(--u-font-size-display-1);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-stats {
     grid-template-columns: 1fr;
   }
@@ -478,14 +478,14 @@
   border-radius: 50%;
   padding: 0;
   line-height: 26px;
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
 }
 
 .u-step-list small {
   display: block;
   margin-top: var(--u-space-1);
   color: var(--u-color-on-surface-muted);
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
   font-weight: 400;
 }
 
@@ -525,7 +525,7 @@
   margin: var(--u-space-1) 0 0;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-task-list li {
     align-items: flex-start;
   }
@@ -594,7 +594,7 @@
   margin-bottom: var(--u-space-7);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-workspace {
     padding: var(--u-space-5) var(--u-space-4);
   }
@@ -614,11 +614,11 @@
 
 .u-workspace .u-page-title {
   max-width: 19ch;
-  font-size: clamp(32px, 3.5vw, 48px);
-  letter-spacing: -0.045em;
+  font-size: clamp(var(--u-font-size-display-1), 3.5vw, var(--u-font-size-display-2));
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .u-workspace > header {
     display: none;
   }

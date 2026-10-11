@@ -10,7 +10,7 @@
   border-radius: var(--u-radius-md);
   background: var(--u-color-primary);
   color: var(--u-color-on-primary);
-  font: 600 13px/1.5 var(--u-font-sans);
+  font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
   text-decoration: none;
   cursor: pointer;
   transition: transform 90ms ease-out;

@@ -7,7 +7,7 @@
   border-radius: 22px;
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font: 600 13px var(--u-font-sans);
+  font: 600 var(--u-font-size-small) var(--u-font-sans);
   cursor: pointer;
   box-shadow: 0 2px 8px color-mix(in srgb, var(--u-color-scrim) 15%, transparent);
 }
@@ -33,7 +33,7 @@
   height: 48px;
   border-radius: 50%;
   outline: 5px solid color-mix(in srgb, var(--u-color-link) 18%, transparent);
-  font-size: 16px;
+  font-size: var(--u-font-size-lede);
 }
 
 /* Pressed. The renderer positions a marker with its own transform, so a press changes its look and never

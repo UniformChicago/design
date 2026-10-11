@@ -1,6 +1,6 @@
 /* Navigation rail */
 .u-nav {
-  font-size: 14px;
+  font-size: var(--u-font-size-body);
   display: grid;
   gap: 0;
   margin: 0;

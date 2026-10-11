@@ -10,17 +10,18 @@
 
 .u-stat dt {
   color: var(--u-color-on-surface-muted);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 .u-stat dd {
   margin: var(--u-space-2) 0 0;
-  font-size: 28px;
+  font-size: var(--u-font-size-display-1);
   font-weight: 600;
-  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-stats {
     grid-template-columns: 1fr;
   }

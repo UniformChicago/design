@@ -19,7 +19,7 @@
   border-radius: 2px;
   background: var(--u-color-info);
   color: var(--u-color-surface);
-  font: 700 0.8em/1 var(--u-font-sans);
+  font: 700 1em/var(--u-line-height-none) var(--u-font-sans);
 }
 
 .u-status::before {

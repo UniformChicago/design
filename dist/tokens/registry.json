@@ -656,7 +656,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Uppercase mono labels and eyebrows"
+      "description": "Eyebrows, tags, table headers, captions and map attribution (the smallest size)"
     },
     "font-size.small": {
       "css": "--u-font-size-small",
@@ -666,7 +666,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Meta text, hints and field labels"
+      "description": "Meta text, hints, field labels and dense table cells"
     },
     "font-size.body": {
       "css": "--u-font-size-body",
@@ -686,7 +686,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Introductory paragraphs and form inputs"
+      "description": "Introductory paragraphs and form inputs (1rem, the anchor of the scale)"
     },
     "font-size.heading": {
       "css": "--u-font-size-heading",
@@ -707,6 +707,133 @@
       "axes": [],
       "owner": "system",
       "description": "Section headings"
+    },
+    "font-size.display-1": {
+      "css": "--u-font-size-display-1",
+      "category": "font-size",
+      "role": "display",
+      "variant": "1",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Page titles and large figures such as prices and statistics"
+    },
+    "font-size.display-2": {
+      "css": "--u-font-size-display-2",
+      "category": "font-size",
+      "role": "display",
+      "variant": "2",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Workspace and section titles at wide widths"
+    },
+    "font-size.display-3": {
+      "css": "--u-font-size-display-3",
+      "category": "font-size",
+      "role": "display",
+      "variant": "3",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Hero titles at wide widths"
+    },
+    "font-size.display-4": {
+      "css": "--u-font-size-display-4",
+      "category": "font-size",
+      "role": "display",
+      "variant": "4",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Oversized numerals"
+    },
+    "letter-spacing.tight": {
+      "css": "--u-letter-spacing-tight",
+      "category": "letter-spacing",
+      "role": "tight",
+      "tier": "sys",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Display sizes (titles and large figures)"
+    },
+    "letter-spacing.normal": {
+      "css": "--u-letter-spacing-normal",
+      "category": "letter-spacing",
+      "role": "normal",
+      "tier": "sys",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Text and interface labels"
+    },
+    "letter-spacing.wide": {
+      "css": "--u-letter-spacing-wide",
+      "category": "letter-spacing",
+      "role": "wide",
+      "tier": "sys",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Eyebrows, the only uppercase text"
+    },
+    "line-height.none": {
+      "css": "--u-line-height-none",
+      "category": "line-height",
+      "role": "none",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Single-line figures and glyphs"
+    },
+    "line-height.tight": {
+      "css": "--u-line-height-tight",
+      "category": "line-height",
+      "role": "tight",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Display sizes"
+    },
+    "line-height.snug": {
+      "css": "--u-line-height-snug",
+      "category": "line-height",
+      "role": "snug",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Headings"
+    },
+    "line-height.normal": {
+      "css": "--u-line-height-normal",
+      "category": "line-height",
+      "role": "normal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Interface text"
+    },
+    "line-height.relaxed": {
+      "css": "--u-line-height-relaxed",
+      "category": "line-height",
+      "role": "relaxed",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Reading text and code"
     },
     "space.1": {
       "css": "--u-space-1",

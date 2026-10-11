@@ -1,18 +1,19 @@
-/* Type */
+/* Type. Sizes, tracking and line heights come from the type tokens (tokens/system.json); nothing here
+   hard-codes a size. Uppercase belongs to the eyebrow alone. */
 .u-eyebrow {
   display: block;
   margin: 0 0 var(--u-space-3);
-  font: 500 var(--u-font-size-label)/1.5 var(--u-font-mono);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: var(--u-letter-spacing-wide);
   color: var(--u-color-on-surface-muted);
 }
 
 .u-title {
-  font-size: clamp(36px, 4.2vw, 58px);
+  font-size: clamp(var(--u-font-size-display-1), 4.2vw, var(--u-font-size-display-3));
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.055em;
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
   margin: 0 0 var(--u-space-4);
   overflow-wrap: anywhere;
 }
@@ -20,8 +21,8 @@
 .u-heading {
   font-size: var(--u-font-size-heading);
   font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.015em;
+  line-height: var(--u-line-height-snug);
+  letter-spacing: var(--u-letter-spacing-normal);
   margin: 0 0 var(--u-space-5);
 }
 
@@ -38,7 +39,7 @@
 }
 
 .u-code {
-  font: 500 12px/1.6 var(--u-font-mono);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-relaxed) var(--u-font-mono);
   overflow-wrap: anywhere;
 }
 
@@ -49,14 +50,14 @@
 }
 
 .u-page-title {
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  font-size: clamp(var(--u-font-size-display-1), 3vw, var(--u-font-size-display-2));
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
   margin: var(--u-space-2) 0 var(--u-space-3);
 }
 
 .u-section-heading {
   margin: 0 0 var(--u-space-3);
   font-size: var(--u-font-size-section);
-  letter-spacing: -0.02em;
+  letter-spacing: var(--u-letter-spacing-normal);
 }

@@ -21,7 +21,7 @@
   margin: var(--u-space-1) 0 0;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 33.75em) {
   .u-task-list li {
     align-items: flex-start;
   }

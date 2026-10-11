@@ -23,6 +23,8 @@
       "$type": "fontFamily",
       "$value": [
         "Public Sans",
+        "Public Sans Fallback Android",
+        "Public Sans Fallback",
         "Helvetica Neue",
         "Arial",
         "sans-serif"
@@ -33,6 +35,7 @@
       "$type": "fontFamily",
       "$value": [
         "IBM Plex Mono",
+        "IBM Plex Mono Fallback",
         "ui-monospace",
         "Menlo",
         "monospace"
@@ -44,50 +47,126 @@
     "label": {
       "$type": "dimension",
       "$value": {
-        "value": 11,
-        "unit": "px"
+        "value": 0.7513,
+        "unit": "rem"
       },
-      "$description": "Uppercase mono labels and eyebrows"
+      "$description": "Eyebrows, tags, table headers, captions and map attribution (the smallest size)"
     },
     "small": {
       "$type": "dimension",
       "$value": {
-        "value": 13,
-        "unit": "px"
+        "value": 0.8264,
+        "unit": "rem"
       },
-      "$description": "Meta text, hints and field labels"
+      "$description": "Meta text, hints, field labels and dense table cells"
     },
     "body": {
       "$type": "dimension",
       "$value": {
-        "value": 15,
-        "unit": "px"
+        "value": 0.9091,
+        "unit": "rem"
       },
       "$description": "Running text"
     },
     "lede": {
       "$type": "dimension",
       "$value": {
-        "value": 16,
-        "unit": "px"
+        "value": 1,
+        "unit": "rem"
       },
-      "$description": "Introductory paragraphs and form inputs"
+      "$description": "Introductory paragraphs and form inputs (1rem, the anchor of the scale)"
     },
     "heading": {
       "$type": "dimension",
       "$value": {
-        "value": 17,
-        "unit": "px"
+        "value": 1.1,
+        "unit": "rem"
       },
       "$description": "Card and panel headings"
     },
     "section": {
       "$type": "dimension",
       "$value": {
-        "value": 19,
-        "unit": "px"
+        "value": 1.21,
+        "unit": "rem"
       },
       "$description": "Section headings"
+    },
+    "display-1": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1.7716,
+        "unit": "rem"
+      },
+      "$description": "Page titles and large figures such as prices and statistics"
+    },
+    "display-2": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2.5937,
+        "unit": "rem"
+      },
+      "$description": "Workspace and section titles at wide widths"
+    },
+    "display-3": {
+      "$type": "dimension",
+      "$value": {
+        "value": 3.7975,
+        "unit": "rem"
+      },
+      "$description": "Hero titles at wide widths"
+    },
+    "display-4": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5.5599,
+        "unit": "rem"
+      },
+      "$description": "Oversized numerals"
+    }
+  },
+  "letter-spacing": {
+    "tight": {
+      "$type": "number",
+      "$value": -0.04,
+      "$description": "Display sizes (titles and large figures)"
+    },
+    "normal": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Text and interface labels"
+    },
+    "wide": {
+      "$type": "number",
+      "$value": 0.08,
+      "$description": "Eyebrows, the only uppercase text"
+    }
+  },
+  "line-height": {
+    "none": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Single-line figures and glyphs"
+    },
+    "tight": {
+      "$type": "number",
+      "$value": 1.15,
+      "$description": "Display sizes"
+    },
+    "snug": {
+      "$type": "number",
+      "$value": 1.35,
+      "$description": "Headings"
+    },
+    "normal": {
+      "$type": "number",
+      "$value": 1.5,
+      "$description": "Interface text"
+    },
+    "relaxed": {
+      "$type": "number",
+      "$value": 1.65,
+      "$description": "Reading text and code"
     }
   },
   "space": {

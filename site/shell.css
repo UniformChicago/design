@@ -17,7 +17,7 @@
 .s-theme[hidden] {
   display: none;
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .s-version {
     display: none;
   }
@@ -27,7 +27,7 @@
     height: auto;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
   .s-logo {
     width: 136px;
   }
@@ -94,7 +94,7 @@ html {
 .s-agent-main pre {
   overflow-x: auto;
 }
-@media (max-width: 900px) {
+@media (max-width: 56.25em) {
   .s-pattern-layout > .u-app__nav {
     top: auto;
     height: auto;
@@ -107,7 +107,7 @@ html {
     display: none;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .s-logo {
     width: 124px;
     height: 27px;
@@ -121,9 +121,9 @@ html {
 .s-hero .u-title,
 .g-intro .u-title,
 .s-agent-main .u-page-title {
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+  font-size: clamp(var(--u-font-size-display-1), 3vw, var(--u-font-size-display-2));
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 
 /* Keep native scrolling in menus, result lists and code panes while hiding scrollbar chrome. */
@@ -192,9 +192,9 @@ html {
     scroll-snap-type: none;
   }
 }
-@media (max-width: 700px) {
+@media (max-width: 43.75em) {
   .u-field :is(textarea, input[type="range"]) {
-    font-size: 16px;
+    font-size: var(--u-font-size-lede);
     padding-block: var(--u-space-2);
   }
 }
@@ -253,7 +253,7 @@ html {
   display: flex;
   flex-wrap: wrap;
   gap: var(--u-space-5);
-  font-size: 13px;
+  font-size: var(--u-font-size-small);
 }
 
 /* Live copy and task feedback must not resize their surrounding panels. */
@@ -315,8 +315,8 @@ html {
 .s-palette-input {
   width: 100%;
   padding: var(--u-space-4);
-  font: var(--u-font-sans);
-  font-size: 18px;
+  font-family: var(--u-font-sans);
+  font-size: var(--u-font-size-heading);
   border: none;
   border-bottom: 1px solid var(--u-color-border);
   background: transparent;
@@ -345,10 +345,8 @@ html {
   font-weight: 600;
 }
 .s-palette-item-cat {
-  font-size: 12px;
+  font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
 .s-side-search {

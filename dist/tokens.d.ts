@@ -5,16 +5,32 @@ export declare const tokens: {
     "focus-offset": "4px"
   },
   "font": {
-    "sans": "\"Public Sans\", \"Helvetica Neue\", Arial, sans-serif",
-    "mono": "\"IBM Plex Mono\", ui-monospace, Menlo, monospace"
+    "sans": "\"Public Sans\", \"Public Sans Fallback Android\", \"Public Sans Fallback\", \"Helvetica Neue\", Arial, sans-serif",
+    "mono": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, Menlo, monospace"
   },
   "font-size": {
-    "label": "11px",
-    "small": "13px",
-    "body": "15px",
-    "lede": "16px",
-    "heading": "17px",
-    "section": "19px"
+    "label": "0.7513rem",
+    "small": "0.8264rem",
+    "body": "0.9091rem",
+    "lede": "1rem",
+    "heading": "1.1rem",
+    "section": "1.21rem",
+    "display-1": "1.7716rem",
+    "display-2": "2.5937rem",
+    "display-3": "3.7975rem",
+    "display-4": "5.5599rem"
+  },
+  "letter-spacing": {
+    "tight": "-0.04em",
+    "normal": "0em",
+    "wide": "0.08em"
+  },
+  "line-height": {
+    "none": 1,
+    "tight": 1.15,
+    "snug": 1.35,
+    "normal": 1.5,
+    "relaxed": 1.65
   },
   "space": {
     "1": "4px",

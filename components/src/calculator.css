@@ -33,6 +33,7 @@
 
 .u-calculator__total {
   color: var(--u-color-on-surface);
+  font-variant-numeric: tabular-nums;
 }
 
 .u-calculator__amount {

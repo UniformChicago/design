@@ -4,9 +4,7 @@
   padding: var(--u-space-1) var(--u-space-2);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
-  font: 500 10px/1.5 var(--u-font-mono);
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   color: var(--u-color-on-surface-muted);
   white-space: nowrap;
 }

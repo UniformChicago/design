@@ -44,7 +44,7 @@
   padding-inline: var(--u-space-5);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 50em) {
   .u-shell-header {
     padding-inline: var(--u-space-4);
     gap: var(--u-space-2);
@@ -58,7 +58,7 @@
   padding-block: var(--u-space-7);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 50em) {
   .u-shell-layout {
     padding-inline: var(--u-space-4);
   }
