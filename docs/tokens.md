@@ -257,26 +257,44 @@ groups; `palette`, `theme` and `mode` are intermediate groups the resolver reads
 
 `tokens/system.json` (`type`) holds the rules; `build/type.mjs` writes the tokens.
 
-**Scale.** One ratio, 1.1, anchored at `lede` = 1rem (16px, the smallest size iOS Safari does not zoom on
-focus). Six text steps are powers of the ratio, and four display sizes are every fourth power above `section`:
+**Scale.** One ratio, 1.1, anchored at `body` = 1rem (16px at the default size). Six text steps are powers
+of the ratio from that anchor (`label` and `small` below it, `lede`, `heading` and `section` above it). The
+four display sizes are the 6th, 10th, 14th and 18th powers above the anchor: four powers apart, and the
+first (`display-1`) is already larger than `section`.
 
 | Token (`--u-font-size-…`) | rem                            | px at 16px               | Use                                     |
 | ------------------------- | ------------------------------ | ------------------------ | --------------------------------------- |
-| `label`                   | 0.7513                         | 12.02                    | Eyebrows, tags, table headers, captions |
-| `small`                   | 0.8264                         | 13.22                    | Meta, hints, field labels, dense cells  |
-| `body`                    | 0.9091                         | 14.55                    | Running text                            |
-| `lede`                    | 1                              | 16                       | Introductions and form inputs           |
-| `heading`                 | 1.1                            | 17.6                     | Card and panel headings                 |
-| `section`                 | 1.21                           | 19.36                    | Section headings                        |
+| `label`                   | 0.8264                         | 13.22                    | Eyebrows, tags, table headers, captions |
+| `small`                   | 0.9091                         | 14.55                    | Meta, hints, field labels, dense cells  |
+| `body`                    | 1                              | 16                       | Running text and form inputs            |
+| `lede`                    | 1.1                            | 17.6                     | Introductions                           |
+| `heading`                 | 1.21                           | 19.36                    | Card and panel headings                 |
+| `section`                 | 1.331                          | 21.31                    | Section headings                        |
 | `display-1` … `display-4` | 1.7716, 2.5937, 3.7975, 5.5599 | 28.34, 41.5, 60.76, 88.9 | Titles and large figures                |
+
+**Why body is the anchor.** Running text is what people read most, so it sits at the size the browser and the
+reader chose (1rem), not a step under it: it matches a host page's own paragraphs, and it is already the
+smallest size iOS Safari does not zoom on focus, so form inputs use `body` too. With the anchor on `lede`
+the body was 14.55px at the default size. Anchoring on `body` moves every other step up by one power of the
+ratio (so `label` is 13.2px instead of 12px) and leaves the display sizes where they were. The 12px floor now
+has headroom: no step is near it.
+
+**Fluid titles.** A title that grows with the viewport is `clamp(rem, rem + vw, rem)`, for example
+`clamp(var(--u-font-size-display-1), calc(var(--u-font-size-display-1) + 2vw), var(--u-font-size-display-3))`.
+The rem part grows with browser zoom and with the reader's default text size; a bare `vw` between the two
+bounds shrinks as zoom narrows the viewport and cancels the zoom (the WCAG Resize Text criterion). `node scripts/lint-type.mjs`
+refuses a viewport unit that is not added to a type token inside `calc()`.
 
 **Floor.** Nothing a person must read is under 0.75rem (12px at the default size). The build stops if a
 step falls below it, and `node scripts/lint-type.mjs` refuses any literal font size in kit CSS.
 
 **Tracking and line height.** `--u-letter-spacing-tight` (-0.04em, display sizes), `-normal` (0) and `-wide`
 (0.08em, eyebrows only). `--u-line-height-none` (1), `-tight` (1.15), `-snug` (1.35), `-normal` (1.5),
-`-relaxed` (1.65). Uppercase is for eyebrows only; tags, table headers and map labels stay in sentence case.
-Prices, statistics, table cells, fact values and totals use `font-variant-numeric: tabular-nums`.
+`-relaxed` (1.65). Uppercase is for `.u-eyebrow` only, applied by CSS to source text written in sentence case; tags, table
+headers, sidebar group links and map labels stay in sentence case. Prices, statistics, table cells, fact
+values, totals, list prices, map markers, property facts, the calculator hint, meter values and activity
+times use `font-variant-numeric: tabular-nums`. Text blocks limit their line length in `ch` or `em`
+(never px or rem), so the measure follows the text size; the lint checks it.
 
 **Units and the embed guide.** A font-size token is `calc(var(--u-rem-scale, 1) * Nrem)`, so type follows the
 reader's default browser size (tested at 16, 20 and 24px). Media queries use em for the same reason. px stays

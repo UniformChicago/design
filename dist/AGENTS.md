@@ -589,7 +589,7 @@ Limitations: Browser and assistive-technology verification pending for this loca
   <noscript><p class="u-hint">Enable JavaScript to try the confirmation.</p></noscript>
 </div>
 <dialog id="example-dialog" class="u-dialog" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description">
-  <h2 id="example-dialog-title" class="u-section-heading">Confirm sample action</h2>
+  <h3 id="example-dialog-title" class="u-section-heading">Confirm sample action</h3>
   <p id="example-dialog-description">This demonstrates a confirmation flow. No records will be changed.</p>
   <div class="u-actions">
     <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
@@ -1852,7 +1852,7 @@ Integration:
               <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15" /></svg
           ></span>
           <div class="u-map-state__message">
-            <span class="u-eyebrow" data-u-map-notice-label>MAP VIEW</span>
+            <span class="u-eyebrow" data-u-map-notice-label>Map view</span>
             <h3 class="u-section-heading" data-u-map-notice-title></h3>
             <p data-u-map-notice-copy></p>
           </div>
@@ -2466,7 +2466,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
         </ul>
       </section>
       <section class="u-panel">
-        <span class="u-eyebrow">PROPERTY SUMMARY</span>
+        <span class="u-eyebrow">Property summary</span>
         <h2 class="u-section-heading">Example property</h2>
         <p class="u-hint">Address not supplied</p>
         <dl class="u-property__facts">
@@ -2611,7 +2611,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
   <div class="u-columns">
     <div class="u-stack">
       <section class="u-panel u-panel--accent">
-        <span class="u-eyebrow">NEXT ACTION</span>
+        <span class="u-eyebrow">Next action</span>
         <h2 class="u-section-heading">Bring your records together</h2>
         <p class="u-hint">
           Make a list of the documents you already have, and identify anything you still need to request.

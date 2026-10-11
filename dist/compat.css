@@ -98,14 +98,11 @@
   color: var(--u-color-on-surface-muted);
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   }
+  .u-app-brand .u-app-brand-dark {
+  display: var(--u-mode-dark, none) var(--u-mode-light, block);
+  }
   .u-app-brand .u-app-brand-light {
-  display: none;
-  }
-  [data-theme="light"] .u-app-brand .u-app-brand-dark {
-  display: none;
-  }
-  [data-theme="light"] .u-app-brand .u-app-brand-light {
-  display: block;
+  display: var(--u-mode-dark, block) var(--u-mode-light, none);
   }
   .u-mobile-nav {
   display: none;
@@ -420,6 +417,7 @@
   .u-property-facts dd {
   margin: var(--u-space-1) 0 0;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
   }
   .u-property-summary {
   display: grid;
@@ -588,6 +586,9 @@
   .u-calc-label-row {
   display: flex;
   justify-content: space-between;
+  }
+  .u-calc-label-row .u-hint {
+  font-variant-numeric: tabular-nums;
   }
   .u-calc-choice {
   margin-top: var(--u-space-5);
@@ -950,13 +951,16 @@
   .u-map-price {
   display: block;
   box-sizing: border-box;
-  width: 108px;
+
+  inline-size: 7.4em;
+  min-inline-size: 44px;
   height: 44px;
   border: 2px solid var(--u-color-link);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: 600 var(--u-font-size-small) var(--u-font-sans);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   box-shadow: var(--u-elevation-1);
   }
@@ -982,12 +986,12 @@
     }
   }
   .u-map-cluster {
-  width: 48px;
+  inline-size: 3em;
   height: 48px;
   border-radius: var(--u-radius-full);
   outline: var(--u-halo-width) solid
     color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
-  font-size: var(--u-font-size-lede);
+  font-size: var(--u-font-size-body);
   }
   @media (any-hover: hover) {
     .u-map-price:hover:not([aria-pressed="true"]) {

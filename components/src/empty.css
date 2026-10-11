@@ -17,3 +17,8 @@
   margin: 0;
   font-size: var(--u-font-size-section);
 }
+
+/* An empty state inside a section keeps the outline's order: its heading is a step smaller than the section's. */
+.u-empty :is(h3, h4, h5, h6).u-section-heading {
+  font-size: var(--u-font-size-heading);
+}

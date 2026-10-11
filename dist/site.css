@@ -203,6 +203,7 @@
 .u-property__facts dd {
   margin: var(--u-space-1) 0 0;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 
 .u-property {

@@ -27,6 +27,10 @@
   justify-content: space-between;
 }
 
+.u-calculator__label-row .u-hint {
+  font-variant-numeric: tabular-nums;
+}
+
 .u-calculator__choice {
   margin-top: var(--u-space-5);
 }

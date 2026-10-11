@@ -149,11 +149,19 @@ test("agent validation catches missing tokens and authored styles reference decl
       .findings.some((x) => x.rule === "unknown-token"),
   );
   assert.deepEqual(api.validate_markup({ source: ".example { margin: var(--u-space-6); }" }).findings, []);
+  // The kit's own stylesheets may also read the inherited mode and contrast switches the color roles use
+  // (a logo swap follows the nearest mode the same way); adopters never do.
+  const switches = JSON.parse(
+    readFileSync(`${root}/dist/tokens/registry.json`, "utf8"),
+  ).internal.customProperties.filter((name) => /^--u-(mode|contrast)-/.test(name));
   for (const name of readdirSync(`${root}/components/src`)) {
     const file = `components/src/${name}`;
     const source = readFileSync(`${root}/${file}`, "utf8");
     for (const match of source.matchAll(/var\(\s*(--u-[\w-]+)/g))
-      assert.ok(catalog.customProperties.includes(match[1]), `${file}: ${match[1]}`);
+      assert.ok(
+        catalog.customProperties.includes(match[1]) || switches.includes(match[1]),
+        `${file}: ${match[1]}`,
+      );
   }
 });
 

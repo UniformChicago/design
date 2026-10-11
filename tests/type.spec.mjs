@@ -5,12 +5,12 @@ import { SITE } from "./support/browser.mjs";
 // whole interface, a host with a 62.5% root restores the scale with one custom property, and nothing a person
 // must read falls under 12px at the default size.
 const SCALE = {
-  label: 0.7513,
-  small: 0.8264,
-  body: 0.9091,
-  lede: 1,
-  heading: 1.1,
-  section: 1.21,
+  label: 0.8264,
+  small: 0.9091,
+  body: 1,
+  lede: 1.1,
+  heading: 1.21,
+  section: 1.331,
   "display-1": 1.7716,
   "display-2": 2.5937,
   "display-3": 3.7975,
@@ -64,7 +64,7 @@ for (const [name, percent, root] of [
     expect(await px(page, "meta")).toBeCloseTo(expected("small"), 1);
     expect(await px(page, "body")).toBeCloseTo(expected("body"), 1);
     expect(await px(page, "lede")).toBeCloseTo(expected("lede"), 1);
-    expect(await px(page, "input")).toBeCloseTo(expected("lede"), 1); // 1rem: iOS never zooms on focus
+    expect(await px(page, "input")).toBeCloseTo(expected("body"), 1); // 1rem: iOS never zooms on focus
     // The smallest text is at least 12px at the default and scales with the reader's setting.
     for (const id of ["eyebrow", "tag", "th", "meta", "fact", "td"])
       expect(await px(page, id), id).toBeGreaterThanOrEqual((12 * root) / 16 - 0.01);
@@ -81,7 +81,7 @@ test("a 62.5% host root with --u-rem-scale: 1.6 restores the scale; without it s
   expect(await px(page, "body")).toBeCloseTo(SCALE.body * 10, 1);
 });
 
-test("the scale is one ratio of 1.1 from the 1rem anchor, with the floor at 12px", async ({ page }) => {
+test("the scale is one ratio of 1.1 from the 1rem body anchor, with the floor at 12px", async ({ page }) => {
   await load(page);
   const sizes = await page.evaluate((names) => {
     const probe = document.createElement("div");
@@ -96,8 +96,8 @@ test("the scale is one ratio of 1.1 from the 1rem anchor, with the floor at 12px
   const text = ["label", "small", "body", "lede", "heading", "section"].map((name) => sizes[name]);
   for (let i = 1; i < text.length; i++) expect(text[i] / text[i - 1]).toBeCloseTo(1.1, 2);
   expect(sizes.label).toBeGreaterThanOrEqual(12);
-  expect(sizes.lede).toBe(16);
-  expect(sizes["display-1"] / sizes.section).toBeCloseTo(1.1 ** 4, 2);
+  expect(sizes.body).toBe(16); // running text is the 1rem anchor
+  expect(sizes["display-1"] / sizes.section).toBeCloseTo(1.1 ** 3, 2);
 });
 
 test("figures use tabular numerals and only the eyebrow is uppercase", async ({ page }) => {

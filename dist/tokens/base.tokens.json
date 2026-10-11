@@ -65,7 +65,7 @@
     "label": {
       "$type": "dimension",
       "$value": {
-        "value": 0.7513,
+        "value": 0.8264,
         "unit": "rem"
       },
       "$description": "Eyebrows, tags, table headers, captions and map attribution (the smallest size)"
@@ -73,7 +73,7 @@
     "small": {
       "$type": "dimension",
       "$value": {
-        "value": 0.8264,
+        "value": 0.9091,
         "unit": "rem"
       },
       "$description": "Meta text, hints, field labels and dense table cells"
@@ -81,23 +81,23 @@
     "body": {
       "$type": "dimension",
       "$value": {
-        "value": 0.9091,
+        "value": 1,
         "unit": "rem"
       },
-      "$description": "Running text"
+      "$description": "Running text and form inputs (1rem, the anchor of the scale)"
     },
     "lede": {
       "$type": "dimension",
       "$value": {
-        "value": 1,
+        "value": 1.1,
         "unit": "rem"
       },
-      "$description": "Introductory paragraphs and form inputs (1rem, the anchor of the scale)"
+      "$description": "Introductory paragraphs (one step above the body anchor)"
     },
     "heading": {
       "$type": "dimension",
       "$value": {
-        "value": 1.1,
+        "value": 1.21,
         "unit": "rem"
       },
       "$description": "Card and panel headings"
@@ -105,7 +105,7 @@
     "section": {
       "$type": "dimension",
       "$value": {
-        "value": 1.21,
+        "value": 1.331,
         "unit": "rem"
       },
       "$description": "Section headings"

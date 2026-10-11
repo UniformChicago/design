@@ -12,12 +12,12 @@ TOKENS = {
         "mono": "\"IBM Plex Mono\", \"IBM Plex Mono Fallback\", ui-monospace, Menlo, monospace"
     },
     "font-size": {
-        "label": "0.7513rem",
-        "small": "0.8264rem",
-        "body": "0.9091rem",
-        "lede": "1rem",
-        "heading": "1.1rem",
-        "section": "1.21rem",
+        "label": "0.8264rem",
+        "small": "0.9091rem",
+        "body": "1rem",
+        "lede": "1.1rem",
+        "heading": "1.21rem",
+        "section": "1.331rem",
         "display-1": "1.7716rem",
         "display-2": "2.5937rem",
         "display-3": "3.7975rem",

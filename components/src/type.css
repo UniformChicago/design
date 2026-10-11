@@ -10,7 +10,11 @@
 }
 
 .u-title {
-  font-size: clamp(var(--u-font-size-display-1), 4.2vw, var(--u-font-size-display-3));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 2vw),
+    var(--u-font-size-display-3)
+  );
   font-weight: 600;
   line-height: var(--u-line-height-tight);
   letter-spacing: var(--u-letter-spacing-tight);
@@ -28,7 +32,7 @@
 
 .u-lede {
   margin: 0;
-  max-width: 560px;
+  max-width: 60ch;
   font-size: var(--u-font-size-lede);
   color: var(--u-color-on-surface-muted);
 }
@@ -50,7 +54,11 @@
 }
 
 .u-page-title {
-  font-size: clamp(var(--u-font-size-display-1), 3vw, var(--u-font-size-display-2));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
   line-height: var(--u-line-height-tight);
   letter-spacing: var(--u-letter-spacing-tight);
   margin: var(--u-space-2) 0 var(--u-space-3);
@@ -60,4 +68,9 @@
   margin: 0 0 var(--u-space-3);
   font-size: var(--u-font-size-section);
   letter-spacing: var(--u-letter-spacing-normal);
+}
+
+/* A heading one level down is one step smaller, so the outline reads in size as well as in order. */
+:is(h3, h4, h5, h6).u-section-heading {
+  font-size: var(--u-font-size-heading);
 }

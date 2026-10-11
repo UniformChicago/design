@@ -1,7 +1,7 @@
 // Type tokens and fallback faces, generated from the `type` block of tokens/system.json.
 //
-//   font-size       rem values on one ratio, anchored at the form-input size; display sizes are every
-//                   fourth power of the ratio above the anchor. The CSS form multiplies by --u-rem-scale.
+//   font-size       rem values on one ratio, anchored at the body size (1rem); display sizes are the 6th,
+//                   10th, 14th and 18th powers of the ratio above the anchor. The CSS form multiplies by --u-rem-scale.
 //   letter-spacing  three values in em.
 //   line-height     unitless values.
 //   fallback faces size-adjust and ascent/descent/line-gap overrides computed from measured metrics, so a

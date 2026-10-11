@@ -121,7 +121,11 @@ html {
 .s-hero .u-title,
 .g-intro .u-title,
 .s-agent-main .u-page-title {
-  font-size: clamp(var(--u-font-size-display-1), 3vw, var(--u-font-size-display-2));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
   line-height: var(--u-line-height-tight);
   letter-spacing: var(--u-letter-spacing-tight);
 }

@@ -24,7 +24,9 @@
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: inherit;
-  font-size: var(--u-font-size-lede); /* At least 16px: prevents the iOS Safari zoom shift */
+  font-size: var(
+    --u-font-size-body
+  ); /* The 1rem anchor: at least 16px at the default size: prevents the iOS Safari zoom shift */
   font-weight: 400;
   line-height: var(--u-line-height-normal);
 }

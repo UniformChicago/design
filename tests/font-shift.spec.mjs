@@ -152,8 +152,12 @@ for (const [name, stack] of Object.entries(STACKS))
     if (name === "kit") {
       // Under 0.1 is Good for Core Web Vitals; the metric-matched fallback keeps it far lower.
       expect(result.score).toBeLessThan(0.02);
-      if (results.previous) expect(result.score).toBeLessThanOrEqual(results.previous.score + 0.0001);
-      if (results.arial) expect(result.score).toBeLessThanOrEqual(results.arial.score + 0.0001);
+      // The score moves in steps: a paragraph that lands on a wrap boundary in one stack and not the other
+      // adds about 0.0035 by itself, whichever stack it is. So the kit may trail another stack by at most one
+      // such wrap, and the absolute bar above is what holds the line.
+      const WRAP = 0.005;
+      if (results.previous) expect(result.score).toBeLessThanOrEqual(results.previous.score + WRAP);
+      if (results.arial) expect(result.score).toBeLessThanOrEqual(results.arial.score + WRAP);
       if (result.native !== null) expect(Math.abs(result.native - result.score)).toBeLessThan(0.02);
     }
   });

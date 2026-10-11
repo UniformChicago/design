@@ -32,10 +32,8 @@ html {
 }
 .s-group {
   margin: 0 0 var(--u-space-2);
-  font-family: var(--u-font-mono);
-  font-size: var(--u-font-size-label);
-  letter-spacing: var(--u-letter-spacing-wide);
-  text-transform: uppercase;
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
 }
 .u-root .s-group a {
   color: var(--u-color-on-surface);
@@ -46,6 +44,12 @@ html {
   padding: 0;
   padding-block-end: var(--u-space-7);
   padding-inline-start: var(--u-space-6);
+}
+.s-intro {
+  padding-top: var(--u-space-6);
+}
+.s-intro .u-page-title {
+  margin-bottom: var(--u-space-3);
 }
 .s-main > section {
   padding-top: calc(var(--u-space-7) * 1.5);
@@ -571,8 +575,6 @@ html {
 .s-spec-subtitle {
   font-family: var(--u-font-mono);
   font-size: var(--u-font-size-label);
-  text-transform: uppercase;
-  letter-spacing: var(--u-letter-spacing-wide);
   color: var(--u-color-on-surface-muted);
   margin-top: var(--u-space-2);
 }
@@ -582,7 +584,7 @@ html {
 .s-main ul:not(.u-nav),
 .s-main h2,
 .s-main h3 {
-  max-width: 740px;
+  max-width: 68ch;
 }
 
 /* Overview hero polish */
@@ -590,7 +592,11 @@ html {
   padding: var(--u-space-8) 0;
 }
 .s-hero-title {
-  font-size: clamp(var(--u-font-size-display-1), 6vw, var(--u-font-size-display-3));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 2vw),
+    var(--u-font-size-display-3)
+  );
   letter-spacing: var(--u-letter-spacing-tight);
   font-weight: 700;
   line-height: var(--u-line-height-tight);
@@ -606,8 +612,6 @@ html {
 .s-hero-meta {
   font-family: var(--u-font-mono);
   font-size: var(--u-font-size-label);
-  letter-spacing: var(--u-letter-spacing-wide);
-  text-transform: uppercase;
   color: var(--u-color-on-surface-muted);
   margin-bottom: var(--u-space-4);
 }
@@ -713,7 +717,11 @@ html {
   background: var(--u-color-surface);
 }
 .s-typo-huge {
-  font-size: clamp(var(--u-font-size-display-2), 6vw, var(--u-font-size-display-3));
+  font-size: clamp(
+    var(--u-font-size-display-2),
+    calc(var(--u-font-size-display-2) + 2vw),
+    var(--u-font-size-display-3)
+  );
   letter-spacing: var(--u-letter-spacing-tight);
   margin-bottom: var(--u-space-3);
 }
@@ -735,8 +743,6 @@ html {
 .s-typo-meta {
   font-family: var(--u-font-mono);
   font-size: var(--u-font-size-label);
-  text-transform: uppercase;
-  letter-spacing: var(--u-letter-spacing-wide);
   margin-bottom: var(--u-space-3);
 }
 .s-typo-gap-2 {

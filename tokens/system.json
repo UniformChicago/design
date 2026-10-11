@@ -55,24 +55,24 @@
     }
   },
   "type": {
-    "$description": "Type: one ratio for the text scale, anchored at the form-input size (1rem, the smallest size iOS Safari does not zoom on focus), a floor under every size a person must read, tracking, line height and the metric-matched fallback faces. build/tokens-out.mjs writes the font-size, letter-spacing and line-height tokens from this block. A font-size token is its rem value times the --u-rem-scale multiplier (default 1).",
+    "$description": "Type: one ratio for the text scale, anchored at the body size (1rem, which is also the smallest size iOS Safari does not zoom on focus, so form inputs use body), a floor under every size a person must read, tracking, line height and the metric-matched fallback faces. build/tokens-out.mjs writes the font-size, letter-spacing and line-height tokens from this block. A font-size token is its rem value times the --u-rem-scale multiplier (default 1).",
     "ratio": 1.1,
-    "anchor": { "step": "lede", "rem": 1 },
+    "anchor": { "step": "body", "rem": 1 },
     "floor": {
       "$description": "No font-size token may resolve below this many rem (12px at the browser default).",
       "rem": 0.75
     },
     "steps": {
       "$description": "Text steps as powers of the ratio from the anchor.",
-      "label": -3,
-      "small": -2,
-      "body": -1,
-      "lede": 0,
-      "heading": 1,
-      "section": 2
+      "label": -2,
+      "small": -1,
+      "body": 0,
+      "lede": 1,
+      "heading": 2,
+      "section": 3
     },
     "display": {
-      "$description": "Display sizes for titles and large figures: every fourth power of the ratio above the anchor.",
+      "$description": "Display sizes for titles and large figures: the 6th, 10th, 14th and 18th powers of the ratio above the anchor, four powers apart, so each is clearly larger than the one before and the first is larger than section.",
       "1": 6,
       "2": 10,
       "3": 14,

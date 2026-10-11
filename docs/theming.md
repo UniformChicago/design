@@ -24,6 +24,10 @@ wins: a light region inside a dark page is light, and a dark panel inside that r
 `data-u-contrast="standard"` restores the standard roles inside a more-contrast subtree, but a device that
 asks for more contrast keeps it everywhere.
 
+Anything that must swap with the mode follows the same inheritance. The application shell's two wordmarks
+(`u-app__brand-dark` and `u-app__brand-light`) are shown by the nearest mode, so a light region inside a
+dark page shows the light mark, and a page that sets nothing shows the mark for the device.
+
 ## Brands are files
 
 A brand is one file in `tokens/brands/`. The neutral default and the Uniform brand are both brand files,

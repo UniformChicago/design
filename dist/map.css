@@ -112,6 +112,10 @@
   margin-block: var(--u-space-2);
 }
 
+.u-map-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
 .u-map-card[data-u-preview="true"] {
   border-color: var(--u-color-link);
 }
@@ -171,13 +175,16 @@
 .u-map-marker {
   display: block;
   box-sizing: border-box;
-  width: 108px;
+
+  inline-size: 7.4em;
+  min-inline-size: 44px;
   height: 44px;
   border: 2px solid var(--u-color-link);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: 600 var(--u-font-size-small) var(--u-font-sans);
+  font-variant-numeric: tabular-nums;
   cursor: pointer;
   box-shadow: var(--u-elevation-1);
 }
@@ -208,12 +215,12 @@
 }
 
 .u-map-marker--cluster {
-  width: 48px;
+  inline-size: 3em;
   height: 48px;
   border-radius: var(--u-radius-full);
   outline: var(--u-halo-width) solid
     color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
-  font-size: var(--u-font-size-lede);
+  font-size: var(--u-font-size-body);
 }
 
 @media (any-hover: hover) {

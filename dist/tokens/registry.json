@@ -705,7 +705,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Running text"
+      "description": "Running text and form inputs (1rem, the anchor of the scale)"
     },
     "font-size.lede": {
       "css": "--u-font-size-lede",
@@ -715,7 +715,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Introductory paragraphs and form inputs (1rem, the anchor of the scale)"
+      "description": "Introductory paragraphs (one step above the body anchor)"
     },
     "font-size.heading": {
       "css": "--u-font-size-heading",

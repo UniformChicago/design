@@ -85,6 +85,7 @@
 .u-activity small {
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
 }
 .u-workbench,
 .u-app.u-workbench {
@@ -157,16 +158,12 @@
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
+.u-app__brand .u-app__brand-dark {
+  display: var(--u-mode-dark, none) var(--u-mode-light, block);
+}
+
 .u-app__brand .u-app__brand-light {
-  display: none;
-}
-
-[data-u-theme="light"] .u-app__brand .u-app__brand-dark {
-  display: none;
-}
-
-[data-u-theme="light"] .u-app__brand .u-app__brand-light {
-  display: block;
+  display: var(--u-mode-dark, block) var(--u-mode-light, none);
 }
 
 .u-app .u-panel {
@@ -641,7 +638,11 @@
 
 .u-workspace .u-page-title {
   max-width: 19ch;
-  font-size: clamp(var(--u-font-size-display-1), 3.5vw, var(--u-font-size-display-2));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
   letter-spacing: var(--u-letter-spacing-tight);
 }
 

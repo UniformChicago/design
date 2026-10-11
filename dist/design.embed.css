@@ -4,12 +4,12 @@
   --u-state-focus-offset: 4px;
   --u-font-sans: "Public Sans", "Public Sans Fallback Android", "Public Sans Fallback", "Helvetica Neue", Arial, sans-serif;
   --u-font-mono: "IBM Plex Mono", "IBM Plex Mono Fallback", ui-monospace, Menlo, monospace;
-  --u-font-size-label: calc(var(--u-rem-scale, 1) * 0.7513rem);
-  --u-font-size-small: calc(var(--u-rem-scale, 1) * 0.8264rem);
-  --u-font-size-body: calc(var(--u-rem-scale, 1) * 0.9091rem);
-  --u-font-size-lede: calc(var(--u-rem-scale, 1) * 1rem);
-  --u-font-size-heading: calc(var(--u-rem-scale, 1) * 1.1rem);
-  --u-font-size-section: calc(var(--u-rem-scale, 1) * 1.21rem);
+  --u-font-size-label: calc(var(--u-rem-scale, 1) * 0.8264rem);
+  --u-font-size-small: calc(var(--u-rem-scale, 1) * 0.9091rem);
+  --u-font-size-body: calc(var(--u-rem-scale, 1) * 1rem);
+  --u-font-size-lede: calc(var(--u-rem-scale, 1) * 1.1rem);
+  --u-font-size-heading: calc(var(--u-rem-scale, 1) * 1.21rem);
+  --u-font-size-section: calc(var(--u-rem-scale, 1) * 1.331rem);
   --u-font-size-display-1: calc(var(--u-rem-scale, 1) * 1.7716rem);
   --u-font-size-display-2: calc(var(--u-rem-scale, 1) * 2.5937rem);
   --u-font-size-display-3: calc(var(--u-rem-scale, 1) * 3.7975rem);
@@ -786,6 +786,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   margin: 0;
   font-size: var(--u-font-size-section);
 }
+.u-root .u-empty :is(h3, h4, h5, h6).u-section-heading {
+  font-size: var(--u-font-size-heading);
+}
 .u-root .u-facts {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
@@ -847,7 +850,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: inherit;
-  font-size: var(--u-font-size-lede);
+  font-size: var(
+    --u-font-size-body
+  );
   font-weight: 400;
   line-height: var(--u-line-height-normal);
 }
@@ -958,6 +963,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   }
 }
 .u-root .u-progress {
+  font-variant-numeric: tabular-nums;
 
   --u-progress: 1;
   height: 6px;
@@ -984,6 +990,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-meter {
   appearance: none;
   display: block;
+  font-variant-numeric: tabular-nums;
   width: 100%;
   height: 8px;
   border: 0;
@@ -1246,7 +1253,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   color: var(--u-color-on-surface-muted);
 }
 .u-root .u-title {
-  font-size: clamp(var(--u-font-size-display-1), 4.2vw, var(--u-font-size-display-3));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 2vw),
+    var(--u-font-size-display-3)
+  );
   font-weight: 600;
   line-height: var(--u-line-height-tight);
   letter-spacing: var(--u-letter-spacing-tight);
@@ -1262,7 +1273,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-lede {
   margin: 0;
-  max-width: 560px;
+  max-width: 60ch;
   font-size: var(--u-font-size-lede);
   color: var(--u-color-on-surface-muted);
 }
@@ -1280,7 +1291,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   font-weight: 400;
 }
 .u-root .u-page-title {
-  font-size: clamp(var(--u-font-size-display-1), 3vw, var(--u-font-size-display-2));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
   line-height: var(--u-line-height-tight);
   letter-spacing: var(--u-letter-spacing-tight);
   margin: var(--u-space-2) 0 var(--u-space-3);
@@ -1289,6 +1304,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   margin: 0 0 var(--u-space-3);
   font-size: var(--u-font-size-section);
   letter-spacing: var(--u-letter-spacing-normal);
+}
+.u-root :is(h3, h4, h5, h6).u-section-heading {
+  font-size: var(--u-font-size-heading);
 }
 :where(:root, .u-root) {
   --u-glass-blur: 20px;
@@ -1436,6 +1454,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-activity small {
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
 }
 .u-root .u-workbench,
 .u-root .u-app.u-workbench {
@@ -1498,14 +1517,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   color: var(--u-color-on-surface-muted);
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
+.u-root .u-app__brand .u-app__brand-dark {
+  display: var(--u-mode-dark, none) var(--u-mode-light, block);
+}
 .u-root .u-app__brand .u-app__brand-light {
-  display: none;
-}
-[data-u-theme="light"] .u-app__brand .u-app__brand-dark {
-  display: none;
-}
-[data-u-theme="light"] .u-app__brand .u-app__brand-light {
-  display: block;
+  display: var(--u-mode-dark, block) var(--u-mode-light, none);
 }
 .u-root .u-app .u-panel {
   padding: var(--u-space-4);
@@ -1924,7 +1940,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-workspace .u-page-title {
   max-width: 19ch;
-  font-size: clamp(var(--u-font-size-display-1), 3.5vw, var(--u-font-size-display-2));
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
   letter-spacing: var(--u-letter-spacing-tight);
 }
 @media (max-width: 56.25em) {
@@ -2118,6 +2138,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-property__facts dd {
   margin: var(--u-space-1) 0 0;
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
 }
 .u-root .u-property {
   display: grid;

@@ -73,16 +73,16 @@
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
+/* Each wordmark is shown by the mode it was drawn for. The choice rides the same inherited mode toggles the
+   color roles use (an empty --u-mode-dark in light mode, an empty --u-mode-light in dark mode, the other
+   one guaranteed-invalid), so the nearest data-u-theme ancestor wins, whatever order the stylesheets load
+   in, and a page with no setting follows the device. */
+.u-app__brand .u-app__brand-dark {
+  display: var(--u-mode-dark, none) var(--u-mode-light, block);
+}
+
 .u-app__brand .u-app__brand-light {
-  display: none;
-}
-
-[data-u-theme="light"] .u-app__brand .u-app__brand-dark {
-  display: none;
-}
-
-[data-u-theme="light"] .u-app__brand .u-app__brand-light {
-  display: block;
+  display: var(--u-mode-dark, block) var(--u-mode-light, none);
 }
 
 .u-app .u-panel {

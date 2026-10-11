@@ -10,13 +10,14 @@ const sources = loadSources(ROOT);
 const { type } = sources.system;
 const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
 
-test("the text scale is one ratio from the 1rem anchor and no step is under the 12px floor", () => {
+test("the text scale is one ratio from the 1rem body anchor and no step is under the 12px floor", () => {
   const sizes = typeScale(type);
   const text = Object.keys(type.steps)
     .filter((name) => name[0] !== "$")
     .map((name) => sizes[name]);
   assert.equal(text.length, 6);
-  assert.equal(sizes.lede, 1);
+  assert.equal(sizes.body, 1);
+  assert.equal(type.anchor.step, "body");
   for (let i = 1; i < text.length; i++)
     assert.ok(Math.abs(text[i] / text[i - 1] - type.ratio) < 0.001, `step ${i}`);
   for (const [name, rem] of Object.entries(sizes))
@@ -48,9 +49,9 @@ test("every font size ships as rem times --u-rem-scale, in the CSS and plain in 
   }
   assert.doesNotMatch(css, /--u-font-size-[\w-]+: [\d.]+px/);
   const js = read("dist/tokens.js");
-  assert.match(js, /"lede": "1rem"/);
+  assert.match(js, /"body": "1rem"/);
   const base = JSON.parse(read("dist/tokens/base.tokens.json"));
-  assert.deepEqual(base["font-size"].lede.$value, { value: 1, unit: "rem" });
+  assert.deepEqual(base["font-size"].body.$value, { value: 1, unit: "rem" });
 });
 
 test("no stylesheet hard-codes a size, a tracking or a leading, shows text under the floor, or uppercases outside the eyebrow", () => {
@@ -63,6 +64,31 @@ test("the lint refuses each kind of literal", () => {
   assert.deepEqual(lint(".a { font-size: 13px; }"), ["font-size"]);
   assert.deepEqual(lint(".a { font-size: 0.75rem; }"), ["font-size"]);
   assert.deepEqual(lint(".a { font-size: clamp(20px, 3vw, var(--u-font-size-display-1)); }"), ["font-size"]);
+  // A bare vw does not grow with browser zoom or text size: the rem part must be added to it.
+  assert.deepEqual(
+    lint(".a { font-size: clamp(var(--u-font-size-display-1), 4vw, var(--u-font-size-display-3)); }"),
+    ["font-size"],
+  );
+  assert.deepEqual(lint(".a { font-size: calc(var(--u-font-size-body) * 1vw); }"), []);
+  assert.deepEqual(lint(".a { font-size: min(5vw, var(--u-font-size-display-1)); }"), ["font-size"]);
+  assert.deepEqual(
+    lint(
+      ".a { font: 600 clamp(var(--u-font-size-body), 3vw, var(--u-font-size-section)) var(--u-font-sans); }",
+    ),
+    ["font-size"],
+  );
+  // Measures of text blocks are ch or em.
+  assert.deepEqual(lint(".u-lede { max-width: 560px; }"), ["measure"]);
+  assert.deepEqual(lint(".s-main p:not(.u-lede) { max-width: 40rem; }"), ["measure"]);
+  assert.deepEqual(lint("h2 { max-inline-size: 700px; }"), ["measure"]);
+  assert.deepEqual(
+    lint(".u-lede { max-width: 60ch; } .u-hint { max-inline-size: 32em; } .s-palette { max-width: 520px; }"),
+    [],
+  );
+  // Uppercase belongs to .u-eyebrow alone.
+  assert.deepEqual(lint(".s-group { text-transform: uppercase; }"), ["uppercase"]);
+  assert.deepEqual(lint(".s-hero-meta { text-transform: uppercase; }"), ["uppercase"]);
+  assert.deepEqual(lint(".u-eyebrowish { text-transform: uppercase; }"), ["uppercase"]);
   assert.deepEqual(lint(".a { font: 500 10px/1.5 var(--u-font-mono); }"), ["font-size", "line-height"]);
   assert.deepEqual(lint(".a { font: 500 var(--u-font-size-nope) var(--u-font-mono); }"), ["font-size"]);
   assert.deepEqual(lint(".a { font: var(--u-font-sans); }"), ["font"]);
@@ -74,7 +100,7 @@ test("the lint refuses each kind of literal", () => {
   // The allowed forms.
   assert.deepEqual(
     lint(`.u-eyebrow { font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono); text-transform: uppercase; letter-spacing: var(--u-letter-spacing-wide); }
-      .b { font-size: clamp(var(--u-font-size-display-1), 4vw, var(--u-font-size-display-3)); line-height: 44px; letter-spacing: normal; font: inherit; }
+      .b { font-size: clamp(var(--u-font-size-display-1), calc(var(--u-font-size-display-1) + 2vw), var(--u-font-size-display-3)); line-height: 44px; letter-spacing: normal; font: inherit; }
       .c { font-size: 0; font-size: 1em; text-transform: none; }
       @media (max-width: 43.75em) { .d { font-size: var(--u-font-size-small); } }`),
     [],
