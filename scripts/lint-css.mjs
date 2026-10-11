@@ -11,8 +11,10 @@
 //                  corner radii, no text-align or float left/right, no gradient or position keyword that
 //                  assumes left-to-right, and no 4-value shorthand whose left and right differ. Horizontal
 //                  transforms (translateX, rotate, scaleX) say in an allow comment how they mirror or why they
-//                  are symmetric. A documented exception sits under a comment `lint-allow physical: <reason>` placed
-//                  directly above the declaration.
+//                  are symmetric. A shadow layer with a horizontal offset, no vertical offset and no blur is a
+//                  physical side stripe (it stays on the left in right-to-left text and is lost in forced
+//                  colors): draw it as a logical border instead. A documented exception sits under a comment
+//                  `lint-allow physical: <reason>` placed directly above the declaration.
 //   Hover          :hover styles sit behind a hover media query, so touch screens never keep a sticky hover.
 //   Mixes          A role color (--u-color-*) inside color-mix() is mixed only at a token opacity
 //                  (calc(var(--u-…) * 100%)), never at a literal percentage: an opacity outside the tokens
@@ -40,12 +42,7 @@ for (const key of status.keys())
 
 // Known findings still to be fixed. An entry that no longer matches is itself an error, so the
 // list can only shrink.
-const KNOWN = [
-  // viewer.css: the photo viewer's toolbar tint, caption shadow and sheet scrim still use literal opacities.
-  { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-surface) 95%" },
-  { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-scrim) 80%" },
-  { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-scrim) 55%" },
-];
+const KNOWN = [];
 
 // Features that fail safe: a browser without them ignores the declaration and renders its default, so no
 // @supports fallback is needed. Anything that changes layout or meaning never belongs here.
@@ -166,6 +163,37 @@ const POSITIONED =
   /^(background-position|background-position-x|object-position|mask-position|transform-origin|perspective-origin)$/;
 const ALLOW = /lint-allow physical:\s*(?!\*\/)\S/;
 
+// Layers of a box-shadow value that are a stripe down one physical side: a non-zero horizontal offset, a
+// zero vertical offset and no blur (an optional spread and the color follow).
+export function shadowStripes(value) {
+  const layers = [];
+  let depth = 0,
+    current = "";
+  for (const c of value) {
+    if (c === "(") depth++;
+    if (c === ")") depth--;
+    if (c === "," && depth === 0) {
+      layers.push(current);
+      current = "";
+    } else current += c;
+  }
+  layers.push(current);
+  const isColor = (word) =>
+    /^(#|(rgb|rgba|hsl|hsla|oklch|oklab|lab|lch|color|color-mix|light-dark)\(|var\(\s*--u-color-)/i.test(
+      word,
+    ) || /^[a-z]+$/i.test(word);
+  const zero = (word) => /^[+-]?0*\.?0+(?:[a-z%]*)$/i.test(word) && !/[1-9]/.test(word);
+  const found = [];
+  for (const layer of layers) {
+    const lengths = tokens(layer).filter((word) => word !== "inset" && !isColor(word));
+    if (lengths.length < 2) continue;
+    const [x, y, blur] = lengths;
+    if (!zero(x) && zero(y) && (blur === undefined || zero(blur)))
+      found.push(layer.trim().replace(/\s+/g, " "));
+  }
+  return found;
+}
+
 export function physicalProblems(file, source) {
   const found = [];
   // Comments are blanked (newlines kept) so prose never reads as a declaration.
@@ -211,6 +239,8 @@ export function physicalProblems(file, source) {
       words.some((w) => /^(left|right)$/.test(w))
     )
       why = `${property} names a physical side`;
+    else if (property === "box-shadow" && shadowStripes(value).length)
+      why = `box-shadow ${shadowStripes(value)[0]} is a side stripe at a physical offset; draw it with border-inline-start or border-inline-end so it mirrors`;
     else if (/^(transform|translate|rotate|scale)$/.test(property) && HORIZONTAL_TRANSFORM.test(value))
       why = `${property} moves or turns across the horizontal axis; mirror it under :dir(rtl) or say why it is symmetric`;
     if (!why) continue;

@@ -128,10 +128,18 @@ if (modal) {
     if (currentIndex < currentImages.length - 1) showImage(currentIndex + 1);
   });
 
+  // The arrow keys follow the reading direction: in right-to-left text the left arrow goes forward.
+  const rtl = () => getComputedStyle(modal).direction === "rtl";
+  const step = (direction) => {
+    const target = currentIndex + direction;
+    if (target >= 0 && target < currentImages.length) showImage(target);
+  };
   document.addEventListener("keydown", (e) => {
     if (!modal.open || mobile.matches) return;
-    if (e.key === "ArrowLeft" && currentIndex > 0) showImage(currentIndex - 1);
-    if (e.key === "ArrowRight" && currentIndex < currentImages.length - 1) showImage(currentIndex + 1);
+    const forward = rtl() ? "ArrowLeft" : "ArrowRight";
+    const back = rtl() ? "ArrowRight" : "ArrowLeft";
+    if (e.key === back) step(-1);
+    if (e.key === forward) step(1);
   });
 
   function dismissWithMotion() {
@@ -180,11 +188,10 @@ if (modal) {
       }
       const touchEndX = e.changedTouches[0].screenX;
       const diff = touchStartX - touchEndX;
-      if (diff > 50 && currentIndex < currentImages.length - 1) {
-        showImage(currentIndex + 1);
-      } else if (diff < -50 && currentIndex > 0) {
-        showImage(currentIndex - 1);
-      }
+      // A swipe toward the start of the line goes forward: left in left-to-right text, right in the other.
+      const forwardSwipe = rtl() ? -diff : diff;
+      if (forwardSwipe > 50) step(1);
+      else if (forwardSwipe < -50) step(-1);
     },
     { passive: true },
   );

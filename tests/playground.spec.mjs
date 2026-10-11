@@ -287,6 +287,10 @@ for (const width of [320, 390, 430, 700]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath("phone-preview.png") });
     await live.locator('[data-u-select="courtyard"]').click();
+    // The sheet opens at its peek position; expand it to its top snap position.
+    await live.locator(".u-map__selection").evaluate((element) => {
+      element.scrollTo({ top: element.querySelector(".u-map__sheet").offsetTop, behavior: "instant" });
+    });
     const photos = live.locator(".u-gallery__photos");
     await expect(photos).toBeVisible();
     await expect.poll(async () => (await photos.boundingBox()).y).toBeGreaterThanOrEqual(0);

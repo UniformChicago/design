@@ -36,6 +36,11 @@ test.describe("finger-tracking sheets", () => {
     await page.locator('[data-u-select="courtyard"]').click();
     const sheet = page.locator(".u-map__sheet");
     const top = () => sheet.evaluate((element) => Math.round(element.getBoundingClientRect().top) + 0);
+    // It opens at its peek position; expand it, then drag.
+    await expect(page.locator(".u-map__selection")).toHaveAttribute("data-u-state", "peek");
+    await page.locator(".u-map__selection").evaluate((element) => {
+      element.scrollTo({ top: element.querySelector(".u-map__sheet").offsetTop, behavior: "instant" });
+    });
     await expect.poll(top).toBe(0);
     let touch = await finger(page);
     await touch.down(200, 300);
@@ -53,9 +58,18 @@ test.describe("finger-tracking sheets", () => {
     await touch.up();
     await expect.poll(top).toBe(0); // short of the threshold it springs back open
     await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
+    // A drag from the expanded sheet that stops at the peek keeps it open there.
     touch = await finger(page);
     await touch.down(200, 200);
-    await touch.moveTo(200, 600, 12);
+    await touch.moveTo(200, 560, 12);
+    await page.waitForTimeout(250);
+    await touch.up();
+    await expect(page.locator(".u-map__selection")).toHaveAttribute("data-u-state", "peek");
+    await expect.poll(top).toBeGreaterThan(phone.height * 0.3);
+    // A drag from the peek down past the threshold dismisses it.
+    touch = await finger(page);
+    await touch.down(200, 400);
+    await touch.moveTo(200, 800, 12);
     await page.waitForTimeout(250);
     await touch.up();
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
@@ -554,8 +568,15 @@ test.describe("feedback appears where the user acted", () => {
     await card.locator(".u-context-trigger").click();
     await page.getByRole("menuitem", { name: "Save property" }).click();
     await expect(card.locator(".u-map-card__note")).toHaveText("Saved to shortlist.");
-    const save = page.getByRole("button", { name: "Saved to shortlist" });
-    await expect(save).toHaveAttribute("aria-pressed", "true"); // the control shows its own result
     await expect(page.locator("[data-u-map-selection]")).toContainText("Saved Courtyard house to shortlist");
+    // Saving from the menu does not open the details.
+    await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
+    await expect(card).toHaveAttribute("data-u-selected", "false");
+    // The shortlist kept it: the details show the saved state when they open later.
+    await card.locator("[data-u-select]").click();
+    await expect(page.getByRole("button", { name: "Saved to shortlist" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
   });
 });

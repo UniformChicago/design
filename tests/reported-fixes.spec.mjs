@@ -49,6 +49,8 @@ test("property arrow keys select adjacent filtered results", async ({ page }) =>
   await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
     route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
   );
+  // Arrow keys walk a list that stays reachable, which on a phone it is not while the sheet is open.
+  await page.setViewportSize({ width: 1000, height: 800 });
   await page.goto(`${site}/workflows/map.html`);
   const first = page.locator('[data-u-select="courtyard"]');
   await first.focus();

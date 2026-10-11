@@ -129,6 +129,15 @@
         }),
         keyboard: false,
       }).addTo(points);
+      // The marker's size is the stylesheet's (it may be em-based); once it is in the page, size the icon
+      // to what rendered. The fixed size above is only the fallback.
+      const box = button.getBoundingClientRect?.();
+      if (box?.width && box.height) {
+        const icon = marker.getIcon();
+        icon.options.iconSize = [box.width, box.height];
+        icon.options.iconAnchor = [box.width / 2, box.height / 2];
+        marker.setIcon(icon);
+      }
       markers.set(record.id, { marker, button });
     }
     const resize = new ResizeObserver(() => {

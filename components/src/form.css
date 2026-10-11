@@ -20,6 +20,12 @@
   }
 }
 
+/* Controls and steps that only work with the script stay out of the page until the stepper has mounted. */
+[data-u-stepper]:not([data-u-ready]) [data-u-needs-js],
+body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-js] {
+  display: none;
+}
+
 /* Without a mounted stepper every step shows on one page; keep them visibly separate. */
 [data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
   border-top: 1px solid var(--u-color-border);

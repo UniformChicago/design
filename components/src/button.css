@@ -62,6 +62,39 @@
   cursor: progress;
 }
 
+/* Busy also looks different from disabled: a ring turns beside the label. It is drawn in currentColor
+   with a dotted border, which a forced-colors palette keeps; reduced motion holds it still. */
+.u-button[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+@keyframes u-busy-spin {
+  to {
+    /* lint-allow physical: a full turn is symmetric in both writing directions */
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-button[aria-busy="true"]::before {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-button[aria-busy="true"] {
+    border-style: dashed;
+    border-color: ButtonText;
+  }
+}
+
 /* State layers. Quiet, danger and icon buttons take the hover and pressed layers over their surface. The
    filled primary button inverts to surface on on-surface instead: a layer of primary over primary would not
    show, and the inverted pair is one the contrast matrix already proves. */

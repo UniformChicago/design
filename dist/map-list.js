@@ -97,16 +97,41 @@
     let settle;
     let pointerType = "";
     let noteTimer;
+    // Snap positions: dismissed (0), peek (the second dimmed strip above the sheet) and expanded.
+    const peekTop = () =>
+      Math.max(0, sheet.offsetTop - (parseFloat(getComputedStyle(details, "::after").height) || 0));
+    function sheetState() {
+      if (selected && phone.matches && details.dataset.uState !== "dismissing")
+        details.dataset.uState = details.scrollTop >= (peekTop() + sheet.offsetTop) / 2 ? "expanded" : "peek";
+    }
     function placeSheet() {
       if (!sheet || !phone.matches) return;
-      details.scrollTop = sheet.offsetTop;
+      details.scrollTop = peekTop();
       sheetReady = true;
+      sheetState();
     }
     function settleSheet() {
       if (sheetReady && selected && details.scrollTop <= 1) {
         sheetReady = false;
         dismissWithMotion();
+      } else sheetState();
+    }
+    // An open phone sheet makes everything beside it inert (a dialog it opened stays reachable).
+    const shut = new Set();
+    function trapSheet() {
+      if (!(sheet && phone.matches && selected)) {
+        shut.forEach((node) => (node.inert = false));
+        return shut.clear();
       }
+      for (let node = details; node !== document.documentElement; node = node.parentElement)
+        for (const other of node.parentElement.children)
+          if (
+            other !== node &&
+            !other.inert &&
+            !other.matches("script, dialog") &&
+            !other.querySelector("dialog")
+          )
+            ((other.inert = true), shut.add(other));
     }
     // Show a result where the user acted, beside the card they used. The status line announces it.
     function feedback(origin, text, announce = text) {
@@ -174,7 +199,10 @@
       // Opening from nothing puts the sheet at its open snap position; switching records keeps scroll.
       const opening = id !== null && selected === null;
       selected = id;
-      if (id === null) sheetReady = false;
+      if (id === null) {
+        sheetReady = false;
+        delete details.dataset.uState;
+      }
       cards.forEach((card) => {
         const active = card.dataset.uRecord === id;
         card.dataset.uSelected = String(active);
@@ -233,6 +261,7 @@
         root.querySelector("[data-u-selection-location]").textContent =
           card.querySelector(".u-hint").textContent;
       }
+      trapSheet();
       if (opening && card) placeSheet();
       root.dispatchEvent(new CustomEvent("uniform:map-select", { detail: { id }, bubbles: true }));
     }
@@ -278,15 +307,15 @@
         root.querySelector(".u-map__selection").focus({ preventScroll: true });
         revealDetails(true);
       } else if (event.detail.action === "save") {
-        select(id);
-        saveButton?.click();
-        // The save button announces in full; the card shows a short result beside the control used.
-        if (saveButton)
-          feedback(
-            event.detail.trigger,
-            saved.has(id) ? t("mapList.noteSaved") : t("mapList.noteRemoved"),
-            "",
-          );
+        // Saving from a card's menu changes the shortlist and nothing else: the sheet stays closed, and
+        // an open sheet for this record updates its own button.
+        toggleSaved(id);
+        const title = card.querySelector("h2").textContent;
+        feedback(
+          event.detail.trigger,
+          saved.has(id) ? t("mapList.noteSaved") : t("mapList.noteRemoved"),
+          t(saved.has(id) ? "mapList.statusSaved" : "mapList.statusRemoved", { title, count: saved.size }),
+        );
       } else if (event.detail.action === "share") {
         const url = new URL(card.dataset.uShareUrl || location.href, location.href);
         if (!card.dataset.uShareUrl) {
@@ -311,11 +340,14 @@
         );
       }
     });
+    function toggleSaved(id) {
+      if (saved.has(id)) saved.delete(id);
+      else saved.add(id);
+      if (selected === id) select(id);
+    }
     listen(saveButton, "click", () => {
       if (!selected) return;
-      if (saved.has(selected)) saved.delete(selected);
-      else saved.add(selected);
-      select(selected);
+      toggleSaved(selected);
       summary.textContent = t(saved.has(selected) ? "mapList.statusSaved" : "mapList.statusRemoved", {
         title: root.querySelector("[data-u-selection-title]").textContent,
         count: saved.size,
@@ -426,6 +458,18 @@
       clearTimeout(settle);
       if (sheetReady) settle = setTimeout(settleSheet, 120);
     });
+    // A tap on the dimmed backdrop (the scroller itself, outside the sheet) dismisses the sheet.
+    listen(details, "click", (event) => {
+      if (event.target === details && selected && phone.matches) dismissWithMotion();
+    });
+    listen(phone, "change", () => {
+      trapSheet();
+      if (phone.matches && selected) placeSheet();
+      else {
+        sheetReady = false;
+        delete details.dataset.uState;
+      }
+    });
     listen(root, "keydown", (event) => {
       if (event.target.closest("dialog[open]")) return;
       if (event.key === "Escape" && selected) {
@@ -457,7 +501,8 @@
       trigger = card.querySelector("[data-u-select]");
       select(card.dataset.uRecord);
       revealResult(card);
-      trigger.focus({ preventScroll: true });
+      // On a phone the sheet now covers the list and the list is inert, so focus goes to the sheet.
+      (shut.size ? details : trigger).focus({ preventScroll: true });
     });
     function preview(id) {
       root.dispatchEvent(new CustomEvent("uniform:map-preview", { detail: { id }, bubbles: true }));
@@ -496,6 +541,8 @@
       refresh: update,
       destroy() {
         abort.abort();
+        selected = null;
+        trapSheet();
         clearTimeout(settle);
         clearTimeout(noteTimer);
         mounts.delete(root);

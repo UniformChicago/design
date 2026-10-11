@@ -9,7 +9,8 @@ const dismissSelection = async (page) => {
   } else await page.getByRole("button", { name: "Clear selection", exact: true }).click();
 };
 const leaveMobileDetails = async (page) => {
-  if (page.viewportSize().width <= 700) await dismissSelection(page);
+  if (page.viewportSize().width <= 700 && (await page.locator("[data-u-selection-facts]").isVisible()))
+    await dismissSelection(page);
 };
 // Deterministic renderer tests do not depend on or consume the public tile service.
 const testMapStyle = {
@@ -505,14 +506,17 @@ test("property context actions support right-click, keyboard navigation and touc
   await expect(menu.getByRole("menuitem", { name: "View details" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("button", { name: "Saved to shortlist" })).toBeVisible();
+  // Saving from the menu changes the shortlist and leaves the details closed.
+  await expect(page.locator('[data-u-record="courtyard"] .u-map-card__note')).toHaveText(
+    "Saved to shortlist.",
+  );
+  await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
   await trigger.focus();
   await page.keyboard.press("Shift+F10");
   await expect(menu.getByRole("menuitem", { name: "Remove from shortlist" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
-  await expect(trigger).toHaveAttribute("aria-pressed", "true");
-  await leaveMobileDetails(page);
+  await expect(trigger).toHaveAttribute("aria-pressed", "false");
   await page.locator('[data-u-record="courtyard"] .u-context-trigger').click();
   await menu.getByRole("menuitem", { name: "View details" }).click();
   await expect(page.locator("#map-selection")).toBeFocused();

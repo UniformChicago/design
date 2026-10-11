@@ -105,7 +105,23 @@
 
 .u-map-card[data-u-selected="true"] {
   border-color: var(--u-color-link);
-  box-shadow: inset 3px 0 var(--u-color-link);
+}
+
+.u-map-card[data-u-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--u-color-link);
+}
+
+@media (forced-colors: active) {
+  .u-map-card[data-u-selected="true"]::before {
+    background: Highlight;
+  }
 }
 
 .u-map-card p {
@@ -633,6 +649,15 @@
   margin: 0;
 }
 
+.u-map__arrow {
+  display: inline-block;
+}
+
+.u-map__arrow:dir(rtl) {
+
+  transform: scaleX(-1);
+}
+
 .u-map__dismiss svg {
   position: static;
   width: 20px;
@@ -662,10 +687,16 @@
     transition-duration: var(--u-motion-duration-slow);
     transition-timing-function: var(--u-motion-easing-enter);
   }
-  .u-map__selection::before {
+
+  .u-map__selection {
+    display: flex;
+    flex-direction: column;
+  }
+  .u-map__selection::before,
+  .u-map__selection::after {
     content: "";
     display: block;
-    height: 240px;
+    flex: none;
     background: color-mix(
       in srgb,
       var(--u-color-scrim) calc(var(--u-scrim-opacity-sheet) * 100%),
@@ -673,11 +704,27 @@
     );
     scroll-snap-align: start;
   }
+  .u-map__selection::before {
+    height: 30dvh;
+  }
+  .u-map__selection::after {
+    order: 1;
+    height: 55dvh;
+  }
   .u-map__sheet {
+    order: 2;
+    flex: none;
+    box-sizing: border-box;
     min-height: 100%;
+
+    padding-block-end: env(safe-area-inset-bottom);
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
     border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
     background: var(--u-color-surface);
     scroll-snap-align: start;
+  }
+  .u-map__sheet:dir(rtl) {
+    padding-inline: env(safe-area-inset-right) env(safe-area-inset-left);
   }
 
   .u-map__sheet::before {
@@ -685,7 +732,7 @@
     display: block;
     width: 40px;
     height: 5px;
-    margin: var(--u-space-2) auto;
+    margin: max(var(--u-space-2), env(safe-area-inset-top)) auto var(--u-space-2);
     border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
   }
@@ -719,7 +766,7 @@
 
   .u-map__dismiss {
     position: sticky;
-    top: var(--u-space-3);
+    top: calc(var(--u-space-3) + env(safe-area-inset-top));
     inset-inline-end: auto;
     display: grid;
     margin-block: var(--u-space-3) calc(-44px - var(--u-space-3));

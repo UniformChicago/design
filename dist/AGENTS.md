@@ -1514,6 +1514,8 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.
 - Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices.
 - On phones the selection details are a sheet on CSS scroll snap with a visible grab handle and a visible Clear selection control. The browser's own scroll physics drag, reverse and spring it back; the script only places it and clears the selection once it settles dismissed. Mark the details data-u-scroll-lock so the expanded sheet locks page scroll.
+- The phone sheet opens at a peek position and expands when dragged up; the script reports the position as data-u-state="peek" or "expanded" on .u-map__selection. Tapping the dimmed backdrop above the sheet, dragging it down, Escape or Clear selection dismisses it.
+- While the phone sheet is open, everything outside it and its ancestors is made inert so Tab and taps stay in the sheet; elements that were already inert, and dialogs such as the photo viewer, are left as they were, and the page is restored exactly when the sheet closes. Put any live region that must keep announcing inside the sheet.
 - Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
 
 Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
@@ -1870,7 +1872,7 @@ Integration:
                 <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
               >Retry map</button
             ><button type="button" class="u-button u-button--quiet" data-u-map-show-list>
-              View results <span aria-hidden="true">→</span>
+              View results <span class="u-map__arrow" aria-hidden="true">→</span>
             </button>
           </div>
           <span class="u-map-state__track" aria-hidden="true"></span>
@@ -2131,14 +2133,14 @@ Maturity: preview. States: initial, invalid, draft-saved, review.
 - Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.
 - Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects.
 - Without JavaScript the form shows every step on one page and submits normally with native validation; the stepper hides inactive steps, adds novalidate and sets data-u-ready only once mounted. Server-side validation is the documented no-JavaScript path: validate again on the server and re-render with errors.
-- Never put hidden or novalidate in the markup. Controls that need the script (Back, Save draft) carry disabled and data-u-needs-js; the stepper enables them on mount.
-- uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element.
+- Never put hidden or novalidate in the markup. Controls and steps that need the script (Back, Save draft, the review step) carry data-u-needs-js (on any element: a button, a step, a route item), and buttons are also disabled: the stylesheet keeps them out of the page until the stepper has mounted, which then enables them. Put the final action label in the submit button markup so the page without scripts names what it does.
+- uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element. If the promise rejects the button leaves the busy state, the status line shows the stepper.error text and the form dispatches uniform:complete-error with detail.error.
 
 Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
 
 Customization: Content, Data bindings, Composition using documented components.
 
-Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied. Back and Save draft are unavailable without JavaScript.
+Limitations: Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied. Back, Save draft and the review step are unavailable, and not shown, without JavaScript.
 
 ```html
 <div class="u-page-header">
@@ -2151,7 +2153,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 <div class="u-columns">
   <section class="u-panel">
     <form id="onboarding" data-u-stepper action="dashboard.html" method="get">
-      <p class="u-meta" id="step-count" data-u-step-count>Three parts, shown on one page</p>
+      <p class="u-meta" id="step-count" data-u-step-count>Two parts, shown on one page</p>
       <div data-u-step="0">
         <h2 class="u-section-heading" tabindex="-1">Your starting point</h2>
         <p class="u-hint">Choose a starting point for this sample plan.</p>
@@ -2195,13 +2197,15 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
           ></textarea>
         </div>
       </div>
-      <div data-u-step="2">
+      <div data-u-step="2" data-u-needs-js>
         <h2 class="u-section-heading" tabindex="-1">Your plan, at a glance</h2>
         <p class="u-hint">Review your choices before opening the sample dashboard.</p>
         <dl id="review" class="u-facts u-facts--stacked"></dl>
       </div>
       <div class="u-form-footer">
-        <button type="button" class="u-button u-button--quiet" id="back" data-u-back disabled>Back</button>
+        <button type="button" class="u-button u-button--quiet" id="back" data-u-back data-u-needs-js disabled>
+          Back
+        </button>
         <div class="u-actions">
           <button type="button" class="u-button u-button--quiet" id="save" disabled data-u-needs-js>
             Save draft</button
@@ -2213,7 +2217,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             data-u-final-label="Open dashboard"
             data-u-busy="Opening your dashboard…"
           >
-            Continue
+            Open dashboard
           </button>
         </div>
       </div>
@@ -2222,7 +2226,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
     <noscript
       ><p class="u-hint">
         Without JavaScript the form is shown on one page and submits normally; required fields are checked by
-        the browser. Back and Save draft need JavaScript.
+        the browser. Back, Save draft and the review step need JavaScript, so they are not shown.
       </p></noscript
     >
   </section>
@@ -2236,7 +2240,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
         <li>
           <span>Personal check-in<small>A pace that works for you</small></span>
         </li>
-        <li>
+        <li data-u-needs-js>
           <span>Review your plan<small>Everything in one place</small></span>
         </li>
       </ol>

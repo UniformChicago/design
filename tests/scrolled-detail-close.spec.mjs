@@ -27,10 +27,12 @@ test("scrolled mobile details close without moving the preview or leaving header
   expect(Math.abs((await page.evaluate(() => scrollY)) - scroll)).toBeLessThan(2);
   await expect(details).toBeHidden();
   await card.click();
-  // Reopening places the sheet at its open snap position, with its first content at the top of the screen.
+  // Reopening places the sheet at its peek snap position: the top part of the sheet shows, with the
+  // backdrop above it.
+  await expect(details).toHaveAttribute("data-u-state", "peek");
   await expect
     .poll(() => details.locator(".u-map__sheet").evaluate((e) => e.getBoundingClientRect().top))
-    .toBe(0);
+    .toBeGreaterThan(150);
 });
 
 test("a tap leaves no sticky hover and no flag, and keyboard focus is visible afterwards", async ({

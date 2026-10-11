@@ -133,4 +133,10 @@ To regenerate the docs photo cards after changing sample photos or branding, run
 
 ## Phone details sheet
 
-On phones the selected record's details open as a sheet built on CSS scroll snap: wrap the details in `.u-map__sheet` inside `.u-map__selection`, with the dismiss control as the sheet's first child. The browser's own scrolling tracks the finger, reverses and springs back; scrolling to the dimmed strip dismisses. Add `data-u-scroll-lock` to the selection to lock page scrolling while the sheet is expanded; menus and tooltips never lock.
+On phones the selected record's details open as a sheet built on CSS scroll snap: wrap the details in `.u-map__sheet` inside `.u-map__selection`, with the dismiss control as the sheet's first child. The browser's own scrolling tracks the finger, reverses and springs back.
+
+The sheet opens at a peek position and expands when dragged up. The script reports where it rests as `data-u-state="peek"` or `data-u-state="expanded"` on `.u-map__selection`, so a page can style or react to either. Tapping the dimmed backdrop above the sheet, dragging the sheet down past the peek, pressing Escape or using the dismiss control closes it.
+
+While the sheet is open, everything outside the sheet and its ancestors is made `inert`, so Tab, taps and assistive technology stay inside it. Elements that were already inert stay inert, dialogs (such as the photo viewer) stay reachable, and the page is restored exactly as it was when the sheet closes, the viewport widens or the map list is destroyed. A live region outside the sheet does not announce while it is open; put announcements that must be heard inside the sheet.
+
+Add `data-u-scroll-lock` to the selection to lock page scrolling while the sheet is expanded; menus and tooltips never lock.

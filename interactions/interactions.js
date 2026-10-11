@@ -12,6 +12,7 @@
     "stepper.continue": "Continue",
     "stepper.finish": "Finish",
     "stepper.busy": "Working…",
+    "stepper.error": "Something went wrong. Try again.",
     "collection.count": { one: "{count} record", other: "{count} records" },
     "collection.sortedAscending": {
       one: "{count} record, sorted ascending",
@@ -221,6 +222,12 @@
         next.setAttribute("aria-disabled", on);
         if (status) status.textContent = on ? next.dataset.uBusy || t("stepper.busy") : "";
       };
+      // A rejected wait leaves the busy state, says so, and tells the application.
+      const failed = (error) => {
+        busy(false);
+        if (status) status.textContent = t("stepper.error");
+        form.dispatchEvent(new CustomEvent("uniform:complete-error", { bubbles: true, detail: { error } }));
+      };
       const show = (focus = true) => {
         steps.forEach((step, i) => {
           step.hidden = i !== index;
@@ -236,6 +243,7 @@
             ? next.dataset.uFinalLabel || t("stepper.finish")
             : t("stepper.continue");
         counter.textContent = t("stepper.counter", { current: index + 1, total: steps.length });
+        if (status && !working) status.textContent = "";
         form.dispatchEvent(
           new CustomEvent("uniform:step-change", { bubbles: true, detail: { index, total: steps.length } }),
         );
@@ -267,12 +275,13 @@
         );
         if (wait) {
           busy(true);
-          Promise.resolve(wait).finally(() => busy(false));
+          Promise.resolve(wait).then(() => busy(false), failed);
         }
       });
+      // Enabled before show(), so Back stays disabled at step one.
+      for (const el of form.querySelectorAll("[data-u-needs-js]")) el.disabled = false;
       show(false);
       form.noValidate = true;
-      for (const el of form.querySelectorAll("[data-u-needs-js]")) el.disabled = false;
       form.dataset.uReady = "";
     }
     for (const collection of scope.querySelectorAll("[data-u-collection]")) {

@@ -12,19 +12,19 @@
     "Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.",
     "Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects.",
     "Without JavaScript the form shows every step on one page and submits normally with native validation; the stepper hides inactive steps, adds novalidate and sets data-u-ready only once mounted. Server-side validation is the documented no-JavaScript path: validate again on the server and re-render with errors.",
-    "Never put hidden or novalidate in the markup. Controls that need the script (Back, Save draft) carry disabled and data-u-needs-js; the stepper enables them on mount.",
-    "uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element."
+    "Never put hidden or novalidate in the markup. Controls and steps that need the script (Back, Save draft, the review step) carry data-u-needs-js (on any element: a button, a step, a route item), and buttons are also disabled: the stylesheet keeps them out of the page until the stepper has mounted, which then enables them. Put the final action label in the submit button markup so the page without scripts names what it does.",
+    "uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element. If the promise rejects the button leaves the busy state, the status line shows the stepper.error text and the form dispatches uniform:complete-error with detail.error."
   ],
   "customization": ["Content", "Data bindings", "Composition using documented components"],
   "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
   "limitations": [
     "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.",
-    "Back and Save draft are unavailable without JavaScript."
+    "Back, Save draft and the review step are unavailable, and not shown, without JavaScript."
   ],
   "verification": ["npm run test:a11y", "npx playwright test tests/no-js/multi-step-intake.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["step-list.css", "form.css"],
   "blocks": ["u-form-footer", "u-form-grid", "u-step-list"],
-  "strings": ["stepper.counter", "stepper.continue", "stepper.finish", "stepper.busy"]
+  "strings": ["stepper.counter", "stepper.continue", "stepper.finish", "stepper.busy", "stepper.error"]
 }

@@ -8,7 +8,25 @@
 
 .u-map-card[data-u-selected="true"] {
   border-color: var(--u-color-link);
-  box-shadow: inset 3px 0 var(--u-color-link);
+}
+
+/* The selected stripe is a logical pseudo-element, so it sits at the start edge in either direction
+   and survives forced colors (a shadow stripe would be physical and would vanish). */
+.u-map-card[data-u-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--u-color-link);
+}
+
+@media (forced-colors: active) {
+  .u-map-card[data-u-selected="true"]::before {
+    background: Highlight;
+  }
 }
 
 .u-map-card p {

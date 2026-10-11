@@ -358,6 +358,11 @@
   }
 }
 
+[data-u-stepper]:not([data-u-ready]) [data-u-needs-js],
+body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-js] {
+  display: none;
+}
+
 [data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
   border-top: 1px solid var(--u-color-border);
   padding-top: var(--u-space-5);

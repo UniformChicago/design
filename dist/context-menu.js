@@ -2,6 +2,7 @@
 (() => {
   const HOLD_MS = 500;
   const SLOP = 10;
+  const SETTLE_MS = 600;
   const mounts = new WeakMap();
   function mount(scope = document) {
     if (mounts.has(scope)) return mounts.get(scope);
@@ -11,13 +12,39 @@
       node.addEventListener(event, handler, { signal: abort.signal, ...options });
     const menus = new Map();
     const openMenus = () => [...menus.values()].filter((state) => state.menu.matches(":popover-open"));
+    // Swallows the next click (only inside `within` when given) so a press that did something else, such as
+    // dismissing a menu or ending a long press, never also activates what lies under the finger. With
+    // `ms` the guard ends after that time; without, after the press that follows ends.
+    const swallowClick = (within, ms) => {
+      const stop = new AbortController();
+      const signal = AbortSignal.any([abort.signal, stop.signal]);
+      const end = () => stop.abort();
+      listen(
+        window,
+        "click",
+        (event) => {
+          if (within && !within.contains(event.target)) return;
+          event.preventDefault();
+          event.stopPropagation();
+          end();
+        },
+        { capture: true, signal },
+      );
+      if (ms) return setTimeout(end, ms);
+      for (const name of ["pointerdown", "pointercancel"])
+        listen(window, name, end, { capture: true, signal });
+      listen(window, "pointerup", () => setTimeout(end, 300), { capture: true, signal });
+    };
     // Light dismiss: a press anywhere outside the open menu and its trigger closes it, as does Escape.
     listen(
       document,
       "pointerdown",
       (event) => {
-        for (const state of openMenus())
-          if (!state.menu.contains(event.target) && !state.trigger?.contains(event.target)) state.close();
+        const outside = openMenus().filter(
+          (state) => !state.menu.contains(event.target) && !state.trigger?.contains(event.target),
+        );
+        outside.forEach((state) => state.close());
+        if (outside.length) swallowClick();
       },
       { capture: true },
     );
@@ -101,8 +128,11 @@
           (event) => {
             if (!menu.matches(":popover-open") || menu.contains(event.target) || !state.anchor) return;
             const now = state.trigger.getBoundingClientRect();
-            if (Math.abs(now.top - state.anchor.top) > 1 || Math.abs(now.left - state.anchor.left) > 1)
-              close();
+            if (Math.abs(now.top - state.anchor.top) > 1 || Math.abs(now.left - state.anchor.left) > 1) {
+              // Opening and lifting the finger can scroll the page; just after either, re-anchor.
+              if (Date.now() < (state.settleUntil || 0)) state.anchor = now;
+              else close();
+            }
           },
           { capture: true },
         );
@@ -121,6 +151,7 @@
       const open = ({ x, y }, { keyboard = false, focus = true, gap = 0 } = {}) => {
         for (const other of menus.values()) other.close();
         state.trigger = trigger;
+        state.settleUntil = Date.now() + SETTLE_MS;
         trigger.dispatchEvent(
           new CustomEvent("uniform:context-open", { bubbles: true, detail: { menu, trigger } }),
         );
@@ -161,20 +192,8 @@
         if (!held) return;
         clearTimeout(held.timer);
         if (!held.fired) return;
-        // Lifting the finger after a long press must not also activate what is under it.
-        const stop = new AbortController();
-        listen(
-          window,
-          "click",
-          (event) => {
-            if (!trigger.contains(event.target)) return;
-            event.preventDefault();
-            event.stopPropagation();
-            stop.abort();
-          },
-          { capture: true, signal: AbortSignal.any([abort.signal, stop.signal]) },
-        );
-        setTimeout(() => stop.abort(), 400);
+        state.settleUntil = Date.now() + SETTLE_MS;
+        swallowClick(trigger, 400);
       };
       listen(trigger, "pointerdown", (event) => {
         if (event.pointerType === "mouse" || event.isPrimary === false) return;

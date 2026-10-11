@@ -20,9 +20,7 @@
   height: 100dvh;
   max-width: 100%;
   max-height: 100dvh;
-  background: color-mix(in srgb, var(--u-color-surface) 95%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   opacity: 0;
   transition-property: opacity;
@@ -33,6 +31,30 @@
 .u-viewer[open] {
   display: flex;
   opacity: 1;
+}
+
+/* The full-screen viewer is the frosted glass material (solved tint, so the caption keeps its contrast
+   over any photo). Solid is the base: forced colors, reduced transparency and a browser without
+   backdrop-filter keep the opaque surface. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media screen and (min-width: 43.8125em) {
+    .u-viewer {
+      background: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
+        transparent
+      );
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+    }
+    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+      .u-viewer {
+        background: var(--u-color-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  }
 }
 
 .u-viewer::backdrop {
@@ -100,6 +122,12 @@
   transition-timing-function: var(--u-motion-easing-standard);
 }
 
+/* The chevrons point at the previous and next photo, so they mirror where the buttons swap sides. */
+.u-viewer__nav:dir(rtl) svg {
+  /* lint-allow physical: mirrors the chevron under :dir(rtl) */
+  transform: scaleX(-1);
+}
+
 .u-viewer__nav[disabled] {
   opacity: 0;
   pointer-events: none;
@@ -123,7 +151,8 @@
   text-align: center;
   font-size: var(--u-font-size-lede);
   font-weight: 500;
-  text-shadow: 0 1px 3px color-mix(in srgb, var(--u-color-scrim) 80%, transparent);
+  text-shadow: 0 1px 3px
+    color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
 }
 
 @media (max-width: 43.75em) {
@@ -174,7 +203,11 @@
     content: "";
     display: block;
     height: 240px;
-    background: color-mix(in srgb, var(--u-color-scrim) 55%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--u-color-scrim) calc(var(--u-scrim-opacity-sheet) * 100%),
+      transparent
+    );
     scroll-snap-align: start;
   }
   .u-viewer__content {

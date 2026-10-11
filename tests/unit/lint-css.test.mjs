@@ -113,3 +113,35 @@ test("a tokenized color transition over 200ms is rejected like a literal one", (
 test("a color transition whose duration is not a motion token is rejected", () => {
   assert.ok(rules(".a { transition: color var(--my-time) ease; }").includes("animation"));
 });
+
+test("a box-shadow side stripe at a physical offset is rejected", () => {
+  const bad = [
+    ".a { box-shadow: inset 3px 0 var(--u-color-link); }",
+    ".a { box-shadow: inset -3px 0 0 var(--u-color-link); }",
+    ".a { box-shadow: 4px 0 0 0 red; }",
+    ".a { box-shadow: 0 0 0 1px var(--u-color-border), inset 3px 0 0 var(--u-color-link); }",
+    ".a { box-shadow: inset calc(3px * var(--k)) 0 var(--u-color-link); }",
+  ];
+  for (const css of bad)
+    assert.deepEqual(
+      physicalProblems("components/src/x.css", css).map((p) => p.match(/\[([a-z-]+)\]/)[1]),
+      ["logical"],
+      css,
+    );
+  const good = [
+    ".a { box-shadow: inset 0 0 0 3px var(--u-color-link); }",
+    ".a { box-shadow: 0 1px 3px rgb(0 0 0 / 0.2); }",
+    ".a { box-shadow: inset 0 1px 0 rgb(255 255 255 / var(--u-glass-tint-sheen)); }",
+    ".a { box-shadow: 2px 0 8px var(--u-color-scrim); }",
+    ".a { box-shadow: none; }",
+    ".a { box-shadow: var(--u-elevation-2); }",
+    ".a {\n/* lint-allow physical: a hairline rule at the trailing edge of a fixed rail */\nbox-shadow: 1px 0 0 var(--u-color-border); }",
+  ];
+  for (const css of good) assert.deepEqual(physicalProblems("components/src/x.css", css), [], css);
+});
+
+test("the viewer stylesheet has no literal mix opacity left, so nothing is scheduled as known", async () => {
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(new URL("../../components/src/viewer.css", import.meta.url), "utf8");
+  assert.deepEqual(lintStylesheet("components/src/viewer.css", source), []);
+});

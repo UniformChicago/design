@@ -677,9 +677,7 @@
   height: 100dvh;
   max-width: 100%;
   max-height: 100dvh;
-  background: color-mix(in srgb, var(--u-color-surface) 95%, transparent);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   opacity: 0;
   transition-property: opacity;
@@ -689,6 +687,26 @@
   .u-gallery-modal[open] {
   display: flex;
   opacity: 1;
+  }
+  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    @media screen and (min-width: 43.8125em) {
+      .u-gallery-modal {
+      background: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
+        transparent
+      );
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      }
+      @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+        .u-gallery-modal {
+        background: var(--u-color-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        }
+      }
+    }
   }
   .u-gallery-modal::backdrop {
   background: transparent;
@@ -749,6 +767,10 @@
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
   }
+  .u-gallery-modal-nav:dir(rtl) svg {
+
+  transform: scaleX(-1);
+  }
   .u-gallery-modal-nav[disabled] {
   opacity: 0;
   pointer-events: none;
@@ -769,7 +791,8 @@
   text-align: center;
   font-size: var(--u-font-size-lede);
   font-weight: 500;
-  text-shadow: 0 1px 3px color-mix(in srgb, var(--u-color-scrim) 80%, transparent);
+  text-shadow: 0 1px 3px
+    color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
   }
   @media (max-width: 43.75em) {
     .u-gallery-modal-nav {
@@ -812,7 +835,11 @@
     content: "";
     display: block;
     height: 240px;
-    background: color-mix(in srgb, var(--u-color-scrim) 55%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--u-color-scrim) calc(var(--u-scrim-opacity-sheet) * 100%),
+      transparent
+    );
     scroll-snap-align: start;
     }
     .u-gallery-modal-content {
@@ -925,7 +952,21 @@
   }
   .u-map-card[data-selected="true"] {
   border-color: var(--u-color-link);
-  box-shadow: inset 3px 0 var(--u-color-link);
+  }
+  .u-map-card[data-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--u-color-link);
+  }
+  @media (forced-colors: active) {
+    .u-map-card[data-selected="true"]::before {
+    background: Highlight;
+    }
   }
   .u-map-card[data-preview="true"] {
   border-color: var(--u-color-link);
@@ -1333,16 +1374,28 @@
     transition-duration: var(--u-motion-duration-slow);
     transition-timing-function: var(--u-motion-easing-enter);
     }
-    .u-map-selection::before {
+    .u-map-selection {
+    display: flex;
+    flex-direction: column;
+    }
+    .u-map-selection::before,
+.u-map-selection::after {
     content: "";
     display: block;
-    height: 240px;
+    flex: none;
     background: color-mix(
       in srgb,
       var(--u-color-scrim) calc(var(--u-scrim-opacity-sheet) * 100%),
       transparent
     );
     scroll-snap-align: start;
+    }
+    .u-map-selection::before {
+    height: 30dvh;
+    }
+    .u-map-selection::after {
+    order: 1;
+    height: 55dvh;
     }
     .u-map__sheet > [data-selection-empty] {
     padding: var(--u-space-5);
@@ -1372,7 +1425,7 @@
     }
     .u-property-dismiss {
     position: sticky;
-    top: var(--u-space-3);
+    top: calc(var(--u-space-3) + env(safe-area-inset-top));
     inset-inline-end: auto;
     display: grid;
     margin-block: var(--u-space-3) calc(-44px - var(--u-space-3));

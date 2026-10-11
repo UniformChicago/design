@@ -609,6 +609,33 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-button[aria-busy="true"] {
   cursor: progress;
 }
+.u-root .u-button[aria-busy="true"]::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+@keyframes u-busy-spin {
+  to {
+
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-root .u-button[aria-busy="true"]::before {
+    animation: none;
+  }
+}
+@media (forced-colors: active) {
+  .u-root .u-button[aria-busy="true"] {
+    border-style: dashed;
+    border-color: ButtonText;
+  }
+}
 @media (any-hover: hover) {
   .u-root a.u-button--quiet:hover {
     color: var(--u-color-on-surface);
@@ -1696,6 +1723,10 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   .u-root .u-form-grid {
     grid-template-columns: 1fr;
   }
+}
+.u-root [data-u-stepper]:not([data-u-ready]) [data-u-needs-js],
+.u-root body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-js] {
+  display: none;
 }
 .u-root [data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
   border-top: 1px solid var(--u-color-border);

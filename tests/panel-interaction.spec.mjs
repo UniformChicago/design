@@ -1,0 +1,317 @@
+import { test, expect } from "@playwright/test";
+import { SITE, tabKey } from "./support/browser.mjs";
+
+// Interaction review fixes: the modal phone sheet, menu dismissal, stepper failure, the busy button and
+// right-to-left mirroring. Each test fails on the code it replaced.
+const map = SITE + "/workflows/map.html";
+const phone = { width: 390, height: 844 };
+const testMapStyle = {
+  version: 8,
+  sources: {},
+  layers: [{ id: "background", type: "background", paint: { "background-color": "#14212b" } }],
+};
+test.beforeEach(async ({ page }) => {
+  await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
+    route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) }),
+  );
+});
+
+test.describe("the phone results sheet", () => {
+  test("keeps the page behind it inert: Tab never leaves the sheet", async ({ page, browserName }) => {
+    await page.setViewportSize(phone);
+    await page.goto(map);
+    await page.locator('[data-u-select="courtyard"]').click();
+    await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
+    // Everything beside the sheet's ancestors is inert, so the toolbar and the list cannot be reached.
+    expect(
+      await page.evaluate(() => ({
+        toolbar: Boolean(document.querySelector(".u-map__toolbar").closest("[inert]")),
+        results: Boolean(document.querySelector(".u-map__results").closest("[inert]")),
+        sheet: Boolean(document.querySelector(".u-map__selection").closest("[inert]")),
+      })),
+    ).toEqual({ toolbar: true, results: true, sheet: false });
+    const outside = [];
+    for (let press = 0; press < 30; press++) {
+      await page.keyboard.press(tabKey(browserName));
+      outside.push(
+        await page.evaluate(() => {
+          const active = document.activeElement;
+          return active === document.body || document.querySelector(".u-map__selection").contains(active)
+            ? null
+            : `${active.tagName}.${active.className}`;
+        }),
+      );
+    }
+    expect(outside.filter(Boolean)).toEqual([]);
+    // Closing the sheet gives the page back.
+    await page.locator("#map-selection").focus();
+    await page.keyboard.press("Escape");
+    await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
+    expect(await page.evaluate(() => document.querySelectorAll("[inert]").length)).toBe(0);
+  });
+
+  test("opens at a peek, expands on drag, and a tap on the backdrop dismisses it", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(map);
+    await page.locator('[data-u-select="courtyard"]').click();
+    const details = page.locator(".u-map__selection");
+    const top = () =>
+      page.locator(".u-map__sheet").evaluate((e) => Math.round(e.getBoundingClientRect().top));
+    await expect(details).toHaveAttribute("data-u-state", "peek");
+    // The peek shows the top of the sheet only: the sheet starts well below the top and above the bottom.
+    await expect.poll(top).toBeGreaterThan(phone.height * 0.3);
+    expect(await top()).toBeLessThan(phone.height * 0.7);
+    await details.evaluate((e) =>
+      e.scrollTo({ top: e.querySelector(".u-map__sheet").offsetTop, behavior: "instant" }),
+    );
+    await expect.poll(top).toBe(0);
+    await expect(details).toHaveAttribute("data-u-state", "expanded");
+    // Back at the peek, a tap on the dimmed backdrop above the sheet dismisses it.
+    await details.evaluate((e) => e.scrollTo({ top: 0, behavior: "instant" }));
+    await expect(details).toBeHidden();
+    await page.locator('[data-u-select="courtyard"]').click();
+    await expect(details).toHaveAttribute("data-u-state", "peek");
+    await page.mouse.click(phone.width / 2, 60);
+    await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
+    await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "false");
+    // A tap on the sheet itself does not.
+    await page.locator('[data-u-select="courtyard"]').click();
+    await page.mouse.click(phone.width / 2, phone.height - 40);
+    await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
+  });
+
+  test("clears the safe areas on the home indicator, the notch and the side cut-outs", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.goto(map);
+    const insets = await page.evaluate(() => {
+      const found = {};
+      const visit = (rules) => {
+        for (const rule of rules) {
+          if (rule.cssRules) visit(rule.cssRules);
+          const text = rule.cssText || "";
+          if (!rule.selectorText || !text.includes("safe-area-inset")) continue;
+          for (const side of ["top", "bottom", "left", "right"])
+            if (text.includes(`safe-area-inset-${side}`))
+              (found[side] ||= []).push(rule.selectorText.split(",")[0]);
+        }
+      };
+      for (const sheet of document.styleSheets) {
+        try {
+          visit(sheet.cssRules);
+        } catch {
+          /* cross-origin sheets cannot be read */
+        }
+      }
+      return found;
+    });
+    const sheetRule = (side) =>
+      (insets[side] || []).filter((selector) => /u-map__(sheet|dismiss)/.test(selector));
+    for (const side of ["top", "bottom", "left", "right"]) expect(sheetRule(side), side).not.toEqual([]);
+  });
+
+  test("saving from a card's menu leaves the sheet closed and the page usable", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.goto(map);
+    await page.locator('[data-u-select="courtyard"]').focus();
+    await page.keyboard.press("Shift+F10");
+    await expect(page.getByRole("menuitem", { name: "View details" })).toBeFocused();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Enter");
+    await expect(page.locator('[data-u-record="courtyard"] .u-map-card__note')).toHaveText(
+      "Saved to shortlist.",
+    );
+    await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
+    await expect(page.locator(".u-map__selection")).not.toHaveAttribute("data-u-state", /.*/);
+    expect(await page.evaluate(() => document.querySelectorAll("[inert]").length)).toBe(0);
+  });
+});
+
+test.describe("context menu dismissal", () => {
+  test("the focus scroll after a long press lifts does not close the menu; a later scroll does", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 420 });
+    await page.goto(map);
+    const trigger = page.locator('[data-u-select="courtyard"]');
+    const menu = page.locator("#property-context");
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)).toBeGreaterThan(
+      200,
+    );
+    const press = (type) =>
+      trigger.evaluate((element, name) => {
+        const box = element.getBoundingClientRect();
+        element.dispatchEvent(
+          new PointerEvent(name, {
+            pointerType: "touch",
+            isPrimary: true,
+            bubbles: true,
+            clientX: box.x + 20,
+            clientY: box.y + 20,
+          }),
+        );
+      }, type);
+    await press("pointerdown");
+    await expect(menu).toBeVisible(); // the hold fires while the finger is down
+    await press("pointerup");
+    const before = await trigger.evaluate((e) => e.getBoundingClientRect().top);
+    await page.evaluate(() => scrollBy(0, 80)); // the page moves as the finger lifts
+    expect(Math.abs((await trigger.evaluate((e) => e.getBoundingClientRect().top)) - before)).toBeGreaterThan(
+      20,
+    );
+    await page.waitForTimeout(150);
+    await expect(menu).toBeVisible();
+    // Once the moment has passed, a scroll that moves the trigger is the user moving away.
+    await page.waitForTimeout(700);
+    await page.evaluate(() => scrollBy(0, 80));
+    await expect(menu).toBeHidden();
+  });
+
+  test("a press outside that dismisses the menu does not click what is underneath", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(map);
+    const filter = page.locator("#property-kind");
+    await filter.selectOption("House");
+    const menu = page.locator("#property-context");
+    await page.locator('[data-u-record="courtyard"] .u-context-trigger').click();
+    await expect(menu).toBeVisible();
+    await page.getByRole("button", { name: "Clear filter", exact: true }).click();
+    await expect(menu).toBeHidden();
+    await expect(filter).toHaveValue("House"); // the dismissing tap was only a dismissal
+    await page.getByRole("button", { name: "Clear filter", exact: true }).click();
+    await expect(filter).toHaveValue("all"); // the next one works
+  });
+});
+
+test.describe("stepper completion", () => {
+  test("a rejected wait shows the error, leaves the busy state and dispatches uniform:complete-error", async ({
+    page,
+  }) => {
+    await page.goto(SITE + "/workflows/");
+    await page.locator("#stage").selectOption("Preparing an application");
+    const next = page.locator("#next");
+    await next.click();
+    await next.click();
+    await page.evaluate(() => {
+      window.__errors = [];
+      document.addEventListener("uniform:complete-error", (event) =>
+        window.__errors.push(String(event.detail.error)),
+      );
+      document.addEventListener(
+        "uniform:complete",
+        (event) => {
+          event.stopPropagation();
+          event.detail.wait(Promise.reject(new Error("offline")));
+        },
+        true,
+      );
+    });
+    await next.click();
+    await expect(page.locator("#form-status")).toHaveText(/Something went wrong/);
+    await expect(next).toHaveAttribute("aria-busy", "false");
+    await expect(next).toHaveAttribute("aria-disabled", "false");
+    expect(await page.evaluate(() => window.__errors)).toEqual(["Error: offline"]);
+    // The next attempt starts clean.
+    await next.click();
+    await expect.poll(() => page.evaluate(() => window.__errors.length)).toBe(2);
+  });
+});
+
+test.describe("busy button", () => {
+  test("looks different from disabled, including in forced colors", async ({ page, browserName }) => {
+    await page.goto(SITE + "/workflows/states.html");
+    const busy = page.getByRole("button", { name: "Saving…" });
+    const ring = () =>
+      busy.evaluate((element) => {
+        const style = getComputedStyle(element, "::before");
+        const own = getComputedStyle(element);
+        return {
+          content: style.content,
+          border: style.borderTopStyle,
+          width: style.borderTopWidth,
+          color: style.borderTopColor,
+          background: own.backgroundColor,
+        };
+      });
+    const normal = await ring();
+    expect(normal.content).toBe('""');
+    expect(normal.border).toBe("dotted");
+    expect(parseFloat(normal.width)).toBeGreaterThan(0);
+    expect(normal.color).not.toBe(normal.background);
+    // A button that is only disabled has no ring.
+    const plain = await page.evaluate(() => {
+      const button = document.createElement("button");
+      button.className = "u-button";
+      button.setAttribute("aria-disabled", "true");
+      document.body.append(button);
+      return getComputedStyle(button, "::before").content;
+    });
+    expect(["none", "normal"]).toContain(plain);
+    if (browserName === "webkit") return; // WebKit does not emulate forced colors
+    await page.emulateMedia({ forcedColors: "active" });
+    const forced = await ring();
+    expect(forced.border).toBe("dotted");
+    expect(forced.color).not.toBe(forced.background);
+  });
+});
+
+test.describe("right-to-left", () => {
+  const rtl = (page) => page.evaluate(() => (document.documentElement.dir = "rtl"));
+
+  test("the selected card stripe, the viewer chevrons and the arrow glyph mirror", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(map);
+    await page.locator('[data-u-select="courtyard"]').click();
+    const card = page.locator('[data-u-record="courtyard"]');
+    const stripe = () =>
+      card.evaluate((element) => {
+        const style = getComputedStyle(element, "::before");
+        return { left: style.left, right: style.right, shadow: getComputedStyle(element).boxShadow };
+      });
+    const ltr = await stripe();
+    expect(ltr.left).toBe("0px");
+    expect(ltr.shadow).toBe("none");
+    await rtl(page);
+    const mirrored = await stripe();
+    expect(mirrored.right).toBe("0px");
+    expect(mirrored.left).not.toBe("0px");
+    expect(mirrored.shadow).toBe("none");
+    // Fresh elements with the kit classes, so the check does not depend on a closed dialog or a hidden state
+    // having a box (a phone project hides the chevrons altogether).
+    await page.evaluate(() => {
+      const holder = document.createElement("div");
+      holder.id = "mirror-fixture";
+      holder.innerHTML =
+        '<button class="u-viewer__nav u-viewer__nav--next"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6" /></svg></button><span class="u-map__arrow">\u2192</span>';
+      holder.querySelector("button").style.display = "flex";
+      document.body.append(holder);
+    });
+    const transform = (selector) =>
+      page.locator(`#mirror-fixture ${selector}`).evaluate((element) => getComputedStyle(element).transform);
+    expect(await transform("svg")).toBe("matrix(-1, 0, 0, 1, 0, 0)");
+    expect(await transform(".u-map__arrow")).toBe("matrix(-1, 0, 0, 1, 0, 0)");
+    await page.evaluate(() => (document.documentElement.dir = "ltr"));
+    expect(await transform("svg")).toBe("none");
+    expect(await transform(".u-map__arrow")).toBe("none");
+  });
+
+  test("the photo viewer's arrow keys follow the reading direction", async ({ page }, info) => {
+    test.skip(Boolean(info.project.use.hasTouch), "Desktop pointer controls");
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(map);
+    await page.locator('[data-u-select="courtyard"]').click();
+    await page.locator("[data-u-selection-photo]").click();
+    const caption = page.locator("#gallery-caption");
+    await expect(page.locator("#gallery-modal")).toBeVisible();
+    await expect(caption).toContainText("Exterior");
+    await page.keyboard.press("ArrowLeft"); // backwards in left-to-right text, and there is nothing before
+    await expect(caption).toContainText("Exterior");
+    await page.keyboard.press("ArrowRight");
+    await expect(caption).toContainText("Living space");
+    await rtl(page);
+    await page.keyboard.press("ArrowRight"); // backwards now
+    await expect(caption).toContainText("Exterior");
+    await page.keyboard.press("ArrowLeft"); // forwards
+    await expect(caption).toContainText("Living space");
+  });
+});
