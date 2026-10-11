@@ -2,7 +2,10 @@
 export declare const tokens: {
   "state": {
     "focus-width": "2px",
-    "focus-offset": "4px"
+    "focus-offset": "4px",
+    "focus-inset": "-2px",
+    "pressed-scale": 0.97,
+    "pressed-scale-surface": 0.99
   },
   "font": {
     "sans": "\"Public Sans\", \"Public Sans Fallback Android\", \"Public Sans Fallback\", \"Helvetica Neue\", Arial, sans-serif",
@@ -44,7 +47,9 @@ export declare const tokens: {
   "radius": {
     "sm": "4px",
     "md": "6px",
-    "lg": "10px"
+    "lg": "10px",
+    "xs": "2px",
+    "full": "9999px"
   },
   "dot": {
     "size": "0.19em",
@@ -52,6 +57,35 @@ export declare const tokens: {
   },
   "glass": {
     "tint-sheen": 0.06
+  },
+  "motion": {
+    "duration-instant": "0ms",
+    "duration-fast": "100ms",
+    "duration-base": "200ms",
+    "duration-slow": "300ms",
+    "duration-loop": "2000ms",
+    "easing-standard": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+    "easing-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "easing-exit": "cubic-bezier(0.4, 0, 1, 1)",
+    "easing-loop": "cubic-bezier(0.42, 0, 0.58, 1)"
+  },
+  "elevation": {
+    "1": "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 8px 0 rgb(0 0 0 / 0.15)",
+    "2": "0 8px 24px 0 rgb(0 0 0 / 0.2)",
+    "3": "0 16px 40px 0 rgb(0 0 0 / 0.2)"
+  },
+  "z": {
+    "behind": -1,
+    "base": 0,
+    "raised": 1,
+    "float": 2,
+    "sticky": 10,
+    "overlay": 100,
+    "modal": 1000
+  },
+  "target": {
+    "coarse": "44px",
+    "fine": "24px"
   },
   "color": {
     "surface": "#ffffff",

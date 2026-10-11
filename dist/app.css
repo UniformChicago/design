@@ -23,7 +23,7 @@
   top: 6px;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-link);
 }
 
@@ -57,9 +57,9 @@
   top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-link);
-  z-index: 1;
+  z-index: var(--u-z-raised);
 }
 
 .u-activity li:not(:last-child)::after {
@@ -203,7 +203,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 48px;
+    min-height: var(--u-density-control);
     cursor: pointer;
     list-style: none;
     color: var(--u-color-on-surface);
@@ -295,7 +295,7 @@
   }
   .u-app__nav .u-app__mobile-nav nav {
     position: absolute;
-    z-index: 10;
+    z-index: var(--u-z-sticky);
     top: 100%;
     left: 0;
     right: 0;
@@ -315,11 +315,28 @@
 
 .u-app__mobile-nav summary {
   justify-content: center;
-  min-width: 44px;
+  min-width: var(--u-target-coarse);
+}
+
+@media (any-hover: hover) {
+  .u-app__mobile-nav summary:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-app__mobile-nav summary:active {
+  background: var(--u-state-pressed-layer);
 }
 
 .u-app__mobile-nav summary svg {
   display: block;
+}
+
+@media (any-pointer: coarse) {
+  .u-root .u-app__brand {
+    min-height: var(--u-target-coarse);
+    align-content: center;
+  }
 }
 .u-form-grid {
   display: grid;
@@ -377,7 +394,7 @@
   flex: 0 0 40px;
   height: 40px;
   line-height: var(--u-line-height-none);
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-state-hover-layer);
   color: var(--u-color-on-surface);
   font-weight: 600;
@@ -475,7 +492,7 @@
   width: 28px;
   height: 28px;
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   padding: 0;
   line-height: 26px;
   font-size: var(--u-font-size-label);
@@ -490,7 +507,7 @@
 }
 
 .u-step-list [aria-current="step"]::before {
-  box-shadow: 0 0 0 4px var(--u-state-hover-layer);
+  box-shadow: 0 0 0 var(--u-space-1) var(--u-state-pressed-layer);
 }
 
 .u-step-list [data-u-complete="true"]::before {
@@ -564,6 +581,15 @@
 
 .u-task-list p {
   margin: 0;
+}
+
+@media (any-pointer: coarse) {
+  .u-task-list label {
+    display: flex;
+    align-items: center;
+    gap: var(--u-space-2);
+    min-height: var(--u-target-coarse);
+  }
 }
 .u-toolbar {
   display: flex;

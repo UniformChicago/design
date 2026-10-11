@@ -37,6 +37,32 @@
   --u-dot-size: 0.19em;
   --u-dot-gap: 0.05em;
   --u-glass-tint-sheen: 0.06;
+  --u-radius-xs: 2px;
+  --u-radius-full: 9999px;
+  --u-state-focus-inset: -2px;
+  --u-state-pressed-scale: 0.97;
+  --u-state-pressed-scale-surface: 0.99;
+  --u-motion-duration-instant: 0ms;
+  --u-motion-duration-fast: 100ms;
+  --u-motion-duration-base: 200ms;
+  --u-motion-duration-slow: 300ms;
+  --u-motion-duration-loop: 2000ms;
+  --u-motion-easing-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --u-motion-easing-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --u-motion-easing-exit: cubic-bezier(0.4, 0, 1, 1);
+  --u-motion-easing-loop: cubic-bezier(0.42, 0, 0.58, 1);
+  --u-elevation-1: 0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 8px 0 rgb(0 0 0 / 0.15);
+  --u-elevation-2: 0 8px 24px 0 rgb(0 0 0 / 0.2);
+  --u-elevation-3: 0 16px 40px 0 rgb(0 0 0 / 0.2);
+  --u-z-behind: -1;
+  --u-z-base: 0;
+  --u-z-raised: 1;
+  --u-z-float: 2;
+  --u-z-sticky: 10;
+  --u-z-overlay: 100;
+  --u-z-modal: 1000;
+  --u-target-coarse: 44px;
+  --u-target-fine: 24px;
 }
 :where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]),
 [data-u-brand="neutral"] :where(.u-root, [data-u-theme], [data-u-brand], [data-u-contrast]),
@@ -310,6 +336,14 @@
   --u-state-pressed-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-pressed-opacity) * 100%), transparent);
   --u-glass-tint: var(--u-color-surface);
 }
+@media (prefers-reduced-motion: reduce) {
+  :where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
+    --u-motion-duration-fast: 0ms;
+    --u-motion-duration-base: 0ms;
+    --u-motion-duration-slow: 0ms;
+    --u-motion-duration-loop: 0ms;
+  }
+}
 }
 @font-face {
   font-family: "Public Sans Fallback Android";
@@ -419,8 +453,11 @@
   .u-root *,
   .u-root *::before,
   .u-root *::after {
-    transition: none !important;
-    animation: none !important;
+    transition-duration: var(--u-motion-duration-instant) !important;
+    transition-delay: var(--u-motion-duration-instant) !important;
+    animation-duration: var(--u-motion-duration-instant) !important;
+    animation-delay: var(--u-motion-duration-instant) !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
@@ -452,6 +489,35 @@
 .u-root :focus-visible {
   outline: var(--u-state-focus-width) solid var(--u-color-focus);
   outline-offset: var(--u-state-focus-offset);
+}
+
+:where(:root, .u-root) {
+  --u-density-control: 48px;
+  --u-density-control-pad: var(--u-space-3);
+  --u-density-row: var(--u-target-coarse);
+  --u-density-cell: var(--u-space-2);
+  --u-density-pad: var(--u-space-4);
+  --u-density-gap: var(--u-space-4);
+}
+
+[data-u-density="compact"] {
+  --u-density-control: 36px;
+  --u-density-control-pad: var(--u-space-2);
+  --u-density-row: 32px;
+  --u-density-cell: var(--u-space-1);
+  --u-density-pad: var(--u-space-3);
+  --u-density-gap: var(--u-space-2);
+}
+
+@media (any-pointer: coarse) {
+  [data-u-density="compact"] {
+    --u-density-control: var(--u-target-coarse);
+    --u-density-row: var(--u-target-coarse);
+  }
+
+  .u-root summary {
+    padding-block: max(0px, calc((var(--u-target-coarse) - 1lh) / 2));
+  }
 }
 
 .u-root pre {
@@ -488,7 +554,7 @@
 
 @media (max-width: 43.75em) {
   [data-u-state="dismissing"]:not(.u-viewer) {
-    animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation: u-swipe-dismiss var(--u-motion-duration-base) var(--u-motion-easing-exit) both;
     pointer-events: none;
   }
 }
@@ -601,9 +667,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   align-items: center;
   justify-content: center;
   gap: var(--u-space-2);
-  min-height: 48px;
+  min-height: var(--u-density-control);
   vertical-align: middle;
-  padding: var(--u-space-3) 18px;
+  padding: var(--u-density-control-pad) 18px;
   border: 1px solid transparent;
   border-radius: var(--u-radius-md);
   background: var(--u-color-primary);
@@ -611,7 +677,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
   text-decoration: none;
   cursor: pointer;
-  transition: transform 90ms ease-out;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-root a.u-button {
@@ -639,11 +707,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-icon-button {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--u-target-coarse);
+  height: var(--u-target-coarse);
   padding: 0;
   border-color: transparent;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
 }
 
 .u-button--danger {
@@ -665,7 +733,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     color: var(--u-color-surface);
   }
   .u-button--quiet:hover {
-    background: transparent;
+    background: var(--u-state-hover-layer);
     color: var(--u-color-on-surface);
     border-color: var(--u-color-on-surface-muted);
   }
@@ -687,7 +755,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-button:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--u-color-on-surface);
   color: var(--u-color-surface);
-  transform: scale(0.97);
+  transform: scale(var(--u-state-pressed-scale));
 }
 
 .u-root a.u-button:active:not([aria-disabled="true"]) {
@@ -697,18 +765,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-button--quiet:active:not(:disabled, [aria-disabled="true"]),
 .u-icon-button:active:not(:disabled),
 .u-button--danger:active:not(:disabled, [aria-disabled="true"]) {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
 }
 
 .u-root a.u-button--quiet:active:not([aria-disabled="true"]) {
   color: var(--u-color-on-surface);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-button {
-    transition: none;
-  }
 }
 .u-callout {
   position: relative;
@@ -744,9 +806,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-check {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr) auto;
-  gap: var(--u-space-3) var(--u-space-4);
+  gap: var(--u-space-3) var(--u-density-gap);
   align-items: start;
-  padding: var(--u-space-4) 0;
+  padding: var(--u-density-pad) 0;
   border-top: 1px solid var(--u-color-border);
 }
 
@@ -759,7 +821,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   height: 16px;
   margin-top: 3px;
   border: 1.5px solid var(--u-color-on-surface-muted);
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
 }
 
 .u-check[data-u-state="done"] .u-check__status {
@@ -785,8 +847,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-choice-group {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--u-space-4);
-  padding: var(--u-space-4);
+  gap: var(--u-density-gap);
+  padding: var(--u-density-pad);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   margin-bottom: var(--u-space-4);
@@ -797,7 +859,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   display: inline-flex;
   align-items: center;
   gap: var(--u-space-2);
-  min-height: 44px;
+  min-height: var(--u-density-row);
 }
 
 .u-choice input,
@@ -922,9 +984,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-field textarea {
   display: block;
   width: 100%;
-  min-height: 48px;
+  min-height: var(--u-density-control);
   margin-top: var(--u-space-2);
-  padding: 11px var(--u-space-3);
+  padding: calc(var(--u-density-control-pad) - 1px) var(--u-space-3);
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
@@ -998,7 +1060,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--u-density-row);
   padding: 6px 10px;
   border: 0;
   border-left: 2px solid var(--u-color-border);
@@ -1009,13 +1071,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-}
-
-.u-nav :is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-left-color: var(--u-color-brand);
-  background: var(--u-state-hover-layer);
-  color: var(--u-color-on-surface);
-  font-weight: 600;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 @media (any-hover: hover) {
@@ -1026,8 +1084,15 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-nav :is(a, button):active {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
+}
+
+.u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
+  border-left-color: var(--u-color-brand);
+  background: var(--u-state-pressed-layer);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
 }
 .u-panel {
   min-width: 0;
@@ -1058,7 +1123,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
   --u-progress: 1;
   height: 6px;
-  border-radius: 999px;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-border);
   overflow: hidden;
 }
@@ -1070,17 +1135,13 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   border-radius: inherit;
   background: var(--u-color-primary);
   transform: translateX(calc((1 - var(--u-progress)) * -100%));
-  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-slow);
+  transition-timing-function: var(--u-motion-easing-enter);
 }
 
 .u-progress > span:dir(rtl) {
   transform: translateX(calc((1 - var(--u-progress)) * 100%));
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-progress > span {
-    transition: none;
-  }
 }
 
 .u-meter {
@@ -1089,7 +1150,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   width: 100%;
   height: 8px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--u-radius-full);
   overflow: hidden;
   background: var(--u-color-border);
   accent-color: var(--u-color-primary);
@@ -1129,7 +1190,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-field .u-select select {
   display: flex;
   align-items: center;
-  height: 48px;
+  height: var(--u-density-control);
   padding-block: 0;
   margin-top: 0;
 }
@@ -1167,8 +1228,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     padding: var(--u-space-3);
     border-radius: var(--u-radius-sm);
   }
-  .u-field .u-select select option:is(:focus, :active, :checked) {
+  .u-field .u-select select option:focus {
     background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+  .u-field .u-select select option:is(:active, :checked) {
+    background: var(--u-state-pressed-layer);
     color: var(--u-color-on-surface);
   }
   @media (any-hover: hover) {
@@ -1186,7 +1251,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-skip:focus {
   left: var(--u-space-5);
   top: var(--u-space-3);
-  z-index: 100;
+  z-index: var(--u-z-modal);
   padding: var(--u-space-3);
   background: var(--u-color-surface);
 }
@@ -1211,7 +1276,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-table th,
 .u-table td {
   text-align: left;
-  padding: var(--u-space-2) var(--u-space-3);
+  padding: var(--u-density-cell) var(--u-space-3);
   border-bottom: 1px solid var(--u-color-border);
   vertical-align: top;
 }
@@ -1254,7 +1319,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   gap: var(--u-space-2);
   border: 0;
   padding: 0;
-  min-height: 44px;
+  min-height: var(--u-density-row);
+  border-radius: var(--u-radius-sm);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -1262,11 +1328,24 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   letter-spacing: inherit;
   text-align: start;
   cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@media (any-hover: hover) {
+  .u-sort:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-sort:active {
+  background: var(--u-state-pressed-layer);
 }
 
 .u-table__detail {
-  width: 40px;
-  min-height: 40px;
+  width: var(--u-density-row);
+  min-height: var(--u-density-row);
   padding: 0;
   display: inline-flex;
   align-items: center;
@@ -1296,7 +1375,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   inline-size: 1.5em;
   block-size: 1.5em;
   vertical-align: -0.3em;
-  border-radius: 2px;
+  border-radius: var(--u-radius-xs);
   background: var(--u-color-info);
   color: var(--u-color-surface);
   font: 700 1em/var(--u-line-height-none) var(--u-font-sans);
@@ -1307,7 +1386,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-status[data-u-status="success"] {
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-success);
 }
 

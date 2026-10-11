@@ -22,6 +22,10 @@
     "data-u-contrast": [
       "more"
     ],
+    "data-u-density": [
+      "comfortable",
+      "compact"
+    ],
     "data-u-status": [
       "success",
       "warning",
@@ -1963,7 +1967,10 @@
   "tokens": {
     "state": {
       "focus-width": "2px",
-      "focus-offset": "4px"
+      "focus-offset": "4px",
+      "focus-inset": "-2px",
+      "pressed-scale": 0.97,
+      "pressed-scale-surface": 0.99
     },
     "font": {
       "sans": "\"Public Sans\", \"Public Sans Fallback Android\", \"Public Sans Fallback\", \"Helvetica Neue\", Arial, sans-serif",
@@ -2005,7 +2012,9 @@
     "radius": {
       "sm": "4px",
       "md": "6px",
-      "lg": "10px"
+      "lg": "10px",
+      "xs": "2px",
+      "full": "9999px"
     },
     "dot": {
       "size": "0.19em",
@@ -2013,6 +2022,35 @@
     },
     "glass": {
       "tint-sheen": 0.06
+    },
+    "motion": {
+      "duration-instant": "0ms",
+      "duration-fast": "100ms",
+      "duration-base": "200ms",
+      "duration-slow": "300ms",
+      "duration-loop": "2000ms",
+      "easing-standard": "cubic-bezier(0.25, 0.1, 0.25, 1)",
+      "easing-enter": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "easing-exit": "cubic-bezier(0.4, 0, 1, 1)",
+      "easing-loop": "cubic-bezier(0.42, 0, 0.58, 1)"
+    },
+    "elevation": {
+      "1": "0 1px 2px 0 rgb(0 0 0 / 0.3), 0 2px 8px 0 rgb(0 0 0 / 0.15)",
+      "2": "0 8px 24px 0 rgb(0 0 0 / 0.2)",
+      "3": "0 16px 40px 0 rgb(0 0 0 / 0.2)"
+    },
+    "z": {
+      "behind": -1,
+      "base": 0,
+      "raised": 1,
+      "float": 2,
+      "sticky": 10,
+      "overlay": 100,
+      "modal": 1000
+    },
+    "target": {
+      "coarse": "44px",
+      "fine": "24px"
     },
     "color": {
       "surface": "#ffffff",
@@ -2405,8 +2443,17 @@
     "--u-color-surface",
     "--u-color-surface-raised",
     "--u-color-warning",
+    "--u-density-cell",
+    "--u-density-control",
+    "--u-density-control-pad",
+    "--u-density-gap",
+    "--u-density-pad",
+    "--u-density-row",
     "--u-dot-gap",
     "--u-dot-size",
+    "--u-elevation-1",
+    "--u-elevation-2",
+    "--u-elevation-3",
     "--u-flow-space",
     "--u-font-mono",
     "--u-font-sans",
@@ -2436,10 +2483,21 @@
     "--u-line-height-relaxed",
     "--u-line-height-snug",
     "--u-line-height-tight",
+    "--u-motion-duration-base",
+    "--u-motion-duration-fast",
+    "--u-motion-duration-instant",
+    "--u-motion-duration-loop",
+    "--u-motion-duration-slow",
+    "--u-motion-easing-enter",
+    "--u-motion-easing-exit",
+    "--u-motion-easing-loop",
+    "--u-motion-easing-standard",
     "--u-progress",
+    "--u-radius-full",
     "--u-radius-lg",
     "--u-radius-md",
     "--u-radius-sm",
+    "--u-radius-xs",
     "--u-series-1",
     "--u-series-2",
     "--u-series-3",
@@ -2455,14 +2513,26 @@
     "--u-space-6",
     "--u-space-7",
     "--u-stack-space",
+    "--u-state-focus-inset",
     "--u-state-focus-offset",
     "--u-state-focus-width",
     "--u-state-hover-layer",
     "--u-state-hover-opacity",
     "--u-state-pressed-layer",
     "--u-state-pressed-opacity",
+    "--u-state-pressed-scale",
+    "--u-state-pressed-scale-surface",
     "--u-switcher-space",
-    "--u-switcher-threshold"
+    "--u-switcher-threshold",
+    "--u-target-coarse",
+    "--u-target-fine",
+    "--u-z-base",
+    "--u-z-behind",
+    "--u-z-float",
+    "--u-z-modal",
+    "--u-z-overlay",
+    "--u-z-raised",
+    "--u-z-sticky"
   ],
   "classes": [
     "u-actions",

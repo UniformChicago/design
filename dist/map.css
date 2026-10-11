@@ -7,7 +7,7 @@
   width: 100%;
   background: var(--u-state-hover-layer);
   font-family: var(--u-font-sans);
-  z-index: 0;
+  z-index: var(--u-z-base);
 }
 
 .u-geo-map .u-geo-map__boundary {
@@ -19,9 +19,12 @@
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   border-color: var(--u-color-border);
-  width: 44px;
-  height: 44px;
-  line-height: 44px;
+  width: var(--u-target-coarse);
+  height: var(--u-target-coarse);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: var(--u-line-height-none);
 }
 
 .u-geo-map .leaflet-control-attribution {
@@ -46,8 +49,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--u-target-coarse);
+  height: var(--u-target-coarse);
   border: 0;
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
@@ -78,20 +81,23 @@
 }
 
 .u-geo-map .u-map-marker[aria-pressed="true"] {
-  z-index: 1;
+  z-index: var(--u-z-raised);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .u-geo-map .leaflet-bar a:hover {
-    background: var(--u-state-hover-layer);
-  }
+@media (any-hover: hover) {
+  .u-geo-map .leaflet-bar a:hover,
   .u-geo-map__zoom button:hover {
-    background: var(--u-state-hover-layer);
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
+}
+
+.u-geo-map .leaflet-bar a:active,
+.u-geo-map__zoom button:active {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 .u-map-card {
   position: relative;
-  padding: var(--u-space-4);
+  padding: var(--u-density-pad);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
@@ -123,12 +129,12 @@
 }
 
 .u-map-card__select:focus-visible {
-  outline-offset: -3px;
+  outline-offset: var(--u-state-focus-inset);
 }
 
 @media (any-hover: hover) {
   .u-map-card:hover {
-    background: var(--u-state-hover-layer);
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
 }
 
@@ -139,25 +145,21 @@
 }
 
 .u-map-card {
-  transition: transform 90ms ease-out;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-map-card:has(.u-map-card__select:active) {
-  background: var(--u-state-hover-layer);
-  transform: scale(0.99);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-map-card {
-    transition: none;
-  }
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: scale(var(--u-state-pressed-scale-surface));
 }
 
 .u-map-card__note {
   position: absolute;
   top: var(--u-space-3);
   right: calc(44px + var(--u-space-3) * 2);
-  z-index: 2;
+  z-index: var(--u-z-float);
   max-width: calc(100% - 44px - var(--u-space-3) * 3);
   padding: var(--u-space-1) var(--u-space-3);
   border-radius: var(--u-radius-md);
@@ -172,12 +174,12 @@
   width: 108px;
   height: 44px;
   border: 2px solid var(--u-color-link);
-  border-radius: 22px;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: 600 var(--u-font-size-small) var(--u-font-sans);
   cursor: pointer;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--u-color-scrim) 15%, transparent);
+  box-shadow: var(--u-elevation-1);
 }
 
 .u-map-marker[aria-pressed="true"] {
@@ -187,25 +189,31 @@
 }
 
 .u-map-marker:focus-visible {
-  outline: 3px solid var(--u-color-focus);
-  outline-offset: 3px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
 }
 
 .u-map-marker[data-u-preview="true"] {
-  outline: 2px solid var(--u-color-link);
-  outline-offset: 2px;
+  outline: var(--u-state-focus-width) solid var(--u-color-link);
+  outline-offset: var(--u-state-focus-width);
 }
 
 .u-map-marker--cluster {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   outline: 5px solid color-mix(in srgb, var(--u-color-link) 18%, transparent);
   font-size: var(--u-font-size-lede);
 }
 
+@media (any-hover: hover) {
+  .u-map-marker:hover:not([aria-pressed="true"]) {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
 .u-map-marker:active:not([aria-pressed="true"]) {
-  background: var(--u-state-hover-layer);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   border-color: var(--u-color-on-surface);
   box-shadow: inset 0 0 0 2px var(--u-color-on-surface);
 }
@@ -244,7 +252,7 @@
 .u-map-state__art {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: var(--u-z-behind);
   overflow: hidden;
   pointer-events: none;
 }
@@ -282,7 +290,7 @@
   border-radius: var(--u-radius-lg);
   background: var(--u-color-surface);
   overflow: hidden;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--u-color-scrim) 15%, transparent);
+  box-shadow: var(--u-elevation-2);
 }
 
 .u-map-state__icon {
@@ -344,11 +352,11 @@
   width: 35%;
   height: 100%;
   background: var(--u-color-link);
-  animation: u-map-loading 2s ease-in-out infinite alternate;
+  animation: u-map-loading var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
 
 [data-u-state="loading"] .u-map-state__markers {
-  animation: u-map-placeholder 2s ease-in-out infinite alternate;
+  animation: u-map-placeholder var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
 
 [data-u-state="error"] .u-map-state__art {
@@ -533,7 +541,7 @@
     margin-bottom: var(--u-space-4);
   }
   .u-map__views [aria-pressed="true"] {
-    background: var(--u-state-hover-layer);
+    background: var(--u-state-pressed-layer);
     color: var(--u-color-on-surface);
     border-color: var(--u-color-link);
   }
@@ -582,7 +590,7 @@
   position: absolute;
   top: var(--u-space-2);
   right: var(--u-space-2);
-  z-index: 1;
+  z-index: var(--u-z-raised);
   background: var(--u-color-surface);
 }
 
@@ -602,7 +610,7 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: var(--u-z-overlay);
     margin: 0;
     padding: 0;
     border: 0;
@@ -615,7 +623,9 @@
     overscroll-behavior: contain;
     scroll-snap-type: y mandatory;
     transform: translateY(100%);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-property: transform;
+    transition-duration: var(--u-motion-duration-slow);
+    transition-timing-function: var(--u-motion-easing-enter);
   }
   .u-map__selection::before {
     content: "";
@@ -637,7 +647,7 @@
     width: 40px;
     height: 5px;
     margin: var(--u-space-2) auto;
-    border-radius: 999px;
+    border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
   }
   .u-map__sheet > [data-u-selection-empty] {
@@ -665,7 +675,7 @@
     scrollbar-gutter: stable;
   }
   .u-map__selection:focus-visible {
-    outline-offset: -4px;
+    outline-offset: var(--u-state-focus-inset);
   }
 
   .u-map__dismiss {
@@ -683,17 +693,17 @@
     stroke-width: 5;
   }
   .u-map__dismiss:hover {
-    background: var(--u-color-surface-raised);
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
 }
 
 .u-map__canvas a:active rect {
   stroke-width: 5;
-  fill: var(--u-state-hover-layer);
+  fill: var(--u-state-pressed-layer);
 }
 
 .u-map__dismiss:active {
-  background: var(--u-color-surface-raised);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 
 .u-map__layout[data-u-view="list"] .u-map-card {
@@ -727,7 +737,7 @@
 .u-map__surface .u-map-state {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: var(--u-z-float);
   background: var(--u-state-hover-layer);
 }
 
@@ -744,7 +754,7 @@
 }
 
 .u-map__views [aria-pressed="true"] {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   border-color: var(--u-color-link);
   color: var(--u-color-on-surface);
 }

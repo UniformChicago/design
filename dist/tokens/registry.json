@@ -913,7 +913,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Tags and small controls"
+      "description": "Tags and small controls; the inner radius of md at a 2px inset"
     },
     "radius.md": {
       "css": "--u-radius-md",
@@ -923,7 +923,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Buttons, inputs and callouts"
+      "description": "Buttons, inputs and callouts; the inner radius of lg at a 4px inset"
     },
     "radius.lg": {
       "css": "--u-radius-lg",
@@ -1018,6 +1018,282 @@
       "owner": "system",
       "readOnly": true,
       "description": "Solved tint opacity for the frosted material (primary and muted text)"
+    },
+    "radius.xs": {
+      "css": "--u-radius-xs",
+      "category": "radius",
+      "role": "xs",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Inner corners at the smallest inset"
+    },
+    "radius.full": {
+      "css": "--u-radius-full",
+      "category": "radius",
+      "role": "full",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Pills, circles and handles"
+    },
+    "state.focus-inset": {
+      "css": "--u-state-focus-inset",
+      "category": "state",
+      "role": "focus",
+      "variant": "inset",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Ring offset for a focus ring drawn inside the control"
+    },
+    "state.pressed-scale": {
+      "css": "--u-state-pressed-scale",
+      "category": "state",
+      "role": "pressed",
+      "variant": "scale",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Scale of a pressed control"
+    },
+    "state.pressed-scale-surface": {
+      "css": "--u-state-pressed-scale-surface",
+      "category": "state",
+      "role": "pressed",
+      "variant": "scale-surface",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Scale of a pressed large surface such as a card"
+    },
+    "motion.duration-instant": {
+      "css": "--u-motion-duration-instant",
+      "category": "motion",
+      "role": "duration",
+      "variant": "instant",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "description": "No motion: what reduced motion resolves every duration to"
+    },
+    "motion.duration-fast": {
+      "css": "--u-motion-duration-fast",
+      "category": "motion",
+      "role": "duration",
+      "variant": "fast",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Press feedback and small movements"
+    },
+    "motion.duration-base": {
+      "css": "--u-motion-duration-base",
+      "category": "motion",
+      "role": "duration",
+      "variant": "base",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Color fades and exits"
+    },
+    "motion.duration-slow": {
+      "css": "--u-motion-duration-slow",
+      "category": "motion",
+      "role": "duration",
+      "variant": "slow",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Sheets, whole-surface fades and progress"
+    },
+    "motion.duration-loop": {
+      "css": "--u-motion-duration-loop",
+      "category": "motion",
+      "role": "duration",
+      "variant": "loop",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "One cycle of an ambient loading animation"
+    },
+    "motion.easing-standard": {
+      "css": "--u-motion-easing-standard",
+      "category": "motion",
+      "role": "easing",
+      "variant": "standard",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Fades and color changes"
+    },
+    "motion.easing-enter": {
+      "css": "--u-motion-easing-enter",
+      "category": "motion",
+      "role": "easing",
+      "variant": "enter",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Elements arriving or responding: fast start, soft landing"
+    },
+    "motion.easing-exit": {
+      "css": "--u-motion-easing-exit",
+      "category": "motion",
+      "role": "easing",
+      "variant": "exit",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Elements leaving: slow start, fast finish"
+    },
+    "motion.easing-loop": {
+      "css": "--u-motion-easing-loop",
+      "category": "motion",
+      "role": "easing",
+      "variant": "loop",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Ambient loops that reverse"
+    },
+    "elevation.1": {
+      "css": "--u-elevation-1",
+      "category": "elevation",
+      "role": "1",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for markers and slider thumbs"
+    },
+    "elevation.2": {
+      "css": "--u-elevation-2",
+      "category": "elevation",
+      "role": "2",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for menus and popovers"
+    },
+    "elevation.3": {
+      "css": "--u-elevation-3",
+      "category": "elevation",
+      "role": "3",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for dialogs and search panels"
+    },
+    "z.behind": {
+      "css": "--u-z-behind",
+      "category": "z",
+      "role": "behind",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Decorative art behind its content"
+    },
+    "z.base": {
+      "css": "--u-z-base",
+      "category": "z",
+      "role": "base",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "The default stacking level"
+    },
+    "z.raised": {
+      "css": "--u-z-raised",
+      "category": "z",
+      "role": "raised",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Content raised above its siblings"
+    },
+    "z.float": {
+      "css": "--u-z-float",
+      "category": "z",
+      "role": "float",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Notes and overlays above raised content"
+    },
+    "z.sticky": {
+      "css": "--u-z-sticky",
+      "category": "z",
+      "role": "sticky",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Sticky headers and in-page menus"
+    },
+    "z.overlay": {
+      "css": "--u-z-overlay",
+      "category": "z",
+      "role": "overlay",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Sheets over the page"
+    },
+    "z.modal": {
+      "css": "--u-z-modal",
+      "category": "z",
+      "role": "modal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Dialogs, search and the skip link"
+    },
+    "target.coarse": {
+      "css": "--u-target-coarse",
+      "category": "target",
+      "role": "coarse",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Smallest touch target on a coarse pointer"
+    },
+    "target.fine": {
+      "css": "--u-target-fine",
+      "category": "target",
+      "role": "fine",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Smallest target on a fine pointer, spacing included"
     }
   },
   "internal": {

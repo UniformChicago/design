@@ -16,6 +16,24 @@
         "unit": "px"
       },
       "$description": "Gap between a control and its focus ring"
+    },
+    "focus-inset": {
+      "$type": "dimension",
+      "$value": {
+        "value": -2,
+        "unit": "px"
+      },
+      "$description": "Ring offset for a focus ring drawn inside the control"
+    },
+    "pressed-scale": {
+      "$type": "number",
+      "$value": 0.97,
+      "$description": "Scale of a pressed control"
+    },
+    "pressed-scale-surface": {
+      "$type": "number",
+      "$value": 0.99,
+      "$description": "Scale of a pressed large surface such as a card"
     }
   },
   "font": {
@@ -234,7 +252,7 @@
         "value": 4,
         "unit": "px"
       },
-      "$description": "Tags and small controls"
+      "$description": "Tags and small controls; the inner radius of md at a 2px inset"
     },
     "md": {
       "$type": "dimension",
@@ -242,7 +260,7 @@
         "value": 6,
         "unit": "px"
       },
-      "$description": "Buttons, inputs and callouts"
+      "$description": "Buttons, inputs and callouts; the inner radius of lg at a 4px inset"
     },
     "lg": {
       "$type": "dimension",
@@ -251,6 +269,22 @@
         "unit": "px"
       },
       "$description": "Panels and cards"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Inner corners at the smallest inset"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": {
+        "value": 9999,
+        "unit": "px"
+      },
+      "$description": "Pills, circles and handles"
     }
   },
   "dot": {
@@ -270,6 +304,271 @@
       "$type": "number",
       "$value": 0.06,
       "$description": "Opacity of the white sheen layered over glass"
+    }
+  },
+  "motion": {
+    "duration-instant": {
+      "$type": "duration",
+      "$value": {
+        "value": 0,
+        "unit": "ms"
+      },
+      "$description": "No motion: what reduced motion resolves every duration to"
+    },
+    "duration-fast": {
+      "$type": "duration",
+      "$value": {
+        "value": 100,
+        "unit": "ms"
+      },
+      "$description": "Press feedback and small movements"
+    },
+    "duration-base": {
+      "$type": "duration",
+      "$value": {
+        "value": 200,
+        "unit": "ms"
+      },
+      "$description": "Color fades and exits"
+    },
+    "duration-slow": {
+      "$type": "duration",
+      "$value": {
+        "value": 300,
+        "unit": "ms"
+      },
+      "$description": "Sheets, whole-surface fades and progress"
+    },
+    "duration-loop": {
+      "$type": "duration",
+      "$value": {
+        "value": 2000,
+        "unit": "ms"
+      },
+      "$description": "One cycle of an ambient loading animation"
+    },
+    "easing-standard": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.25,
+        0.1,
+        0.25,
+        1
+      ],
+      "$description": "Fades and color changes"
+    },
+    "easing-enter": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "$description": "Elements arriving or responding: fast start, soft landing"
+    },
+    "easing-exit": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.4,
+        0,
+        1,
+        1
+      ],
+      "$description": "Elements leaving: slow start, fast finish"
+    },
+    "easing-loop": {
+      "$type": "cubicBezier",
+      "$value": [
+        0.42,
+        0,
+        0.58,
+        1
+      ],
+      "$description": "Ambient loops that reverse"
+    }
+  },
+  "elevation": {
+    "1": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.3
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.15
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Shadow for markers and slider thumbs"
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.2
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Shadow for menus and popovers"
+    },
+    "3": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0,
+              0
+            ],
+            "alpha": 0.2
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 16,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 40,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Shadow for dialogs and search panels"
+    }
+  },
+  "z": {
+    "behind": {
+      "$type": "number",
+      "$value": -1,
+      "$description": "Decorative art behind its content"
+    },
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "The default stacking level"
+    },
+    "raised": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Content raised above its siblings"
+    },
+    "float": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Notes and overlays above raised content"
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Sticky headers and in-page menus"
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Sheets over the page"
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 1000,
+      "$description": "Dialogs, search and the skip link"
+    }
+  },
+  "target": {
+    "coarse": {
+      "$type": "dimension",
+      "$value": {
+        "value": 44,
+        "unit": "px"
+      },
+      "$description": "Smallest touch target on a coarse pointer"
+    },
+    "fine": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Smallest target on a fine pointer, spacing included"
     }
   },
   "palette": {
