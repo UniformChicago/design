@@ -38,10 +38,10 @@ for (const key of status.keys())
     typeFunctions.set(name, [...(typeFunctions.get(name) || []), key]);
   }
 
-// Known findings that a later stage removes. An entry that no longer matches is itself an error, so the
+// Known findings still to be fixed. An entry that no longer matches is itself an error, so the
 // list can only shrink.
 const KNOWN = [
-  // viewer.css: the photo viewer's toolbar tint, caption shadow and sheet scrim move to tokens with it.
+  // viewer.css: the photo viewer's toolbar tint, caption shadow and sheet scrim still use literal opacities.
   { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-surface) 95%" },
   { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-scrim) 80%" },
   { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-scrim) 55%" },
