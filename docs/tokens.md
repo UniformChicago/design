@@ -25,14 +25,16 @@ every token with its CSS name, category, role, variant, tier, type and the axes 
 
 One scale style per category:
 
-| Category    | Scale style       | Steps                                                    |
-| ----------- | ----------------- | -------------------------------------------------------- |
-| `space`     | numbered, 1 small | `--u-space-1` (4px) to `--u-space-7` (48px)              |
-| `radius`    | size names        | `sm`, `md`, `lg`                                         |
-| `font-size` | usage names       | `label`, `small`, `body`, `lede`, `heading`, `section`   |
-| `font`      | family names      | `sans`, `mono`                                           |
-| `color`     | roles             | see below                                                |
-| `state`     | state and part    | `hover-opacity`, `hover-layer`, `focus-width`, and so on |
+| Category         | Scale style       | Steps                                                                              |
+| ---------------- | ----------------- | ---------------------------------------------------------------------------------- |
+| `space`          | numbered, 1 small | `--u-space-1` (4px) to `--u-space-7` (48px)                                        |
+| `radius`         | size names        | `sm`, `md`, `lg`                                                                   |
+| `font-size`      | usage names       | `label`, `small`, `body`, `lede`, `heading`, `section`, `display-1` to `display-4` |
+| `letter-spacing` | names             | `tight`, `normal`, `wide`                                                          |
+| `line-height`    | names             | `none`, `tight`, `snug`, `normal`, `relaxed`                                       |
+| `font`           | family names      | `sans`, `mono`                                                                     |
+| `color`          | roles             | see below                                                                          |
+| `state`          | state and part    | `hover-opacity`, `hover-layer`, `focus-width`, and so on                           |
 
 ## Color roles
 
@@ -156,22 +158,75 @@ subtree can change any axis. Companions are internal: they are listed under `int
 
 ## Files
 
-| File                               | What it is                                                                      |
-| ---------------------------------- | ------------------------------------------------------------------------------- |
-| `tokens/registry.json`             | The role registry (source)                                                      |
-| `tokens/system.json`               | Tones, contrast policy, meaning roles, state opacities, charts, glass (source)  |
-| `tokens/base.tokens.json`          | Tokens that never vary: fonts, sizes, space, radius, focus ring, dot (DTCG)     |
-| `tokens/brands/<brand>.json`       | A brand's key colors, palettes and role preferences (source)                    |
-| `dist/tokens.css`, `dist/vars.css` | Every role for the default brand, both modes and both contrast levels           |
-| `dist/uniform.css`                 | The Uniform brand stage, active under `data-u-brand="uniform"`                  |
-| `dist/tokens/resolver.json`        | DTCG 2025.10 resolver over the brand, mode and contrast modifiers               |
-| `dist/tokens/*.tokens.json`        | DTCG 2025.10 token documents the resolver references                            |
-| `dist/tokens/registry.json`        | The registry, plus the internal companion names                                 |
-| `dist/tokens.js`, `.d.ts`, `.py`   | Constants, `color` (default theme), `themes[brand][mode][contrast]`, `palettes` |
+| File                               | What it is                                                                                               |
+| ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `tokens/registry.json`             | The role registry (source)                                                                               |
+| `tokens/system.json`               | Tones, contrast policy, meaning roles, state opacities, charts, glass (source)                           |
+| `tokens/base.tokens.json`          | Tokens that never vary: fonts, space, radius, focus ring, dot (DTCG)                                     |
+| `tokens/system.json` (`type`)      | Type ratio, floor, tracking, line heights and fallback metrics; the build writes the type tokens from it |
+| `tokens/brands/<brand>.json`       | A brand's key colors, palettes and role preferences (source)                                             |
+| `dist/tokens.css`, `dist/vars.css` | Every role for the default brand, both modes and both contrast levels                                    |
+| `dist/uniform.css`                 | The Uniform brand stage, active under `data-u-brand="uniform"`                                           |
+| `dist/tokens/resolver.json`        | DTCG 2025.10 resolver over the brand, mode and contrast modifiers                                        |
+| `dist/tokens/*.tokens.json`        | DTCG 2025.10 token documents the resolver references                                                     |
+| `dist/tokens/registry.json`        | The registry, plus the internal companion names                                                          |
+| `dist/tokens.js`, `.d.ts`, `.py`   | Constants, `color` (default theme), `themes[brand][mode][contrast]`, `palettes`                          |
 
 Resolve the DTCG files with inputs such as `{ "brand": "uniform", "mode": "dark", "contrast": "more" }`.
-The public tokens are the `color`, `state`, `glass`, `font`, `font-size`, `space`, `radius` and `dot`
+The public tokens are the `color`, `state`, `glass`, `font`, `font-size`, `letter-spacing`, `line-height`, `space`, `radius` and `dot`
 groups; `palette`, `theme` and `mode` are intermediate groups the resolver reads from.
+
+## Type
+
+`tokens/system.json` (`type`) holds the rules; `build/type.mjs` writes the tokens.
+
+**Scale.** One ratio, 1.1, anchored at `lede` = 1rem (16px, the smallest size iOS Safari does not zoom on
+focus). Six text steps are powers of the ratio, and four display sizes are every fourth power above `section`:
+
+| Token (`--u-font-size-…`) | rem                            | px at 16px               | Use                                     |
+| ------------------------- | ------------------------------ | ------------------------ | --------------------------------------- |
+| `label`                   | 0.7513                         | 12.02                    | Eyebrows, tags, table headers, captions |
+| `small`                   | 0.8264                         | 13.22                    | Meta, hints, field labels, dense cells  |
+| `body`                    | 0.9091                         | 14.55                    | Running text                            |
+| `lede`                    | 1                              | 16                       | Introductions and form inputs           |
+| `heading`                 | 1.1                            | 17.6                     | Card and panel headings                 |
+| `section`                 | 1.21                           | 19.36                    | Section headings                        |
+| `display-1` … `display-4` | 1.7716, 2.5937, 3.7975, 5.5599 | 28.34, 41.5, 60.76, 88.9 | Titles and large figures                |
+
+**Floor.** Nothing a person must read is under 0.75rem (12px at the default size). The build stops if a
+step falls below it, and `node scripts/lint-type.mjs` refuses any literal font size in kit CSS.
+
+**Tracking and line height.** `--u-letter-spacing-tight` (-0.04em, display sizes), `-normal` (0) and `-wide`
+(0.08em, eyebrows only). `--u-line-height-none` (1), `-tight` (1.15), `-snug` (1.35), `-normal` (1.5),
+`-relaxed` (1.65). Uppercase is for eyebrows only; tags, table headers and map labels stay in sentence case.
+Prices, statistics, table cells, fact values and totals use `font-variant-numeric: tabular-nums`.
+
+**Units and the embed guide.** A font-size token is `calc(var(--u-rem-scale, 1) * Nrem)`, so type follows the
+reader's default browser size (tested at 16, 20 and 24px). Media queries use em for the same reason. px stays
+for targets, borders and hairlines. A host page whose root is `html { font-size: 62.5% }` restores the scale
+with one declaration on the root: `--u-rem-scale: 1.6`. Without it, kit type is 62.5% of its intended size.
+`--u-rem-scale` is read by the kit and never declared by it.
+
+**Font loading.** The web faces use `font-display: swap`. Local fallback faces are metric-matched with
+`size-adjust` (ratio of average advance widths) and `ascent-override`, `descent-override` and
+`line-gap-override`: `Public Sans Fallback` (Arial, Apple and Windows), `Public Sans Fallback Android`
+(Roboto) and `IBM Plex Mono Fallback` (Menlo or Courier New). They come before the generic fallbacks in
+`--u-font-sans` and `--u-font-mono`. Safari ignores the overrides and applies `size-adjust` only. The docs
+and site pages preload one face: Public Sans 400 latin.
+
+Measured by `tests/font-shift.spec.mjs` (web font held back, then released; layout-shift score from element
+positions, plus Chromium's own report; a 1280x720 or phone viewport on macOS, where Roboto is absent so the
+Arial fallback is the one measured):
+
+| Engine / project | Kit stack | Previous stack | Arial only |
+| ---------------- | --------- | -------------- | ---------- |
+| Chromium desktop | 0.0001    | 0.0002         | 0.0002     |
+| Chromium Pixel 7 | 0.0004    | 0.0027         | 0.0027     |
+| WebKit desktop   | 0.0001    | 0.0002         | 0.0002     |
+| WebKit iPhone 15 | 0.0001    | 0.0001         | 0.0502     |
+| Firefox          | 0.0002    | 0.0002         | 0.0002     |
+
+The Roboto face is computed from Roboto's metrics but not exercised on an Android device.
 
 ## Checks
 
@@ -181,6 +236,7 @@ groups; `palette`, `theme` and `mode` are intermediate groups the resolver reads
   state layers and the glass matrix; `--verbose` prints each pair with its APCA Lc.
 - `tests/unit/tokens.test.mjs` covers ramps, the solver, distinct meaning roles, refused brand inputs,
   the color-vision simulation, the glass solver, the validator and the resolver.
+- `scripts/lint-type.mjs` (run by `tests/unit/type.test.mjs`) and `tests/type.spec.mjs`, `tests/font-shift.spec.mjs` cover the type rules above.
 - `tests/theme-axes.spec.mjs` and `tests/theme-scope.spec.mjs` check the attributes and media queries in
   every browser, plus axe for both brands in both modes.
 

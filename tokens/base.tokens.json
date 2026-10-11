@@ -1,18 +1,18 @@
 {
-  "$description": "Tokens that do not change with brand, mode or contrast, in the DTCG 2025.10 format. Scale styles: space uses numbered steps (1 smallest), radius uses size names (sm, md, lg), font-size uses usage names.",
+  "$description": "Tokens that do not change with brand, mode or contrast, in the DTCG 2025.10 format. Scale styles: space uses numbered steps (1 smallest), radius uses size names (sm, md, lg), type tokens (font-size, letter-spacing, line-height) are generated from tokens/system.json.",
   "font": {
     "$type": "fontFamily",
-    "sans": { "$value": ["Public Sans", "Helvetica Neue", "Arial", "sans-serif"] },
-    "mono": { "$value": ["IBM Plex Mono", "ui-monospace", "Menlo", "monospace"] }
-  },
-  "font-size": {
-    "$type": "dimension",
-    "label": { "$value": { "value": 11, "unit": "px" } },
-    "small": { "$value": { "value": 13, "unit": "px" } },
-    "body": { "$value": { "value": 15, "unit": "px" } },
-    "lede": { "$value": { "value": 16, "unit": "px" } },
-    "heading": { "$value": { "value": 17, "unit": "px" } },
-    "section": { "$value": { "value": 19, "unit": "px" } }
+    "sans": {
+      "$value": [
+        "Public Sans",
+        "Public Sans Fallback Android",
+        "Public Sans Fallback",
+        "Helvetica Neue",
+        "Arial",
+        "sans-serif"
+      ]
+    },
+    "mono": { "$value": ["IBM Plex Mono", "IBM Plex Mono Fallback", "ui-monospace", "Menlo", "monospace"] }
   },
   "space": {
     "$type": "dimension",

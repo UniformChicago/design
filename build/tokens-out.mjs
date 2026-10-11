@@ -12,6 +12,7 @@
 // any axis. Companions are internal: they are listed in the registry output as such and never in the
 // public custom-property list.
 import { cssColor, MODES, CONTRASTS } from "./theme.mjs";
+import { remScaled } from "./type.mjs";
 
 export const R_DESC = ".u-root, [data-u-theme], [data-u-brand], [data-u-contrast]";
 export const R_ALL = `:root, ${R_DESC}`;
@@ -81,6 +82,10 @@ export function tokenValue(sources, model, path, brand, mode, level) {
   const { node, type } = basePath(sources.base, path);
   const v = node.$value;
   if (type === "fontFamily") return { css: Array.isArray(v) ? fontList(v) : v, dtcg: v };
+  // Type sizes respect the reader's default size (rem) and the host's --u-rem-scale; JavaScript and Python
+  // consumers get the plain rem value.
+  if (type === "dimension" && role.category === "font-size" && v.unit === "rem")
+    return { css: remScaled(v.value), dtcg: v, plain: `${v.value}rem` };
   if (type === "dimension") return { css: `${v.value}${v.unit}`, dtcg: v };
   if (type === "number") return { css: `${v}${role.unit || ""}`, dtcg: v };
   throw new Error(`${path}: no CSS form for type ${type}`);
@@ -228,7 +233,7 @@ const plainValue = (role, v) => {
   if (v.dtcg && typeof v.dtcg === "object" && "colorSpace" in v.dtcg)
     return cssColor({ rgb: v.dtcg.components, alpha: v.dtcg.alpha ?? 1 });
   if (typeof v.dtcg === "number" && !role.unit) return v.dtcg;
-  return v.css;
+  return v.plain ?? v.css;
 };
 
 // Plain values for JavaScript, TypeScript and Python consumers.

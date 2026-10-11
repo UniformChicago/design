@@ -52,5 +52,91 @@
       "glass": ["color.on-surface"],
       "frosted": ["color.on-surface", "color.on-surface-muted"]
     }
+  },
+  "type": {
+    "$description": "Type: one ratio for the text scale, anchored at the form-input size (1rem, the smallest size iOS Safari does not zoom on focus), a floor under every size a person must read, tracking, line height and the metric-matched fallback faces. build/tokens-out.mjs writes the font-size, letter-spacing and line-height tokens from this block. A font-size token is its rem value times the --u-rem-scale multiplier (default 1).",
+    "ratio": 1.1,
+    "anchor": { "step": "lede", "rem": 1 },
+    "floor": {
+      "$description": "No font-size token may resolve below this many rem (12px at the browser default).",
+      "rem": 0.75
+    },
+    "steps": {
+      "$description": "Text steps as powers of the ratio from the anchor.",
+      "label": -3,
+      "small": -2,
+      "body": -1,
+      "lede": 0,
+      "heading": 1,
+      "section": 2
+    },
+    "display": {
+      "$description": "Display sizes for titles and large figures: every fourth power of the ratio above the anchor.",
+      "1": 6,
+      "2": 10,
+      "3": 14,
+      "4": 18
+    },
+    "letterSpacing": {
+      "$description": "Tracking in em: tight for display sizes, normal for text, wide for eyebrows.",
+      "tight": -0.04,
+      "normal": 0,
+      "wide": 0.08
+    },
+    "lineHeight": {
+      "$description": "Unitless line heights: none for single-line figures and glyphs, tight for display sizes, snug for headings, normal for interface text, relaxed for reading text and code.",
+      "none": 1,
+      "tight": 1.15,
+      "snug": 1.35,
+      "normal": 1.5,
+      "relaxed": 1.65
+    },
+    "fallbacks": {
+      "$description": "Metric-matched fallback faces, so the page does not shift when a web font replaces its fallback. Each fallback is a local face with size-adjust (the ratio of average advance widths, weighted by English letter and space frequency) and ascent, descent and line-gap overrides (the web font's vertical metrics divided by size-adjust). Safari ignores the overrides and applies size-adjust only. Measured from the shipped font files, Arial 7.00 (macOS) and Roboto 2.138; widths are advance widths in em.",
+      "sans": {
+        "family": "Public Sans",
+        "unitsPerEm": 2000,
+        "ascent": 1900,
+        "descent": 450,
+        "lineGap": 0,
+        "weights": {
+          "400": { "avgWidth": 0.472 },
+          "600": { "avgWidth": 0.4779, "range": "600 700" }
+        },
+        "fallbacks": [
+          {
+            "name": "Public Sans Fallback Android",
+            "local": ["Roboto", "Roboto-Regular"],
+            "weights": {
+              "400": { "avgWidth": 0.449 },
+              "600": { "avgWidth": 0.4556, "local": ["Roboto Bold", "Roboto-Bold"] }
+            }
+          },
+          {
+            "name": "Public Sans Fallback",
+            "local": ["Arial", "ArialMT"],
+            "weights": {
+              "400": { "avgWidth": 0.447 },
+              "600": { "avgWidth": 0.484, "local": ["Arial Bold", "Arial-BoldMT"] }
+            }
+          }
+        ]
+      },
+      "mono": {
+        "family": "IBM Plex Mono",
+        "unitsPerEm": 1000,
+        "ascent": 1025,
+        "descent": 275,
+        "lineGap": 0,
+        "weights": { "500": { "avgWidth": 0.6 } },
+        "fallbacks": [
+          {
+            "name": "IBM Plex Mono Fallback",
+            "local": ["Menlo", "Menlo-Regular", "Courier New", "CourierNewPSMT"],
+            "weights": { "500": { "avgWidth": 0.6 } }
+          }
+        ]
+      }
+    }
   }
 }

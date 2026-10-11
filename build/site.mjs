@@ -131,14 +131,10 @@ function resourceFooter(root) {
   return `<footer class="s-resource-footer" aria-label="Developer resources"><a href="${root}agent/">Agents</a><a href="${root}dist/catalog.json">Design catalog</a></footer>`;
 }
 
-// Shared <head> additions: preload the faces used above the fold, so text doesn't paint in a
-// fallback font first and then swap on every page load.
-const PRELOAD_FONTS = [
-  "public-sans-latin-400-normal",
-  "public-sans-latin-600-normal",
-  "public-sans-latin-700-normal",
-  "ibm-plex-mono-latin-500-normal",
-];
+// Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
+// The other weights load on demand behind metric-matched fallbacks (see build/type.mjs), so they cost no
+// layout shift; preloading more would compete with the page's own critical requests.
+const PRELOAD_FONTS = ["public-sans-latin-400-normal"];
 // Also: Chrome prerenders the other page (docs <-> Playground) as soon as a tap or hover starts, so the
 // header link opens instantly; other browsers get a cache warm-up from shell.js instead.
 const headExtras = (root, other, speculation = true) =>

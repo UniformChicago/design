@@ -13,6 +13,7 @@ import { embedCss, compatCss } from "./variants.mjs";
 import { loadSources, resolveTheme } from "./theme.mjs";
 import { tokenTable, themeCss, brandCss, aliasCss, companionNames, plainTokens } from "./tokens-out.mjs";
 import { emitDtcg } from "./dtcg.mjs";
+import { fallbackFaces } from "./type.mjs";
 import { renderPatterns } from "./patterns.mjs";
 import { workflowStarters, livePreview } from "./starters.mjs";
 
@@ -49,6 +50,9 @@ const faces = [
       `@font-face {\n  font-family: "${family}";\n  font-weight: ${weight};\n  font-style: ${style};\n  font-display: swap;\n  src: url(fonts/${file}.woff2) format("woff2");\n}`,
   )
   .join("\n");
+// Metric-matched local fallbacks (size-adjust and the vertical overrides), so the swap to the web font does
+// not move the text. They are generated from the measured metrics in tokens/system.json.
+const fallbacks = fallbackFaces(tokenSources.system);
 const ORDER = `@layer ${LAYERS.map((layer) => `u.${layer}`).join(", ")};\n`;
 const layer = (name, css) => (css.trim() ? `@layer u.${name} {\n${css.trim()}\n}\n` : "");
 // Token values sit on the root and on every .u-root (and every element that sets a theme axis), so an
@@ -56,7 +60,7 @@ const layer = (name, css) => (css.trim() ? `@layer u.${name} {\n${css.trim()}\n}
 const varsBlock = themeCss(table, DEFAULT_BRAND);
 // vars.css: variables only, for projects that self-host fonts their own way.
 put("vars.css", HEADER + ORDER + layer("tokens", varsBlock));
-const tokensCss = HEADER + ORDER + layer("tokens", varsBlock) + faces + "\n";
+const tokensCss = HEADER + ORDER + layer("tokens", varsBlock) + fallbacks + "\n" + faces + "\n";
 put("tokens.css", tokensCss);
 // Brand stylesheets: link after design.css (or core.css) and set data-u-brand="<name>" on any element.
 for (const brand of model.brands)

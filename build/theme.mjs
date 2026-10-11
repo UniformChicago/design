@@ -23,6 +23,7 @@ import {
   simulate,
   CVD,
 } from "./color.mjs";
+import { typeBase } from "./type.mjs";
 
 export const MODES = ["light", "dark"];
 export const CONTRASTS = ["standard", "more"];
@@ -56,10 +57,12 @@ export function loadSources(root) {
     }
     brands[brand.name] = brand;
   }
+  const system = readJson(join(dir, "system.json"));
   return {
     registry: readJson(join(dir, "registry.json")),
-    system: readJson(join(dir, "system.json")),
-    base: readJson(join(dir, "base.tokens.json")),
+    system,
+    // Font sizes, tracking and line heights come from the type block of system.json (build/type.mjs).
+    base: { ...readJson(join(dir, "base.tokens.json")), ...typeBase(system) },
     brands,
   };
 }
