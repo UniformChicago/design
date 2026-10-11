@@ -13,14 +13,14 @@
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--u-color-scrim) 20%, transparent);
+  box-shadow: var(--u-elevation-2);
   overscroll-behavior: contain;
 }
 
 .u-context-menu [role="menuitem"] {
   display: block;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--u-density-row);
   padding: var(--u-space-2) var(--u-space-3);
   border: 0;
   border-radius: var(--u-radius-sm);
@@ -29,6 +29,9 @@
   font: 400 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
   text-align: start;
   cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-context-menu [role="menuitem"]:focus-visible {
@@ -43,8 +46,8 @@
 .u-context-trigger {
   display: inline-grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: var(--u-target-coarse);
+  height: var(--u-target-coarse);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
@@ -64,20 +67,23 @@
 }
 
 .u-context-menu [role="menuitem"]:active:not(:disabled) {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
 }
 
+/* The trigger is opaque (it sits over cards and maps), so its layers are drawn as a gradient over its surface. */
 .u-context-trigger {
-  transition: transform 90ms ease-out;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@media (any-hover: hover) {
+  .u-context-trigger:hover {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
 }
 
 .u-context-trigger:active {
-  background: var(--u-state-hover-layer);
-  transform: scale(0.94);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-context-trigger {
-    transition: none;
-  }
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: scale(var(--u-state-pressed-scale));
 }

@@ -2,9 +2,9 @@
 .u-check {
   display: grid;
   grid-template-columns: 22px minmax(0, 1fr) auto;
-  gap: var(--u-space-3) var(--u-space-4);
+  gap: var(--u-space-3) var(--u-density-gap);
   align-items: start;
-  padding: var(--u-space-4) 0;
+  padding: var(--u-density-pad) 0;
   border-top: 1px solid var(--u-color-border);
 }
 
@@ -17,7 +17,7 @@
   height: 16px;
   margin-top: 3px;
   border: 1.5px solid var(--u-color-on-surface-muted);
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
 }
 
 .u-check[data-u-state="done"] .u-check__status {

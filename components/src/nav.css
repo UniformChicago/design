@@ -13,7 +13,7 @@
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  min-height: 44px;
+  min-height: var(--u-density-row);
   padding: 6px 10px;
   border: 0;
   border-left: 2px solid var(--u-color-border);
@@ -24,13 +24,9 @@
   text-align: left;
   text-decoration: none;
   cursor: pointer;
-}
-
-.u-nav :is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-left-color: var(--u-color-brand);
-  background: var(--u-state-hover-layer);
-  color: var(--u-color-on-surface);
-  font-weight: 600;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 @media (any-hover: hover) {
@@ -41,6 +37,14 @@
 }
 
 .u-nav :is(a, button):active {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
+}
+
+/* Selected: the pressed layer, which the current item keeps while it is hovered. */
+.u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
+  border-left-color: var(--u-color-brand);
+  background: var(--u-state-pressed-layer);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
 }

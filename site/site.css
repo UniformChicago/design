@@ -223,8 +223,8 @@ html {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
+  width: var(--u-target-coarse);
+  height: var(--u-target-coarse);
   flex: none;
   padding: 0;
   font-size: 0;
@@ -233,8 +233,8 @@ html {
   display: none;
 }
 .s-copy:focus-visible {
-  outline: 2px solid var(--u-color-focus);
-  outline-offset: 2px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-width);
 }
 .s-note {
   color: var(--u-color-on-surface-muted);
@@ -281,7 +281,7 @@ html {
 }
 .s-bar {
   height: 16px;
-  border-radius: 2px;
+  border-radius: var(--u-radius-xs);
   background: var(--u-color-link);
 }
 .s-radii {
@@ -338,7 +338,7 @@ html {
   .s-side {
     position: sticky;
     top: var(--s-header-height);
-    z-index: 2;
+    z-index: var(--u-z-float);
     display: flex;
     max-height: none;
     overflow-x: auto;
@@ -402,8 +402,8 @@ html {
   }
 }
 .s-code pre:focus-visible {
-  outline: 2px solid var(--u-color-focus);
-  outline-offset: -2px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-inset);
 }
 
 .s-mark-preview {
@@ -465,7 +465,7 @@ html {
   background: color-mix(in srgb, var(--u-color-surface) 95%, transparent);
   backdrop-filter: blur(4px);
   padding: var(--u-space-2) 0;
-  z-index: 10;
+  z-index: var(--u-z-sticky);
 }
 .s-side .u-nav a {
   color: color-mix(
@@ -497,7 +497,7 @@ html {
   font-size: var(--u-font-size-label);
   border: 1px solid var(--u-color-border);
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--u-radius-sm);
 }
 
 /* Code block compactions */
@@ -867,7 +867,7 @@ html {
   width: 24px;
   height: 24px;
   margin: 0;
-  border-radius: 4px;
+  border-radius: var(--u-radius-sm);
   border: 1px solid var(--u-color-border);
 }
 
@@ -1030,13 +1030,28 @@ html {
     font-size: var(--u-font-size-small);
   }
   .s-theme-table .s-copy {
-    width: 44px;
-    height: 44px;
+    width: var(--u-target-coarse);
+    height: var(--u-target-coarse);
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .s-copy:hover {
     background: var(--u-state-hover-layer);
+  }
+}
+
+.s-copy:active {
+  background: var(--u-state-pressed-layer);
+}
+
+/* Small copy buttons and link rows grow to the touch size on a coarse pointer. */
+@media (any-pointer: coarse) {
+  .u-table .s-copy:not([data-copied]) {
+    width: var(--u-target-coarse);
+    height: var(--u-target-coarse);
+  }
+  .s-mark-info a {
+    min-height: var(--u-target-coarse);
   }
 }

@@ -120,7 +120,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    min-height: 48px;
+    min-height: var(--u-density-control);
     cursor: pointer;
     list-style: none;
     color: var(--u-color-on-surface);
@@ -213,7 +213,7 @@
   }
   .u-app__nav .u-app__mobile-nav nav {
     position: absolute;
-    z-index: 10;
+    z-index: var(--u-z-sticky);
     top: 100%;
     left: 0;
     right: 0;
@@ -233,9 +233,27 @@
 
 .u-app__mobile-nav summary {
   justify-content: center;
-  min-width: 44px;
+  min-width: var(--u-target-coarse);
+}
+
+@media (any-hover: hover) {
+  .u-app__mobile-nav summary:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-app__mobile-nav summary:active {
+  background: var(--u-state-pressed-layer);
 }
 
 .u-app__mobile-nav summary svg {
   display: block;
+}
+
+/* The brand link is a touch target: it grows to the touch size on a coarse pointer. */
+@media (any-pointer: coarse) {
+  .u-root .u-app__brand {
+    min-height: var(--u-target-coarse);
+    align-content: center;
+  }
 }

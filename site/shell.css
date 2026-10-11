@@ -67,7 +67,7 @@ html {
   display: flex;
 }
 .u-root .s-pages a[aria-current] {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
 }
 .s-pattern-layout {
@@ -294,7 +294,7 @@ html {
   position: fixed;
   inset: 0;
   background: var(--u-backdrop);
-  z-index: 1000;
+  z-index: var(--u-z-modal);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -306,7 +306,7 @@ html {
   width: 100%;
   max-width: 520px;
   border-radius: var(--u-radius-lg);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+  box-shadow: var(--u-elevation-3);
   border: 1px solid var(--u-color-border);
   display: flex;
   flex-direction: column;
@@ -353,12 +353,12 @@ html {
   cursor: pointer;
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (any-hover: hover) {
   .u-shell-header__actions .u-button.u-button--icon:hover {
     color: var(--u-color-on-surface);
-    background: transparent;
+    background: var(--u-state-hover-layer);
   }
   .s-side-search:hover {
-    background: var(--u-color-surface-raised);
+    background: var(--u-state-hover-layer);
   }
 }

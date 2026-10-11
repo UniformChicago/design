@@ -19,7 +19,7 @@
 .u-field .u-select select {
   display: flex;
   align-items: center;
-  height: 48px;
+  height: var(--u-density-control);
   padding-block: 0;
   margin-top: 0;
 }
@@ -57,8 +57,12 @@
     padding: var(--u-space-3);
     border-radius: var(--u-radius-sm);
   }
-  .u-field .u-select select option:is(:focus, :active, :checked) {
+  .u-field .u-select select option:focus {
     background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+  .u-field .u-select select option:is(:active, :checked) {
+    background: var(--u-state-pressed-layer);
     color: var(--u-color-on-surface);
   }
   @media (any-hover: hover) {

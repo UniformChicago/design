@@ -63,7 +63,7 @@
   width: 28px;
   height: 28px;
   box-sizing: border-box;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   padding: 0;
   line-height: 26px;
   font-size: var(--u-font-size-label);
@@ -78,7 +78,7 @@
 }
 
 .u-step-list [aria-current="step"]::before {
-  box-shadow: 0 0 0 4px var(--u-state-hover-layer);
+  box-shadow: 0 0 0 var(--u-space-1) var(--u-state-pressed-layer);
 }
 
 .u-step-list [data-u-complete="true"]::before {

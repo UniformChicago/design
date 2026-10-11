@@ -27,7 +27,7 @@
   flex: 0 0 40px;
   height: 40px;
   line-height: var(--u-line-height-none);
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-state-hover-layer);
   color: var(--u-color-on-surface);
   font-weight: 600;

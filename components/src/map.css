@@ -126,7 +126,7 @@
     margin-bottom: var(--u-space-4);
   }
   .u-map__views [aria-pressed="true"] {
-    background: var(--u-state-hover-layer);
+    background: var(--u-state-pressed-layer);
     color: var(--u-color-on-surface);
     border-color: var(--u-color-link);
   }
@@ -175,7 +175,7 @@
   position: absolute;
   top: var(--u-space-2);
   right: var(--u-space-2);
-  z-index: 1;
+  z-index: var(--u-z-raised);
   background: var(--u-color-surface);
 }
 
@@ -199,7 +199,7 @@
     top: 0;
     left: 0;
     right: 0;
-    z-index: 100;
+    z-index: var(--u-z-overlay);
     margin: 0;
     padding: 0;
     border: 0;
@@ -212,7 +212,9 @@
     overscroll-behavior: contain;
     scroll-snap-type: y mandatory;
     transform: translateY(100%);
-    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition-property: transform;
+    transition-duration: var(--u-motion-duration-slow);
+    transition-timing-function: var(--u-motion-easing-enter);
   }
   .u-map__selection::before {
     content: "";
@@ -234,7 +236,7 @@
     width: 40px;
     height: 5px;
     margin: var(--u-space-2) auto;
-    border-radius: 999px;
+    border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
   }
   .u-map__sheet > [data-u-selection-empty] {
@@ -262,7 +264,7 @@
     scrollbar-gutter: stable;
   }
   .u-map__selection:focus-visible {
-    outline-offset: -4px;
+    outline-offset: var(--u-state-focus-inset);
   }
   /* The dismiss control stays visible while the details scroll: it sticks to the top of the sheet, takes
      no space of its own and travels with the sheet while it is dragged. */
@@ -281,18 +283,18 @@
     stroke-width: 5;
   }
   .u-map__dismiss:hover {
-    background: var(--u-color-surface-raised);
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
 }
 
 /* Pressed */
 .u-map__canvas a:active rect {
   stroke-width: 5;
-  fill: var(--u-state-hover-layer);
+  fill: var(--u-state-pressed-layer);
 }
 
 .u-map__dismiss:active {
-  background: var(--u-color-surface-raised);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 
 /* Compact property rows: keep photo and metadata aligned instead of stretching grid tracks. */
@@ -328,7 +330,7 @@
 .u-map__surface .u-map-state {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: var(--u-z-float);
   background: var(--u-state-hover-layer);
 }
 
@@ -345,7 +347,7 @@
 }
 
 .u-map__views [aria-pressed="true"] {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   border-color: var(--u-color-link);
   color: var(--u-color-on-surface);
 }

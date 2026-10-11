@@ -16,9 +16,9 @@
 .u-field textarea {
   display: block;
   width: 100%;
-  min-height: 48px;
+  min-height: var(--u-density-control);
   margin-top: var(--u-space-2);
-  padding: 11px var(--u-space-3);
+  padding: calc(var(--u-density-control-pad) - 1px) var(--u-space-3);
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);

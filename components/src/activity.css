@@ -20,7 +20,7 @@
   top: 6px;
   width: 8px;
   height: 8px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-link);
 }
 
@@ -56,9 +56,9 @@
   top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-link);
-  z-index: 1;
+  z-index: var(--u-z-raised);
 }
 
 .u-activity li:not(:last-child)::after {

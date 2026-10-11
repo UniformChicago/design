@@ -4,12 +4,12 @@
   width: 108px;
   height: 44px;
   border: 2px solid var(--u-color-link);
-  border-radius: 22px;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: 600 var(--u-font-size-small) var(--u-font-sans);
   cursor: pointer;
-  box-shadow: 0 2px 8px color-mix(in srgb, var(--u-color-scrim) 15%, transparent);
+  box-shadow: var(--u-elevation-1);
 }
 
 .u-map-marker[aria-pressed="true"] {
@@ -19,27 +19,33 @@
 }
 
 .u-map-marker:focus-visible {
-  outline: 3px solid var(--u-color-focus);
-  outline-offset: 3px;
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
 }
 
 .u-map-marker[data-u-preview="true"] {
-  outline: 2px solid var(--u-color-link);
-  outline-offset: 2px;
+  outline: var(--u-state-focus-width) solid var(--u-color-link);
+  outline-offset: var(--u-state-focus-width);
 }
 
 .u-map-marker--cluster {
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   outline: 5px solid color-mix(in srgb, var(--u-color-link) 18%, transparent);
   font-size: var(--u-font-size-lede);
 }
 
-/* Pressed. The renderer positions a marker with its own transform, so a press changes its look and never
-   its geometry. */
+/* States. The renderer positions a marker with its own transform, so hover and press change its look and
+   never its geometry. A marker is opaque over a map, so its layers are gradients over its surface. */
+@media (any-hover: hover) {
+  .u-map-marker:hover:not([aria-pressed="true"]) {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
 .u-map-marker:active:not([aria-pressed="true"]) {
-  background: var(--u-state-hover-layer);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   border-color: var(--u-color-on-surface);
   box-shadow: inset 0 0 0 2px var(--u-color-on-surface);
 }

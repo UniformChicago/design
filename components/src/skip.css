@@ -6,7 +6,7 @@
 .u-skip:focus {
   left: var(--u-space-5);
   top: var(--u-space-3);
-  z-index: 100;
+  z-index: var(--u-z-modal);
   padding: var(--u-space-3);
   background: var(--u-color-surface);
 }

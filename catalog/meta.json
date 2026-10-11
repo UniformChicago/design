@@ -14,6 +14,7 @@
     "data-u-theme": ["light", "dark"],
     "data-u-brand": ["neutral", "uniform"],
     "data-u-contrast": ["more"],
+    "data-u-density": ["comfortable", "compact"],
     "data-u-status": ["success", "warning", "danger", "info"]
   },
   "reserved": {

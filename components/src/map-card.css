@@ -1,6 +1,6 @@
 .u-map-card {
   position: relative;
-  padding: var(--u-space-4);
+  padding: var(--u-density-pad);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
@@ -32,12 +32,12 @@
 }
 
 .u-map-card__select:focus-visible {
-  outline-offset: -3px;
+  outline-offset: var(--u-state-focus-inset);
 }
 
 @media (any-hover: hover) {
   .u-map-card:hover {
-    background: var(--u-state-hover-layer);
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
 }
 
@@ -49,18 +49,14 @@
 
 /* Pressed: the whole card responds while its select control is held down, on touch as on mouse. */
 .u-map-card {
-  transition: transform 90ms ease-out;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-map-card:has(.u-map-card__select:active) {
-  background: var(--u-state-hover-layer);
-  transform: scale(0.99);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-map-card {
-    transition: none;
-  }
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: scale(var(--u-state-pressed-scale-surface));
 }
 
 /* A short result shown beside the control the user used. The status line announces it. */
@@ -68,7 +64,7 @@
   position: absolute;
   top: var(--u-space-3);
   right: calc(44px + var(--u-space-3) * 2);
-  z-index: 2;
+  z-index: var(--u-z-float);
   max-width: calc(100% - 44px - var(--u-space-3) * 3);
   padding: var(--u-space-1) var(--u-space-3);
   border-radius: var(--u-radius-md);

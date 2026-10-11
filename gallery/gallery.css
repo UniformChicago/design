@@ -62,7 +62,7 @@
 }
 .g-segment {
   display: flex;
-  padding: 3px;
+  padding: 2px;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
 }
@@ -72,12 +72,15 @@
   background: transparent;
   color: var(--u-color-on-surface-muted);
   border: 0;
-  border-radius: var(--u-radius-sm);
+  border-radius: var(--u-radius-xs);
   font: 500 var(--u-font-size-label) var(--u-font-sans);
   cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 .g-segment button[aria-pressed="true"] {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
 }
 .g-canvas {
@@ -427,7 +430,7 @@ body.g-preview-open {
     max-width: none;
     border: 0;
     border-radius: 0;
-    z-index: 1000;
+    z-index: var(--u-z-modal);
   }
 }
 
@@ -438,5 +441,11 @@ body.g-preview-open {
 }
 
 .g-segment button:active {
-  background: var(--u-state-hover-layer);
+  background: var(--u-state-pressed-layer);
+}
+
+@media (any-pointer: coarse) {
+  .g-segment button {
+    min-height: var(--u-target-coarse);
+  }
 }

@@ -1,6 +1,6 @@
 @media (max-width: 43.75em) {
   .u-viewer[data-u-state="dismissing"] > .u-viewer__content {
-    animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation: u-swipe-dismiss var(--u-motion-duration-base) var(--u-motion-easing-exit) both;
     pointer-events: none;
   }
 }
@@ -25,7 +25,9 @@
   -webkit-backdrop-filter: blur(20px);
   color: var(--u-color-on-surface);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition-property: opacity;
+  transition-duration: var(--u-motion-duration-slow);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-viewer[open] {
@@ -62,13 +64,15 @@
   color: var(--u-color-on-surface);
   width: 48px;
   height: 48px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
-  transition: background-color 0.2s;
+  z-index: var(--u-z-sticky);
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-viewer__close svg {
@@ -85,13 +89,15 @@
   color: var(--u-color-on-surface);
   width: 56px;
   height: 56px;
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
-  z-index: 10;
-  transition: background-color 0.2s;
+  z-index: var(--u-z-sticky);
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-viewer__nav[disabled] {
@@ -117,7 +123,7 @@
   text-align: center;
   font-size: var(--u-font-size-lede);
   font-weight: 500;
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+  text-shadow: 0 1px 3px color-mix(in srgb, var(--u-color-scrim) 80%, transparent);
 }
 
 @media (max-width: 43.75em) {
@@ -186,7 +192,7 @@
     width: 40px;
     height: 5px;
     margin: var(--u-space-2) auto var(--u-space-1);
-    border-radius: 999px;
+    border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
   }
   .u-viewer__content:has(.u-viewer__stack) > :is(img, .u-viewer__caption) {
@@ -223,22 +229,22 @@
   }
 }
 
+/* The close and navigation controls are opaque (they sit over photos), so their layers are gradients over
+   the surface. */
 @media (any-hover: hover) {
-  .u-viewer__close:hover {
-    background: var(--u-color-surface-raised);
-  }
+  .u-viewer__close:hover,
   .u-viewer__nav:hover {
-    background: var(--u-color-surface-raised);
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
 }
 
 /* Pressed */
 .u-viewer__close:active {
-  background: var(--u-color-surface-raised);
-  transform: scale(0.94);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: scale(var(--u-state-pressed-scale));
 }
 
 .u-viewer__nav:active:not([disabled]) {
-  background: var(--u-color-surface-raised);
-  transform: translateY(-50%) scale(0.94);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: translateY(-50%) scale(var(--u-state-pressed-scale));
 }

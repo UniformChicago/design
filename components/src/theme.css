@@ -16,7 +16,7 @@
   inline-size: 1.5em;
   block-size: 1.5em;
   vertical-align: -0.3em;
-  border-radius: 2px;
+  border-radius: var(--u-radius-xs);
   background: var(--u-color-info);
   color: var(--u-color-surface);
   font: 700 1em/var(--u-line-height-none) var(--u-font-sans);
@@ -27,7 +27,7 @@
 }
 
 .u-status[data-u-status="success"] {
-  border-radius: 50%;
+  border-radius: var(--u-radius-full);
   background: var(--u-color-success);
 }
 

@@ -26,6 +26,38 @@
   outline-offset: var(--u-state-focus-offset);
 }
 
+/* Density. Comfortable is the default; data-u-density="compact" on any container tightens the components
+   inside it. The properties are heights and spacing that components read, never colors or type. On a coarse
+   pointer a compact container keeps every target at the touch size. */
+:where(:root, .u-root) {
+  --u-density-control: 48px;
+  --u-density-control-pad: var(--u-space-3);
+  --u-density-row: var(--u-target-coarse);
+  --u-density-cell: var(--u-space-2);
+  --u-density-pad: var(--u-space-4);
+  --u-density-gap: var(--u-space-4);
+}
+
+[data-u-density="compact"] {
+  --u-density-control: 36px;
+  --u-density-control-pad: var(--u-space-2);
+  --u-density-row: 32px;
+  --u-density-cell: var(--u-space-1);
+  --u-density-pad: var(--u-space-3);
+  --u-density-gap: var(--u-space-2);
+}
+
+@media (any-pointer: coarse) {
+  [data-u-density="compact"] {
+    --u-density-control: var(--u-target-coarse);
+    --u-density-row: var(--u-target-coarse);
+  }
+  /* A disclosure summary is a touch target: padding brings a one-line summary to the touch size. */
+  .u-root summary {
+    padding-block: max(0px, calc((var(--u-target-coarse) - 1lh) / 2));
+  }
+}
+
 .u-root pre {
   max-width: 100%;
   overflow-x: auto;
@@ -61,7 +93,7 @@
 
 @media (max-width: 43.75em) {
   [data-u-state="dismissing"]:not(.u-viewer) {
-    animation: u-swipe-dismiss 260ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation: u-swipe-dismiss var(--u-motion-duration-base) var(--u-motion-easing-exit) both;
     pointer-events: none;
   }
 }
