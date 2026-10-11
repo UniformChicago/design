@@ -71,7 +71,7 @@ export function tokenValue(sources, model, path, brand, mode, level) {
     return { css: cssColor(value), dtcg: dtcgColor(value), solved: value };
   }
   if (path === "color-scheme") return { css: mode, dtcg: null };
-  if (path.startsWith("state.") && role.type === "number") {
+  if (path.startsWith("state.") && role.type === "number" && model.states[path.slice("state.".length)]) {
     const amount = model.states[path.slice("state.".length)][mode];
     return { css: String(amount), dtcg: amount };
   }
@@ -88,6 +88,16 @@ export function tokenValue(sources, model, path, brand, mode, level) {
     return { css: remScaled(v.value), dtcg: v, plain: `${v.value}rem` };
   if (type === "dimension") return { css: `${v.value}${v.unit}`, dtcg: v };
   if (type === "number") return { css: `${v}${role.unit || ""}`, dtcg: v };
+  if (type === "duration") return { css: `${v.value}${v.unit}`, dtcg: v };
+  if (type === "cubicBezier") return { css: `cubic-bezier(${v.join(", ")})`, dtcg: v };
+  if (type === "shadow") {
+    const dim = (d) => (d.value === 0 ? "0" : `${d.value}${d.unit}`);
+    const layers = (Array.isArray(v) ? v : [v]).map(
+      (l) =>
+        `${l.inset ? "inset " : ""}${[l.offsetX, l.offsetY, l.blur, l.spread].map(dim).join(" ")} ${cssColor({ rgb: l.color.components, alpha: l.color.alpha ?? 1 })}`,
+    );
+    return { css: layers.join(", "), dtcg: v };
+  }
   throw new Error(`${path}: no CSS form for type ${type}`);
 }
 
@@ -202,6 +212,11 @@ export function themeCss(table, defaultBrand) {
   const dark = modeDeclarations(table, "dark", defaultBrand);
   const more = contrastDeclarations(table);
   const indent = (css) => css.replace(/^(?=.)/gm, "  ");
+  // Reduced motion: every duration the registry marks "reduced" resolves to its reduced value (instant), so
+  // transitions and animations written with the tokens stop moving without any component knowing.
+  const reduced = Object.values(table)
+    .filter((t) => t.role.reduced)
+    .map((t) => `${t.role.css}: ${t.role.reduced};`);
   return [
     block(":where(:root, .u-root)", constants),
     block(
@@ -221,6 +236,7 @@ export function themeCss(table, defaultBrand) {
     `@media (prefers-contrast: more) {\n${indent(block(`:is(${R_ALL})`, more))}}\n`,
     block(`[data-u-contrast="more"],\n[data-u-contrast="more"] :where(${R_DESC})`, more),
     block(`:where(${R_ALL})`, derived),
+    `@media (prefers-reduced-motion: reduce) {\n${indent(block(`:where(${R_ALL})`, reduced))}}\n`,
   ].join("");
 }
 

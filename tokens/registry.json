@@ -1,9 +1,18 @@
 {
   "$description": "Role registry: every token the kit emits, keyed by its DTCG path, with its CSS name, category, role, optional variant, tier, type and the axes its value may vary on. Tools read roles from here and never split names on hyphens. Contrast lists the backgrounds a role is drawn on and the kind of contrast it needs (text, ui, decorative); states adds the hover and pressed state layers over each background.",
   "axes": {
-    "brand": { "values": ["neutral", "uniform"], "default": "neutral" },
-    "mode": { "values": ["light", "dark"], "default": "light" },
-    "contrast": { "values": ["standard", "more"], "default": "standard" }
+    "brand": {
+      "values": ["neutral", "uniform"],
+      "default": "neutral"
+    },
+    "mode": {
+      "values": ["light", "dark"],
+      "default": "light"
+    },
+    "contrast": {
+      "values": ["standard", "more"],
+      "default": "standard"
+    }
   },
   "roles": {
     "color.surface": {
@@ -35,7 +44,11 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Body text and icons"
     },
     "color.on-surface-muted": {
@@ -47,7 +60,11 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Secondary text"
     },
     "color.border": {
@@ -58,7 +75,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "decorative", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "decorative",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Hairlines and dividers"
     },
     "color.border-strong": {
@@ -70,7 +90,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Boundaries of controls such as inputs"
     },
     "color.primary": {
@@ -81,7 +104,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Primary actions and selected fills"
     },
     "color.on-primary": {
@@ -92,7 +118,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "text", "on": ["color.primary"] },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.primary"]
+      },
       "description": "Text and icons on primary"
     },
     "color.link": {
@@ -103,7 +132,11 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Links and interactive text"
     },
     "color.brand": {
@@ -114,7 +147,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "The brand dot and brand accents, including accent text"
     },
     "color.inverse-surface": {
@@ -135,7 +171,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "brand",
-      "contrast": { "kind": "text", "on": ["color.inverse-surface"] },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.inverse-surface"]
+      },
       "description": "Text on inverse surfaces"
     },
     "color.scrim": {
@@ -156,7 +195,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Keyboard focus ring"
     },
     "color.success": {
@@ -167,8 +209,15 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "status": { "glyph": "✓", "shape": "circle" },
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "status": {
+        "glyph": "✓",
+        "shape": "circle"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Complete, saved, passed"
     },
     "color.warning": {
@@ -179,8 +228,15 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "status": { "glyph": "!", "shape": "triangle" },
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "status": {
+        "glyph": "!",
+        "shape": "triangle"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Needs attention"
     },
     "color.danger": {
@@ -191,8 +247,15 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "status": { "glyph": "×", "shape": "octagon" },
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "status": {
+        "glyph": "×",
+        "shape": "octagon"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Errors and destructive actions"
     },
     "color.info": {
@@ -203,8 +266,15 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "status": { "glyph": "i", "shape": "square" },
-      "contrast": { "kind": "text", "on": ["color.surface", "color.surface-raised"], "states": true },
+      "status": {
+        "glyph": "i",
+        "shape": "square"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
       "description": "Neutral information"
     },
     "color.chart-1": {
@@ -216,7 +286,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "First categorical data series"
     },
     "color.chart-2": {
@@ -228,7 +301,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Second categorical data series"
     },
     "color.chart-3": {
@@ -240,7 +316,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Third categorical data series"
     },
     "color.chart-4": {
@@ -252,7 +331,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Fourth categorical data series"
     },
     "color.chart-5": {
@@ -264,7 +346,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Fifth categorical data series"
     },
     "color.chart-other": {
@@ -276,7 +361,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "contrast": { "kind": "ui", "on": ["color.surface", "color.surface-raised"] },
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
       "description": "Everything outside the named series"
     },
     "color-scheme": {
@@ -320,7 +408,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "derived": { "color": "color.primary", "opacity": "state.hover-opacity" },
+      "derived": {
+        "color": "color.primary",
+        "opacity": "state.hover-opacity"
+      },
       "description": "Hover fill: primary at the hover opacity"
     },
     "state.pressed-layer": {
@@ -332,7 +423,10 @@
       "type": "color",
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
-      "derived": { "color": "color.primary", "opacity": "state.pressed-opacity" },
+      "derived": {
+        "color": "color.primary",
+        "opacity": "state.pressed-opacity"
+      },
       "description": "Pressed and selected fill: primary at the pressed opacity"
     },
     "state.focus-width": {
@@ -642,7 +736,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Tags and small controls"
+      "description": "Tags and small controls; the inner radius of md at a 2px inset"
     },
     "radius.md": {
       "css": "--u-radius-md",
@@ -652,7 +746,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Buttons, inputs and callouts"
+      "description": "Buttons, inputs and callouts; the inner radius of lg at a 4px inset"
     },
     "radius.lg": {
       "css": "--u-radius-lg",
@@ -695,7 +789,9 @@
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
       "readOnly": true,
-      "derived": { "alias": "color.surface" },
+      "derived": {
+        "alias": "color.surface"
+      },
       "description": "Tint color of the glass materials (the surface color)"
     },
     "glass.tint-sheen": {
@@ -733,6 +829,282 @@
       "owner": "system",
       "readOnly": true,
       "description": "Solved tint opacity for the frosted material (primary and muted text)"
+    },
+    "radius.xs": {
+      "css": "--u-radius-xs",
+      "category": "radius",
+      "role": "xs",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Inner corners at the smallest inset"
+    },
+    "radius.full": {
+      "css": "--u-radius-full",
+      "category": "radius",
+      "role": "full",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Pills, circles and handles"
+    },
+    "state.focus-inset": {
+      "css": "--u-state-focus-inset",
+      "category": "state",
+      "role": "focus",
+      "variant": "inset",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Ring offset for a focus ring drawn inside the control"
+    },
+    "state.pressed-scale": {
+      "css": "--u-state-pressed-scale",
+      "category": "state",
+      "role": "pressed",
+      "variant": "scale",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Scale of a pressed control"
+    },
+    "state.pressed-scale-surface": {
+      "css": "--u-state-pressed-scale-surface",
+      "category": "state",
+      "role": "pressed",
+      "variant": "scale-surface",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Scale of a pressed large surface such as a card"
+    },
+    "motion.duration-instant": {
+      "css": "--u-motion-duration-instant",
+      "category": "motion",
+      "role": "duration",
+      "variant": "instant",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "description": "No motion: what reduced motion resolves every duration to"
+    },
+    "motion.duration-fast": {
+      "css": "--u-motion-duration-fast",
+      "category": "motion",
+      "role": "duration",
+      "variant": "fast",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Press feedback and small movements"
+    },
+    "motion.duration-base": {
+      "css": "--u-motion-duration-base",
+      "category": "motion",
+      "role": "duration",
+      "variant": "base",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Color fades and exits"
+    },
+    "motion.duration-slow": {
+      "css": "--u-motion-duration-slow",
+      "category": "motion",
+      "role": "duration",
+      "variant": "slow",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Sheets, whole-surface fades and progress"
+    },
+    "motion.duration-loop": {
+      "css": "--u-motion-duration-loop",
+      "category": "motion",
+      "role": "duration",
+      "variant": "loop",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "One cycle of an ambient loading animation"
+    },
+    "motion.easing-standard": {
+      "css": "--u-motion-easing-standard",
+      "category": "motion",
+      "role": "easing",
+      "variant": "standard",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Fades and color changes"
+    },
+    "motion.easing-enter": {
+      "css": "--u-motion-easing-enter",
+      "category": "motion",
+      "role": "easing",
+      "variant": "enter",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Elements arriving or responding: fast start, soft landing"
+    },
+    "motion.easing-exit": {
+      "css": "--u-motion-easing-exit",
+      "category": "motion",
+      "role": "easing",
+      "variant": "exit",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Elements leaving: slow start, fast finish"
+    },
+    "motion.easing-loop": {
+      "css": "--u-motion-easing-loop",
+      "category": "motion",
+      "role": "easing",
+      "variant": "loop",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Ambient loops that reverse"
+    },
+    "elevation.1": {
+      "css": "--u-elevation-1",
+      "category": "elevation",
+      "role": "1",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for markers and slider thumbs"
+    },
+    "elevation.2": {
+      "css": "--u-elevation-2",
+      "category": "elevation",
+      "role": "2",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for menus and popovers"
+    },
+    "elevation.3": {
+      "css": "--u-elevation-3",
+      "category": "elevation",
+      "role": "3",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for dialogs and search panels"
+    },
+    "z.behind": {
+      "css": "--u-z-behind",
+      "category": "z",
+      "role": "behind",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Decorative art behind its content"
+    },
+    "z.base": {
+      "css": "--u-z-base",
+      "category": "z",
+      "role": "base",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "The default stacking level"
+    },
+    "z.raised": {
+      "css": "--u-z-raised",
+      "category": "z",
+      "role": "raised",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Content raised above its siblings"
+    },
+    "z.float": {
+      "css": "--u-z-float",
+      "category": "z",
+      "role": "float",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Notes and overlays above raised content"
+    },
+    "z.sticky": {
+      "css": "--u-z-sticky",
+      "category": "z",
+      "role": "sticky",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Sticky headers and in-page menus"
+    },
+    "z.overlay": {
+      "css": "--u-z-overlay",
+      "category": "z",
+      "role": "overlay",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Sheets over the page"
+    },
+    "z.modal": {
+      "css": "--u-z-modal",
+      "category": "z",
+      "role": "modal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Dialogs, search and the skip link"
+    },
+    "target.coarse": {
+      "css": "--u-target-coarse",
+      "category": "target",
+      "role": "coarse",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Smallest touch target on a coarse pointer"
+    },
+    "target.fine": {
+      "css": "--u-target-fine",
+      "category": "target",
+      "role": "fine",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Smallest target on a fine pointer, spacing included"
     }
   }
 }
