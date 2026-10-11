@@ -61,14 +61,27 @@ export function contoursSvg(width, height, { t = 2.6, signal, lake, opacity = 1,
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true"><defs>${grad}</defs>${paths}</svg>`;
 }
 
-/** Animated canvas. Pauses when hidden, for reduced motion, and for crawlers. */
+/**
+ * Animated canvas, a Uniform brand feature. The stylesheet shows the canvas only under
+ * data-u-brand="uniform"; while it is not displayed nothing is drawn or scheduled. Colors are the
+ * brand and link roles of the canvas's own theme, read again whenever the brand, mode or contrast
+ * changes. Pauses when hidden, for reduced motion, and for crawlers.
+ */
 export function mountAtmosphere(canvas) {
   const ctx = canvas?.getContext("2d");
   if (!canvas || !ctx) return () => {};
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const css = getComputedStyle(document.documentElement);
-  const lake = css.getPropertyValue("--u-lake-light").trim() || "#8fc3d9";
-  const signal = css.getPropertyValue("--u-signal").trim() || "#c8402a";
+  const scheme = matchMedia("(prefers-color-scheme: dark)");
+  const active = () => getComputedStyle(canvas).display !== "none";
+  let signal = "";
+  let lake = "";
+  const readColors = () => {
+    const css = getComputedStyle(canvas);
+    // The text color stands in if the token stylesheet is missing, so no brand value is written here.
+    signal = css.getPropertyValue("--u-color-brand").trim() || css.color;
+    lake = css.getPropertyValue("--u-color-link").trim() || css.color;
+  };
+  readColors();
   let width = innerWidth,
     height = innerHeight,
     frame = 0,
@@ -99,6 +112,7 @@ export function mountAtmosphere(canvas) {
 
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
+    if (!active()) return;
     const gradient = ctx.createLinearGradient(0, height, width, 0);
     gradient.addColorStop(0, signal);
     gradient.addColorStop(0.38, lake);
@@ -144,11 +158,25 @@ export function mountAtmosphere(canvas) {
   const isBot = /Lighthouse|Googlebot|Applebot/i.test(navigator.userAgent);
   const sync = () => {
     cancelAnimationFrame(frame);
-    if (!reduce.matches && !document.hidden && !isBot) {
+    if (!reduce.matches && !document.hidden && !isBot && active()) {
       last = performance.now();
       frame = requestAnimationFrame(loop);
     }
   };
+  // A change of brand, mode or contrast on the canvas or any ancestor re-reads the colors and restarts
+  // or stops the loop; reduced motion still draws one still frame.
+  const retheme = () => {
+    readColors();
+    sync();
+    draw();
+  };
+  const watcher = new MutationObserver(retheme);
+  for (let node = canvas; node; node = node.parentElement)
+    watcher.observe(node, {
+      attributes: true,
+      attributeFilter: ["data-u-brand", "data-u-theme", "data-u-contrast"],
+    });
+  scheme.addEventListener("change", retheme);
   reduce.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   addEventListener("resize", resize);
@@ -156,6 +184,8 @@ export function mountAtmosphere(canvas) {
   sync();
   return () => {
     cancelAnimationFrame(frame);
+    watcher.disconnect();
+    scheme.removeEventListener("change", retheme);
     reduce.removeEventListener("change", sync);
     document.removeEventListener("visibilitychange", sync);
     removeEventListener("resize", resize);

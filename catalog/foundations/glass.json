@@ -1,0 +1,18 @@
+{
+  "id": "glass",
+  "title": "Glass material",
+  "purpose": "A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.",
+  "layer": "utilities",
+  "module": "core",
+  "css": ["glass.css"],
+  "blocks": ["u-glass"],
+  "attributes": {
+    "data-u-material": ["frosted", "glass", "solid"],
+    "data-u-state": ["expanded", "dragging"]
+  },
+  "customization": [
+    "--u-glass-blur: blur radius, default 20px",
+    "--u-glass-saturation: backdrop saturation, default 1.6",
+    "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
+  ]
+}

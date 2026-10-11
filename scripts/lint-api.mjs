@@ -54,9 +54,10 @@ const reserved = catalog.reserved || {
   customProperties: [],
   readOnlyProperties: [],
 };
+const reservedOwner = reserved.owner || "utilities";
 for (const name of reserved.classes)
-  if (registry.has(name) && registry.get(name) !== "utilities")
-    report(`catalog/*/${registry.get(name)}.json`, 1, `${name} is reserved for the utilities foundation`);
+  if (registry.has(name) && registry.get(name) !== reservedOwner)
+    report(`catalog/*/${registry.get(name)}.json`, 1, `${name} is reserved for the ${reservedOwner} entry`);
 const glassProperty = (name) =>
   !name.startsWith("--u-glass-") ||
   reserved.customProperties.includes(name) ||

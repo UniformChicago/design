@@ -1,0 +1,77 @@
+/* Glass material: a translucent surface that blurs what is behind it. Solid is the base, so a browser
+   without backdrop-filter, forced colors, reduced transparency and print all get an opaque surface.
+   Frosted is the default material; glass is opt-in per section; solid is always available:
+     <nav class="u-glass">…</nav>
+     <section class="u-glass" data-u-material="glass">…</section>
+   data-u-state="expanded" or "dragging" on the surface forces solid (an open or moving sheet).
+   The tint opacities are solved per brand, mode and contrast (--u-glass-tint-alpha-*, read-only) so
+   primary text keeps its contrast over any backdrop from black to white; frosted also carries muted
+   text. Accent-colored text never sits on glass. The rim is an inset shadow and the sheen is a
+   background layer; there are no pseudo-elements. */
+:where(:root, .u-root) {
+  --u-glass-blur: 20px;
+  --u-glass-saturation: 1.6;
+}
+
+.u-glass {
+  border-radius: var(--u-radius-lg);
+  background-color: var(--u-color-surface);
+  box-shadow: inset 0 0 0 1px var(--u-color-border);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media screen {
+    .u-glass {
+      background-color: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
+        transparent
+      );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen))
+      );
+      box-shadow:
+        inset 0 0 0 1px var(--u-color-border),
+        inset 0 1px 0 rgb(255 255 255 / var(--u-glass-tint-sheen));
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+    }
+
+    .u-glass[data-u-material="glass"] {
+      background-color: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-glass) * 100%),
+        transparent
+      );
+    }
+
+    .u-glass[data-u-material="solid"],
+    .u-glass[data-u-state="expanded"],
+    .u-glass[data-u-state="dragging"] {
+      background-color: var(--u-color-surface);
+      background-image: none;
+      box-shadow: inset 0 0 0 1px var(--u-color-border);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+      .u-glass,
+      .u-glass[data-u-material] {
+        background-color: var(--u-color-surface);
+        background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  }
+}
+
+/* Forced colors drop shadows and fills, so the rim becomes an outline. */
+@media (forced-colors: active) {
+  .u-glass {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

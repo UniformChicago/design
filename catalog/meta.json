@@ -17,7 +17,8 @@
     "data-u-status": ["success", "warning", "danger", "info"]
   },
   "reserved": {
-    "$comment": "Names frozen for the glass material before its implementation lands. Nothing here is styled yet.",
+    "$comment": "Names frozen for the glass material. components/src/glass.css implements them; the catalog entry named by owner registers the class.",
+    "owner": "glass",
     "classes": ["u-glass"],
     "attributes": {
       "data-u-material": ["frosted", "glass", "solid"]
