@@ -33,6 +33,292 @@
       "info"
     ]
   },
+  "api": {
+    "$comment": "Every event, global and data-u-* attribute the kit's scripts and stylesheets use, except the theme attributes above. npm run lint:api fails when a source uses a name that is not listed here and when a listed name is not used (entries marked dynamic are assembled at run time).",
+    "events": {
+      "uniform:context-open": "A context menu opened. detail: { menu, trigger }.",
+      "uniform:context-action": "A context menu item was chosen. detail: { action, trigger }.",
+      "uniform:dialog-close": "A dialog closed. detail: { value } is the dialog's return value.",
+      "uniform:step-change": "A multi-step form moved to another step. detail: { index, total }.",
+      "uniform:complete": "The last step of a multi-step form was submitted and valid. detail.wait(promise) keeps the submit button busy until the promise settles.",
+      "uniform:complete-error": "The promise passed to detail.wait() of uniform:complete rejected. detail: { error }. The form's status element shows the stepper.error string.",
+      "uniform:map-select": "A listing was selected in the map list. detail: { id }.",
+      "uniform:map-preview": "A listing was previewed by hover or focus in the map list. detail: { id }.",
+      "uniform:map-filter": "The visible listings changed. detail: { ids }.",
+      "uniform:map-retry": "The user asked to reload the map after a failure."
+    },
+    "globals": {
+      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file) on a document or element.",
+      "UniformContextMenu": "Mounts context menus and returns a disposer.",
+      "UniformStrings": "The string catalog: add or replace the text the kit scripts show, per language.",
+      "UniformFormat": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.",
+      "UniformCalculator": "Connects calculator elements and exposes their computed breakdown.",
+      "UniformCalculatorStrings": "Default English strings of the calculator, merged into UniformStrings.",
+      "UniformCharts": "Draws honest SVG charts from data.",
+      "UniformMapList": "Connects a map list: result cards, selection, filters and the details panel.",
+      "UniformMap": "The map renderer adapter for Leaflet.",
+      "UniformMapLibre": "The map renderer adapter for MapLibre GL.",
+      "UniformDesignCatalog": "The component catalog as a script (dist/catalog.js)."
+    },
+    "attributes": {
+      "data-u-state": {
+        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, and peek or expanded on the phone selection sheet."
+      },
+      "data-u-series": {
+        "description": "Series number (1 to 3) that picks a chart or legend color."
+      },
+      "data-u-value": {
+        "description": "The number a chart mark draws, or the initial value of a calculator input."
+      },
+      "data-u-states": {
+        "description": "The raw number a chart value text states."
+      },
+      "data-u-label": {
+        "description": "Accessible name of a chart mark."
+      },
+      "data-u-domain": {
+        "description": "Chart value domain as \"min max\"."
+      },
+      "data-u-range": {
+        "description": "Chart drawing range as \"top bottom\"."
+      },
+      "data-u-stack": {
+        "description": "Marks a chart whose series stack."
+      },
+      "data-u-calculator": {
+        "description": "Connects an element as a calculator."
+      },
+      "data-u-part": {
+        "description": "Names a calculator row."
+      },
+      "data-u-cell": {
+        "description": "Names the amount or assumption cell of a calculator row."
+      },
+      "data-u-currency": {
+        "description": "ISO currency code a calculator formats with."
+      },
+      "data-u-currency-symbol": {
+        "description": "Element that shows a calculator's currency symbol."
+      },
+      "data-u-context-menu": {
+        "description": "On a trigger: the id of the menu it opens."
+      },
+      "data-u-context-open": {
+        "description": "Marks a trigger that stays hidden until its menu can open."
+      },
+      "data-u-context-action": {
+        "description": "On a menu item: the action name sent in uniform:context-action."
+      },
+      "data-u-dialog-open": {
+        "description": "On a button: the id of the dialog it opens."
+      },
+      "data-u-dialog-close": {
+        "description": "On a button: closes its dialog with this return value."
+      },
+      "data-u-scroll-lock": {
+        "description": "Locks page scroll while this modal element is open."
+      },
+      "data-u-file": {
+        "description": "Marks a file field whose metadata the kit validates."
+      },
+      "data-u-stepper": {
+        "description": "Marks a multi-step form."
+      },
+      "data-u-step": {
+        "description": "Marks one step of a multi-step form."
+      },
+      "data-u-next": {
+        "description": "The button that advances a multi-step form."
+      },
+      "data-u-back": {
+        "description": "The button that returns to the previous step."
+      },
+      "data-u-step-count": {
+        "description": "Element that shows the current step of the total."
+      },
+      "data-u-step-list": {
+        "description": "Progress markers for the steps."
+      },
+      "data-u-needs-js": {
+        "description": "Any control that stays disabled until its script has connected."
+      },
+      "data-u-busy": {
+        "description": "On a submit button: the status text shown while a submit is pending."
+      },
+      "data-u-final-label": {
+        "description": "On the next button: label shown on the last step."
+      },
+      "data-u-complete": {
+        "description": "On a step marker: whether the step is complete."
+      },
+      "data-u-ready": {
+        "description": "Set on a form once its script has connected."
+      },
+      "data-u-collection": {
+        "description": "Marks a searchable, filterable, sortable collection."
+      },
+      "data-u-search": {
+        "description": "The collection's search field."
+      },
+      "data-u-filter": {
+        "description": "The collection's status filter."
+      },
+      "data-u-sort": {
+        "description": "The collection's sort control."
+      },
+      "data-u-clear": {
+        "description": "The control that clears search and filter."
+      },
+      "data-u-count": {
+        "description": "Element that shows the number of matching rows."
+      },
+      "data-u-empty": {
+        "description": "Element shown when no row matches."
+      },
+      "data-u-results": {
+        "description": "Container of the collection's rows."
+      },
+      "data-u-row": {
+        "description": "One row of a collection."
+      },
+      "data-u-record": {
+        "description": "On a result card: the record id."
+      },
+      "data-u-initial-record": {
+        "description": "On a map list: the record selected on load."
+      },
+      "data-u-pin": {
+        "description": "On a map pin: the record id it stands for."
+      },
+      "data-u-select": {
+        "description": "On a control: selects the record with this id."
+      },
+      "data-u-selected": {
+        "description": "Whether a result card is the selected one."
+      },
+      "data-u-preview": {
+        "description": "Whether a card or pin is being previewed."
+      },
+      "data-u-obscured": {
+        "description": "Whether the map canvas is covered by another panel."
+      },
+      "data-u-share-url": {
+        "description": "On a result card: the URL its share control copies."
+      },
+      "data-u-view": {
+        "description": "The map layout view: list, gallery or map."
+      },
+      "data-u-columns": {
+        "description": "Number of result columns in the gallery view."
+      },
+      "data-u-card-size": {
+        "description": "Result card size in the gallery view."
+      },
+      "data-u-map-list": {
+        "description": "Marks a map list and picks how results preview."
+      },
+      "data-u-map-view": {
+        "description": "On a button: the view it switches to."
+      },
+      "data-u-map-columns": {
+        "description": "The control that sets the gallery columns."
+      },
+      "data-u-map-card-size": {
+        "description": "The control that sets the gallery card size."
+      },
+      "data-u-map-gallery-controls": {
+        "description": "Controls shown only in the gallery view."
+      },
+      "data-u-map-filter": {
+        "description": "The filter control of a map list."
+      },
+      "data-u-map-clear": {
+        "description": "The control that clears the map filter."
+      },
+      "data-u-map-count": {
+        "description": "Element that shows the number of listings."
+      },
+      "data-u-map-empty": {
+        "description": "Element shown when no listing matches."
+      },
+      "data-u-map-state": {
+        "description": "The control or element that carries the map's loading state."
+      },
+      "data-u-map-notice": {
+        "description": "The map's status notice."
+      },
+      "data-u-map-notice-title": {
+        "description": "Title text of the map notice."
+      },
+      "data-u-map-notice-copy": {
+        "description": "Body text of the map notice."
+      },
+      "data-u-map-retry": {
+        "description": "The control that reloads the map after a failure."
+      },
+      "data-u-map-announcement": {
+        "description": "Live region that announces map changes."
+      },
+      "data-u-map-show-list": {
+        "description": "The control that returns from the map to the list."
+      },
+      "data-u-map-selection": {
+        "description": "The panel that shows the selected listing."
+      },
+      "data-u-map-dismiss": {
+        "description": "The control that closes the selection panel."
+      },
+      "data-u-map-location-status": {
+        "description": "Element that states whether a location is approximate."
+      },
+      "data-u-map-location-name": {
+        "description": "Element that names the selected location."
+      },
+      "data-u-selection-title": {
+        "description": "Selection panel: title of the selected record."
+      },
+      "data-u-selection-price": {
+        "description": "Selection panel: price of the selected record."
+      },
+      "data-u-selection-layout": {
+        "description": "Selection panel: layout summary of the selected record."
+      },
+      "data-u-selection-location": {
+        "description": "Selection panel: location of the selected record."
+      },
+      "data-u-selection-location-notice": {
+        "description": "Selection panel: notice about location accuracy."
+      },
+      "data-u-selection-photo": {
+        "description": "Selection panel: photo of the selected record."
+      },
+      "data-u-selection-facts": {
+        "description": "Selection panel: facts list, hidden when nothing is selected."
+      },
+      "data-u-selection-empty": {
+        "description": "Selection panel: message shown when nothing is selected."
+      },
+      "data-u-selection-save": {
+        "description": "Selection panel: the save control."
+      },
+      "data-u-selection-kind": {
+        "description": "Selection panel: kind of the selected record.",
+        "dynamic": true
+      },
+      "data-u-selection-area": {
+        "description": "Selection panel: area of the selected record.",
+        "dynamic": true
+      },
+      "data-u-selection-description": {
+        "description": "Selection panel: description of the selected record.",
+        "dynamic": true
+      },
+      "data-u-selection-review": {
+        "description": "Selection panel: review of the selected record.",
+        "dynamic": true
+      }
+    }
+  },
   "reserved": {
     "$comment": "Names frozen for the glass material. components/src/glass.css implements them; the catalog entry named by owner registers the class.",
     "owner": "glass",
@@ -59,6 +345,8 @@
       "id": "atmosphere",
       "title": "Atmosphere",
       "purpose": "The optional animated contour background canvas.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "blocks",
       "module": "site",
       "css": [
@@ -72,6 +360,8 @@
       "id": "base",
       "title": "Base",
       "purpose": "Element defaults scoped to .u-root: text, links, focus and form cursors.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "base",
       "module": "core",
       "css": [
@@ -85,6 +375,8 @@
       "id": "brand-dot",
       "title": "Brand dot",
       "purpose": "The brand dot: a drawn circle, never a typed period.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "blocks",
       "module": "core",
       "css": [
@@ -98,6 +390,8 @@
       "id": "glass",
       "title": "Glass material",
       "purpose": "A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "utilities",
       "module": "core",
       "css": [
@@ -127,6 +421,8 @@
       "id": "layout",
       "title": "Layout primitives",
       "purpose": "Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "composition",
       "module": "core",
       "css": [
@@ -147,6 +443,8 @@
       "id": "reset",
       "title": "Reset",
       "purpose": "Box sizing, the hidden attribute and reduced motion inside .u-root.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "reset",
       "module": "core",
       "css": [
@@ -157,6 +455,8 @@
       "id": "site-shell",
       "title": "Site shell",
       "purpose": "Sticky site header, page width and main spacing for documentation-style sites.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "blocks",
       "module": "site",
       "css": [
@@ -172,6 +472,8 @@
       "id": "theme",
       "title": "Theme roles",
       "purpose": "Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "blocks",
       "module": "core",
       "css": [
@@ -185,6 +487,8 @@
       "id": "type",
       "title": "Type",
       "purpose": "Headings, lede, eyebrow, meta, hint and code styles.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "blocks",
       "module": "core",
       "css": [
@@ -206,6 +510,8 @@
       "id": "utilities",
       "title": "Utilities",
       "purpose": "A deliberately small set of single-purpose classes.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
       "layer": "utilities",
       "module": "core",
       "css": [
@@ -240,7 +546,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "Events appear in the order the markup gives them; the kit does not sort, group or page them.",
+        "Timestamps are text you supply; the kit does not format or localize them."
       ],
       "verification": [
         "npm run test:contracts",
@@ -295,7 +602,7 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for multi-step forms."
       ],
       "verification": [
         "npm run test:contracts",
@@ -476,7 +783,7 @@
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed."
       ],
       "verification": [
         "npm run test:contracts",
@@ -509,21 +816,25 @@
       "source": "site/examples/empty.html",
       "states": [
         "initial",
-        "filtered-empty"
+        "filtered-empty",
+        "error"
       ],
       "requirements": [
-        "Distinguish no data from no matching results and failed requests."
+        "Distinguish no data from no matching results and failed requests.",
+        "For a failed request use u-empty--failure: say what failed and offer a retry action; the words carry the meaning, the danger color only supports them. Add role=\"alert\" only when the failure appears after the user acted."
       ],
       "customization": [
         "Heading",
         "Explanation",
-        "Action"
+        "Action",
+        "Failure variant (u-empty--failure)"
       ],
       "dependencies": [
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request).",
+        "Retrying after a failed request is application code; the failure variant only presents the retry action."
       ],
       "verification": [
         "npm run test:contracts",
@@ -537,10 +848,12 @@
       "blocks": [
         "u-empty"
       ],
-      "markup": "<div class=\"u-empty\">\n  <p class=\"u-heading\">No records yet</p>\n  <p>Upload a document to start.</p>\n</div>\n",
+      "markup": "<div class=\"u-empty\">\n  <p class=\"u-heading\">No records yet</p>\n  <p>Upload a document to start.</p>\n</div>\n\n<div class=\"u-empty u-empty--failure\">\n  <p class=\"u-heading\">Records could not be loaded</p>\n  <p>The request did not finish. Check your connection and try again.</p>\n  <button class=\"u-button\" type=\"button\">Try again</button>\n</div>\n",
       "classes": [
         "u-empty",
-        "u-heading"
+        "u-heading",
+        "u-empty--failure",
+        "u-button"
       ]
     },
     {
@@ -567,7 +880,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "Values are shown as written; the kit does not convert units or currencies.",
+        "Mark unknown and not-applicable values in the markup (UniformFormat supplies their text); an empty cell reads as missing, not zero."
       ],
       "verification": [
         "npm run test:contracts",
@@ -609,7 +923,7 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region."
       ],
       "verification": [
         "npm run test:contracts",
@@ -657,7 +971,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "The kit styles invalid state and error text but does not validate values; validation is native or application code.",
+        "Outside the multi-step form, focus is not moved to the first invalid field."
       ],
       "verification": [
         "npm run test:contracts",
@@ -707,7 +1022,8 @@
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents.",
+        "It never uploads or reads file contents; the server must validate and authorize every file."
       ],
       "verification": [
         "npm run test:contracts",
@@ -751,7 +1067,7 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "Shows only the data it is given; it does not verify a person or organization or fetch photos."
       ],
       "verification": [
         "npm run test:contracts",
@@ -795,7 +1111,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "The current item is set in markup with aria-current; the kit does not read the URL.",
+        "No dropdown or nested menu is included."
       ],
       "verification": [
         "npm run test:contracts",
@@ -839,7 +1156,7 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "A static surface: it does not collapse, drag or resize."
       ],
       "verification": [
         "npm run test:contracts",
@@ -886,7 +1203,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "Fill animation needs UniformInteractions.setProgress; without scripts the value changes without animation.",
+        "Progress states the user's own task, never a decision or approval."
       ],
       "verification": [
         "npm run test:contracts",
@@ -936,8 +1254,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change.",
-        "Photos are AI-generated samples, not real listings."
+        "Shows the facts it is given; it does not look up, geocode or verify a listing.",
+        "The sample photo URL assumes dist/ is served at /design/; point it at your own image mount."
       ],
       "verification": [
         "npm run test:contracts",
@@ -990,7 +1308,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "The styled picker needs appearance: base-select; other browsers show the native menu.",
+        "No search, multi-select or asynchronous options."
       ],
       "verification": [
         "npm run test:contracts",
@@ -1078,7 +1397,7 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "A static marker: it does not update itself, and its color or wording is not proof of verification or authorization."
       ],
       "verification": [
         "npm run test:contracts",
@@ -1125,7 +1444,8 @@
         "design.css"
       ],
       "limitations": [
-        "Browser and assistive-technology verification pending for this local change."
+        "Pagination, column resizing and virtualization are not included; sorting and filtering by title need the optional collection controller.",
+        "Large record sets should be paged by the application before they reach the table."
       ],
       "verification": [
         "npm run test:contracts",
@@ -2613,6 +2933,7 @@
     "u-dialog",
     "u-dot",
     "u-empty",
+    "u-empty--failure",
     "u-eyebrow",
     "u-facts",
     "u-facts--stacked",

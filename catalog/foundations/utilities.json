@@ -2,6 +2,8 @@
   "id": "utilities",
   "title": "Utilities",
   "purpose": "A deliberately small set of single-purpose classes.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "utilities",
   "module": "core",
   "css": ["utilities.css"],

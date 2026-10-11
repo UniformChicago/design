@@ -22,3 +22,18 @@
 .u-empty :is(h3, h4, h5, h6).u-section-heading {
   font-size: var(--u-font-size-heading);
 }
+
+/* A request that failed is not an empty collection: the danger role marks the outline and the heading,
+   and the words say what happened and offer the retry. */
+.u-empty--failure {
+  border-color: var(--u-color-danger);
+}
+
+.u-empty--failure .u-heading,
+.u-empty--failure .u-section-heading {
+  color: var(--u-color-danger);
+}
+
+.u-empty--failure .u-button {
+  margin-block-start: var(--u-space-3);
+}

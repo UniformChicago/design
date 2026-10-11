@@ -2,6 +2,8 @@
   "id": "glass",
   "title": "Glass material",
   "purpose": "A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "utilities",
   "module": "core",
   "css": ["glass.css"],

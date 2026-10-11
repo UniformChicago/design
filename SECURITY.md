@@ -8,15 +8,15 @@ Include what you found, where (file, component or package version), how to repro
 
 ## Supported versions
 
-The latest 1.x release receives security fixes. Pre-1.0 tags are not maintained.
+0.3.x receives security fixes until 1.0.0 is released; after that the latest 1.x release does. Earlier tags are not maintained.
 
 ## What the kit does to stay safe
 
 - No runtime dependencies. The optional map renderers are vendored with recorded hashes that CI re-checks.
 - No inline styles or `data:` URIs, so pages can run under a strict Content Security Policy. Kit scripts write user-controlled text with `textContent`, never as HTML.
 - No telemetry and no network requests unless a page opts into a map provider.
-- Releases are published from CI with npm provenance and a signed build attestation (see [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md)).
+- Each release tarball is built in CI and carries a signed build attestation (`gh attestation verify <tarball> -R UniformChicago/design`). Publishing to npm with provenance is decided in [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available.
 
 ## Scope
 
-In scope: everything in this repository and the published package. Out of scope: map tile providers, the hosts and CMSs that embed the kit, and the applications built with it. Report those to their maintainers.
+In scope: everything in this repository and its release tarballs. Out of scope: map tile providers, the hosts and CMSs that embed the kit, and the applications built with it. Report those to their maintainers.

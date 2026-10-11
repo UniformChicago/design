@@ -2,6 +2,8 @@
   "id": "layout",
   "title": "Layout primitives",
   "purpose": "Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "composition",
   "module": "core",
   "css": ["composition.css"],

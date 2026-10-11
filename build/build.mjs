@@ -10,6 +10,7 @@ import { contoursSvg } from "../atmosphere/waves.js";
 
 import { buildCatalog, catalogMarkdown, loadCatalog, cssSources, LAYERS, MODULES } from "./catalog.mjs";
 import { embedCss, compatCss } from "./variants.mjs";
+import { renameProblems } from "./renames.mjs";
 import { loadSources, resolveTheme } from "./theme.mjs";
 import { tokenTable, themeCss, brandCss, aliasCss, companionNames, plainTokens } from "./tokens-out.mjs";
 import { emitDtcg } from "./dtcg.mjs";
@@ -197,6 +198,16 @@ const catalog = buildCatalog(
     internal: companionNames(table),
   },
 );
+{
+  const attributes = [
+    ...Object.keys(catalog.api.attributes),
+    ...Object.keys(catalog.attributes),
+    ...Object.keys(catalog.reserved.attributes),
+  ];
+  const problems = renameProblems(renames, { css: allCss, files: new Set(out.keys()), attributes });
+  if (problems.length)
+    throw new Error(`build/renames-1.0.json names things that are not shipped:\n  ${problems.join("\n  ")}`);
+}
 put("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
 put("catalog.js", "globalThis.UniformDesignCatalog = " + JSON.stringify(catalog) + ";\n");
 put("AGENTS.md", catalogMarkdown(catalog));

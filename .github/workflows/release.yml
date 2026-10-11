@@ -1,7 +1,8 @@
 name: Release
-# A vX.Y.Z tag becomes a GitHub Release and a docs deploy, but only after every check passes:
-# the browser suite via CI on main for the same commit, the fast checks again here.
-# See docs/adr/0001 (Releases, not a registry) and docs/adr/0002 (docs on GitHub Pages).
+# A vX.Y.Z tag becomes a GitHub Release (tarball, SHA256SUMS, signed attestation) and a docs deploy, but
+# only after every check passes: the browser suite via CI on main for the same commit, the fast checks
+# again here. This workflow does not publish to npm; publishing is decided in docs/adr/0006 and is not
+# yet available. See also docs/adr/0002 (docs on GitHub Pages).
 on:
   push:
     tags: ["v*"]

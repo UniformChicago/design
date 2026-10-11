@@ -12,7 +12,10 @@
   ],
   "customization": ["Label", "Value", "Maximum", "Fill share of a custom bar (--u-progress, 0 to 1)"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "Fill animation needs UniformInteractions.setProgress; without scripts the value changes without animation.",
+    "Progress states the user's own task, never a decision or approval."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

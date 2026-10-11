@@ -2,6 +2,8 @@
   "id": "theme",
   "title": "Theme roles",
   "purpose": "Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "blocks",
   "module": "core",
   "css": ["theme.css"],

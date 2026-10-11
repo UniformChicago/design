@@ -57,8 +57,16 @@ const components = [
     description: "A clear next step",
     section: "empty",
     title: "A fresh start",
-    states: ["First use", "No results"],
-    render: (title, state) => `<section class="u-empty">
+    states: ["First use", "No results", "Failed"],
+    render: (title, state) =>
+      state === "Failed"
+        ? `<section class="u-empty u-empty--failure">
+  <p class="u-eyebrow">Documents</p>
+  <h2 class="u-heading">Documents could not be loaded</h2>
+  <p>The request did not finish. Check your connection and try again.</p>
+  <button class="u-button" type="button">Try again</button>
+</section>`
+        : `<section class="u-empty">
   <p class="u-eyebrow">${state === "No results" ? "Search" : "Documents"}</p>
   <h2 class="u-heading">${esc(title)}</h2>
   <p>${state === "No results" ? "No documents match these filters. Try a broader search." : "Your workspace is ready. Add your first document to get started."}</p>

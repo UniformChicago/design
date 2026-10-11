@@ -12,7 +12,10 @@
   ],
   "customization": ["Label", "Options", "Required/disabled state"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "The styled picker needs appearance: base-select; other browsers show the native menu.",
+    "No search, multi-select or asynchronous options."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

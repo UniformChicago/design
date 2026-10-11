@@ -354,8 +354,8 @@ how an adopter generates and loads its own brand (`node scripts/brand.mjs`). In 
 `build/renames-1.0.json` maps every renamed custom property to its role, for example `--u-bg` to
 `--u-color-surface`, `--u-fg` to `--u-color-on-surface`, `--u-surface` to `--u-color-surface-raised`,
 `--u-line` to `--u-color-border` and `--u-hover` to `--u-state-hover-layer`. `dist/compat.css` declares
-every old name as an alias of its new one, so a page that still uses the old names keeps its colors while
-it migrates. It also treats the pre-1.0 `data-theme="light"` and `data-theme="dark"` attributes exactly like
+every old `--u-*` name as an alias of its new one, so a page that still uses the old names keeps its colors while
+it migrates. The aliases are read-only: an old name is declared as `var(<new name>)`, so reading `--u-bg` returns the current `--u-color-surface`, but setting `--u-bg` on an element changes nothing the kit reads. Set the new name to change a value. `compat.css` also treats the pre-1.0 `data-theme="light"` and `data-theme="dark"` attributes exactly like
 `data-u-theme` (the nearest one wins, over the device's preference), and repeats every rule that used a
 renamed class or attribute under its old name. Brand palette names (`--u-ink`, `--u-signal`, `--u-lake` and the rest) map to the role they
 served, which follows the mode.

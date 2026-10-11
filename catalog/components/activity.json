@@ -8,7 +8,10 @@
   "requirements": ["Use real timestamps in applications and distinguish them from due dates."],
   "customization": ["Event labels", "Descriptions", "Times"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "Events appear in the order the markup gives them; the kit does not sort, group or page them.",
+    "Timestamps are text you supply; the kit does not format or localize them."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "app",

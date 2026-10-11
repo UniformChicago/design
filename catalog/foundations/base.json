@@ -2,6 +2,8 @@
   "id": "base",
   "title": "Base",
   "purpose": "Element defaults scoped to .u-root: text, links, focus and form cursors.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "base",
   "module": "core",
   "css": ["base.css"],

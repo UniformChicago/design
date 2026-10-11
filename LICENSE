@@ -200,3 +200,16 @@
    WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
    See the License for the specific language governing permissions and
    limitations under the License.
+
+================================================================================
+
+LicenseRef-Uniform-Brand
+
+This section is the text of LICENSE-BRAND, which covers the brand marks in brand/svg/ and dist/svg/.
+
+Copyright 2026 Uniform Real Estate LLC. All rights reserved.
+
+The Uniform name, logos, wordmarks, lockups, icon and other brand marks in brand/svg/ and
+dist/svg/ are trademarks and copyrighted works of Uniform Real Estate LLC. They are published
+here so Uniform's own products can use them. No license or right to use them is granted by
+this repository or by the Apache License 2.0 that covers its code.

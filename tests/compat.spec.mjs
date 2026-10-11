@@ -89,3 +89,26 @@ for (const file of FILES)
     await p.setContent(page(markup(file), "light"), { waitUntil: "load" });
     expect(await unstyled(p)).toEqual([]);
   });
+
+// The old custom-property names are read-only aliases: reading one gives the current value of its role,
+// but setting one changes nothing the kit reads. Adopters set the new name.
+test("setting an old custom-property name does not change the new one", async ({ page: p }) => {
+  await p.goto("/dist/vars.css"); // any same-origin file: the page content is set below
+  await p.setContent(page('<div id="set">Set</div>', "light"), { waitUntil: "load" });
+  const result = await p.evaluate(() => {
+    const el = document.querySelector("#set");
+    const read = (name) => getComputedStyle(el).getPropertyValue(name).trim();
+    const before = { old: read("--u-bg"), now: read("--u-color-surface") };
+    el.style.setProperty("--u-bg", "rgb(255, 0, 0)");
+    el.style.backgroundColor = "var(--u-color-surface)";
+    return {
+      before,
+      after: { old: read("--u-bg"), now: read("--u-color-surface") },
+      painted: getComputedStyle(el).backgroundColor,
+    };
+  });
+  expect(result.before.old).toBe(result.before.now);
+  expect(result.after.old).toBe("rgb(255, 0, 0)");
+  expect(result.after.now).toBe(result.before.now);
+  expect(result.painted).not.toBe("rgb(255, 0, 0)");
+});

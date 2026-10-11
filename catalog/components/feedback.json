@@ -11,7 +11,9 @@
   ],
   "customization": ["Message", "Recovery action"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

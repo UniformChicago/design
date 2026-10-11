@@ -11,7 +11,10 @@
   ],
   "customization": ["Columns", "Cell content", "Row actions"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "Pagination, column resizing and virtualization are not included; sorting and filtering by title need the optional collection controller.",
+    "Large record sets should be paged by the application before they reach the table."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

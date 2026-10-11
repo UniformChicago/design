@@ -2,6 +2,8 @@
   "id": "type",
   "title": "Type",
   "purpose": "Headings, lede, eyebrow, meta, hint and code styles.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "blocks",
   "module": "core",
   "css": ["type.css"],

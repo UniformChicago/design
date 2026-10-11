@@ -24,7 +24,7 @@ Dependencies: design.css.
 
 Customization: Event labels, Descriptions, Times.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Events appear in the order the markup gives them; the kit does not sort, group or page them. Timestamps are text you supply; the kit does not format or localize them.
 
 ```html
 <h3 class="u-section-heading">Timelines</h3>
@@ -75,7 +75,7 @@ Dependencies: design.css.
 
 Customization: Labels, Documented variants, Adjacent layout.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for multi-step forms.
 
 ```html
 <a class="u-button" href="#buttons">Primary action</a>
@@ -576,7 +576,7 @@ Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
 
 Customization: Title, Description, Action labels.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed.
 
 ```html
 <div class="u-stack">
@@ -602,20 +602,27 @@ Limitations: Browser and assistive-technology verification pending for this loca
 
 Explain why a collection has no content and how to proceed.
 
-Maturity: preview. States: initial, filtered-empty.
+Maturity: preview. States: initial, filtered-empty, error.
 
 - Distinguish no data from no matching results and failed requests.
+- For a failed request use u-empty--failure: say what failed and offer a retry action; the words carry the meaning, the danger color only supports them. Add role="alert" only when the failure appears after the user acted.
 
 Dependencies: design.css.
 
-Customization: Heading, Explanation, Action.
+Customization: Heading, Explanation, Action, Failure variant (u-empty--failure).
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request). Retrying after a failed request is application code; the failure variant only presents the retry action.
 
 ```html
 <div class="u-empty">
   <p class="u-heading">No records yet</p>
   <p>Upload a document to start.</p>
+</div>
+
+<div class="u-empty u-empty--failure">
+  <p class="u-heading">Records could not be loaded</p>
+  <p>The request did not finish. Check your connection and try again.</p>
+  <button class="u-button" type="button">Try again</button>
 </div>
 ```
 
@@ -632,7 +639,7 @@ Dependencies: design.css.
 
 Customization: Labels, Values, Units.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Values are shown as written; the kit does not convert units or currencies. Mark unknown and not-applicable values in the markup (UniformFormat supplies their text); an empty cell reads as missing, not zero.
 
 ```html
 <dl class="u-facts">
@@ -662,7 +669,7 @@ Dependencies: design.css.
 
 Customization: Message, Recovery action.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region.
 
 ```html
 <p class="u-callout">Audit chain verified: 42 entries.</p>
@@ -683,7 +690,7 @@ Dependencies: design.css.
 
 Customization: Label, Help text, Input type, Validation message.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: The kit styles invalid state and error text but does not validate values; validation is native or application code. Outside the multi-step form, focus is not moved to the first invalid field.
 
 ```html
 <div class="u-field">
@@ -720,7 +727,7 @@ Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
 
 Customization: Label, Help.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents. It never uploads or reads file contents; the server must validate and authorize every file.
 
 ```html
 <div class="u-field"><label for="example-file">Sample PDF</label><input id="example-file" type="file" accept="application/pdf,.pdf" data-u-file aria-describedby="example-file-status"><span id="example-file-status" role="status" class="u-hint">No file selected.</span></div>
@@ -739,7 +746,7 @@ Dependencies: design.css.
 
 Customization: Name, Relationship, Avatar initials.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Shows only the data it is given; it does not verify a person or organization or fetch photos.
 
 ```html
 <div class="u-identity"><span class="u-avatar" aria-hidden="true">E</span><div><strong>Example contact</strong><p class="u-hint">Primary contact · Pending</p></div></div>
@@ -758,7 +765,7 @@ Dependencies: design.css.
 
 Customization: Destinations, Labels.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: The current item is set in markup with aria-current; the kit does not read the URL. No dropdown or nested menu is included.
 
 ```html
 <nav class="u-nav" aria-label="Example navigation">
@@ -781,7 +788,7 @@ Dependencies: design.css.
 
 Customization: Heading, Content, Accent variant.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: A static surface: it does not collapse, drag or resize.
 
 ```html
 <div class="u-panel">
@@ -808,7 +815,7 @@ Dependencies: design.css.
 
 Customization: Label, Value, Maximum, Fill share of a custom bar (--u-progress, 0 to 1).
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Fill animation needs UniformInteractions.setProgress; without scripts the value changes without animation. Progress states the user's own task, never a decision or approval.
 
 ```html
 <progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
@@ -842,7 +849,7 @@ Dependencies: design.css.
 
 Customization: Facts, Address, Units.
 
-Limitations: Browser and assistive-technology verification pending for this local change. Photos are AI-generated samples, not real listings.
+Limitations: Shows the facts it is given; it does not look up, geocode or verify a listing. The sample photo URL assumes dist/ is served at /design/; point it at your own image mount.
 
 ```html
 <article class="u-map-card">
@@ -879,7 +886,7 @@ Dependencies: design.css.
 
 Customization: Label, Options, Required/disabled state.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: The styled picker needs appearance: base-select; other browsers show the native menu. No search, multi-select or asynchronous options.
 
 ```html
 <div class="u-field"><label for="example-status">Status</label><span class="u-select"><select id="example-status"><option>Draft</option><option>Complete</option></select></span></div>
@@ -919,7 +926,7 @@ Dependencies: design.css.
 
 Customization: Text, Documented status variants.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization.
 
 ```html
 <span class="u-tag">Neutral</span>
@@ -940,7 +947,7 @@ Dependencies: design.css.
 
 Customization: Columns, Cell content, Row actions.
 
-Limitations: Browser and assistive-technology verification pending for this local change.
+Limitations: Pagination, column resizing and virtualization are not included; sorting and filtering by title need the optional collection controller. Large record sets should be paged by the application before they reach the table.
 
 ```html
 <div class="u-table" tabindex="0" role="region" aria-label="Example registry">

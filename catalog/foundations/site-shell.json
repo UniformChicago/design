@@ -2,6 +2,8 @@
   "id": "site-shell",
   "title": "Site shell",
   "purpose": "Sticky site header, page width and main spacing for documentation-style sites.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "blocks",
   "module": "site",
   "css": ["shell.css"],

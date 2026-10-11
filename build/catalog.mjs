@@ -23,6 +23,47 @@ export function loadCatalog(root) {
   return source;
 }
 
+// The version a new entry is introduced in: the one the CHANGELOG's "Unreleased (x.y.z)" section is
+// collecting, or package.json's version when nothing is unreleased.
+export function introducedVersion(root) {
+  const unreleased = readFileSync(`${root}/CHANGELOG.md`, "utf8").match(
+    /^## Unreleased \((\d+\.\d+\.\d+)\)/m,
+  );
+  return unreleased?.[1] || JSON.parse(readFileSync(`${root}/package.json`, "utf8")).version;
+}
+
+export const MATURITY = ["preview", "stable", "deprecated"];
+// Wording that stands in for content. A fragment that says it is unfinished is not a contract.
+const PLACEHOLDER =
+  /\b(?:TODO|TBD|FIXME|XXX|lorem ipsum|coming soon|to be (?:decided|determined|written|added)|this local change|pending for this|placeholder text)\b/i;
+
+// Problems in the fragments themselves, as messages: placeholder text anywhere, and the keys every
+// entry (foundations included) carries so a consumer can tell what it is looking at.
+export function catalogProblems(source) {
+  const problems = [];
+  const strings = (value, path, out) => {
+    if (typeof value === "string") out.push([path, value]);
+    else if (Array.isArray(value)) value.forEach((v, i) => strings(v, `${path}[${i}]`, out));
+    else if (value && typeof value === "object")
+      for (const [k, v] of Object.entries(value)) strings(v, `${path}.${k}`, out);
+    return out;
+  };
+  for (const kind of KINDS)
+    for (const item of source[kind]) {
+      const where = `catalog/${kind}/${item.id}.json`;
+      for (const [path, text] of strings(item, "", []))
+        if (PLACEHOLDER.test(text))
+          problems.push(`${where}${path}: placeholder wording "${text.match(PLACEHOLDER)[0]}"`);
+      if (kind === "foundations") {
+        if (!MATURITY.includes(item.maturity))
+          problems.push(`${where}: maturity must be one of ${MATURITY.join(", ")}`);
+        if (!/^\d+\.\d+\.\d+$/.test(item.introduced || ""))
+          problems.push(`${where}: introduced must be the version that added it (x.y.z)`);
+      }
+    }
+  return problems;
+}
+
 // Every components/src/*.css file belongs to exactly one catalog entry, which sets its module and layer.
 export function cssSources(root, source) {
   const owners = new Map();
@@ -59,6 +100,8 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
     if (ids.has(item.id)) throw new Error(`Duplicate catalog id: ${item.id}`);
     ids.add(item.id);
   }
+  const problems = catalogProblems(source);
+  if (problems.length) throw new Error(`Catalog problems:\n  ${problems.join("\n  ")}`);
   for (const item of entries) {
     for (const key of [
       "title",

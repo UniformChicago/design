@@ -13,7 +13,9 @@
   ],
   "customization": ["Labels", "Documented variants", "Adjacent layout"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for multi-step forms."
+  ],
   "verification": [
     "npm run test:contracts",
     "npm run test:a11y",

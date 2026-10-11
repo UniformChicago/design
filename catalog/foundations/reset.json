@@ -2,6 +2,8 @@
   "id": "reset",
   "title": "Reset",
   "purpose": "Box sizing, the hidden attribute and reduced motion inside .u-root.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "reset",
   "module": "core",
   "css": ["reset.css"]

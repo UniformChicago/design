@@ -2,6 +2,8 @@
   "id": "atmosphere",
   "title": "Atmosphere",
   "purpose": "The optional animated contour background canvas.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
   "layer": "blocks",
   "module": "site",
   "css": ["atmosphere.css"],

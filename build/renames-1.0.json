@@ -1,5 +1,5 @@
 {
-  "$comment": "Every public name changed for 1.0.0. compat.css and the migrate command are generated from this file.",
+  "$comment": "Every public name changed for 1.0.0. dist/renames.json and compat.css are generated from this file, and the build checks that every target exists.",
   "package": {
     "@uniform/design": "@uniformchicago/design"
   },
@@ -20,10 +20,6 @@
     "u-mobile-nav": "u-app__mobile-nav",
     "u-shell-header-actions": "u-shell-header__actions",
     "u-shell-icon": "u-button--icon",
-    "u-bar": "u-bar-chart__bar",
-    "u-bar-chart-col": "u-bar-chart__col",
-    "u-bar-chart-bar-wrap": "u-bar-chart__track",
-    "u-bar-chart-label": "u-bar-chart__label",
     "u-legend-color": "u-legend__swatch",
     "u-calculator-breakdown": "u-calculator__breakdown",
     "u-calc-input-wrapper": "u-calculator__input",
@@ -84,6 +80,10 @@
     "u-legend-color--hoa": ["data-u-series", "3"]
   },
   "removedClasses": [
+    "u-bar-chart-col",
+    "u-bar-chart-bar-wrap",
+    "u-bar",
+    "u-bar-chart-label",
     "u-chart-center",
     "u-map-water",
     "u-map-park",

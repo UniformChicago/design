@@ -4,11 +4,17 @@
   "purpose": "Explain why a collection has no content and how to proceed.",
   "maturity": "preview",
   "source": "site/examples/empty.html",
-  "states": ["initial", "filtered-empty"],
-  "requirements": ["Distinguish no data from no matching results and failed requests."],
-  "customization": ["Heading", "Explanation", "Action"],
+  "states": ["initial", "filtered-empty", "error"],
+  "requirements": [
+    "Distinguish no data from no matching results and failed requests.",
+    "For a failed request use u-empty--failure: say what failed and offer a retry action; the words carry the meaning, the danger color only supports them. Add role=\"alert\" only when the failure appears after the user acted."
+  ],
+  "customization": ["Heading", "Explanation", "Action", "Failure variant (u-empty--failure)"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request).",
+    "Retrying after a failed request is application code; the failure variant only presents the retry action."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

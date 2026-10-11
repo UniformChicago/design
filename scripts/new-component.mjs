@@ -4,7 +4,7 @@
 // Safe to re-run: an existing file is left alone and reported, never overwritten.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { MODULES } from "../build/catalog.mjs";
+import { MODULES, introducedVersion } from "../build/catalog.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const [id] = process.argv.slice(2);
@@ -52,7 +52,7 @@ const files = {
         ],
         limitations: ["TODO: what is not verified yet."],
         verification: ["npm run gate"],
-        introduced: "1.0.0",
+        introduced: introducedVersion(ROOT),
         module,
         css: [`${id}.css`],
         blocks: [block],

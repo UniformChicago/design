@@ -8,7 +8,10 @@
   "requirements": ["Unknown and missing are not zero.", "Keep units and estimated values explicit."],
   "customization": ["Labels", "Values", "Units"],
   "dependencies": ["design.css"],
-  "limitations": ["Browser and assistive-technology verification pending for this local change."],
+  "limitations": [
+    "Values are shown as written; the kit does not convert units or currencies.",
+    "Mark unknown and not-applicable values in the markup (UniformFormat supplies their text); an empty cell reads as missing, not zero."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

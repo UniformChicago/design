@@ -25,7 +25,7 @@ Uniform Design brings brand tokens, CSS components, and self-hosted typography i
 
 - **HTML first.** Plain `u-*` CSS classes. No framework or component JavaScript required.
 - **Shared brand values.** Tokens generate CSS variables, TypeScript constants, and Python constants.
-- **Two themes.** Dark by default; light wherever you set `data-u-theme="light"`.
+- **Two themes.** The page follows the device's light or dark setting; set `data-u-theme="light"` or `"dark"` to force a mode for an element and everything inside it.
 - **Self-hosted assets.** Fonts, logos, styles, and optional animation ship together. Ordinary components require no runtime CDN requests; the optional map requests its configured tile provider.
 - **CSP-conscious.** External CSS, with no inline styles or `data:` assets required for components.
 - **Small dependency surface.** No runtime package dependencies; a Node build produces committed assets and a SHA-256 manifest.
@@ -44,7 +44,7 @@ The direction is a shared foundation for more real estate experiences. Today, ro
 npm install --save-exact github:UniformChicago/design#v0.3.3
 ```
 
-The package name is `@uniformchicago/design`. Releases are published to npm with provenance from 1.0.0 ([ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md)); earlier tags install from Git. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
+The package name is `@uniformchicago/design`. Publishing to npm with provenance is decided in [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available; install from the Git tag. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
 
 ### 2. Serve the assets
 
@@ -64,6 +64,10 @@ Keep the directory structure intact: CSS references fonts through relative paths
 Optional calculator, slider and fullscreen photo-viewer styles live in `widgets.css`; load it after `design.css`. Mount `dist/interactions.js` to keep slider fills synchronized. The bundled photos under `gallery/img/` are Google Gemini AI-generated samples of fictional properties, not real listings. Keep their sample labels or supply verified listing photos. Agent examples assume the documented `/design/` asset mount; adjust URLs when using a different mount.
 
 Before using payment estimates in brokerage marketing, have an attorney review the required advertising and lending disclosures. The calculator is a demonstration, not an offer of credit.
+
+### Upgrading from 0.3.x
+
+1.0.0 renames public classes, attributes and custom properties once, so they can freeze. The CHANGELOG's [Upgrading from 0.3.x](CHANGELOG.md#upgrading-from-03x) block lists what changed and what to do about each change; `dist/renames.json` maps every old name to its new one, and the opt-in `dist/compat.css` keeps old class, attribute and custom-property names styled while you migrate. Until 1.0.0 is released, 0.3.x remains supported ([SECURITY.md](SECURITY.md)).
 
 ### 3. Compose with semantic HTML
 
@@ -86,7 +90,7 @@ Use native elements for their behavior: anchors for navigation, buttons for acti
 | Need                         | Classes                                                                                                                            |
 | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
 | Typography                   | `u-title`, `u-heading`, `u-eyebrow`, `u-lede`, `u-meta`, `u-code`                                                                  |
-| Surfaces and messages        | `u-panel`, `u-panel--accent`, `u-callout`, `u-callout--danger`, `u-empty`                                                          |
+| Surfaces and messages        | `u-panel`, `u-panel--accent`, `u-callout`, `u-callout--danger`, `u-empty`, `u-empty--failure`                                      |
 | Actions                      | `u-button`, `u-button--quiet`                                                                                                      |
 | Forms                        | `u-field`, `u-select`, `u-hint`                                                                                                    |
 | Structured information       | `u-facts`, `u-facts--stacked`, `u-table` (scrolls on narrow screens: give the wrapper `tabindex="0" role="region" aria-label="…"`) |
@@ -122,6 +126,17 @@ Provide application-specific validation, error announcements, loading states, an
 | `@uniformchicago/design/waves`      | Contour math, SVG generation, and browser animation                                 |
 | `dist/svg/`, `dist/fonts/`          | Brand marks and self-hosted fonts; separate licenses apply                          |
 | `dist/manifest.json`                | SHA-256 hashes for generated files                                                  |
+
+The package maps `"./*"` to `dist/*`, so every file in `dist/` can be imported by path. Only these paths are public API and follow semantic versioning; anything else in `dist/` (`vendor/`, `gallery/`, `lint.mjs`, `waves/`) can change in any release.
+
+| Paths                                                                                                                                                                    | What they are                                                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
+| `design.css`, `core.css`, `app.css`, `site.css`, `widgets.css`, `map.css`, `design.embed.css`, `tokens.css`, `vars.css`, `uniform.css`, `maplibre-gl.css`, `leaflet.css` | Stylesheets, and `<brand>.css` for each brand                |
+| `interactions.js`, `context-menu.js`, `strings.js`, `format.js`, `calculator.js`, `charts.js`, `map-list.js`, `map.js`, `maplibre.js`, `atmosphere.js`                   | Optional browser scripts                                     |
+| `tokens.js`, `tokens.d.ts`, `tokens.py`, `tokens/*.json`, `waves.js`, `waves.d.ts`, `agent-api.mjs`                                                                      | Values and modules for code (`tokens/*.json` are DTCG files) |
+| `catalog.json`, `catalog.js`, `AGENTS.md`, `patterns/*.html`, `renames.json`, `manifest.json`                                                                            | Contracts, examples and the rename map                       |
+| `svg/*`, `fonts/*`                                                                                                                                                       | Brand marks (separate license) and self-hosted fonts         |
+| `compat.css`                                                                                                                                                             | Opt-in aliases for 0.3.x names; transitional, removed in 2.0 |
 
 For your own components, use semantic variables from `design.css`, plus spacing and radius tokens:
 
@@ -160,7 +175,13 @@ The canvas uses viewport dimensions. Animation pauses for reduced-motion prefere
 
 ## Quality and accessibility
 
-Current CI checks formatting, exact agreement between sources and committed `dist/`, AA text contrast for explicitly listed token pairs, brand SVG colors, the brand-asset allowlist, a limited credential-pattern scan, and GitHub Actions workflow security linting. Playwright runs automated axe checks (rule sets for WCAG 2.0 to 2.2 A and AA, plus axe best practices), keyboard focus, horizontal-scroll and broken-link checks on the gallery and the docs site, at desktop and mobile sizes.
+[CI](.github/workflows/ci.yml) runs three jobs.
+
+- **check** runs `npm audit --audit-level=high` and `npm run check`: formatting, exact agreement between sources and committed `dist/`, the public-name, injection-sink, CSS and type lints, the token contrast matrix for every brand, mode and contrast level, the brand-asset allowlist with a limited credential-pattern scan, brand SVG colors, the Atmosphere input guards, docs-versus-package agreement, unit tests and gzip budgets.
+- **a11y** runs `npm run test:a11y`: every Playwright spec on Chromium (desktop and Android), WebKit (desktop and iPhone) and Firefox, plus a script-off project. The specs run automated axe checks (rule sets for WCAG 2.0 to 2.2 A and AA, plus axe best practices), keyboard, focus, target-size, theme, locale and no-JavaScript checks on the gallery, the patterns and the docs site.
+- **zizmor** lints the GitHub Actions workflows for security problems.
+
+[The release workflow](.github/workflows/release.yml) is separate: it runs on tags only.
 
 That is the whole of what is verified. Automated checks find only a subset of accessibility problems. No component has a recorded screen-reader pass yet. The checks also do not cover every rendered component state or browser. Test actual pages in both themes, including focus, errors, zoom, and reduced motion, and with the assistive technology your users rely on. Verify CSP compatibility against the consuming application's policy.
 
@@ -190,20 +211,20 @@ build/         Deterministic asset generation
 scripts/       Repository checks
 gallery/       Playground source (built at /playground/ and /gallery/)
 site/          Docs site source (built into _site/ by build/site.mjs)
-docs/adr/      Decisions: distribution, docs hosting
+docs/adr/      Decisions 0001 to 0004 and 0006: distribution, docs hosting, agent contract, map list (there is no 0005)
 dist/          Committed release assets
 ```
 
 See [release readiness](docs/release-readiness.md) for the outstanding review and release checks.
 
-To release: bump `version` in `package.json`, update the version in this README (status line and install command; `npm run check:docs` fails until they match), add a `## vX.Y.Z` section to [CHANGELOG.md](CHANGELOG.md), merge, then push the tag `vX.Y.Z`. [The release workflow](.github/workflows/release.yml) requires passing CI for the tagged commit, reruns the build and contract checks, then publishes the GitHub Release and deploys the docs. Consumers upgrade explicitly by updating their pinned dependency and lockfile. During `0.x`, review changes and validate integrations before adopting a new release.
+To release: bump `version` in `package.json`, update the version in this README (status line and install command; `npm run check:docs` fails until they match), add a `## vX.Y.Z` section to [CHANGELOG.md](CHANGELOG.md), merge, then push the tag `vX.Y.Z`. [The release workflow](.github/workflows/release.yml) requires passing CI for the tagged commit, reruns the build and contract checks, then creates the GitHub Release (it does not publish to npm) and deploys the docs. Consumers upgrade explicitly by updating their pinned dependency and lockfile. During `0.x`, review changes and validate integrations before adopting a new release.
 
 ## Licensing
 
 **Code is reusable; Uniform's identity is reserved.**
 
 - Code: [Apache-2.0](LICENSE), with attribution details in [NOTICE](NOTICE).
-- Uniform names, logos, wordmarks, and icons: [all rights reserved](LICENSE-BRAND). Publishing assets does not grant permission to brand another product as Uniform.
+- Uniform names, logos, wordmarks, and icons: [all rights reserved](LICENSE-BRAND), identified in `package.json` as `LicenseRef-Uniform-Brand` (its text is the last section of [LICENSE](LICENSE)). Publishing assets does not grant permission to brand another product as Uniform.
 - Fonts: SIL Open Font License; see [Public Sans](brand/fonts/OFL-PublicSans.txt) and [IBM Plex Mono](brand/fonts/OFL-IBMPlexMono.txt).
 
 If you use the code for a different brand, supply your own identity assets and tokens.

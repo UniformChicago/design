@@ -10,6 +10,8 @@ import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { loadCatalog } from "../build/catalog.mjs";
 import { parse, walk, splitSelectors, declarations } from "../build/css.mjs";
+import { apiUsage, registryProblems } from "./api-usage.mjs";
+import { catalogProblems } from "../build/catalog.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const CLASS =
@@ -159,6 +161,15 @@ for (const file of scripts) {
   ];
   for (const [index, name] of classNames) checkClass(file, at(index), name);
 }
+
+// Registry: every event, global and data-u-* attribute a kit source uses is listed in catalog/meta.json
+// ("api"), and every listed name is used by some source (names assembled at run time say "dynamic").
+const themed = [...Object.keys(catalog.attributes || {}), ...Object.keys(reserved.attributes)];
+for (const [file, line, message] of registryProblems(catalog.api, apiUsage(ROOT), themed))
+  report(file, line, message);
+
+// Catalog text: no placeholder wording, foundations carry maturity and introduced.
+for (const message of catalogProblems(catalog)) report("catalog", 1, message);
 
 if (problems.length) {
   console.error(`${problems.length} public API problem(s):\n  ${problems.join("\n  ")}`);

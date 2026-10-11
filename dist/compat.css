@@ -526,42 +526,18 @@
   }
 }
 @layer u.blocks {
-  .u-bar {
-  fill: var(--u-series-1);
-  }
-  .u-bar.u-legend-color--taxes {
+  .u-bar-chart__bar.u-legend-color--taxes {
   fill: var(--u-series-2);
   }
-  .u-bar.u-legend-color--hoa {
+  .u-bar-chart__bar.u-legend-color--hoa {
   fill: var(--u-series-3);
   }
-  .u-bar-chart--stacked .u-bar {
-  stroke: var(--u-color-surface);
-  stroke-width: 1;
-  }
-  .u-bar-chart-label {
-  font-size: var(--u-font-size-label);
-  font-variant-numeric: tabular-nums;
-  text-anchor: middle;
-  fill: var(--u-color-on-surface-muted);
-  }
-  .u-bar-chart-label {
-  transform: translateY(1.33em);
-  }
   @media (forced-colors: active) {
-    .u-bar {
-    fill: Highlight;
-    stroke: CanvasText;
-    stroke-width: 1.5;
-    }
-    .u-bar.u-legend-color--taxes {
+    .u-bar-chart__bar.u-legend-color--taxes {
     fill: CanvasText;
     }
-    .u-bar.u-legend-color--hoa {
+    .u-bar-chart__bar.u-legend-color--hoa {
     fill: Canvas;
-    }
-    .u-bar-chart-label {
-    fill: CanvasText;
     }
   }
   .u-calculator-breakdown {
