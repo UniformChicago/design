@@ -74,3 +74,20 @@ test("kit scripts write no literal words to text, labels or validation messages"
   }
   assert.deepEqual(found, []);
 });
+
+test("loading the catalog again keeps the languages already registered", async () => {
+  const vm = await import("node:vm");
+  const { readFileSync } = await import("node:fs");
+  const source = readFileSync(new URL("../../interactions/strings.js", import.meta.url), "utf8");
+  const scope = { Intl, structuredClone };
+  vm.runInNewContext(source, scope);
+  scope.UniformStrings.define({ "demo.hello": "Hello" });
+  scope.UniformStrings.add("fr", { "demo.hello": "Bonjour" });
+  const first = scope.UniformStrings;
+  vm.runInNewContext(source, scope);
+  assert.equal(scope.UniformStrings, first);
+  assert.equal(
+    JSON.stringify(scope.UniformStrings.audit("fr")),
+    JSON.stringify({ missing: [], unknown: [] }),
+  );
+});

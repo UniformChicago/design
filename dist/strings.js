@@ -5,6 +5,8 @@
 // nearest [lang] (fr-CA, then fr), then its English default. Load this file first; every behavior file also
 // works without it and then uses its built-in English.
 (function (root) {
+  // Loading the catalog twice, or after a page set one up, keeps the languages already registered.
+  if (root.UniformStrings) return;
   const english = {}; // key -> English default, registered by the kit's scripts through define()
   const languages = new Map(); // lower-case language tag -> { key: string | { one, other, … } }
 

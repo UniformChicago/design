@@ -40,7 +40,7 @@ if (modal) {
   const closeBtn = modal.querySelector(".u-viewer__close");
   const prevBtn = modal.querySelector(".u-viewer__nav--prev");
   const nextBtn = modal.querySelector(".u-viewer__nav--next");
-  const mobile = matchMedia("(max-width: 700px)");
+  const mobile = matchMedia("(max-width: 43.75em)");
   const photoList = document.createElement("div");
   photoList.className = "u-viewer__stack";
   modal.querySelector(".u-viewer__content").append(photoList);

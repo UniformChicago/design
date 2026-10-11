@@ -85,7 +85,7 @@ function syncPreview() {
 }
 liveFrame.addEventListener("load", syncPreview);
 // Let mobile previews grow with their content. HTML height attributes keep this CSP-safe.
-const phone = matchMedia("(max-width: 700px)");
+const phone = matchMedia("(max-width: 43.75em)");
 const previewObservers = new Map();
 const overlayPositions = new WeakMap();
 function syncMobileOverlay() {

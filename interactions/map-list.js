@@ -92,7 +92,7 @@
     let trigger = null;
     const summary = root.querySelector("[data-u-map-selection]");
     const sheet = root.querySelector(".u-map__sheet");
-    const phone = matchMedia("(max-width: 700px)");
+    const phone = matchMedia("(max-width: 43.75em)");
     let sheetReady = false;
     let settle;
     let pointerType = "";
@@ -149,7 +149,7 @@
     }
     function revealDetails(keyboard = false) {
       const panel = root.querySelector(".u-map__selection");
-      const mobile = matchMedia("(max-width: 700px)").matches;
+      const mobile = matchMedia("(max-width: 43.75em)").matches;
       if (keyboard || mobile) panel.focus({ preventScroll: true });
     }
     function syncLocationView() {

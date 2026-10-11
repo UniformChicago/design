@@ -121,7 +121,7 @@
       let armed = false;
       let timer;
       const place = () => {
-        if (!dialog.open || !root.matchMedia("(max-width: 700px)").matches) return;
+        if (!dialog.open || !root.matchMedia("(max-width: 43.75em)").matches) return;
         dialog.scrollTop = panel.offsetTop;
         armed = true;
       };
