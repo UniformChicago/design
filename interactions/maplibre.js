@@ -1,5 +1,41 @@
 // Default street-map adapter. Provider styles are configuration, not UI dependencies.
 (() => {
+  // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
+  // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
+  const EN = {
+    "map.select": "Select {title}, {label}",
+    "map.cluster": { one: "{count} property. Expand group", other: "{count} properties. Expand group" },
+    "map.membersLabel": { one: "{count} property in this group", other: "{count} properties in this group" },
+    "map.membersHeading": { one: "{count} property here", other: "{count} properties here" },
+    "map.membersHint": "Choose a property to see its details.",
+    "map.member": "{title} · {label}",
+    "map.membersClose": "Close properties",
+    "map.fit": "Fit all results",
+    "map.zoomIn": "Zoom in",
+    "map.zoomOut": "Zoom out",
+  };
+  globalThis.UniformStrings?.define(EN);
+  // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
+  const translate = (element, options = {}) => {
+    if (globalThis.UniformStrings)
+      return globalThis.UniformStrings.translator(element, { ...options, defaults: EN });
+    let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
+    try {
+      lang = Intl.getCanonicalLocales(lang)[0];
+    } catch {
+      lang = "en";
+    }
+    const t = (key, values = {}) => {
+      let text = options.strings?.[key] ?? EN[key];
+      if (typeof text === "object")
+        text = text[new Intl.PluralRules(lang).select(values.count)] ?? text.other;
+      return text.replace(/\{(\w+)\}/g, (_, name) =>
+        typeof values[name] === "number" ? values[name].toLocaleString(lang) : (values[name] ?? ""),
+      );
+    };
+    t.locale = lang;
+    return t;
+  };
   const mounts = new WeakMap();
   const openFreeMap = Object.freeze({
     lightStyle: "https://tiles.openfreemap.org/styles/positron",
@@ -166,6 +202,8 @@
       records,
       provider = openFreeMap,
       clustering = true,
+      strings,
+      locale,
       onState = () => {},
       onPreview = () => {},
       onSelect = () => {},
@@ -173,6 +211,15 @@
   ) {
     if (mounts.has(root)) return mounts.get(root);
     if (!M?.Map || !Array.isArray(records)) throw new TypeError("Supply MapLibre and records");
+    const t = translate(root, { strings, locale });
+    // A record with a numeric price shows a compact marker that never overstates ($999,999 reads $999K)
+    // and keeps the full value in its accessible label; otherwise its label is used as given.
+    const shown = (record) => {
+      const price = Number.isFinite(record.price)
+        ? globalThis.UniformFormat?.markerPrice(record.price, { currency: record.currency, locale: t.locale })
+        : null;
+      return { text: price?.text ?? record.label, label: price?.label ?? record.label };
+    };
     if (!provider.style && (!provider.lightStyle || !provider.darkStyle))
       throw new TypeError("Provider needs style or both lightStyle and darkStyle");
     const ids = new Set();
@@ -223,20 +270,20 @@
       const dialog = document.createElement("dialog");
       memberDialog = dialog;
       dialog.className = "u-dialog u-map-members";
-      dialog.setAttribute("aria-label", `${members.length} properties in this group`);
+      dialog.setAttribute("aria-label", t("map.membersLabel", { count: members.length }));
       const heading = document.createElement("h2");
       heading.className = "u-section-heading";
-      heading.textContent = `${members.length} properties here`;
+      heading.textContent = t("map.membersHeading", { count: members.length });
       const hint = document.createElement("p");
       hint.className = "u-hint";
-      hint.textContent = "Choose a property to see its details.";
+      hint.textContent = t("map.membersHint");
       const list = document.createElement("div");
       list.className = "u-map-members__list";
       for (const record of members) {
         const button = document.createElement("button");
         button.type = "button";
         button.className = "u-button u-button--quiet";
-        button.textContent = `${record.title} · ${record.label}`;
+        button.textContent = t("map.member", { title: record.title, label: shown(record).label });
         button.setAttribute("aria-pressed", String(record.id === selected));
         button.addEventListener(
           "click",
@@ -251,7 +298,7 @@
       const close = document.createElement("button");
       close.type = "button";
       close.className = "u-button u-button--quiet";
-      close.textContent = "Close properties";
+      close.textContent = t("map.membersClose");
       close.addEventListener("click", closeMembers, { signal: memberListeners.signal });
       dialog.addEventListener(
         "close",
@@ -290,12 +337,14 @@
           button.type = "button";
           const clustered = members.length > 1;
           button.className = clustered ? "u-map-marker u-map-marker--cluster" : "u-map-marker";
-          button.textContent = clustered ? String(members.length) : members[0].label;
+          button.textContent = clustered
+            ? new Intl.NumberFormat(t.locale).format(members.length)
+            : shown(members[0]).text;
           button.setAttribute(
             "aria-label",
             clustered
-              ? `${members.length} properties. Expand group`
-              : `Select ${members[0].title}, ${members[0].label}`,
+              ? t("map.cluster", { count: members.length })
+              : t("map.select", { title: members[0].title, label: shown(members[0]).label }),
           );
           button.addEventListener(
             "click",
@@ -412,7 +461,7 @@
             group.className = "u-geo-map__zoom maplibregl-ctrl";
             for (const [label, text, action] of [
               [
-                "Fit all results",
+                t("map.fit"),
                 fitIcon,
                 () => {
                   const located = records.filter((record) => visible.has(record.id) && record.location);
@@ -425,8 +474,8 @@
                   }
                 },
               ],
-              ["Zoom in", "+", () => instance.zoomIn({ duration: reduced() ? 0 : 200 })],
-              ["Zoom out", "−", () => instance.zoomOut({ duration: reduced() ? 0 : 200 })],
+              [t("map.zoomIn"), "+", () => instance.zoomIn({ duration: reduced() ? 0 : 200 })],
+              [t("map.zoomOut"), "−", () => instance.zoomOut({ duration: reduced() ? 0 : 200 })],
             ]) {
               const button = document.createElement("button");
               button.type = "button";

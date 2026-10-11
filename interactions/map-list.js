@@ -1,4 +1,57 @@
 (() => {
+  // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
+  // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
+  const EN = {
+    "mapList.title": "Property details",
+    "mapList.prompt": "Select a marker or result to inspect it.",
+    "mapList.selected": "Selected {title}.",
+    "mapList.selectedNoLocation": "Selected {title}. Location unknown.",
+    "mapList.areaNone": "Not provided",
+    "mapList.save": "Save property",
+    "mapList.saved": "Saved to shortlist",
+    "mapList.remove": "Remove from shortlist",
+    "mapList.noteSaved": "Saved to shortlist.",
+    "mapList.noteRemoved": "Removed from shortlist.",
+    "mapList.statusSaved": "Saved {title} to shortlist. {count} saved.",
+    "mapList.statusRemoved": "Removed {title} from shortlist. {count} saved.",
+    "mapList.shareText": "{title} · {price} · Sample property",
+    "mapList.shared": "Property shared.",
+    "mapList.linkCopied": "Property link copied.",
+    "mapList.shareFailed": "Property could not be shared.",
+    "mapList.count": {
+      one: "{count} property · {located} on map",
+      other: "{count} properties · {located} on map",
+    },
+    "mapList.loadingTitle": "Bringing the map into view",
+    "mapList.loadingCopy": "Keep exploring your results while the map loads.",
+    "mapList.errorTitle": "The map couldn’t load",
+    "mapList.errorCopy": "Your places are still here. Try again, or continue in the list.",
+    "mapList.announceReady": "Map ready.",
+    "mapList.announceLoading": "Map loading. Results remain available.",
+    "mapList.announceError": "Map unavailable. Results remain available.",
+  };
+  globalThis.UniformStrings?.define(EN);
+  // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
+  const translate = (element, options = {}) => {
+    if (globalThis.UniformStrings)
+      return globalThis.UniformStrings.translator(element, { ...options, defaults: EN });
+    let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
+    try {
+      lang = Intl.getCanonicalLocales(lang)[0];
+    } catch {
+      lang = "en";
+    }
+    const t = (key, values = {}) => {
+      let text = options.strings?.[key] ?? EN[key];
+      if (typeof text === "object")
+        text = text[new Intl.PluralRules(lang).select(values.count)] ?? text.other;
+      return text.replace(/\{(\w+)\}/g, (_, name) =>
+        typeof values[name] === "number" ? values[name].toLocaleString(lang) : (values[name] ?? ""),
+      );
+    };
+    t.locale = lang;
+    return t;
+  };
   const mounts = new WeakMap();
   // Record fields are the adopter's own data attributes. Map them here instead of renaming markup:
   // mount(root, { fields: { kind: "type" } }) reads data-type wherever this file reads the kind.
@@ -24,6 +77,7 @@
     if (!root) throw new TypeError("A map-list root is required");
     if (mounts.has(root)) return mounts.get(root);
     const fields = fieldConfig(options.fields);
+    const t = translate(root, options);
     const field = (card, key) => card.getAttribute(`data-${fields[key]}`);
     const located = (card) => card.hasAttribute(`data-${fields.lat}`);
     const abort = new AbortController();
@@ -136,10 +190,12 @@
       if (locationNotice) locationNotice.hidden = !card || located(card);
       root.querySelector("[data-u-selection-title]").textContent = card
         ? card.querySelector("h2").textContent
-        : "Property details";
+        : t("mapList.title");
       summary.textContent = card
-        ? `Selected ${card.querySelector("h2").textContent}.${located(card) ? "" : " Location unknown."}`
-        : "Select a marker or result to inspect it.";
+        ? t(located(card) ? "mapList.selected" : "mapList.selectedNoLocation", {
+            title: card.querySelector("h2").textContent,
+          })
+        : t("mapList.prompt");
       root.querySelector("[data-u-selection-facts]").hidden = !card;
       const empty = root.querySelector("[data-u-selection-empty]");
       if (empty) empty.hidden = Boolean(card);
@@ -161,7 +217,7 @@
         }
         for (const [key, value] of Object.entries({
           kind: field(card, "kind"),
-          area: field(card, "area") || "Not provided",
+          area: field(card, "area") || t("mapList.areaNone"),
           description: field(card, "description") || "",
           review: field(card, "review") || "",
         })) {
@@ -169,7 +225,7 @@
           if (output) output.textContent = value;
         }
         if (saveButton) {
-          saveButton.textContent = saved.has(id) ? "Saved to shortlist" : "Save property";
+          saveButton.textContent = saved.has(id) ? t("mapList.saved") : t("mapList.save");
           saveButton.setAttribute("aria-pressed", String(saved.has(id)));
         }
         root.querySelector("[data-u-selection-price]").textContent = card.querySelector("strong").textContent;
@@ -196,8 +252,10 @@
         }),
       );
       root.querySelector("[data-u-map-empty]").hidden = visible.length > 0;
-      root.querySelector("[data-u-map-count]").textContent =
-        `${visible.length} properties · ${visible.filter(located).length} on map`;
+      root.querySelector("[data-u-map-count]").textContent = t("mapList.count", {
+        count: visible.length,
+        located: visible.filter(located).length,
+      });
     }
     listen(root, "uniform:context-open", (event) => {
       const card = event.detail.trigger.closest("[data-u-record]");
@@ -205,8 +263,8 @@
       event.detail.menu.querySelector('[data-u-context-action="save"]').textContent = saved.has(
         card.dataset.uRecord,
       )
-        ? "Remove from shortlist"
-        : "Save property";
+        ? t("mapList.remove")
+        : t("mapList.save");
       event.detail.menu.querySelector('[data-u-context-action="share"]').disabled =
         !navigator.share && !navigator.clipboard?.writeText;
     });
@@ -226,7 +284,7 @@
         if (saveButton)
           feedback(
             event.detail.trigger,
-            saved.has(id) ? "Saved to shortlist." : "Removed from shortlist.",
+            saved.has(id) ? t("mapList.noteSaved") : t("mapList.noteRemoved"),
             "",
           );
       } else if (event.detail.action === "share") {
@@ -237,15 +295,18 @@
         }
         const data = {
           title: card.querySelector("h2").textContent,
-          text: `${card.querySelector("h2").textContent} · ${card.querySelector("strong").textContent} · Sample property`,
+          text: t("mapList.shareText", {
+            title: card.querySelector("h2").textContent,
+            price: card.querySelector("strong").textContent,
+          }),
           url: url.href,
         };
         const native = typeof navigator.share === "function";
         const result = native ? navigator.share(data) : navigator.clipboard.writeText(data.url);
         result.then(
-          () => feedback(event.detail.trigger, native ? "Property shared." : "Property link copied."),
+          () => feedback(event.detail.trigger, native ? t("mapList.shared") : t("mapList.linkCopied")),
           (error) => {
-            if (error.name !== "AbortError") feedback(event.detail.trigger, "Property could not be shared.");
+            if (error.name !== "AbortError") feedback(event.detail.trigger, t("mapList.shareFailed"));
           },
         );
       }
@@ -255,7 +316,10 @@
       if (saved.has(selected)) saved.delete(selected);
       else saved.add(selected);
       select(selected);
-      summary.textContent = `${saved.has(selected) ? "Saved" : "Removed"} ${root.querySelector("[data-u-selection-title]").textContent}${saved.has(selected) ? " to" : " from"} shortlist. ${saved.size} saved.`;
+      summary.textContent = t(saved.has(selected) ? "mapList.statusSaved" : "mapList.statusRemoved", {
+        title: root.querySelector("[data-u-selection-title]").textContent,
+        count: saved.size,
+      });
     });
     listen(filter, "change", update);
     listen(root.querySelector("[data-u-map-clear]"), "click", () => {
@@ -299,19 +363,21 @@
       root.querySelector("[data-u-map-notice]").hidden = state === "ready";
       root.querySelector("[data-u-map-retry]").hidden = state !== "error";
       if (state !== "ready") {
-        root.querySelector("[data-u-map-notice-title]").textContent =
-          state === "loading" ? "Bringing the map into view" : "The map couldn’t load";
-        root.querySelector("[data-u-map-notice-copy]").textContent =
-          state === "loading"
-            ? "Keep exploring your results while the map loads."
-            : "Your places are still here. Try again, or continue in the list.";
+        const loading = state === "loading";
+        root.querySelector("[data-u-map-notice-title]").textContent = t(
+          loading ? "mapList.loadingTitle" : "mapList.errorTitle",
+        );
+        root.querySelector("[data-u-map-notice-copy]").textContent = t(
+          loading ? "mapList.loadingCopy" : "mapList.errorCopy",
+        );
       }
-      root.querySelector("[data-u-map-announcement]").textContent =
+      root.querySelector("[data-u-map-announcement]").textContent = t(
         state === "ready"
-          ? "Map ready."
+          ? "mapList.announceReady"
           : state === "loading"
-            ? "Map loading. Results remain available."
-            : "Map unavailable. Results remain available.";
+            ? "mapList.announceLoading"
+            : "mapList.announceError",
+      );
       if (stateControl) stateControl.value = state;
       syncLocationView();
     }

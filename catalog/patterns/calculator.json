@@ -23,5 +23,20 @@
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["calculator.css"],
-  "blocks": ["u-calculator"]
+  "blocks": ["u-calculator"],
+  "strings": [
+    "calculator.unavailable",
+    "calculator.empty",
+    "calculator.invalid",
+    "calculator.ambiguous",
+    "calculator.range",
+    "calculator.downPayment",
+    "calculator.loanTerms",
+    "calculator.taxRate",
+    "calculator.insurance",
+    "calculator.notIncluded",
+    "calculator.pmiApplied",
+    "calculator.pmiNotApplied",
+    "calculator.hoa"
+  ]
 }

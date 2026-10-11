@@ -1,7 +1,10 @@
 // Payment calculator preview. Every figure is an example the adopter replaces; nothing here is a quote.
+// Numbers, money and percentages come from the shared formatter (UniformFormat) in the page locale.
+import "../dist/format.js";
 
 // Every user-visible string this script writes. English defaults; an adopter overrides any of them with
-// connectCalculator(root, { strings }) or, before this script runs, window.UniformCalculatorStrings.
+// connectCalculator(root, { strings }), with window.UniformCalculatorStrings before this script runs, or
+// for a whole language with UniformStrings.add(locale, { "calculator.invalid": "…" }).
 export const defaultStrings = {
   unavailable: "—",
   empty: "Enter a value.",
@@ -21,7 +24,23 @@ export const defaultStrings = {
 // Mortgage insurance is charged while the down payment is under this share of the price.
 export const PMI_THRESHOLD_PERCENT = 20;
 
-const fill = (template, values) => template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? "");
+const EN = Object.fromEntries(
+  Object.entries(defaultStrings).map(([key, text]) => [`calculator.${key}`, text]),
+);
+globalThis.UniformStrings?.define(EN);
+// The catalog when strings.js is loaded; otherwise the built-in English. Overrides take the short names above
+// or the full catalog keys.
+const translate = (root, locale, overrides) => {
+  const strings = Object.fromEntries(
+    Object.entries(overrides).map(([key, text]) => [key.includes(".") ? key : `calculator.${key}`, text]),
+  );
+  if (globalThis.UniformStrings)
+    return globalThis.UniformStrings.translator(root, { locale, strings, defaults: EN });
+  return (key, values = {}) =>
+    (strings[key] ?? EN[key]).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+};
+const { parseNumber } = globalThis.UniformFormat;
+export { parseNumber };
 
 export function monthlyPayment(principal, annualRate, years) {
   const finite = (value) => (Number.isFinite(value) && value > 0 ? value : 0);
@@ -56,99 +75,22 @@ export function breakdown(input) {
   return { price, downPercent, loan, included, pmiApplies, raw, parts, total };
 }
 
-function numberSymbols(locale) {
-  const parts = new Intl.NumberFormat(locale).formatToParts(-12345.6);
-  const find = (type) => parts.find((part) => part.type === type)?.value;
-  const digits = Array.from({ length: 10 }, (_, digit) => new Intl.NumberFormat(locale).format(digit));
-  return {
-    group: find("group") ?? "",
-    decimal: find("decimal") ?? ".",
-    minus: find("minusSign") ?? "-",
-    digits,
-  };
-}
-
-const SPACES = /[\s  ]/g;
-
-// Parse typed text in the given locale. Never guesses: text that cannot be read, or that could mean two
-// different numbers, comes back as a failure with a reason ("empty", "invalid" or "ambiguous").
-//   kind "whole": whole units with optional grouping ("450,000")
-//   kind "rate":  a plain decimal with no grouping ("6.5")
-export function parseNumber(text, locale, kind = "whole", currencySymbol = "") {
-  const fail = (reason) => ({ ok: false, reason });
-  const symbols = numberSymbols(locale);
-  let value = String(text).trim();
-  if (currencySymbol) value = value.split(currencySymbol).join("").trim();
-  if (!value) return fail("empty");
-  const ascii = [...value].map((char) => {
-    const digit = symbols.digits.indexOf(char);
-    return digit >= 0 ? String(digit) : char;
-  });
-  let negative = false;
-  if (ascii[0] === "-" || ascii[0] === symbols.minus) {
-    negative = true;
-    ascii.shift();
-  }
-  let body = ascii.join("");
-  const groupIsSpace = symbols.group !== "" && !symbols.group.replace(SPACES, "");
-  if (groupIsSpace) body = body.replace(SPACES, symbols.group);
-  const decimal = symbols.decimal;
-  const group = symbols.group;
-  const allowed = new Set([..."0123456789", decimal, ...(group ? [group] : [])]);
-  if (!body || [...body].some((char) => !allowed.has(char))) return fail("invalid");
-  const decimals = body.split(decimal).length - 1;
-  if (decimals > 1) return fail("invalid");
-  const groups = group ? body.split(group).length - 1 : 0;
-  const finish = (digits) => ({ ok: true, value: (negative ? -1 : 1) * Number(digits) });
-
-  if (kind === "rate") {
-    if (groups) {
-      // "6,5" in a locale that groups with commas: a decimal comma or a typo, so ask.
-      return decimals || !/^\d+\D\d+$/.test(body) ? fail("invalid") : fail("ambiguous");
-    }
-    if (!/\d/.test(body)) return fail("invalid");
-    return finish(body.replace(decimal, "."));
-  }
-
-  if (decimals) {
-    // "450.000" could be a foreign thousands separator; anything else is plainly not a whole amount.
-    return /^\d{1,3}(\D\d{3})+$/.test(body) && !groups ? fail("ambiguous") : fail("invalid");
-  }
-  const digits = group ? body.split(group).join("") : body;
-  if (!/^\d+$/.test(digits)) return fail("invalid");
-  if (groups) {
-    // Grouping must be the locale's own ("450,000", never "450,00" or "4,50,000").
-    const toAscii = (text) =>
-      [...text].map((char) => (symbols.digits.includes(char) ? symbols.digits.indexOf(char) : char)).join("");
-    const expected = toAscii(
-      new Intl.NumberFormat(locale, { useGrouping: "always", maximumFractionDigits: 0 }).format(
-        Number(digits),
-      ),
-    );
-    const same = (text) => (groupIsSpace ? text.replace(SPACES, group) : text);
-    if (same(body) !== same(expected)) return fail("invalid");
-  }
-  return finish(digits);
-}
-
 export function connectCalculator(root, options = {}) {
-  const strings = { ...defaultStrings, ...globalThis.UniformCalculatorStrings, ...options.strings };
-  const requested = options.locale || root.closest("[lang]")?.lang || "en";
-  const locale = (() => {
-    try {
-      return Intl.NumberFormat.supportedLocalesOf(requested).length ? requested : "en";
-    } catch {
-      return "en";
-    }
-  })();
+  const locale = UniformFormat.locale(root, options.locale);
+  const t = translate(root, locale, { ...globalThis.UniformCalculatorStrings, ...options.strings });
   const currency = root.dataset.uCurrency || "USD";
-  const money = new Intl.NumberFormat(locale, { style: "currency", currency, maximumFractionDigits: 0 });
-  const symbol = money.formatToParts(0).find((part) => part.type === "currency")?.value ?? "";
-  const percent = new Intl.NumberFormat(locale, { style: "percent", maximumFractionDigits: 3 });
-  const plain = new Intl.NumberFormat(locale, { useGrouping: "always", maximumFractionDigits: 20 });
-  const whole = new Intl.NumberFormat(locale, { useGrouping: "always", maximumFractionDigits: 0 });
-  const years = (count) =>
-    new Intl.NumberFormat(locale, { style: "unit", unit: "year", unitDisplay: "long" }).format(count);
+  const format = (value, extra) => UniformFormat.number(value, { locale, ...extra });
+  const money = { format: (value) => UniformFormat.currency(value, { locale, currency, digits: 0 }) };
+  const symbol =
+    new Intl.NumberFormat(locale, { style: "currency", currency })
+      .formatToParts(0)
+      .find((part) => part.type === "currency")?.value ?? "";
+  const percent = {
+    format: (fraction) => UniformFormat.percent(fraction, { locale, maximumFractionDigits: 3 }),
+  };
+  const plain = { format: (value) => format(value, { useGrouping: "always", maximumFractionDigits: 20 }) };
+  const whole = { format: (value) => format(value, { useGrouping: "always", maximumFractionDigits: 0 }) };
+  const years = (count) => format(count, { style: "unit", unit: "year", unitDisplay: "long" });
   const rateText = (rate) => percent.format(rate / 100);
 
   const $ = (id) => root.querySelector(`#${id}`);
@@ -176,13 +118,12 @@ export function connectCalculator(root, options = {}) {
   function read(field) {
     const result = parseNumber(field.input.value, locale, field.kind, symbol);
     if (!result.ok) {
-      const message = result.reason === "empty" ? strings.empty : strings[result.reason];
-      return { ok: false, message: fill(message, { example: exampleText(field) }) };
+      return { ok: false, message: t(`calculator.${result.reason}`, { example: exampleText(field) }) };
     }
     if (result.value < 0 || result.value > field.max) {
       return {
         ok: false,
-        message: fill(strings.range, { min: formatField(field, 0), max: formatField(field, field.max) }),
+        message: t("calculator.range", { min: formatField(field, 0), max: formatField(field, field.max) }),
       };
     }
     return { ok: true, value: result.value };
@@ -221,14 +162,15 @@ export function connectCalculator(root, options = {}) {
     downLabel.textContent =
       values.price === undefined
         ? percentText
-        : fill(strings.downPayment, {
+        : t("calculator.downPayment", {
             percent: percentText,
             amount: money.format(Math.round(values.price * (downPercent / 100))),
           });
 
     if (!valid) {
-      paymentOutput.textContent = strings.unavailable;
-      for (const part of Object.keys(rows)) show(part, strings.unavailable, strings.unavailable);
+      paymentOutput.textContent = t("calculator.unavailable");
+      for (const part of Object.keys(rows))
+        show(part, t("calculator.unavailable"), t("calculator.unavailable"));
       root.dataset.uState = "incomplete";
       return;
     }
@@ -246,7 +188,7 @@ export function connectCalculator(root, options = {}) {
     show(
       "pi",
       money.format(result.parts.pi),
-      fill(strings.loanTerms, {
+      t("calculator.loanTerms", {
         rate: rateText(values.rate),
         term: years(termYears),
         loan: money.format(Math.round(result.loan)),
@@ -255,23 +197,25 @@ export function connectCalculator(root, options = {}) {
     show(
       "tax",
       money.format(result.parts.tax),
-      result.included ? fill(strings.taxRate, { rate: rateText(values.taxRate) }) : strings.notIncluded,
+      result.included
+        ? t("calculator.taxRate", { rate: rateText(values.taxRate) })
+        : t("calculator.notIncluded"),
     );
     show(
       "insurance",
       money.format(result.parts.insurance),
       result.included
-        ? fill(strings.insurance, { amount: money.format(values.insurance) })
-        : strings.notIncluded,
+        ? t("calculator.insurance", { amount: money.format(values.insurance) })
+        : t("calculator.notIncluded"),
     );
     show(
       "pmi",
       money.format(result.parts.pmi),
       result.pmiApplies
-        ? fill(strings.pmiApplied, { rate: rateText(values.pmiRate), threshold })
-        : fill(strings.pmiNotApplied, { threshold }),
+        ? t("calculator.pmiApplied", { rate: rateText(values.pmiRate), threshold })
+        : t("calculator.pmiNotApplied", { threshold }),
     );
-    show("hoa", money.format(result.parts.hoa), fill(strings.hoa, { amount: money.format(values.hoa) }));
+    show("hoa", money.format(result.parts.hoa), t("calculator.hoa", { amount: money.format(values.hoa) }));
     setState(rows.tax, !result.included);
     setState(rows.insurance, !result.included);
     setState(rows.pmi, !result.pmiApplies);

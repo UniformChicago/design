@@ -31,5 +31,6 @@
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["bar-chart.css", "sparkline.css", "legend.css"],
-  "blocks": ["u-bar-chart", "u-legend", "u-sparkline"]
+  "blocks": ["u-bar-chart", "u-legend", "u-sparkline"],
+  "strings": ["chart.low", "chart.high", "chart.none", "chart.title"]
 }

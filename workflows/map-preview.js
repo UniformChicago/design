@@ -1,13 +1,26 @@
 import * as maplibre from "../dist/vendor/maplibre/maplibre-gl.mjs";
+import "../dist/format.js";
 maplibre.setWorkerUrl(
   new URL("../dist/vendor/maplibre/maplibre-gl-worker.mjs?v=6.13.0", import.meta.url).href,
 );
 (() => {
   const root = document.querySelector("[data-u-map-list]");
+  // The prices on the cards are text in the page locale. Read each as a number so the markers can show a
+  // compact price that never overstates, keeping the full value in the accessible label.
+  const locale = UniformFormat.locale(root);
+  const symbol = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" })
+    .formatToParts(0)
+    .find((part) => part.type === "currency")?.value;
+  const priceOf = (text) => {
+    const parsed = UniformFormat.parseNumber(text, locale, "whole", symbol);
+    return parsed.ok ? parsed.value : undefined;
+  };
   const records = [...root.querySelectorAll("[data-u-record]")].map((card) => ({
     id: card.dataset.uRecord,
     title: card.querySelector("h2").textContent,
     label: card.querySelector("strong").textContent,
+    price: priceOf(card.querySelector("strong").textContent),
+    currency: "USD",
     location: card.hasAttribute("data-lat") ? [Number(card.dataset.lat), Number(card.dataset.lng)] : null,
   }));
   const connection = UniformMapList.connect(root, {
@@ -38,6 +51,17 @@ if (modal) {
   let currentImages = [];
   let currentIndex = 0;
 
+  // User-visible words, as catalog keys with English defaults (see dist/strings.js).
+  const EN = {
+    "example.photo": "Photo",
+    "example.photoNumber": "Photo {number}",
+    "example.sample": "{caption} · AI-generated sample",
+  };
+  globalThis.UniformStrings?.define(EN);
+  const t = globalThis.UniformStrings
+    ? globalThis.UniformStrings.translator(modal, { defaults: EN })
+    : (key, values = {}) => EN[key].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+
   const showImage = (index) => {
     if (!currentImages.length) return;
     currentIndex = index;
@@ -46,7 +70,9 @@ if (modal) {
     modalImg.alt = img.alt;
 
     const figcaption = img.closest("figure")?.querySelector("figcaption");
-    modalCaption.textContent = `${figcaption?.textContent || "Photo"} · AI-generated sample`;
+    modalCaption.textContent = t("example.sample", {
+      caption: figcaption?.textContent || t("example.photo"),
+    });
 
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex === currentImages.length - 1;
@@ -73,7 +99,11 @@ if (modal) {
           image.alt = source.alt;
           image.draggable = false;
           const caption = document.createElement("figcaption");
-          caption.textContent = `${source.closest("figure")?.querySelector("figcaption")?.textContent || `Photo ${index + 1}`} · AI-generated sample`;
+          caption.textContent = t("example.sample", {
+            caption:
+              source.closest("figure")?.querySelector("figcaption")?.textContent ||
+              t("example.photoNumber", { number: index + 1 }),
+          });
           figure.append(image, caption);
           return figure;
         }),

@@ -1,5 +1,22 @@
 // Optional Leaflet adapter. No provider or network request is enabled implicitly.
 (() => {
+  // The one user-visible string this adapter writes (see interactions/strings.js).
+  const EN = { "map.select": "Select {title}, {label}" };
+  globalThis.UniformStrings?.define(EN);
+  const translate = (element, options = {}) => {
+    if (globalThis.UniformStrings)
+      return globalThis.UniformStrings.translator(element, { ...options, defaults: EN });
+    let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
+    try {
+      lang = Intl.getCanonicalLocales(lang)[0];
+    } catch {
+      lang = "en";
+    }
+    const t = (key, values = {}) =>
+      (options.strings?.[key] ?? EN[key]).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
+    t.locale = lang;
+    return t;
+  };
   const mounts = new WeakMap();
   function mount(
     root,
@@ -8,6 +25,8 @@
       records,
       source,
       attribution = "",
+      strings,
+      locale,
       onState = () => {},
       onPreview = () => {},
       onSelect = () => {},
@@ -16,6 +35,14 @@
     if (mounts.has(root)) return mounts.get(root);
     if (!L || !Array.isArray(records) || typeof source !== "function")
       throw new TypeError("Supply Leaflet, records and an abortable GeoJSON source function");
+    const t = translate(root, { strings, locale });
+    // A numeric price shows a compact marker that never overstates; its full value stays in the label.
+    const shown = (record) => {
+      const price = Number.isFinite(record.price)
+        ? globalThis.UniformFormat?.markerPrice(record.price, { currency: record.currency, locale: t.locale })
+        : null;
+      return { text: price?.text ?? record.label, label: price?.label ?? record.label };
+    };
     const ids = new Set();
     for (const record of records) {
       if (typeof record.id !== "string" || ids.has(record.id))
@@ -78,8 +105,8 @@
       const button = document.createElement("button");
       button.type = "button";
       button.className = "u-map-marker";
-      button.textContent = record.label;
-      button.setAttribute("aria-label", `Select ${record.title}, ${record.label}`);
+      button.textContent = shown(record).text;
+      button.setAttribute("aria-label", t("map.select", { title: record.title, label: shown(record).label }));
       button.setAttribute("aria-pressed", "false");
       button.addEventListener(
         "click",

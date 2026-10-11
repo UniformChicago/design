@@ -1,4 +1,29 @@
 // Example-only interaction controller; the component package remains CSS-only.
+// Every user-visible string below is a catalog key with an English default, so the example works in any
+// language an adopter registers with UniformStrings.add(locale, { key: text }).
+const EN = {
+  "example.themeToLight": "Switch to light theme",
+  "example.themeToDark": "Switch to dark theme",
+  "example.draftSaved": "Draft saved for this browser session.",
+  "example.draftFailed": "Draft could not be saved. Keep this page open to continue.",
+  "example.reviewStage": "Starting point",
+  "example.reviewGoal": "Next goal",
+  "example.reviewCheckin": "Personal check-in",
+  "example.reviewNotes": "Notes",
+  "example.reviewNotSet": "Not set",
+  "example.reviewNone": "None added",
+  "example.planFailed":
+    "Your browser could not save the plan. Keep this page open or use navigation to view the default dashboard.",
+  "example.taskCount": "{done} of {total}",
+  "example.tasksAll": "All sample tasks complete.",
+  "example.tasksSome": "{done} of {total} sample tasks complete.",
+  "example.dialogConfirmed": "Example confirmed. No record was deleted.",
+  "example.dialogKept": "Sample kept.",
+};
+globalThis.UniformStrings?.define(EN);
+const t = globalThis.UniformStrings
+  ? globalThis.UniformStrings.translator(document.documentElement, { defaults: EN })
+  : (key, values = {}) => EN[key].replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
 const key = "uniform-workflow-preview-v1";
 let draft = {};
 try {
@@ -15,7 +40,9 @@ if (theme) {
     manualTheme = ["dark", "light"].includes(localStorage.getItem("u-docs-theme"));
   } catch {}
   const syncTheme = () => {
-    const label = `Switch to ${document.documentElement.dataset.uTheme === "dark" ? "light" : "dark"} theme`;
+    const label = t(
+      document.documentElement.dataset.uTheme === "dark" ? "example.themeToLight" : "example.themeToDark",
+    );
     theme.setAttribute("aria-label", label);
     theme.title = label;
   };
@@ -52,9 +79,7 @@ if (form) {
     }
   };
   document.querySelector("#save").addEventListener("click", () => {
-    status.textContent = persist()
-      ? "Draft saved for this browser session."
-      : "Draft could not be saved. Keep this page open to continue.";
+    status.textContent = persist() ? t("example.draftSaved") : t("example.draftFailed");
   });
   form.addEventListener("uniform:step-change", (event) => {
     status.textContent = "";
@@ -62,10 +87,10 @@ if (form) {
     const review = document.querySelector("#review");
     review.replaceChildren();
     for (const [label, value] of [
-      ["Starting point", form.elements.stage.value],
-      ["Next goal", form.elements.goal.value],
-      ["Personal check-in", form.elements.checkin.value || "Not set"],
-      ["Notes", form.elements.notes.value || "None added"],
+      [t("example.reviewStage"), form.elements.stage.value],
+      [t("example.reviewGoal"), form.elements.goal.value],
+      [t("example.reviewCheckin"), form.elements.checkin.value || t("example.reviewNotSet")],
+      [t("example.reviewNotes"), form.elements.notes.value || t("example.reviewNone")],
     ]) {
       const dt = document.createElement("dt"),
         dd = document.createElement("dd");
@@ -76,8 +101,7 @@ if (form) {
   });
   form.addEventListener("uniform:complete", () => {
     if (!persist()) {
-      status.textContent =
-        "Your browser could not save the plan. Keep this page open or use navigation to view the default dashboard.";
+      status.textContent = t("example.planFailed");
       return;
     }
     location.href = "dashboard.html";
@@ -91,14 +115,17 @@ const tasks = [...document.querySelectorAll("[data-task]")];
 for (const task of tasks)
   task.addEventListener("change", () => {
     const count = tasks.filter((el) => el.checked).length;
-    document.querySelector("#task-count").textContent = `${count} of ${tasks.length}`;
+    document.querySelector("#task-count").textContent = t("example.taskCount", {
+      done: count,
+      total: tasks.length,
+    });
     const meter = document.querySelector("progress");
     if (globalThis.UniformInteractions) globalThis.UniformInteractions.setProgress(meter, count);
     else meter.value = count;
     document.querySelector("#task-status").textContent =
       count === tasks.length
-        ? "All sample tasks complete."
-        : `${count} of ${tasks.length} sample tasks complete.`;
+        ? t("example.tasksAll")
+        : t("example.tasksSome", { done: count, total: tasks.length });
   });
 
 if (globalThis.UniformInteractions) globalThis.UniformInteractions.mount(document);
@@ -106,7 +133,7 @@ document.addEventListener("uniform:dialog-close", (event) => {
   const result = document.querySelector("#dialog-result");
   if (result)
     result.textContent =
-      event.detail.value === "confirmed" ? "Example confirmed. No record was deleted." : "Sample kept.";
+      event.detail.value === "confirmed" ? t("example.dialogConfirmed") : t("example.dialogKept");
 });
 
 if (globalThis.UniformContextMenu) globalThis.UniformContextMenu.mount(document);
