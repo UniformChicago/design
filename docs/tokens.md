@@ -28,7 +28,11 @@ One scale style per category:
 | Category         | Scale style       | Steps                                                                              |
 | ---------------- | ----------------- | ---------------------------------------------------------------------------------- |
 | `space`          | numbered, 1 small | `--u-space-1` (4px) to `--u-space-7` (48px)                                        |
-| `radius`         | size names        | `sm`, `md`, `lg`                                                                   |
+| `radius`         | size names        | `xs`, `sm`, `md`, `lg`, `full`                                                     |
+| `motion`         | speed and usage   | `duration-{instant,fast,base,slow,loop}`, `easing-{standard,enter,exit,loop}`      |
+| `elevation`      | numbered, 1 low   | `--u-elevation-1` to `-3`                                                          |
+| `z`              | usage names       | `behind`, `base`, `raised`, `float`, `sticky`, `overlay`, `modal`                  |
+| `target`         | usage names       | `coarse` (44px), `fine` (24px)                                                     |
 | `font-size`      | usage names       | `label`, `small`, `body`, `lede`, `heading`, `section`, `display-1` to `display-4` |
 | `letter-spacing` | names             | `tight`, `normal`, `wide`                                                          |
 | `line-height`    | names             | `none`, `tight`, `snug`, `normal`, `relaxed`                                       |
@@ -80,6 +84,47 @@ The marker is decorative; the words next to it carry the meaning:
 
 The glyph is CSS generated content (no SVG, no `data:` URI), so it works under a strict CSP and stays
 visible in forced colors, where the fill drops out.
+
+## Motion
+
+Durations: `instant` 0ms, `fast` 100ms (press feedback), `base` 200ms (color fades, exits), `slow` 300ms
+(sheets, whole-surface fades, progress), `loop` 2000ms (one cycle of an ambient loading animation).
+Easings: `standard` (fades and color), `enter` (decelerate), `exit` (accelerate), `loop` (reversing loops).
+Transitions touch only `transform` and `opacity`; `color` and `background-color` stay at `base` or faster,
+and a unit test checks that against the token values. Stylesheets never write a literal duration or easing.
+
+Under `prefers-reduced-motion: reduce` the build zeroes every duration except `instant`, so anything written
+with the tokens stops moving, and `.u-root` descendants that set their own durations are forced to `instant`.
+Reduced motion is instant rather than a cross-fade.
+
+## State layers
+
+Hover and pressed fills are `--u-state-hover-layer` and `--u-state-pressed-layer`; selected items use the
+pressed layer. Hover rules sit under `(any-hover: hover)`; `:active` works on touch. The focus ring is
+`--u-state-focus-width` at `--u-state-focus-offset`, or at `--u-state-focus-inset` (the negative of the
+width) when it is drawn inside a control that clips. `--u-state-pressed-scale` (controls) and
+`--u-state-pressed-scale-surface` (cards) scale a pressed element. Transparent controls animate
+`background-color`; opaque controls over photos or maps draw the layer as a `background-image` gradient over
+their surface, which changes instantly. The filled primary button inverts to surface on on-surface instead,
+because a layer of primary over primary would not show.
+
+## Shape and elevation
+
+The radius scale is concentric: an inner radius equals the outer radius minus the inset between them. `lg`
+(10) holds `md` (6) at a 4px inset; `md` holds `sm` (4) at 2px; `sm` holds `xs` (2) at 2px. `full` is for
+pills and circles. Elevation is a shadow scale (black at the stated opacity); rings and inset indicators
+are borders, not elevation. `--u-z-*` replaces every numeric stacking value.
+
+## Target size and density
+
+A touch target is at least `--u-target-coarse` (44px) under `(any-pointer: coarse)`, at every density; on a
+fine pointer it is at least `--u-target-fine` (24px), or has 24px of clear space around it. A sheet handle is a bar
+drawn on the sheet, which is itself the drag surface, and range inputs take a 44px hit area around the 24px thumb.
+`tests/target-size.spec.mjs` measures this with `elementFromPoint` across the catalog examples.
+
+`data-u-density="compact"` on any container tightens the components inside it (`comfortable` is the
+default). Components read `--u-density-control`, `-control-pad`, `-row`, `-cell`, `-pad` and `-gap`; on a
+coarse pointer a compact container keeps control and row heights at the touch size.
 
 ## Axes
 
