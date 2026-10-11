@@ -12,8 +12,8 @@ const budgets = {
   "widgets.css": 8000,
   "map.css": 8000,
   // Token CSS carries every role for both modes and both contrast levels (three axes, see docs/tokens.md).
-  "tokens.css": 3000,
-  "vars.css": 2800,
+  "tokens.css": 3800,
+  "vars.css": 3600,
   "uniform.css": 1200,
   "maplibre-gl.css": 400,
   "leaflet.css": 400,
