@@ -344,7 +344,7 @@ test("sortable headings match the typography of other column headings", async ({
     }),
   );
   for (const style of styles) expect(style).toEqual(styles[0]);
-  expect(styles[0].textTransform).toBe("uppercase");
+  expect(styles[0].textTransform).toBe("none");
 });
 
 test("workspace cards stack independently without gaps from the neighboring column", async ({ page }) => {

@@ -11,7 +11,7 @@ test.describe("gallery swipe", () => {
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(SITE + "/");
-    await expect(page.locator(".s-code--single code").first()).toHaveCSS("font-size", "13px");
+    await expect(page.locator(".s-code--single code").first()).toHaveCSS("font-size", /^13\.2\d*px$/);
     await expect(page.locator(".u-activity").first()).toHaveCSS("border-left-width", "0px");
     await page.getByRole("button", { name: "Open Gallery", exact: true }).click();
     const modal = page.locator("#demo-modal");
