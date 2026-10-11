@@ -139,7 +139,9 @@ subtree can change any axis. Companions are internal: they are listed under `int
    including the hover and pressed layers over it, the solver binary-searches OKLCH lightness toward black
    and toward white and keeps the passing lightness closest to the preferred one. Every pair is checked
    after rounding to the 8-bit color the browser renders, so every listed pair meets WCAG 2 contrast by
-   construction. APCA Lc is printed by `npm run check:tokens` as advisory output only.
+   construction. A role that text is drawn on also has to leave room for that text: a background that
+   neither black nor white text could bring to the dependent policy (7:1 at more contrast) is moved until
+   one could, so a pale or mid-tone key color can never leave a pair unsolvable. APCA Lc is printed by `npm run check:tokens` as advisory output only.
 3. **Data visualization.** Up to five categorical colors plus a neutral `chart-other`, searched over a
    set of hue and lightness candidates that already meet 4.5:1 on every surface (so more contrast never
    moves them), at least 40° apart in hue and at least 0.05 ΔE OK from every status and focus color. The
@@ -154,7 +156,8 @@ subtree can change any axis. Companions are internal: they are listed under `int
    white, with a 6% white sheen on top. Glass carries `on-surface` only; frosted also carries
    `on-surface-muted`; accent-colored text never sits on glass. The results are read-only tokens:
    `--u-glass-tint`, `--u-glass-tint-sheen`, `--u-glass-tint-alpha-glass` and
-   `--u-glass-tint-alpha-frosted`.
+   `--u-glass-tint-alpha-frosted`. The `u-glass` utility reads them (blur and saturation are the public
+   `--u-glass-blur` and `--u-glass-saturation`); see [theming.md](theming.md#glass).
 
 ## Files
 
@@ -241,6 +244,9 @@ The Roboto face is computed from Roboto's metrics but not exercised on an Androi
   every browser, plus axe for both brands in both modes.
 
 ## Adding a brand
+
+[theming.md](theming.md) documents the brand file format, the optional `radius` and `display` fields and
+how an adopter generates and loads its own brand (`node scripts/brand.mjs`). In short:
 
 1. Add `tokens/brands/<name>.json` with `keys`, `palettes` (neutral names mapped to keys) and a `light`
    and `dark` preference for every brand-owned role. References: `{key.<name>}`, `{palette.<name>.<tone>}`

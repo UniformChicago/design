@@ -9,7 +9,7 @@
 //      normal vision and three simulated color-vision deficiencies, kept away from the status roles.
 //   4. Glass: the smallest tint opacity that keeps each allowed text role readable over any backdrop.
 import { readFileSync, readdirSync } from "node:fs";
-import { join } from "node:path";
+import { join, dirname } from "node:path";
 import {
   parseHex,
   toHex,
@@ -32,29 +32,46 @@ const WHITE = [1, 1, 1];
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const strip = (object) => Object.fromEntries(Object.entries(object).filter(([k]) => !k.startsWith("$")));
 
-export function loadSources(root) {
+const BRAND_NAME = /^[a-z][a-z0-9-]*$/;
+
+// One brand file. Keys may live in another file: { "$ref": "../file.json#/pointer" }, entries "#hex" or
+// { "value" }, resolved relative to the brand file.
+function readBrand(path, label) {
+  const brand = readJson(path);
+  if (typeof brand.keys?.$ref === "string") {
+    const [target, pointer = ""] = brand.keys.$ref.split("#");
+    let node = readJson(join(dirname(path), target));
+    for (const part of pointer.split("/").filter(Boolean)) node = node?.[part];
+    if (!node || typeof node !== "object")
+      throw new Error(`${label}: keys $ref ${brand.keys.$ref} does not resolve`);
+    brand.keys = Object.fromEntries(
+      Object.entries(strip(node)).map(([k, v]) => [
+        k,
+        v && typeof v === "object" && !Array.isArray(v) ? v.value : v,
+      ]),
+    );
+  }
+  return brand;
+}
+
+// Loads the registry, system inputs, base tokens and every brand in tokens/brands/. `extraBrands` lists
+// further brand files (an adopter's own, or a test brand) that are solved with the shipped ones but are
+// not part of the shipped brand axis.
+export function loadSources(root, { extraBrands = [] } = {}) {
   const dir = join(root, "tokens");
   const brands = {};
   for (const file of readdirSync(join(dir, "brands"))
     .filter((f) => f.endsWith(".json"))
     .sort()) {
-    const brand = readJson(join(dir, "brands", file));
+    const brand = readBrand(join(dir, "brands", file), `tokens/brands/${file}`);
     if (`${brand.name}.json` !== file)
       throw new Error(`tokens/brands/${file}: name must match the file name`);
-    // Keys may live in another file: { "$ref": "../file.json#/pointer" }, entries "#hex" or { "value" }.
-    if (typeof brand.keys?.$ref === "string") {
-      const [target, pointer = ""] = brand.keys.$ref.split("#");
-      let node = readJson(join(dir, "brands", target));
-      for (const part of pointer.split("/").filter(Boolean)) node = node?.[part];
-      if (!node || typeof node !== "object")
-        throw new Error(`tokens/brands/${file}: keys $ref ${brand.keys.$ref} does not resolve`);
-      brand.keys = Object.fromEntries(
-        Object.entries(strip(node)).map(([k, v]) => [
-          k,
-          v && typeof v === "object" && !Array.isArray(v) ? v.value : v,
-        ]),
-      );
-    }
+    brands[brand.name] = brand;
+  }
+  const shipped = Object.keys(brands);
+  for (const path of extraBrands) {
+    const brand = readBrand(path, path);
+    if (brand.name in brands) throw new Error(`${path}: a brand named ${brand.name} already exists`);
     brands[brand.name] = brand;
   }
   const system = readJson(join(dir, "system.json"));
@@ -64,6 +81,7 @@ export function loadSources(root) {
     // Font sizes, tracking and line heights come from the type block of system.json (build/type.mjs).
     base: { ...readJson(join(dir, "base.tokens.json")), ...typeBase(system) },
     brands,
+    shipped,
   };
 }
 
@@ -86,9 +104,33 @@ export const colorRoles = (registry) =>
     .filter(([path, role]) => role.type === "color" && path.startsWith("color."))
     .map(([path]) => path.slice("color.".length));
 
+const BRAND_FIELDS = ["$description", "name", "keys", "palettes", "roles", "radius", "display"];
+const RADIUS_STEPS = ["sm", "md", "lg"];
+const FONT_NAME = /^[A-Za-z][A-Za-z0-9 -]{0,63}$/;
+
 // A brand may set only brand-owned color roles, and must set every one of them for both modes.
 export function validateBrand(brand, registry) {
   const where = `tokens/brands/${brand.name}.json`;
+  if (!BRAND_NAME.test(brand.name || ""))
+    throw new Error(`${where}: name is lowercase letters, digits and hyphens`);
+  for (const key of Object.keys(brand))
+    if (!BRAND_FIELDS.includes(key)) throw new Error(`${where}: unknown field ${key}`);
+  if (brand.radius !== undefined) {
+    const radius = brand.radius;
+    if (!radius || typeof radius !== "object" || Array.isArray(radius))
+      throw new Error(`${where}: radius is an object of sm, md and lg in pixels`);
+    for (const [step, px] of Object.entries(radius)) {
+      if (!RADIUS_STEPS.includes(step))
+        throw new Error(`${where}: radius.${step} is not one of ${RADIUS_STEPS.join(", ")}`);
+      if (typeof px !== "number" || !Number.isFinite(px) || px < 0 || px > 32)
+        throw new Error(`${where}: radius.${step} is a number of pixels from 0 to 32`);
+    }
+  }
+  if (brand.display !== undefined) {
+    const list = brand.display;
+    if (!Array.isArray(list) || !list.length || list.some((f) => typeof f !== "string" || !FONT_NAME.test(f)))
+      throw new Error(`${where}: display is a list of font family names (letters, digits, spaces, hyphens)`);
+  }
   const roles = strip(brand.roles || {});
   for (const name of Object.keys(roles)) {
     const role = registry.roles[`color.${name}`];
@@ -143,27 +185,31 @@ const worst = (rgb, alpha, backgrounds) =>
 // Binary search on OKLCH lightness. Returns the preferred color when it already passes; otherwise the
 // passing lightness closest to the preferred one (searching toward black and toward white), the number of
 // halvings it took, and the final search interval width.
-export function solveTone({ lch, rgb, alpha = 1 }, backgrounds, ratio) {
+export function solveTone({ lch, rgb, alpha = 1 }, backgrounds, ratio, reach = 0) {
   const [L0, C, h] = lch;
   const start = rgb || render(L0, C, h);
-  if (!ratio || !backgrounds.length || worst(start, alpha, backgrounds) >= ratio)
-    return { rgb: start, alpha, L: L0, adjusted: false, iterations: 0, width: 0 };
+  // `reach`: the ratio that text drawn on this color must still be able to meet. Black or white text is
+  // the best any hue can offer, so a mid-tone background that neither can reach is refused up front.
+  const ok = (candidate) =>
+    (!ratio || !backgrounds.length || worst(candidate, alpha, backgrounds) >= ratio) &&
+    (!reach || Math.max(contrast(candidate, [0, 0, 0]), contrast(candidate, WHITE)) >= reach);
+  if (ok(start)) return { rgb: start, alpha, L: L0, adjusted: false, iterations: 0, width: 0 };
   const candidates = [];
   for (const end of [0, 1]) {
-    if (worst(render(end, C, h), alpha, backgrounds) < ratio) continue;
+    if (!ok(render(end, C, h))) continue;
     let fail = L0;
     let pass = end;
     let iterations = 0;
     while (Math.abs(pass - fail) > 1e-5 && iterations < 60) {
       const mid = (fail + pass) / 2;
-      if (worst(render(mid, C, h), alpha, backgrounds) >= ratio) pass = mid;
+      if (ok(render(mid, C, h))) pass = mid;
       else fail = mid;
       iterations++;
     }
     candidates.push({ L: pass, iterations, width: Math.abs(pass - fail) });
   }
   if (!candidates.length) {
-    if (alpha < 1) return { ...solveTone({ lch, alpha: 1 }, backgrounds, ratio), alphaRaised: true };
+    if (alpha < 1) return { ...solveTone({ lch, alpha: 1 }, backgrounds, ratio, reach), alphaRaised: true };
     return null;
   }
   const best = candidates.sort((a, b) => Math.abs(a.L - L0) - Math.abs(b.L - L0))[0];
@@ -227,6 +273,12 @@ function solveCombination(sources, brandName, mode, level, palettesFor) {
     // An input may name a different preference for more contrast: { "light", "dark", "more": { … } }.
     inputs[name] = (level === "more" && source.more?.[mode]) || source[mode];
   }
+  // Text roles drawn on a role, with the ratio each needs: the role must leave room for them.
+  const dependents = {};
+  for (const [path, role] of Object.entries(registry.roles))
+    if (role.contrast?.kind && path.startsWith("color."))
+      for (const on of role.contrast.on || [])
+        (dependents[on.slice("color.".length)] ??= []).push(role.contrast.kind);
   // Order: a role after every role it references or is drawn on.
   const order = [];
   const visit = (name, trail = []) => {
@@ -254,7 +306,8 @@ function solveCombination(sources, brandName, mode, level, palettesFor) {
     if (Object.values(strip(system.glass.materials)).some((list) => list.includes(`color.${name}`)))
       backgrounds = [...backgrounds, quantize(composite(WHITE, sheen, ctx.solved.surface.rgb))];
     const ratio = role.contrast ? policy[role.contrast.kind] : 0;
-    const result = solveTone(pref, backgrounds, ratio);
+    const reach = Math.max(0, ...(dependents[name] || []).map((d) => policy[d]));
+    const result = solveTone(pref, backgrounds, ratio, reach);
     if (!result) throw new Error(`${where}: no lightness reaches ${ratio}:1 against its backgrounds`);
     const value = { ...result, lch: [result.L, pref.lch[1], pref.lch[2]], source: pref.source };
     if (!result.adjusted) value.lch = pref.lch;
@@ -419,8 +472,9 @@ export function resolveTheme(sources) {
   const { registry, system } = sources;
   for (const brand of Object.values(sources.brands)) validateBrand(brand, registry);
   const brandNames = Object.keys(sources.brands);
-  if (JSON.stringify(brandNames) !== JSON.stringify(registry.axes.brand.values))
-    throw new Error(`Brands in tokens/brands (${brandNames}) must match the registry's brand axis`);
+  const shipped = sources.shipped || brandNames;
+  if (JSON.stringify(shipped) !== JSON.stringify(registry.axes.brand.values))
+    throw new Error(`Brands in tokens/brands (${shipped}) must match the registry's brand axis`);
   const pal = Object.fromEntries(brandNames.map((b) => [b, palettes(sources, b)]));
   const combos = {};
   const solverReport = [];

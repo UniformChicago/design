@@ -91,6 +91,18 @@ export function tokenValue(sources, model, path, brand, mode, level) {
   throw new Error(`${path}: no CSS form for type ${type}`);
 }
 
+// Optional brand fields beyond color: a corner radius per step and a display face. They apply only
+// under the brand's own attribute, so they are emitted with the brand stage and are not part of the
+// role registry or the DTCG files.
+const EXTRAS = new WeakMap(); // table → { brand: declarations }
+export function brandExtras(sources, brand) {
+  const { radius, display } = sources.brands[brand];
+  return [
+    ...Object.entries(radius || {}).map(([step, px]) => `--u-radius-${step}: ${px}px;`),
+    ...(display ? [`--u-font-display: ${fontList([...display, "var(--u-font-sans)"])};`] : []),
+  ];
+}
+
 // Values of every token across the matrix, plus which axes each one actually varies on.
 export function tokenTable(sources, model) {
   const { registry } = sources;
@@ -119,6 +131,7 @@ export function tokenTable(sources, model) {
     const constant = !varies.brand && !varies.mode && !varies.contrast;
     table[path] = { role, values, varies, derived, constant, first };
   }
+  EXTRAS.set(table, Object.fromEntries(model.brands.map((b) => [b, brandExtras(sources, b)])));
   return table;
 }
 
@@ -137,7 +150,7 @@ export function brandDeclarations(table, brand) {
       if (varies.contrast) out.push(`${prefix(m, true)}${bare(role.css)}: ${values[brand][m].more.css};`);
     }
   }
-  return out;
+  return [...out, ...(EXTRAS.get(table)?.[brand] || [])];
 }
 
 // Internal companion names, so the catalog can keep them out of the public list.
