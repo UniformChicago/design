@@ -19,8 +19,9 @@ import {
   loadSources,
   resolveTheme,
   solveTone,
+  contrastPairs,
   solveGlass,
-  glassBackdrop,
+  glassBackdrops,
   validateBrand,
   minPairwise,
   cvdDistance,
@@ -98,28 +99,50 @@ test("solver: binary search converges to the smallest lightness change that pass
   assert.equal(solveTone({ lch: [0.5, 0, 0] }, [[0.5, 0.5, 0.5]], 22), null);
 });
 
+test("solver: a color drawn on both white and black finds the band between them", () => {
+  const [white, black] = [
+    [1, 1, 1],
+    [0, 0, 0],
+  ];
+  // Neither end passes 3:1 on both, so the answer is a mid tone, at the band's edge nearest the preference.
+  const result = solveTone({ lch: [0.3, 0.15, 285] }, [white], 3, 0, [{ backgrounds: [black], ratio: 3 }]);
+  assert.ok(result?.adjusted, JSON.stringify(result));
+  assert.ok(contrast(result.rgb, white) >= 3 && contrast(result.rgb, black) >= 3);
+  assert.ok(result.width <= 1e-5 && result.iterations < 60, JSON.stringify(result));
+  const darker = quantize(gamutMap([result.L - 0.004, 0.15, 285]));
+  assert.ok(contrast(darker, black) < 3, "one step darker fails: the edge, not just any passing tone");
+});
+
+test("focus: the ring holds 3:1 on the inverse surface as well as the surfaces, at both contrast levels", () => {
+  const focus = contrastPairs(registry).filter((p) => p.path === "color.focus");
+  assert.ok(focus.some((p) => p.on === "color.inverse-surface" && p.kind === "indicator"));
+  for (const combo of combos) {
+    const s = solved(combo);
+    const label = `${combo.brand}/${combo.mode}/${combo.level}`;
+    for (const on of ["surface", "surface-raised"])
+      assert.ok(contrast(s.focus.rgb, s[on].rgb) >= system.contrast[combo.level].ui, `${label} on ${on}`);
+    assert.ok(contrast(s.focus.rgb, s["inverse-surface"].rgb) >= 3, `${label} on inverse-surface`);
+  }
+});
+
 test("solver: every registered role pair meets its policy in every brand × mode × contrast", () => {
   let pairs = 0;
   for (const combo of combos) {
     const s = solved(combo);
     const policy = system.contrast[combo.level];
     const opacities = ["hover-opacity", "pressed-opacity"].map((k) => system.states[k][combo.mode]);
-    for (const [path, role] of Object.entries(registry.roles)) {
-      if (!role.contrast) continue;
+    for (const { path, on, kind, states } of contrastPairs(registry)) {
       const fg = s[path.slice(6)];
-      for (const on of role.contrast.on) {
-        const base = s[on.slice(6)].rgb;
-        const bgs = [base];
-        if (role.contrast.states)
-          for (const o of opacities) bgs.push(quantize(composite(s.primary.rgb, o, base)));
-        for (const bg of bgs) {
-          pairs++;
-          const ratio = contrast(over(fg, bg), bg);
-          assert.ok(
-            ratio >= policy[role.contrast.kind],
-            `${combo.brand}/${combo.mode}/${combo.level} ${path} on ${on}: ${ratio.toFixed(2)}`,
-          );
-        }
+      const base = s[on.slice(6)].rgb;
+      const bgs = [base];
+      if (states) for (const o of opacities) bgs.push(quantize(composite(s.primary.rgb, o, base)));
+      for (const bg of bgs) {
+        pairs++;
+        const ratio = contrast(over(fg, bg), bg);
+        assert.ok(
+          ratio >= policy[kind],
+          `${combo.brand}/${combo.mode}/${combo.level} ${path} on ${on}: ${ratio.toFixed(2)}`,
+        );
       }
     }
   }
@@ -235,7 +258,9 @@ test("glass: the solved tint is the smallest opacity that keeps every allowed ro
       const texts = roles.map((r) => s[r.slice(6)].rgb);
       const worst = (a) =>
         Math.min(
-          ...grays.flatMap((g) => texts.map((t) => contrast(t, glassBackdrop(s.surface.rgb, a, g, sheen)))),
+          ...grays.flatMap((g) =>
+            glassBackdrops(s.surface.rgb, a, g, sheen).flatMap((bg) => texts.map((t) => contrast(t, bg))),
+          ),
         );
       const label = `${combo.brand}/${combo.mode}/${combo.level} ${material}`;
       assert.ok(worst(alpha) >= need, `${label} at ${alpha}`);

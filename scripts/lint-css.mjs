@@ -14,6 +14,9 @@
 //                  are symmetric. A documented exception sits under a comment `lint-allow physical: <reason>` placed
 //                  directly above the declaration.
 //   Hover          :hover styles sit behind a hover media query, so touch screens never keep a sticky hover.
+//   Mixes          A role color (--u-color-*) inside color-mix() is mixed only at a token opacity
+//                  (calc(var(--u-…) * 100%)), never at a literal percentage: an opacity outside the tokens
+//                  is a color the contrast matrix never sees. Translucent roles belong in the registry.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -37,7 +40,12 @@ for (const key of status.keys())
 
 // Known findings that a later stage removes. An entry that no longer matches is itself an error, so the
 // list can only shrink.
-const KNOWN = [];
+const KNOWN = [
+  // viewer.css: the photo viewer's toolbar tint, caption shadow and sheet scrim move to tokens with it.
+  { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-surface) 95%" },
+  { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-scrim) 80%" },
+  { file: "components/src/viewer.css", rule: "color-mix", match: "var(--u-color-scrim) 55%" },
+];
 
 // Features that fail safe: a browser without them ignores the declaration and renders its default, so no
 // @supports fallback is needed. Anything that changes layout or meaning never belongs here.
@@ -215,6 +223,41 @@ export function physicalProblems(file, source) {
   return found;
 }
 
+// color-mix() arguments that mix a role color at a literal percentage. A percentage inside a calc() that
+// reads a kit token is a token opacity and passes.
+export function literalMixes(value) {
+  const found = [];
+  for (const m of value.matchAll(/color-mix\(/g)) {
+    let depth = 0;
+    let end = m.index + "color-mix".length;
+    for (; end < value.length; end++) {
+      if (value[end] === "(") depth++;
+      else if (value[end] === ")" && --depth === 0) break;
+    }
+    const inner = value.slice(m.index + "color-mix(".length, end);
+    const args = [];
+    let level = 0;
+    let start = 0;
+    for (let i = 0; i < inner.length; i++) {
+      if (inner[i] === "(") level++;
+      else if (inner[i] === ")") level--;
+      else if (inner[i] === "," && level === 0) {
+        args.push(inner.slice(start, i));
+        start = i + 1;
+      }
+    }
+    args.push(inner.slice(start));
+    for (const arg of args) {
+      if (!/var\(\s*--u-color-/.test(arg)) continue;
+      const tokenOpacity = arg.replace(/calc\((?:[^()]|\([^()]*\))*\)/g, (c) =>
+        /var\(\s*--u-/.test(c) ? "" : c,
+      );
+      if (/(?<![\w-])\d*\.?\d+%/.test(tokenOpacity)) found.push(arg.trim().replace(/\s+/g, " "));
+    }
+  }
+  return found;
+}
+
 // Every rule for one kit stylesheet; returns the problems found.
 export function lintStylesheet(file, source) {
   const outer = problems;
@@ -267,6 +310,13 @@ export function lintStylesheet(file, source) {
       splitSelectors(rule.selector).some((selector) => /:hover\b/.test(selector))
     )
       report(file, "hover", `${rule.selector} styles :hover outside a hover media query`);
+    for (const [property, value] of own)
+      for (const mix of literalMixes(value))
+        report(
+          file,
+          "color-mix",
+          `${property}: ${mix}; mix a role color at a token opacity, not a literal one`,
+        );
     for (const [property, value] of own) {
       if (property.startsWith("--") || property.startsWith("-")) continue;
       if (enhanced) continue;
@@ -306,7 +356,7 @@ function main() {
     process.exit(1);
   }
   console.log(
-    "Stylesheets meet the browser floor, the animation rules, the focus rule, the hover rule and the logical-sides rule" +
+    "Stylesheets meet the browser floor, the animation rules, the focus rule, the hover rule, the mix rule and the logical-sides rule" +
       (KNOWN.length ? ` (${KNOWN.length} known finding(s) scheduled).` : "."),
   );
 }

@@ -2,9 +2,9 @@
   "$description": "System-owned inputs to the color engine: the tone scale, the contrast policy, the meaning roles (focus and status), the data-visualization palette and the glass material. A brand theme cannot change anything in this file.",
   "tones": [10, 15, 20, 30, 40, 50, 60, 70, 80, 90, 95, 98, 100],
   "contrast": {
-    "$description": "Minimum WCAG 2 contrast ratio per role kind and contrast level. Decorative hairlines need none at standard contrast and become 3:1 boundaries at more contrast.",
-    "standard": { "text": 4.5, "ui": 3, "decorative": 0 },
-    "more": { "text": 7, "ui": 4.5, "decorative": 3 }
+    "$description": "Minimum WCAG 2 contrast ratio per role kind and contrast level. Decorative hairlines need none at standard contrast and become 3:1 boundaries at more contrast. An indicator (the focus ring) holds 3:1, the WCAG 2.2 non-text minimum, on every further background it can be drawn next to, at both levels.",
+    "standard": { "text": 4.5, "ui": 3, "decorative": 0, "indicator": 3 },
+    "more": { "text": 7, "ui": 4.5, "decorative": 3, "indicator": 3 }
   },
   "palettes": {
     "$description": "Key colors of the system palettes, as OKLCH [lightness 0-1, chroma, hue in degrees].",
@@ -20,7 +20,8 @@
     "success": { "light": "{palette.success.50}", "dark": "{palette.success.70}" },
     "warning": { "light": "{palette.warning.50}", "dark": "{palette.warning.80}" },
     "danger": { "light": "{palette.danger.50}", "dark": "{palette.danger.70}" },
-    "info": { "light": "{palette.info.50}", "dark": "{palette.info.70}" }
+    "info": { "light": "{palette.info.50}", "dark": "{palette.info.70}" },
+    "track": { "light": "{color.border-strong}", "dark": "{color.border-strong}" }
   },
   "states": {
     "$description": "State-layer opacities per mode. Hover and pressed fills are primary at these opacities over whatever surface the control sits on.",

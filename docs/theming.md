@@ -10,7 +10,7 @@ see [tokens.md](tokens.md).
 | -------- | -------------------------- | ------------------------------------------------- |
 | brand    | `neutral`                  | `data-u-brand="uniform"` plus `uniform.css`       |
 | mode     | the device's color scheme  | `data-u-theme="light"` or `"dark"` on any element |
-| contrast | the device's contrast need | `data-u-contrast="more"` on any element           |
+| contrast | the device's contrast need | `data-u-contrast="more"` or `"standard"`          |
 
 Public pages set nothing and follow the device. An application that is dark-first opts in with one
 attribute on the root element, and offers a switch that changes it:
@@ -18,6 +18,11 @@ attribute on the root element, and offers a switch that changes it:
 ```html
 <html lang="en" data-u-theme="dark"></html>
 ```
+
+Every axis can change on any element, for that element and everything inside it, and the nearest setting
+wins: a light region inside a dark page is light, and a dark panel inside that region is dark again.
+`data-u-contrast="standard"` restores the standard roles inside a more-contrast subtree, but a device that
+asks for more contrast keeps it everywhere.
 
 ## Brands are files
 
@@ -77,7 +82,8 @@ You need a copy of this repository (the generator is not part of the published p
    node scripts/brand.mjs my-brand.json --out my-brand.css
    ```
 
-3. Load it after the kit's stylesheet and name the brand on any element:
+3. Load it after the kit's stylesheet and name the brand on any element (a brand stylesheet matches the
+   kit version that generated it; generate it again when you upgrade the kit):
 
    ```html
    <html lang="en" data-u-brand="harbor">
@@ -88,8 +94,9 @@ You need a copy of this repository (the generator is not part of the published p
    </html>
    ```
 
-The brand applies to the element and everything inside it, and an element's own `data-u-brand` wins over
-an ancestor's. Mode and contrast keep working: the stylesheet carries every combination.
+The brand applies to the element and everything inside it. The nearest `data-u-brand` wins, in either
+nesting order and whatever order the brand stylesheets load in, and an element's own value wins over an
+ancestor's. Mode and contrast keep working: the stylesheet carries every combination.
 
 To ship a brand with the kit itself, put the file in `tokens/brands/`, add the name to `axes.brand.values`
 in `tokens/registry.json` and to `data-u-brand` in `catalog/meta.json`, and run `npm run build`; the build
@@ -138,6 +145,12 @@ policy over every gray backdrop from black to white, with the sheen layer on top
 shadow, the sheen is a background layer, and the radius is `--u-radius-lg`. Do not nest glass, and do not
 put it on lists, tables, forms or map pins; accent-colored text never sits on it (the design lint reports
 these).
+
+The shell header (`u-shell-header`) is the frosted material with a bottom border: it reads the same solved
+tint, sheen and blur, carries text and muted text, and falls back to the opaque surface in the same cases.
+
+The solved opacity allows for a browser rounding the composite one 8-bit step to either side, so the
+policy holds on the rendered pixels, not only on paper.
 
 Glass is solid when `backdrop-filter` is not supported, in forced colors (with an outline for the rim), when
 the device asks for reduced transparency, and in print.

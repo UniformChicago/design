@@ -5,6 +5,33 @@ import { lintStylesheet, physicalProblems } from "../../scripts/lint-css.mjs";
 const rules = (source) =>
   lintStylesheet("components/src/x.css", source).map((p) => p.match(/\[([a-z-]+)\]/)[1]);
 
+test("role colors are mixed only at token opacities", () => {
+  const bad = [
+    ".a { background: color-mix(in srgb, var(--u-color-scrim) 75%, transparent); }",
+    ".a { color: color-mix(in srgb, 20% var(--u-color-on-surface), transparent); }",
+    ".a { --x: color-mix(in oklab, var(--u-color-link) 18.5%, transparent); }",
+    ".a { background: color-mix(in srgb, var(--u-color-surface) calc(86%), transparent); }",
+    ".a { background: linear-gradient(color-mix(in srgb, var(--u-color-on-surface) 20%, transparent), red); }",
+  ];
+  for (const css of bad)
+    assert.deepEqual(
+      rules(css).filter((r) => r === "color-mix"),
+      ["color-mix"],
+      css,
+    );
+  const good = [
+    ".a { background: color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent); }",
+    ".a { background: color-mix(in srgb, var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%), transparent); }",
+    ".a { background: var(--u-color-track); }",
+  ];
+  for (const css of good)
+    assert.deepEqual(
+      rules(css).filter((r) => r === "color-mix"),
+      [],
+      css,
+    );
+});
+
 test("physical sides are rejected, one finding per declaration", () => {
   const bad = [
     ".a { left: 0; }",

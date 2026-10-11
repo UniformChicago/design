@@ -221,7 +221,11 @@
     content: "";
     display: block;
     height: 240px;
-    background: color-mix(in srgb, var(--u-color-scrim) 55%, transparent);
+    background: color-mix(
+      in srgb,
+      var(--u-color-scrim) calc(var(--u-scrim-opacity-sheet) * 100%),
+      transparent
+    );
     scroll-snap-align: start;
   }
   .u-map__sheet {

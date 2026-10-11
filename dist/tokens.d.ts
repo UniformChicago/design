@@ -55,6 +55,14 @@ export declare const tokens: {
     "size": "0.19em",
     "gap": "0.05em"
   },
+  "scrim": {
+    "opacity-modal": 0.75,
+    "opacity-sheet": 0.55
+  },
+  "halo": {
+    "width": "5px",
+    "opacity": 0.18
+  },
   "glass": {
     "tint-sheen": 0.06
   },
@@ -101,7 +109,8 @@ export declare const tokens: {
     "inverse-surface": "#151618",
     "on-inverse-surface": "#eceff2",
     "scrim": "#030304",
-    "focus": "#5e45cd",
+    "track": "#7e8083",
+    "focus": "#634bd4",
     "success": "#077133",
     "warning": "#8a5600",
     "danger": "#b71824",
@@ -131,7 +140,8 @@ export declare const tokens: {
             "inverse-surface": "#151618",
             "on-inverse-surface": "#eceff2",
             "scrim": "#030304",
-            "focus": "#5e45cd",
+            "track": "#7e8083",
+            "focus": "#634bd4",
             "success": "#077133",
             "warning": "#8a5600",
             "danger": "#b71824",
@@ -171,7 +181,8 @@ export declare const tokens: {
             "inverse-surface": "#151618",
             "on-inverse-surface": "#eceff2",
             "scrim": "#030304",
-            "focus": "#5e45cd",
+            "track": "#717376",
+            "focus": "#634bd4",
             "success": "#005122",
             "warning": "#643d00",
             "danger": "#910014",
@@ -213,7 +224,8 @@ export declare const tokens: {
             "inverse-surface": "#eceff2",
             "on-inverse-surface": "#151618",
             "scrim": "#030304",
-            "focus": "#968cff",
+            "track": "#616366",
+            "focus": "#8676ff",
             "success": "#5cb572",
             "warning": "#f7ac4d",
             "danger": "#ff716a",
@@ -234,7 +246,7 @@ export declare const tokens: {
           },
           "glass": {
             "tint": "#0a0b0d",
-            "tint-alpha-glass": 0.64,
+            "tint-alpha-glass": 0.65,
             "tint-alpha-frosted": 0.88
           }
         },
@@ -253,7 +265,8 @@ export declare const tokens: {
             "inverse-surface": "#eceff2",
             "on-inverse-surface": "#151618",
             "scrim": "#030304",
-            "focus": "#968cff",
+            "track": "#7d7f81",
+            "focus": "#8676ff",
             "success": "#7fd994",
             "warning": "#ffb75c",
             "danger": "#ffb2aa",
@@ -297,7 +310,8 @@ export declare const tokens: {
             "inverse-surface": "#14212b",
             "on-inverse-surface": "#f3f5f6",
             "scrim": "#0e171e",
-            "focus": "#5e45cd",
+            "track": "#72838e",
+            "focus": "#6953dc",
             "success": "#0e7436",
             "warning": "#8a5600",
             "danger": "#b71824",
@@ -318,7 +332,7 @@ export declare const tokens: {
           },
           "glass": {
             "tint": "#ffffff",
-            "tint-alpha-glass": 0.5,
+            "tint-alpha-glass": 0.51,
             "tint-alpha-frosted": 0.88
           }
         },
@@ -337,7 +351,8 @@ export declare const tokens: {
             "inverse-surface": "#14212b",
             "on-inverse-surface": "#f3f5f6",
             "scrim": "#0e171e",
-            "focus": "#5e45cd",
+            "track": "#62727e",
+            "focus": "#6953dc",
             "success": "#005423",
             "warning": "#673f00",
             "danger": "#950015",
@@ -359,7 +374,7 @@ export declare const tokens: {
           "glass": {
             "tint": "#ffffff",
             "tint-alpha-glass": 0.65,
-            "tint-alpha-frosted": 0.88
+            "tint-alpha-frosted": 0.89
           }
         }
       },
@@ -379,7 +394,8 @@ export declare const tokens: {
             "inverse-surface": "#f3f5f6",
             "on-inverse-surface": "#14212b",
             "scrim": "#0e171e",
-            "focus": "#968cff",
+            "track": "#5a6a74",
+            "focus": "#8a7bff",
             "success": "#5cb572",
             "warning": "#f7ac4d",
             "danger": "#ff716a",
@@ -400,7 +416,7 @@ export declare const tokens: {
           },
           "glass": {
             "tint": "#0e171e",
-            "tint-alpha-glass": 0.65,
+            "tint-alpha-glass": 0.66,
             "tint-alpha-frosted": 0.88
           }
         },
@@ -419,7 +435,8 @@ export declare const tokens: {
             "inverse-surface": "#f3f5f6",
             "on-inverse-surface": "#14212b",
             "scrim": "#0e171e",
-            "focus": "#968cff",
+            "track": "#768691",
+            "focus": "#8a7bff",
             "success": "#7ed893",
             "warning": "#ffb75c",
             "danger": "#ffb1a9",
@@ -441,7 +458,7 @@ export declare const tokens: {
           "glass": {
             "tint": "#0e171e",
             "tint-alpha-glass": 0.79,
-            "tint-alpha-frosted": 0.92
+            "tint-alpha-frosted": 0.93
           }
         }
       }

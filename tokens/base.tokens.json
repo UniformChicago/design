@@ -139,6 +139,29 @@
       "$value": 0.05
     }
   },
+  "scrim": {
+    "$type": "number",
+    "$description": "Opacity of the scrim color (color.scrim) behind an overlay. Components mix the scrim at these opacities and never at a literal percentage.",
+    "opacity-modal": {
+      "$value": 0.75,
+      "$description": "Behind a modal dialog: the page underneath is out of play"
+    },
+    "opacity-sheet": {
+      "$value": 0.55,
+      "$description": "Above an open sheet: the content underneath stays visible as context"
+    }
+  },
+  "halo": {
+    "$description": "A soft ring around a map cluster, drawn in the link color at the halo opacity outside the marker",
+    "width": {
+      "$type": "dimension",
+      "$value": { "value": 5, "unit": "px" }
+    },
+    "opacity": {
+      "$type": "number",
+      "$value": 0.18
+    }
+  },
   "glass": {
     "tint-sheen": {
       "$type": "number",

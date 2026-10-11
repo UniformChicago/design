@@ -273,6 +273,27 @@
       "owner": "brand",
       "description": "Base color of overlays and shadows, always mixed with transparency"
     },
+    "color.track": {
+      "css": "--u-color-track",
+      "category": "color",
+      "role": "track",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": [
+          "color.surface",
+          "color.surface-raised"
+        ]
+      },
+      "description": "The unfilled part of a slider or range track, a non-text boundary at 3:1"
+    },
     "color.focus": {
       "css": "--u-color-focus",
       "category": "color",
@@ -290,9 +311,17 @@
         "on": [
           "color.surface",
           "color.surface-raised"
+        ],
+        "also": [
+          {
+            "kind": "indicator",
+            "on": [
+              "color.inverse-surface"
+            ]
+          }
         ]
       },
-      "description": "Keyboard focus ring"
+      "description": "Keyboard focus ring, drawn outside the control at the focus offset; it never draws on primary"
     },
     "color.success": {
       "css": "--u-color-success",
@@ -957,6 +986,48 @@
       "owner": "system",
       "description": "Space between the text and the brand dot"
     },
+    "scrim.opacity-modal": {
+      "css": "--u-scrim-opacity-modal",
+      "category": "scrim",
+      "role": "opacity",
+      "variant": "modal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the scrim behind a modal dialog"
+    },
+    "scrim.opacity-sheet": {
+      "css": "--u-scrim-opacity-sheet",
+      "category": "scrim",
+      "role": "opacity",
+      "variant": "sheet",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the scrim above an open sheet, which keeps the content underneath visible"
+    },
+    "halo.width": {
+      "css": "--u-halo-width",
+      "category": "halo",
+      "role": "width",
+      "tier": "comp",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Width of the soft ring around a map cluster"
+    },
+    "halo.opacity": {
+      "css": "--u-halo-opacity",
+      "category": "halo",
+      "role": "opacity",
+      "tier": "comp",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the link color in the ring around a map cluster"
+    },
     "glass.tint": {
       "css": "--u-glass-tint",
       "category": "glass",
@@ -1299,11 +1370,19 @@
   "internal": {
     "$description": "Companion custom properties the CSS uses to apply the brand, mode and contrast axes. Never set or read them; use the role names.",
     "customProperties": [
+      "--u-contrast-more",
+      "--u-contrast-standard",
       "--u-dark-color-border",
       "--u-dark-color-border-strong",
       "--u-dark-color-brand",
+      "--u-dark-color-chart-1",
+      "--u-dark-color-chart-2",
+      "--u-dark-color-chart-3",
+      "--u-dark-color-chart-4",
+      "--u-dark-color-chart-5",
       "--u-dark-color-chart-other",
       "--u-dark-color-danger",
+      "--u-dark-color-focus",
       "--u-dark-color-info",
       "--u-dark-color-inverse-surface",
       "--u-dark-color-link",
@@ -1316,25 +1395,48 @@
       "--u-dark-color-success",
       "--u-dark-color-surface",
       "--u-dark-color-surface-raised",
+      "--u-dark-color-track",
       "--u-dark-color-warning",
       "--u-dark-glass-tint-alpha-frosted",
       "--u-dark-glass-tint-alpha-glass",
       "--u-dark-more-color-border",
       "--u-dark-more-color-border-strong",
       "--u-dark-more-color-brand",
+      "--u-dark-more-color-chart-1",
+      "--u-dark-more-color-chart-2",
+      "--u-dark-more-color-chart-3",
+      "--u-dark-more-color-chart-4",
+      "--u-dark-more-color-chart-5",
+      "--u-dark-more-color-chart-other",
       "--u-dark-more-color-danger",
+      "--u-dark-more-color-focus",
       "--u-dark-more-color-info",
+      "--u-dark-more-color-inverse-surface",
       "--u-dark-more-color-link",
+      "--u-dark-more-color-on-inverse-surface",
+      "--u-dark-more-color-on-primary",
+      "--u-dark-more-color-on-surface",
       "--u-dark-more-color-on-surface-muted",
+      "--u-dark-more-color-primary",
+      "--u-dark-more-color-scrim",
       "--u-dark-more-color-success",
+      "--u-dark-more-color-surface",
+      "--u-dark-more-color-surface-raised",
+      "--u-dark-more-color-track",
       "--u-dark-more-color-warning",
       "--u-dark-more-glass-tint-alpha-frosted",
       "--u-dark-more-glass-tint-alpha-glass",
       "--u-light-color-border",
       "--u-light-color-border-strong",
       "--u-light-color-brand",
+      "--u-light-color-chart-1",
+      "--u-light-color-chart-2",
+      "--u-light-color-chart-3",
+      "--u-light-color-chart-4",
+      "--u-light-color-chart-5",
       "--u-light-color-chart-other",
       "--u-light-color-danger",
+      "--u-light-color-focus",
       "--u-light-color-info",
       "--u-light-color-inverse-surface",
       "--u-light-color-link",
@@ -1347,31 +1449,39 @@
       "--u-light-color-success",
       "--u-light-color-surface",
       "--u-light-color-surface-raised",
+      "--u-light-color-track",
       "--u-light-color-warning",
       "--u-light-glass-tint-alpha-frosted",
       "--u-light-glass-tint-alpha-glass",
       "--u-light-more-color-border",
       "--u-light-more-color-border-strong",
       "--u-light-more-color-brand",
+      "--u-light-more-color-chart-1",
+      "--u-light-more-color-chart-2",
+      "--u-light-more-color-chart-3",
+      "--u-light-more-color-chart-4",
+      "--u-light-more-color-chart-5",
+      "--u-light-more-color-chart-other",
       "--u-light-more-color-danger",
+      "--u-light-more-color-focus",
       "--u-light-more-color-info",
+      "--u-light-more-color-inverse-surface",
       "--u-light-more-color-link",
+      "--u-light-more-color-on-inverse-surface",
+      "--u-light-more-color-on-primary",
+      "--u-light-more-color-on-surface",
       "--u-light-more-color-on-surface-muted",
+      "--u-light-more-color-primary",
+      "--u-light-more-color-scrim",
       "--u-light-more-color-success",
+      "--u-light-more-color-surface",
+      "--u-light-more-color-surface-raised",
+      "--u-light-more-color-track",
       "--u-light-more-color-warning",
       "--u-light-more-glass-tint-alpha-frosted",
       "--u-light-more-glass-tint-alpha-glass",
-      "--u-more-color-border",
-      "--u-more-color-border-strong",
-      "--u-more-color-brand",
-      "--u-more-color-danger",
-      "--u-more-color-info",
-      "--u-more-color-link",
-      "--u-more-color-on-surface-muted",
-      "--u-more-color-success",
-      "--u-more-color-warning",
-      "--u-more-glass-tint-alpha-frosted",
-      "--u-more-glass-tint-alpha-glass"
+      "--u-mode-dark",
+      "--u-mode-light"
     ]
   }
 }

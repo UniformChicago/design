@@ -27,9 +27,11 @@
 }
 
 /* Density. Comfortable is the default; data-u-density="compact" on any container tightens the components
-   inside it. The properties are heights and spacing that components read, never colors or type. On a coarse
-   pointer a compact container keeps every target at the touch size. */
-:where(:root, .u-root) {
+   inside it, and data-u-density="comfortable" restores the default inside a compact container. The nearest
+   container wins. The properties are heights and spacing that components read, never colors or type. On a
+   coarse pointer a compact container keeps every target at the touch size. */
+:where(:root, .u-root),
+[data-u-density="comfortable"] {
   --u-density-control: 48px;
   --u-density-control-pad: var(--u-space-3);
   --u-density-row: var(--u-target-coarse);
@@ -50,6 +52,11 @@
 @media (any-pointer: coarse) {
   [data-u-density="compact"] {
     --u-density-control: var(--u-target-coarse);
+    --u-density-row: var(--u-target-coarse);
+  }
+  /* Comfortable is already at least the touch size; it is restated so it resets a compact ancestor here too. */
+  [data-u-density="comfortable"] {
+    --u-density-control: 48px;
     --u-density-row: var(--u-target-coarse);
   }
   /* A disclosure summary is a touch target: padding brings a one-line summary to the touch size. */

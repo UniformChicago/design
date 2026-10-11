@@ -105,22 +105,30 @@ test("status markers carry a shape and a glyph as well as a hue", async ({ page:
   expect(marks.map((m) => m.glyph)).toEqual(['"✓"', '"!"', '"×"', '"i"']);
   expect(new Set(marks.map((m) => m.shape)).size).toBe(4);
   expect(new Set(marks.map((m) => m.fill)).size).toBe(4);
-  // Forced colors drop the fills; the glyph stays, in a text color that differs from the page.
+  // Forced colors swap the hues for system colors; the four shapes and the glyphs stay visible.
   await p.emulateMedia({ forcedColors: "active" });
   if (await p.evaluate(() => matchMedia("(forced-colors: active)").matches)) {
     const forced = await p.evaluate(() =>
       ["success", "warning", "danger", "info"].map((s) => {
         const el = document.getElementById(s);
+        const style = getComputedStyle(el);
         return {
           glyph: getComputedStyle(el, "::before").content,
-          color: getComputedStyle(el).color,
+          shape: `${style.borderRadius} ${style.clipPath}`,
+          fill: style.backgroundColor,
+          color: style.color,
           page: getComputedStyle(document.body).backgroundColor,
         };
       }),
     );
+    expect(new Set(forced.map((m) => m.shape)).size).toBe(4);
+    expect(forced.map((m) => m.shape)).toEqual(marks.map((m) => m.shape));
     for (const mark of forced) {
       expect(mark.glyph).not.toBe("none");
-      expect(mark.color).not.toBe(mark.page);
+      // The shape is filled in a color that differs from the page, and the glyph differs from the fill.
+      expect(mark.fill).not.toBe(mark.page);
+      expect(mark.fill).not.toMatch(/rgba\(\d+, \d+, \d+, 0\)|transparent/);
+      expect(mark.color).not.toBe(mark.fill);
     }
   }
 });

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playground · Uniform Design</title>
+    <meta
+      name="description"
+      content="Try Uniform components, change their states, and make the HTML your own."
+    />
+    <script src="../theme.js"></script>
+    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="../dist/widgets.css" />
+    <link rel="stylesheet" href="../shell.css" />
+    <link rel="stylesheet" href="gallery.css" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    <!--header-->
+    <main id="main" class="g-main u-shell-layout u-shell-main">
+      <noscript
+        ><p class="u-callout">
+          Enable JavaScript to use the interactive preview, or <a href="../">browse the documentation</a>.
+        </p></noscript
+      >
+      <div class="g-workspace u-workbench" id="workspace">
+        <aside class="g-library" aria-label="Pattern library">
+          <p class="u-eyebrow g-library-heading">Start with an interface</p>
+          <label class="u-field g-mobile-starter" for="starter-picker"
+            >Starter<span class="u-select"
+              ><select id="starter-picker">
+                <!--starter-options-->
+              </select></span
+            ></label
+          >
+          <div class="g-presets u-nav" id="presets" role="group" aria-label="Starter patterns">
+            <!--component-presets-->
+          </div>
+          <button
+            type="button"
+            class="u-button u-button--quiet g-mobile-customize"
+            id="customize-toggle"
+            aria-expanded="false"
+            aria-controls="starter-settings"
+          >
+            Customize
+          </button>
+          <div class="g-settings" id="starter-settings">
+            <div class="g-customize">
+              <label class="u-field" for="variant"
+                >State
+                <span class="u-select"
+                  ><select id="variant">
+                    <!--initial-states-->
+                  </select></span
+                ></label
+              >
+              <label class="u-field" for="sample-title"
+                >Heading <input id="sample-title" value="{{initial-title}}" type="text" maxlength="100"
+              /></label>
+              <p class="u-hint">
+                Edits stay here while you explore other patterns. State and heading changes regenerate the
+                HTML.
+              </p>
+            </div>
+            <p class="u-hint" id="preview-hint">
+              Live runs the example; edits use the script-free markup preview.
+            </p>
+            <a class="g-doc-link" id="component-docs" href="../#tables"
+              >Component reference <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </aside>
+        <section class="g-stage" aria-label="Preview workspace">
+          <header class="g-toolbar">
+            <div class="g-heading">
+              <h1 class="u-section-heading">Playground<span class="u-dot" aria-hidden="true"></span></h1>
+              <p class="u-hint">Explore, customize and copy a complete interface.</p>
+            </div>
+            <span id="preview-mode-label" class="u-sr" role="status">Interactive preview</span>
+            <div class="g-controls">
+              <div class="g-segment" role="group" aria-label="Preview mode">
+                <button type="button" data-preview-mode="live" aria-pressed="true">Live</button
+                ><button type="button" data-preview-mode="markup" aria-pressed="false">Markup</button>
+              </div>
+              <div class="g-segment" role="group" aria-label="Preview theme">
+                <button type="button" data-theme-choice="light" aria-pressed="false">Light</button
+                ><button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
+              </div>
+              <div class="g-segment g-width" role="group" aria-label="Preview width">
+                <button type="button" data-width="desktop" aria-pressed="true">Desktop</button
+                ><button type="button" data-width="mobile" aria-pressed="false">Mobile</button>
+              </div>
+            </div>
+          </header>
+          <div class="g-canvas" id="canvas">
+            <iframe
+              id="live-preview"
+              height="640"
+              title="Interactive starter preview"
+              referrerpolicy="no-referrer"
+              src="{{initial-live}}"
+            ></iframe>
+            <iframe
+              hidden
+              id="preview"
+              height="640"
+              title="Live component preview"
+              referrerpolicy="no-referrer"
+              srcdoc=""
+            ></iframe>
+          </div>
+          <div class="g-preview-footer">
+            <span id="preview-caption">Record list</span><span>Built with Uniform CSS</span>
+          </div>
+          <details class="g-editor">
+            <summary>Edit HTML <span>Customize the markup</span></summary>
+            <div class="g-editor-bar">
+              <label for="editor">HTML</label>
+              <div>
+                <button class="u-button u-button--quiet" type="button" id="reset">Reset pattern</button
+                ><button class="u-button u-button--quiet" type="button" id="copy">Copy HTML</button>
+              </div>
+            </div>
+            <textarea
+              id="editor"
+              aria-describedby="editor-hint"
+              spellcheck="false"
+              autocapitalize="off"
+              autocomplete="off"
+            >
+<!--initial-code--></textarea>
+            <p id="editor-hint" class="u-hint">
+              Updates as you type. Use HTML and Uniform classes; scripts and external resources are disabled.
+            </p>
+          </details>
+        </section>
+      </div>
+      <p id="status" class="g-status u-meta" role="status" aria-live="polite"></p>
+      <footer class="g-footer">
+        <span>Small pieces. Consistent surfaces.</span
+        ><a href="../#install">Get the design system <span aria-hidden="true">→</span></a>
+      </footer>
+    </main>
+    <script type="module" src="../shell.js"></script>
+    <script type="module" src="playground.js"></script>
+  </body>
+</html>

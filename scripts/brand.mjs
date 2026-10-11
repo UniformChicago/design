@@ -7,7 +7,7 @@
 import { writeFileSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadSources, resolveTheme, MODES, CONTRASTS } from "../build/theme.mjs";
+import { loadSources, resolveTheme, contrastPairs, MODES, CONTRASTS } from "../build/theme.mjs";
 import { tokenTable, brandCss } from "../build/tokens-out.mjs";
 import { contrast, composite, quantize } from "../build/color.mjs";
 
@@ -34,15 +34,12 @@ const failures = [];
 for (const mode of MODES)
   for (const level of CONTRASTS) {
     const solved = model.combos[name][mode][level];
-    for (const [path, role] of Object.entries(registry.roles)) {
-      if (!role.contrast) continue;
-      for (const on of role.contrast.on) {
-        pairs++;
-        const bg = solved[on.slice(6)].rgb;
-        const ratio = contrast(over(solved[path.slice(6)], bg), bg);
-        if (ratio < system.contrast[level][role.contrast.kind])
-          failures.push(`${name}/${mode}/${level} ${path} on ${on}: ${ratio.toFixed(2)}`);
-      }
+    for (const { path, on, kind } of contrastPairs(registry)) {
+      pairs++;
+      const bg = solved[on.slice(6)].rgb;
+      const ratio = contrast(over(solved[path.slice(6)], bg), bg);
+      if (ratio < system.contrast[level][kind])
+        failures.push(`${name}/${mode}/${level} ${path} on ${on}: ${ratio.toFixed(2)}`);
     }
   }
 if (failures.length) {

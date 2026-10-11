@@ -36,6 +36,10 @@
   --u-radius-lg: 10px;
   --u-dot-size: 0.19em;
   --u-dot-gap: 0.05em;
+  --u-scrim-opacity-modal: 0.75;
+  --u-scrim-opacity-sheet: 0.55;
+  --u-halo-width: 5px;
+  --u-halo-opacity: 0.18;
   --u-glass-tint-sheen: 0.06;
   --u-radius-xs: 2px;
   --u-radius-full: 9999px;
@@ -64,15 +68,20 @@
   --u-target-coarse: 44px;
   --u-target-fine: 24px;
 }
-:where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]),
-[data-u-brand="neutral"] :where(.u-root, [data-u-theme], [data-u-brand], [data-u-contrast]),
-[data-u-brand="neutral"][data-u-brand] {
+:where(:root),
+[data-u-brand="neutral"] {
   --u-light-color-surface: #ffffff;
+  --u-light-more-color-surface: #ffffff;
   --u-dark-color-surface: #0a0b0d;
+  --u-dark-more-color-surface: #0a0b0d;
   --u-light-color-surface-raised: #f6f9fc;
+  --u-light-more-color-surface-raised: #f6f9fc;
   --u-dark-color-surface-raised: #151618;
+  --u-dark-more-color-surface-raised: #151618;
   --u-light-color-on-surface: #151618;
+  --u-light-more-color-on-surface: #151618;
   --u-dark-color-on-surface: #eceff2;
+  --u-dark-more-color-on-surface: #eceff2;
   --u-light-color-on-surface-muted: #616265;
   --u-light-more-color-on-surface-muted: #444649;
   --u-dark-color-on-surface-muted: #9d9ea2;
@@ -86,9 +95,13 @@
   --u-dark-color-border-strong: #616366;
   --u-dark-more-color-border-strong: #7d7f81;
   --u-light-color-primary: #151618;
+  --u-light-more-color-primary: #151618;
   --u-dark-color-primary: #dcdee1;
+  --u-dark-more-color-primary: #dcdee1;
   --u-light-color-on-primary: #ffffff;
+  --u-light-more-color-on-primary: #ffffff;
   --u-dark-color-on-primary: #0a0b0d;
+  --u-dark-more-color-on-primary: #0a0b0d;
   --u-light-color-link: #145ec1;
   --u-light-more-color-link: #004295;
   --u-dark-color-link: #95c0ff;
@@ -98,11 +111,25 @@
   --u-dark-color-brand: #eceff2;
   --u-dark-more-color-brand: #eceff2;
   --u-light-color-inverse-surface: #151618;
+  --u-light-more-color-inverse-surface: #151618;
   --u-dark-color-inverse-surface: #eceff2;
+  --u-dark-more-color-inverse-surface: #eceff2;
   --u-light-color-on-inverse-surface: #eceff2;
+  --u-light-more-color-on-inverse-surface: #eceff2;
   --u-dark-color-on-inverse-surface: #151618;
+  --u-dark-more-color-on-inverse-surface: #151618;
   --u-light-color-scrim: #030304;
+  --u-light-more-color-scrim: #030304;
   --u-dark-color-scrim: #030304;
+  --u-dark-more-color-scrim: #030304;
+  --u-light-color-track: #7e8083;
+  --u-light-more-color-track: #717376;
+  --u-dark-color-track: #616366;
+  --u-dark-more-color-track: #7d7f81;
+  --u-light-color-focus: #634bd4;
+  --u-light-more-color-focus: #634bd4;
+  --u-dark-color-focus: #8676ff;
+  --u-dark-more-color-focus: #8676ff;
   --u-light-color-success: #077133;
   --u-light-more-color-success: #005122;
   --u-dark-color-success: #5cb572;
@@ -119,219 +146,110 @@
   --u-light-more-color-info: #004e52;
   --u-dark-color-info: #2bb3b9;
   --u-dark-more-color-info: #5ad7dd;
+  --u-light-color-chart-1: #1f68bc;
+  --u-light-more-color-chart-1: #1f68bc;
+  --u-dark-color-chart-1: #4087de;
+  --u-dark-more-color-chart-1: #4087de;
+  --u-light-color-chart-2: #a75c00;
+  --u-light-more-color-chart-2: #a75c00;
+  --u-dark-color-chart-2: #d0750a;
+  --u-dark-more-color-chart-2: #d0750a;
+  --u-light-color-chart-3: #740e54;
+  --u-light-more-color-chart-3: #740e54;
+  --u-dark-color-chart-3: #ffa7d9;
+  --u-dark-more-color-chart-3: #ffa7d9;
+  --u-light-color-chart-4: #585200;
+  --u-light-more-color-chart-4: #585200;
+  --u-dark-color-chart-4: #e0d653;
+  --u-dark-more-color-chart-4: #e0d653;
+  --u-light-color-chart-5: #502684;
+  --u-light-more-color-chart-5: #502684;
+  --u-dark-color-chart-5: #c29fff;
+  --u-dark-more-color-chart-5: #c29fff;
   --u-light-color-chart-other: #616366;
+  --u-light-more-color-chart-other: #616366;
   --u-dark-color-chart-other: #9d9ea2;
+  --u-dark-more-color-chart-other: #9d9ea2;
   --u-light-glass-tint-alpha-glass: 0.47;
   --u-light-more-glass-tint-alpha-glass: 0.61;
-  --u-dark-glass-tint-alpha-glass: 0.64;
+  --u-dark-glass-tint-alpha-glass: 0.65;
   --u-dark-more-glass-tint-alpha-glass: 0.77;
   --u-light-glass-tint-alpha-frosted: 0.87;
   --u-light-more-glass-tint-alpha-frosted: 0.87;
   --u-dark-glass-tint-alpha-frosted: 0.88;
   --u-dark-more-glass-tint-alpha-frosted: 0.88;
 }
-:where(:root, .u-root, [data-u-brand], [data-u-contrast]) {
-  --u-color-surface: var(--u-light-color-surface);
-  --u-color-surface-raised: var(--u-light-color-surface-raised);
-  --u-color-on-surface: var(--u-light-color-on-surface);
-  --u-color-on-surface-muted: var(--u-light-color-on-surface-muted);
-  --u-more-color-on-surface-muted: var(--u-light-more-color-on-surface-muted);
-  --u-color-border: var(--u-light-color-border);
-  --u-more-color-border: var(--u-light-more-color-border);
-  --u-color-border-strong: var(--u-light-color-border-strong);
-  --u-more-color-border-strong: var(--u-light-more-color-border-strong);
-  --u-color-primary: var(--u-light-color-primary);
-  --u-color-on-primary: var(--u-light-color-on-primary);
-  --u-color-link: var(--u-light-color-link);
-  --u-more-color-link: var(--u-light-more-color-link);
-  --u-color-brand: var(--u-light-color-brand);
-  --u-more-color-brand: var(--u-light-more-color-brand);
-  --u-color-inverse-surface: var(--u-light-color-inverse-surface);
-  --u-color-on-inverse-surface: var(--u-light-color-on-inverse-surface);
-  --u-color-scrim: var(--u-light-color-scrim);
-  --u-color-focus: #5e45cd;
-  --u-color-success: var(--u-light-color-success);
-  --u-more-color-success: var(--u-light-more-color-success);
-  --u-color-warning: var(--u-light-color-warning);
-  --u-more-color-warning: var(--u-light-more-color-warning);
-  --u-color-danger: var(--u-light-color-danger);
-  --u-more-color-danger: var(--u-light-more-color-danger);
-  --u-color-info: var(--u-light-color-info);
-  --u-more-color-info: var(--u-light-more-color-info);
-  --u-color-chart-1: #1f68bc;
-  --u-color-chart-2: #a75c00;
-  --u-color-chart-3: #740e54;
-  --u-color-chart-4: #585200;
-  --u-color-chart-5: #502684;
-  --u-color-chart-other: var(--u-light-color-chart-other);
-  --u-color-scheme: light;
-  --u-state-hover-opacity: 0.06;
-  --u-state-pressed-opacity: 0.12;
-  --u-glass-tint-alpha-glass: var(--u-light-glass-tint-alpha-glass);
-  --u-more-glass-tint-alpha-glass: var(--u-light-more-glass-tint-alpha-glass);
-  --u-glass-tint-alpha-frosted: var(--u-light-glass-tint-alpha-frosted);
-  --u-more-glass-tint-alpha-frosted: var(--u-light-more-glass-tint-alpha-frosted);
+:where(:root) {
+  --u-mode-light:  ;
+  --u-mode-dark: initial;
+  --u-contrast-standard:  ;
+  --u-contrast-more: initial;
 }
 @media (prefers-color-scheme: dark) {
-  :where(:root, .u-root, [data-u-brand], [data-u-contrast]) {
-    --u-color-surface: var(--u-dark-color-surface);
-    --u-color-surface-raised: var(--u-dark-color-surface-raised);
-    --u-color-on-surface: var(--u-dark-color-on-surface);
-    --u-color-on-surface-muted: var(--u-dark-color-on-surface-muted);
-    --u-more-color-on-surface-muted: var(--u-dark-more-color-on-surface-muted);
-    --u-color-border: var(--u-dark-color-border);
-    --u-more-color-border: var(--u-dark-more-color-border);
-    --u-color-border-strong: var(--u-dark-color-border-strong);
-    --u-more-color-border-strong: var(--u-dark-more-color-border-strong);
-    --u-color-primary: var(--u-dark-color-primary);
-    --u-color-on-primary: var(--u-dark-color-on-primary);
-    --u-color-link: var(--u-dark-color-link);
-    --u-more-color-link: var(--u-dark-more-color-link);
-    --u-color-brand: var(--u-dark-color-brand);
-    --u-more-color-brand: var(--u-dark-more-color-brand);
-    --u-color-inverse-surface: var(--u-dark-color-inverse-surface);
-    --u-color-on-inverse-surface: var(--u-dark-color-on-inverse-surface);
-    --u-color-scrim: var(--u-dark-color-scrim);
-    --u-color-focus: #968cff;
-    --u-color-success: var(--u-dark-color-success);
-    --u-more-color-success: var(--u-dark-more-color-success);
-    --u-color-warning: var(--u-dark-color-warning);
-    --u-more-color-warning: var(--u-dark-more-color-warning);
-    --u-color-danger: var(--u-dark-color-danger);
-    --u-more-color-danger: var(--u-dark-more-color-danger);
-    --u-color-info: var(--u-dark-color-info);
-    --u-more-color-info: var(--u-dark-more-color-info);
-    --u-color-chart-1: #4087de;
-    --u-color-chart-2: #d0750a;
-    --u-color-chart-3: #ffa7d9;
-    --u-color-chart-4: #e0d653;
-    --u-color-chart-5: #c29fff;
-    --u-color-chart-other: var(--u-dark-color-chart-other);
-    --u-color-scheme: dark;
-    --u-state-hover-opacity: 0.08;
-    --u-state-pressed-opacity: 0.16;
-    --u-glass-tint-alpha-glass: var(--u-dark-glass-tint-alpha-glass);
-    --u-more-glass-tint-alpha-glass: var(--u-dark-more-glass-tint-alpha-glass);
-    --u-glass-tint-alpha-frosted: var(--u-dark-glass-tint-alpha-frosted);
-    --u-more-glass-tint-alpha-frosted: var(--u-dark-more-glass-tint-alpha-frosted);
+  :where(:root) {
+    --u-mode-light: initial;
+    --u-mode-dark:  ;
   }
-}
-:where([data-u-theme="dark"] :is(.u-root, [data-u-brand], [data-u-contrast])),
-[data-u-theme="dark"] {
-  --u-color-surface: var(--u-dark-color-surface);
-  --u-color-surface-raised: var(--u-dark-color-surface-raised);
-  --u-color-on-surface: var(--u-dark-color-on-surface);
-  --u-color-on-surface-muted: var(--u-dark-color-on-surface-muted);
-  --u-more-color-on-surface-muted: var(--u-dark-more-color-on-surface-muted);
-  --u-color-border: var(--u-dark-color-border);
-  --u-more-color-border: var(--u-dark-more-color-border);
-  --u-color-border-strong: var(--u-dark-color-border-strong);
-  --u-more-color-border-strong: var(--u-dark-more-color-border-strong);
-  --u-color-primary: var(--u-dark-color-primary);
-  --u-color-on-primary: var(--u-dark-color-on-primary);
-  --u-color-link: var(--u-dark-color-link);
-  --u-more-color-link: var(--u-dark-more-color-link);
-  --u-color-brand: var(--u-dark-color-brand);
-  --u-more-color-brand: var(--u-dark-more-color-brand);
-  --u-color-inverse-surface: var(--u-dark-color-inverse-surface);
-  --u-color-on-inverse-surface: var(--u-dark-color-on-inverse-surface);
-  --u-color-scrim: var(--u-dark-color-scrim);
-  --u-color-focus: #968cff;
-  --u-color-success: var(--u-dark-color-success);
-  --u-more-color-success: var(--u-dark-more-color-success);
-  --u-color-warning: var(--u-dark-color-warning);
-  --u-more-color-warning: var(--u-dark-more-color-warning);
-  --u-color-danger: var(--u-dark-color-danger);
-  --u-more-color-danger: var(--u-dark-more-color-danger);
-  --u-color-info: var(--u-dark-color-info);
-  --u-more-color-info: var(--u-dark-more-color-info);
-  --u-color-chart-1: #4087de;
-  --u-color-chart-2: #d0750a;
-  --u-color-chart-3: #ffa7d9;
-  --u-color-chart-4: #e0d653;
-  --u-color-chart-5: #c29fff;
-  --u-color-chart-other: var(--u-dark-color-chart-other);
-  --u-color-scheme: dark;
-  --u-state-hover-opacity: 0.08;
-  --u-state-pressed-opacity: 0.16;
-  --u-glass-tint-alpha-glass: var(--u-dark-glass-tint-alpha-glass);
-  --u-more-glass-tint-alpha-glass: var(--u-dark-more-glass-tint-alpha-glass);
-  --u-glass-tint-alpha-frosted: var(--u-dark-glass-tint-alpha-frosted);
-  --u-more-glass-tint-alpha-frosted: var(--u-dark-more-glass-tint-alpha-frosted);
-}
-:where([data-u-theme="light"] :is(.u-root, [data-u-brand], [data-u-contrast])),
-[data-u-theme="light"] {
-  --u-color-surface: var(--u-light-color-surface);
-  --u-color-surface-raised: var(--u-light-color-surface-raised);
-  --u-color-on-surface: var(--u-light-color-on-surface);
-  --u-color-on-surface-muted: var(--u-light-color-on-surface-muted);
-  --u-more-color-on-surface-muted: var(--u-light-more-color-on-surface-muted);
-  --u-color-border: var(--u-light-color-border);
-  --u-more-color-border: var(--u-light-more-color-border);
-  --u-color-border-strong: var(--u-light-color-border-strong);
-  --u-more-color-border-strong: var(--u-light-more-color-border-strong);
-  --u-color-primary: var(--u-light-color-primary);
-  --u-color-on-primary: var(--u-light-color-on-primary);
-  --u-color-link: var(--u-light-color-link);
-  --u-more-color-link: var(--u-light-more-color-link);
-  --u-color-brand: var(--u-light-color-brand);
-  --u-more-color-brand: var(--u-light-more-color-brand);
-  --u-color-inverse-surface: var(--u-light-color-inverse-surface);
-  --u-color-on-inverse-surface: var(--u-light-color-on-inverse-surface);
-  --u-color-scrim: var(--u-light-color-scrim);
-  --u-color-focus: #5e45cd;
-  --u-color-success: var(--u-light-color-success);
-  --u-more-color-success: var(--u-light-more-color-success);
-  --u-color-warning: var(--u-light-color-warning);
-  --u-more-color-warning: var(--u-light-more-color-warning);
-  --u-color-danger: var(--u-light-color-danger);
-  --u-more-color-danger: var(--u-light-more-color-danger);
-  --u-color-info: var(--u-light-color-info);
-  --u-more-color-info: var(--u-light-more-color-info);
-  --u-color-chart-1: #1f68bc;
-  --u-color-chart-2: #a75c00;
-  --u-color-chart-3: #740e54;
-  --u-color-chart-4: #585200;
-  --u-color-chart-5: #502684;
-  --u-color-chart-other: var(--u-light-color-chart-other);
-  --u-color-scheme: light;
-  --u-state-hover-opacity: 0.06;
-  --u-state-pressed-opacity: 0.12;
-  --u-glass-tint-alpha-glass: var(--u-light-glass-tint-alpha-glass);
-  --u-more-glass-tint-alpha-glass: var(--u-light-more-glass-tint-alpha-glass);
-  --u-glass-tint-alpha-frosted: var(--u-light-glass-tint-alpha-frosted);
-  --u-more-glass-tint-alpha-frosted: var(--u-light-more-glass-tint-alpha-frosted);
 }
 @media (prefers-contrast: more) {
-  :is(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
-    --u-color-on-surface-muted: var(--u-more-color-on-surface-muted);
-    --u-color-border: var(--u-more-color-border);
-    --u-color-border-strong: var(--u-more-color-border-strong);
-    --u-color-link: var(--u-more-color-link);
-    --u-color-brand: var(--u-more-color-brand);
-    --u-color-success: var(--u-more-color-success);
-    --u-color-warning: var(--u-more-color-warning);
-    --u-color-danger: var(--u-more-color-danger);
-    --u-color-info: var(--u-more-color-info);
-    --u-glass-tint-alpha-glass: var(--u-more-glass-tint-alpha-glass);
-    --u-glass-tint-alpha-frosted: var(--u-more-glass-tint-alpha-frosted);
+  :where(:root) {
+    --u-contrast-standard: initial;
+    --u-contrast-more:  ;
   }
 }
-[data-u-contrast="more"],
-[data-u-contrast="more"] :where(.u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
-  --u-color-on-surface-muted: var(--u-more-color-on-surface-muted);
-  --u-color-border: var(--u-more-color-border);
-  --u-color-border-strong: var(--u-more-color-border-strong);
-  --u-color-link: var(--u-more-color-link);
-  --u-color-brand: var(--u-more-color-brand);
-  --u-color-success: var(--u-more-color-success);
-  --u-color-warning: var(--u-more-color-warning);
-  --u-color-danger: var(--u-more-color-danger);
-  --u-color-info: var(--u-more-color-info);
-  --u-glass-tint-alpha-glass: var(--u-more-glass-tint-alpha-glass);
-  --u-glass-tint-alpha-frosted: var(--u-more-glass-tint-alpha-frosted);
+[data-u-theme="light"] {
+  --u-mode-light:  ;
+  --u-mode-dark: initial;
+}
+[data-u-theme="dark"] {
+  --u-mode-light: initial;
+  --u-mode-dark:  ;
+}
+[data-u-contrast="standard"] {
+  --u-contrast-standard:  ;
+  --u-contrast-more: initial;
+}
+[data-u-contrast="more"] {
+  --u-contrast-standard: initial;
+  --u-contrast-more:  ;
+}
+@media (prefers-contrast: more) {
+  [data-u-contrast="standard"] {
+    --u-contrast-standard: initial;
+    --u-contrast-more:  ;
+  }
 }
 :where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast]) {
+  --u-color-surface: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-surface)) var(--u-contrast-standard, var(--u-light-more-color-surface))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-surface)) var(--u-contrast-standard, var(--u-dark-more-color-surface)));
+  --u-color-surface-raised: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-surface-raised)) var(--u-contrast-standard, var(--u-light-more-color-surface-raised))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-surface-raised)) var(--u-contrast-standard, var(--u-dark-more-color-surface-raised)));
+  --u-color-on-surface: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-on-surface)) var(--u-contrast-standard, var(--u-light-more-color-on-surface))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-on-surface)) var(--u-contrast-standard, var(--u-dark-more-color-on-surface)));
+  --u-color-on-surface-muted: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-on-surface-muted)) var(--u-contrast-standard, var(--u-light-more-color-on-surface-muted))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-on-surface-muted)) var(--u-contrast-standard, var(--u-dark-more-color-on-surface-muted)));
+  --u-color-border: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-border)) var(--u-contrast-standard, var(--u-light-more-color-border))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-border)) var(--u-contrast-standard, var(--u-dark-more-color-border)));
+  --u-color-border-strong: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-border-strong)) var(--u-contrast-standard, var(--u-light-more-color-border-strong))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-border-strong)) var(--u-contrast-standard, var(--u-dark-more-color-border-strong)));
+  --u-color-primary: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-primary)) var(--u-contrast-standard, var(--u-light-more-color-primary))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-primary)) var(--u-contrast-standard, var(--u-dark-more-color-primary)));
+  --u-color-on-primary: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-on-primary)) var(--u-contrast-standard, var(--u-light-more-color-on-primary))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-on-primary)) var(--u-contrast-standard, var(--u-dark-more-color-on-primary)));
+  --u-color-link: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-link)) var(--u-contrast-standard, var(--u-light-more-color-link))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-link)) var(--u-contrast-standard, var(--u-dark-more-color-link)));
+  --u-color-brand: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-brand)) var(--u-contrast-standard, var(--u-light-more-color-brand))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-brand)) var(--u-contrast-standard, var(--u-dark-more-color-brand)));
+  --u-color-inverse-surface: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-inverse-surface)) var(--u-contrast-standard, var(--u-light-more-color-inverse-surface))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-inverse-surface)) var(--u-contrast-standard, var(--u-dark-more-color-inverse-surface)));
+  --u-color-on-inverse-surface: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-on-inverse-surface)) var(--u-contrast-standard, var(--u-light-more-color-on-inverse-surface))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-on-inverse-surface)) var(--u-contrast-standard, var(--u-dark-more-color-on-inverse-surface)));
+  --u-color-scrim: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-scrim)) var(--u-contrast-standard, var(--u-light-more-color-scrim))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-scrim)) var(--u-contrast-standard, var(--u-dark-more-color-scrim)));
+  --u-color-track: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-track)) var(--u-contrast-standard, var(--u-light-more-color-track))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-track)) var(--u-contrast-standard, var(--u-dark-more-color-track)));
+  --u-color-focus: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-focus)) var(--u-contrast-standard, var(--u-light-more-color-focus))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-focus)) var(--u-contrast-standard, var(--u-dark-more-color-focus)));
+  --u-color-success: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-success)) var(--u-contrast-standard, var(--u-light-more-color-success))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-success)) var(--u-contrast-standard, var(--u-dark-more-color-success)));
+  --u-color-warning: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-warning)) var(--u-contrast-standard, var(--u-light-more-color-warning))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-warning)) var(--u-contrast-standard, var(--u-dark-more-color-warning)));
+  --u-color-danger: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-danger)) var(--u-contrast-standard, var(--u-light-more-color-danger))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-danger)) var(--u-contrast-standard, var(--u-dark-more-color-danger)));
+  --u-color-info: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-info)) var(--u-contrast-standard, var(--u-light-more-color-info))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-info)) var(--u-contrast-standard, var(--u-dark-more-color-info)));
+  --u-color-chart-1: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-1)) var(--u-contrast-standard, var(--u-light-more-color-chart-1))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-1)) var(--u-contrast-standard, var(--u-dark-more-color-chart-1)));
+  --u-color-chart-2: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-2)) var(--u-contrast-standard, var(--u-light-more-color-chart-2))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-2)) var(--u-contrast-standard, var(--u-dark-more-color-chart-2)));
+  --u-color-chart-3: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-3)) var(--u-contrast-standard, var(--u-light-more-color-chart-3))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-3)) var(--u-contrast-standard, var(--u-dark-more-color-chart-3)));
+  --u-color-chart-4: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-4)) var(--u-contrast-standard, var(--u-light-more-color-chart-4))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-4)) var(--u-contrast-standard, var(--u-dark-more-color-chart-4)));
+  --u-color-chart-5: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-5)) var(--u-contrast-standard, var(--u-light-more-color-chart-5))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-5)) var(--u-contrast-standard, var(--u-dark-more-color-chart-5)));
+  --u-color-chart-other: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-other)) var(--u-contrast-standard, var(--u-light-more-color-chart-other))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-other)) var(--u-contrast-standard, var(--u-dark-more-color-chart-other)));
+  --u-color-scheme: var(--u-mode-dark, light) var(--u-mode-light, dark);
+  --u-state-hover-opacity: var(--u-mode-dark, 0.06) var(--u-mode-light, 0.08);
+  --u-state-pressed-opacity: var(--u-mode-dark, 0.12) var(--u-mode-light, 0.16);
+  --u-glass-tint-alpha-glass: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint-alpha-glass)) var(--u-contrast-standard, var(--u-light-more-glass-tint-alpha-glass))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint-alpha-glass)) var(--u-contrast-standard, var(--u-dark-more-glass-tint-alpha-glass)));
+  --u-glass-tint-alpha-frosted: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint-alpha-frosted)) var(--u-contrast-standard, var(--u-light-more-glass-tint-alpha-frosted))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint-alpha-frosted)) var(--u-contrast-standard, var(--u-dark-more-glass-tint-alpha-frosted)));
   --u-state-hover-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-hover-opacity) * 100%), transparent);
   --u-state-pressed-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-pressed-opacity) * 100%), transparent);
   --u-glass-tint: var(--u-color-surface);
@@ -491,7 +409,8 @@
   outline-offset: var(--u-state-focus-offset);
 }
 
-:where(:root, .u-root) {
+:where(:root, .u-root),
+[data-u-density="comfortable"] {
   --u-density-control: 48px;
   --u-density-control-pad: var(--u-space-3);
   --u-density-row: var(--u-target-coarse);
@@ -512,6 +431,11 @@
 @media (any-pointer: coarse) {
   [data-u-density="compact"] {
     --u-density-control: var(--u-target-coarse);
+    --u-density-row: var(--u-target-coarse);
+  }
+
+  [data-u-density="comfortable"] {
+    --u-density-control: 48px;
     --u-density-row: var(--u-target-coarse);
   }
 
@@ -882,7 +806,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-dialog::backdrop {
-  background: color-mix(in srgb, var(--u-color-scrim) 75%, transparent);
+  background: color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
 }
 
 .u-dialog .u-actions {
@@ -1431,10 +1355,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 @media (forced-colors: active) {
   .u-status,
   .u-status[data-u-status] {
-    border: 1px solid CanvasText;
-    background: Canvas;
-    color: CanvasText;
-    clip-path: none;
+    background: CanvasText;
+    color: Canvas;
   }
 }
 .u-eyebrow {
@@ -2541,9 +2463,34 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   height: 64px;
   padding: 0 var(--u-space-5);
   border-bottom: 1px solid var(--u-color-border);
-  background: color-mix(in srgb, var(--u-color-surface) 86%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background-color: var(--u-color-surface);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media screen {
+    .u-shell-header {
+      background-color: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
+        transparent
+      );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen))
+      );
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+    }
+
+    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+      .u-shell-header {
+        background-color: var(--u-color-surface);
+        background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  }
 }
 
 .u-shell-header__actions {

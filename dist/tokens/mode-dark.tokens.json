@@ -55,6 +55,10 @@
           "$type": "color",
           "$value": "{theme.dark-standard.color.scrim}"
         },
+        "track": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.track}"
+        },
         "focus": {
           "$type": "color",
           "$value": "{theme.dark-standard.color.focus}"
@@ -186,6 +190,10 @@
         "scrim": {
           "$type": "color",
           "$value": "{theme.dark-more.color.scrim}"
+        },
+        "track": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.track}"
         },
         "focus": {
           "$type": "color",

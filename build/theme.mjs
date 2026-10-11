@@ -99,6 +99,18 @@ const keyColor = (value, where) => {
   throw new Error(`${where}: a key color is "#rrggbb" or OKLCH [lightness, chroma, hue]`);
 };
 
+// Every contrast pair the registry declares: a role's `contrast` ({ kind, on, states }) and any further
+// groups under `contrast.also`, each with its own kind (for example the focus ring, which needs 3:1 on
+// the surfaces it can be drawn next to at every contrast level).
+export const contrastPairs = (registry) =>
+  Object.entries(registry.roles).flatMap(([path, role]) =>
+    role.contrast
+      ? [role.contrast, ...(role.contrast.also || [])].flatMap((group) =>
+          (group.on || []).map((on) => ({ path, on, kind: group.kind, states: Boolean(group.states) })),
+        )
+      : [],
+  );
+
 export const colorRoles = (registry) =>
   Object.entries(registry.roles)
     .filter(([path, role]) => role.type === "color" && path.startsWith("color."))
@@ -184,21 +196,24 @@ const worst = (rgb, alpha, backgrounds) =>
 
 // Binary search on OKLCH lightness. Returns the preferred color when it already passes; otherwise the
 // passing lightness closest to the preferred one (searching toward black and toward white), the number of
-// halvings it took, and the final search interval width.
-export function solveTone({ lch, rgb, alpha = 1 }, backgrounds, ratio, reach = 0) {
+// halvings it took, and the final search interval width. `extra` lists further groups of backgrounds,
+// each with its own ratio. When neither black nor white passes (a color drawn on both light and dark
+// backgrounds), the passing band in between is found on a fine grid and its edge nearest the preferred
+// lightness is refined by the same binary search.
+const GRID = 400;
+export function solveTone({ lch, rgb, alpha = 1 }, backgrounds, ratio, reach = 0, extra = []) {
   const [L0, C, h] = lch;
   const start = rgb || render(L0, C, h);
+  const groups = [{ backgrounds, ratio }, ...extra];
   // `reach`: the ratio that text drawn on this color must still be able to meet. Black or white text is
   // the best any hue can offer, so a mid-tone background that neither can reach is refused up front.
   const ok = (candidate) =>
-    (!ratio || !backgrounds.length || worst(candidate, alpha, backgrounds) >= ratio) &&
+    groups.every(
+      (g) => !g.ratio || !g.backgrounds.length || worst(candidate, alpha, g.backgrounds) >= g.ratio,
+    ) &&
     (!reach || Math.max(contrast(candidate, [0, 0, 0]), contrast(candidate, WHITE)) >= reach);
   if (ok(start)) return { rgb: start, alpha, L: L0, adjusted: false, iterations: 0, width: 0 };
-  const candidates = [];
-  for (const end of [0, 1]) {
-    if (!ok(render(end, C, h))) continue;
-    let fail = L0;
-    let pass = end;
+  const refine = (fail, pass) => {
     let iterations = 0;
     while (Math.abs(pass - fail) > 1e-5 && iterations < 60) {
       const mid = (fail + pass) / 2;
@@ -206,10 +221,22 @@ export function solveTone({ lch, rgb, alpha = 1 }, backgrounds, ratio, reach = 0
       else fail = mid;
       iterations++;
     }
-    candidates.push({ L: pass, iterations, width: Math.abs(pass - fail) });
+    return { L: pass, iterations, width: Math.abs(pass - fail) };
+  };
+  const candidates = [];
+  for (const end of [0, 1]) if (ok(render(end, C, h))) candidates.push(refine(L0, end));
+  if (!candidates.length) {
+    const passing = [];
+    for (let i = 0; i <= GRID; i++) if (ok(render(i / GRID, C, h))) passing.push(i / GRID);
+    if (passing.length) {
+      const nearest = passing.sort((a, b) => Math.abs(a - L0) - Math.abs(b - L0))[0];
+      const step = nearest > L0 ? -1 / GRID : 1 / GRID;
+      candidates.push(refine(Math.min(1, Math.max(0, nearest + step)), nearest));
+    }
   }
   if (!candidates.length) {
-    if (alpha < 1) return { ...solveTone({ lch, alpha: 1 }, backgrounds, ratio, reach), alphaRaised: true };
+    if (alpha < 1)
+      return { ...solveTone({ lch, alpha: 1 }, backgrounds, ratio, reach, extra), alphaRaised: true };
     return null;
   }
   const best = candidates.sort((a, b) => Math.abs(a.L - L0) - Math.abs(b.L - L0))[0];
@@ -273,12 +300,14 @@ function solveCombination(sources, brandName, mode, level, palettesFor) {
     // An input may name a different preference for more contrast: { "light", "dark", "more": { … } }.
     inputs[name] = (level === "more" && source.more?.[mode]) || source[mode];
   }
-  // Text roles drawn on a role, with the ratio each needs: the role must leave room for them.
+  // Roles drawn on a role, with the ratio each needs: the role must leave room for them. Only the main
+  // group counts; a further group (contrast.also) is a floor the drawn role meets by itself.
   const dependents = {};
   for (const [path, role] of Object.entries(registry.roles))
     if (role.contrast?.kind && path.startsWith("color."))
       for (const on of role.contrast.on || [])
         (dependents[on.slice("color.".length)] ??= []).push(role.contrast.kind);
+  const also = (role) => role.contrast?.also || [];
   // Order: a role after every role it references or is drawn on.
   const order = [];
   const visit = (name, trail = []) => {
@@ -288,7 +317,8 @@ function solveCombination(sources, brandName, mode, level, palettesFor) {
     const deps = [
       ...dependencies(inputs[name]),
       ...(role.contrast?.on || []).map((p) => p.slice("color.".length)),
-      ...(role.contrast?.states ? ["primary"] : []),
+      ...also(role).flatMap((g) => g.on.map((p) => p.slice("color.".length))),
+      ...(role.contrast?.states || also(role).some((g) => g.states) ? ["primary"] : []),
     ];
     for (const dep of deps) visit(dep, [...trail, name]);
     order.push(name);
@@ -307,7 +337,14 @@ function solveCombination(sources, brandName, mode, level, palettesFor) {
       backgrounds = [...backgrounds, quantize(composite(WHITE, sheen, ctx.solved.surface.rgb))];
     const ratio = role.contrast ? policy[role.contrast.kind] : 0;
     const reach = Math.max(0, ...(dependents[name] || []).map((d) => policy[d]));
-    const result = solveTone(pref, backgrounds, ratio, reach);
+    const extra = also(role).map((g) => {
+      const bgs = g.on.map((p) => ctx.solved[p.slice("color.".length)].rgb);
+      return {
+        backgrounds: g.states ? stateBackgrounds(bgs, ctx.solved.primary, opacities) : bgs,
+        ratio: policy[g.kind],
+      };
+    });
+    const result = solveTone(pref, backgrounds, ratio, reach, extra);
     if (!result) throw new Error(`${where}: no lightness reaches ${ratio}:1 against its backgrounds`);
     const value = { ...result, lch: [result.L, pref.lch[1], pref.lch[2]], source: pref.source };
     if (!result.adjusted) value.lch = pref.lch;
@@ -452,14 +489,20 @@ const GRAYS = Array.from({ length: 256 }, (_, i) => [i / 255, i / 255, i / 255])
 export const glassBackdrop = (tint, alpha, gray, sheen) =>
   quantize(composite(WHITE, sheen, composite(tint, alpha, gray)));
 
+// A browser composites the tint and the sheen with its own rounding, which can land one 8-bit step to
+// either side of ours: the renderings the solved opacity has to hold over.
+export const glassBackdrops = (tint, alpha, gray, sheen) => {
+  const bg = glassBackdrop(tint, alpha, gray, sheen);
+  return [-1, 0, 1].map((step) => bg.map((c) => Math.min(1, Math.max(0, c + step / 255))));
+};
+
 // Smallest opacity (in hundredths) at which every allowed text role reaches the ratio over every gray
-// backdrop, and stays there at every higher opacity.
+// backdrop, as any browser rounds it, and stays there at every higher opacity.
 export function solveGlass(tint, texts, ratio, sheen) {
   const passes = (alpha) =>
-    GRAYS.every((gray) => {
-      const bg = glassBackdrop(tint, alpha, gray, sheen);
-      return texts.every((t) => contrast(t, bg) >= ratio);
-    });
+    GRAYS.every((gray) =>
+      glassBackdrops(tint, alpha, gray, sheen).every((bg) => texts.every((t) => contrast(t, bg) >= ratio)),
+    );
   if (!passes(1)) return null;
   let alpha = 100;
   while (alpha > 0 && passes((alpha - 1) / 100)) alpha--;

@@ -299,6 +299,33 @@
       "$description": "Space between the text and the brand dot"
     }
   },
+  "scrim": {
+    "opacity-modal": {
+      "$type": "number",
+      "$value": 0.75,
+      "$description": "Opacity of the scrim behind a modal dialog"
+    },
+    "opacity-sheet": {
+      "$type": "number",
+      "$value": 0.55,
+      "$description": "Opacity of the scrim above an open sheet, which keeps the content underneath visible"
+    }
+  },
+  "halo": {
+    "width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      },
+      "$description": "Width of the soft ring around a map cluster"
+    },
+    "opacity": {
+      "$type": "number",
+      "$value": 0.18,
+      "$description": "Opacity of the link color in the ring around a map cluster"
+    }
+  },
   "glass": {
     "tint-sheen": {
       "$type": "number",

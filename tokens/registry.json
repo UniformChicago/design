@@ -187,6 +187,20 @@
       "owner": "brand",
       "description": "Base color of overlays and shadows, always mixed with transparency"
     },
+    "color.track": {
+      "css": "--u-color-track",
+      "category": "color",
+      "role": "track",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "The unfilled part of a slider or range track, a non-text boundary at 3:1"
+    },
     "color.focus": {
       "css": "--u-color-focus",
       "category": "color",
@@ -197,9 +211,10 @@
       "owner": "system",
       "contrast": {
         "kind": "ui",
-        "on": ["color.surface", "color.surface-raised"]
+        "on": ["color.surface", "color.surface-raised"],
+        "also": [{ "kind": "indicator", "on": ["color.inverse-surface"] }]
       },
-      "description": "Keyboard focus ring"
+      "description": "Keyboard focus ring, drawn outside the control at the focus offset; it never draws on primary"
     },
     "color.success": {
       "css": "--u-color-success",
@@ -779,6 +794,48 @@
       "axes": [],
       "owner": "system",
       "description": "Space between the text and the brand dot"
+    },
+    "scrim.opacity-modal": {
+      "css": "--u-scrim-opacity-modal",
+      "category": "scrim",
+      "role": "opacity",
+      "variant": "modal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the scrim behind a modal dialog"
+    },
+    "scrim.opacity-sheet": {
+      "css": "--u-scrim-opacity-sheet",
+      "category": "scrim",
+      "role": "opacity",
+      "variant": "sheet",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the scrim above an open sheet, which keeps the content underneath visible"
+    },
+    "halo.width": {
+      "css": "--u-halo-width",
+      "category": "halo",
+      "role": "width",
+      "tier": "comp",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Width of the soft ring around a map cluster"
+    },
+    "halo.opacity": {
+      "css": "--u-halo-opacity",
+      "category": "halo",
+      "role": "opacity",
+      "tier": "comp",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the link color in the ring around a map cluster"
     },
     "glass.tint": {
       "css": "--u-glass-tint",

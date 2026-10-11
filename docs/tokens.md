@@ -56,14 +56,28 @@ cannot set them (the build stops with an error if it tries).
 | `brand` (the brand dot)                  | brand  | surfaces                    | 4.5:1 / 7:1              |
 | `inverse-surface`, `on-inverse-surface`  | brand  | each other                  | 4.5:1 / 7:1              |
 | `scrim`                                  | brand  | (always mixed with alpha)   | none                     |
-| `focus`                                  | system | surfaces                    | 3:1 / 4.5:1              |
+| `track`                                  | system | surfaces                    | 3:1 / 4.5:1              |
+| `focus`                                  | system | surfaces; `inverse-surface` | 3:1 / 4.5:1; 3:1 / 3:1   |
 | `success`, `warning`, `danger`, `info`   | system | surfaces, with state layers | 4.5:1 / 7:1              |
 | `chart-1` to `chart-5`, `chart-other`    | system | surfaces                    | 4.5:1 in both            |
 
 Interaction states are state layers, not a hover color per role: `--u-state-hover-layer` and
 `--u-state-pressed-layer` are `primary` mixed at `--u-state-hover-opacity` and
 `--u-state-pressed-opacity` over whatever surface a control sits on. The focus ring is
-`var(--u-state-focus-width) solid var(--u-color-focus)` at `--u-state-focus-offset`.
+`var(--u-state-focus-width) solid var(--u-color-focus)` at `--u-state-focus-offset`. It is drawn outside the
+control, on the surface around it, so it never draws on primary: a control filled with primary always
+takes the ring at the offset, never inset. Besides the surfaces, the registry lists `inverse-surface` as a
+further background for focus (`contrast.also`, kind `indicator`), and the solver holds it at 3:1 there at
+both contrast levels; 4.5:1 on a light surface and a dark one at once is out of reach for any color.
+
+Translucent colors come from tokens, never from a literal percentage. The scrim is mixed at
+`--u-scrim-opacity-modal` (0.75, behind a modal dialog) or `--u-scrim-opacity-sheet` (0.55, above an open
+sheet, where the content underneath stays in view), as
+`color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent)`. The
+unfilled part of a slider is `track`, a non-text boundary the solver holds at 3:1 (4.5:1 at more contrast)
+from `border-strong`. The ring around a map cluster is `--u-halo-width` of the link color at
+`--u-halo-opacity`. `npm run lint:css` rejects a role color mixed at a literal percentage in a kit
+stylesheet.
 
 ### Status markers
 
@@ -82,8 +96,9 @@ The marker is decorative; the words next to it carry the meaning:
 <p><span class="u-status" data-u-status="danger" aria-hidden="true"></span> Payment failed</p>
 ```
 
-The glyph is CSS generated content (no SVG, no `data:` URI), so it works under a strict CSP and stays
-visible in forced colors, where the fill drops out.
+The glyph is CSS generated content (no SVG, no `data:` URI), so it works under a strict CSP. In forced
+colors each marker is filled with the system text color and its glyph is drawn in the page color, so all
+four shapes and the glyphs stay visible.
 
 ## Motion
 
@@ -123,8 +138,9 @@ drawn on the sheet, which is itself the drag surface, and range inputs take a 44
 `tests/target-size.spec.mjs` measures this with `elementFromPoint` across the catalog examples.
 
 `data-u-density="compact"` on any container tightens the components inside it (`comfortable` is the
-default). Components read `--u-density-control`, `-control-pad`, `-row`, `-cell`, `-pad` and `-gap`; on a
-coarse pointer a compact container keeps control and row heights at the touch size.
+default), and `data-u-density="comfortable"` restores the default inside a compact container; the nearest
+container wins. Components read `--u-density-control`, `-control-pad`, `-row`, `-cell`, `-pad` and `-gap`;
+on a coarse pointer a compact container keeps control and row heights at the touch size.
 
 ## Axes
 
@@ -132,10 +148,17 @@ coarse pointer a compact container keeps control and row heights at the touch si
 | -------- | -------------------- | -------------------------- | -------------------------------------------------------------------- |
 | brand    | `neutral`, `uniform` | `neutral`                  | `data-u-brand` on any element, plus `dist/uniform.css` for `uniform` |
 | mode     | `light`, `dark`      | the device's color scheme  | `data-u-theme` on any element                                        |
-| contrast | `standard`, `more`   | the device's contrast need | `data-u-contrast="more"` on any element                              |
+| contrast | `standard`, `more`   | the device's contrast need | `data-u-contrast` on any element                                     |
 
-Each attribute applies to the element and everything inside it, and an element's own value wins over an
-ancestor's. Density is set per component and is not an axis.
+Each attribute applies to the element and everything inside it. The nearest element that sets an axis
+wins, in either nesting order and whatever order the stylesheets load in, and an element's own value wins
+over an ancestor's: `data-u-theme="light"` inside `data-u-theme="dark"` is light, and
+`data-u-brand="neutral"` inside `data-u-brand="uniform"` is neutral. Density is set per component and is
+not an axis.
+
+`data-u-contrast="standard"` restores the standard roles inside a `data-u-contrast="more"` subtree, but
+never below the device's need: when the device asks for more contrast (`prefers-contrast: more`), every
+element keeps the more-contrast roles, whatever its attribute says.
 
 - **Public sites** set nothing and follow the device (`prefers-color-scheme`, `prefers-contrast`).
 - **Apps are dark-first:** put `data-u-theme="dark"` on the root element (`<html>` or the `.u-root`),
@@ -159,18 +182,24 @@ The mode output stays `@media`-based rather than `light-dark()`, which is above 
 
 ### How the CSS applies three axes
 
-Each axis is one stage, so no rule needs to know about the other two:
+Every axis travels by inheritance, so the nearest element that sets it decides it:
 
-1. **Brand:** the brand rule declares, for every role that varies, one internal companion per mode and
-   contrast level (`--u-light-color-surface`, `--u-dark-more-color-surface`, …).
-2. **Mode:** the mode rule points each role at its mode's companion and keeps a more-contrast companion
-   beside it.
-3. **Contrast:** the more-contrast rule (the media query or `data-u-contrast="more"`) points each role at
-   that companion.
+1. **Brand:** the brand rule (on `:root` for the default brand, and on `[data-u-brand="<name>"]`) declares,
+   for every role on the brand axis, one internal companion per mode and contrast level
+   (`--u-light-color-surface`, `--u-dark-more-color-surface`, …). Descendants inherit the nearest brand's.
+2. **Mode and contrast:** two pairs of internal space toggles (`--u-mode-light` and `--u-mode-dark`,
+   `--u-contrast-standard` and `--u-contrast-more`) are set on `:root` from the device and on every element
+   with `data-u-theme` or `data-u-contrast`. The active value's toggle is empty and the other is the
+   guaranteed-invalid `initial`, so descendants inherit the nearest setting.
+3. **Roles:** one rule picks each role's value with the toggles, for example
+   `--u-color-surface: var(--u-mode-dark, var(--u-light-color-surface)) var(--u-mode-light, var(--u-dark-color-surface))`:
+   the first part is empty in dark mode and the second is empty in light mode.
 
-These rules match the root, every `.u-root` and every element carrying one of the axis attributes, so a
-subtree can change any axis. Companions are internal: they are listed under `internal` in
-`dist/tokens/registry.json`, never in the catalog's custom properties, and never belong in your CSS.
+The role rule matches the root, every `.u-root` and every element carrying one of the axis attributes, so
+it is evaluated again wherever an axis changes and a subtree can change any axis. Companions and toggles
+are internal: they are listed under `internal` in `dist/tokens/registry.json`, never in the catalog's
+custom properties, and never belong in your CSS. A role's computed value can carry surrounding spaces;
+trim it when you read it from script.
 
 ## The color engine
 
@@ -308,5 +337,7 @@ how an adopter generates and loads its own brand (`node scripts/brand.mjs`). In 
 `--u-color-surface`, `--u-fg` to `--u-color-on-surface`, `--u-surface` to `--u-color-surface-raised`,
 `--u-line` to `--u-color-border` and `--u-hover` to `--u-state-hover-layer`. `dist/compat.css` declares
 every old name as an alias of its new one, so a page that still uses the old names keeps its colors while
-it migrates. Brand palette names (`--u-ink`, `--u-signal`, `--u-lake` and the rest) map to the role they
+it migrates. It also treats the pre-1.0 `data-theme="light"` and `data-theme="dark"` attributes exactly like
+`data-u-theme` (the nearest one wins, over the device's preference), and repeats every rule that used a
+renamed class or attribute under its old name. Brand palette names (`--u-ink`, `--u-signal`, `--u-lake` and the rest) map to the role they
 served, which follows the mode.

@@ -53,6 +53,10 @@
       "$type": "color",
       "$value": "{mode.more.color.scrim}"
     },
+    "track": {
+      "$type": "color",
+      "$value": "{mode.more.color.track}"
+    },
     "focus": {
       "$type": "color",
       "$value": "{mode.more.color.focus}"

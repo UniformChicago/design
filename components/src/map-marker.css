@@ -23,16 +23,29 @@
   outline-offset: var(--u-state-focus-offset);
 }
 
-.u-map-marker[data-u-preview="true"] {
-  outline: var(--u-state-focus-width) solid var(--u-color-link);
-  outline-offset: var(--u-state-focus-width);
+/* Preview: the marker of the record being looked at in the list. It takes the pressed treatment (an
+   on-surface border and ring over the pressed layer, raised one elevation step) and never an outline, so it
+   cannot be mistaken for keyboard focus. In forced colors the border is drawn in Highlight. */
+.u-map-marker[data-u-preview="true"]:not([aria-pressed="true"]) {
+  border-color: var(--u-color-on-surface);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  box-shadow:
+    inset 0 0 0 2px var(--u-color-on-surface),
+    var(--u-elevation-2);
+}
+
+@media (forced-colors: active) {
+  .u-map-marker[data-u-preview="true"] {
+    border-color: Highlight;
+  }
 }
 
 .u-map-marker--cluster {
   width: 48px;
   height: 48px;
   border-radius: var(--u-radius-full);
-  outline: 5px solid color-mix(in srgb, var(--u-color-link) 18%, transparent);
+  outline: var(--u-halo-width) solid
+    color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
   font-size: var(--u-font-size-lede);
 }
 

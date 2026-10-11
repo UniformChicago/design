@@ -2,7 +2,8 @@
    tokens.css for each brand, mode and contrast level; nothing here sets a color value.
 
    Status marker: each status role carries a shape and a glyph as well as a hue, so status never depends
-   on color alone, in forced colors (where fills drop out and the glyph remains) or for color-blind readers.
+   on color alone, in forced colors (where every marker is drawn in system colors and keeps its shape and
+   glyph) or for color-blind readers.
      success  circle    ✓
      warning  triangle  !
      danger   octagon   ×
@@ -56,13 +57,13 @@
   content: "\00d7";
 }
 
-/* Forced colors: the fills give way to system colors and every marker keeps its glyph, outlined. */
+/* Forced colors: the hue gives way to system colors, and the shape stays. Each marker is filled with the
+   text color and its glyph is cut out in the page color; author system colors are kept in forced colors,
+   and the clip path and radius that draw the shape are not colors, so all four shapes remain. */
 @media (forced-colors: active) {
   .u-status,
   .u-status[data-u-status] {
-    border: 1px solid CanvasText;
-    background: Canvas;
-    color: CanvasText;
-    clip-path: none;
+    background: CanvasText;
+    color: Canvas;
   }
 }

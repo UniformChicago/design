@@ -1,15 +1,21 @@
 // Turns the resolved theme (build/theme.mjs) into token values and the CSS that applies them.
 //
-// CSS applies the three axes in three stages, so no rule has to know more than one axis:
+// CSS applies the three axes by inheritance, so the nearest ancestor that sets an axis always wins,
+// whatever the nesting order and whatever order the stylesheets load in:
 //   1. brand     a brand rule declares, for every token that varies, one companion per mode and contrast
-//                (--u-light-color-surface, --u-dark-more-color-surface, …);
-//   2. mode      a mode rule points each token at its mode's companion and keeps the more-contrast
-//                companion beside it (--u-color-surface: var(--u-light-color-surface);
-//                --u-more-color-surface: var(--u-light-more-color-surface));
-//   3. contrast  a more-contrast rule points each token at its more companion.
-// Every rule matches the root, every .u-root and every element that carries data-u-theme, data-u-brand
-// or data-u-contrast, so var() always resolves on the element that declared it and a subtree can change
-// any axis. Companions are internal: they are listed in the registry output as such and never in the
+//                (--u-light-color-surface, --u-dark-more-color-surface, …) on :root and on the element that
+//                names the brand; descendants inherit them from the nearest one;
+//   2. mode and  two pairs of space toggles (--u-mode-light/--u-mode-dark, --u-contrast-standard/
+//      contrast  --u-contrast-more) are set on :root from the device and on every element that sets
+//                data-u-theme or data-u-contrast; descendants inherit them from the nearest one. The
+//                toggle of the active value is an empty value and the other one is the guaranteed-invalid
+//                initial value, so var(--u-mode-dark, <light value>) yields the light value only in light
+//                mode, and var(--u-mode-light, <dark value>) yields the dark value only in dark mode;
+//   3. roles     one rule on the root, every .u-root and every element that sets an axis picks each
+//                token's value with the toggles: --u-color-surface: var(--u-mode-dark, …light…)
+//                var(--u-mode-light, …dark…). It is evaluated again wherever an axis changes, so a subtree
+//                can change any axis.
+// Companions and toggles are internal: they are listed in the registry output as such and never in the
 // public custom-property list.
 import { cssColor, MODES, CONTRASTS } from "./theme.mjs";
 import { remScaled } from "./type.mjs";
@@ -149,69 +155,114 @@ const prefix = (mode, more) => `--u-${mode}${more ? "-more" : ""}-`;
 const bare = (css) => css.slice("--u-".length);
 const block = (selector, decls) =>
   decls.length ? `${selector} {\n${decls.map((d) => `  ${d}`).join("\n")}\n}\n` : "";
+const indent = (css) => css.replace(/^(?=.)/gm, "  ");
 
-// Companion declarations for one brand: every token that varies by brand.
+// Space toggles, one per axis value. The active value's toggle is an empty value; the others are the
+// guaranteed-invalid initial value. Both inherit, so the nearest element that sets an axis decides it.
+export const TOGGLES = {
+  mode: { light: "--u-mode-light", dark: "--u-mode-dark" },
+  contrast: { standard: "--u-contrast-standard", more: "--u-contrast-more" },
+};
+export const toggles = (axis, value) =>
+  Object.entries(TOGGLES[axis]).map(([v, name]) => `${name}: ${v === value ? " " : "initial"};`);
+
+// Tokens on the brand stage: every token whose registry axes include the brand, whether or not the
+// shipped brands differ on it, so an adopter's brand (scripts/brand.mjs) can set every one of them. They
+// carry a more-contrast companion whenever the registry lets them vary by contrast.
+const branded = (t) => !t.derived && t.role.axes.includes("brand");
+const moreStaged = (t) => t.role.axes.includes("contrast");
+
+// Companion declarations for one brand: every token on the brand stage, for both modes and levels.
 export function brandDeclarations(table, brand) {
   const out = [];
-  for (const { role, values, varies, derived } of Object.values(table)) {
-    if (derived || !varies.brand) continue;
+  for (const t of Object.values(table)) {
+    if (!branded(t)) continue;
+    const { role, values } = t;
     for (const m of MODES) {
       out.push(`${prefix(m, false)}${bare(role.css)}: ${values[brand][m].standard.css};`);
-      if (varies.contrast) out.push(`${prefix(m, true)}${bare(role.css)}: ${values[brand][m].more.css};`);
+      if (moreStaged(t)) out.push(`${prefix(m, true)}${bare(role.css)}: ${values[brand][m].more.css};`);
     }
   }
   return [...out, ...(EXTRAS.get(table)?.[brand] || [])];
 }
 
-// Internal companion names, so the catalog can keep them out of the public list.
+// Internal companion and toggle names, so the catalog can keep them out of the public list.
 export function companionNames(table) {
-  const names = [];
-  for (const { role, varies, derived } of Object.values(table)) {
-    if (derived || (!varies.brand && !varies.mode && !varies.contrast)) continue;
-    if (varies.contrast) names.push(`--u-more-${bare(role.css)}`);
-    if (varies.brand)
-      for (const m of MODES) {
-        names.push(`${prefix(m, false)}${bare(role.css)}`);
-        if (varies.contrast) names.push(`${prefix(m, true)}${bare(role.css)}`);
-      }
+  const names = Object.values(TOGGLES).flatMap((axis) => Object.values(axis));
+  for (const t of Object.values(table)) {
+    if (!branded(t)) continue;
+    for (const m of MODES) {
+      names.push(`${prefix(m, false)}${bare(t.role.css)}`);
+      if (moreStaged(t)) names.push(`${prefix(m, true)}${bare(t.role.css)}`);
+    }
   }
   return names.sort();
 }
 
-const modeDeclarations = (table, mode, defaultBrand) => {
+// "Unless <other value>, this value": the expression yields `a` when the axis is `first`, `b` otherwise.
+const choose = (axis, [first, a], [second, b]) =>
+  a === b ? a : `var(${TOGGLES[axis][second]}, ${a}) var(${TOGGLES[axis][first]}, ${b})`;
+
+// One declaration per token on the brand stage or varying by mode or contrast: the value for the
+// inherited brand, mode and contrast.
+export function roleDeclarations(table, defaultBrand) {
   const out = [];
-  for (const { role, values, varies, derived } of Object.values(table)) {
-    if (derived || (!varies.brand && !varies.mode && !varies.contrast)) continue;
+  for (const t of Object.values(table)) {
+    const { role, values, varies } = t;
+    if (t.derived || (!branded(t) && t.constant)) continue;
     const name = bare(role.css);
-    if (varies.brand) {
-      out.push(`${role.css}: var(${prefix(mode, false)}${name});`);
-      if (varies.contrast) out.push(`--u-more-${name}: var(${prefix(mode, true)}${name});`);
-    } else {
-      out.push(`${role.css}: ${values[defaultBrand][mode].standard.css};`);
-      if (varies.contrast) out.push(`--u-more-${name}: ${values[defaultBrand][mode].more.css};`);
-    }
+    const level = (mode) => {
+      if (branded(t)) {
+        const standard = `var(${prefix(mode, false)}${name})`;
+        if (!moreStaged(t)) return standard;
+        return choose("contrast", ["standard", standard], ["more", `var(${prefix(mode, true)}${name})`]);
+      }
+      const { standard, more } = values[defaultBrand][mode];
+      return varies.contrast
+        ? choose("contrast", ["standard", standard.css], ["more", more.css])
+        : standard.css;
+    };
+    out.push(`${role.css}: ${choose("mode", ["light", level("light")], ["dark", level("dark")])};`);
   }
   return out;
-};
+}
 
-const contrastDeclarations = (table) =>
+const derivedDeclarations = (table, defaultBrand) =>
   Object.values(table)
-    .filter(({ varies, derived }) => !derived && varies.contrast)
-    .map(({ role }) => `${role.css}: var(--u-more-${bare(role.css)});`);
-
-// The core token CSS: constants, the default brand, the three mode forms, more contrast and derived
-// tokens. Brand-specific stylesheets add only a brand-stage rule (brandCss).
-export function themeCss(table, defaultBrand) {
-  const constants = Object.values(table)
-    .filter((t) => t.constant && !t.derived)
-    .map((t) => `${t.role.css}: ${t.first};`);
-  const derived = Object.values(table)
     .filter((t) => t.derived)
     .map((t) => `${t.role.css}: ${t.values[defaultBrand].light.standard.css};`);
-  const light = modeDeclarations(table, "light", defaultBrand);
-  const dark = modeDeclarations(table, "dark", defaultBrand);
-  const more = contrastDeclarations(table);
-  const indent = (css) => css.replace(/^(?=.)/gm, "  ");
+
+// The role rule's selector: every element where an axis can change, plus the root and every .u-root.
+const roleSelector = (extra = []) => `:where(${[R_ALL, ...extra].join(", ")})`;
+
+// The axis rules: device defaults on :root, then the attributes. data-u-contrast="standard" restores the
+// standard roles inside a more subtree, but never below the device's need: under prefers-contrast: more
+// every element keeps the more-contrast roles.
+const axisRules = (attribute = { theme: "data-u-theme", contrast: "data-u-contrast" }) => {
+  const rules = [];
+  if (attribute.theme)
+    for (const mode of MODES) rules.push(block(`[${attribute.theme}="${mode}"]`, toggles("mode", mode)));
+  if (attribute.contrast) {
+    for (const level of CONTRASTS)
+      rules.push(block(`[${attribute.contrast}="${level}"]`, toggles("contrast", level)));
+    rules.push(
+      `@media (prefers-contrast: more) {\n${indent(block(`[${attribute.contrast}="standard"]`, toggles("contrast", "more")))}}\n`,
+    );
+  }
+  return rules.join("");
+};
+
+// Inputs of the compatibility stylesheet, kept from the last themeCss call (build/build.mjs builds the
+// theme before compat.css).
+let THEME = null;
+
+// The core token CSS: constants, the default brand, the axis toggles, the role rule and derived tokens.
+// Brand-specific stylesheets add only a brand-stage rule (brandCss).
+export function themeCss(table, defaultBrand) {
+  THEME = { table, defaultBrand };
+  const constants = Object.values(table)
+    .filter((t) => t.constant && !t.derived && !branded(t))
+    .map((t) => `${t.role.css}: ${t.first};`);
   // Reduced motion: every duration the registry marks "reduced" resolves to its reduced value (instant), so
   // transitions and animations written with the tokens stop moving without any component knowing.
   const reduced = Object.values(table)
@@ -219,43 +270,47 @@ export function themeCss(table, defaultBrand) {
     .map((t) => `${t.role.css}: ${t.role.reduced};`);
   return [
     block(":where(:root, .u-root)", constants),
-    block(
-      `:where(${R_ALL}),\n[data-u-brand="${defaultBrand}"] :where(${R_DESC}),\n[data-u-brand="${defaultBrand}"][data-u-brand]`,
-      brandDeclarations(table, defaultBrand),
-    ),
-    block(":where(:root, .u-root, [data-u-brand], [data-u-contrast])", light),
-    `@media (prefers-color-scheme: dark) {\n${indent(block(":where(:root, .u-root, [data-u-brand], [data-u-contrast])", dark))}}\n`,
-    block(
-      ':where([data-u-theme="dark"] :is(.u-root, [data-u-brand], [data-u-contrast])),\n[data-u-theme="dark"]',
-      dark,
-    ),
-    block(
-      ':where([data-u-theme="light"] :is(.u-root, [data-u-brand], [data-u-contrast])),\n[data-u-theme="light"]',
-      light,
-    ),
-    `@media (prefers-contrast: more) {\n${indent(block(`:is(${R_ALL})`, more))}}\n`,
-    block(`[data-u-contrast="more"],\n[data-u-contrast="more"] :where(${R_DESC})`, more),
-    block(`:where(${R_ALL})`, derived),
-    `@media (prefers-reduced-motion: reduce) {\n${indent(block(`:where(${R_ALL})`, reduced))}}\n`,
+    block(`:where(:root),\n[data-u-brand="${defaultBrand}"]`, brandDeclarations(table, defaultBrand)),
+    block(":where(:root)", [...toggles("mode", "light"), ...toggles("contrast", "standard")]),
+    `@media (prefers-color-scheme: dark) {\n${indent(block(":where(:root)", toggles("mode", "dark")))}}\n`,
+    `@media (prefers-contrast: more) {\n${indent(block(":where(:root)", toggles("contrast", "more")))}}\n`,
+    axisRules(),
+    block(roleSelector(), [
+      ...roleDeclarations(table, defaultBrand),
+      ...derivedDeclarations(table, defaultBrand),
+    ]),
+    `@media (prefers-reduced-motion: reduce) {\n${indent(block(roleSelector(), reduced))}}\n`,
   ].join("");
 }
 
-// A brand stylesheet: the brand stage only, active under data-u-brand="<brand>". With `everywhere`, the
-// same declarations apply to the whole document without the attribute (used by the Playground preview,
-// whose page cannot load a further stylesheet).
+// A brand stylesheet: the brand stage only, active under data-u-brand="<brand>" (the nearest brand wins
+// by inheritance). With `everywhere`, the same declarations apply to the whole document without the
+// attribute (used by the Playground preview, whose page cannot load a further stylesheet).
 export function brandCss(table, brand, { everywhere = false } = {}) {
-  const selector = everywhere
-    ? `:where(${R_ALL})`
-    : `[data-u-brand="${brand}"] :where(${R_DESC}),\n[data-u-brand="${brand}"][data-u-brand]`;
+  const selector = everywhere ? ":where(:root)" : `[data-u-brand="${brand}"]`;
   return block(selector, brandDeclarations(table, brand));
 }
 
-// Pre-1.0 custom properties as aliases of their new names, declared wherever the roles are.
+// compat.css's token layer: the pre-1.0 theme attribute sets the mode like data-u-theme and the role rule
+// is evaluated on it, and pre-1.0 custom properties are aliases of their new names, declared wherever
+// the roles are.
 export function aliasCss(renames) {
+  const old = Object.entries(renames.attributes || {}).find(([, now]) => now === "data-u-theme")?.[0];
+  const extra = old ? [`[${old}]`] : [];
   const decls = Object.entries(renames.customProperties || {})
     .filter(([old]) => old.startsWith("--u-"))
     .map(([old, now]) => `${old}: var(${now});`);
-  return block(`:where(${R_ALL})`, decls);
+  if (old && !THEME) throw new Error("aliasCss: build the theme (themeCss) before compat.css");
+  return [
+    old ? axisRules({ theme: old }) : "",
+    old
+      ? block(`:where([${old}])`, [
+          ...roleDeclarations(THEME.table, THEME.defaultBrand),
+          ...derivedDeclarations(THEME.table, THEME.defaultBrand),
+        ])
+      : "",
+    block(roleSelector(extra), decls),
+  ].join("");
 }
 
 const plainValue = (role, v) => {

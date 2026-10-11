@@ -12,6 +12,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { contrast, composite, quantize, apca } from "../build/color.mjs";
 import { resolveTokens } from "../build/dtcg.mjs";
+import { contrastPairs } from "../build/theme.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const VERBOSE = process.argv.includes("--verbose");
@@ -42,26 +43,23 @@ for (const inputs of combos) {
   const get = (path) => rgbOf(tokens.get(path), `${label} ${path}`);
   const policy = system.contrast[inputs.contrast];
   const layers = ["state.hover-layer", "state.pressed-layer"].map(get);
-  for (const [path, role] of Object.entries(registry.roles)) {
-    if (!role.contrast) continue;
-    const need = policy[role.contrast.kind];
+  for (const { path, on, kind, states } of contrastPairs(registry)) {
+    const need = policy[kind];
     const fg = get(path);
-    for (const on of role.contrast.on) {
-      const base = over(get(on), WHITE);
-      const backgrounds = [[on, base]];
-      if (role.contrast.states)
-        layers.forEach((layer, i) =>
-          backgrounds.push([`${on} + ${i ? "pressed" : "hover"} layer`, over(layer, base)]),
-        );
-      for (const [name, bg] of backgrounds) {
-        pairs++;
-        const ratio = contrast(over(fg, bg), bg);
-        const lc = apca(over(fg, bg), bg);
-        if (role.contrast.kind === "text") advisory.push({ label, pair: `${path} on ${name}`, lc });
-        const line = `${label}: ${path} on ${name} ${ratio.toFixed(2)}:1 (needs ${need}:1, ${role.contrast.kind}) APCA Lc ${lc.toFixed(1)}`;
-        if (ratio < need) failures.push(line);
-        else if (VERBOSE) console.log(`  ✓ ${line}`);
-      }
+    const base = over(get(on), WHITE);
+    const backgrounds = [[on, base]];
+    if (states)
+      layers.forEach((layer, i) =>
+        backgrounds.push([`${on} + ${i ? "pressed" : "hover"} layer`, over(layer, base)]),
+      );
+    for (const [name, bg] of backgrounds) {
+      pairs++;
+      const ratio = contrast(over(fg, bg), bg);
+      const lc = apca(over(fg, bg), bg);
+      if (kind === "text") advisory.push({ label, pair: `${path} on ${name}`, lc });
+      const line = `${label}: ${path} on ${name} ${ratio.toFixed(2)}:1 (needs ${need}:1, ${kind}) APCA Lc ${lc.toFixed(1)}`;
+      if (ratio < need) failures.push(line);
+      else if (VERBOSE) console.log(`  ✓ ${line}`);
     }
   }
   // Glass: every allowed text role over every gray backdrop, tint at the published opacity, sheen on top.

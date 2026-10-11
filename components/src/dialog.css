@@ -12,7 +12,7 @@
 }
 
 .u-dialog::backdrop {
-  background: color-mix(in srgb, var(--u-color-scrim) 75%, transparent);
+  background: color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
 }
 
 .u-dialog .u-actions {

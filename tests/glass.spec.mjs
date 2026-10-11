@@ -6,6 +6,7 @@ import { readPng } from "./support/png.mjs";
 // The glass material (u-glass): legible over any backdrop at the solved tint, and an opaque surface
 // wherever translucency is not available or not wanted (no backdrop-filter, forced colors, print).
 const SUPPORTS = "@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px)))";
+const POLICY = { standard: 4.5, more: 7 };
 const role = (brand, mode, name) => parseHex(tokens.themes[brand][mode].standard.color[name]);
 const parse = (css) => css.match(/[\d.]+/g).map(Number);
 const channels = (css) =>
@@ -41,30 +42,33 @@ const style = (page) =>
 test.describe("legibility over a white and a black backdrop", () => {
   for (const brand of ["neutral", "uniform"])
     for (const mode of ["light", "dark"])
-      for (const [material, texts] of [
-        ["frosted", ["on-surface", "on-surface-muted"]],
-        ["glass", ["on-surface"]],
-      ])
-        for (const [name, backdrop] of [
-          ["white", "#ffffff"],
-          ["black", "#000000"],
+      for (const level of ["standard", "more"])
+        for (const [material, texts] of [
+          ["frosted", ["on-surface", "on-surface-muted"]],
+          ["glass", ["on-surface"]],
         ])
-          test(`${brand} ${mode} ${material} over ${name}`, async ({ page }) => {
-            await open(page, {
-              root: ` data-u-brand="${brand}" data-u-theme="${mode}"`,
-              glass: ` data-u-material="${material}"`,
-              backdrop,
+          for (const [name, backdrop] of [
+            ["white", "#ffffff"],
+            ["black", "#000000"],
+          ])
+            test(`${brand} ${mode} ${level} ${material} over ${name}`, async ({ page }) => {
+              await open(page, {
+                root: ` data-u-brand="${brand}" data-u-theme="${mode}" data-u-contrast="${level}"`,
+                glass: ` data-u-material="${material}"`,
+                backdrop,
+              });
+              const box = await page.locator("#card").boundingBox();
+              // A text-free patch of the rendered glass, away from the rim.
+              const clip = { x: box.x + box.width - 40, y: box.y + box.height - 40, width: 24, height: 24 };
+              const png = readPng(await page.screenshot({ clip }));
+              const pixel = png.pixel(Math.floor(png.width / 2), Math.floor(png.height / 2));
+              for (const text of texts) {
+                const color = parseHex(tokens.themes[brand][mode][level].color[text]);
+                expect(contrast(color, pixel), `${text} on the rendered ${material}`).toBeGreaterThanOrEqual(
+                  POLICY[level],
+                );
+              }
             });
-            const box = await page.locator("#card").boundingBox();
-            // A text-free patch of the rendered glass, away from the rim.
-            const clip = { x: box.x + box.width - 40, y: box.y + box.height - 40, width: 24, height: 24 };
-            const png = readPng(await page.screenshot({ clip }));
-            const pixel = png.pixel(Math.floor(png.width / 2), Math.floor(png.height / 2));
-            for (const text of texts) {
-              const ratio = contrast(role(brand, mode, text), pixel);
-              expect(ratio, `${text} on the rendered ${material}`).toBeGreaterThanOrEqual(4.5);
-            }
-          });
 });
 
 test("the rendered tint really is translucent: the same glass differs over white and over black", async ({
@@ -143,4 +147,93 @@ test("print renders solid", async ({ page }) => {
   expect(alphaOf(rendered.background)).toBe(1);
   expect(rendered.filter).toBe("none");
   expect(rendered.image).toBe("none");
+});
+
+// The shell header is the frosted material: muted text included, legible over any backdrop at the
+// standard and the more-contrast policy, and opaque wherever glass is.
+const header = ({ root = "", backdrop = "#808080" }) =>
+  `<!doctype html><html${root}><head><meta name="viewport" content="width=device-width, initial-scale=1" />` +
+  `<link rel="stylesheet" href="/dist/design.css" /><link rel="stylesheet" href="/dist/uniform.css" />` +
+  `<style>body{margin:0}.back{background:${backdrop};min-height:400px}</style></head>` +
+  `<body class="u-root"><div class="back"><header class="u-shell-header" id="bar"><span>Title</span>` +
+  `</header></div></body></html>`;
+const openHeader = async (page, options) => {
+  await page.goto("/dist/vars.css"); // any same-origin file; the page content is set below
+  await page.setContent(header(options), { waitUntil: "load" });
+};
+const headerStyle = (page) =>
+  page.evaluate(() => {
+    const css = getComputedStyle(document.getElementById("bar"));
+    return {
+      background: css.backgroundColor,
+      image: css.backgroundImage,
+      filter: css.backdropFilter || css.webkitBackdropFilter || "none",
+    };
+  });
+
+test.describe("shell header legibility over a white and a black backdrop", () => {
+  for (const brand of ["neutral", "uniform"])
+    for (const mode of ["light", "dark"])
+      for (const level of ["standard", "more"])
+        for (const [name, backdrop] of [
+          ["white", "#ffffff"],
+          ["black", "#000000"],
+        ])
+          test(`${brand} ${mode} ${level} over ${name}`, async ({ page }) => {
+            await openHeader(page, {
+              root: ` data-u-brand="${brand}" data-u-theme="${mode}" data-u-contrast="${level}"`,
+              backdrop,
+            });
+            expect((await headerStyle(page)).filter).toContain("blur");
+            const box = await page.locator("#bar").boundingBox();
+            // A text-free patch of the rendered header, away from the border.
+            const clip = { x: box.x + box.width - 40, y: box.y + 16, width: 24, height: 24 };
+            const png = readPng(await page.screenshot({ clip }));
+            const pixel = png.pixel(Math.floor(png.width / 2), Math.floor(png.height / 2));
+            for (const text of ["on-surface", "on-surface-muted"]) {
+              const color = parseHex(tokens.themes[brand][mode][level].color[text]);
+              expect(contrast(color, pixel), `${text} on the rendered header`).toBeGreaterThanOrEqual(
+                POLICY[level],
+              );
+            }
+          });
+});
+
+test("the shell header reads the glass tint, sheen and blur", async ({ page }) => {
+  await openHeader(page, { root: ' data-u-theme="light"' });
+  const rendered = await headerStyle(page);
+  const glass = await page.evaluate(() => {
+    const css = getComputedStyle(document.getElementById("bar"));
+    return {
+      alpha: css.getPropertyValue("--u-glass-tint-alpha-frosted").trim(),
+      blur: css.getPropertyValue("--u-glass-blur").trim(),
+    };
+  });
+  expect(alphaOf(rendered.background)).toBeCloseTo(Number(glass.alpha), 2);
+  expect(rendered.image).toContain("linear-gradient");
+  expect(rendered.filter).toContain(`blur(${glass.blur})`);
+});
+
+test("the shell header is opaque without backdrop-filter, in forced colors and in print", async ({
+  page,
+}) => {
+  await page.route("**/dist/design.css", async (route) => {
+    const response = await route.fetch();
+    const css = await response.text();
+    await route.fulfill({ response, body: css.replaceAll(SUPPORTS, "@supports (not-a-property: none)") });
+  });
+  await openHeader(page, {});
+  let rendered = await headerStyle(page);
+  expect(alphaOf(rendered.background)).toBe(1);
+  expect(rendered.filter).toBe("none");
+  await page.unroute("**/dist/design.css");
+  for (const media of [{ forcedColors: "active" }, { media: "print" }]) {
+    await openHeader(page, {});
+    await page.emulateMedia(media);
+    rendered = await headerStyle(page);
+    expect(alphaOf(rendered.background), JSON.stringify(media)).toBe(1);
+    expect(rendered.filter, JSON.stringify(media)).toBe("none");
+    expect(rendered.image, JSON.stringify(media)).toBe("none");
+    await page.emulateMedia({ forcedColors: "none", media: "screen" });
+  }
 });

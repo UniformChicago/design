@@ -19,7 +19,7 @@
   background: linear-gradient(
     to right,
     var(--u-color-link) var(--u-slider-progress),
-    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+    var(--u-color-track) var(--u-slider-progress)
   );
   border-radius: var(--u-radius-full);
 }
@@ -30,7 +30,7 @@
   background: linear-gradient(
     to left,
     var(--u-color-link) var(--u-slider-progress),
-    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+    var(--u-color-track) var(--u-slider-progress)
   );
 }
 
@@ -41,7 +41,7 @@
   background: linear-gradient(
     to right,
     var(--u-color-link) var(--u-slider-progress),
-    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+    var(--u-color-track) var(--u-slider-progress)
   );
   border-radius: var(--u-radius-full);
 }
@@ -52,7 +52,7 @@
   background: linear-gradient(
     to left,
     var(--u-color-link) var(--u-slider-progress),
-    color-mix(in srgb, var(--u-color-on-surface) 20%, transparent) var(--u-slider-progress)
+    var(--u-color-track) var(--u-slider-progress)
   );
 }
 

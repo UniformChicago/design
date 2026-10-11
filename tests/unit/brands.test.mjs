@@ -5,7 +5,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 import { contrast, composite, quantize } from "../../build/color.mjs";
-import { loadSources, resolveTheme, validateBrand, MODES, CONTRASTS } from "../../build/theme.mjs";
+import {
+  loadSources,
+  resolveTheme,
+  validateBrand,
+  contrastPairs,
+  MODES,
+  CONTRASTS,
+} from "../../build/theme.mjs";
 import { tokenTable, brandCss } from "../../build/tokens-out.mjs";
 
 const root = new URL("../..", import.meta.url).pathname;
@@ -30,17 +37,14 @@ test("a deliberately awkward brand (pale yellow keys) still meets every contrast
   for (const mode of MODES)
     for (const level of CONTRASTS) {
       const s = model.combos.butter[mode][level];
-      for (const [path, role] of Object.entries(registry.roles)) {
-        if (!role.contrast) continue;
-        for (const on of role.contrast.on) {
-          const bg = s[on.slice(6)].rgb;
-          const ratio = contrast(over(s[path.slice(6)], bg), bg);
-          pairs++;
-          assert.ok(
-            ratio >= system.contrast[level][role.contrast.kind],
-            `butter/${mode}/${level} ${path} on ${on}: ${ratio.toFixed(2)}`,
-          );
-        }
+      for (const { path, on, kind } of contrastPairs(registry)) {
+        const bg = s[on.slice(6)].rgb;
+        const ratio = contrast(over(s[path.slice(6)], bg), bg);
+        pairs++;
+        assert.ok(
+          ratio >= system.contrast[level][kind],
+          `butter/${mode}/${level} ${path} on ${on}: ${ratio.toFixed(2)}`,
+        );
       }
       // The glass tint is solved for this brand too.
       assert.ok(s.__glass.frosted > 0 && s.__glass.frosted <= 1);
