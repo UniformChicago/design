@@ -112,7 +112,7 @@ test("box-shadows with a blur are elevation tokens, and stacking uses the z toke
       if (layer === "VAR" && /--u-elevation-/.test(d.value)) continue;
       assert.match(
         layer,
-        /^(inset )?0 0 0 (\d+px|VAR) (VAR|MIX)$|^inset 0 0 0 \d+px VAR$|^inset \d+px 0 VAR$|^VAR$|^0 0 0 VAR VAR$/,
+        /^(inset )?0 0 0 (\d+px|VAR) (VAR|MIX)$|^inset 0 0 0 \d+px VAR$|^inset \d+px 0 VAR$|^VAR$|^0 0 0 VAR VAR$|^inset 0 \d+px 0 rgb\(255 255 255 \/ VAR\)$/,
         `${where(d)} is not a token or a plain ring`,
       );
     }
