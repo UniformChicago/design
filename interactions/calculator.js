@@ -4,6 +4,33 @@
 // from the string catalog. Elements with [data-u-calculator] connect themselves; UniformCalculator.connect(root,
 // { locale, strings }) connects one by hand.
 (function (root) {
+  // guard:begin (kept equal in every behavior file; see docs/debugging.md)
+  const guard = (name, fn, undo) =>
+    function (...args) {
+      const fail = (error) => {
+        const list = (globalThis.UniformErrors ??= []);
+        if (!list.some((e) => e.component == name && e.error?.name == error?.name)) {
+          console.error(`Uniform: ${name} failed`, error);
+          list.push({ component: name, error });
+        }
+        try {
+          undo?.(...args);
+        } catch {}
+      };
+      try {
+        const result = fn.apply(this, args);
+        return result?.then ? result.catch(fail) : result;
+      } catch (error) {
+        fail(error);
+      }
+    };
+  const script = globalThis.document?.currentScript?.src;
+  if (
+    script &&
+    (/[?&]u-debug(=|&|$)/.test(location.search) || globalThis.document.documentElement.dataset.uDebug != null)
+  )
+    import(new URL("debug.js", script));
+  // guard:end
   // Every user-visible word this script writes, with an English default. An adopter overrides any of them with
   // connect(root, { strings }), with window.UniformCalculatorStrings before this script runs, or for a whole
   // language with UniformStrings.add(locale, { "calculator.invalid": "…" }).
@@ -273,25 +300,29 @@
     // The static page carries English-format numbers; show them in the page locale.
     const prefix = element.querySelector("[data-u-currency-symbol]");
     if (prefix) prefix.textContent = symbol;
+    const run = guard("calculator", calculate);
     for (const field of fields) {
       const initial = Number(field.input.dataset.uValue);
       if (field.input.dataset.uValue !== undefined && Number.isFinite(initial))
         field.input.value = formatField(field, initial);
-      field.input.addEventListener("input", calculate, { signal });
+      field.input.addEventListener("input", run, { signal });
       // Format only after a valid commit; invalid text stays as typed.
       field.input.addEventListener(
         "change",
-        () => {
+        guard("calculator", () => {
           const result = read(field);
           if (result.ok) field.input.value = formatField(field, result.value);
-        },
+        }),
         { signal },
       );
     }
-    [downInput, termInput, includeTaxes].forEach((input) =>
-      input.addEventListener("input", calculate, { signal }),
-    );
-    calculate();
+    [downInput, termInput, includeTaxes].forEach((input) => input.addEventListener("input", run, { signal }));
+    try {
+      calculate();
+    } catch (error) {
+      lifetime.abort();
+      throw error;
+    }
     return () => lifetime.abort();
   }
 
@@ -305,7 +336,8 @@
   });
   const document = root.document;
   if (document) {
-    const connectAll = () => document.querySelectorAll("[data-u-calculator]").forEach((el) => connect(el));
+    const connectAll = () =>
+      document.querySelectorAll("[data-u-calculator]").forEach(guard("calculator", (el) => connect(el)));
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", connectAll);
     else connectAll();
   }

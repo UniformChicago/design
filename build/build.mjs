@@ -227,6 +227,14 @@ put("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
 put("catalog.js", "globalThis.UniformDesignCatalog = " + JSON.stringify(catalog) + ";\n");
 put("AGENTS.md", catalogMarkdown(catalog));
 put("context-menu.js", readFileSync(join(ROOT, "interactions/context-menu.js")));
+// debug.js carries the pre-1.0 names inline: a strict CSP page may not fetch renames.json.
+put(
+  "debug.js",
+  readFileSync(join(ROOT, "interactions/debug.js"), "utf8").replace(
+    "const RENAMES = null;",
+    () => `const RENAMES = ${JSON.stringify({ ...renames, $comment: undefined })};`,
+  ),
+);
 put("strings.js", readFileSync(join(ROOT, "interactions/strings.js")));
 put("format.js", readFileSync(join(ROOT, "interactions/format.js")));
 put("calculator.js", readFileSync(join(ROOT, "interactions/calculator.js")));

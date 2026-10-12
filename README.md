@@ -46,7 +46,7 @@ npm install --save-exact github:UniformChicago/design#v0.3.3
 
 The package name is `@uniformchicago/design`. Publishing to npm with provenance is decided in [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available; install from the Git tag. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, a zip, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
 
-Other ways in: [distribution](docs/distribution.md) (GitHub Release and how to verify it, jsDelivr with SRI hashes, self-hosted fonts), [tokens only](docs/tokens-only.md) (variables, JS and DTCG values without components) and [embed](docs/embed.md) (`design.embed.css` in Webflow, Squarespace and WordPress).
+Other ways in: [distribution](docs/distribution.md) (GitHub Release and how to verify it, jsDelivr with SRI hashes, self-hosted fonts), [tokens only](docs/tokens-only.md) (variables, JS and DTCG values without components) and [embed](docs/embed.md) (`design.embed.css` in Webflow, Squarespace and WordPress). When something does not work, see [debugging](docs/debugging.md): how the kit isolates failures and how `data-u-debug` reports setup problems.
 
 ### 2. Serve the assets
 

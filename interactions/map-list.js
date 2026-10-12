@@ -1,4 +1,31 @@
 (() => {
+  // guard:begin (kept equal in every behavior file; see docs/debugging.md)
+  const guard = (name, fn, undo) =>
+    function (...args) {
+      const fail = (error) => {
+        const list = (globalThis.UniformErrors ??= []);
+        if (!list.some((e) => e.component == name && e.error?.name == error?.name)) {
+          console.error(`Uniform: ${name} failed`, error);
+          list.push({ component: name, error });
+        }
+        try {
+          undo?.(...args);
+        } catch {}
+      };
+      try {
+        const result = fn.apply(this, args);
+        return result?.then ? result.catch(fail) : result;
+      } catch (error) {
+        fail(error);
+      }
+    };
+  const script = globalThis.document?.currentScript?.src;
+  if (
+    script &&
+    (/[?&]u-debug(=|&|$)/.test(location.search) || globalThis.document.documentElement.dataset.uDebug != null)
+  )
+    import(new URL("debug.js", script));
+  // guard:end
   // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
   // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
   const EN = {
@@ -82,7 +109,7 @@
     const located = (card) => card.hasAttribute(`data-${fields.lat}`);
     const abort = new AbortController();
     const listen = (target, name, handler) =>
-      target?.addEventListener(name, handler, { signal: abort.signal });
+      target?.addEventListener(name, guard("map-list", handler), { signal: abort.signal });
     const filter = root.querySelector("[data-u-map-filter]");
     const cards = [...root.querySelectorAll("[data-u-record]")];
     const pins = [...root.querySelectorAll("[data-u-pin]")];
@@ -448,7 +475,7 @@
         delete details.dataset.uState;
       };
       details.addEventListener("animationend", finish);
-      const timer = setTimeout(finish, 400);
+      const timer = setTimeout(guard("map-list", finish), 400);
       details.dataset.uState = "dismissing";
     }
     // On phones the details are a sheet on CSS scroll snap: the browser's own scroll physics drag it,
@@ -456,7 +483,7 @@
     // has settled on the dismissed snap position.
     listen(details, "scroll", () => {
       clearTimeout(settle);
-      if (sheetReady) settle = setTimeout(settleSheet, 120);
+      if (sheetReady) settle = setTimeout(guard("map-list", settleSheet), 120);
     });
     // A tap on the dimmed backdrop (the scroller itself, outside the sheet) dismisses the sheet.
     listen(details, "click", (event) => {
@@ -572,12 +599,19 @@
     const controller = mount(root, options);
     const abort = new AbortController();
     let renderer;
+    // A map failure is reported once; the list, filters and details keep working.
+    const failed = guard("map", (error) => {
+      throw error;
+    });
     try {
       renderer = (options.renderer || globalThis.UniformMapLibre).mount(
         root.querySelector(".u-map__canvas"),
         {
           ...options,
-          onState: controller.setState,
+          onState: guard("map-list", (state, error) => {
+            if (error) failed(error);
+            controller.setState(state);
+          }),
           onPreview: controller.preview,
           onSelect(id, keyboard, origin) {
             controller.select(id, origin);
@@ -586,8 +620,9 @@
         },
       );
     } catch (error) {
+      // The list, filters and details keep working without a map; connect() can be called again to retry.
+      failed(error);
       controller.setState("error");
-      controller.destroy();
       throw error;
     }
     for (const [event, callback] of [
@@ -596,7 +631,7 @@
       ["uniform:map-filter", (event) => renderer.filter(event.detail.ids)],
       ["uniform:map-retry", () => renderer.reload()],
     ])
-      root.addEventListener(event, callback, { signal: abort.signal });
+      root.addEventListener(event, guard("map-list", callback), { signal: abort.signal });
     controller.refresh();
     const initial = root.querySelector('[data-u-select][aria-pressed="true"]');
     if (initial) renderer.select(initial.dataset.uSelect);

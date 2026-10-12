@@ -58,6 +58,8 @@
       "UniformMapList": "Connects a map list: result cards, selection, filters and the details panel.",
       "UniformMap": "The map renderer adapter for Leaflet.",
       "UniformMapLibre": "The map renderer adapter for MapLibre GL.",
+      "UniformDebug": "Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs.",
+      "UniformErrors": "The failures the kit isolated, as { component, error } entries. A thrown handler or rejected promise in one component is reported once with console.error and recorded here; the page and the other components keep working.",
       "UniformDesignCatalog": "The component catalog as a script (dist/catalog.js)."
     },
     "attributes": {
@@ -150,6 +152,9 @@
       },
       "data-u-complete": {
         "description": "On a step marker: whether the step is complete."
+      },
+      "data-u-debug": {
+        "description": "On <html>: makes the kit's scripts load debug.js, which reports setup problems to the console. ?u-debug in the URL does the same."
       },
       "data-u-ready": {
         "description": "Set on a form once its script has connected."

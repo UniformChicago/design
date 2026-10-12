@@ -132,6 +132,40 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/debug.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformErrors",
+          "description": "The failures the kit isolated, as { component, error } entries. A thrown handler or rejected promise in one component is reported once with console.error and recorded here; the page and the other components keep working."
+        },
+        {
+          "kind": "variable",
+          "name": "UniformDebug",
+          "description": "Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformErrors",
+          "declaration": {
+            "name": "UniformErrors",
+            "module": "dist/debug.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UniformDebug",
+          "declaration": {
+            "name": "UniformDebug",
+            "module": "dist/debug.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/format.js",
       "declarations": [
         {

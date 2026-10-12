@@ -1,5 +1,32 @@
 // Optional Leaflet adapter. No provider or network request is enabled implicitly.
 (() => {
+  // guard:begin (kept equal in every behavior file; see docs/debugging.md)
+  const guard = (name, fn, undo) =>
+    function (...args) {
+      const fail = (error) => {
+        const list = (globalThis.UniformErrors ??= []);
+        if (!list.some((e) => e.component == name && e.error?.name == error?.name)) {
+          console.error(`Uniform: ${name} failed`, error);
+          list.push({ component: name, error });
+        }
+        try {
+          undo?.(...args);
+        } catch {}
+      };
+      try {
+        const result = fn.apply(this, args);
+        return result?.then ? result.catch(fail) : result;
+      } catch (error) {
+        fail(error);
+      }
+    };
+  const script = globalThis.document?.currentScript?.src;
+  if (
+    script &&
+    (/[?&]u-debug(=|&|$)/.test(location.search) || globalThis.document.documentElement.dataset.uDebug != null)
+  )
+    import(new URL("debug.js", script));
+  // guard:end
   // The one user-visible string this adapter writes (see interactions/strings.js).
   const EN = { "map.select": "Select {title}, {label}" };
   globalThis.UniformStrings?.define(EN);
@@ -110,16 +137,24 @@
       button.setAttribute("aria-pressed", "false");
       button.addEventListener(
         "click",
-        (event) => {
+        guard("map", (event) => {
           event.stopPropagation();
           onSelect(record.id, event.detail === 0, button);
-        },
+        }),
         { signal: abort.signal },
       );
       for (const name of ["pointerenter", "focus"])
-        button.addEventListener(name, () => onPreview(record.id), { signal: abort.signal });
+        button.addEventListener(
+          name,
+          guard("map", () => onPreview(record.id)),
+          { signal: abort.signal },
+        );
       for (const name of ["pointerleave", "blur"])
-        button.addEventListener(name, () => onPreview(null), { signal: abort.signal });
+        button.addEventListener(
+          name,
+          guard("map", () => onPreview(null)),
+          { signal: abort.signal },
+        );
       const marker = L.marker(record.location, {
         icon: L.divIcon({
           html: button,

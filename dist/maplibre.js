@@ -1,5 +1,32 @@
 // Default street-map adapter. Provider styles are configuration, not UI dependencies.
 (() => {
+  // guard:begin (kept equal in every behavior file; see docs/debugging.md)
+  const guard = (name, fn, undo) =>
+    function (...args) {
+      const fail = (error) => {
+        const list = (globalThis.UniformErrors ??= []);
+        if (!list.some((e) => e.component == name && e.error?.name == error?.name)) {
+          console.error(`Uniform: ${name} failed`, error);
+          list.push({ component: name, error });
+        }
+        try {
+          undo?.(...args);
+        } catch {}
+      };
+      try {
+        const result = fn.apply(this, args);
+        return result?.then ? result.catch(fail) : result;
+      } catch (error) {
+        fail(error);
+      }
+    };
+  const script = globalThis.document?.currentScript?.src;
+  if (
+    script &&
+    (/[?&]u-debug(=|&|$)/.test(location.search) || globalThis.document.documentElement.dataset.uDebug != null)
+  )
+    import(new URL("debug.js", script));
+  // guard:end
   // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
   // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
   const EN = {
@@ -142,17 +169,20 @@
       onAdd(map) {
         if (explicit) show(explicit);
         else {
-          const update = () => show(styleCredits(map));
+          const update = guard("map", () => show(styleCredits(map)));
           map.on("styledata", update);
           map.on("sourcedata", update);
           update();
           // Never drop a provider's credit silently: say how to supply it.
-          map.on("load", () => {
-            if (!styleCredits(map).length)
-              globalThis.console?.warn(
-                "Uniform map: the style declares no attribution. Pass provider.attribution with the credits its terms require.",
-              );
-          });
+          map.on(
+            "load",
+            guard("map", () => {
+              if (!styleCredits(map).length)
+                globalThis.console?.warn(
+                  "Uniform map: the style declares no attribution. Pass provider.attribution with the credits its terms require.",
+                );
+            }),
+          );
         }
         return element;
       },
@@ -287,10 +317,10 @@
         button.setAttribute("aria-pressed", String(record.id === selected));
         button.addEventListener(
           "click",
-          (event) => {
+          guard("map", (event) => {
             closeMembers(false);
             onSelect(record.id, event.detail === 0, origin);
-          },
+          }),
           { signal: memberListeners.signal },
         );
         list.append(button);
@@ -299,17 +329,17 @@
       close.type = "button";
       close.className = "u-button u-button--quiet";
       close.textContent = t("map.membersClose");
-      close.addEventListener("click", closeMembers, { signal: memberListeners.signal });
+      close.addEventListener("click", guard("map", closeMembers), { signal: memberListeners.signal });
       dialog.addEventListener(
         "close",
-        () => {
+        guard("map", () => {
           memberListeners.abort();
           dialog.remove();
           if (memberDialog === dialog) memberDialog = null;
           if (dialog.restoreFocus === false) return;
           if (origin.isConnected) origin.focus({ preventScroll: true });
           else root.focus({ preventScroll: true });
-        },
+        }),
         { once: true },
       );
       dialog.append(heading, hint, list, close);
@@ -348,7 +378,7 @@
           );
           button.addEventListener(
             "click",
-            (event) => {
+            guard("map", (event) => {
               event.stopPropagation();
               if (!clustered) {
                 onSelect(members[0].id, event.detail === 0, button);
@@ -383,15 +413,21 @@
                 duration: reduced() ? 0 : 300,
               });
               if (event.detail === 0) root.focus({ preventScroll: true });
-            },
+            }),
             { signal: markerListeners.signal },
           );
           for (const name of ["pointerenter", "focus"])
-            button.addEventListener(name, () => onPreview(clustered ? null : members[0].id), {
-              signal: markerListeners.signal,
-            });
+            button.addEventListener(
+              name,
+              guard("map", () => onPreview(clustered ? null : members[0].id)),
+              { signal: markerListeners.signal },
+            );
           for (const name of ["pointerleave", "blur"])
-            button.addEventListener(name, () => onPreview(null), { signal: markerListeners.signal });
+            button.addEventListener(
+              name,
+              guard("map", () => onPreview(null)),
+              { signal: markerListeners.signal },
+            );
           const marker = new M.Marker({ element: button, anchor: "center" });
           markers.set(key, { marker, button, members, markerListeners });
         }
@@ -450,8 +486,10 @@
           fadeDuration: reduced() ? 0 : 200,
           transformRequest: provider.transformRequest,
         });
-        map.on("styleimagemissing", (event) => {
-          // Styles may reference sprite patterns they lack; an empty image silences the warning.
+        // Every map event runs guarded: one failing callback is reported and the others keep running.
+        const on = (name, callback) => map.on(name, guard("map", callback));
+        // Styles may reference sprite patterns they lack; an empty image silences the warning.
+        on("styleimagemissing", (event) => {
           map.addImage(event.id, { width: 1, height: 1, data: new Uint8Array(4) });
         });
         map.addControl(attributionControl(provider.attribution), "bottom-right");
@@ -482,7 +520,7 @@
               if (typeof text === "function") button.append(text());
               else button.textContent = text;
               button.setAttribute("aria-label", label);
-              button.addEventListener("click", action, { signal: listeners.signal });
+              button.addEventListener("click", guard("map", action), { signal: listeners.signal });
               group.append(button);
             }
             this.element = group;
@@ -503,10 +541,10 @@
         const sync = () => {
           if (!disposed && epoch === generation) syncMarkers();
         };
-        map.on("moveend", sync);
-        map.on("resize", sync);
-        map.on("error", (event) => fail(event.error));
-        map.on("idle", () => {
+        on("moveend", sync);
+        on("resize", sync);
+        on("error", (event) => fail(event.error));
+        on("idle", () => {
           if (!disposed && epoch === generation && !failed && !ready) {
             ready = true;
             clearTimeout(timer);
@@ -518,13 +556,17 @@
         fail(error);
       }
     }
-    const resize = new ResizeObserver(() => {
-      if (root.clientWidth && root.clientHeight) map?.resize();
-    });
+    const resize = new ResizeObserver(
+      guard("map", () => {
+        if (root.clientWidth && root.clientHeight) map?.resize();
+      }),
+    );
     resize.observe(root);
-    const theme = new MutationObserver(() => {
-      if (style() !== currentStyle) reload();
-    });
+    const theme = new MutationObserver(
+      guard("map", () => {
+        if (style() !== currentStyle) reload();
+      }),
+    );
     theme.observe(themeRoot, { attributes: true, attributeFilter: ["data-u-theme"] });
     const api = {
       reload,
