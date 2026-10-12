@@ -115,12 +115,12 @@ export declare const tokens: {
     "warning": "#8a5600",
     "danger": "#b71824",
     "info": "#006d72",
-    "chart-1": "#1f68bc",
-    "chart-2": "#a75c00",
-    "chart-3": "#740e54",
-    "chart-4": "#585200",
-    "chart-5": "#502684",
-    "chart-other": "#616366"
+    "chart-1": "#b64e10",
+    "chart-2": "#0070a6",
+    "chart-3": "#494400",
+    "chart-4": "#740e54",
+    "chart-5": "#4b3d9d",
+    "chart-other": "#636363"
   },
   "themes": {
     "neutral": {
@@ -146,12 +146,12 @@ export declare const tokens: {
             "warning": "#8a5600",
             "danger": "#b71824",
             "info": "#006d72",
-            "chart-1": "#1f68bc",
-            "chart-2": "#a75c00",
-            "chart-3": "#740e54",
-            "chart-4": "#585200",
-            "chart-5": "#502684",
-            "chart-other": "#616366"
+            "chart-1": "#b64e10",
+            "chart-2": "#0070a6",
+            "chart-3": "#494400",
+            "chart-4": "#740e54",
+            "chart-5": "#4b3d9d",
+            "chart-other": "#636363"
           },
           "colorScheme": "light",
           "state": {
@@ -187,12 +187,12 @@ export declare const tokens: {
             "warning": "#643d00",
             "danger": "#910014",
             "info": "#004e52",
-            "chart-1": "#1f68bc",
-            "chart-2": "#a75c00",
-            "chart-3": "#740e54",
-            "chart-4": "#585200",
-            "chart-5": "#502684",
-            "chart-other": "#616366"
+            "chart-1": "#b64e10",
+            "chart-2": "#0070a6",
+            "chart-3": "#494400",
+            "chart-4": "#740e54",
+            "chart-5": "#4b3d9d",
+            "chart-other": "#636363"
           },
           "colorScheme": "light",
           "state": {
@@ -230,12 +230,12 @@ export declare const tokens: {
             "warning": "#f7ac4d",
             "danger": "#ff716a",
             "info": "#2bb3b9",
-            "chart-1": "#4087de",
-            "chart-2": "#d0750a",
-            "chart-3": "#ffa7d9",
-            "chart-4": "#e0d653",
-            "chart-5": "#c29fff",
-            "chart-other": "#9d9ea2"
+            "chart-1": "#ff9462",
+            "chart-2": "#0099e0",
+            "chart-3": "#938a00",
+            "chart-4": "#cd65a4",
+            "chart-5": "#cbcbff",
+            "chart-other": "#aeaeae"
           },
           "colorScheme": "dark",
           "state": {
@@ -271,12 +271,12 @@ export declare const tokens: {
             "warning": "#ffb75c",
             "danger": "#ffb2aa",
             "info": "#5ad7dd",
-            "chart-1": "#4087de",
-            "chart-2": "#d0750a",
-            "chart-3": "#ffa7d9",
-            "chart-4": "#e0d653",
-            "chart-5": "#c29fff",
-            "chart-other": "#9d9ea2"
+            "chart-1": "#ff9462",
+            "chart-2": "#0099e0",
+            "chart-3": "#938a00",
+            "chart-4": "#cd65a4",
+            "chart-5": "#cbcbff",
+            "chart-other": "#aeaeae"
           },
           "colorScheme": "dark",
           "state": {
@@ -316,12 +316,12 @@ export declare const tokens: {
             "warning": "#8a5600",
             "danger": "#b71824",
             "info": "#007075",
-            "chart-1": "#1f68bc",
-            "chart-2": "#a75c00",
-            "chart-3": "#740e54",
-            "chart-4": "#585200",
-            "chart-5": "#502684",
-            "chart-other": "#566671"
+            "chart-1": "#b64e10",
+            "chart-2": "#0070a6",
+            "chart-3": "#494400",
+            "chart-4": "#740e54",
+            "chart-5": "#4b3d9d",
+            "chart-other": "#636363"
           },
           "colorScheme": "light",
           "state": {
@@ -357,12 +357,12 @@ export declare const tokens: {
             "warning": "#673f00",
             "danger": "#950015",
             "info": "#005054",
-            "chart-1": "#1f68bc",
-            "chart-2": "#a75c00",
-            "chart-3": "#740e54",
-            "chart-4": "#585200",
-            "chart-5": "#502684",
-            "chart-other": "#566671"
+            "chart-1": "#b64e10",
+            "chart-2": "#0070a6",
+            "chart-3": "#494400",
+            "chart-4": "#740e54",
+            "chart-5": "#4b3d9d",
+            "chart-other": "#636363"
           },
           "colorScheme": "light",
           "state": {
@@ -400,12 +400,12 @@ export declare const tokens: {
             "warning": "#f7ac4d",
             "danger": "#ff716a",
             "info": "#2bb3b9",
-            "chart-1": "#4087de",
-            "chart-2": "#d0750a",
-            "chart-3": "#ffa7d9",
-            "chart-4": "#e0d653",
-            "chart-5": "#c29fff",
-            "chart-other": "#90a1ad"
+            "chart-1": "#ff9462",
+            "chart-2": "#0099e0",
+            "chart-3": "#938a00",
+            "chart-4": "#cd65a4",
+            "chart-5": "#cbcbff",
+            "chart-other": "#aeaeae"
           },
           "colorScheme": "dark",
           "state": {
@@ -441,12 +441,12 @@ export declare const tokens: {
             "warning": "#ffb75c",
             "danger": "#ffb1a9",
             "info": "#5ad7dd",
-            "chart-1": "#4087de",
-            "chart-2": "#d0750a",
-            "chart-3": "#ffa7d9",
-            "chart-4": "#e0d653",
-            "chart-5": "#c29fff",
-            "chart-other": "#90a1ad"
+            "chart-1": "#ff9462",
+            "chart-2": "#0099e0",
+            "chart-3": "#938a00",
+            "chart-4": "#cd65a4",
+            "chart-5": "#cbcbff",
+            "chart-other": "#aeaeae"
           },
           "colorScheme": "dark",
           "state": {

@@ -29,7 +29,7 @@
     "pressed-opacity": { "light": 0.12, "dark": 0.16 }
   },
   "dataviz": {
-    "$description": "Categorical chart colors. The engine searches these hue candidates for the set whose smallest pairwise difference, with and without simulated color-vision deficiency, is largest, keeps hues at least minHueGap degrees apart and each color at least minStatusDifference away from every status role, and solves each color's lightness against the surfaces it is drawn on.",
+    "$description": "Categorical chart colors. The engine searches these hue candidates for the set whose smallest pairwise difference, with and without simulated color-vision deficiency, is largest, keeps hues at least minHueGap degrees apart and each color at least minStatusDifference away from every status role, and solves each color's lightness against the surfaces it is drawn on. The \"other\" series is a system gray, OKLCH [lightness, chroma, hue] per mode, the same for every brand.",
     "count": 5,
     "chroma": 0.15,
     "hues": [
@@ -45,7 +45,7 @@
     "minDifference": 0.075,
     "minDifferenceWithOther": 0.07,
     "minStatusDifference": 0.05,
-    "other": { "light": "{palette.neutral.50}", "dark": "{palette.neutral.70}" }
+    "other": { "light": [0.5, 0, 0], "dark": [0.75, 0, 0] }
   },
   "glass": {
     "$description": "Glass materials: a tint of the surface over any backdrop, with a white sheen layer (glass.tint-sheen in base.tokens.json) on top. Each material lists the text roles allowed on it; accent-colored text never sits on glass. Solid is opaque.",

@@ -2,7 +2,7 @@
 //   Format module: groups and tokens, $-properties, naming, curly-brace and $ref aliases, type rules.
 //   Color module: { colorSpace, components, alpha?, hex? }.
 //   Resolver module: { version: "2025.10", sets, modifiers, resolutionOrder }.
-import { MODES, CONTRASTS } from "./theme.mjs";
+import { MODES, CONTRASTS } from "./theme-engine.mjs";
 import { dtcgColor } from "./tokens-out.mjs";
 
 export const VERSION = "2025.10";
@@ -494,6 +494,10 @@ const setPath = (tree, path, token) => {
   node[parts.at(-1)] = token;
 };
 const dtcgType = (role) => (role.type === "keyword" ? null : role.type);
+// A token belongs in the brand files when the registry lets it vary by brand or it varies by mode or
+// contrast; everything else is in the base file. It depends on the registry, not on which brands are
+// solved together, so a brand solved alone (the theme function) gets the same groups as a shipped one.
+const inBrand = (t) => !t.constant || t.role.axes.includes("brand");
 
 // The emitted files, keyed by their path under dist/.
 export function emitDtcg(sources, model, table) {
@@ -503,7 +507,7 @@ export function emitDtcg(sources, model, table) {
     $description: "Tokens that never change with brand, mode or contrast, and the system palettes.",
   };
   for (const [path, t] of Object.entries(table)) {
-    if (!t.constant || t.derived || !dtcgType(t.role)) continue;
+    if (inBrand(t) || t.derived || !dtcgType(t.role)) continue;
     const v = t.values[model.brands[0]].light.standard;
     setPath(base, path, { $type: dtcgType(t.role), $value: v.dtcg, $description: t.role.description });
   }
@@ -531,7 +535,7 @@ export function emitDtcg(sources, model, table) {
       for (const c of CONTRASTS) {
         const group = (doc.theme[combo(m, c)] = {});
         for (const [path, t] of Object.entries(table)) {
-          if (t.constant || !dtcgType(t.role)) continue;
+          if (!inBrand(t) || !dtcgType(t.role)) continue;
           const v = t.values[b][m][c];
           let token;
           if (v.alias) token = { $value: `{theme.${combo(m, c)}.${v.alias}}` };
@@ -555,7 +559,7 @@ export function emitDtcg(sources, model, table) {
       }
     files[`tokens/brand-${b}.tokens.json`] = doc;
   }
-  const varying = Object.entries(table).filter(([, t]) => !t.constant && dtcgType(t.role));
+  const varying = Object.entries(table).filter(([, t]) => inBrand(t) && dtcgType(t.role));
   for (const m of MODES) {
     const doc = {
       $description: `Mode context "${m}": points mode.<contrast> at the brand's ${m} tokens.`,

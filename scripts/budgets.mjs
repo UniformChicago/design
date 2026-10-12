@@ -24,6 +24,7 @@ const budgets = {
   "format.js": 5200,
   "calculator.js": 4400,
   "agent-api.mjs": 3500,
+  "theme.js": 36000,
   "catalog.json": 40000,
   "map.js": 5000,
   "maplibre.js": 7000,

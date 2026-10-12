@@ -1,4 +1,4 @@
-// Turns the resolved theme (build/theme.mjs) into token values and the CSS that applies them.
+// Turns the resolved theme (build/theme-engine.mjs) into token values and the CSS that applies them.
 //
 // CSS applies the three axes by inheritance, so the nearest ancestor that sets an axis always wins,
 // whatever the nesting order and whatever order the stylesheets load in:
@@ -17,7 +17,7 @@
 //                can change any axis.
 // Companions and toggles are internal: they are listed in the registry output as such and never in the
 // public custom-property list.
-import { cssColor, MODES, CONTRASTS } from "./theme.mjs";
+import { cssColor, MODES, CONTRASTS } from "./theme-engine.mjs";
 import { remScaled } from "./type.mjs";
 
 export const R_DESC = ".u-root, [data-u-theme], [data-u-brand], [data-u-contrast]";

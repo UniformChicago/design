@@ -76,7 +76,8 @@ plain numbers and font names.
 
 ### Make and load your own brand
 
-You need a copy of this repository (the generator is not part of the published package).
+The command line needs a copy of this repository; the published package carries the same function as
+`dist/theme.js` (see [The theme function](#the-theme-function)).
 
 1. Write `my-brand.json` as above.
 2. Generate its stylesheet. The command solves the brand, checks every contrast pair the registry declares
@@ -101,6 +102,81 @@ You need a copy of this repository (the generator is not part of the published p
 The brand applies to the element and everything inside it. The nearest `data-u-brand` wins, in either
 nesting order and whatever order the brand stylesheets load in, and an element's own value wins over an
 ancestor's. Mode and contrast keep working: the stylesheet carries every combination.
+
+### The theme function
+
+`dist/theme.js` is the color engine as one ES module with the kit's token data built in. It imports
+nothing and uses no Node built-in, so the same code runs in a browser, in Node and in an agent's tool.
+`scripts/brand.mjs` calls the same function, so a stylesheet from the command line and one from a page
+are the same bytes after the header line.
+
+```js
+import { createTheme } from "@uniformchicago/design/theme";
+
+const { brand, css, dtcg, report } = createTheme({
+  name: "harbor",
+  colors: { primary: "#1b6a8a", secondary: "#2f7d5b", tertiary: "#c8402a" },
+  material: "frosted",
+});
+```
+
+| Input field        | Required | What it holds                                                                               |
+| ------------------ | -------- | ------------------------------------------------------------------------------------------- |
+| `name`             | yes      | The value of `data-u-brand`: lowercase letters, digits and hyphens.                         |
+| `colors.primary`   | yes      | Primary actions. `"#rrggbb"` or OKLCH `[lightness 0-1, chroma 0-0.5, hue 0-360]`.           |
+| `colors.secondary` | no       | Links. Defaults to the primary color.                                                       |
+| `colors.tertiary`  | no       | The brand dot. Defaults to the primary color.                                               |
+| `colors.neutral`   | no       | Surfaces, text and borders. Defaults to the primary hue at almost no chroma.                |
+| `material`         | no       | `"frosted"` (default), `"glass"` or `"solid"`: the material the report lists first (below). |
+
+A whole brand file (the form above, with its keys inline) is accepted in place of the simple form. The
+name of a shipped brand (`neutral`, `uniform`) is refused, except for a whole brand file passed with
+`createTheme(file, { replace: true })`, which regenerates that brand. The name `constructor` is reserved.
+
+The brand is solved on its own. The chart palette is not searched again: the build chooses it once over
+the shipped brands and `dist/theme.js` carries that choice, so every theme keeps the kit's chart colors
+(they move only if a brand's surfaces would leave one below its contrast policy, and the report says so).
+
+| Result   | What it is                                                                                         |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| `brand`  | The brand file, the form of `tokens/brands/*.json`; save it to regenerate or edit the brand later. |
+| `css`    | The brand stylesheet, as `scripts/brand.mjs` writes it. Load it after the kit's stylesheet.        |
+| `dtcg`   | The DTCG brand context, the form of `dist/tokens/brand-<name>.tokens.json`.                        |
+| `report` | Everything the engine checked, below.                                                              |
+
+The report holds:
+
+- `pairs`: every contrast pair the registry declares, in both modes and both contrast levels, with hover
+  and pressed layers and each glass material's text over every gray backdrop. Each row has its `ratio`,
+  the ratio the policy `needs` and `pass`. `report.pass` is true when every row passes and the chart
+  palette keeps its color-vision minimums (`cvd.pass`).
+- `apca`: APCA Lc for each text pair. Advisory only; it never fails a theme.
+- `cvd`: the categorical chart palette's smallest difference under normal vision and simulated
+  protanopia, deuteranopia and tritanopia, against the system's minimums, with `pass`.
+- `glass`: the solved tint opacity of each material (`solid` is always 1) per mode and contrast level.
+  The stylesheet carries every material; `material` only says which one the caller is previewing.
+- `moved`: every role the solver had to move from its preference, with the OKLCH lightness before and
+  after.
+
+Meaning roles stay system-owned: a `colors` entry or a brand-file role or palette named after one (focus,
+success, warning, danger, info, track, or a chart color such as `chart-1` or `chart-other`) is rejected
+with an error that says so. A color that is
+not `"#rrggbb"` or an in-range OKLCH triple is rejected with an error naming the field.
+
+**Starting from an image.** `colorsFromPixels(rgba, width, height, { count })` takes decoded RGBA pixels
+(for example `ImageData.data` from a canvas; the caller decodes the image) and returns up to `count`
+candidate key colors, most common first, as `[{ color, share }]`. It skips transparent pixels and
+near-white and near-black backgrounds, folds anti-aliased edges into the color they blend from, and keeps
+only clearly different colors.
+
+**Share links.** `shareState(input)` encodes the simple form as a short, URL-safe, versioned string
+(`1.harbor.1b6a8a..c8402a..f`: version, name, the four colors and the material's first letter), and
+`fromShareState(text)` reads it back. It carries the inputs and nothing else; an unknown version or a
+malformed state is an error. An OKLCH color is stored as the `#rrggbb` it renders to, so it comes back as
+hex. A whole brand file has no share state.
+
+A call takes a few hundred milliseconds or less on a laptop (the kit's tests hold the fastest of three
+calls under half a second), so a page can run it as the inputs change; a Worker keeps typing smooth.
 
 To ship a brand with the kit itself, put the file in `tokens/brands/`, add the name to `axes.brand.values`
 in `tokens/registry.json` and to `data-u-brand` in `catalog/meta.json`, and run `npm run build`; the build

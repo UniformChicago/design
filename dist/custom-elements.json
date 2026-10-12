@@ -278,6 +278,110 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/theme.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "VERSION"
+        },
+        {
+          "kind": "variable",
+          "name": "COLOR_SLOTS"
+        },
+        {
+          "kind": "variable",
+          "name": "MATERIALS"
+        },
+        {
+          "kind": "variable",
+          "name": "SHARE_VERSION"
+        },
+        {
+          "kind": "function",
+          "name": "createTheme"
+        },
+        {
+          "kind": "variable",
+          "name": "colorsFromPixels"
+        },
+        {
+          "kind": "variable",
+          "name": "shareState"
+        },
+        {
+          "kind": "variable",
+          "name": "fromShareState"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "VERSION",
+          "declaration": {
+            "name": "VERSION",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "COLOR_SLOTS",
+          "declaration": {
+            "name": "COLOR_SLOTS",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MATERIALS",
+          "declaration": {
+            "name": "MATERIALS",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SHARE_VERSION",
+          "declaration": {
+            "name": "SHARE_VERSION",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createTheme",
+          "declaration": {
+            "name": "createTheme",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsFromPixels",
+          "declaration": {
+            "name": "colorsFromPixels",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shareState",
+          "declaration": {
+            "name": "shareState",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "fromShareState",
+          "declaration": {
+            "name": "fromShareState",
+            "module": "dist/theme.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/tokens.js",
       "declarations": [
         {

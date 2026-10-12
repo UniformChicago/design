@@ -19,6 +19,10 @@
       "types": "./dist/tokens.d.ts",
       "default": "./dist/tokens.js"
     },
+    "./theme": {
+      "types": "./dist/theme.d.ts",
+      "default": "./dist/theme.js"
+    },
     "./waves": {
       "types": "./dist/waves.d.ts",
       "default": "./dist/waves.js"

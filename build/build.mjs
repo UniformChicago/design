@@ -11,7 +11,8 @@ import { contoursSvg } from "../atmosphere/waves.js";
 import { buildCatalog, catalogMarkdown, loadCatalog, cssSources, LAYERS, MODULES } from "./catalog.mjs";
 import { embedCss, compatCss } from "./variants.mjs";
 import { renameProblems } from "./renames.mjs";
-import { loadSources, resolveTheme } from "./theme.mjs";
+import { loadSources, resolveTheme, readTokenData } from "./theme.mjs";
+import { themeBundle } from "./theme-bundle.mjs";
 import { tokenTable, themeCss, brandCss, aliasCss, companionNames, plainTokens } from "./tokens-out.mjs";
 import { emitDtcg } from "./dtcg.mjs";
 import { fallbackFaces } from "./type.mjs";
@@ -143,6 +144,15 @@ put(
   "tokens.py",
   `# Generated from tokens/ by build/build.mjs. Do not edit.\nTOKENS = ${JSON.stringify(plain, null, 4)}\nCOLOR = TOKENS["color"]\nTHEMES = TOKENS["themes"]\n`,
 );
+
+// theme.js/.d.ts: the theme function (createTheme) and the color engine, bundled with the token data, for
+// browsers, the command line and agents (see docs/theming.md).
+{
+  const pkgInfo = { name: pkg.name, version: pkg.version };
+  const theme = themeBundle(ROOT, { ...readTokenData(ROOT), dataviz: model.dataviz, package: pkgInfo });
+  put("theme.js", theme.js);
+  put("theme.d.ts", theme.dts);
+}
 
 // Assets
 const copyDir = (from, to, filter = () => true) => {
