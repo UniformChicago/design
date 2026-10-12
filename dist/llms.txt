@@ -26,6 +26,7 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Feedback](https://design.uniformrealestate.com/dist/llms/components/feedback.md): Explain an outcome or recovery action.
 - [Fields](https://design.uniformrealestate.com/dist/llms/components/field.md): Collect a labeled value with help and error feedback.
 - [Document selection](https://design.uniformrealestate.com/dist/llms/components/file.md): Inspect a locally selected document before application upload.
+- [Icon](https://design.uniformrealestate.com/dist/llms/components/icon.md): Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 - [Person or firm](https://design.uniformrealestate.com/dist/llms/components/identity.md): Summarize a person or organization and their relationship.
 - [Navigation](https://design.uniformrealestate.com/dist/llms/components/navigation.md): Locate the current view and expose destinations.
 - [Panel](https://design.uniformrealestate.com/dist/llms/components/panel.md): Group related content into a readable surface.

@@ -50,6 +50,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`feedback`](references/components/feedback.md): Explain an outcome or recovery action.
 - [`field`](references/components/field.md): Collect a labeled value with help and error feedback.
 - [`file`](references/components/file.md): Inspect a locally selected document before application upload.
+- [`icon`](references/components/icon.md): Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 - [`identity`](references/components/identity.md): Summarize a person or organization and their relationship.
 - [`navigation`](references/components/navigation.md): Locate the current view and expose destinations.
 - [`panel`](references/components/panel.md): Group related content into a readable surface.

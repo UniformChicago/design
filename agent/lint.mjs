@@ -301,6 +301,46 @@ export function lintDesign(source, catalog) {
         );
     }
   }
+  // Icons: aria-hidden removes the icon from the accessibility tree, so a label on the same svg is never read.
+  for (const m of source.matchAll(/<svg\b([^>]*)>/gi))
+    if (
+      /\bclass\s*=\s*["'][^"']*\bu-icon\b/.test(m[1]) &&
+      /\baria-hidden\s*=\s*["']true["']/.test(m[1]) &&
+      /\b(?:role\s*=\s*["']img["']|aria-label(?:ledby)?\s*=)/.test(m[1])
+    )
+      add(
+        m.index,
+        "icon-hidden-label",
+        'An icon with aria-hidden="true" cannot also be labeled: drop aria-hidden to name it, or drop role and aria-label to hide it.',
+      );
+  // Icons: a glyph whose meaning is not obvious (catalog.icons.abstract) needs a label: role="img" with a
+  // name, or words beside it in the same element.
+  const abstract = new Set(catalog.icons?.abstract || []);
+  if (abstract.size)
+    for (const m of source.matchAll(/<svg\b([^>]*)>([\s\S]*?)<\/svg\s*>/gi)) {
+      const id = /<use\b[^>]*\bhref\s*=\s*["'][^"']*#u-icon-([\w-]+?)(?:-(?:16|20))?["']/i.exec(m[2])?.[1];
+      const name = id && (abstract.has(id) ? id : abstract.has(id.replace(/-(16|20)$/, "")) ? id : null);
+      if (!name || !/\bclass\s*=\s*["'][^"']*\bu-icon\b/.test(m[1])) continue;
+      const own =
+        (/\brole\s*=\s*["']img["']/.test(m[1]) &&
+          (/\baria-label(?:ledby)?\s*=\s*["'][^"']+["']/.test(m[1]) || /<title\b[^>]*>[^<]+</i.test(m[2]))) ||
+        false;
+      const end = m.index + m[0].length;
+      const words = (text) => text.replace(/<[^>]*>/g, "").trim().length > 0;
+      const after = source.slice(end, end + 200).split(/<\/(?!svg)/i)[0];
+      const before = source.slice(Math.max(0, m.index - 200), m.index);
+      const beforeText = before.slice(before.lastIndexOf(">", before.length) + 1);
+      const parent =
+        /<(?:button|a)\b[^>]*\baria-label\s*=\s*["'][^"']+["'][^>]*>(?:(?!<\/(?:button|a)>)[\s\S])*$/i.test(
+          source.slice(Math.max(0, m.index - 400), m.index),
+        );
+      if (!own && !words(after) && !words(beforeText) && !parent)
+        add(
+          m.index,
+          "abstract-icon-label",
+          `${name} is an abstract icon: give it role="img" with an aria-label, or put words beside it.`,
+        );
+    }
   return findings;
 }
 

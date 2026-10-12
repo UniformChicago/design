@@ -50,6 +50,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-halo-opacity`, `--u-halo-width`
 
+## icon
+
+`--u-icon-size`, `--u-icon-stroke`
+
 ## letter
 
 `--u-letter-spacing-normal`, `--u-letter-spacing-tight`, `--u-letter-spacing-wide`

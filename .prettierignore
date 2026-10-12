@@ -24,3 +24,6 @@ tests/fixtures/tailwind-*.css
 # Agent worktrees
 .claude/worktrees/
 out/
+
+# Upstream pinned icons and their hashes; preserve bytes
+vendor/lucide/

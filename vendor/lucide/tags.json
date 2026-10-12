@@ -1,0 +1,1331 @@
+{
+  "menu": [
+    "bars",
+    "navigation",
+    "hamburger",
+    "options"
+  ],
+  "x": [
+    "cancel",
+    "close",
+    "cross",
+    "delete",
+    "ex",
+    "remove",
+    "times",
+    "clear",
+    "math",
+    "multiply",
+    "multiplication"
+  ],
+  "chevron-up": [
+    "caret",
+    "keyboard",
+    "mac",
+    "control",
+    "ctrl",
+    "superscript",
+    "exponential",
+    "power",
+    "ahead",
+    "fast",
+    "^",
+    "dropdown"
+  ],
+  "chevron-down": [
+    "backwards",
+    "reverse",
+    "slow",
+    "dropdown"
+  ],
+  "chevron-left": [
+    "back",
+    "previous",
+    "less than",
+    "fewer",
+    "menu",
+    "<"
+  ],
+  "chevron-right": [
+    "forward",
+    "next",
+    "more than",
+    "greater",
+    "menu",
+    "code",
+    "coding",
+    "command line",
+    "terminal",
+    "prompt",
+    "shell",
+    ">"
+  ],
+  "chevrons-up-down": [
+    "expand",
+    "unfold",
+    "vertical"
+  ],
+  "arrow-up": [
+    "forward",
+    "direction",
+    "north"
+  ],
+  "arrow-down": [
+    "backwards",
+    "reverse",
+    "direction",
+    "south"
+  ],
+  "arrow-left": [
+    "previous",
+    "back",
+    "direction",
+    "west",
+    "<-"
+  ],
+  "arrow-right": [
+    "forward",
+    "next",
+    "direction",
+    "east",
+    "->"
+  ],
+  "arrow-up-right": [
+    "direction",
+    "north-east",
+    "diagonal"
+  ],
+  "external-link": [
+    "outbound",
+    "open",
+    "share"
+  ],
+  "ellipsis": [
+    "et cetera",
+    "etc",
+    "loader",
+    "loading",
+    "progress",
+    "pending",
+    "throbber",
+    "menu",
+    "options",
+    "operator",
+    "code",
+    "coding",
+    "spread",
+    "rest",
+    "more",
+    "further",
+    "extra",
+    "overflow",
+    "dots",
+    "…",
+    "..."
+  ],
+  "ellipsis-vertical": [
+    "menu",
+    "options",
+    "spread",
+    "more",
+    "further",
+    "extra",
+    "overflow",
+    "dots",
+    "…",
+    "..."
+  ],
+  "house": [
+    "home",
+    "living",
+    "building",
+    "residence",
+    "architecture"
+  ],
+  "search": [
+    "find",
+    "scan",
+    "magnifier",
+    "magnifying glass",
+    "lens",
+    "locate",
+    "explore",
+    "discover",
+    "enlarge",
+    "zoom"
+  ],
+  "layout-panel-left": [
+    "app",
+    "home",
+    "start",
+    "grid"
+  ],
+  "layout-dashboard": [
+    "masonry",
+    "brick"
+  ],
+  "layout-grid": [
+    "app",
+    "home",
+    "start"
+  ],
+  "list": [
+    "options"
+  ],
+  "plus": [
+    "add",
+    "new",
+    "increase",
+    "increment",
+    "positive",
+    "calculate",
+    "toolbar",
+    "crosshair",
+    "aim",
+    "target",
+    "scope",
+    "sight",
+    "reticule",
+    "maximum",
+    "upgrade",
+    "extra",
+    "+"
+  ],
+  "minus": [
+    "subtract",
+    "remove",
+    "decrease",
+    "decrement",
+    "reduce",
+    "negative",
+    "calculate",
+    "line",
+    "divider",
+    "separator",
+    "horizontal rule",
+    "hr",
+    "html",
+    "markup",
+    "markdown",
+    "---",
+    "toolbar",
+    "operator",
+    "code",
+    "coding",
+    "minimum",
+    "downgrade"
+  ],
+  "check": [
+    "done",
+    "todo",
+    "tick",
+    "complete",
+    "task"
+  ],
+  "pencil": [
+    "rubber",
+    "edit",
+    "create",
+    "draw",
+    "sketch",
+    "draft",
+    "writer",
+    "writing",
+    "stationery",
+    "artist"
+  ],
+  "trash-2": [],
+  "copy": [
+    "clone",
+    "duplicate",
+    "multiple"
+  ],
+  "clipboard-copy": [
+    "copy",
+    "paste"
+  ],
+  "save": [
+    "floppy disk"
+  ],
+  "download": [
+    "import",
+    "export",
+    "save"
+  ],
+  "upload": [
+    "file"
+  ],
+  "share-2": [
+    "network",
+    "connections"
+  ],
+  "link": [
+    "chain",
+    "url"
+  ],
+  "printer": [
+    "fax",
+    "office",
+    "device"
+  ],
+  "refresh-cw": [
+    "rotate",
+    "reload",
+    "rerun",
+    "synchronise",
+    "synchronize",
+    "arrows",
+    "circular",
+    "cycle"
+  ],
+  "rotate-ccw": [
+    "arrow",
+    "left",
+    "counter-clockwise",
+    "restart",
+    "reload",
+    "rerun",
+    "refresh",
+    "backup",
+    "undo",
+    "replay",
+    "redo",
+    "retry",
+    "rewind",
+    "reverse"
+  ],
+  "undo-2": [
+    "redo",
+    "rerun",
+    "history",
+    "back",
+    "return",
+    "reverse",
+    "revert",
+    "direction",
+    "u-turn"
+  ],
+  "redo-2": [
+    "undo",
+    "rerun",
+    "history"
+  ],
+  "send": [
+    "email",
+    "message",
+    "mail",
+    "paper airplane",
+    "paper aeroplane",
+    "submit"
+  ],
+  "log-in": [
+    "sign in",
+    "arrow",
+    "enter",
+    "auth"
+  ],
+  "log-out": [
+    "sign out",
+    "arrow",
+    "exit",
+    "auth"
+  ],
+  "filter": [],
+  "list-filter": [
+    "options"
+  ],
+  "sliders-horizontal": [
+    "settings",
+    "filters",
+    "controls"
+  ],
+  "zoom-in": [
+    "magnifying glass",
+    "plus"
+  ],
+  "zoom-out": [
+    "magnifying glass",
+    "plus"
+  ],
+  "settings": [
+    "cog",
+    "edit",
+    "gear",
+    "preferences"
+  ],
+  "qr-code": [
+    "barcode",
+    "scan",
+    "link",
+    "url",
+    "information",
+    "digital"
+  ],
+  "grip-vertical": [
+    "grab",
+    "dots",
+    "handle",
+    "move",
+    "drag"
+  ],
+  "scan": [
+    "qr-code",
+    "barcode",
+    "checkout",
+    "augmented reality",
+    "ar",
+    "target",
+    "surveillance",
+    "camera",
+    "lens",
+    "focus",
+    "frame",
+    "select",
+    "box",
+    "boundary",
+    "bounds",
+    "area",
+    "square",
+    "dashed"
+  ],
+  "circle-check": [
+    "done",
+    "todo",
+    "tick",
+    "complete",
+    "task"
+  ],
+  "circle-x": [
+    "cancel",
+    "close",
+    "delete",
+    "remove",
+    "times",
+    "clear",
+    "error",
+    "incorrect",
+    "wrong",
+    "mistake",
+    "failure",
+    "linter",
+    "multiply",
+    "multiplication"
+  ],
+  "circle-alert": [
+    "warning",
+    "alert",
+    "danger",
+    "exclamation mark"
+  ],
+  "triangle-alert": [
+    "warning",
+    "alert",
+    "danger",
+    "exclamation mark",
+    "linter"
+  ],
+  "octagon-x": [
+    "delete",
+    "stop",
+    "alert",
+    "warning",
+    "times",
+    "clear",
+    "math"
+  ],
+  "info": [
+    "about",
+    "advice",
+    "clue",
+    "details",
+    "help",
+    "hint",
+    "indicator",
+    "information",
+    "knowledge",
+    "notice",
+    "status",
+    "support",
+    "tooltip"
+  ],
+  "circle-help": [],
+  "bell": [
+    "alarm",
+    "notification",
+    "sound",
+    "reminder"
+  ],
+  "bell-off": [
+    "alarm",
+    "notification",
+    "silent",
+    "reminder"
+  ],
+  "loader-circle": [
+    "loading",
+    "wait",
+    "busy",
+    "progress",
+    "spinner",
+    "spinning",
+    "throbber",
+    "circle"
+  ],
+  "lock": [
+    "security",
+    "password",
+    "secure",
+    "admin"
+  ],
+  "lock-open": [
+    "security"
+  ],
+  "eye": [
+    "view",
+    "watch",
+    "see",
+    "show",
+    "expose",
+    "reveal",
+    "display",
+    "visible",
+    "visibility",
+    "vision",
+    "preview",
+    "read"
+  ],
+  "eye-off": [
+    "view",
+    "watch",
+    "see",
+    "hide",
+    "conceal",
+    "mask",
+    "hidden",
+    "visibility",
+    "vision"
+  ],
+  "shield": [
+    "cybersecurity",
+    "secure",
+    "safety",
+    "protection",
+    "guardian",
+    "armored",
+    "armoured",
+    "defense",
+    "defence",
+    "defender",
+    "block",
+    "threat",
+    "prevention",
+    "antivirus",
+    "vigilance",
+    "vigilant",
+    "detection",
+    "scan",
+    "find",
+    "strength",
+    "strong",
+    "tough",
+    "invincible",
+    "invincibility",
+    "invulnerable",
+    "undamaged",
+    "audit",
+    "admin",
+    "verification",
+    "crest",
+    "bravery",
+    "knight",
+    "foot soldier",
+    "infantry",
+    "trooper",
+    "pawn",
+    "battle",
+    "war",
+    "military",
+    "army",
+    "cadet",
+    "scout"
+  ],
+  "shield-check": [
+    "cybersecurity",
+    "secured",
+    "safety",
+    "protection",
+    "protected",
+    "guardian",
+    "guarded",
+    "armored",
+    "armoured",
+    "defense",
+    "defence",
+    "defended",
+    "blocked",
+    "threat",
+    "prevention",
+    "prevented",
+    "antivirus",
+    "vigilance",
+    "vigilant",
+    "active",
+    "activated",
+    "enabled",
+    "detection",
+    "scanned",
+    "found",
+    "strength",
+    "strong",
+    "tough",
+    "invincible",
+    "invincibility",
+    "invulnerable",
+    "undamaged",
+    "audited",
+    "admin",
+    "verification",
+    "verified",
+    "certification",
+    "certified",
+    "tested",
+    "passed",
+    "qualified",
+    "cleared",
+    "cleaned",
+    "disinfected",
+    "uninfected",
+    "task",
+    "completed",
+    "todo",
+    "done",
+    "ticked",
+    "checked",
+    "crest",
+    "bravery"
+  ],
+  "wifi-off": [
+    "disabled"
+  ],
+  "cloud-off": [
+    "disconnect"
+  ],
+  "clock": [
+    "time",
+    "watch",
+    "alarm"
+  ],
+  "calendar": [
+    "date",
+    "month",
+    "year",
+    "event",
+    "birthday",
+    "birthdate"
+  ],
+  "calendar-days": [
+    "date",
+    "month",
+    "year",
+    "event"
+  ],
+  "history": [],
+  "timer": [
+    "time",
+    "timer",
+    "stopwatch"
+  ],
+  "circle-dollar-sign": [
+    "monetization",
+    "marketing",
+    "currency",
+    "money",
+    "payment"
+  ],
+  "dollar-sign": [
+    "currency",
+    "money",
+    "payment"
+  ],
+  "percent": [
+    "percentage",
+    "modulo",
+    "modulus",
+    "remainder",
+    "%",
+    "sale",
+    "discount",
+    "offer",
+    "marketing"
+  ],
+  "receipt": [
+    "bill",
+    "voucher",
+    "slip",
+    "check",
+    "counterfoil",
+    "currency",
+    "dollar",
+    "usd",
+    "$"
+  ],
+  "wallet": [
+    "money",
+    "finance",
+    "pocket"
+  ],
+  "landmark": [
+    "bank",
+    "building",
+    "capitol",
+    "finance",
+    "money",
+    "museum",
+    "art gallery",
+    "hall",
+    "institute",
+    "pediment",
+    "portico",
+    "doric",
+    "columns",
+    "pillars",
+    "classical",
+    "architecture",
+    "government",
+    "institution",
+    "monument",
+    "site",
+    "history",
+    "historic",
+    "library",
+    "temple",
+    "ancient",
+    "structure"
+  ],
+  "calculator": [
+    "count",
+    "calculating machine"
+  ],
+  "chart-column": [
+    "statistics",
+    "analytics",
+    "diagram",
+    "graph"
+  ],
+  "chart-line": [
+    "statistics",
+    "analytics",
+    "diagram",
+    "graph"
+  ],
+  "chart-pie": [
+    "statistics",
+    "analytics",
+    "diagram",
+    "presentation"
+  ],
+  "trending-up": [
+    "statistics"
+  ],
+  "trending-down": [
+    "statistics"
+  ],
+  "file": [
+    "document"
+  ],
+  "file-text": [
+    "data",
+    "txt",
+    "pdf",
+    "document"
+  ],
+  "file-check": [
+    "done",
+    "document",
+    "todo",
+    "tick",
+    "complete",
+    "task"
+  ],
+  "file-plus": [
+    "add",
+    "create",
+    "new",
+    "document"
+  ],
+  "file-search": [
+    "lost",
+    "document",
+    "find",
+    "browser",
+    "lens"
+  ],
+  "file-signature": [],
+  "folder": [
+    "directory"
+  ],
+  "folder-open": [
+    "directory"
+  ],
+  "paperclip": [
+    "attachment",
+    "file"
+  ],
+  "archive": [
+    "index",
+    "backup",
+    "box",
+    "storage",
+    "records"
+  ],
+  "image": [
+    "picture",
+    "photo"
+  ],
+  "images": [
+    "picture",
+    "photo",
+    "multiple",
+    "copy",
+    "gallery",
+    "album",
+    "collection",
+    "slideshow",
+    "showcase"
+  ],
+  "book": [
+    "reading",
+    "paperback",
+    "booklet",
+    "magazine",
+    "leaflet",
+    "pamphlet",
+    "tome",
+    "library",
+    "writing",
+    "written",
+    "writer",
+    "author",
+    "story",
+    "script",
+    "fiction",
+    "novel",
+    "information",
+    "knowledge",
+    "education",
+    "high school",
+    "university",
+    "college",
+    "academy",
+    "student",
+    "study",
+    "learning",
+    "homework",
+    "research",
+    "documentation"
+  ],
+  "book-open": [
+    "reading",
+    "pages",
+    "booklet",
+    "magazine",
+    "leaflet",
+    "pamphlet",
+    "library",
+    "writing",
+    "written",
+    "writer",
+    "author",
+    "story",
+    "script",
+    "screenplay",
+    "fiction",
+    "novel",
+    "information",
+    "knowledge",
+    "education",
+    "high school",
+    "university",
+    "college",
+    "academy",
+    "student",
+    "study",
+    "learning",
+    "homework",
+    "research",
+    "documentation",
+    "revealed",
+    "blank",
+    "plain"
+  ],
+  "clipboard-check": [
+    "copied",
+    "pasted",
+    "done",
+    "todo",
+    "tick",
+    "complete",
+    "task"
+  ],
+  "bookmark": [
+    "save",
+    "favorite",
+    "mark",
+    "label",
+    "attachment",
+    "file",
+    "stick",
+    "pin",
+    "read",
+    "clip",
+    "marker",
+    "tag"
+  ],
+  "camera": [
+    "photography",
+    "lens",
+    "focus",
+    "capture",
+    "shot",
+    "visual",
+    "image",
+    "device",
+    "equipment",
+    "photo",
+    "webcam",
+    "video"
+  ],
+  "video": [
+    "camera",
+    "movie",
+    "film",
+    "recording",
+    "motion picture",
+    "camcorder",
+    "reel"
+  ],
+  "play": [
+    "music",
+    "audio",
+    "video",
+    "start",
+    "run"
+  ],
+  "pause": [
+    "music",
+    "stop"
+  ],
+  "volume-2": [
+    "music",
+    "sound",
+    "speaker"
+  ],
+  "mic": [
+    "record",
+    "sound",
+    "listen",
+    "radio",
+    "podcast",
+    "microphone"
+  ],
+  "user": [
+    "person",
+    "account",
+    "contact"
+  ],
+  "users": [
+    "group",
+    "people"
+  ],
+  "user-round": [
+    "person",
+    "account",
+    "contact"
+  ],
+  "user-check": [
+    "followed",
+    "subscribed",
+    "done",
+    "todo",
+    "tick",
+    "complete",
+    "task"
+  ],
+  "user-plus": [
+    "new",
+    "add",
+    "create",
+    "follow",
+    "subscribe"
+  ],
+  "contact": [
+    "user",
+    "person",
+    "family",
+    "friend",
+    "acquaintance",
+    "listing",
+    "networking"
+  ],
+  "mail": [
+    "email",
+    "message",
+    "letter",
+    "unread"
+  ],
+  "phone": [
+    "call"
+  ],
+  "message-square": [
+    "comment",
+    "chat",
+    "conversation",
+    "dialog",
+    "feedback",
+    "speech bubble"
+  ],
+  "at-sign": [
+    "mention",
+    "at",
+    "email",
+    "message",
+    "@"
+  ],
+  "globe": [
+    "world",
+    "browser",
+    "language",
+    "translate"
+  ],
+  "map": [
+    "location",
+    "navigation",
+    "travel"
+  ],
+  "map-pin": [
+    "location",
+    "waypoint",
+    "marker",
+    "drop"
+  ],
+  "map-pinned": [
+    "location",
+    "waypoint",
+    "marker",
+    "drop"
+  ],
+  "navigation": [
+    "location",
+    "travel"
+  ],
+  "compass": [
+    "direction",
+    "north",
+    "east",
+    "south",
+    "west",
+    "browser"
+  ],
+  "locate": [
+    "map",
+    "gps",
+    "location",
+    "cross"
+  ],
+  "layers": [
+    "stack",
+    "pile",
+    "pages",
+    "sheets",
+    "paperwork",
+    "copies",
+    "copy"
+  ],
+  "sun": [
+    "brightness",
+    "weather",
+    "light",
+    "summer"
+  ],
+  "moon": [
+    "dark",
+    "night"
+  ],
+  "monitor": [
+    "tv",
+    "computer",
+    "desktop",
+    "screen",
+    "display",
+    "external display",
+    "screen sharing",
+    "virtual machine",
+    "vm"
+  ],
+  "smartphone": [
+    "phone",
+    "cellphone",
+    "device",
+    "mobile",
+    "screen",
+    "display",
+    "touchscreen",
+    "portable",
+    "responsive"
+  ],
+  "tablet": [
+    "device",
+    "mobile",
+    "screen",
+    "display",
+    "touchscreen",
+    "portable",
+    "responsive"
+  ],
+  "building": [
+    "organisation",
+    "organization"
+  ],
+  "building-2": [],
+  "store": [
+    "shop",
+    "supermarket",
+    "stand",
+    "boutique",
+    "building"
+  ],
+  "warehouse": [
+    "storage",
+    "storehouse",
+    "depot",
+    "depository",
+    "repository",
+    "stockroom",
+    "logistics",
+    "building"
+  ],
+  "trees": [
+    "tree",
+    "forest",
+    "park",
+    "nature"
+  ],
+  "sofa": [
+    "armchair",
+    "furniture",
+    "leisure",
+    "lounge",
+    "loveseat",
+    "couch"
+  ],
+  "ruler": [
+    "measurements",
+    "centimeters",
+    "cm",
+    "millimeters",
+    "mm",
+    "metre",
+    "foot",
+    "feet",
+    "inches",
+    "units",
+    "size",
+    "length",
+    "width",
+    "height",
+    "dimensions",
+    "depth",
+    "breadth",
+    "extent",
+    "stationery"
+  ],
+  "door-open": [
+    "entrance",
+    "entry",
+    "exit",
+    "ingress",
+    "egress",
+    "gate",
+    "gateway",
+    "emergency exit"
+  ],
+  "fence": [
+    "picket",
+    "panels",
+    "woodwork",
+    "diy",
+    "materials",
+    "suburban",
+    "garden",
+    "property",
+    "territory"
+  ],
+  "hammer": [
+    "mallet",
+    "nails",
+    "diy",
+    "toolbox",
+    "build",
+    "construction"
+  ],
+  "wrench": [
+    "account",
+    "settings",
+    "spanner",
+    "diy",
+    "toolbox",
+    "build",
+    "construction"
+  ],
+  "paintbrush": [
+    "brush",
+    "paintbrush",
+    "design",
+    "color",
+    "colour",
+    "decoration",
+    "diy"
+  ],
+  "lightbulb": [
+    "idea",
+    "bright",
+    "lights"
+  ],
+  "car": [
+    "vehicle",
+    "drive",
+    "trip",
+    "journey"
+  ],
+  "bus": [
+    "bus",
+    "vehicle",
+    "transport",
+    "trip"
+  ],
+  "bike": [
+    "bicycle",
+    "transport",
+    "trip"
+  ],
+  "key-round": [
+    "password",
+    "login",
+    "authentication",
+    "secure",
+    "unlock"
+  ],
+  "star": [
+    "bookmark",
+    "favorite",
+    "like",
+    "review",
+    "rating"
+  ],
+  "heart": [
+    "like",
+    "love",
+    "emotion",
+    "suit",
+    "playing",
+    "cards"
+  ],
+  "flag": [
+    "report",
+    "marker",
+    "notification",
+    "warning",
+    "milestone",
+    "goal",
+    "notice",
+    "signal",
+    "attention",
+    "banner"
+  ],
+  "tag": [
+    "label",
+    "badge",
+    "ticket",
+    "mark"
+  ],
+  "tags": [
+    "labels",
+    "badges",
+    "tickets",
+    "marks",
+    "copy",
+    "multiple"
+  ],
+  "hash": [
+    "hashtag",
+    "number",
+    "pound"
+  ],
+  "land-plot": [
+    "area",
+    "surface",
+    "square metres",
+    "allotment",
+    "parcel",
+    "property",
+    "plane",
+    "acres",
+    "measure",
+    "distance",
+    "isometric",
+    "flag",
+    "golf course",
+    "hole"
+  ],
+  "school": [
+    "building",
+    "education",
+    "childhood",
+    "university",
+    "learning",
+    "campus",
+    "scholar",
+    "student",
+    "lecture",
+    "degree",
+    "course",
+    "academia",
+    "study",
+    "knowledge",
+    "classroom",
+    "research",
+    "diploma",
+    "graduation",
+    "professor",
+    "tutorial",
+    "homework",
+    "assignment",
+    "exam"
+  ],
+  "bed": [
+    "sleep",
+    "hotel",
+    "furniture"
+  ],
+  "bath": [
+    "amenities",
+    "services",
+    "bathroom",
+    "shower"
+  ],
+  "square-parking": [
+    "parking lot",
+    "car park"
+  ],
+  "train-front": [
+    "railway",
+    "metro",
+    "subway",
+    "underground",
+    "high-speed",
+    "bullet",
+    "fast",
+    "track",
+    "line"
+  ]
+}

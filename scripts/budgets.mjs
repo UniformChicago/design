@@ -17,6 +17,9 @@ const budgets = {
   "uniform.css": 1200,
   "maplibre-gl.css": 400,
   "leaflet.css": 400,
+  // The icon sprite is fetched once and cached; icons.json is for tools and never loads on a page.
+  "icons.svg": 11200,
+  "icons.json": 10000,
   "interactions.js": 5250,
   "context-menu.js": 4100,
   "charts.js": 2450,

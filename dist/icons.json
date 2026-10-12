@@ -1,0 +1,4883 @@
+{
+  "name": "@uniformchicago/design",
+  "version": "0.3.3",
+  "sprite": "icons.svg",
+  "sizes": [
+    16,
+    20,
+    24
+  ],
+  "stroke": {
+    "16": 1.5,
+    "20": 1.75,
+    "24": 2,
+    "$comment": "Rendered stroke width in CSS pixels at each size. Custom drawings carry it; Lucide and status icons get it from .u-icon."
+  },
+  "count": 181,
+  "icons": [
+    {
+      "name": "archive",
+      "source": "lucide",
+      "category": "file",
+      "label": "Archive",
+      "abstract": false,
+      "keywords": [
+        "archive",
+        "index",
+        "backup",
+        "box",
+        "storage",
+        "records"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-archive",
+        "20": "u-icon-archive",
+        "24": "u-icon-archive"
+      },
+      "file": "icons/archive.svg"
+    },
+    {
+      "name": "area",
+      "source": "custom",
+      "category": "listing",
+      "label": "Floor area",
+      "abstract": true,
+      "keywords": [
+        "square feet",
+        "square footage",
+        "size",
+        "sqft",
+        "dimensions"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-area-16",
+        "20": "u-icon-area-20",
+        "24": "u-icon-area"
+      },
+      "file": "icons/area.svg"
+    },
+    {
+      "name": "arrow-down",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Arrow down",
+      "abstract": false,
+      "keywords": [
+        "arrow",
+        "down",
+        "backwards",
+        "reverse",
+        "direction",
+        "south"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-arrow-down",
+        "20": "u-icon-arrow-down",
+        "24": "u-icon-arrow-down"
+      },
+      "file": "icons/arrow-down.svg"
+    },
+    {
+      "name": "arrow-left",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Arrow left",
+      "abstract": false,
+      "keywords": [
+        "arrow",
+        "left",
+        "previous",
+        "back",
+        "direction",
+        "west"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-arrow-left",
+        "20": "u-icon-arrow-left",
+        "24": "u-icon-arrow-left"
+      },
+      "file": "icons/arrow-left.svg"
+    },
+    {
+      "name": "arrow-right",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Arrow right",
+      "abstract": false,
+      "keywords": [
+        "arrow",
+        "right",
+        "forward",
+        "next",
+        "direction",
+        "east"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-arrow-right",
+        "20": "u-icon-arrow-right",
+        "24": "u-icon-arrow-right"
+      },
+      "file": "icons/arrow-right.svg"
+    },
+    {
+      "name": "arrow-up",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Arrow up",
+      "abstract": false,
+      "keywords": [
+        "arrow",
+        "up",
+        "forward",
+        "direction",
+        "north"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-arrow-up",
+        "20": "u-icon-arrow-up",
+        "24": "u-icon-arrow-up"
+      },
+      "file": "icons/arrow-up.svg"
+    },
+    {
+      "name": "arrow-up-right",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Arrow up right",
+      "abstract": false,
+      "keywords": [
+        "arrow",
+        "up",
+        "right",
+        "direction",
+        "diagonal"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-arrow-up-right",
+        "20": "u-icon-arrow-up-right",
+        "24": "u-icon-arrow-up-right"
+      },
+      "file": "icons/arrow-up-right.svg"
+    },
+    {
+      "name": "at-sign",
+      "source": "lucide",
+      "category": "people",
+      "label": "At sign",
+      "abstract": false,
+      "keywords": [
+        "at",
+        "sign",
+        "mention",
+        "email",
+        "message"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-at-sign",
+        "20": "u-icon-at-sign",
+        "24": "u-icon-at-sign"
+      },
+      "file": "icons/at-sign.svg"
+    },
+    {
+      "name": "bath",
+      "source": "lucide",
+      "category": "property",
+      "label": "Bath",
+      "abstract": false,
+      "keywords": [
+        "bath",
+        "amenities",
+        "services",
+        "bathroom",
+        "shower"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bath",
+        "20": "u-icon-bath",
+        "24": "u-icon-bath"
+      },
+      "file": "icons/bath.svg"
+    },
+    {
+      "name": "bed",
+      "source": "lucide",
+      "category": "property",
+      "label": "Bed",
+      "abstract": false,
+      "keywords": [
+        "bed",
+        "sleep",
+        "hotel",
+        "furniture"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bed",
+        "20": "u-icon-bed",
+        "24": "u-icon-bed"
+      },
+      "file": "icons/bed.svg"
+    },
+    {
+      "name": "bell",
+      "source": "lucide",
+      "category": "status",
+      "label": "Bell",
+      "abstract": false,
+      "keywords": [
+        "bell",
+        "alarm",
+        "notification",
+        "sound",
+        "reminder"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bell",
+        "20": "u-icon-bell",
+        "24": "u-icon-bell"
+      },
+      "file": "icons/bell.svg"
+    },
+    {
+      "name": "bell-off",
+      "source": "lucide",
+      "category": "status",
+      "label": "Bell off",
+      "abstract": false,
+      "keywords": [
+        "bell",
+        "off",
+        "alarm",
+        "notification",
+        "silent",
+        "reminder"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bell-off",
+        "20": "u-icon-bell-off",
+        "24": "u-icon-bell-off"
+      },
+      "file": "icons/bell-off.svg"
+    },
+    {
+      "name": "bike",
+      "source": "lucide",
+      "category": "property",
+      "label": "Bike",
+      "abstract": false,
+      "keywords": [
+        "bike",
+        "bicycle",
+        "transport",
+        "trip"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bike",
+        "20": "u-icon-bike",
+        "24": "u-icon-bike"
+      },
+      "file": "icons/bike.svg"
+    },
+    {
+      "name": "book",
+      "source": "lucide",
+      "category": "file",
+      "label": "Book",
+      "abstract": false,
+      "keywords": [
+        "book",
+        "reading",
+        "paperback",
+        "booklet",
+        "magazine",
+        "leaflet"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-book",
+        "20": "u-icon-book",
+        "24": "u-icon-book"
+      },
+      "file": "icons/book.svg"
+    },
+    {
+      "name": "book-open",
+      "source": "lucide",
+      "category": "file",
+      "label": "Book open",
+      "abstract": false,
+      "keywords": [
+        "book",
+        "open",
+        "reading",
+        "pages",
+        "booklet",
+        "magazine"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-book-open",
+        "20": "u-icon-book-open",
+        "24": "u-icon-book-open"
+      },
+      "file": "icons/book-open.svg"
+    },
+    {
+      "name": "bookmark",
+      "source": "lucide",
+      "category": "file",
+      "label": "Bookmark",
+      "abstract": false,
+      "keywords": [
+        "bookmark",
+        "save",
+        "favorite",
+        "mark",
+        "label",
+        "attachment"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bookmark",
+        "20": "u-icon-bookmark",
+        "24": "u-icon-bookmark"
+      },
+      "file": "icons/bookmark.svg"
+    },
+    {
+      "name": "building",
+      "source": "lucide",
+      "category": "property",
+      "label": "Building",
+      "abstract": false,
+      "keywords": [
+        "building",
+        "organisation",
+        "organization"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-building",
+        "20": "u-icon-building",
+        "24": "u-icon-building"
+      },
+      "file": "icons/building.svg"
+    },
+    {
+      "name": "building-2",
+      "source": "lucide",
+      "category": "property",
+      "label": "Building 2",
+      "abstract": false,
+      "keywords": [
+        "building"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-building-2",
+        "20": "u-icon-building-2",
+        "24": "u-icon-building-2"
+      },
+      "file": "icons/building-2.svg"
+    },
+    {
+      "name": "bus",
+      "source": "lucide",
+      "category": "property",
+      "label": "Bus",
+      "abstract": false,
+      "keywords": [
+        "bus",
+        "vehicle",
+        "transport",
+        "trip"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-bus",
+        "20": "u-icon-bus",
+        "24": "u-icon-bus"
+      },
+      "file": "icons/bus.svg"
+    },
+    {
+      "name": "calculator",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Calculator",
+      "abstract": false,
+      "keywords": [
+        "calculator",
+        "count",
+        "calculating machine"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-calculator",
+        "20": "u-icon-calculator",
+        "24": "u-icon-calculator"
+      },
+      "file": "icons/calculator.svg"
+    },
+    {
+      "name": "calendar",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Calendar",
+      "abstract": false,
+      "keywords": [
+        "calendar",
+        "date",
+        "month",
+        "year",
+        "event",
+        "birthday"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-calendar",
+        "20": "u-icon-calendar",
+        "24": "u-icon-calendar"
+      },
+      "file": "icons/calendar.svg"
+    },
+    {
+      "name": "calendar-days",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Calendar days",
+      "abstract": false,
+      "keywords": [
+        "calendar",
+        "days",
+        "date",
+        "month",
+        "year",
+        "event"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-calendar-days",
+        "20": "u-icon-calendar-days",
+        "24": "u-icon-calendar-days"
+      },
+      "file": "icons/calendar-days.svg"
+    },
+    {
+      "name": "camera",
+      "source": "lucide",
+      "category": "media",
+      "label": "Camera",
+      "abstract": false,
+      "keywords": [
+        "camera",
+        "photography",
+        "lens",
+        "focus",
+        "capture",
+        "shot"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-camera",
+        "20": "u-icon-camera",
+        "24": "u-icon-camera"
+      },
+      "file": "icons/camera.svg"
+    },
+    {
+      "name": "car",
+      "source": "lucide",
+      "category": "property",
+      "label": "Car",
+      "abstract": false,
+      "keywords": [
+        "car",
+        "vehicle",
+        "drive",
+        "trip",
+        "journey"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-car",
+        "20": "u-icon-car",
+        "24": "u-icon-car"
+      },
+      "file": "icons/car.svg"
+    },
+    {
+      "name": "chart-column",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Chart column",
+      "abstract": false,
+      "keywords": [
+        "chart",
+        "column",
+        "statistics",
+        "analytics",
+        "diagram",
+        "graph"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-chart-column",
+        "20": "u-icon-chart-column",
+        "24": "u-icon-chart-column"
+      },
+      "file": "icons/chart-column.svg"
+    },
+    {
+      "name": "chart-line",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Chart line",
+      "abstract": false,
+      "keywords": [
+        "chart",
+        "line",
+        "statistics",
+        "analytics",
+        "diagram",
+        "graph"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-chart-line",
+        "20": "u-icon-chart-line",
+        "24": "u-icon-chart-line"
+      },
+      "file": "icons/chart-line.svg"
+    },
+    {
+      "name": "chart-pie",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Chart pie",
+      "abstract": false,
+      "keywords": [
+        "chart",
+        "pie",
+        "statistics",
+        "analytics",
+        "diagram",
+        "presentation"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-chart-pie",
+        "20": "u-icon-chart-pie",
+        "24": "u-icon-chart-pie"
+      },
+      "file": "icons/chart-pie.svg"
+    },
+    {
+      "name": "check",
+      "source": "lucide",
+      "category": "action",
+      "label": "Check",
+      "abstract": false,
+      "keywords": [
+        "check",
+        "done",
+        "todo",
+        "tick",
+        "complete",
+        "task"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-check",
+        "20": "u-icon-check",
+        "24": "u-icon-check"
+      },
+      "file": "icons/check.svg"
+    },
+    {
+      "name": "chevron-down",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Chevron down",
+      "abstract": false,
+      "keywords": [
+        "chevron",
+        "down",
+        "backwards",
+        "reverse",
+        "slow",
+        "dropdown"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-chevron-down",
+        "20": "u-icon-chevron-down",
+        "24": "u-icon-chevron-down"
+      },
+      "file": "icons/chevron-down.svg"
+    },
+    {
+      "name": "chevron-left",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Chevron left",
+      "abstract": false,
+      "keywords": [
+        "chevron",
+        "left",
+        "back",
+        "previous",
+        "less than",
+        "fewer"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-chevron-left",
+        "20": "u-icon-chevron-left",
+        "24": "u-icon-chevron-left"
+      },
+      "file": "icons/chevron-left.svg"
+    },
+    {
+      "name": "chevron-right",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Chevron right",
+      "abstract": false,
+      "keywords": [
+        "chevron",
+        "right",
+        "forward",
+        "next",
+        "more than",
+        "greater"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-chevron-right",
+        "20": "u-icon-chevron-right",
+        "24": "u-icon-chevron-right"
+      },
+      "file": "icons/chevron-right.svg"
+    },
+    {
+      "name": "chevron-up",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Chevron up",
+      "abstract": false,
+      "keywords": [
+        "chevron",
+        "up",
+        "caret",
+        "keyboard",
+        "mac",
+        "control"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-chevron-up",
+        "20": "u-icon-chevron-up",
+        "24": "u-icon-chevron-up"
+      },
+      "file": "icons/chevron-up.svg"
+    },
+    {
+      "name": "chevrons-up-down",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Chevrons up down",
+      "abstract": true,
+      "keywords": [
+        "chevrons",
+        "up",
+        "down",
+        "expand",
+        "unfold",
+        "vertical"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-chevrons-up-down",
+        "20": "u-icon-chevrons-up-down",
+        "24": "u-icon-chevrons-up-down"
+      },
+      "file": "icons/chevrons-up-down.svg"
+    },
+    {
+      "name": "circle-alert",
+      "source": "lucide",
+      "category": "status",
+      "label": "Circle alert",
+      "abstract": false,
+      "keywords": [
+        "circle",
+        "alert",
+        "warning",
+        "danger",
+        "exclamation mark"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-circle-alert",
+        "20": "u-icon-circle-alert",
+        "24": "u-icon-circle-alert"
+      },
+      "file": "icons/circle-alert.svg"
+    },
+    {
+      "name": "circle-check",
+      "source": "lucide",
+      "category": "status",
+      "label": "Circle check",
+      "abstract": false,
+      "keywords": [
+        "circle",
+        "check",
+        "done",
+        "todo",
+        "tick",
+        "complete"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-circle-check",
+        "20": "u-icon-circle-check",
+        "24": "u-icon-circle-check"
+      },
+      "file": "icons/circle-check.svg"
+    },
+    {
+      "name": "circle-dollar-sign",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Circle dollar sign",
+      "abstract": false,
+      "keywords": [
+        "circle",
+        "dollar",
+        "sign",
+        "monetization",
+        "marketing",
+        "currency"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-circle-dollar-sign",
+        "20": "u-icon-circle-dollar-sign",
+        "24": "u-icon-circle-dollar-sign"
+      },
+      "file": "icons/circle-dollar-sign.svg"
+    },
+    {
+      "name": "circle-help",
+      "source": "lucide",
+      "category": "status",
+      "label": "Circle help",
+      "abstract": true,
+      "keywords": [
+        "circle",
+        "help"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-circle-help",
+        "20": "u-icon-circle-help",
+        "24": "u-icon-circle-help"
+      },
+      "file": "icons/circle-help.svg"
+    },
+    {
+      "name": "circle-x",
+      "source": "lucide",
+      "category": "status",
+      "label": "Circle x",
+      "abstract": false,
+      "keywords": [
+        "circle",
+        "cancel",
+        "close",
+        "delete",
+        "remove",
+        "times"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-circle-x",
+        "20": "u-icon-circle-x",
+        "24": "u-icon-circle-x"
+      },
+      "file": "icons/circle-x.svg"
+    },
+    {
+      "name": "clipboard-check",
+      "source": "lucide",
+      "category": "file",
+      "label": "Clipboard check",
+      "abstract": false,
+      "keywords": [
+        "clipboard",
+        "check",
+        "copied",
+        "pasted",
+        "done",
+        "todo"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-clipboard-check",
+        "20": "u-icon-clipboard-check",
+        "24": "u-icon-clipboard-check"
+      },
+      "file": "icons/clipboard-check.svg"
+    },
+    {
+      "name": "clipboard-copy",
+      "source": "lucide",
+      "category": "action",
+      "label": "Clipboard copy",
+      "abstract": false,
+      "keywords": [
+        "clipboard",
+        "copy",
+        "paste"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-clipboard-copy",
+        "20": "u-icon-clipboard-copy",
+        "24": "u-icon-clipboard-copy"
+      },
+      "file": "icons/clipboard-copy.svg"
+    },
+    {
+      "name": "clock",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Clock",
+      "abstract": false,
+      "keywords": [
+        "clock",
+        "time",
+        "watch",
+        "alarm"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-clock",
+        "20": "u-icon-clock",
+        "24": "u-icon-clock"
+      },
+      "file": "icons/clock.svg"
+    },
+    {
+      "name": "cloud-off",
+      "source": "lucide",
+      "category": "status",
+      "label": "Cloud off",
+      "abstract": false,
+      "keywords": [
+        "cloud",
+        "off",
+        "disconnect"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-cloud-off",
+        "20": "u-icon-cloud-off",
+        "24": "u-icon-cloud-off"
+      },
+      "file": "icons/cloud-off.svg"
+    },
+    {
+      "name": "compass",
+      "source": "lucide",
+      "category": "map",
+      "label": "Compass",
+      "abstract": false,
+      "keywords": [
+        "compass",
+        "direction",
+        "north",
+        "east",
+        "south",
+        "west"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-compass",
+        "20": "u-icon-compass",
+        "24": "u-icon-compass"
+      },
+      "file": "icons/compass.svg"
+    },
+    {
+      "name": "contact",
+      "source": "lucide",
+      "category": "people",
+      "label": "Contact",
+      "abstract": true,
+      "keywords": [
+        "contact",
+        "user",
+        "person",
+        "family",
+        "friend",
+        "acquaintance"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-contact",
+        "20": "u-icon-contact",
+        "24": "u-icon-contact"
+      },
+      "file": "icons/contact.svg"
+    },
+    {
+      "name": "copy",
+      "source": "lucide",
+      "category": "action",
+      "label": "Copy",
+      "abstract": false,
+      "keywords": [
+        "copy",
+        "clone",
+        "duplicate",
+        "multiple"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-copy",
+        "20": "u-icon-copy",
+        "24": "u-icon-copy"
+      },
+      "file": "icons/copy.svg"
+    },
+    {
+      "name": "dollar-sign",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Dollar sign",
+      "abstract": false,
+      "keywords": [
+        "dollar",
+        "sign",
+        "currency",
+        "money",
+        "payment"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-dollar-sign",
+        "20": "u-icon-dollar-sign",
+        "24": "u-icon-dollar-sign"
+      },
+      "file": "icons/dollar-sign.svg"
+    },
+    {
+      "name": "door-open",
+      "source": "lucide",
+      "category": "property",
+      "label": "Door open",
+      "abstract": false,
+      "keywords": [
+        "door",
+        "open",
+        "entrance",
+        "entry",
+        "exit",
+        "ingress"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-door-open",
+        "20": "u-icon-door-open",
+        "24": "u-icon-door-open"
+      },
+      "file": "icons/door-open.svg"
+    },
+    {
+      "name": "download",
+      "source": "lucide",
+      "category": "action",
+      "label": "Download",
+      "abstract": false,
+      "keywords": [
+        "download",
+        "import",
+        "export",
+        "save"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-download",
+        "20": "u-icon-download",
+        "24": "u-icon-download"
+      },
+      "file": "icons/download.svg"
+    },
+    {
+      "name": "ellipsis",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Ellipsis",
+      "abstract": true,
+      "keywords": [
+        "ellipsis",
+        "et cetera",
+        "etc",
+        "loader",
+        "loading",
+        "progress"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-ellipsis",
+        "20": "u-icon-ellipsis",
+        "24": "u-icon-ellipsis"
+      },
+      "file": "icons/ellipsis.svg"
+    },
+    {
+      "name": "ellipsis-vertical",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Ellipsis vertical",
+      "abstract": true,
+      "keywords": [
+        "ellipsis",
+        "vertical",
+        "menu",
+        "options",
+        "spread",
+        "more"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-ellipsis-vertical",
+        "20": "u-icon-ellipsis-vertical",
+        "24": "u-icon-ellipsis-vertical"
+      },
+      "file": "icons/ellipsis-vertical.svg"
+    },
+    {
+      "name": "external-link",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "External link",
+      "abstract": false,
+      "keywords": [
+        "external",
+        "link",
+        "outbound",
+        "open",
+        "share"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-external-link",
+        "20": "u-icon-external-link",
+        "24": "u-icon-external-link"
+      },
+      "file": "icons/external-link.svg"
+    },
+    {
+      "name": "eye",
+      "source": "lucide",
+      "category": "status",
+      "label": "Eye",
+      "abstract": false,
+      "keywords": [
+        "eye",
+        "view",
+        "watch",
+        "see",
+        "show",
+        "expose"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-eye",
+        "20": "u-icon-eye",
+        "24": "u-icon-eye"
+      },
+      "file": "icons/eye.svg"
+    },
+    {
+      "name": "eye-off",
+      "source": "lucide",
+      "category": "status",
+      "label": "Eye off",
+      "abstract": false,
+      "keywords": [
+        "eye",
+        "off",
+        "view",
+        "watch",
+        "see",
+        "hide"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-eye-off",
+        "20": "u-icon-eye-off",
+        "24": "u-icon-eye-off"
+      },
+      "file": "icons/eye-off.svg"
+    },
+    {
+      "name": "fence",
+      "source": "lucide",
+      "category": "property",
+      "label": "Fence",
+      "abstract": false,
+      "keywords": [
+        "fence",
+        "picket",
+        "panels",
+        "woodwork",
+        "diy",
+        "materials"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-fence",
+        "20": "u-icon-fence",
+        "24": "u-icon-fence"
+      },
+      "file": "icons/fence.svg"
+    },
+    {
+      "name": "file",
+      "source": "lucide",
+      "category": "file",
+      "label": "File",
+      "abstract": false,
+      "keywords": [
+        "file",
+        "document"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-file",
+        "20": "u-icon-file",
+        "24": "u-icon-file"
+      },
+      "file": "icons/file.svg"
+    },
+    {
+      "name": "file-check",
+      "source": "lucide",
+      "category": "file",
+      "label": "File check",
+      "abstract": false,
+      "keywords": [
+        "file",
+        "check",
+        "done",
+        "document",
+        "todo",
+        "tick"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-file-check",
+        "20": "u-icon-file-check",
+        "24": "u-icon-file-check"
+      },
+      "file": "icons/file-check.svg"
+    },
+    {
+      "name": "file-plus",
+      "source": "lucide",
+      "category": "file",
+      "label": "File plus",
+      "abstract": false,
+      "keywords": [
+        "file",
+        "plus",
+        "add",
+        "create",
+        "new",
+        "document"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-file-plus",
+        "20": "u-icon-file-plus",
+        "24": "u-icon-file-plus"
+      },
+      "file": "icons/file-plus.svg"
+    },
+    {
+      "name": "file-search",
+      "source": "lucide",
+      "category": "file",
+      "label": "File search",
+      "abstract": false,
+      "keywords": [
+        "file",
+        "search",
+        "lost",
+        "document",
+        "find",
+        "browser"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-file-search",
+        "20": "u-icon-file-search",
+        "24": "u-icon-file-search"
+      },
+      "file": "icons/file-search.svg"
+    },
+    {
+      "name": "file-signature",
+      "source": "lucide",
+      "category": "file",
+      "label": "File signature",
+      "abstract": false,
+      "keywords": [
+        "file",
+        "signature"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-file-signature",
+        "20": "u-icon-file-signature",
+        "24": "u-icon-file-signature"
+      },
+      "file": "icons/file-signature.svg"
+    },
+    {
+      "name": "file-text",
+      "source": "lucide",
+      "category": "file",
+      "label": "File text",
+      "abstract": false,
+      "keywords": [
+        "file",
+        "text",
+        "data",
+        "txt",
+        "pdf",
+        "document"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-file-text",
+        "20": "u-icon-file-text",
+        "24": "u-icon-file-text"
+      },
+      "file": "icons/file-text.svg"
+    },
+    {
+      "name": "filter",
+      "source": "lucide",
+      "category": "action",
+      "label": "Filter",
+      "abstract": true,
+      "keywords": [
+        "filter"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-filter",
+        "20": "u-icon-filter",
+        "24": "u-icon-filter"
+      },
+      "file": "icons/filter.svg"
+    },
+    {
+      "name": "flag",
+      "source": "lucide",
+      "category": "general",
+      "label": "Flag",
+      "abstract": false,
+      "keywords": [
+        "flag",
+        "report",
+        "marker",
+        "notification",
+        "warning",
+        "milestone"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-flag",
+        "20": "u-icon-flag",
+        "24": "u-icon-flag"
+      },
+      "file": "icons/flag.svg"
+    },
+    {
+      "name": "floor-plan",
+      "source": "custom",
+      "category": "listing",
+      "label": "Floor plan",
+      "abstract": false,
+      "keywords": [
+        "layout",
+        "rooms",
+        "blueprint",
+        "plan"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-floor-plan-16",
+        "20": "u-icon-floor-plan-20",
+        "24": "u-icon-floor-plan"
+      },
+      "file": "icons/floor-plan.svg"
+    },
+    {
+      "name": "folder",
+      "source": "lucide",
+      "category": "file",
+      "label": "Folder",
+      "abstract": false,
+      "keywords": [
+        "folder",
+        "directory"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-folder",
+        "20": "u-icon-folder",
+        "24": "u-icon-folder"
+      },
+      "file": "icons/folder.svg"
+    },
+    {
+      "name": "folder-open",
+      "source": "lucide",
+      "category": "file",
+      "label": "Folder open",
+      "abstract": false,
+      "keywords": [
+        "folder",
+        "open",
+        "directory"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-folder-open",
+        "20": "u-icon-folder-open",
+        "24": "u-icon-folder-open"
+      },
+      "file": "icons/folder-open.svg"
+    },
+    {
+      "name": "garage",
+      "source": "custom",
+      "category": "listing",
+      "label": "Garage",
+      "abstract": false,
+      "keywords": [
+        "car port",
+        "door",
+        "bay",
+        "storage"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-garage-16",
+        "20": "u-icon-garage-20",
+        "24": "u-icon-garage"
+      },
+      "file": "icons/garage.svg"
+    },
+    {
+      "name": "globe",
+      "source": "lucide",
+      "category": "people",
+      "label": "Globe",
+      "abstract": false,
+      "keywords": [
+        "globe",
+        "world",
+        "browser",
+        "language",
+        "translate"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-globe",
+        "20": "u-icon-globe",
+        "24": "u-icon-globe"
+      },
+      "file": "icons/globe.svg"
+    },
+    {
+      "name": "grip-vertical",
+      "source": "lucide",
+      "category": "action",
+      "label": "Grip vertical",
+      "abstract": true,
+      "keywords": [
+        "grip",
+        "vertical",
+        "grab",
+        "dots",
+        "handle",
+        "move"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-grip-vertical",
+        "20": "u-icon-grip-vertical",
+        "24": "u-icon-grip-vertical"
+      },
+      "file": "icons/grip-vertical.svg"
+    },
+    {
+      "name": "hammer",
+      "source": "lucide",
+      "category": "property",
+      "label": "Hammer",
+      "abstract": false,
+      "keywords": [
+        "hammer",
+        "mallet",
+        "nails",
+        "diy",
+        "toolbox",
+        "build"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-hammer",
+        "20": "u-icon-hammer",
+        "24": "u-icon-hammer"
+      },
+      "file": "icons/hammer.svg"
+    },
+    {
+      "name": "hash",
+      "source": "lucide",
+      "category": "general",
+      "label": "Hash",
+      "abstract": true,
+      "keywords": [
+        "hash",
+        "hashtag",
+        "number",
+        "pound"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-hash",
+        "20": "u-icon-hash",
+        "24": "u-icon-hash"
+      },
+      "file": "icons/hash.svg"
+    },
+    {
+      "name": "heart",
+      "source": "lucide",
+      "category": "general",
+      "label": "Heart",
+      "abstract": false,
+      "keywords": [
+        "heart",
+        "like",
+        "love",
+        "emotion",
+        "suit",
+        "playing"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-heart",
+        "20": "u-icon-heart",
+        "24": "u-icon-heart"
+      },
+      "file": "icons/heart.svg"
+    },
+    {
+      "name": "history",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "History",
+      "abstract": false,
+      "keywords": [
+        "history"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-history",
+        "20": "u-icon-history",
+        "24": "u-icon-history"
+      },
+      "file": "icons/history.svg"
+    },
+    {
+      "name": "hoa",
+      "source": "custom",
+      "category": "listing",
+      "label": "Homeowners association",
+      "abstract": true,
+      "keywords": [
+        "community",
+        "association",
+        "dues",
+        "neighbors",
+        "condo board"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-hoa-16",
+        "20": "u-icon-hoa-20",
+        "24": "u-icon-hoa"
+      },
+      "file": "icons/hoa.svg"
+    },
+    {
+      "name": "house",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "House",
+      "abstract": false,
+      "keywords": [
+        "house",
+        "home",
+        "living",
+        "building",
+        "residence",
+        "architecture"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-house",
+        "20": "u-icon-house",
+        "24": "u-icon-house"
+      },
+      "file": "icons/house.svg"
+    },
+    {
+      "name": "image",
+      "source": "lucide",
+      "category": "file",
+      "label": "Image",
+      "abstract": false,
+      "keywords": [
+        "image",
+        "picture",
+        "photo"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-image",
+        "20": "u-icon-image",
+        "24": "u-icon-image"
+      },
+      "file": "icons/image.svg"
+    },
+    {
+      "name": "images",
+      "source": "lucide",
+      "category": "file",
+      "label": "Images",
+      "abstract": false,
+      "keywords": [
+        "images",
+        "picture",
+        "photo",
+        "multiple",
+        "copy",
+        "gallery"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-images",
+        "20": "u-icon-images",
+        "24": "u-icon-images"
+      },
+      "file": "icons/images.svg"
+    },
+    {
+      "name": "info",
+      "source": "lucide",
+      "category": "status",
+      "label": "Info",
+      "abstract": false,
+      "keywords": [
+        "info",
+        "about",
+        "advice",
+        "clue",
+        "details",
+        "help"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-info",
+        "20": "u-icon-info",
+        "24": "u-icon-info"
+      },
+      "file": "icons/info.svg"
+    },
+    {
+      "name": "key-round",
+      "source": "lucide",
+      "category": "property",
+      "label": "Key round",
+      "abstract": false,
+      "keywords": [
+        "key",
+        "round",
+        "password",
+        "login",
+        "authentication",
+        "secure"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-key-round",
+        "20": "u-icon-key-round",
+        "24": "u-icon-key-round"
+      },
+      "file": "icons/key-round.svg"
+    },
+    {
+      "name": "land-plot",
+      "source": "lucide",
+      "category": "property",
+      "label": "Land plot",
+      "abstract": true,
+      "keywords": [
+        "land",
+        "plot",
+        "area",
+        "surface",
+        "square metres",
+        "allotment"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-land-plot",
+        "20": "u-icon-land-plot",
+        "24": "u-icon-land-plot"
+      },
+      "file": "icons/land-plot.svg"
+    },
+    {
+      "name": "landmark",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Landmark",
+      "abstract": true,
+      "keywords": [
+        "landmark",
+        "bank",
+        "building",
+        "capitol",
+        "finance",
+        "money"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-landmark",
+        "20": "u-icon-landmark",
+        "24": "u-icon-landmark"
+      },
+      "file": "icons/landmark.svg"
+    },
+    {
+      "name": "layers",
+      "source": "lucide",
+      "category": "map",
+      "label": "Layers",
+      "abstract": true,
+      "keywords": [
+        "layers",
+        "stack",
+        "pile",
+        "pages",
+        "sheets",
+        "paperwork"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-layers",
+        "20": "u-icon-layers",
+        "24": "u-icon-layers"
+      },
+      "file": "icons/layers.svg"
+    },
+    {
+      "name": "layout-dashboard",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Layout dashboard",
+      "abstract": true,
+      "keywords": [
+        "layout",
+        "dashboard",
+        "masonry",
+        "brick"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-layout-dashboard",
+        "20": "u-icon-layout-dashboard",
+        "24": "u-icon-layout-dashboard"
+      },
+      "file": "icons/layout-dashboard.svg"
+    },
+    {
+      "name": "layout-grid",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Layout grid",
+      "abstract": true,
+      "keywords": [
+        "layout",
+        "grid",
+        "app",
+        "home",
+        "start"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-layout-grid",
+        "20": "u-icon-layout-grid",
+        "24": "u-icon-layout-grid"
+      },
+      "file": "icons/layout-grid.svg"
+    },
+    {
+      "name": "layout-panel-left",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Layout panel left",
+      "abstract": true,
+      "keywords": [
+        "layout",
+        "panel",
+        "left",
+        "app",
+        "home",
+        "start"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-layout-panel-left",
+        "20": "u-icon-layout-panel-left",
+        "24": "u-icon-layout-panel-left"
+      },
+      "file": "icons/layout-panel-left.svg"
+    },
+    {
+      "name": "lightbulb",
+      "source": "lucide",
+      "category": "property",
+      "label": "Lightbulb",
+      "abstract": false,
+      "keywords": [
+        "lightbulb",
+        "idea",
+        "bright",
+        "lights"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-lightbulb",
+        "20": "u-icon-lightbulb",
+        "24": "u-icon-lightbulb"
+      },
+      "file": "icons/lightbulb.svg"
+    },
+    {
+      "name": "link",
+      "source": "lucide",
+      "category": "action",
+      "label": "Link",
+      "abstract": false,
+      "keywords": [
+        "link",
+        "chain",
+        "url"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-link",
+        "20": "u-icon-link",
+        "24": "u-icon-link"
+      },
+      "file": "icons/link.svg"
+    },
+    {
+      "name": "list",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "List",
+      "abstract": false,
+      "keywords": [
+        "list",
+        "options"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-list",
+        "20": "u-icon-list",
+        "24": "u-icon-list"
+      },
+      "file": "icons/list.svg"
+    },
+    {
+      "name": "list-filter",
+      "source": "lucide",
+      "category": "action",
+      "label": "List filter",
+      "abstract": true,
+      "keywords": [
+        "list",
+        "filter",
+        "options"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-list-filter",
+        "20": "u-icon-list-filter",
+        "24": "u-icon-list-filter"
+      },
+      "file": "icons/list-filter.svg"
+    },
+    {
+      "name": "listing-new",
+      "source": "custom",
+      "category": "listing-status",
+      "label": "New listing",
+      "abstract": true,
+      "keywords": [
+        "just listed",
+        "new",
+        "fresh",
+        "sparkle"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-listing-new-16",
+        "20": "u-icon-listing-new-20",
+        "24": "u-icon-listing-new"
+      },
+      "file": "icons/listing-new.svg"
+    },
+    {
+      "name": "listing-open-house",
+      "source": "custom",
+      "category": "listing",
+      "label": "Open house",
+      "abstract": true,
+      "keywords": [
+        "showing",
+        "viewing",
+        "tour",
+        "door open",
+        "event"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-listing-open-house-16",
+        "20": "u-icon-listing-open-house-20",
+        "24": "u-icon-listing-open-house"
+      },
+      "file": "icons/listing-open-house.svg"
+    },
+    {
+      "name": "listing-price-reduced",
+      "source": "custom",
+      "category": "listing-status",
+      "label": "Price reduced",
+      "abstract": true,
+      "keywords": [
+        "price drop",
+        "markdown",
+        "discount",
+        "price cut",
+        "tag"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-listing-price-reduced-16",
+        "20": "u-icon-listing-price-reduced-20",
+        "24": "u-icon-listing-price-reduced"
+      },
+      "file": "icons/listing-price-reduced.svg"
+    },
+    {
+      "name": "listing-sold",
+      "source": "custom",
+      "category": "listing-status",
+      "label": "Sold",
+      "abstract": true,
+      "keywords": [
+        "closed",
+        "sale complete",
+        "off market"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-listing-sold-16",
+        "20": "u-icon-listing-sold-20",
+        "24": "u-icon-listing-sold"
+      },
+      "file": "icons/listing-sold.svg"
+    },
+    {
+      "name": "listing-virtual-tour",
+      "source": "custom",
+      "category": "listing",
+      "label": "Virtual tour",
+      "abstract": true,
+      "keywords": [
+        "3d",
+        "walkthrough",
+        "360",
+        "cube"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-listing-virtual-tour-16",
+        "20": "u-icon-listing-virtual-tour-20",
+        "24": "u-icon-listing-virtual-tour"
+      },
+      "file": "icons/listing-virtual-tour.svg"
+    },
+    {
+      "name": "loader-circle",
+      "source": "lucide",
+      "category": "status",
+      "label": "Loader circle",
+      "abstract": false,
+      "keywords": [
+        "loader",
+        "circle",
+        "loading",
+        "wait",
+        "busy",
+        "progress"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-loader-circle",
+        "20": "u-icon-loader-circle",
+        "24": "u-icon-loader-circle"
+      },
+      "file": "icons/loader-circle.svg"
+    },
+    {
+      "name": "locate",
+      "source": "lucide",
+      "category": "map",
+      "label": "Locate",
+      "abstract": true,
+      "keywords": [
+        "locate",
+        "map",
+        "gps",
+        "location",
+        "cross"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-locate",
+        "20": "u-icon-locate",
+        "24": "u-icon-locate"
+      },
+      "file": "icons/locate.svg"
+    },
+    {
+      "name": "lock",
+      "source": "lucide",
+      "category": "status",
+      "label": "Lock",
+      "abstract": false,
+      "keywords": [
+        "lock",
+        "security",
+        "password",
+        "secure",
+        "admin"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-lock",
+        "20": "u-icon-lock",
+        "24": "u-icon-lock"
+      },
+      "file": "icons/lock.svg"
+    },
+    {
+      "name": "lock-open",
+      "source": "lucide",
+      "category": "status",
+      "label": "Lock open",
+      "abstract": false,
+      "keywords": [
+        "lock",
+        "open",
+        "security"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-lock-open",
+        "20": "u-icon-lock-open",
+        "24": "u-icon-lock-open"
+      },
+      "file": "icons/lock-open.svg"
+    },
+    {
+      "name": "lockbox",
+      "source": "custom",
+      "category": "listing",
+      "label": "Lockbox",
+      "abstract": true,
+      "keywords": [
+        "key box",
+        "access",
+        "keypad",
+        "showing access"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-lockbox-16",
+        "20": "u-icon-lockbox-20",
+        "24": "u-icon-lockbox"
+      },
+      "file": "icons/lockbox.svg"
+    },
+    {
+      "name": "log-in",
+      "source": "lucide",
+      "category": "action",
+      "label": "Log in",
+      "abstract": false,
+      "keywords": [
+        "log",
+        "in",
+        "sign in",
+        "arrow",
+        "enter",
+        "auth"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-log-in",
+        "20": "u-icon-log-in",
+        "24": "u-icon-log-in"
+      },
+      "file": "icons/log-in.svg"
+    },
+    {
+      "name": "log-out",
+      "source": "lucide",
+      "category": "action",
+      "label": "Log out",
+      "abstract": false,
+      "keywords": [
+        "log",
+        "out",
+        "sign out",
+        "arrow",
+        "exit",
+        "auth"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-log-out",
+        "20": "u-icon-log-out",
+        "24": "u-icon-log-out"
+      },
+      "file": "icons/log-out.svg"
+    },
+    {
+      "name": "mail",
+      "source": "lucide",
+      "category": "people",
+      "label": "Mail",
+      "abstract": false,
+      "keywords": [
+        "mail",
+        "email",
+        "message",
+        "letter",
+        "unread"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-mail",
+        "20": "u-icon-mail",
+        "24": "u-icon-mail"
+      },
+      "file": "icons/mail.svg"
+    },
+    {
+      "name": "map",
+      "source": "lucide",
+      "category": "map",
+      "label": "Map",
+      "abstract": false,
+      "keywords": [
+        "map",
+        "location",
+        "navigation",
+        "travel"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-map",
+        "20": "u-icon-map",
+        "24": "u-icon-map"
+      },
+      "file": "icons/map.svg"
+    },
+    {
+      "name": "map-pin",
+      "source": "lucide",
+      "category": "map",
+      "label": "Map pin",
+      "abstract": false,
+      "keywords": [
+        "map",
+        "pin",
+        "location",
+        "waypoint",
+        "marker",
+        "drop"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-map-pin",
+        "20": "u-icon-map-pin",
+        "24": "u-icon-map-pin"
+      },
+      "file": "icons/map-pin.svg"
+    },
+    {
+      "name": "map-pinned",
+      "source": "lucide",
+      "category": "map",
+      "label": "Map pinned",
+      "abstract": false,
+      "keywords": [
+        "map",
+        "pinned",
+        "location",
+        "waypoint",
+        "marker",
+        "drop"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-map-pinned",
+        "20": "u-icon-map-pinned",
+        "24": "u-icon-map-pinned"
+      },
+      "file": "icons/map-pinned.svg"
+    },
+    {
+      "name": "menu",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Menu",
+      "abstract": false,
+      "keywords": [
+        "menu",
+        "bars",
+        "navigation",
+        "hamburger",
+        "options"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-menu",
+        "20": "u-icon-menu",
+        "24": "u-icon-menu"
+      },
+      "file": "icons/menu.svg"
+    },
+    {
+      "name": "message-square",
+      "source": "lucide",
+      "category": "people",
+      "label": "Message square",
+      "abstract": false,
+      "keywords": [
+        "message",
+        "square",
+        "comment",
+        "chat",
+        "conversation",
+        "dialog"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-message-square",
+        "20": "u-icon-message-square",
+        "24": "u-icon-message-square"
+      },
+      "file": "icons/message-square.svg"
+    },
+    {
+      "name": "mic",
+      "source": "lucide",
+      "category": "media",
+      "label": "Mic",
+      "abstract": false,
+      "keywords": [
+        "mic",
+        "record",
+        "sound",
+        "listen",
+        "radio",
+        "podcast"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-mic",
+        "20": "u-icon-mic",
+        "24": "u-icon-mic"
+      },
+      "file": "icons/mic.svg"
+    },
+    {
+      "name": "minus",
+      "source": "lucide",
+      "category": "action",
+      "label": "Minus",
+      "abstract": false,
+      "keywords": [
+        "minus",
+        "subtract",
+        "remove",
+        "decrease",
+        "decrement",
+        "reduce"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-minus",
+        "20": "u-icon-minus",
+        "24": "u-icon-minus"
+      },
+      "file": "icons/minus.svg"
+    },
+    {
+      "name": "monitor",
+      "source": "lucide",
+      "category": "device",
+      "label": "Monitor",
+      "abstract": false,
+      "keywords": [
+        "monitor",
+        "computer",
+        "desktop",
+        "screen",
+        "display",
+        "external display"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-monitor",
+        "20": "u-icon-monitor",
+        "24": "u-icon-monitor"
+      },
+      "file": "icons/monitor.svg"
+    },
+    {
+      "name": "moon",
+      "source": "lucide",
+      "category": "device",
+      "label": "Moon",
+      "abstract": false,
+      "keywords": [
+        "moon",
+        "dark",
+        "night"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-moon",
+        "20": "u-icon-moon",
+        "24": "u-icon-moon"
+      },
+      "file": "icons/moon.svg"
+    },
+    {
+      "name": "navigation",
+      "source": "lucide",
+      "category": "map",
+      "label": "Navigation",
+      "abstract": false,
+      "keywords": [
+        "navigation",
+        "location",
+        "travel"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-navigation",
+        "20": "u-icon-navigation",
+        "24": "u-icon-navigation"
+      },
+      "file": "icons/navigation.svg"
+    },
+    {
+      "name": "octagon-x",
+      "source": "lucide",
+      "category": "status",
+      "label": "Octagon x",
+      "abstract": false,
+      "keywords": [
+        "octagon",
+        "delete",
+        "stop",
+        "alert",
+        "warning",
+        "times"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-octagon-x",
+        "20": "u-icon-octagon-x",
+        "24": "u-icon-octagon-x"
+      },
+      "file": "icons/octagon-x.svg"
+    },
+    {
+      "name": "paintbrush",
+      "source": "lucide",
+      "category": "property",
+      "label": "Paintbrush",
+      "abstract": false,
+      "keywords": [
+        "paintbrush",
+        "brush",
+        "design",
+        "color",
+        "colour",
+        "decoration"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-paintbrush",
+        "20": "u-icon-paintbrush",
+        "24": "u-icon-paintbrush"
+      },
+      "file": "icons/paintbrush.svg"
+    },
+    {
+      "name": "paperclip",
+      "source": "lucide",
+      "category": "file",
+      "label": "Paperclip",
+      "abstract": false,
+      "keywords": [
+        "paperclip",
+        "attachment",
+        "file"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-paperclip",
+        "20": "u-icon-paperclip",
+        "24": "u-icon-paperclip"
+      },
+      "file": "icons/paperclip.svg"
+    },
+    {
+      "name": "pause",
+      "source": "lucide",
+      "category": "media",
+      "label": "Pause",
+      "abstract": false,
+      "keywords": [
+        "pause",
+        "music",
+        "stop"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-pause",
+        "20": "u-icon-pause",
+        "24": "u-icon-pause"
+      },
+      "file": "icons/pause.svg"
+    },
+    {
+      "name": "pencil",
+      "source": "lucide",
+      "category": "action",
+      "label": "Pencil",
+      "abstract": false,
+      "keywords": [
+        "pencil",
+        "rubber",
+        "edit",
+        "create",
+        "draw",
+        "sketch"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-pencil",
+        "20": "u-icon-pencil",
+        "24": "u-icon-pencil"
+      },
+      "file": "icons/pencil.svg"
+    },
+    {
+      "name": "percent",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Percent",
+      "abstract": false,
+      "keywords": [
+        "percent",
+        "percentage",
+        "modulo",
+        "modulus",
+        "remainder",
+        "sale"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-percent",
+        "20": "u-icon-percent",
+        "24": "u-icon-percent"
+      },
+      "file": "icons/percent.svg"
+    },
+    {
+      "name": "phone",
+      "source": "lucide",
+      "category": "people",
+      "label": "Phone",
+      "abstract": false,
+      "keywords": [
+        "phone",
+        "call"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-phone",
+        "20": "u-icon-phone",
+        "24": "u-icon-phone"
+      },
+      "file": "icons/phone.svg"
+    },
+    {
+      "name": "play",
+      "source": "lucide",
+      "category": "media",
+      "label": "Play",
+      "abstract": false,
+      "keywords": [
+        "play",
+        "music",
+        "audio",
+        "video",
+        "start",
+        "run"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-play",
+        "20": "u-icon-play",
+        "24": "u-icon-play"
+      },
+      "file": "icons/play.svg"
+    },
+    {
+      "name": "plus",
+      "source": "lucide",
+      "category": "action",
+      "label": "Plus",
+      "abstract": false,
+      "keywords": [
+        "plus",
+        "add",
+        "new",
+        "increase",
+        "increment",
+        "positive"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-plus",
+        "20": "u-icon-plus",
+        "24": "u-icon-plus"
+      },
+      "file": "icons/plus.svg"
+    },
+    {
+      "name": "printer",
+      "source": "lucide",
+      "category": "action",
+      "label": "Printer",
+      "abstract": false,
+      "keywords": [
+        "printer",
+        "fax",
+        "office",
+        "device"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-printer",
+        "20": "u-icon-printer",
+        "24": "u-icon-printer"
+      },
+      "file": "icons/printer.svg"
+    },
+    {
+      "name": "property-condo",
+      "source": "custom",
+      "category": "property",
+      "label": "Condominium",
+      "abstract": false,
+      "keywords": [
+        "condo",
+        "apartment",
+        "building",
+        "unit",
+        "multifamily",
+        "tower"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-property-condo-16",
+        "20": "u-icon-property-condo-20",
+        "24": "u-icon-property-condo"
+      },
+      "file": "icons/property-condo.svg"
+    },
+    {
+      "name": "property-house",
+      "source": "custom",
+      "category": "property",
+      "label": "Single-family home",
+      "abstract": false,
+      "keywords": [
+        "house",
+        "detached",
+        "single family",
+        "residence",
+        "listing"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-property-house-16",
+        "20": "u-icon-property-house-20",
+        "24": "u-icon-property-house"
+      },
+      "file": "icons/property-house.svg"
+    },
+    {
+      "name": "property-townhouse",
+      "source": "custom",
+      "category": "property",
+      "label": "Townhouse",
+      "abstract": true,
+      "keywords": [
+        "townhome",
+        "row house",
+        "attached",
+        "terrace"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-property-townhouse-16",
+        "20": "u-icon-property-townhouse-20",
+        "24": "u-icon-property-townhouse"
+      },
+      "file": "icons/property-townhouse.svg"
+    },
+    {
+      "name": "qr-code",
+      "source": "lucide",
+      "category": "action",
+      "label": "Qr code",
+      "abstract": true,
+      "keywords": [
+        "qr",
+        "code",
+        "barcode",
+        "scan",
+        "link",
+        "url"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-qr-code",
+        "20": "u-icon-qr-code",
+        "24": "u-icon-qr-code"
+      },
+      "file": "icons/qr-code.svg"
+    },
+    {
+      "name": "receipt",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Receipt",
+      "abstract": false,
+      "keywords": [
+        "receipt",
+        "bill",
+        "voucher",
+        "slip",
+        "check",
+        "counterfoil"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-receipt",
+        "20": "u-icon-receipt",
+        "24": "u-icon-receipt"
+      },
+      "file": "icons/receipt.svg"
+    },
+    {
+      "name": "redo-2",
+      "source": "lucide",
+      "category": "action",
+      "label": "Redo 2",
+      "abstract": false,
+      "keywords": [
+        "redo",
+        "undo",
+        "rerun",
+        "history"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-redo-2",
+        "20": "u-icon-redo-2",
+        "24": "u-icon-redo-2"
+      },
+      "file": "icons/redo-2.svg"
+    },
+    {
+      "name": "refresh-cw",
+      "source": "lucide",
+      "category": "action",
+      "label": "Refresh cw",
+      "abstract": false,
+      "keywords": [
+        "refresh",
+        "cw",
+        "rotate",
+        "reload",
+        "rerun",
+        "synchronise"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-refresh-cw",
+        "20": "u-icon-refresh-cw",
+        "24": "u-icon-refresh-cw"
+      },
+      "file": "icons/refresh-cw.svg"
+    },
+    {
+      "name": "review-approved",
+      "source": "custom",
+      "category": "status",
+      "label": "Approved",
+      "abstract": true,
+      "keywords": [
+        "accepted",
+        "review passed",
+        "signed off",
+        "agent review"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-review-approved",
+        "20": "u-icon-review-approved",
+        "24": "u-icon-review-approved"
+      },
+      "file": "icons/review-approved.svg"
+    },
+    {
+      "name": "review-needed",
+      "source": "custom",
+      "category": "status",
+      "label": "Needs review",
+      "abstract": true,
+      "keywords": [
+        "pending review",
+        "waiting",
+        "to check",
+        "agent review"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-review-needed",
+        "20": "u-icon-review-needed",
+        "24": "u-icon-review-needed"
+      },
+      "file": "icons/review-needed.svg"
+    },
+    {
+      "name": "review-rejected",
+      "source": "custom",
+      "category": "status",
+      "label": "Rejected",
+      "abstract": true,
+      "keywords": [
+        "declined",
+        "review failed",
+        "changes requested",
+        "agent review"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-review-rejected",
+        "20": "u-icon-review-rejected",
+        "24": "u-icon-review-rejected"
+      },
+      "file": "icons/review-rejected.svg"
+    },
+    {
+      "name": "rotate-ccw",
+      "source": "lucide",
+      "category": "action",
+      "label": "Rotate ccw",
+      "abstract": false,
+      "keywords": [
+        "rotate",
+        "ccw",
+        "arrow",
+        "left",
+        "restart",
+        "reload"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-rotate-ccw",
+        "20": "u-icon-rotate-ccw",
+        "24": "u-icon-rotate-ccw"
+      },
+      "file": "icons/rotate-ccw.svg"
+    },
+    {
+      "name": "ruler",
+      "source": "lucide",
+      "category": "property",
+      "label": "Ruler",
+      "abstract": false,
+      "keywords": [
+        "ruler",
+        "measurements",
+        "centimeters",
+        "millimeters",
+        "metre",
+        "foot"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-ruler",
+        "20": "u-icon-ruler",
+        "24": "u-icon-ruler"
+      },
+      "file": "icons/ruler.svg"
+    },
+    {
+      "name": "save",
+      "source": "lucide",
+      "category": "action",
+      "label": "Save",
+      "abstract": false,
+      "keywords": [
+        "save",
+        "floppy disk"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-save",
+        "20": "u-icon-save",
+        "24": "u-icon-save"
+      },
+      "file": "icons/save.svg"
+    },
+    {
+      "name": "scan",
+      "source": "lucide",
+      "category": "action",
+      "label": "Scan",
+      "abstract": true,
+      "keywords": [
+        "scan",
+        "barcode",
+        "checkout",
+        "augmented reality",
+        "target",
+        "surveillance"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-scan",
+        "20": "u-icon-scan",
+        "24": "u-icon-scan"
+      },
+      "file": "icons/scan.svg"
+    },
+    {
+      "name": "school",
+      "source": "lucide",
+      "category": "property",
+      "label": "School",
+      "abstract": false,
+      "keywords": [
+        "school",
+        "building",
+        "education",
+        "childhood",
+        "university",
+        "learning"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-school",
+        "20": "u-icon-school",
+        "24": "u-icon-school"
+      },
+      "file": "icons/school.svg"
+    },
+    {
+      "name": "search",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "Search",
+      "abstract": false,
+      "keywords": [
+        "search",
+        "find",
+        "scan",
+        "magnifier",
+        "magnifying glass",
+        "lens"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-search",
+        "20": "u-icon-search",
+        "24": "u-icon-search"
+      },
+      "file": "icons/search.svg"
+    },
+    {
+      "name": "send",
+      "source": "lucide",
+      "category": "action",
+      "label": "Send",
+      "abstract": false,
+      "keywords": [
+        "send",
+        "email",
+        "message",
+        "mail",
+        "paper airplane",
+        "paper aeroplane"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-send",
+        "20": "u-icon-send",
+        "24": "u-icon-send"
+      },
+      "file": "icons/send.svg"
+    },
+    {
+      "name": "settings",
+      "source": "lucide",
+      "category": "action",
+      "label": "Settings",
+      "abstract": false,
+      "keywords": [
+        "settings",
+        "cog",
+        "edit",
+        "gear",
+        "preferences"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-settings",
+        "20": "u-icon-settings",
+        "24": "u-icon-settings"
+      },
+      "file": "icons/settings.svg"
+    },
+    {
+      "name": "share-2",
+      "source": "lucide",
+      "category": "action",
+      "label": "Share 2",
+      "abstract": false,
+      "keywords": [
+        "share",
+        "network",
+        "connections"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-share-2",
+        "20": "u-icon-share-2",
+        "24": "u-icon-share-2"
+      },
+      "file": "icons/share-2.svg"
+    },
+    {
+      "name": "shield",
+      "source": "lucide",
+      "category": "status",
+      "label": "Shield",
+      "abstract": true,
+      "keywords": [
+        "shield",
+        "cybersecurity",
+        "secure",
+        "safety",
+        "protection",
+        "guardian"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-shield",
+        "20": "u-icon-shield",
+        "24": "u-icon-shield"
+      },
+      "file": "icons/shield.svg"
+    },
+    {
+      "name": "shield-check",
+      "source": "lucide",
+      "category": "status",
+      "label": "Shield check",
+      "abstract": false,
+      "keywords": [
+        "shield",
+        "check",
+        "cybersecurity",
+        "secured",
+        "safety",
+        "protection"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-shield-check",
+        "20": "u-icon-shield-check",
+        "24": "u-icon-shield-check"
+      },
+      "file": "icons/shield-check.svg"
+    },
+    {
+      "name": "sliders-horizontal",
+      "source": "lucide",
+      "category": "action",
+      "label": "Sliders horizontal",
+      "abstract": true,
+      "keywords": [
+        "sliders",
+        "horizontal",
+        "settings",
+        "filters",
+        "controls"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-sliders-horizontal",
+        "20": "u-icon-sliders-horizontal",
+        "24": "u-icon-sliders-horizontal"
+      },
+      "file": "icons/sliders-horizontal.svg"
+    },
+    {
+      "name": "smartphone",
+      "source": "lucide",
+      "category": "device",
+      "label": "Smartphone",
+      "abstract": false,
+      "keywords": [
+        "smartphone",
+        "phone",
+        "cellphone",
+        "device",
+        "mobile",
+        "screen"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-smartphone",
+        "20": "u-icon-smartphone",
+        "24": "u-icon-smartphone"
+      },
+      "file": "icons/smartphone.svg"
+    },
+    {
+      "name": "sofa",
+      "source": "lucide",
+      "category": "property",
+      "label": "Sofa",
+      "abstract": false,
+      "keywords": [
+        "sofa",
+        "armchair",
+        "furniture",
+        "leisure",
+        "lounge",
+        "loveseat"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-sofa",
+        "20": "u-icon-sofa",
+        "24": "u-icon-sofa"
+      },
+      "file": "icons/sofa.svg"
+    },
+    {
+      "name": "square-parking",
+      "source": "lucide",
+      "category": "property",
+      "label": "Square parking",
+      "abstract": false,
+      "keywords": [
+        "square",
+        "parking",
+        "parking lot",
+        "car park"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-square-parking",
+        "20": "u-icon-square-parking",
+        "24": "u-icon-square-parking"
+      },
+      "file": "icons/square-parking.svg"
+    },
+    {
+      "name": "star",
+      "source": "lucide",
+      "category": "general",
+      "label": "Star",
+      "abstract": false,
+      "keywords": [
+        "star",
+        "bookmark",
+        "favorite",
+        "like",
+        "review",
+        "rating"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-star",
+        "20": "u-icon-star",
+        "24": "u-icon-star"
+      },
+      "file": "icons/star.svg"
+    },
+    {
+      "name": "status-danger",
+      "source": "custom",
+      "category": "status",
+      "label": "Error",
+      "abstract": false,
+      "keywords": [
+        "error",
+        "failed",
+        "destructive",
+        "blocked"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-status-danger",
+        "20": "u-icon-status-danger",
+        "24": "u-icon-status-danger"
+      },
+      "file": "icons/status-danger.svg"
+    },
+    {
+      "name": "status-info",
+      "source": "custom",
+      "category": "status",
+      "label": "Information",
+      "abstract": false,
+      "keywords": [
+        "note",
+        "neutral information",
+        "details"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-status-info",
+        "20": "u-icon-status-info",
+        "24": "u-icon-status-info"
+      },
+      "file": "icons/status-info.svg"
+    },
+    {
+      "name": "status-neutral",
+      "source": "custom",
+      "category": "status",
+      "label": "No status",
+      "abstract": true,
+      "keywords": [
+        "none",
+        "unknown",
+        "not set",
+        "empty",
+        "inactive"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-status-neutral",
+        "20": "u-icon-status-neutral",
+        "24": "u-icon-status-neutral"
+      },
+      "file": "icons/status-neutral.svg"
+    },
+    {
+      "name": "status-success",
+      "source": "custom",
+      "category": "status",
+      "label": "Success",
+      "abstract": false,
+      "keywords": [
+        "complete",
+        "saved",
+        "passed",
+        "ok",
+        "done"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-status-success",
+        "20": "u-icon-status-success",
+        "24": "u-icon-status-success"
+      },
+      "file": "icons/status-success.svg"
+    },
+    {
+      "name": "status-warning",
+      "source": "custom",
+      "category": "status",
+      "label": "Warning",
+      "abstract": false,
+      "keywords": [
+        "attention",
+        "caution",
+        "needs attention"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-status-warning",
+        "20": "u-icon-status-warning",
+        "24": "u-icon-status-warning"
+      },
+      "file": "icons/status-warning.svg"
+    },
+    {
+      "name": "store",
+      "source": "lucide",
+      "category": "property",
+      "label": "Store",
+      "abstract": false,
+      "keywords": [
+        "store",
+        "shop",
+        "supermarket",
+        "stand",
+        "boutique",
+        "building"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-store",
+        "20": "u-icon-store",
+        "24": "u-icon-store"
+      },
+      "file": "icons/store.svg"
+    },
+    {
+      "name": "sun",
+      "source": "lucide",
+      "category": "device",
+      "label": "Sun",
+      "abstract": false,
+      "keywords": [
+        "sun",
+        "brightness",
+        "weather",
+        "light",
+        "summer"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-sun",
+        "20": "u-icon-sun",
+        "24": "u-icon-sun"
+      },
+      "file": "icons/sun.svg"
+    },
+    {
+      "name": "tablet",
+      "source": "lucide",
+      "category": "device",
+      "label": "Tablet",
+      "abstract": false,
+      "keywords": [
+        "tablet",
+        "device",
+        "mobile",
+        "screen",
+        "display",
+        "touchscreen"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-tablet",
+        "20": "u-icon-tablet",
+        "24": "u-icon-tablet"
+      },
+      "file": "icons/tablet.svg"
+    },
+    {
+      "name": "tag",
+      "source": "lucide",
+      "category": "general",
+      "label": "Tag",
+      "abstract": false,
+      "keywords": [
+        "tag",
+        "label",
+        "badge",
+        "ticket",
+        "mark"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-tag",
+        "20": "u-icon-tag",
+        "24": "u-icon-tag"
+      },
+      "file": "icons/tag.svg"
+    },
+    {
+      "name": "tags",
+      "source": "lucide",
+      "category": "general",
+      "label": "Tags",
+      "abstract": false,
+      "keywords": [
+        "tags",
+        "labels",
+        "badges",
+        "tickets",
+        "marks",
+        "copy"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-tags",
+        "20": "u-icon-tags",
+        "24": "u-icon-tags"
+      },
+      "file": "icons/tags.svg"
+    },
+    {
+      "name": "timer",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Timer",
+      "abstract": false,
+      "keywords": [
+        "timer",
+        "time",
+        "stopwatch"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-timer",
+        "20": "u-icon-timer",
+        "24": "u-icon-timer"
+      },
+      "file": "icons/timer.svg"
+    },
+    {
+      "name": "train-front",
+      "source": "lucide",
+      "category": "property",
+      "label": "Train front",
+      "abstract": false,
+      "keywords": [
+        "train",
+        "front",
+        "railway",
+        "metro",
+        "subway",
+        "underground"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-train-front",
+        "20": "u-icon-train-front",
+        "24": "u-icon-train-front"
+      },
+      "file": "icons/train-front.svg"
+    },
+    {
+      "name": "trash-2",
+      "source": "lucide",
+      "category": "action",
+      "label": "Trash 2",
+      "abstract": false,
+      "keywords": [
+        "trash"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-trash-2",
+        "20": "u-icon-trash-2",
+        "24": "u-icon-trash-2"
+      },
+      "file": "icons/trash-2.svg"
+    },
+    {
+      "name": "trees",
+      "source": "lucide",
+      "category": "property",
+      "label": "Trees",
+      "abstract": false,
+      "keywords": [
+        "trees",
+        "tree",
+        "forest",
+        "park",
+        "nature"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-trees",
+        "20": "u-icon-trees",
+        "24": "u-icon-trees"
+      },
+      "file": "icons/trees.svg"
+    },
+    {
+      "name": "trending-down",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Trending down",
+      "abstract": false,
+      "keywords": [
+        "trending",
+        "down",
+        "statistics"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-trending-down",
+        "20": "u-icon-trending-down",
+        "24": "u-icon-trending-down"
+      },
+      "file": "icons/trending-down.svg"
+    },
+    {
+      "name": "trending-up",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Trending up",
+      "abstract": false,
+      "keywords": [
+        "trending",
+        "up",
+        "statistics"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-trending-up",
+        "20": "u-icon-trending-up",
+        "24": "u-icon-trending-up"
+      },
+      "file": "icons/trending-up.svg"
+    },
+    {
+      "name": "triangle-alert",
+      "source": "lucide",
+      "category": "status",
+      "label": "Triangle alert",
+      "abstract": false,
+      "keywords": [
+        "triangle",
+        "alert",
+        "warning",
+        "danger",
+        "exclamation mark",
+        "linter"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-triangle-alert",
+        "20": "u-icon-triangle-alert",
+        "24": "u-icon-triangle-alert"
+      },
+      "file": "icons/triangle-alert.svg"
+    },
+    {
+      "name": "undo-2",
+      "source": "lucide",
+      "category": "action",
+      "label": "Undo 2",
+      "abstract": false,
+      "keywords": [
+        "undo",
+        "redo",
+        "rerun",
+        "history",
+        "back",
+        "return"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": true,
+      "symbols": {
+        "16": "u-icon-undo-2",
+        "20": "u-icon-undo-2",
+        "24": "u-icon-undo-2"
+      },
+      "file": "icons/undo-2.svg"
+    },
+    {
+      "name": "upload",
+      "source": "lucide",
+      "category": "action",
+      "label": "Upload",
+      "abstract": false,
+      "keywords": [
+        "upload",
+        "file"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-upload",
+        "20": "u-icon-upload",
+        "24": "u-icon-upload"
+      },
+      "file": "icons/upload.svg"
+    },
+    {
+      "name": "user",
+      "source": "lucide",
+      "category": "people",
+      "label": "User",
+      "abstract": false,
+      "keywords": [
+        "user",
+        "person",
+        "account",
+        "contact"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-user",
+        "20": "u-icon-user",
+        "24": "u-icon-user"
+      },
+      "file": "icons/user.svg"
+    },
+    {
+      "name": "user-check",
+      "source": "lucide",
+      "category": "people",
+      "label": "User check",
+      "abstract": false,
+      "keywords": [
+        "user",
+        "check",
+        "followed",
+        "subscribed",
+        "done",
+        "todo"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-user-check",
+        "20": "u-icon-user-check",
+        "24": "u-icon-user-check"
+      },
+      "file": "icons/user-check.svg"
+    },
+    {
+      "name": "user-plus",
+      "source": "lucide",
+      "category": "people",
+      "label": "User plus",
+      "abstract": false,
+      "keywords": [
+        "user",
+        "plus",
+        "new",
+        "add",
+        "create",
+        "follow"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-user-plus",
+        "20": "u-icon-user-plus",
+        "24": "u-icon-user-plus"
+      },
+      "file": "icons/user-plus.svg"
+    },
+    {
+      "name": "user-round",
+      "source": "lucide",
+      "category": "people",
+      "label": "User round",
+      "abstract": false,
+      "keywords": [
+        "user",
+        "round",
+        "person",
+        "account",
+        "contact"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-user-round",
+        "20": "u-icon-user-round",
+        "24": "u-icon-user-round"
+      },
+      "file": "icons/user-round.svg"
+    },
+    {
+      "name": "users",
+      "source": "lucide",
+      "category": "people",
+      "label": "Users",
+      "abstract": false,
+      "keywords": [
+        "users",
+        "group",
+        "people"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-users",
+        "20": "u-icon-users",
+        "24": "u-icon-users"
+      },
+      "file": "icons/users.svg"
+    },
+    {
+      "name": "video",
+      "source": "lucide",
+      "category": "media",
+      "label": "Video",
+      "abstract": false,
+      "keywords": [
+        "video",
+        "camera",
+        "movie",
+        "film",
+        "recording",
+        "motion picture"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-video",
+        "20": "u-icon-video",
+        "24": "u-icon-video"
+      },
+      "file": "icons/video.svg"
+    },
+    {
+      "name": "volume-2",
+      "source": "lucide",
+      "category": "media",
+      "label": "Volume 2",
+      "abstract": false,
+      "keywords": [
+        "volume",
+        "music",
+        "sound",
+        "speaker"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-volume-2",
+        "20": "u-icon-volume-2",
+        "24": "u-icon-volume-2"
+      },
+      "file": "icons/volume-2.svg"
+    },
+    {
+      "name": "wallet",
+      "source": "lucide",
+      "category": "time-and-money",
+      "label": "Wallet",
+      "abstract": false,
+      "keywords": [
+        "wallet",
+        "money",
+        "finance",
+        "pocket"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-wallet",
+        "20": "u-icon-wallet",
+        "24": "u-icon-wallet"
+      },
+      "file": "icons/wallet.svg"
+    },
+    {
+      "name": "warehouse",
+      "source": "lucide",
+      "category": "property",
+      "label": "Warehouse",
+      "abstract": false,
+      "keywords": [
+        "warehouse",
+        "storage",
+        "storehouse",
+        "depot",
+        "depository",
+        "repository"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-warehouse",
+        "20": "u-icon-warehouse",
+        "24": "u-icon-warehouse"
+      },
+      "file": "icons/warehouse.svg"
+    },
+    {
+      "name": "wifi-off",
+      "source": "lucide",
+      "category": "status",
+      "label": "Wifi off",
+      "abstract": false,
+      "keywords": [
+        "wifi",
+        "off",
+        "disabled"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-wifi-off",
+        "20": "u-icon-wifi-off",
+        "24": "u-icon-wifi-off"
+      },
+      "file": "icons/wifi-off.svg"
+    },
+    {
+      "name": "wrench",
+      "source": "lucide",
+      "category": "property",
+      "label": "Wrench",
+      "abstract": false,
+      "keywords": [
+        "wrench",
+        "account",
+        "settings",
+        "spanner",
+        "diy",
+        "toolbox"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-wrench",
+        "20": "u-icon-wrench",
+        "24": "u-icon-wrench"
+      },
+      "file": "icons/wrench.svg"
+    },
+    {
+      "name": "x",
+      "source": "lucide",
+      "category": "navigation",
+      "label": "X",
+      "abstract": false,
+      "keywords": [
+        "cancel",
+        "close",
+        "cross",
+        "delete",
+        "remove",
+        "times"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-x",
+        "20": "u-icon-x",
+        "24": "u-icon-x"
+      },
+      "file": "icons/x.svg"
+    },
+    {
+      "name": "yard-sign",
+      "source": "custom",
+      "category": "listing",
+      "label": "Yard sign",
+      "abstract": false,
+      "keywords": [
+        "for sale",
+        "sign",
+        "signage",
+        "listing sign"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": true,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-yard-sign-16",
+        "20": "u-icon-yard-sign-20",
+        "24": "u-icon-yard-sign"
+      },
+      "file": "icons/yard-sign.svg"
+    },
+    {
+      "name": "zoom-in",
+      "source": "lucide",
+      "category": "action",
+      "label": "Zoom in",
+      "abstract": false,
+      "keywords": [
+        "zoom",
+        "in",
+        "magnifying glass",
+        "plus"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-zoom-in",
+        "20": "u-icon-zoom-in",
+        "24": "u-icon-zoom-in"
+      },
+      "file": "icons/zoom-in.svg"
+    },
+    {
+      "name": "zoom-out",
+      "source": "lucide",
+      "category": "action",
+      "label": "Zoom out",
+      "abstract": false,
+      "keywords": [
+        "zoom",
+        "out",
+        "magnifying glass",
+        "plus"
+      ],
+      "sizes": [
+        16,
+        20,
+        24
+      ],
+      "optical": false,
+      "mirror": false,
+      "symbols": {
+        "16": "u-icon-zoom-out",
+        "20": "u-icon-zoom-out",
+        "24": "u-icon-zoom-out"
+      },
+      "file": "icons/zoom-out.svg"
+    }
+  ]
+}

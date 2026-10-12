@@ -1020,6 +1020,62 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-field [aria-invalid="true"] {
   border-color: var(--u-color-danger);
 }
+.u-icon {
+  --u-icon-size: 1.5rem;
+  --u-icon-stroke: 2;
+  flex: none;
+  inline-size: var(--u-icon-size);
+  block-size: var(--u-icon-size);
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--u-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u-icon--24 {
+  --u-icon-size: 1.5rem;
+  --u-icon-stroke: 2;
+}
+
+.u-icon--20 {
+  --u-icon-size: 1.25rem;
+  --u-icon-stroke: 2.1;
+}
+
+.u-icon--16 {
+  --u-icon-size: 1rem;
+  --u-icon-stroke: 2.25;
+}
+
+.u-icon[data-u-status="success"] {
+  color: var(--u-color-success);
+}
+
+.u-icon[data-u-status="warning"] {
+  color: var(--u-color-warning);
+}
+
+.u-icon[data-u-status="danger"] {
+  color: var(--u-color-danger);
+}
+
+.u-icon[data-u-status="info"] {
+  color: var(--u-color-info);
+}
+
+.u-icon:dir(rtl):has(use[href$="#u-icon-arrow-left"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-arrow-right"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-chevron-left"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-chevron-right"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-log-in"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-log-out"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-redo-2"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-undo-2"]) {
+
+  transform: scaleX(-1);
+}
 .u-nav {
   font-size: var(--u-font-size-body);
   display: grid;

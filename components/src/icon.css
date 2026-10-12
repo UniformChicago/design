@@ -1,0 +1,66 @@
+/* Icon. Draws a symbol from the icon sprite in the current text color. Size and stroke come from the size
+   modifiers; the stroke is in user units of the 24 grid, scaled so it renders at 1.5px at 16, 1.75px at 20
+   and 2px at 24. Custom glyphs ship separate drawings for 16 and 20 (their own symbols, which carry their
+   own stroke width). Markup contract: decorative unless the glyph is abstract, which needs a label.
+     <svg class="u-icon" aria-hidden="true"><use href="icons.svg#u-icon-house"/></svg> Home
+     <svg class="u-icon" role="img" aria-label="Homeowners association"><use href="icons.svg#u-icon-hoa"/></svg> */
+.u-icon {
+  --u-icon-size: 1.5rem;
+  --u-icon-stroke: 2;
+  flex: none;
+  inline-size: var(--u-icon-size);
+  block-size: var(--u-icon-size);
+  vertical-align: middle;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--u-icon-stroke);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u-icon--24 {
+  --u-icon-size: 1.5rem;
+  --u-icon-stroke: 2;
+}
+
+.u-icon--20 {
+  --u-icon-size: 1.25rem;
+  --u-icon-stroke: 2.1;
+}
+
+.u-icon--16 {
+  --u-icon-size: 1rem;
+  --u-icon-stroke: 2.25;
+}
+
+/* A status pictogram takes its role's color; its shape and glyph carry the meaning too, so it still reads in
+   forced colors, where the stroke is drawn in the system text color. */
+.u-icon[data-u-status="success"] {
+  color: var(--u-color-success);
+}
+
+.u-icon[data-u-status="warning"] {
+  color: var(--u-color-warning);
+}
+
+.u-icon[data-u-status="danger"] {
+  color: var(--u-color-danger);
+}
+
+.u-icon[data-u-status="info"] {
+  color: var(--u-color-info);
+}
+
+/* Direction: a glyph that points along the reading direction (dist/icons.json lists them with mirror: true)
+   is flipped in right-to-left text. The list below is checked against that manifest by a test. */
+.u-icon:dir(rtl):has(use[href$="#u-icon-arrow-left"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-arrow-right"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-chevron-left"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-chevron-right"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-log-in"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-log-out"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-redo-2"]),
+.u-icon:dir(rtl):has(use[href$="#u-icon-undo-2"]) {
+  /* lint-allow physical: this rule is the :dir(rtl) mirror of a glyph that points along the reading direction */
+  transform: scaleX(-1);
+}
