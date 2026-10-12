@@ -148,7 +148,16 @@ export function readZip(buf) {
 
 // What a package may contain at its top level. Everything else (tests, scripts, docs, workflows, agent
 // files) stays in the repository.
-const TOP_LEVEL = new Set(["package.json", "README.md", "LICENSE", "LICENSE-BRAND", "NOTICE", "dist"]);
+const TOP_LEVEL = new Set([
+  "package.json",
+  "README.md",
+  "LICENSE",
+  "LICENSE-BRAND",
+  "NOTICE",
+  "dist",
+  "cli",
+  "mcp",
+]);
 // Segments and names that never belong in a shipped file path, wherever they appear.
 const DENIED_SEGMENT =
   /^(tests?|__tests__|fixtures?|locales?|specs?|docs|\.claude|\.github|\.git|worktrees?|node_modules|coverage|test-results|playwright-report)$/i;

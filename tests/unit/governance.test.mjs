@@ -90,17 +90,19 @@ test("new components are introduced in the version the changelog is collecting",
   assert.match(read("scripts/new-component.mjs"), /introduced: introducedVersion\(ROOT\)/);
 });
 
-// Documents say what exists. While the package has no command-line entry and the release workflow does
-// not publish to npm, every paragraph that mentions them also says they are not available.
+// Documents say what exists. The package ships its command line, but while the release workflow does not
+// publish to npm, `npx @uniformchicago/design` does not resolve by name, so every paragraph that mentions
+// it or the publish also says the publish is pending.
 const paragraphs = (path) => read(path).split(/\n\s*\n/);
 const HEDGE =
-  /not yet available|not yet published|do not exist|does not publish|is decided|are decided|will |is meant to|not available/i;
+  /not yet available|not yet published|do not exist|does not publish|is decided|are decided|will |is meant to|not available|not on npm yet|once a version is published|publish is still pending|until the npm publish/i;
 const CLAIM =
   /npx @uniformchicago\/design|published to npm|publish(?:es)? to npm|npm provenance|npm view|trusted publishing/i;
 
-test("docs do not claim an npm publish or a command-line entry that does not exist", () => {
+test("docs do not claim an npm publish that does not exist; the command line ships in the package", () => {
   const pkg = JSON.parse(read("package.json"));
-  assert.equal(pkg.bin, undefined, "a bin entry exists now: update this test and the docs");
+  assert.deepEqual(pkg.bin, { design: "cli/design.mjs" });
+  assert.ok(pkg.files.includes("cli"));
   assert.doesNotMatch(read(".github/workflows/release.yml"), /^\s*-?\s*run:.*npm publish/m);
   const unhedged = [];
   for (const path of [
@@ -108,13 +110,20 @@ test("docs do not claim an npm publish or a command-line entry that does not exi
     "SECURITY.md",
     "CHANGELOG.md",
     ".claude/skills/release/SKILL.md",
+    "docs/cli.md",
     ".github/workflows/release.yml",
     "site/index.html",
   ])
     for (const paragraph of paragraphs(path))
-      if (CLAIM.test(paragraph) && !HEDGE.test(paragraph))
+      // The command reference's usage blocks rely on its availability paragraph, checked below.
+      if (
+        CLAIM.test(paragraph) &&
+        !HEDGE.test(paragraph) &&
+        !(path === "docs/cli.md" && paragraph.startsWith("```"))
+      )
         unhedged.push(`${path}: ${paragraph.slice(0, 80)}`);
   assert.deepEqual(unhedged, []);
+  assert.match(read("docs/cli.md"), /^\*\*Availability\.\*\* The package is not on npm yet/m);
 });
 
 test("the ADR separates what exists from what is not yet available", () => {

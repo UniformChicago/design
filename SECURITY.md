@@ -15,6 +15,7 @@ Include what you found, where (file, component or package version), how to repro
 - No runtime dependencies. The optional map renderers are vendored with recorded hashes that CI re-checks.
 - No inline styles or `data:` URIs, so pages can run under a strict Content Security Policy. Kit scripts write user-controlled text with `textContent`, never as HTML.
 - No telemetry and no network requests unless a page opts into a map provider.
+- The command line (`design`, run with `npx`) uses Node built-ins only and makes no network requests. `doctor` and `migrate` read the files you point them at and send nothing anywhere; `migrate` changes files only with `--write`, and `init` never replaces a file without `--force`.
 - Each release tarball is built in CI and carries a signed build attestation (`gh attestation verify <tarball> -R UniformChicago/design`). Publishing to npm with provenance is decided in [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available.
 
 ## Scope

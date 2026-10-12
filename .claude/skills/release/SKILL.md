@@ -22,13 +22,15 @@ tag, and docs deploy by content hash.
    `npm run check`, packs the tarball with `SHA256SUMS`, attests it and creates the GitHub Release with the
    CHANGELOG notes. It also deploys the docs.
 3. `npm pack` once and install that exact tarball in a clean directory to exercise the documented first-page flow
-   (copy `dist/`, link `design.css`) before tagging.
+   (copy `dist/`, link `design.css`) before tagging. Run the command line from that tarball too:
+   `npx --yes --offline file:<tarball> --version` and `init` in an empty folder (`tests/unit/cli-pack.test.mjs`
+   does this in `npm run check`).
 4. Verify: `gh attestation verify <tarball> -R UniformChicago/design` and the checksums in `SHA256SUMS`.
 
 ## Not yet available
 
 These are decided in `docs/adr/0006-npm-with-trusted-publishing.md` but do not exist, so a release does not
-include them and no step may claim them: publishing to npm (trusted publishing, provenance), the
-`npx @uniformchicago/design` command-line entry and its `init` and migrate commands, and the npm and jsDelivr
-checks (`npm view`). Until the publish exists, 0.3.x stays supported and consumers install from the Git tag.
+include them and no step may claim them: publishing to npm (trusted publishing, provenance), resolving
+`npx @uniformchicago/design` by name from the registry (the command line itself ships in the tarball), and the
+npm and jsDelivr checks (`npm view`). Until the publish exists, 0.3.x stays supported and consumers install from the Git tag.
 When one of them is added, move it above and add its verification step.

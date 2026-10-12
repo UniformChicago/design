@@ -38,6 +38,25 @@ The direction is a shared foundation for more real estate experiences. Today, ro
 
 ## Get started
 
+### Quick start with the command line
+
+The package ships a command line with no dependencies (Node 24 or newer). It writes a themed page, prints any
+component's markup, makes brand themes, checks a project and migrates from 0.3.x. See [docs/cli.md](docs/cli.md).
+
+```sh
+# npx @uniformchicago/design resolves once a version is published to npm; until then see below.
+npx @uniformchicago/design init site --theme 1.harbor.1b6a8a..c8402a..f   # a themed page
+npx @uniformchicago/design init map --map                                # the map and list pattern
+npx @uniformchicago/design add dialog                                    # markup and what it needs
+npx @uniformchicago/design theme harbor --primary "#1b6a8a" --out harbor.css
+npx @uniformchicago/design doctor                                        # scan a project
+npx @uniformchicago/design migrate                                       # dry-run upgrade from 0.3.x
+```
+
+The package is not on npm yet, so `npx @uniformchicago/design` resolves once a version is published. Until
+then, run the same commands from a release tarball (`npx --yes file:./uniformchicago-design-X.Y.Z.tgz init site`)
+or, after installing the Git tag below, as `npx design init site`.
+
 ### 1. Install a pinned release
 
 ```sh
@@ -69,7 +88,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 
 ### Upgrading from 0.3.x
 
-1.0.0 renames public classes, attributes and custom properties once, so they can freeze. The CHANGELOG's [Upgrading from 0.3.x](CHANGELOG.md#upgrading-from-03x) block lists what changed and what to do about each change; `dist/renames.json` maps every old name to its new one, and the opt-in `dist/compat.css` keeps old class, attribute and custom-property names styled while you migrate. Until 1.0.0 is released, 0.3.x remains supported ([SECURITY.md](SECURITY.md)).
+1.0.0 renames public classes, attributes and custom properties once, so they can freeze. The CHANGELOG's [Upgrading from 0.3.x](CHANGELOG.md#upgrading-from-03x) block lists what changed and what to do about each change; `dist/renames.json` maps every old name to its new one, `npx @uniformchicago/design migrate` applies it (from a release tarball until the npm publish; see [docs/cli.md](docs/cli.md)) (a dry-run diff first, `--write` to apply, then a doctor report of what is left), and the opt-in `dist/compat.css` keeps old class, attribute and custom-property names styled while you migrate. Until 1.0.0 is released, 0.3.x remains supported ([SECURITY.md](SECURITY.md)).
 
 ### 3. Compose with semantic HTML
 

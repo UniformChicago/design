@@ -1,0 +1,40 @@
+// The command line from the release tarball: packed by scripts/pack.mjs, run with npx in an empty folder,
+// offline.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
+import { existsSync, readFileSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { packRelease } from "../../scripts/pack.mjs";
+import { temp } from "./cli-helpers.mjs";
+
+const ROOT = new URL("../..", import.meta.url).pathname;
+const pkg = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
+
+test("npx runs the packed tarball offline: --version and init", () => {
+  const out = temp("uniform-cli-pack-");
+  const work = temp("uniform-cli-npx-");
+  try {
+    const { tarballName } = packRelease({ outDir: out });
+    const tarball = `file:${join(out, tarballName)}`;
+    const env = {
+      ...process.env,
+      npm_config_cache: join(work, ".npm-cache"),
+      npm_config_update_notifier: "false",
+    };
+    const npx = (...args) =>
+      execFileSync("npx", ["--yes", "--offline", tarball, ...args], { cwd: work, env, encoding: "utf8" });
+    assert.equal(npx("--version").trim(), pkg.version);
+    const started = performance.now();
+    const log = npx("init", "page", "--map", "--theme", "1.harbor.1b6a8a..c8402a..f");
+    const seconds = (performance.now() - started) / 1000;
+    assert.match(log, /Created page/);
+    assert.ok(existsSync(join(work, "page/index.html")));
+    assert.ok(existsSync(join(work, "page/uniform/harbor.css")));
+    assert.ok(existsSync(join(work, "page/uniform/vendor/maplibre/maplibre-gl-worker.mjs")));
+    assert.ok(seconds < 60, `init took ${seconds}s`);
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+    rmSync(work, { recursive: true, force: true });
+  }
+});
