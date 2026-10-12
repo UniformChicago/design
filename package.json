@@ -46,6 +46,7 @@
     "gate": "npm run build && npm run check && playwright test",
     "new-component": "node scripts/new-component.mjs",
     "ledger": "node scripts/ledger.mjs",
+    "pack:release": "node scripts/pack.mjs",
     "check:docs": "node scripts/check-docs.mjs",
     "lint:sinks": "node scripts/lint-sinks.mjs",
     "check:tokens": "node scripts/validate-tokens.mjs && node scripts/contrast.mjs"

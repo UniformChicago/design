@@ -18,6 +18,7 @@ import { fallbackFaces } from "./type.mjs";
 import { renderPatterns } from "./patterns.mjs";
 import { workflowStarters, livePreview } from "./starters.mjs";
 import { agentSurfaces } from "./agent-surfaces.mjs";
+import { cdnManifest } from "./cdn.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -64,6 +65,9 @@ const varsBlock = themeCss(table, DEFAULT_BRAND);
 put("vars.css", HEADER + ORDER + layer("tokens", varsBlock));
 const tokensCss = HEADER + ORDER + layer("tokens", varsBlock) + fallbacks + "\n" + faces + "\n";
 put("tokens.css", tokensCss);
+// fonts.css: the font faces alone (metric-matched fallbacks, then the web fonts), for pages that take their
+// variables from vars.css and self-host the fonts. Paths are relative to the file: put it next to fonts/.
+put("fonts.css", HEADER + fallbacks + "\n" + faces + "\n");
 // Brand stylesheets: link after design.css (or core.css) and set data-u-brand="<name>" on any element.
 for (const brand of model.brands)
   if (brand !== DEFAULT_BRAND) put(`${brand}.css`, HEADER + ORDER + layer("tokens", brandCss(table, brand)));
@@ -295,6 +299,9 @@ for (const [path, data] of agentSurfaces({
   defaultBrand: DEFAULT_BRAND,
 }))
   put(path, data);
+
+// CDN URLs with SRI hashes, from the final bytes of every public stylesheet and script.
+put("cdn.json", json(cdnManifest(pkg, out)));
 
 // Manifest of every file with its SHA-256, for consumers that verify downloads
 const manifest = Object.fromEntries(
