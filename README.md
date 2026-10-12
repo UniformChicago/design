@@ -83,7 +83,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 </body>
 ```
 
-The page follows the visitor's light or dark setting. Set `data-u-theme="light"` or `"dark"` on any element to fix the mode for that subtree (apps usually set dark on `<html>`), `data-u-contrast="more"` for the higher-contrast roles, and `data-u-brand="uniform"` with `uniform.css` for the Uniform brand theme; the default theme is neutral. Variables are defined on the root and on `.u-root`; `color-scheme` is set only on `.u-root` and themed elements. For pages the kit does not own, use `design.embed.css`.
+The page follows the visitor's light or dark setting. Set `data-u-theme="light"` or `"dark"` on any element to fix the mode for that subtree (apps usually set dark on `<html>`), `data-u-contrast="more"` for the higher-contrast roles, and `data-u-brand="uniform"` with `uniform.css` for the Uniform brand theme; the default theme is neutral. To make a brand of your own, use the [theme builder](https://design.uniformrealestate.com/theme/) or see [docs/theming.md](docs/theming.md). Variables are defined on the root and on `.u-root`; `color-scheme` is set only on `.u-root` and themed elements. For pages the kit does not own, use `design.embed.css`.
 
 Use native elements for their behavior: anchors for navigation, buttons for actions, and labels associated with form controls. CSS supplies presentation; your markup and application supply semantics and behavior.
 

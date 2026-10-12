@@ -1,0 +1,411 @@
+/* Theme builder page. Layout and the preview stage only: every component in the preview is the kit's own. */
+.t-main {
+  max-width: 1280px;
+  padding-block-end: var(--u-space-8);
+}
+.t-main > .u-lede {
+  max-width: 68ch;
+  margin-bottom: var(--u-space-6);
+}
+.t-main .u-page-title {
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
+}
+.t-nojs {
+  max-width: 68ch;
+}
+.t-summary,
+.t-notice {
+  margin-bottom: var(--u-space-5);
+}
+.t-summary ul {
+  margin-block-end: 0;
+}
+
+/* One column on a phone: colors, preview, checks, outputs. Two columns when there is room. */
+.t-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-5);
+  align-items: start;
+}
+.t-main-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-5);
+  min-width: 0;
+}
+@media (min-width: 62em) {
+  .t-layout {
+    grid-template-columns: minmax(20rem, 24rem) minmax(0, 1fr);
+    grid-template-areas:
+      "colors main"
+      "outputs main";
+  }
+  .t-colors {
+    grid-area: colors;
+  }
+  .t-main-col {
+    grid-area: main;
+  }
+  .t-outputs {
+    grid-area: outputs;
+  }
+}
+
+/* Inputs */
+.t-group {
+  min-width: 0;
+  margin: 0 0 var(--u-space-4);
+  padding: 0;
+  border: 0;
+}
+.t-group > legend {
+  padding: 0;
+  margin-bottom: var(--u-space-3);
+  font-weight: 600;
+}
+.u-choice-group.t-group {
+  padding: var(--u-density-pad);
+  border: 1px solid var(--u-color-border);
+}
+.u-choice-group.t-group > legend {
+  padding-inline: var(--u-space-2);
+  margin-bottom: 0;
+}
+.t-color {
+  display: flex;
+  gap: var(--u-space-3);
+  align-items: stretch;
+}
+.t-color input[type="color"] {
+  flex: none;
+  width: 56px;
+  padding: 4px;
+  cursor: pointer;
+}
+.t-color input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--u-font-mono);
+}
+.t-color input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.t-use {
+  font-weight: 600;
+}
+.u-field .t-use input[type="checkbox"] {
+  display: inline-block;
+  flex: none;
+  width: 18px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.t-later {
+  margin-bottom: 0;
+}
+
+/* Colors found in an image */
+.t-candidates {
+  margin-bottom: var(--u-space-4);
+}
+.t-candidates__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--u-space-2);
+  margin-bottom: var(--u-space-4);
+}
+.t-candidate {
+  justify-content: flex-start;
+  gap: var(--u-space-3);
+  border: 1px solid var(--u-color-border-strong);
+  text-align: start;
+}
+.t-candidate__text {
+  display: grid;
+  line-height: var(--u-line-height-tight);
+}
+.t-swatch {
+  flex: none;
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--u-radius-sm);
+  background: var(--t-swatch, transparent);
+  box-shadow: inset 0 0 0 1px var(--u-color-border-strong);
+}
+
+/* Preview */
+.t-preview {
+  position: relative;
+}
+.t-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-3);
+  justify-content: space-between;
+  margin-bottom: var(--u-space-3);
+}
+.t-head > .u-section-heading {
+  margin: 0;
+}
+.t-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--u-space-3) var(--u-space-4);
+  align-items: start;
+}
+.t-controls .u-choice-group,
+.t-controls .u-field {
+  margin: 0;
+}
+/* Mode and contrast read as plain groups, not boxes. */
+.t-controls .u-choice-group {
+  padding: 0;
+  border: 0;
+  gap: var(--u-space-1) var(--u-space-4);
+}
+.t-controls .u-choice-group > legend {
+  float: none;
+  padding: 0;
+  margin-bottom: var(--u-space-2);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+}
+.t-vision {
+  container-type: inline-size;
+  margin-top: var(--u-space-4);
+}
+.t-vision[data-vision="protanopia"] {
+  filter: url("#t-protanopia");
+}
+.t-vision[data-vision="deuteranopia"] {
+  filter: url("#t-deuteranopia");
+}
+.t-vision[data-vision="tritanopia"] {
+  filter: url("#t-tritanopia");
+}
+.t-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.t-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-4);
+}
+@container (min-width: 44em) {
+  .t-stages[data-mode="both"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.t-stage {
+  min-width: 0;
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 400 var(--u-font-size-body) / var(--u-line-height-relaxed) var(--u-font-sans);
+}
+.t-stage[hidden] {
+  display: none;
+}
+.t-stage a {
+  color: var(--u-color-link);
+}
+.t-stage :focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+.t-composition {
+  --u-stack-space: var(--u-space-5);
+}
+/* The kit's app header is sticky; inside a preview it sits in the flow. */
+.t-appbar.u-shell-header {
+  position: relative;
+  top: auto;
+  z-index: auto;
+  height: auto;
+  min-height: 56px;
+  flex-wrap: wrap;
+  padding: var(--u-space-2) var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+}
+.t-appbar {
+  flex-wrap: nowrap;
+}
+.t-appbar__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--u-font-size-body);
+}
+.t-appbar .u-shell-header__actions {
+  flex: none;
+}
+@container (max-width: 30em) {
+  .t-appbar .u-button--quiet {
+    display: none;
+  }
+}
+.t-stage .u-section-heading {
+  margin-block: 0 var(--u-space-2);
+}
+.t-markers {
+  align-items: center;
+}
+.t-stage .u-map-card .u-carousel img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.t-photo {
+  position: relative;
+  display: grid;
+  min-height: 15rem;
+  overflow: hidden;
+  border-radius: var(--u-radius-lg);
+}
+.t-photo > * {
+  grid-area: 1 / 1;
+}
+.t-photo > img {
+  width: 100%;
+  height: 100%;
+  min-height: 15rem;
+  object-fit: cover;
+}
+.t-glass {
+  align-self: end;
+  margin: var(--u-space-4);
+  padding: var(--u-space-4);
+}
+.t-glass p {
+  margin: 0 0 var(--u-space-2);
+}
+.t-glass p:last-child {
+  margin-bottom: 0;
+}
+
+/* Checks */
+.t-verdict {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-3);
+  align-items: center;
+}
+#t-checks > .u-section-heading {
+  margin-block: var(--u-space-6) var(--u-space-3);
+}
+.t-roles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2);
+}
+.t-role {
+  min-width: 0;
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  padding: 0 var(--u-space-3);
+}
+.t-role > summary {
+  min-height: var(--u-target-coarse, 44px);
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  cursor: pointer;
+}
+.t-role[open] > summary {
+  margin-bottom: var(--u-space-2);
+}
+.t-role .u-table {
+  margin-bottom: var(--u-space-3);
+}
+.t-chart-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-4);
+  margin-bottom: var(--u-space-4);
+}
+.t-chart-colors {
+  display: flex;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.t-checks .u-table,
+.t-roles .u-table {
+  max-width: 100%;
+}
+
+/* Outputs */
+.t-snippet {
+  display: grid;
+  gap: var(--u-space-3);
+  justify-items: start;
+  margin-bottom: var(--u-space-5);
+}
+.t-snippet pre {
+  width: 100%;
+  margin: 0;
+  overflow-x: auto;
+}
+.t-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-3);
+  margin-bottom: var(--u-space-5);
+}
+.t-actions .u-button[aria-disabled="true"] {
+  opacity: 0.55;
+}
+.t-jump {
+  width: 100%;
+  margin-bottom: var(--u-space-3);
+}
+@media (min-width: 62em) {
+  .t-jump {
+    display: none;
+  }
+}
+@media (max-width: 40em) {
+  .t-actions {
+    flex-direction: column;
+  }
+  .t-actions .u-button,
+  .t-snippet .u-button {
+    width: 100%;
+  }
+  .t-snippet {
+    justify-items: stretch;
+  }
+}
+.t-card {
+  margin: 0;
+}
+.t-card canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+}
+.t-checks .u-stack > * {
+  min-width: 0;
+}

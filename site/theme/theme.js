@@ -1,0 +1,896 @@
+// The theme builder. Everything runs in this browser: createTheme runs in a module Worker (dist/theme.js is
+// the only engine), the brand reaches the preview as a constructed stylesheet, and an image is decoded on a
+// canvas and never uploaded. Words come from the string catalog (messages.js).
+import { createTheme, colorsFromPixels, shareState, fromShareState } from "../dist/theme.js";
+import { translator } from "./messages.js";
+import {
+  SLOTS,
+  DEFAULTS,
+  parseHex,
+  validate,
+  toInput,
+  fromInput,
+  classify,
+  solvedColors,
+  installSnippet,
+  groupPairs,
+  isBrandRole,
+  glassOpacity,
+} from "./model.js";
+import { drawCard } from "./card.js";
+
+const t = translator();
+const $ = (id) => document.getElementById(id);
+const lang = document.documentElement.lang || "en";
+const number = (value, options) => new Intl.NumberFormat(lang, options).format(value);
+const percent = (fraction) => number(fraction, { style: "percent", maximumFractionDigits: 1 });
+const ratio = (value) => number(value, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ":1";
+
+function h(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value === false || value == null) continue;
+    if (key === "text") node.textContent = value;
+    else node.setAttribute(key, value === true ? "" : value);
+  }
+  node.append(...children.flat().filter((c) => c != null && c !== false));
+  return node;
+}
+const slotLabel = (slot) => t(`theme.slot.${slot}`);
+const message = ({ key, values = {} }) =>
+  t(key, { ...values, ...(values.slot ? { slot: slotLabel(values.slot).toLocaleLowerCase(lang) } : {}) });
+
+// --- State ---------------------------------------------------------------------------------------------
+
+const app = $("t-app");
+const state = structuredClone(DEFAULTS);
+const touched = new Set();
+let attempted = false;
+let current = null; // the last theme that solved: { input, theme }
+let serverError = null; // { field?, text } from the solver for the present inputs
+let sequence = 0;
+let timer = 0;
+let mode = "both";
+let contrast = "standard";
+
+const sheet = "adoptedStyleSheets" in document ? new CSSStyleSheet() : null;
+if (sheet) document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+
+// --- Solving, off the main thread ----------------------------------------------------------------------
+
+function makeSolver() {
+  const waiting = new Map();
+  let worker = null;
+  let ids = 0;
+  let inline = false;
+  const fallBack = () => {
+    if (inline) return;
+    inline = true;
+    worker?.terminate();
+    worker = null;
+    for (const [id, resolve] of waiting) {
+      waiting.delete(id);
+      resolve(null); // the caller asks again inline
+    }
+    systemNotice(t("theme.status.workerFallback"));
+  };
+  try {
+    worker = new Worker($("t-worker").href, { type: "module" });
+    worker.addEventListener("message", ({ data }) => waiting.get(data.id)?.(data));
+    worker.addEventListener("error", (event) => {
+      event.preventDefault();
+      fallBack();
+    });
+    worker.addEventListener("messageerror", fallBack);
+  } catch {
+    inline = true;
+    worker = null;
+  }
+  const solveInline = (input) => {
+    try {
+      const { brand, css, dtcg, report } = createTheme(input);
+      return { ok: true, theme: { brand, css, dtcg, report } };
+    } catch (error) {
+      return { ok: false, message: String(error?.message ?? error) };
+    }
+  };
+  return {
+    get inWorker() {
+      return !inline;
+    },
+    async solve(input) {
+      if (worker) {
+        const id = ++ids;
+        const answer = await new Promise((resolve) => {
+          waiting.set(id, (data) => {
+            waiting.delete(id);
+            resolve(data);
+          });
+          worker.postMessage({ id, input });
+        });
+        if (answer) return answer;
+      }
+      // Without a Worker the solve runs here, after a frame so the page can paint first.
+      await new Promise((resolve) => setTimeout(resolve, 0));
+      return solveInline(input);
+    },
+  };
+}
+const solver = makeSolver();
+
+// --- Inputs --------------------------------------------------------------------------------------------
+
+const field = {
+  name: { input: $("t-name"), error: $("t-name-error") },
+  ...Object.fromEntries(
+    SLOTS.map((slot) => [slot, { input: $(`t-${slot}-hex`), error: $(`t-${slot}-error`) }]),
+  ),
+};
+const picker = (slot) => $(`t-${slot}-picker`);
+const useBox = (slot) => $(`t-${slot}-use`);
+
+function writeInputs() {
+  field.name.input.value = state.name;
+  for (const slot of SLOTS) {
+    const on = Boolean(state.colors[slot]);
+    field[slot].input.value = state.colors[slot];
+    const hex = parseHex(state.colors[slot]);
+    if (hex) picker(slot).value = hex;
+    if (slot !== "primary") {
+      useBox(slot).checked = on;
+      field[slot].input.disabled = !on;
+      picker(slot).disabled = !on;
+    }
+  }
+  for (const radio of document.querySelectorAll('input[name="t-material"]'))
+    radio.checked = radio.value === state.material;
+}
+
+function showFieldError(name, text) {
+  const { input, error } = field[name];
+  error.hidden = !text;
+  error.textContent = text || "";
+  if (text) input.setAttribute("aria-invalid", "true");
+  else input.removeAttribute("aria-invalid");
+}
+
+function errors() {
+  return validate(state);
+}
+
+function renderErrors() {
+  const found = errors();
+  for (const name of ["name", ...SLOTS]) {
+    const mine = found.find((e) => e.field === name);
+    const shown = mine && (attempted || touched.has(name));
+    showFieldError(name, shown ? message(mine) : serverError?.field === name ? serverError.text : "");
+  }
+  return found;
+}
+
+// items: [{ field, text }]. Focus moves to the summary so a screen reader reads it first.
+function showSummary(items) {
+  const summary = $("t-summary");
+  if (!items.length) {
+    summary.hidden = true;
+    return;
+  }
+  $("t-summary-title").textContent = t("theme.error.summary");
+  $("t-summary-intro").textContent = t("theme.error.summaryIntro");
+  $("t-summary-list").replaceChildren(
+    ...items.map((e) => h("li", {}, h("a", { href: `#${field[e.field].input.id}`, text: e.text }))),
+  );
+  summary.hidden = false;
+  summary.focus();
+}
+$("t-summary-list").addEventListener("click", (event) => {
+  const link = event.target.closest("a");
+  if (!link) return;
+  event.preventDefault(); // a hash change would replace the share link
+  document.getElementById(link.hash.slice(1))?.focus();
+});
+
+function notice(text) {
+  const node = $("t-notice");
+  node.hidden = !text;
+  node.textContent = text || "";
+}
+// Notices about the page itself (no Worker, no constructed stylesheets) stay beside the one about the inputs.
+function systemNotice(text) {
+  const node = $("t-notice-system");
+  node.hidden = !text;
+  node.textContent = text || "";
+}
+let announceTimer = 0;
+function announce(text) {
+  const status = $("t-status");
+  status.textContent = "";
+  clearTimeout(announceTimer);
+  announceTimer = setTimeout(() => (status.textContent = text), 60);
+}
+
+// True from an edit until its solve has answered; actions taken in between wait for it.
+let busy = false;
+const waiters = [];
+function setBusy(value) {
+  busy = value;
+  if (!value) for (const resolve of waiters.splice(0)) resolve();
+}
+const whenIdle = () => (busy ? new Promise((resolve) => waiters.push(resolve)) : Promise.resolve());
+
+// A message about how the inputs arrived (a share link) stays until the next edit.
+let shareNotice = "";
+function changed({ delay = 160, immediate = false, keep = false } = {}) {
+  if (!keep) shareNotice = "";
+  serverError = null;
+  const found = renderErrors();
+  $("t-summary").hidden = true;
+  if (found.length) {
+    notice(current ? t("theme.status.stale") : shareNotice);
+    setOutputs(false);
+    setBusy(false);
+    return;
+  }
+  notice(shareNotice);
+  setBusy(true);
+  clearTimeout(timer);
+  timer = setTimeout(run, immediate ? 0 : delay);
+}
+
+for (const slot of SLOTS) {
+  const { input } = field[slot];
+  input.addEventListener("input", () => {
+    state.colors[slot] = input.value.trim();
+    const hex = parseHex(input.value);
+    if (hex && input.value.trim().length >= 4) picker(slot).value = hex;
+    if (hex) touched.delete(slot);
+    changed();
+  });
+  input.addEventListener("blur", () => {
+    touched.add(slot);
+    const hex = parseHex(input.value);
+    if (hex) {
+      input.value = hex;
+      state.colors[slot] = hex;
+    }
+    renderErrors();
+  });
+  picker(slot).addEventListener("input", () => {
+    input.value = picker(slot).value;
+    state.colors[slot] = input.value;
+    touched.delete(slot);
+    changed();
+  });
+  if (slot === "primary") continue;
+  useBox(slot).addEventListener("change", () => {
+    const on = useBox(slot).checked;
+    input.disabled = !on;
+    picker(slot).disabled = !on;
+    state.colors[slot] = on ? picker(slot).value : "";
+    input.value = state.colors[slot];
+    touched.delete(slot);
+    changed({ delay: 60 });
+  });
+}
+field.name.input.addEventListener("input", () => {
+  state.name = field.name.input.value.trim();
+  changed();
+});
+field.name.input.addEventListener("blur", () => {
+  const cleaned = field.name.input.value.trim().toLowerCase().replace(/\s+/g, "-");
+  field.name.input.value = state.name = cleaned;
+  touched.add("name");
+  changed({ delay: 60 });
+});
+for (const radio of document.querySelectorAll('input[name="t-material"]'))
+  radio.addEventListener("change", () => {
+    if (!radio.checked) return;
+    state.material = radio.value;
+    changed({ delay: 60 });
+  });
+$("t-form").addEventListener("submit", (event) => event.preventDefault());
+
+// --- A logo or a photo ---------------------------------------------------------------------------------
+
+let candidates = [];
+async function readImage(file) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const scale = Math.min(1, 256 / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.drawImage(bitmap, 0, 0, width, height);
+    const { data } = context.getImageData(0, 0, width, height);
+    return colorsFromPixels(data, width, height, { count: 4 });
+  } finally {
+    bitmap.close?.();
+  }
+}
+
+function showCandidates() {
+  const box = $("t-candidates");
+  box.hidden = !candidates.length;
+  $("t-candidates-list").replaceChildren(
+    ...candidates.map(({ color, share }) => {
+      const swatch = h("span", { class: "t-swatch", "aria-hidden": "true" });
+      swatch.style.setProperty("--t-swatch", color);
+      return h(
+        "button",
+        { type: "button", class: "u-button u-button--quiet t-candidate", "data-color": color },
+        swatch,
+        h(
+          "span",
+          { class: "t-candidate__text" },
+          h("code", { text: color }),
+          h("span", { class: "u-meta", text: percent(share) }),
+        ),
+      );
+    }),
+  );
+  $("t-apply-all").hidden = candidates.length < 2;
+}
+
+function setColor(slot, color) {
+  state.colors[slot] = color;
+  touched.delete(slot);
+  writeInputs();
+}
+
+$("t-logo").addEventListener("change", async (event) => {
+  const [file] = event.target.files;
+  candidates = [];
+  showCandidates();
+  notice(shareNotice);
+  if (!file) return;
+  const reject = (key) => {
+    notice(t(key));
+    announce(t(key));
+  };
+  if (file.type === "image/svg+xml" || /\.svgz?$/i.test(file.name)) return reject("theme.status.imageSvg");
+  announce(t("theme.status.imageReading"));
+  try {
+    candidates = await readImage(file);
+  } catch {
+    return reject("theme.status.imageFailed");
+  }
+  showCandidates();
+  const text = candidates.length
+    ? t("theme.status.imageFound", { count: candidates.length })
+    : t("theme.status.imageNone");
+  notice(candidates.length ? shareNotice : text);
+  announce(text);
+});
+$("t-candidates-list").addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-color]");
+  if (!button) return;
+  const slot = $("t-apply-to").value;
+  setColor(slot, button.dataset.color);
+  announce(t("theme.status.imageApplied", { slot: slotLabel(slot), color: button.dataset.color }));
+  changed({ delay: 60 });
+});
+$("t-apply-all").addEventListener("click", () => {
+  ["primary", "secondary", "tertiary"].forEach(
+    (slot, i) => candidates[i] && setColor(slot, candidates[i].color),
+  );
+  announce(t("theme.status.imageAppliedAll"));
+  changed({ delay: 60 });
+});
+
+// --- Preview -------------------------------------------------------------------------------------------
+
+const stages = { light: $("t-stage-light"), dark: $("t-stage-dark") };
+const template = $("t-composition");
+
+function unique(fragment, suffix) {
+  for (const node of fragment.querySelectorAll("[id]")) node.id += suffix;
+  for (const node of fragment.querySelectorAll("[for]")) node.htmlFor += suffix;
+  for (const node of fragment.querySelectorAll("[aria-labelledby],[aria-describedby]"))
+    for (const name of ["aria-labelledby", "aria-describedby"])
+      if (node.hasAttribute(name))
+        node.setAttribute(
+          name,
+          node
+            .getAttribute(name)
+            .split(/\s+/)
+            .map((id) => id + suffix)
+            .join(" "),
+        );
+}
+for (const [name, stage] of Object.entries(stages)) {
+  const fragment = template.content.cloneNode(true);
+  unique(fragment, `-${name}`);
+  const chart = fragment.querySelector('[data-t="chart"]');
+  if (globalThis.UniformCharts && chart) {
+    chart.classList.add("u-stack");
+    globalThis.UniformCharts.draw(chart, {
+      type: "stacked",
+      labels: ["q1", "q2", "q3", "q4"].map((q) => t(`theme.chart.${q}`)),
+      series: [
+        { label: t("theme.chart.active"), values: [12, 15, 11, 18] },
+        { label: t("theme.chart.pending"), values: [5, 7, 6, 9] },
+        { label: t("theme.chart.closed"), values: [8, 9, 12, 10] },
+      ],
+      strings: { title: t("theme.chart.title") },
+    });
+  }
+  stage.append(fragment);
+  // The preview shows the kit; nothing in it goes anywhere, and a hash change would replace the share link.
+  stage.addEventListener("click", (event) => {
+    if (event.target.closest("a")) event.preventDefault();
+  });
+}
+
+function applyPreview(theme) {
+  const name = theme.brand.name;
+  if (sheet) sheet.replaceSync(theme.css);
+  else systemNotice(t("theme.error.unsupported"));
+  const material = state.material;
+  for (const [stageMode, stage] of Object.entries(stages)) {
+    stage.dataset.uBrand = name;
+    stage.dataset.uContrast = contrast;
+    stage.querySelector('[data-t="name"]').textContent = name;
+    const glass = stage.querySelector(".u-glass");
+    glass.dataset.uMaterial = material;
+    const opacity = glassOpacity(theme.report, material, stageMode, contrast);
+    stage.querySelector('[data-t="glass"]').textContent = t("theme.glass.opacity", {
+      material: t(`theme.material.${material}`),
+      percent: percent(opacity),
+    });
+  }
+}
+
+function applyView() {
+  stages.light.hidden = mode === "dark";
+  stages.dark.hidden = mode === "light";
+  $("t-stages").dataset.mode = mode;
+  for (const stage of Object.values(stages)) stage.dataset.uContrast = contrast;
+  if (current) applyPreview(current.theme);
+}
+for (const radio of document.querySelectorAll('input[name="t-mode"]'))
+  radio.addEventListener("change", () => {
+    if (radio.checked) mode = radio.value;
+    applyView();
+  });
+for (const radio of document.querySelectorAll('input[name="t-contrast"]'))
+  radio.addEventListener("change", () => {
+    if (radio.checked) contrast = radio.value;
+    applyView();
+  });
+$("t-vision-select").addEventListener("change", (event) => {
+  $("t-vision").dataset.vision = event.target.value;
+  $("t-vision-note").hidden = event.target.value === "none";
+});
+
+// --- Checks --------------------------------------------------------------------------------------------
+
+function table(label, head, rows) {
+  return h(
+    "div",
+    { class: "u-table", tabindex: "0", role: "region", "aria-label": label },
+    h(
+      "table",
+      {},
+      h(
+        "thead",
+        {},
+        h(
+          "tr",
+          {},
+          head.map((text) => h("th", { scope: "col", text })),
+        ),
+      ),
+      h("tbody", {}, rows),
+    ),
+  );
+}
+const resultTag = (pass) =>
+  h("span", {
+    class: `u-tag ${pass ? "u-tag--ok" : "u-tag--warn"}`,
+    text: t(pass ? "theme.checks.pass" : "theme.checks.fail"),
+  });
+
+function pairRows(group) {
+  return group.pairs.map((p) =>
+    h(
+      "tr",
+      {},
+      h("td", { text: t(`theme.checks.mode.${p.mode}`) }),
+      h("td", { text: t(`theme.checks.contrast.${p.contrast}`) }),
+      h("td", {
+        text:
+          p.on.replace(/^color\./, "") +
+          (p.state ? ` (${t(`theme.checks.state.${p.state}`)})` : "") +
+          ` · ${t(`theme.checks.kind.${p.kind}`)}`,
+      }),
+      h("td", { text: ratio(p.ratio) }),
+      h("td", { text: ratio(p.needs) }),
+      h("td", {}, resultTag(p.pass)),
+    ),
+  );
+}
+function roleDetails(group) {
+  const details = h("details", { class: "t-role", "data-role": group.role, open: group.failing > 0 });
+  details.append(
+    h(
+      "summary",
+      {},
+      h("code", { text: group.role }),
+      " ",
+      h("span", {
+        class: "u-meta",
+        text: group.failing
+          ? t("theme.checks.pairsFail", { count: group.pairs.length, failing: group.failing })
+          : t("theme.checks.pairsPass", { count: group.pairs.length }),
+      }),
+    ),
+  );
+  let built = false;
+  const build = () => {
+    if (built) return;
+    built = true;
+    details.append(
+      table(
+        group.role,
+        [
+          "theme.checks.colMode",
+          "theme.checks.colContrast",
+          "theme.checks.colOn",
+          "theme.checks.colRatio",
+          "theme.checks.colNeeds",
+          "theme.checks.colResult",
+        ].map((k) => t(k)),
+        pairRows(group),
+      ),
+    );
+  };
+  if (details.open) build();
+  details.addEventListener("toggle", () => details.open && build());
+  return details;
+}
+
+function movedTable(label, rows) {
+  if (!rows.length) return null;
+  return h(
+    "div",
+    {},
+    h("h4", { class: "u-eyebrow", text: label }),
+    table(
+      label,
+      [
+        "theme.checks.colRole",
+        "theme.checks.colMode",
+        "theme.checks.colContrast",
+        "theme.checks.colLightness",
+      ].map((k) => t(k)),
+      rows.map((m) =>
+        h(
+          "tr",
+          {},
+          h("td", {}, h("code", { text: m.role })),
+          h("td", { text: t(`theme.checks.mode.${m.mode}`) }),
+          h("td", { text: t(`theme.checks.contrast.${m.contrast}`) }),
+          h("td", {
+            text: t("theme.checks.movedRow", {
+              from: number(m.lightness, { maximumFractionDigits: 3 }),
+              to: number(m.solvedLightness, { maximumFractionDigits: 3 }),
+              by: number(m.by, { signDisplay: "always", maximumFractionDigits: 3 }),
+            }),
+          }),
+        ),
+      ),
+    ),
+  );
+}
+
+function swatchRow(colors, label) {
+  const list = h("ul", { class: "t-chart-colors", "aria-label": label });
+  for (let i = 1; i <= 5; i++) {
+    const value = colors[`chart-${i}`];
+    if (!value) continue;
+    const swatch = h("span", { class: "t-swatch", role: "img", "aria-label": value });
+    swatch.style.setProperty("--t-swatch", value);
+    list.append(h("li", {}, swatch));
+  }
+  return list;
+}
+
+function renderChecks({ brand, css, report }) {
+  const failing =
+    report.pairs.filter((p) => !p.pass).length + report.cvd.combos.filter((c) => !c.pass).length;
+  const colors = solvedColors(css);
+  const groups = groupPairs(report);
+  const moved = report.moved;
+  const isBrand = (m) => isBrandRole(brand, m.role);
+  const needs = report.cvd.needs;
+  const tint = report.glass.opacities;
+  const glassRows = tint.map((o) =>
+    h(
+      "tr",
+      {},
+      h("td", { text: t(`theme.checks.mode.${o.mode}`) }),
+      h("td", { text: t(`theme.checks.contrast.${o.contrast}`) }),
+      ...["frosted", "glass", "solid"].map((m) => h("td", { text: percent(o[m]) })),
+    ),
+  );
+  $("t-checks").replaceChildren(
+    h(
+      "p",
+      { class: "t-verdict" },
+      h("span", {
+        class: `u-tag ${failing ? "u-tag--warn" : "u-tag--ok"}`,
+        text: failing ? t("theme.summary.fail", { count: failing }) : t("theme.summary.pass"),
+      }),
+      " ",
+      h("span", { class: "u-meta", text: t("theme.summary.pairs", { count: report.pairs.length }) }),
+    ),
+    h("h3", { class: "u-section-heading", text: t("theme.checks.headingRoles") }),
+    h("div", { class: "t-roles" }, groups.map(roleDetails)),
+    h("h3", { class: "u-section-heading", text: t("theme.checks.headingMoved") }),
+    moved.length
+      ? h(
+          "div",
+          { class: "u-stack" },
+          movedTable(t("theme.checks.movedBrand"), moved.filter(isBrand)),
+          movedTable(
+            t("theme.checks.movedSystem"),
+            moved.filter((m) => !isBrand(m)),
+          ),
+        )
+      : h("p", { text: t("theme.checks.movedNone") }),
+    h("h3", { class: "u-section-heading", text: t("theme.checks.headingGlass") }),
+    h("p", { class: "u-hint", text: t("theme.checks.glassNote") }),
+    table(
+      t("theme.checks.headingGlass"),
+      [
+        "theme.checks.colMode",
+        "theme.checks.colContrast",
+        "theme.checks.colFrosted",
+        "theme.checks.colGlass",
+        "theme.checks.colSolid",
+      ].map((k) => t(k)),
+      glassRows,
+    ),
+    h("h3", { class: "u-section-heading", text: t("theme.checks.headingCvd") }),
+    h("p", { text: t("theme.checks.cvdIntro", { types: t("theme.checks.cvdTypes") }) }),
+    h("p", {
+      class: "u-hint",
+      text: t("theme.checks.cvdNeeds", {
+        a: number(needs.minDifference),
+        b: number(needs.minDifferenceWithOther),
+        c: number(needs.minStatusDifference),
+      }),
+    }),
+    h(
+      "div",
+      { class: "t-chart-rows" },
+      swatchRow(colors.light, t("theme.checks.mode.light")),
+      swatchRow(colors.dark, t("theme.checks.mode.dark")),
+    ),
+    table(
+      t("theme.checks.headingCvd"),
+      [
+        "theme.checks.colMode",
+        "theme.checks.colContrast",
+        "theme.checks.colSmallest",
+        "theme.checks.colWithOther",
+        "theme.checks.colStatus",
+        "theme.checks.colResult",
+      ].map((k) => t(k)),
+      report.cvd.combos.map((c) =>
+        h(
+          "tr",
+          {},
+          h("td", { text: t(`theme.checks.mode.${c.mode}`) }),
+          h("td", { text: t(`theme.checks.contrast.${c.contrast}`) }),
+          h("td", { text: number(c.minDifference) }),
+          h("td", { text: number(c.minDifferenceWithOther) }),
+          h("td", { text: number(c.minStatusDifference) }),
+          h("td", {}, resultTag(c.pass)),
+        ),
+      ),
+    ),
+    h("p", { class: "u-hint", text: t("theme.checks.apcaNote") }),
+  );
+  const tag = $("t-result");
+  tag.hidden = false;
+  tag.className = `u-tag ${failing ? "u-tag--warn" : "u-tag--ok"}`;
+  tag.textContent = failing ? t("theme.summary.fail", { count: failing }) : t("theme.summary.pass");
+  return { failing, total: report.pairs.length + report.cvd.combos.length };
+}
+
+// --- Outputs -------------------------------------------------------------------------------------------
+
+const outputs = {
+  css: $("t-download-css"),
+  json: $("t-download-json"),
+  png: $("t-download-png"),
+};
+const urls = {};
+function offer(link, blob, filename) {
+  if (urls[link.id]) URL.revokeObjectURL(urls[link.id]);
+  urls[link.id] = URL.createObjectURL(blob);
+  link.href = urls[link.id];
+  link.download = filename;
+}
+function setOutputs(ready) {
+  for (const link of Object.values(outputs)) {
+    if (ready) link.removeAttribute("aria-disabled");
+    else link.setAttribute("aria-disabled", "true");
+  }
+  for (const id of ["t-copy-link", "t-copy-snippet"]) {
+    if (ready) $(id).removeAttribute("aria-disabled");
+    else $(id).setAttribute("aria-disabled", "true");
+  }
+}
+// Acting on something that is not valid raises the error summary instead (GOV.UK pattern). Acting while a
+// solve is still running waits for it, then goes ahead with `again`.
+function guard(event, again) {
+  const items = errors().map((e) => ({ field: e.field, text: message(e) }));
+  if (!items.length && serverError?.field) items.push({ field: serverError.field, text: serverError.text });
+  if (!items.length && !busy && !serverError) return true;
+  event?.preventDefault();
+  if (items.length) {
+    attempted = true;
+    renderErrors();
+    showSummary(items);
+  } else if (serverError) notice(serverError.text);
+  else {
+    announce(t("theme.status.preparing"));
+    whenIdle().then(() => {
+      if (!busy && guard(null, null)) again?.();
+    });
+  }
+  return false;
+}
+for (const link of Object.values(outputs))
+  link.addEventListener("click", (event) => {
+    if (!guard(event, () => link.click())) return;
+    announce(t("theme.status.downloaded", { file: link.download }));
+  });
+
+async function copy(text, done) {
+  try {
+    await navigator.clipboard.writeText(text);
+    announce(done);
+  } catch {
+    announce(t("theme.status.copyFailed"));
+  }
+}
+$("t-copy-link").addEventListener("click", (event) => {
+  const go = () => copy(location.href, t("theme.status.copied"));
+  if (guard(event, go)) go();
+});
+$("t-copy-snippet").addEventListener("click", () => {
+  const go = () => copy($("t-snippet").textContent, t("theme.status.copiedSnippet"));
+  if (guard(null, go)) go();
+});
+
+let snippetFor = "my-brand";
+function showSnippet() {
+  const source = $("t-snippet-source").value;
+  const box = $("t-snippet-box");
+  $("t-snippet").textContent = installSnippet(snippetFor, `${snippetFor}.css`, source, {
+    url: box.dataset.tCdnUrl,
+    integrity: box.dataset.tCdnIntegrity,
+  });
+  for (const caption of document.querySelectorAll("[data-t-caption]"))
+    caption.hidden = caption.dataset.tCaption !== source;
+}
+$("t-snippet-source").addEventListener("change", showSnippet);
+
+function renderOutputs({ brand, css, dtcg }) {
+  const name = brand.name;
+  offer(outputs.css, new Blob([css], { type: "text/css" }), `${name}.css`);
+  offer(
+    outputs.json,
+    new Blob([JSON.stringify(dtcg, null, 2) + "\n"], { type: "application/json" }),
+    `brand-${name}.tokens.json`,
+  );
+  snippetFor = name;
+  showSnippet();
+  const canvas = $("t-card");
+  const draw = () => {
+    drawCard(canvas, {
+      name,
+      colors: solvedColors(css),
+      keys: brand.keys,
+      labels: {
+        light: t("theme.image.light"),
+        dark: t("theme.image.dark"),
+        footer: t("theme.image.footer"),
+        button: t("theme.slot.primary"),
+      },
+      font: getComputedStyle(document.documentElement).getPropertyValue("--u-font-sans"),
+    });
+    canvas.setAttribute("aria-label", t("theme.image.alt", { name }));
+    canvas.toBlob((blob) => blob && offer(outputs.png, blob, `${name}-brand.png`), "image/png");
+  };
+  draw();
+  document.fonts
+    ?.load?.(`700 64px ${getComputedStyle(document.documentElement).getPropertyValue("--u-font-sans")}`)
+    .then(draw, () => {});
+}
+
+// --- The update loop -----------------------------------------------------------------------------------
+
+async function run() {
+  const found = errors();
+  if (found.length) return setBusy(false);
+  const mine = ++sequence;
+  const input = toInput(state);
+  $("t-vision").setAttribute("aria-busy", "true");
+  announce(t("theme.status.solving"));
+  const answer = await solver.solve(input);
+  if (mine !== sequence) return; // a newer edit is on its way
+  $("t-vision").setAttribute("aria-busy", "false");
+  if (!answer.ok) {
+    const failure = classify(answer.message);
+    serverError = { field: failure.field, text: message(failure), technical: answer.message };
+    setOutputs(false);
+    if (failure.field) showFieldError(failure.field, serverError.text);
+    else notice(serverError.text);
+    announce(serverError.text);
+    setBusy(false);
+    return;
+  }
+  serverError = null;
+  current = { input, theme: answer.theme };
+  notice(shareNotice);
+  attempted = false;
+  $("t-summary").hidden = true;
+  applyPreview(answer.theme);
+  const { failing, total } = renderChecks(answer.theme);
+  renderOutputs(answer.theme);
+  setOutputs(true);
+  history.replaceState(null, "", "#" + shareState(input));
+  announce(t("theme.status.ready", { pass: total - failing, total }));
+  setBusy(false);
+}
+
+// --- Share links ---------------------------------------------------------------------------------------
+
+function restoreFromHash() {
+  const raw = location.hash.slice(1);
+  if (!/^\d+\./.test(raw)) return false;
+  try {
+    const restored = fromInput(fromShareState(decodeURIComponent(raw)));
+    Object.assign(state, restored);
+    state.colors = restored.colors;
+    touched.clear();
+    attempted = false;
+    writeInputs();
+    return true;
+  } catch (error) {
+    shareNotice = message(classify(`fromShareState: ${error.message}`));
+    return false;
+  }
+}
+addEventListener("hashchange", () => {
+  if (restoreFromHash()) {
+    shareNotice = t("theme.status.shared");
+    changed({ delay: 0, immediate: true, keep: true });
+  } else if (current) {
+    history.replaceState(null, "", "#" + shareState(current.input)); // an in-page link must not drop the state
+  }
+});
+
+// --- Start ---------------------------------------------------------------------------------------------
+
+const wide = matchMedia("(min-width: 60em)").matches;
+if (!wide) {
+  mode = "light";
+  document.querySelector('input[name="t-mode"][value="light"]').checked = true;
+}
+app.hidden = false; // whatever the link holds, the builder opens
+$("t-logo-hint").textContent = t("theme.logo.hint");
+const fromLink = restoreFromHash();
+writeInputs();
+applyView();
+showSnippet();
+if (fromLink) shareNotice = t("theme.status.shared");
+setOutputs(false);
+changed({ delay: 0, immediate: true, keep: true });

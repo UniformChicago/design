@@ -128,7 +128,7 @@ function workspaceNav(root, current = "lab") {
   return `<p class="u-eyebrow">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
 function resourceFooter(root) {
-  return `<footer class="s-resource-footer" aria-label="Developer resources"><a href="${root}agent/">Agents</a><a href="${root}dist/catalog.json">Design catalog</a></footer>`;
+  return `<footer class="s-resource-footer" aria-label="Developer resources"><a href="${root}theme/">Theme builder</a><a href="${root}agent/">Agents</a><a href="${root}dist/catalog.json">Design catalog</a></footer>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -373,6 +373,21 @@ for (const page of routes.map((route) => route.file)) {
   writeFileSync(path, source);
 }
 
+// The theme builder (/theme/): a tool page on the docs chrome. Its script, worker, stylesheet and
+// strings are copied as they are; only the header and cache-busted head extras are filled in.
+cpSync(join(SITE, "theme"), join(OUT, "theme"), { recursive: true });
+{
+  const path = join(OUT, "theme/index.html");
+  const cdn = JSON.parse(readFileSync(join(ROOT, "dist/cdn.json"), "utf8")).files["design.css"];
+  const source = readFileSync(path, "utf8")
+    .replace("{{cdn-url}}", cdn.url)
+    .replace("{{cdn-integrity}}", cdn.integrity)
+    .replace("<!--header-->", makeHeader("../", false, "theme"))
+    .replace("<!--head-->", headExtras("../", "../playground/", false).replace(/\n\s*<\/head>$/, ""))
+    .replace("</body>", `${resourceFooter("../")}</body>`);
+  writeFileSync(path, source);
+}
+
 // Link previews (iMessage, Slack, social) and Safari's share sheet: the same Open Graph and Twitter
 // tags as the main site, filled from each page's own title and description. Images come from
 // scripts/render-share.mjs and need absolute URLs.
@@ -433,6 +448,7 @@ for (const p of [
   "workflows/map.html",
   "workflows/calculator.html",
   "agent/index.html",
+  "theme/index.html",
   ...propertyShares.keys(),
 ]) {
   const file = join(OUT, p);
@@ -487,6 +503,7 @@ for (const dir of [
   join(OUT, "gallery"),
   join(OUT, "playground"),
   join(OUT, "agent"),
+  join(OUT, "theme"),
   join(OUT, "workflows"),
 ])
   for (const f of readdirSync(dir).filter((f) => /\.m?js$/.test(f))) bust(join(dir, f), IMPORT);
@@ -501,6 +518,7 @@ for (const p of [
   "workflows/map.html",
   "workflows/calculator.html",
   "agent/index.html",
+  "theme/index.html",
   ...routes.map((route) => `workflows/previews/${route.file}`),
 ])
   bust(join(OUT, p), ATTR);

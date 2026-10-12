@@ -76,6 +76,8 @@ plain numbers and font names.
 
 ### Make and load your own brand
 
+To try colors without writing a file, use the [theme builder](https://design.uniformrealestate.com/theme/). It runs the theme function in your browser: pick colors or start from a logo, preview real components in light and dark, check every contrast pair and download the brand stylesheet or the DTCG tokens. The image you start from never leaves your device.
+
 The command line needs a copy of this repository; the published package carries the same function as
 `dist/theme.js` (see [The theme function](#the-theme-function)).
 

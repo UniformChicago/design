@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en" data-u-theme="dark" data-u-brand="uniform">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Scripts, styles, images, fonts and the solver's Worker all come from this origin. The page makes no
+         requests of its own (connect-src 'none'). Downloads are blob: links, which a link click does not
+         route through any fetch directive. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; worker-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Theme builder · Uniform Design</title>
+    <meta
+      name="description"
+      content="Build a Uniform Design brand in your browser: pick colors or start from a logo, preview real components in light and dark, check every contrast pair and download the brand stylesheet."
+    />
+    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="../dist/uniform.css" />
+    <link rel="stylesheet" href="../dist/widgets.css" />
+    <link rel="stylesheet" href="../dist/map.css" />
+    <link rel="stylesheet" href="../shell.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <script src="../theme.js"></script>
+    <script src="../dist/strings.js" defer></script>
+    <script src="../dist/charts.js" defer></script>
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+    <link id="t-worker" rel="modulepreload" href="worker.js" />
+    <!--head-->
+  </head>
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    <!--header-->
+    <main id="main" class="u-shell-layout u-shell-main t-main">
+      <h1 class="u-page-title">Theme builder<span class="u-dot" aria-hidden="true"></span></h1>
+      <p class="u-lede">
+        Pick up to four colors, or start from a logo. See the kit on your brand in light and dark, check every
+        contrast pair, and download the brand stylesheet.
+      </p>
+
+      <noscript>
+        <section class="u-panel t-nojs" aria-labelledby="t-nojs-title">
+          <h2 class="u-section-heading" id="t-nojs-title">The builder needs JavaScript</h2>
+          <p>
+            The builder solves your colors and draws the preview in your browser, so it cannot run with
+            JavaScript off. The same function is available without a browser:
+          </p>
+          <ul>
+            <li>
+              Write a brand file and run <code class="u-code">node scripts/brand.mjs my-brand.json</code> (see
+              <a href="https://github.com/UniformChicago/design/blob/main/scripts/brand.mjs"
+                >scripts/brand.mjs</a
+              >).
+            </li>
+            <li>
+              Read how brand files, the contrast rules and the theme function work in
+              <a href="https://github.com/UniformChicago/design/blob/main/docs/theming.md">docs/theming.md</a
+              >.
+            </li>
+          </ul>
+        </section>
+      </noscript>
+
+      <div id="t-app" hidden>
+        <p class="u-sr" id="t-status" role="status"></p>
+        <div class="u-callout u-callout--danger t-summary" id="t-summary" role="alert" tabindex="-1" hidden>
+          <h2 class="u-section-heading" id="t-summary-title"></h2>
+          <p id="t-summary-intro"></p>
+          <ul id="t-summary-list"></ul>
+        </div>
+        <p class="u-callout t-notice" id="t-notice-system" hidden></p>
+        <p class="u-callout t-notice" id="t-notice" hidden></p>
+
+        <div class="t-layout">
+          <form class="u-panel t-colors" id="t-form" novalidate aria-labelledby="t-colors-title">
+            <h2 class="u-section-heading" id="t-colors-title">Start from</h2>
+
+            <div class="u-field">
+              <label for="t-name">Brand name</label>
+              <input
+                id="t-name"
+                type="text"
+                value="my-brand"
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-describedby="t-name-hint t-name-error"
+              />
+              <span class="u-hint" id="t-name-hint">Becomes the value of <code>data-u-brand</code>.</span>
+              <span class="u-field__error" id="t-name-error" hidden></span>
+            </div>
+
+            <fieldset class="t-group">
+              <legend>Key colors</legend>
+              <div class="u-field t-slot" data-slot="primary">
+                <label for="t-primary-hex">Primary</label>
+                <div class="t-color">
+                  <input
+                    type="color"
+                    id="t-primary-picker"
+                    value="#1b6a8a"
+                    aria-label="Primary color picker"
+                  />
+                  <input
+                    id="t-primary-hex"
+                    type="text"
+                    value="#1b6a8a"
+                    maxlength="7"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-describedby="t-primary-hint t-primary-error"
+                  />
+                </div>
+                <span class="u-hint" id="t-primary-hint">Buttons and key actions.</span>
+                <span class="u-field__error" id="t-primary-error" hidden></span>
+              </div>
+              <div class="u-field t-slot" data-slot="secondary" data-optional>
+                <label class="u-choice t-use"
+                  ><input type="checkbox" id="t-secondary-use" checked /> Secondary</label
+                >
+                <div class="t-color">
+                  <input
+                    type="color"
+                    id="t-secondary-picker"
+                    value="#2f7d5b"
+                    aria-label="Secondary color picker"
+                  />
+                  <input
+                    id="t-secondary-hex"
+                    type="text"
+                    value="#2f7d5b"
+                    maxlength="7"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-label="Secondary color, hex"
+                    aria-describedby="t-secondary-hint t-secondary-error"
+                  />
+                </div>
+                <span class="u-hint" id="t-secondary-hint">Links. Uses the primary color when off.</span>
+                <span class="u-field__error" id="t-secondary-error" hidden></span>
+              </div>
+              <div class="u-field t-slot" data-slot="tertiary" data-optional>
+                <label class="u-choice t-use"
+                  ><input type="checkbox" id="t-tertiary-use" checked /> Tertiary</label
+                >
+                <div class="t-color">
+                  <input
+                    type="color"
+                    id="t-tertiary-picker"
+                    value="#c8402a"
+                    aria-label="Tertiary color picker"
+                  />
+                  <input
+                    id="t-tertiary-hex"
+                    type="text"
+                    value="#c8402a"
+                    maxlength="7"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-label="Tertiary color, hex"
+                    aria-describedby="t-tertiary-hint t-tertiary-error"
+                  />
+                </div>
+                <span class="u-hint" id="t-tertiary-hint"
+                  >The brand dot. Uses the primary color when off.</span
+                >
+                <span class="u-field__error" id="t-tertiary-error" hidden></span>
+              </div>
+              <div class="u-field t-slot" data-slot="neutral" data-optional>
+                <label class="u-choice t-use"><input type="checkbox" id="t-neutral-use" /> Neutral</label>
+                <div class="t-color">
+                  <input
+                    type="color"
+                    id="t-neutral-picker"
+                    value="#6b7378"
+                    aria-label="Neutral color picker"
+                    disabled
+                  />
+                  <input
+                    id="t-neutral-hex"
+                    type="text"
+                    value=""
+                    maxlength="7"
+                    autocomplete="off"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    aria-label="Neutral color, hex"
+                    aria-describedby="t-neutral-hint t-neutral-error"
+                    disabled
+                  />
+                </div>
+                <span class="u-hint" id="t-neutral-hint"
+                  >Surfaces, text and borders. Follows the primary hue when off.</span
+                >
+                <span class="u-field__error" id="t-neutral-error" hidden></span>
+              </div>
+            </fieldset>
+
+            <div class="u-field">
+              <label for="t-logo">A logo or photo</label>
+              <input
+                id="t-logo"
+                type="file"
+                accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
+                aria-describedby="t-logo-hint"
+              />
+              <span class="u-hint" id="t-logo-hint"
+                >PNG, JPEG or WebP; SVG is not supported. The image is read in this browser and never leaves
+                your device.</span
+              >
+            </div>
+            <div class="t-candidates" id="t-candidates" hidden>
+              <p class="u-meta" id="t-candidates-title">Colors in the image</p>
+              <div
+                class="t-candidates__list"
+                id="t-candidates-list"
+                role="group"
+                aria-labelledby="t-candidates-title"
+              ></div>
+              <div class="u-field">
+                <label for="t-apply-to">Use a tapped color as</label>
+                <span class="u-select"
+                  ><select id="t-apply-to">
+                    <option value="primary">Primary</option>
+                    <option value="secondary">Secondary</option>
+                    <option value="tertiary">Tertiary</option>
+                    <option value="neutral">Neutral</option>
+                  </select></span
+                >
+              </div>
+              <button type="button" class="u-button u-button--quiet" id="t-apply-all">
+                Use the top three as primary, secondary and tertiary
+              </button>
+            </div>
+
+            <fieldset class="u-choice-group t-group">
+              <legend>Material</legend>
+              <label><input type="radio" name="t-material" value="frosted" checked /> Frosted</label>
+              <label><input type="radio" name="t-material" value="glass" /> Glass</label>
+              <label><input type="radio" name="t-material" value="solid" /> Solid</label>
+            </fieldset>
+
+            <a class="u-button u-button--quiet t-jump" href="#t-outputs-title">Jump to downloads</a>
+          </form>
+
+          <div class="t-main-col">
+            <section class="u-panel t-preview" id="t-preview" aria-labelledby="t-preview-title">
+              <div class="t-head">
+                <h2 class="u-section-heading" id="t-preview-title">Preview</h2>
+                <span class="u-tag" id="t-result" hidden></span>
+              </div>
+              <a class="u-skip t-skip" href="#t-checks-title">Skip the preview</a>
+              <div class="t-controls">
+                <fieldset class="u-choice-group">
+                  <legend>Mode</legend>
+                  <label><input type="radio" name="t-mode" value="light" /> Light</label>
+                  <label><input type="radio" name="t-mode" value="dark" /> Dark</label>
+                  <label><input type="radio" name="t-mode" value="both" checked /> Both</label>
+                </fieldset>
+                <fieldset class="u-choice-group">
+                  <legend>Contrast</legend>
+                  <label><input type="radio" name="t-contrast" value="standard" checked /> Standard</label>
+                  <label><input type="radio" name="t-contrast" value="more" /> More</label>
+                </fieldset>
+                <div class="u-field">
+                  <label for="t-vision-select">Color vision</label>
+                  <span class="u-select"
+                    ><select id="t-vision-select">
+                      <option value="none">Typical</option>
+                      <option value="protanopia">Protanopia (no red)</option>
+                      <option value="deuteranopia">Deuteranopia (no green)</option>
+                      <option value="tritanopia">Tritanopia (no blue)</option>
+                    </select></span
+                  >
+                </div>
+              </div>
+              <div class="t-vision" id="t-vision" data-vision="none" aria-busy="true">
+                <div class="t-stages" id="t-stages" data-mode="both">
+                  <div
+                    class="t-stage"
+                    id="t-stage-light"
+                    data-u-theme="light"
+                    role="group"
+                    aria-label="Light preview"
+                  ></div>
+                  <div
+                    class="t-stage"
+                    id="t-stage-dark"
+                    data-u-theme="dark"
+                    role="group"
+                    aria-label="Dark preview"
+                  ></div>
+                </div>
+              </div>
+              <p class="u-hint" id="t-vision-note" hidden>
+                The simulation changes only how the preview looks to you. It does not change the brand.
+              </p>
+            </section>
+
+            <section class="u-panel t-checks" aria-labelledby="t-checks-title">
+              <h2 class="u-section-heading" id="t-checks-title" tabindex="-1">Checks</h2>
+              <div id="t-checks"></div>
+            </section>
+          </div>
+
+          <section class="u-panel t-outputs" aria-labelledby="t-outputs-title">
+            <h2 class="u-section-heading" id="t-outputs-title" tabindex="-1">Use this brand</h2>
+            <div class="u-field">
+              <label for="t-snippet-source">Where the kit's own files come from</label>
+              <span class="u-select"
+                ><select id="t-snippet-source">
+                  <option value="hosted">Files you host</option>
+                  <option value="npm">npm package</option>
+                  <option value="cdn">jsDelivr</option>
+                </select></span
+              >
+            </div>
+            <p class="u-hint" data-t-caption="hosted">
+              <code>/design/</code> is wherever you copied the kit's <code>dist/</code> files. Change the
+              paths to your own; see
+              <a href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md"
+                >distribution</a
+              >. The brand file is the one you host yourself.
+            </p>
+            <p class="u-hint" data-t-caption="npm" hidden>
+              Import <code>design.css</code> from the package with your bundler. Publishing to npm is not
+              available yet; see
+              <a href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md#npm"
+                >distribution</a
+              >
+              for the install from a release tag. The brand file is the one you host yourself.
+            </p>
+            <p class="u-hint" data-t-caption="cdn" hidden>
+              jsDelivr serves the published package, pinned to this version with its integrity hash (see
+              <a
+                href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md#jsdelivr-and-sri"
+                >distribution</a
+              >). The brand file is the one you host yourself, and your policy's <code>style-src</code> must
+              allow jsDelivr.
+            </p>
+            <div
+              class="t-snippet"
+              id="t-snippet-box"
+              data-t-cdn-url="{{cdn-url}}"
+              data-t-cdn-integrity="{{cdn-integrity}}"
+            >
+              <pre class="u-code" tabindex="0" id="t-snippet" aria-label="Install snippet"></pre>
+              <button type="button" class="u-button u-button--quiet" id="t-copy-snippet">Copy snippet</button>
+            </div>
+            <div class="t-actions">
+              <a class="u-button" id="t-download-css" href="#t-outputs-title" download="my-brand.css"
+                >Download brand.css</a
+              >
+              <a
+                class="u-button u-button--quiet"
+                id="t-download-json"
+                href="#t-outputs-title"
+                download="brand.tokens.json"
+                >Download tokens (DTCG JSON)</a
+              >
+              <button type="button" class="u-button u-button--quiet" id="t-copy-link">Copy share link</button>
+              <a
+                class="u-button u-button--quiet"
+                id="t-download-png"
+                href="#t-outputs-title"
+                download="my-brand.png"
+                >Download preview image</a
+              >
+            </div>
+            <figure class="t-card">
+              <canvas
+                id="t-card"
+                width="1200"
+                height="630"
+                role="img"
+                aria-label="Preview image of the brand"
+              ></canvas>
+              <figcaption class="u-hint">
+                The preview image, drawn in this browser from your solved colors.
+              </figcaption>
+            </figure>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <!-- The preview's real kit markup. Cloned once per mode, with ids made unique. -->
+    <template id="t-composition">
+      <div class="t-composition u-stack">
+        <header class="u-shell-header t-appbar">
+          <span class="t-appbar__name"
+            ><span data-t="name"></span><span class="u-dot" aria-hidden="true"></span
+          ></span>
+          <span class="u-shell-header__actions">
+            <button type="button" class="u-button u-button--quiet">Listings</button>
+            <button type="button" class="u-button">New listing</button>
+          </span>
+        </header>
+
+        <div class="u-stack">
+          <h3 class="u-section-heading" id="c-actions">Actions</h3>
+          <div class="u-actions">
+            <button type="button" class="u-button">Primary</button>
+            <button type="button" class="u-button u-button--quiet">Quiet</button>
+            <button type="button" class="u-button u-button--danger">Delete</button>
+            <button type="button" class="u-button" aria-busy="true" aria-disabled="true">Saving…</button>
+          </div>
+          <p class="u-hint">A <a href="#preview-link">text link</a> uses the link color.</p>
+        </div>
+
+        <div class="u-stack">
+          <h3 class="u-section-heading" id="c-fields">Fields</h3>
+          <div class="u-field">
+            <label for="c-address">Address</label>
+            <input id="c-address" type="text" value="100 Example St" aria-describedby="c-address-hint" />
+            <span class="u-hint" id="c-address-hint">A placeholder address.</span>
+          </div>
+          <div class="u-field">
+            <label for="c-price">List price</label>
+            <input
+              id="c-price"
+              type="text"
+              value="abc"
+              aria-invalid="true"
+              aria-describedby="c-price-error"
+            />
+            <span class="u-field__error" id="c-price-error">Enter the price in dollars.</span>
+          </div>
+        </div>
+
+        <div class="u-stack">
+          <h3 class="u-section-heading" id="c-status">Feedback and status</h3>
+          <p class="u-callout">Showing 12 sample listings.</p>
+          <p class="u-callout u-callout--danger">Two sample listings need a photo.</p>
+          <div class="u-cluster">
+            <span class="u-tag">Draft</span>
+            <span class="u-tag u-tag--ok">Active</span>
+            <span class="u-tag u-tag--warn">Pending</span>
+          </div>
+        </div>
+
+        <div class="u-stack">
+          <h3 class="u-section-heading" id="c-listing">Listing and map</h3>
+          <article class="u-map-card" data-u-selected="true">
+            <figure class="u-carousel">
+              <img src="../gallery/img/house_exterior.jpg" alt="" width="640" height="400" loading="lazy" />
+              <figcaption>Exterior · AI-generated sample</figcaption>
+            </figure>
+            <span class="u-eyebrow">House</span>
+            <h4 class="u-section-heading">Courtyard house</h4>
+            <p>3 beds · 2 baths</p>
+            <strong>$425,000</strong>
+            <p class="u-hint">Sample location</p>
+          </article>
+          <div class="u-cluster t-markers">
+            <button type="button" class="u-map-marker" aria-pressed="true">$425K</button>
+            <button type="button" class="u-map-marker" aria-pressed="false">$380K</button>
+            <button type="button" class="u-map-marker u-map-marker--cluster" aria-label="3 listings">
+              3
+            </button>
+          </div>
+        </div>
+
+        <div class="u-stack">
+          <h3 class="u-section-heading" id="c-chart">Chart</h3>
+          <figure class="u-stack">
+            <div data-t="chart"></div>
+            <figcaption class="u-hint">Sample listings by quarter. Placeholder data.</figcaption>
+          </figure>
+        </div>
+
+        <div class="u-stack">
+          <h3 class="u-section-heading" id="c-glass">Material over a photo</h3>
+          <div class="t-photo">
+            <img src="../gallery/img/modern_interior.jpg" alt="" width="640" height="400" loading="lazy" />
+            <div class="u-glass t-glass" data-u-material="frosted">
+              <p class="t-glass__title"><strong>Text on glass</strong></p>
+              <p>Body text stays readable over any part of the photo.</p>
+              <p class="u-meta" data-t="glass"></p>
+            </div>
+          </div>
+          <p class="u-hint">AI-generated sample photo.</p>
+        </div>
+      </div>
+    </template>
+
+    <!-- Color-vision simulation: Machado et al. (2009) matrices for full deficiency, applied to the
+         preview by a CSS filter. Defined here so no style attribute or data: URI is needed. -->
+    <svg class="t-filters" width="0" height="0" aria-hidden="true" focusable="false">
+      <filter id="t-protanopia" color-interpolation-filters="linearRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0.152286 1.052583 -0.204868 0 0  0.114503 0.786281 0.099216 0 0  -0.003882 -0.048116 1.051998 0 0  0 0 0 1 0"
+        />
+      </filter>
+      <filter id="t-deuteranopia" color-interpolation-filters="linearRGB">
+        <feColorMatrix
+          type="matrix"
+          values="0.367322 0.860646 -0.227968 0 0  0.280085 0.672501 0.047413 0 0  -0.011820 0.042940 0.968881 0 0  0 0 0 1 0"
+        />
+      </filter>
+      <filter id="t-tritanopia" color-interpolation-filters="linearRGB">
+        <feColorMatrix
+          type="matrix"
+          values="1.255528 -0.076749 -0.178779 0 0  -0.078411 0.930809 0.147602 0 0  0.004733 0.691367 0.303900 0 0  0 0 0 1 0"
+        />
+      </filter>
+    </svg>
+    <script type="module" src="../shell.js"></script>
+    <script type="module" src="theme.js"></script>
+  </body>
+</html>
