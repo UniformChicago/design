@@ -19,5 +19,6 @@
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["viewer.css"],
-  "blocks": ["u-viewer"]
+  "blocks": ["u-viewer"],
+  "behavior": ["interactions/parts/viewer.js"]
 }

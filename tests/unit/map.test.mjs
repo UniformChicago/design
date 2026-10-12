@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { behaviorSource } from "../support/behaviors.mjs";
 function harness() {
   const state = { layers: new Set(), removed: 0, disconnected: 0, buttons: [], controls: [] };
   class Element extends EventTarget {
@@ -97,7 +97,7 @@ function harness() {
       }
     },
   };
-  vm.runInNewContext(readFileSync(new URL("../../interactions/map.js", import.meta.url), "utf8"), scope);
+  vm.runInNewContext(behaviorSource("map"), scope);
   return { mount: scope.UniformMap.mount, L, state, root: {} };
 }
 const records = [

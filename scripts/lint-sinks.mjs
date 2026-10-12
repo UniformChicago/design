@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Kit-authored scripts must contain no HTML or code injection sinks, so a page can enforce
 // Trusted Types (`require-trusted-types-for 'script'`) without a policy for the kit.
-// Scans interactions/*.js, atmosphere/*.js and agent/*.mjs. Comments are ignored; string
+// Scans interactions/*.js (with parts/), atmosphere/*.js and agent/*.mjs. Comments are ignored; string
 // contents are ignored except where a string itself names a sink (el["innerHTML"], an on*
 // attribute name, or a string handed to a timer).
 import { readdirSync, readFileSync } from "node:fs";
@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const SCANNED = [
   ["interactions", /\.js$/],
+  ["interactions/parts", /\.js$/],
   ["atmosphere", /\.js$/],
   ["agent", /\.mjs$/],
 ];

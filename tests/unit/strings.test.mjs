@@ -66,7 +66,10 @@ test("kit scripts write no literal words to text, labels or validation messages"
     /\b(?:title|alt)\s*=\s*(["'`])((?:\\.|(?!\1).)*)\1/g,
   ];
   const found = [];
-  for (const name of readdirSync(dir).filter((f) => f.endsWith(".js"))) {
+  const files = [...readdirSync(dir), ...readdirSync(new URL("parts/", dir)).map((f) => `parts/${f}`)].filter(
+    (f) => f.endsWith(".js"),
+  );
+  for (const name of files) {
     const text = readFileSync(new URL(name, dir), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
     for (const sink of sinks)
       for (const m of text.matchAll(sink))

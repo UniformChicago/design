@@ -1,6 +1,7 @@
 #!/usr/bin/env node
-// Scaffold a component: CSS source, catalog fragment, example markup and a cross-engine spec.
-//   node scripts/new-component.mjs <id> [--module core|app|site|widgets|map] [--title "Title"]
+// Scaffold a component: CSS source, catalog fragment, example markup and a cross-engine spec, and with
+// --behavior a behavior part (interactions/parts/<id>.js) that the fragment owns.
+//   node scripts/new-component.mjs <id> [--module core|app|site|widgets|map] [--title "Title"] [--behavior]
 // Safe to re-run: an existing file is left alone and reported, never overwritten.
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -13,7 +14,9 @@ const option = (name, fallback) => {
   return at > 0 ? process.argv[at + 1] : fallback;
 };
 if (!/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(id || "")) {
-  console.error("Usage: new-component.mjs <id> [--module core|app|site|widgets|map] [--title Title]");
+  console.error(
+    "Usage: new-component.mjs <id> [--module core|app|site|widgets|map] [--title Title] [--behavior]",
+  );
   process.exit(2);
 }
 const module = option("module", "core");
@@ -26,6 +29,8 @@ const title = option(
   id.replace(/(^|-)([a-z])/g, (_, gap, c) => (gap ? " " : "") + c.toUpperCase()),
 );
 const block = `u-${id}`;
+const behavior = process.argv.includes("--behavior");
+const part = `interactions/parts/${id}.js`;
 // Optional modules load after design.css, as on a real page.
 const extra = ["widgets", "map"].includes(module)
   ? `<link rel="stylesheet" href="/dist/${module}.css" />`
@@ -56,10 +61,20 @@ const files = {
         module,
         css: [`${id}.css`],
         blocks: [block],
+        ...(behavior && { behavior: [part] }),
       },
       null,
       2,
     ) + "\n",
+  ...(behavior && {
+    // Assembled into dist/interactions.js by build/behaviors.mjs, which documents strings(), register() and api.
+    [part]: `// ${title}: enhances each .${block} when UniformInteractions.mount() runs. The markup works without it.
+register("${id}", ".${block}", (element, { options, listen, cleanups }) => {
+  // TODO: add listeners with listen(target, event, fn) and other teardown to cleanups. Text a person reads
+  // comes from strings({ "${id}.<key>": "English" }) through translate(element, options).
+});
+`,
+  }),
   [`catalog/examples/${id}.html`]: `<div class="${block}">${title}</div>\n`,
   [`tests/components/${id}.spec.mjs`]: `import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -97,4 +112,6 @@ for (const [path, content] of Object.entries(files)) {
   writeFileSync(target, content);
   console.log(`created   ${path}`);
 }
-console.log(`\nNext: fill the TODOs, style .${block}, then run npm run gate.`);
+console.log(
+  `\nNext: fill the TODOs, style .${block}${behavior ? `, write the behavior in ${part}` : ""}, then run npm run gate.`,
+);

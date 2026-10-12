@@ -20,5 +20,6 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": [],
-  "strings": ["file.none", "file.invalid", "file.selected", "file.rejected"]
+  "strings": ["file.none", "file.invalid", "file.selected", "file.rejected"],
+  "behavior": ["interactions/parts/file.js"]
 }

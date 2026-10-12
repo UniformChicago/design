@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { SITE } from "./support/browser.mjs";
 import "../interactions/format.js";
-import "../interactions/calculator.js";
+import { loadBehavior } from "./support/behaviors.mjs";
+
+loadBehavior("calculator");
 
 const { breakdown } = globalThis.UniformCalculator;
 

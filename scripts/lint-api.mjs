@@ -5,6 +5,7 @@
 //   State        ARIA attributes or data-u-state, never a state-named class (is-*, --open, --active …).
 //   Attributes   data-u-* for everything the kit reads or writes. Adopter record fields are read through
 //                a field configuration, so they never appear as literals here.
+//   Behavior     every interactions/parts/*.js file is owned by exactly one catalog entry (its "behavior").
 //   Properties   --u-*.  Keyframes u-*.  Events uniform:*.  Globals Uniform*.  Custom elements u-*.
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -12,6 +13,7 @@ import { loadCatalog } from "../build/catalog.mjs";
 import { parse, walk, splitSelectors, declarations } from "../build/css.mjs";
 import { apiUsage, registryProblems } from "./api-usage.mjs";
 import { catalogProblems } from "../build/catalog.mjs";
+import { behaviorProblems } from "../build/behaviors.mjs";
 
 const ROOT = new URL("..", import.meta.url).pathname;
 const CLASS =
@@ -120,7 +122,7 @@ for (const name of readdirSync(join(ROOT, "components/src")).sort()) {
 }
 
 // Behavior layer
-const scripts = ["interactions", "atmosphere"].flatMap((dir) =>
+const scripts = ["interactions", "interactions/parts", "atmosphere"].flatMap((dir) =>
   readdirSync(join(ROOT, dir))
     .filter((f) => /\.m?js$/.test(f))
     .map((f) => `${dir}/${f}`),
@@ -167,6 +169,9 @@ for (const file of scripts) {
 const themed = [...Object.keys(catalog.attributes || {}), ...Object.keys(reserved.attributes)];
 for (const [file, line, message] of registryProblems(catalog.api, apiUsage(ROOT), themed))
   report(file, line, message);
+
+// Behavior parts: every interactions/parts/*.js file is listed in exactly one fragment's "behavior".
+for (const message of behaviorProblems(ROOT, catalog)) report("catalog", 1, message);
 
 // Catalog text: no placeholder wording, foundations carry maturity and introduced.
 for (const message of catalogProblems(catalog)) report("catalog", 1, message);

@@ -20,5 +20,6 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["dialog.css"],
-  "blocks": ["u-dialog"]
+  "blocks": ["u-dialog"],
+  "behavior": ["interactions/parts/dialog.js"]
 }

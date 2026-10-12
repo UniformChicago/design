@@ -91,8 +91,8 @@
     "interactions.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/interactions.js",
-      "integrity": "sha384-h/kSS7zNtC/oDObXpbeNRo3BDbbyrXNYq9SojckPUbv8hMEcKabEcKV6+X12lftw",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/interactions.js\" integrity=\"sha384-h/kSS7zNtC/oDObXpbeNRo3BDbbyrXNYq9SojckPUbv8hMEcKabEcKV6+X12lftw\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-cSpLGTNGyVY0sllJ66efBPIEjJp5cuX+4vi1j6uGIpmXIu1PEY+1FzvgICqpnWTT",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/interactions.js\" integrity=\"sha384-cSpLGTNGyVY0sllJ66efBPIEjJp5cuX+4vi1j6uGIpmXIu1PEY+1FzvgICqpnWTT\" crossorigin=\"anonymous\"></script>"
     },
     "leaflet.css": {
       "type": "stylesheet",

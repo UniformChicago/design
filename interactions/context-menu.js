@@ -1,32 +1,6 @@
 // Optional context actions using native popovers and a constructed stylesheet for CSP-safe positioning.
 (() => {
-  // guard:begin (kept equal in every behavior file; see docs/debugging.md)
-  const guard = (name, fn, undo) =>
-    function (...args) {
-      const fail = (error) => {
-        const list = (globalThis.UniformErrors ??= []);
-        if (!list.some((e) => e.component == name && e.error?.name == error?.name)) {
-          console.error(`Uniform: ${name} failed`, error);
-          list.push({ component: name, error });
-        }
-        try {
-          undo?.(...args);
-        } catch {}
-      };
-      try {
-        const result = fn.apply(this, args);
-        return result?.then ? result.catch(fail) : result;
-      } catch (error) {
-        fail(error);
-      }
-    };
-  const script = globalThis.document?.currentScript?.src;
-  if (
-    script &&
-    (/[?&]u-debug(=|&|$)/.test(location.search) || globalThis.document.documentElement.dataset.uDebug != null)
-  )
-    import(new URL("debug.js", script));
-  // guard:end
+  // guard:inject
   const HOLD_MS = 500;
   const SLOP = 10;
   const SETTLE_MS = 600;

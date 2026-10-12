@@ -16,5 +16,6 @@
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["slider.css"],
-  "blocks": ["u-slider"]
+  "blocks": ["u-slider"],
+  "behavior": ["interactions/parts/slider.js"]
 }

@@ -2,7 +2,9 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import "../../interactions/format.js";
-import "../../interactions/calculator.js";
+import { behaviorSource, loadBehavior } from "../support/behaviors.mjs";
+
+loadBehavior("calculator");
 
 const { monthlyPayment, breakdown, parseNumber, defaultStrings, PMI_THRESHOLD_PERCENT } =
   globalThis.UniformCalculator;
@@ -143,7 +145,7 @@ test("every user-visible string has an English default", () => {
 
 test("the calculator behavior ships in the package, and the catalog says how to load it", () => {
   const read = (path) => readFileSync(new URL(`../../${path}`, import.meta.url), "utf8");
-  assert.equal(read("dist/calculator.js"), read("interactions/calculator.js"));
+  assert.equal(read("dist/calculator.js"), behaviorSource("calculator"));
   assert.ok(
     "calculator.js" in JSON.parse(read("dist/manifest.json")).files,
     "calculator.js is in the manifest",

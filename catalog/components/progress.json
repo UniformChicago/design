@@ -20,5 +20,6 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["progress.css", "check.css"],
-  "blocks": ["u-check", "u-meter", "u-progress"]
+  "blocks": ["u-check", "u-meter", "u-progress"],
+  "behavior": ["interactions/parts/progress.js"]
 }

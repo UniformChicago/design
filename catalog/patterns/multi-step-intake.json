@@ -26,5 +26,6 @@
   "module": "app",
   "css": ["step-list.css", "form.css"],
   "blocks": ["u-form-footer", "u-form-grid", "u-step-list"],
-  "strings": ["stepper.counter", "stepper.continue", "stepper.finish", "stepper.busy", "stepper.error"]
+  "strings": ["stepper.counter", "stepper.continue", "stepper.finish", "stepper.busy", "stepper.error"],
+  "behavior": ["interactions/parts/stepper.js"]
 }

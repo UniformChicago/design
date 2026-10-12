@@ -1,27 +1,40 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import vm from "node:vm";
+import { guardBlock } from "../../build/behaviors.mjs";
+import { behaviorSource } from "../support/behaviors.mjs";
 
-// The guard is one block of source, copied into every behavior file so each works on its own. These tests
-// keep the copies equal and exercise the block itself.
+// The guard is one block of source (interactions/guard.js) that the build places into every behavior file,
+// so each works on its own. These tests hold every built file to that one block and exercise the block.
+const ROOT = new URL("../../", import.meta.url);
 const FILES = ["interactions", "context-menu", "calculator", "map-list", "map", "maplibre"];
-const source = (name) => readFileSync(new URL(`../../interactions/${name}.js`, import.meta.url), "utf8");
-const block = (text) => {
-  const start = text.indexOf("  // guard:begin");
-  const end = text.indexOf("  // guard:end");
-  assert.ok(start >= 0 && end > start, "guard block present");
-  return text.slice(start, end);
-};
+const read = (path) => readFileSync(new URL(path, ROOT), "utf8");
+const source = (name) => read(`interactions/${name === "interactions" ? "core" : name}.js`);
+const GUARD = guardBlock(ROOT.pathname);
+const count = (text, part) => text.split(part).length - 1;
 
-test("every behavior file carries the same guard block", () => {
-  const [first, ...rest] = FILES.map((name) => block(source(name)));
-  for (const other of rest) assert.equal(other, first);
+test("every built behavior file carries the one source block, once, where its source asks for it", () => {
+  assert.match(GUARD, /^\/\/ guard:begin[^]*\/\/ guard:end\n$/);
+  const placed = GUARD.replace(/^(?=.)/gm, "  ");
+  for (const name of FILES) {
+    assert.equal(
+      count(source(name), "  // guard:inject\n"),
+      1,
+      `interactions/${name}: one guard:inject line`,
+    );
+    assert.equal(count(behaviorSource(name), placed), 1, `built ${name}.js`);
+    assert.equal(count(read(`dist/${name}.js`), placed), 1, `dist/${name}.js`);
+  }
 });
 
-test("files without handlers or async work carry no guard", () => {
-  for (const name of ["strings", "format", "charts", "debug"])
-    assert.ok(!source(name).includes("guard:begin"));
+test("no source keeps a copy of the guard; behavior parts and files without handlers carry none", () => {
+  const parts = readdirSync(new URL("interactions/parts/", ROOT)).map((f) => `parts/${f.slice(0, -3)}`);
+  for (const name of [...FILES, ...parts]) assert.ok(!source(name).includes("guard:begin"), name);
+  for (const name of ["strings", "format", "charts", "debug", ...parts]) {
+    assert.ok(!source(name).includes("guard:"), name);
+    if (!name.startsWith("parts/")) assert.ok(!read(`dist/${name}.js`).includes("guard:begin"), name);
+  }
 });
 
 // Runs the block in a bare context. `import(` becomes load() so the loader's decision can be observed.
@@ -38,7 +51,7 @@ function make({ document, location = { search: "" } } = {}) {
       return Promise.resolve();
     },
   });
-  const code = block(source("interactions")).replace("import(", "load(");
+  const code = GUARD.replace("import(", "load(");
   const guard = vm.runInContext(`${code}\nguard`, context);
   return { guard, calls, context };
 }
@@ -137,7 +150,7 @@ test("without a script URL (a module, or no document) nothing is requested and n
 });
 
 test("a stepper reports ready only as the last statement of its setup", () => {
-  const text = source("interactions");
+  const text = source("parts/stepper");
   const at = text.indexOf('form.dataset.uReady = "";');
   assert.ok(at > 0);
   assert.match(text.slice(at, at + 80), /^form\.dataset\.uReady = "";\s*\},/);

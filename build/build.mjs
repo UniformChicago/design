@@ -21,6 +21,7 @@ import { workflowStarters, livePreview } from "./starters.mjs";
 import { agentSurfaces } from "./agent-surfaces.mjs";
 import { cdnManifest } from "./cdn.mjs";
 import { skillFiles, SKILL_DIR } from "./skill.mjs";
+import { behaviorScript, behaviorProblems } from "./behaviors.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -91,6 +92,17 @@ put(
 // Within a module, files are ordered by layer, then by name, so no component depends on file order.
 const catalogSource = loadCatalog(ROOT);
 const sources = cssSources(ROOT, catalogSource);
+// Each interactions/parts/ file is owned by one fragment's "behavior" list, as each CSS source is by its "css".
+// The list is a contributor rule, not part of the shipped contract, so catalog.json leaves it out.
+{
+  const problems = behaviorProblems(ROOT, catalogSource);
+  if (problems.length) {
+    console.error(`Behavior ownership:\n  ${problems.join("\n  ")}`);
+    process.exit(1);
+  }
+  for (const kind of ["foundations", "components", "patterns"])
+    for (const item of catalogSource[kind]) delete item.behavior;
+}
 // Keep explanatory comments in source; omit them from the shipped stylesheets.
 const strip = (css) =>
   css
@@ -227,7 +239,9 @@ const catalog = buildCatalog(
 put("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
 put("catalog.js", "globalThis.UniformDesignCatalog = " + JSON.stringify(catalog) + ";\n");
 put("AGENTS.md", catalogMarkdown(catalog));
-put("context-menu.js", readFileSync(join(ROOT, "interactions/context-menu.js")));
+// Behavior scripts get the one guard block from interactions/guard.js; interactions.js is assembled from
+// interactions/core.js and interactions/parts/ (see build/behaviors.mjs).
+put("context-menu.js", behaviorScript(ROOT, "context-menu"));
 // debug.js carries the pre-1.0 names inline: a strict CSP page may not fetch renames.json.
 put(
   "debug.js",
@@ -238,11 +252,11 @@ put(
 );
 put("strings.js", readFileSync(join(ROOT, "interactions/strings.js")));
 put("format.js", readFileSync(join(ROOT, "interactions/format.js")));
-put("calculator.js", readFileSync(join(ROOT, "interactions/calculator.js")));
+put("calculator.js", behaviorScript(ROOT, "calculator"));
 put("charts.js", readFileSync(join(ROOT, "interactions/charts.js")));
-put("interactions.js", readFileSync(join(ROOT, "interactions/interactions.js")));
-put("map-list.js", readFileSync(join(ROOT, "interactions/map-list.js")));
-put("maplibre.js", readFileSync(join(ROOT, "interactions/maplibre.js")));
+put("interactions.js", behaviorScript(ROOT, "interactions"));
+put("map-list.js", behaviorScript(ROOT, "map-list"));
+put("maplibre.js", behaviorScript(ROOT, "maplibre"));
 for (const name of [
   "maplibre-gl.mjs",
   "maplibre-gl-shared.mjs",
@@ -252,7 +266,7 @@ for (const name of [
   "provenance.json",
 ])
   put(`vendor/maplibre/${name}`, readFileSync(join(ROOT, "vendor/maplibre", name)));
-put("map.js", readFileSync(join(ROOT, "interactions/map.js")));
+put("map.js", behaviorScript(ROOT, "map"));
 for (const name of [
   "house_exterior.jpg",
   "apartment_exterior.jpg",

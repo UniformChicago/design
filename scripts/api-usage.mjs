@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-const SCRIPT_DIRS = ["interactions", "atmosphere", "agent"];
+const SCRIPT_DIRS = ["interactions", "interactions/parts", "atmosphere", "agent"];
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
 
 export const stripComments = (text) =>

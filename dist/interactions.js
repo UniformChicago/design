@@ -30,27 +30,7 @@
   // Every user-visible string this file writes. Add a language with UniformStrings.add(locale, { key: text })
   // or override a key for one mount with mount(scope, { strings }); markup attributes still win for the
   // stepper's final and busy labels.
-  const EN = {
-    "file.none": "No file selected.",
-    "file.invalid": "Choose a PDF no larger than 5 MiB.",
-    "file.selected": "{name} · {size} KiB · Selected locally, not uploaded",
-    "file.rejected": "Choose a PDF no larger than 5 MiB. File contents have not been validated.",
-    "stepper.counter": "Step {current} of {total}",
-    "stepper.continue": "Continue",
-    "stepper.finish": "Finish",
-    "stepper.busy": "Working…",
-    "stepper.error": "Something went wrong. Try again.",
-    "collection.count": { one: "{count} record", other: "{count} records" },
-    "collection.sortedAscending": {
-      one: "{count} record, sorted ascending",
-      other: "{count} records, sorted ascending",
-    },
-    "collection.sortedDescending": {
-      one: "{count} record, sorted descending",
-      other: "{count} records, sorted descending",
-    },
-  };
-  root.UniformStrings?.define(EN);
+  const EN = {};
   // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
   const translate = (element, options = {}) => {
     if (root.UniformStrings) return root.UniformStrings.translator(element, { ...options, defaults: EN });
@@ -71,56 +51,43 @@
     t.locale = lang;
     return t;
   };
-  const mounted = new WeakMap();
-  const progressAnimations = new WeakMap();
-  function setProgress(meter, value) {
-    if (meter?.tagName !== "PROGRESS") throw new TypeError("Expected a native progress element");
-    const number = Number(value);
-    if (!Number.isFinite(number)) throw new TypeError("Progress value must be finite");
-    const target = Math.min(meter.max, Math.max(0, number));
-    const previous = progressAnimations.get(meter);
-    if (previous) root.cancelAnimationFrame(previous.frame);
-    progressAnimations.delete(meter);
-    // Announce the new value immediately while the visual fill catches up.
-    meter.setAttribute("aria-valuenow", String(target));
-    const motion = root.matchMedia?.("(prefers-reduced-motion: reduce)");
-    const from = meter.value;
-    if (motion?.matches || !root.requestAnimationFrame || from === target) {
-      meter.value = target;
+  // Each behavior below adds its strings, registers a setup for its selector and may add to the public API.
+  const parts = [];
+  const register = (name, selector, setup, undo) => parts.push([name, selector, setup, undo]);
+  const strings = (entries) => Object.assign(EN, entries);
+  const api = {};
+  {
+    const progressAnimations = new WeakMap();
+    function setProgress(meter, value) {
+      if (meter?.tagName !== "PROGRESS") throw new TypeError("Expected a native progress element");
+      const number = Number(value);
+      if (!Number.isFinite(number)) throw new TypeError("Progress value must be finite");
+      const target = Math.min(meter.max, Math.max(0, number));
+      const previous = progressAnimations.get(meter);
+      if (previous) root.cancelAnimationFrame(previous.frame);
+      progressAnimations.delete(meter);
+      meter.setAttribute("aria-valuenow", String(target));
+      const motion = root.matchMedia?.("(prefers-reduced-motion: reduce)");
+      const from = meter.value;
+      if (motion?.matches || !root.requestAnimationFrame || from === target) {
+        meter.value = target;
+        return target;
+      }
+      const start = root.performance.now();
+      const state = { frame: 0 };
+      const tick = (now) => {
+        const fraction = motion?.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 360));
+        const eased = 1 - (1 - fraction) ** 3;
+        meter.value = from + (target - from) * eased;
+        if (fraction < 1) state.frame = root.requestAnimationFrame(tick);
+        else progressAnimations.delete(meter);
+      };
+      progressAnimations.set(meter, state);
+      state.frame = root.requestAnimationFrame(tick);
       return target;
     }
-    const start = root.performance.now();
-    const state = { frame: 0 };
-    const tick = (now) => {
-      const fraction = motion?.matches ? 1 : Math.min(1, Math.max(0, (now - start) / 360));
-      const eased = 1 - (1 - fraction) ** 3;
-      meter.value = from + (target - from) * eased;
-      if (fraction < 1) state.frame = root.requestAnimationFrame(tick);
-      else progressAnimations.delete(meter);
-    };
-    progressAnimations.set(meter, state);
-    state.frame = root.requestAnimationFrame(tick);
-    return target;
-  }
-  function mount(scope = document, options = {}) {
-    if (mounted.has(scope)) return mounted.get(scope);
-    const cleanups = [];
-    const listen = (target, event, fn) => {
-      const handler = guard("interactions", fn);
-      target.addEventListener(event, handler);
-      cleanups.push(() => target.removeEventListener(event, handler));
-    };
-    // Sets up each match on its own: one that throws is reported, its listeners are removed and `undo`
-    // restores its script-free state, and the rest still mount.
-    const each = (selector, name, setup, undo) =>
-      scope.querySelectorAll(selector).forEach((element) => {
-        const mark = cleanups.length;
-        guard(name, setup, () => {
-          cleanups.splice(mark).forEach((fn) => fn());
-          undo?.(element);
-        })(element);
-      });
-    each('.u-progress[role="progressbar"]', "progress", (bar) => {
+    api.setProgress = setProgress;
+    register("progress", '.u-progress[role="progressbar"]', (bar, { cleanups }) => {
       const update = () => {
         const min = Number(bar.getAttribute("aria-valuemin")) || 0;
         const max = Number(bar.getAttribute("aria-valuemax") || 100);
@@ -139,7 +106,9 @@
         cleanups.push(() => observer.disconnect());
       }
     });
-    each('input.u-slider[type="range"]', "slider", (slider) => {
+  }
+  {
+    register("slider", 'input.u-slider[type="range"]', (slider, { listen }) => {
       const update = () => {
         const min = Number(slider.min) || 0;
         const max = slider.max === "" ? 100 : Number(slider.max);
@@ -151,10 +120,9 @@
       listen(slider, "input", update);
       listen(slider, "change", update);
     });
-    // On phones a photo viewer is a sheet on CSS scroll snap: the browser's own scroll physics drag it,
-    // coast it and spring it back. The script only places it when it opens and closes it once it has
-    // settled on the dismissed snap position.
-    each("dialog.u-viewer", "viewer", (dialog) => {
+  }
+  {
+    register("viewer", "dialog.u-viewer", (dialog, { listen, cleanups }) => {
       const panel = dialog.querySelector(".u-viewer__content");
       if (!panel || !root.MutationObserver) return;
       let armed = false;
@@ -193,7 +161,9 @@
         clearTimeout(timer);
       });
     });
-    each("[data-u-dialog-open]", "dialog", (trigger) => {
+  }
+  {
+    register("dialog", "[data-u-dialog-open]", (trigger, { scope, listen, cleanups }) => {
       const dialog = scope.querySelector(`#${CSS.escape(trigger.dataset.uDialogOpen)}`);
       if (!dialog || typeof dialog.showModal !== "function") return;
       listen(trigger, "click", () => {
@@ -212,9 +182,18 @@
       });
       trigger.hidden = false;
     });
-    for (const close of scope.querySelectorAll("[data-u-dialog-close]"))
-      listen(close, "click", () => close.closest("dialog")?.close(close.dataset.uDialogClose || "cancelled"));
-    each("[data-u-file]", "file", (field) => {
+    register("dialog", "[data-u-dialog-close]", (close, { listen }) =>
+      listen(close, "click", () => close.closest("dialog")?.close(close.dataset.uDialogClose || "cancelled")),
+    );
+  }
+  {
+    strings({
+      "file.none": "No file selected.",
+      "file.invalid": "Choose a PDF no larger than 5 MiB.",
+      "file.selected": "{name} · {size} KiB · Selected locally, not uploaded",
+      "file.rejected": "Choose a PDF no larger than 5 MiB. File contents have not been validated.",
+    });
+    register("file", "[data-u-file]", (field, { scope, options, listen }) => {
       const ids = (field.getAttribute("aria-describedby") || "").split(/\s+/);
       const output = ids
         .map((id) => scope.querySelector(`#${CSS.escape(id)}`))
@@ -243,10 +222,19 @@
             : t("file.rejected");
       });
     });
-    each(
-      "[data-u-stepper]",
+  }
+  {
+    strings({
+      "stepper.counter": "Step {current} of {total}",
+      "stepper.continue": "Continue",
+      "stepper.finish": "Finish",
+      "stepper.busy": "Working…",
+      "stepper.error": "Something went wrong. Try again.",
+    });
+    register(
       "stepper",
-      (form) => {
+      "[data-u-stepper]",
+      (form, { options, listen }) => {
         const steps = [...form.querySelectorAll("[data-u-step]")];
         const next = form.querySelector("[data-u-next]"),
           back = form.querySelector("[data-u-back]");
@@ -263,7 +251,6 @@
           next.setAttribute("aria-disabled", on);
           if (status) status.textContent = on ? next.dataset.uBusy || t("stepper.busy") : "";
         };
-        // A rejected wait leaves the busy state, says so, and tells the application.
         const failed = (error) => {
           busy(false);
           if (status) status.textContent = t("stepper.error");
@@ -280,9 +267,7 @@
           });
           back.disabled = !index;
           next.textContent =
-            index === steps.length - 1
-              ? next.dataset.uFinalLabel || t("stepper.finish")
-              : t("stepper.continue");
+            index === steps.length - 1 ? next.dataset.uFinalLabel || t("stepper.finish") : t("stepper.continue");
           counter.textContent = t("stepper.counter", { current: index + 1, total: steps.length });
           if (status && !working) status.textContent = "";
           form.dispatchEvent(
@@ -319,7 +304,6 @@
             Promise.resolve(wait).then(() => busy(false), failed);
           }
         });
-        // Enabled before show(), so Back stays disabled at step one.
         for (const el of form.querySelectorAll("[data-u-needs-js]")) el.disabled = false;
         show(false);
         form.noValidate = true;
@@ -331,7 +315,20 @@
         delete form.dataset.uReady;
       },
     );
-    each("[data-u-collection]", "collection", (collection) => {
+  }
+  {
+    strings({
+      "collection.count": { one: "{count} record", other: "{count} records" },
+      "collection.sortedAscending": {
+        one: "{count} record, sorted ascending",
+        other: "{count} records, sorted ascending",
+      },
+      "collection.sortedDescending": {
+        one: "{count} record, sorted descending",
+        other: "{count} records, sorted descending",
+      },
+    });
+    register("collection", "[data-u-collection]", (collection, { options, listen }) => {
       const search = collection.querySelector("[data-u-search]");
       const filter = collection.querySelector("[data-u-filter]");
       const clear = collection.querySelector("[data-u-clear]");
@@ -385,6 +382,28 @@
         });
       update();
     });
+  }
+  root.UniformStrings?.define(EN);
+  const mounted = new WeakMap();
+  function mount(scope = document, options = {}) {
+    if (mounted.has(scope)) return mounted.get(scope);
+    const cleanups = [];
+    const listen = (target, event, fn) => {
+      const handler = guard("interactions", fn);
+      target.addEventListener(event, handler);
+      cleanups.push(() => target.removeEventListener(event, handler));
+    };
+    const context = { scope, options, listen, cleanups };
+    // Sets up each match on its own: one that throws is reported, its listeners are removed and `undo`
+    // restores its script-free state, and the rest still mount.
+    for (const [name, selector, setup, undo] of parts)
+      scope.querySelectorAll(selector).forEach((element) => {
+        const mark = cleanups.length;
+        guard(name, setup, () => {
+          cleanups.splice(mark).forEach((fn) => fn());
+          undo?.(element);
+        })(element, context);
+      });
     const dispose = () => {
       cleanups.forEach((fn) => fn());
       mounted.delete(scope);
@@ -392,5 +411,5 @@
     mounted.set(scope, dispose);
     return dispose;
   }
-  root.UniformInteractions = Object.freeze({ mount, setProgress });
+  root.UniformInteractions = Object.freeze({ mount, ...api });
 })(globalThis);

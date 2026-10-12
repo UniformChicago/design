@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { behaviorSource } from "../support/behaviors.mjs";
 
 function harness({ supported = true } = {}) {
   const doc = new EventTarget();
@@ -78,10 +78,7 @@ function harness({ supported = true } = {}) {
     CSS: { escape: (value) => value },
     CSSStyleSheet,
   };
-  vm.runInNewContext(
-    readFileSync(new URL("../../interactions/context-menu.js", import.meta.url), "utf8"),
-    scope,
-  );
+  vm.runInNewContext(behaviorSource("context-menu"), scope);
   const dispatch = (target, type, values = {}) => {
     const event = new Event(type, { cancelable: true });
     Object.entries(values).forEach(([key, value]) => Object.defineProperty(event, key, { value }));

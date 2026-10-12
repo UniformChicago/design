@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { behaviorSource } from "../support/behaviors.mjs";
 function harness() {
   const maps = [],
     markers = [],
@@ -145,7 +145,7 @@ function harness() {
       }
     },
   };
-  vm.runInNewContext(readFileSync(new URL("../../interactions/maplibre.js", import.meta.url), "utf8"), scope);
+  vm.runInNewContext(behaviorSource("maplibre"), scope);
   return {
     adapter: scope.UniformMapLibre,
     root: { closest: () => themeRoot, focus() {}, parentElement: new Element() },

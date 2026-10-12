@@ -7,7 +7,7 @@ Two things keep a page working when something goes wrong, and one tells you what
 
 ## Error isolation
 
-Every behavior script (`interactions.js`, `context-menu.js`, `calculator.js`, `map-list.js`, `map.js`, `maplibre.js`) wraps its event handlers, timers, observers and per-element setup in one small guard. When something inside throws:
+Every behavior script (`interactions.js`, `context-menu.js`, `calculator.js`, `map-list.js`, `map.js`, `maplibre.js`) wraps its event handlers, timers, observers and per-element setup in one small guard. The guard has one source, `interactions/guard.js`, which the build places into each script, so every shipped file works on its own. When something inside throws:
 
 1. The failure is reported once per component and error type (shared by all the scripts on the page) with `console.error("Uniform: <component> failed", error)`. The component is the script's area, for example `interactions`, `stepper`, `context-menu`, `calculator`, `map-list` or `map`.
 2. It is recorded as `{ component, error }` in the global array `UniformErrors`, so a page can forward it to its own error reporting.
