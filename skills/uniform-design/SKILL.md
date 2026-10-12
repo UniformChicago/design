@@ -1,0 +1,88 @@
+---
+name: uniform-design
+description: Build web pages and application screens with the Uniform Design kit, a plain-CSS system of u-* components, patterns and --u-* tokens. Use when creating or changing UI in a project that uses @uniformchicago/design, when choosing a component or pattern, when checking markup against the kit, or when generating a brand theme.
+license: Apache-2.0
+metadata:
+  package: "@uniformchicago/design"
+  catalog-version: "0.3.3"
+---
+
+# Uniform Design
+
+Uniform Design is plain CSS: `u-*` classes, `--u-*` tokens and native HTML. Components work without JavaScript and under a strict content security policy. Every component and pattern is a contract in the catalog with exact markup, so build from the contract and do not invent class names.
+
+## Workflow
+
+1. **Find the closest recipe.** Search the catalog (`list_design` with a query, or the lists below). Prefer a pattern: `get_recipe` returns the pattern, its components, dependencies, rules and verification in one call.
+2. **Use the markup as given.** Copy the entry's markup, replace the content and ids, and keep the roles, states and ARIA. Do not rename classes or restructure the elements.
+3. **Load only the stylesheets the entry lists.** `design.css` covers core, app and site; widgets and map are separate modules. Add a script only when the entry says it needs one, and mount it from an external file.
+4. **Tokens only.** Every color, size, radius and duration comes from a `--u-*` custom property. Never write a hex value or a literal color. Meaning colors (focus, success, warning, danger, info, charts) belong to the system; a brand never sets them.
+5. **Strings are drop-in.** Kit scripts take their text from the string catalog (`UniformStrings`). Do not hard-code user-visible text in scripts; format numbers, currency and dates with `Intl` or `UniformFormat`. Markup text is yours.
+6. **State lives in ARIA or `data-u-state`,** never in a class. Use `textContent` for user-controlled values.
+7. **Validate.** Run `validate_markup` on each page fragment, and `doctor` on the files you changed (pass their text in `files`). Fix every finding using the rule and line it returns. These are bounded static checks; they are not an accessibility audit, so also check the result in a browser at phone and desktop width, in both light and dark, including empty, error and loading states.
+8. **Theme with the function, not by hand.** For a brand, call `generate_theme` (or `createTheme` from `@uniformchicago/design/theme`). It solves every role pair to the contrast policy and returns the stylesheet, a report and a share state. Never edit generated brand files or hard-code brand colors.
+
+## Tools
+
+When the MCP server is connected (from a checkout of the kit: `node /path/to/design/mcp/stdio.mjs`; `npx -y @uniformchicago/design mcp` works once the package is published), these read-only tools are available: `list_design`, `get_component`, `get_pattern`, `get_recipe`, `validate_markup`, `get_tokens`, `get_usage_rules`, `generate_theme`, `doctor`. Without it, read the files under [references/](references/rules.md) and `dist/catalog.json` in the installed package.
+
+## Rules
+
+- Use semantic --u-* variables and documented u-* classes.
+- Use the native element that supplies the required semantics.
+- Use textContent for user-controlled values.
+- Do not assume a preview component is certified or stable.
+- Keep application policy and server authorization out of the design package.
+- Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.
+- Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone.
+
+Details, attributes and the verification statement: [references/rules.md](references/rules.md). Token names: [references/tokens.md](references/tokens.md).
+
+## Components
+
+- [`activity`](references/components/activity.md): Display a sequence of labeled events.
+- [`button`](references/components/button.md): Trigger an action or navigate using a correctly typed element.
+- [`charts`](references/components/charts.md): Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
+- [`context-menu`](references/components/context-menu.md): Offer contextual actions through a native popover.
+- [`dialog`](references/components/dialog.md): Review a consequential action in a native modal dialog.
+- [`empty`](references/components/empty.md): Explain why a collection has no content and how to proceed.
+- [`facts`](references/components/facts.md): Display stable details including financial and property information.
+- [`feedback`](references/components/feedback.md): Explain an outcome or recovery action.
+- [`field`](references/components/field.md): Collect a labeled value with help and error feedback.
+- [`file`](references/components/file.md): Inspect a locally selected document before application upload.
+- [`identity`](references/components/identity.md): Summarize a person or organization and their relationship.
+- [`navigation`](references/components/navigation.md): Locate the current view and expose destinations.
+- [`panel`](references/components/panel.md): Group related content into a readable surface.
+- [`progress`](references/components/progress.md): Show task completion without relying on color.
+- [`property`](references/components/property.md): Present property information without assuming listing or map services.
+- [`select`](references/components/select.md): Choose one option using native keyboard and form behavior.
+- [`slider`](references/components/slider.md): Choose a value in a range with a native range input.
+- [`status`](references/components/status.md): Communicate state with text, not color alone.
+- [`table`](references/components/table.md): Display comparable records with column and row semantics.
+- [`viewer`](references/components/viewer.md): Full-screen photo viewer in a native modal dialog.
+
+## Patterns
+
+- [`application-shell`](references/patterns/application-shell.md): Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.
+- [`calculator`](references/patterns/calculator.md): Estimate a monthly payment from price, down payment, rate and term, with a table of every part and the assumption behind it.
+- [`component-states`](references/patterns/component-states.md): State examples are fixtures; only labeled interactions perform local actions.
+- [`map-list`](references/patterns/map-list.md): Keep property selection and filtering consistent between an accessible list and a map.
+- [`map-preview`](references/patterns/map-preview.md): A simple, read-only map embed for displaying a single property location.
+- [`multi-step-intake`](references/patterns/multi-step-intake.md): Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
+- [`searchable-collection`](references/patterns/searchable-collection.md): Combine search and status filters; announce result count; Clear restores all records and focuses search.
+- [`status-dashboard`](references/patterns/status-dashboard.md): Update task counts and progress together; do not treat personal reminders as official deadlines.
+
+## Foundations
+
+- [`atmosphere`](references/foundations/atmosphere.md): The optional animated contour background canvas.
+- [`base`](references/foundations/base.md): Element defaults scoped to .u-root: text, links, focus and form cursors.
+- [`brand-dot`](references/foundations/brand-dot.md): The brand dot: a drawn circle, never a typed period.
+- [`glass`](references/foundations/glass.md): A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.
+- [`layout`](references/foundations/layout.md): Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.
+- [`reset`](references/foundations/reset.md): Box sizing, the hidden attribute and reduced motion inside .u-root.
+- [`site-shell`](references/foundations/site-shell.md): Sticky site header, page width and main spacing for documentation-style sites.
+- [`theme`](references/foundations/theme.md): Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.
+- [`type`](references/foundations/type.md): Headings, lede, eyebrow, meta, hint and code styles.
+- [`utilities`](references/foundations/utilities.md): A deliberately small set of single-purpose classes.
+
+Components and patterns are previews unless an entry says otherwise. Do not describe a preview as certified or stable.

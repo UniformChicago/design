@@ -1,0 +1,54 @@
+# Empty state (empty)
+
+> Explain why a collection has no content and how to proceed.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+## States
+
+- initial
+- filtered-empty
+- error
+
+## Requirements
+
+- Distinguish no data from no matching results and failed requests.
+- For a failed request use u-empty--failure: say what failed and offer a retry action; the words carry the meaning, the danger color only supports them. Add role="alert" only when the failure appears after the user acted.
+
+## Customization
+
+- Heading
+- Explanation
+- Action
+- Failure variant (u-empty--failure)
+
+## Dependencies
+
+- design.css
+
+## Limitations
+
+- The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request).
+- Retrying after a failed request is application code; the failure variant only presents the retry action.
+
+## Classes
+
+- `u-empty`
+- `u-heading`
+- `u-empty--failure`
+- `u-button`
+
+## Markup
+
+```html
+<div class="u-empty">
+  <p class="u-heading">No records yet</p>
+  <p>Upload a document to start.</p>
+</div>
+
+<div class="u-empty u-empty--failure">
+  <p class="u-heading">Records could not be loaded</p>
+  <p>The request did not finish. Check your connection and try again.</p>
+  <button class="u-button" type="button">Try again</button>
+</div>
+```

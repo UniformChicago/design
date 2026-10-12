@@ -1,0 +1,280 @@
+# Payment calculator (calculator)
+
+> Estimate a monthly payment from price, down payment, rate and term, with a table of every part and the assumption behind it.
+
+Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
+
+## Components
+
+- `field`
+- `select`
+- `panel`
+- `slider`
+- `table`
+
+## States
+
+- default
+- adjusted
+- invalid
+- incomplete
+
+## Requirements
+
+- Label every assumption as an input and show its value next to the result.
+- Use application-owned rates; the fixture values are examples the adopter replaces.
+- Numeric fields are text inputs with inputmode; they are parsed with the page locale and never reformatted while invalid.
+- Show an error beside its field with aria-invalid and a described-by message, never as a live region.
+- A part that does not apply (property tax and insurance switched off, no mortgage insurance at 20% down or more) reads Not applicable, with the reason in the assumption column; it is never shown as $0.
+- An invalid field leaves the parts that do not depend on it as they are. The parts that do, and the total, read Unknown (a dash with the word for assistive technology) until the field is fixed; the assumption of every field that parsed stays.
+- Load format.js, then calculator.js. Elements with data-u-calculator connect themselves; UniformCalculator.connect(root, { locale, strings }) connects one by hand. Override script text with window.UniformCalculatorStrings or the strings option.
+
+## Customization
+
+- Inputs
+- Assumptions
+- Currency (data-u-currency)
+- Strings
+
+## Dependencies
+
+- design.css
+- widgets.css
+- format.js
+- calculator.js
+- strings.js (only to add languages)
+
+## Limitations
+
+- Fixture values for tax, insurance and mortgage insurance are examples, not quotes.
+- Mortgage insurance applies below a 20% down payment; real programs differ.
+
+## Classes
+
+- `u-page-header`
+- `u-tag`
+- `u-page-title`
+- `u-dot`
+- `u-lede`
+- `u-columns`
+- `u-stack`
+- `u-panel`
+- `u-panel--accent`
+- `u-section-heading`
+- `u-hint`
+- `u-field`
+- `u-calculator__input`
+- `u-calculator__prefix`
+- `u-calculator__control`
+- `u-field__error`
+- `u-calculator__label-row`
+- `u-slider`
+- `u-form-grid`
+- `u-select`
+- `u-choice`
+- `u-calculator__choice`
+- `u-calculator__total`
+- `u-calculator__breakdown`
+- `u-table`
+- `u-calculator__amount`
+
+## Markup
+
+```html
+<div class="u-page-header">
+  <div>
+    <span class="u-tag">Pattern · components</span>
+    <h1 class="u-page-title">Financial calculator<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Interactive estimation for monthly costs, with every assumption shown.</p>
+  </div>
+</div>
+<section data-u-calculator data-u-currency="USD" aria-label="Sample calculator">
+  <div class="u-columns">
+    <div class="u-stack">
+      <section class="u-panel u-panel--accent">
+        <h2 class="u-section-heading">Estimate your payments</h2>
+        <p class="u-hint">
+          Adjust the variables to explore an illustrative monthly payment. Estimate only, not an offer of
+          credit.
+        </p>
+
+        <div class="u-field">
+          <label for="calc-price">Home price</label>
+          <div class="u-calculator__input">
+            <span class="u-calculator__prefix" data-u-currency-symbol aria-hidden="true">$</span>
+            <input
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              id="calc-price"
+              value="450,000"
+              data-u-value="450000"
+              aria-describedby="calc-price-error"
+              class="u-calculator__control"
+            />
+          </div>
+          <span class="u-field__error" id="calc-price-error" hidden></span>
+        </div>
+
+        <div class="u-field">
+          <div class="u-calculator__label-row">
+            <label for="calc-down">Down payment</label>
+            <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
+          </div>
+          <input type="range" class="u-slider" id="calc-down" min="0" max="100" value="20" step="1" />
+        </div>
+
+        <div class="u-form-grid">
+          <div class="u-field">
+            <label for="calc-term">Loan program</label>
+            <span class="u-select">
+              <select id="calc-term">
+                <option value="30">30-year fixed</option>
+                <option value="15">15-year fixed</option>
+                <option value="5">5 years</option>
+              </select>
+            </span>
+          </div>
+          <div class="u-field">
+            <label for="calc-rate">Interest rate (% per year)</label>
+            <input
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              id="calc-rate"
+              value="6.5"
+              data-u-value="6.5"
+              aria-describedby="calc-rate-error"
+            />
+            <span class="u-field__error" id="calc-rate-error" hidden></span>
+          </div>
+        </div>
+
+        <div class="u-field">
+          <label for="calc-hoa-input">Monthly HOA fees</label>
+          <input
+            type="text"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+            id="calc-hoa-input"
+            value="250"
+            data-u-value="250"
+            aria-describedby="calc-hoa-input-error"
+          />
+          <span class="u-field__error" id="calc-hoa-input-error" hidden></span>
+        </div>
+      </section>
+
+      <section class="u-panel">
+        <h3 class="u-section-heading">Assumptions</h3>
+        <p class="u-hint">
+          These are example values for demonstration, not quotes. Replace them with figures from your own
+          sources.
+        </p>
+        <div class="u-form-grid">
+          <div class="u-field">
+            <label for="calc-tax-rate">Property tax rate (% of price per year)</label>
+            <input
+              type="text"
+              inputmode="decimal"
+              autocomplete="off"
+              spellcheck="false"
+              id="calc-tax-rate"
+              value="1.2"
+              data-u-value="1.2"
+              aria-describedby="calc-tax-rate-error"
+            />
+            <span class="u-field__error" id="calc-tax-rate-error" hidden></span>
+          </div>
+          <div class="u-field">
+            <label for="calc-insurance">Home insurance per year</label>
+            <input
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              spellcheck="false"
+              id="calc-insurance"
+              value="1,000"
+              data-u-value="1000"
+              aria-describedby="calc-insurance-error"
+            />
+            <span class="u-field__error" id="calc-insurance-error" hidden></span>
+          </div>
+        </div>
+        <div class="u-field">
+          <label for="calc-pmi-rate">Mortgage insurance rate (% of loan per year)</label>
+          <input
+            type="text"
+            inputmode="decimal"
+            autocomplete="off"
+            spellcheck="false"
+            id="calc-pmi-rate"
+            value="0.5"
+            data-u-value="0.5"
+            aria-describedby="calc-pmi-rate-hint calc-pmi-rate-error"
+          />
+          <span class="u-hint" id="calc-pmi-rate-hint">Applied only when the down payment is under 20%.</span>
+          <span class="u-field__error" id="calc-pmi-rate-error" hidden></span>
+        </div>
+        <label class="u-choice u-calculator__choice">
+          <input type="checkbox" id="calc-taxes" checked />
+          Include property tax and home insurance
+        </label>
+      </section>
+    </div>
+
+    <div class="u-stack">
+      <section class="u-panel">
+        <h3 class="u-section-heading">Payment breakdown</h3>
+        <p class="u-hint">
+          Estimated monthly total: <strong id="calc-payment" class="u-calculator__total">$3,058</strong>
+        </p>
+
+        <div class="u-calculator__breakdown">
+          <div class="u-table" tabindex="0" role="region" aria-label="Monthly payment breakdown">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Part</th>
+                  <th scope="col" class="u-calculator__amount">Per month</th>
+                  <th scope="col">Assumption (example values)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-u-part="pi">
+                  <th scope="row">Principal &amp; interest</th>
+                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-principal">$2,275</td>
+                  <td data-u-cell="assumption">6.5% over 30 years, $360,000 borrowed</td>
+                </tr>
+                <tr data-u-part="tax">
+                  <th scope="row">Property tax</th>
+                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-taxes-val">$450</td>
+                  <td data-u-cell="assumption">1.2% of the home price per year</td>
+                </tr>
+                <tr data-u-part="insurance">
+                  <th scope="row">Home insurance</th>
+                  <td class="u-calculator__amount" data-u-cell="amount">$83</td>
+                  <td data-u-cell="assumption">$1,000 per year</td>
+                </tr>
+                <tr data-u-part="pmi" data-u-state="excluded">
+                  <th scope="row">Mortgage insurance</th>
+                  <td class="u-calculator__amount" data-u-cell="amount">Not applicable</td>
+                  <td data-u-cell="assumption">Not applied, because the down payment is 20% or more</td>
+                </tr>
+                <tr data-u-part="hoa">
+                  <th scope="row">HOA fees</th>
+                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-hoa">$250</td>
+                  <td data-u-cell="assumption">$250 per month, as entered</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</section>
+```

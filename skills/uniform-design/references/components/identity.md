@@ -1,0 +1,47 @@
+# Person or firm (identity)
+
+> Summarize a person or organization and their relationship.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+## States
+
+- known
+- pending
+
+## Requirements
+
+- Use placeholder identity data in fixtures.
+- Show role and relationship explicitly.
+
+## Customization
+
+- Name
+- Relationship
+- Avatar initials
+
+## Dependencies
+
+- design.css
+
+## Limitations
+
+- Shows only the data it is given; it does not verify a person or organization or fetch photos.
+
+## Classes
+
+- `u-identity`
+- `u-avatar`
+- `u-hint`
+
+## Markup
+
+```html
+<div class="u-identity">
+  <span class="u-avatar" aria-hidden="true">E</span>
+  <div>
+    <strong>Example contact</strong>
+    <p class="u-hint">Primary contact · Pending</p>
+  </div>
+</div>
+```

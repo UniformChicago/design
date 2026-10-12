@@ -1,4 +1,30 @@
 // Deliberately bounded static checks, not an HTML parser or accessibility certification.
+// Start and end tags in document order, as [match, closing, name, attributes, selfClosing] with an index. Each
+// tag runs from its "<" to the next ">", so one pass finds them all in linear time; a pattern with a lazy
+// attribute run restarts its scan at every "<" and is quadratic on input such as "<a <a <a".
+const TAG_NAME = /(\/?)([a-zA-Z][\w-]*)/y;
+function* tags(source) {
+  let end = -1;
+  for (let at = source.indexOf("<"); at >= 0; at = source.indexOf("<", at + 1)) {
+    if (end < at) end = source.indexOf(">", at);
+    if (end < 0) return;
+    TAG_NAME.lastIndex = at + 1;
+    const name = TAG_NAME.exec(source);
+    if (!name) continue;
+    const rest = source.slice(TAG_NAME.lastIndex, end);
+    const selfClosing = rest.endsWith("/") ? "/" : "";
+    const match = [
+      source.slice(at, end + 1),
+      name[1],
+      name[2],
+      selfClosing ? rest.slice(0, -1) : rest,
+      selfClosing,
+    ];
+    match.index = at;
+    yield match;
+    at = end;
+  }
+}
 export function lintDesign(source, catalog) {
   if (typeof source !== "string") throw new TypeError("source must be a string");
   const findings = [];
@@ -72,7 +98,7 @@ export function lintDesign(source, catalog) {
         add(m.index, "unknown-value", `${attribute}="${m[1]}" is not one of ${values.join(", ")}.`);
   const VOID = /^(?:area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
   const stack = [];
-  for (const m of source.matchAll(/<(\/?)([a-zA-Z][\w-]*)([^>]*?)(\/?)>/g)) {
+  for (const m of tags(source)) {
     const [, closing, name, attributes, selfClosing] = m;
     const tag = name.toLowerCase();
     if (closing) {

@@ -20,6 +20,7 @@ import { renderPatterns } from "./patterns.mjs";
 import { workflowStarters, livePreview } from "./starters.mjs";
 import { agentSurfaces } from "./agent-surfaces.mjs";
 import { cdnManifest } from "./cdn.mjs";
+import { skillFiles, SKILL_DIR } from "./skill.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -317,6 +318,33 @@ for (const [path, data] of agentSurfaces({
   defaultBrand: DEFAULT_BRAND,
 }))
   put(path, data);
+
+// Agent Skill and adopter snippet: generated into the repository (not dist/) from the same catalog.
+{
+  const generated = await skillFiles({ catalog, files: out, root: ROOT });
+  const skillRoot = join(ROOT, SKILL_DIR);
+  const walkFiles = (d) =>
+    readdirSync(d, { withFileTypes: true }).flatMap((e) =>
+      e.isDirectory() ? walkFiles(join(d, e.name)) : [join(d, e.name)],
+    );
+  const present = existsSync(skillRoot) ? walkFiles(skillRoot).map((f) => relative(ROOT, f)) : [];
+  if (CHECK) {
+    const stale = [...generated]
+      .filter(([p, text]) => !existsSync(join(ROOT, p)) || readFileSync(join(ROOT, p), "utf8") !== text)
+      .map(([p]) => p);
+    for (const p of present) if (!generated.has(p)) stale.push(`${p} (extra)`);
+    if (stale.length) {
+      console.error(`The skill is stale; run npm run build and commit:\n  ${stale.join("\n  ")}`);
+      process.exit(1);
+    }
+  } else {
+    rmSync(skillRoot, { recursive: true, force: true });
+    for (const [p, text] of generated) {
+      mkdirSync(dirname(join(ROOT, p)), { recursive: true });
+      writeFileSync(join(ROOT, p), text);
+    }
+  }
+}
 
 // CDN URLs with SRI hashes, from the final bytes of every public stylesheet and script.
 put("cdn.json", json(cdnManifest(pkg, out)));
