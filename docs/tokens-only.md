@@ -3,14 +3,14 @@
 Use the kit's values without its components. Nothing here needs the `u-*` classes, and none of it needs
 JavaScript.
 
-| You have                           | Take                                                     |
-| ---------------------------------- | -------------------------------------------------------- |
-| CSS, and you manage fonts yourself | `vars.css`                                               |
-| CSS, and you want the fonts too    | `tokens.css`                                             |
-| A brand other than the neutral one | `uniform.css` after either of the above                  |
-| JavaScript or TypeScript           | `tokens.js` and `tokens.d.ts`                            |
-| Python                             | `tokens.py`                                              |
-| A design tool or a token pipeline  | the DTCG files in `tokens/`, with `tokens/resolver.json` |
+| You have                           | Take                                                               |
+| ---------------------------------- | ------------------------------------------------------------------ |
+| CSS, and you manage fonts yourself | `vars.css`                                                         |
+| CSS, and you want the fonts too    | `tokens.css`                                                       |
+| A brand other than the neutral one | `uniform.css` after either of the above                            |
+| JavaScript or TypeScript           | `tokens.js` and `tokens.d.ts`                                      |
+| Python                             | `tokens.py`                                                        |
+| A design tool or a token pipeline  | the DTCG files in `dist/tokens/`, with `dist/tokens/resolver.json` |
 
 ## CSS variables
 

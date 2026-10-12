@@ -6,3 +6,6 @@ playwright-report/
 _site/
 # Agent worktrees
 .claude/worktrees/
+
+# Release artifacts from scripts/pack.mjs
+out/
