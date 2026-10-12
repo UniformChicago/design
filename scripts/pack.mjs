@@ -157,6 +157,8 @@ const TOP_LEVEL = new Set([
   "dist",
   "cli",
   "mcp",
+  "skills",
+  ".claude-plugin",
 ]);
 // Segments and names that never belong in a shipped file path, wherever they appear.
 const DENIED_SEGMENT =

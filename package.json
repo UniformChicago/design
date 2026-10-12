@@ -11,6 +11,8 @@
     "dist",
     "cli",
     "mcp",
+    "skills",
+    ".claude-plugin",
     "NOTICE",
     "LICENSE-BRAND"
   ],

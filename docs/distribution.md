@@ -66,7 +66,8 @@ runs the same script.
    extra fields are written, so the same files give the same bytes.
 3. Before anything is written, the script checks the tarball:
    - only `package.json`, `README.md`, `LICENSE`, `LICENSE-BRAND`, `NOTICE`, `dist/`, the command line
-     (`cli/`) and `mcp/`, which holds the kit's MCP server, are present, and no
+     (`cli/`), `mcp/` (the kit's MCP server), `skills/` (the `uniform-design` Agent Skill) and
+     `.claude-plugin/` (the Claude Code plugin) are present, and no
      test, fixture, locale, worktree, documentation or agent-instruction path appears anywhere;
    - every file named by `package.json` `exports` is in the tarball, and every `*` pattern matches a file;
    - `dist/manifest.json` lists exactly the files under `dist/`, with matching hashes;
