@@ -207,19 +207,27 @@ test("dashboard task changes preserve panel positions", async ({ page }) => {
 test("header switches between docs and Playground icons without changing button geometry", async ({
   page,
 }) => {
-  await page.goto(SITE + "/");
   const link = page.locator(".s-pages a");
-  const before = await link.boundingBox();
+  // Measure once the page has settled: fonts loaded and the shell script done, so only the switch itself
+  // could move the button.
+  const settled = async () => {
+    await page.waitForLoadState("load");
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    return link.boundingBox();
+  };
+  await page.goto(SITE + "/");
+  const before = await settled();
   const docsIcon = await link.innerHTML();
   for (let press = 0; press < 3; press++) {
     await page.getByRole("link", { name: "Playground", exact: true }).click();
     await expect(link).toHaveAttribute("aria-label", "Documentation");
     expect(await link.innerHTML()).not.toBe(docsIcon);
-    expect(await link.boundingBox()).toEqual(before);
+    expect(await settled()).toEqual(before);
     await page.getByRole("link", { name: "Documentation", exact: true }).click();
     await expect(link).toHaveAttribute("aria-label", "Playground");
     expect(await link.innerHTML()).toBe(docsIcon);
-    expect(await link.boundingBox()).toEqual(before);
+    expect(await settled()).toEqual(before);
   }
 });
 
