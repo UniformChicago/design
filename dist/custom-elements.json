@@ -1,0 +1,356 @@
+{
+  "schemaVersion": "2.1.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "dist/agent-api.mjs",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "designTools"
+        },
+        {
+          "kind": "function",
+          "name": "createDesignApi"
+        },
+        {
+          "kind": "function",
+          "name": "registerDesignTools"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "designTools",
+          "declaration": {
+            "name": "designTools",
+            "module": "dist/agent-api.mjs"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createDesignApi",
+          "declaration": {
+            "name": "createDesignApi",
+            "module": "dist/agent-api.mjs"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerDesignTools",
+          "declaration": {
+            "name": "registerDesignTools",
+            "module": "dist/agent-api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/calculator.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformCalculator",
+          "description": "Connects calculator elements and exposes their computed breakdown."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformCalculator",
+          "declaration": {
+            "name": "UniformCalculator",
+            "module": "dist/calculator.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/catalog.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformDesignCatalog",
+          "description": "The component catalog as a script (dist/catalog.js)."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformDesignCatalog",
+          "declaration": {
+            "name": "UniformDesignCatalog",
+            "module": "dist/catalog.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/charts.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformCharts",
+          "description": "Draws honest SVG charts from data."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformCharts",
+          "declaration": {
+            "name": "UniformCharts",
+            "module": "dist/charts.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/context-menu.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformContextMenu",
+          "description": "Mounts context menus and returns a disposer."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformContextMenu",
+          "declaration": {
+            "name": "UniformContextMenu",
+            "module": "dist/context-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/format.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformFormat",
+          "description": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformFormat",
+          "declaration": {
+            "name": "UniformFormat",
+            "module": "dist/format.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/interactions.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformInteractions",
+          "description": "Mounts the native interactions (dialog, stepper, collection, file) on a document or element."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformInteractions",
+          "declaration": {
+            "name": "UniformInteractions",
+            "module": "dist/interactions.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/lint.mjs",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "lintDesign"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "lintDesign",
+          "declaration": {
+            "name": "lintDesign",
+            "module": "dist/lint.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/map-list.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapList",
+          "description": "Connects a map list: result cards, selection, filters and the details panel."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapList",
+          "declaration": {
+            "name": "UniformMapList",
+            "module": "dist/map-list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/map.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMap",
+          "description": "The map renderer adapter for Leaflet."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMap",
+          "declaration": {
+            "name": "UniformMap",
+            "module": "dist/map.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/maplibre.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapLibre",
+          "description": "The map renderer adapter for MapLibre GL."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapLibre",
+          "declaration": {
+            "name": "UniformMapLibre",
+            "module": "dist/maplibre.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/strings.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformStrings",
+          "description": "The string catalog: add or replace the text the kit scripts show, per language."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformStrings",
+          "declaration": {
+            "name": "UniformStrings",
+            "module": "dist/strings.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/tokens.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tokens"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tokens",
+          "declaration": {
+            "name": "tokens",
+            "module": "dist/tokens.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/waves.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DEFAULTS"
+        },
+        {
+          "kind": "function",
+          "name": "contours"
+        },
+        {
+          "kind": "function",
+          "name": "contoursSvg"
+        },
+        {
+          "kind": "function",
+          "name": "mountAtmosphere"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DEFAULTS",
+          "declaration": {
+            "name": "DEFAULTS",
+            "module": "dist/waves.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "contours",
+          "declaration": {
+            "name": "contours",
+            "module": "dist/waves.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "contoursSvg",
+          "declaration": {
+            "name": "contoursSvg",
+            "module": "dist/waves.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "mountAtmosphere",
+          "declaration": {
+            "name": "mountAtmosphere",
+            "module": "dist/waves.js"
+          }
+        }
+      ]
+    }
+  ]
+}

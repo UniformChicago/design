@@ -31,11 +31,8 @@ test("WebMCP registers read-only tools backed by the same catalog and can dispos
   );
   assert.equal(result.registered.length, 7);
   assert.ok([...tools.values()].every((x) => x.annotations.readOnlyHint));
-  const response = await tools.get("get_component").execute({ id: "select" });
-  assert.deepEqual(
-    JSON.parse(response.content[0].text),
-    createDesignApi(catalog).get_component({ id: "select" }),
-  );
+  const response = await tools.get("get_component").execute({ id: "select" }, { signal });
+  assert.deepEqual(response, createDesignApi(catalog).get_component({ id: "select" }));
   result.dispose();
   assert.ok(signal.aborted);
   assert.equal((await registerDesignTools(null, catalog)).supported, false);

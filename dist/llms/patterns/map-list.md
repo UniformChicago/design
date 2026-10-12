@@ -1,0 +1,718 @@
+# Map and list (map-list)
+
+> Keep property selection and filtering consistent between an accessible list and a map.
+
+Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
+
+## Components
+
+- `button`
+- `field`
+- `select`
+- `empty`
+- `property`
+- `context-menu`
+
+## States
+
+- populated
+- selected
+- filtered
+- empty
+- location-unavailable
+- map-loading
+- map-unavailable
+- retry
+- clustered
+- cluster-members
+- shortlisted
+- both
+- list-only
+- map-only
+- gallery
+- compact-gallery
+
+## Requirements
+
+- Keep records without coordinates in the list.
+- The optional sample shortlist is held only for the mounted page lifetime. Expose its toggle with aria-pressed and announce changes; never imply saved server data.
+- Clear selection when a filter removes the selected result.
+- Provide keyboard access and a list alternative to map markers.
+- Label fictional data and preserve provider attribution in any live integration.
+- Hover and focus preview the counterpart without changing selection.
+- Keep structured selection details available in both mobile views. Escape and Clear selection dismiss and restore focus to the visible initiating control.
+- Loading and renderer failure must preserve the list, filters and selected record. Announce renderer status separately from result counts.
+- Retry changes renderer state only; restore focus when the retry control is removed.
+- Call UniformMapList.connect(root, options) once per root; destroy the returned connection before removing its DOM.
+- Provide unique record ids matching data-u-record attributes; nullable [latitude, longitude] locations; text-only title and label.
+- Omit provider to use OpenFreeMap. Override provider.style or provider.lightStyle/darkStyle and optionally provider.transformRequest for another service.
+- Keep source attribution visible. Allow the chosen provider origins in CSP; never put secret server credentials in frontend configuration.
+- Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.
+- Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices.
+- On phones the selection details are a sheet on CSS scroll snap with a visible grab handle and a visible Clear selection control. The browser's own scroll physics drag, reverse and spring it back; the script only places it and clears the selection once it settles dismissed. Mark the details data-u-scroll-lock so the expanded sheet locks page scroll.
+- The phone sheet opens at a peek position and expands when dragged up; the script reports the position as data-u-state="peek" or "expanded" on .u-map__selection. Tapping the dimmed backdrop above the sheet, dragging it down, Escape or Clear selection dismisses it.
+- While the phone sheet is open, everything outside it and its ancestors is made inert so Tab and taps stay in the sheet; elements that were already inert, and dialogs such as the photo viewer, are left as they were, and the page is restored exactly when the sheet closes. Put any live region that must keep announcing inside the sheet.
+- Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
+
+## Customization
+
+- Application-owned records
+- Renderer and tile service
+
+## Dependencies
+
+- design.css
+- maplibre-gl.css
+- map.css
+- maplibre.js
+- map-list.js
+- vendor/maplibre/maplibre-gl.mjs
+- vendor/maplibre/maplibre-gl-worker.mjs
+- widgets.css
+- context-menu.js
+
+## Limitations
+
+- Default OpenFreeMap basemap requests go to tiles.openfreemap.org; network access and WebGL are required.
+- No backend, geocoder or live listings service is included.
+- Only MapLibre-compatible styles work with the default adapter. Other renderer SDKs need an adapter; an explicit Leaflet option remains available.
+- Screen-space clustering is intended for modest frontend collections; server-scale indexing and viewport queries are outside scope.
+- Browser/CSP and actual provider rendering verification remain pending.
+
+## Classes
+
+- `u-page-header`
+- `u-tag`
+- `u-page-title`
+- `u-dot`
+- `u-lede`
+- `u-toolbar`
+- `u-map__toolbar`
+- `u-field`
+- `u-select`
+- `u-button`
+- `u-button--quiet`
+- `u-map__views`
+- `u-hint`
+- `u-sr`
+- `u-map__layout`
+- `u-map__results`
+- `u-map-card`
+- `u-carousel`
+- `u-eyebrow`
+- `u-section-heading`
+- `u-map-card__select`
+- `u-context-trigger`
+- `u-tag--warn`
+- `u-empty`
+- `u-map__surface`
+- `u-map-state`
+- `u-map-state__art`
+- `u-map-state__block`
+- `u-map-state__river`
+- `u-map-state__markers`
+- `u-map-state__card`
+- `u-map-state__icon`
+- `u-map-state__message`
+- `u-map-state__actions`
+- `u-map__arrow`
+- `u-map-state__track`
+- `u-map__canvas`
+- `u-geo-map`
+- `u-map__selection`
+- `u-map__sheet`
+- `u-button--icon`
+- `u-map__dismiss`
+- `u-gallery`
+- `u-gallery__photos`
+- `u-property`
+- `u-property__price`
+- `u-property__facts`
+- `u-property__overview`
+- `u-callout`
+- `u-actions`
+- `u-context-menu`
+- `u-panel`
+- `u-map__guide`
+- `u-columns`
+- `u-facts`
+- `u-map__review`
+- `u-viewer`
+- `u-viewer__content`
+- `u-viewer__close`
+- `u-viewer__nav`
+- `u-viewer__nav--prev`
+- `u-viewer__nav--next`
+- `u-viewer__caption`
+
+## Integration
+
+```json
+{
+  "styles": [
+    "design.css",
+    "maplibre-gl.css",
+    "map.css",
+    "widgets.css"
+  ],
+  "scripts": [
+    "maplibre.js",
+    "map-list.js",
+    "context-menu.js"
+  ],
+  "modules": [
+    "vendor/maplibre/maplibre-gl.mjs"
+  ],
+  "workers": [
+    "vendor/maplibre/maplibre-gl-worker.mjs"
+  ],
+  "global": "UniformMapList.connect",
+  "options": {
+    "maplibre": "import * as maplibre from the packaged vendor/maplibre/maplibre-gl.mjs module",
+    "records": "Array<{id:string,title:string,label:string,location:[latitude,longitude]|null}>",
+    "provider": "Optional {style: URL|StyleSpecification} or {lightStyle,darkStyle}; optional transformRequest for browser-safe request configuration. Default: OpenFreeMap.",
+    "renderer": "Optional adapter implementing mount(root, options); default UniformMapLibre. Use UniformMap explicitly for the separately loaded Leaflet adapter.",
+    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping; false shows individual markers."
+  },
+  "initialization": "maplibre.setWorkerUrl(new URL(\"./vendor/maplibre/maplibre-gl-worker.mjs\", import.meta.url).href); const connection = UniformMapList.connect(root, {maplibre, records});",
+  "lifecycle": "connection.reload(); connection.destroy();",
+  "csp": "script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self' https://tiles.openfreemap.org; img-src 'self' blob: https://tiles.openfreemap.org",
+  "notes": [
+    "Serve over HTTP(S). Network map requests are enabled by the default provider.",
+    "Leaflet alternative: load vendor/leaflet.js, leaflet.css and map.js, then pass renderer: UniformMap, leaflet: L and an abortable GeoJSON source function.",
+    "Use unique HTML ids when composing multiple roots.",
+    "Provider styles are trusted application configuration. Custom providers may require public API keys, attribution and additional CSP origins.",
+    "Map libraries remain optional assets, separate from core design.css.",
+    "Call UniformContextMenu.mount(root) for optional card actions. Gallery controls preserve selection and filters; settings change columns and card density."
+  ]
+}
+```
+
+## Markup
+
+```html
+<div class="u-page-header">
+  <div>
+    <span class="u-tag">Pattern · property explorer</span>
+    <h1 class="u-page-title">Map and list<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Explore properties with linked map, results and details.</p>
+  </div>
+</div>
+<section data-u-map-list aria-label="Sample property explorer">
+  <div class="u-toolbar u-map__toolbar">
+    <div class="u-field">
+      <label for="property-kind">Property type</label
+      ><span class="u-select"
+        ><select id="property-kind" data-u-map-filter>
+          <option value="all">All properties</option>
+          <option>House</option>
+          <option>Apartment</option>
+          <option>Land</option>
+        </select></span
+      >
+    </div>
+    <button type="button" class="u-button u-button--quiet" data-u-map-clear>Clear filter</button>
+    <div class="u-map__views" role="group" aria-label="View">
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="both" aria-pressed="true">
+        Map and list
+      </button>
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="list" aria-pressed="false">
+        List only
+      </button>
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="map" aria-pressed="false">
+        Map only
+      </button>
+      <button type="button" class="u-button u-button--quiet" data-u-map-view="gallery" aria-pressed="false">
+        Gallery
+      </button>
+    </div>
+    <p class="u-hint" data-u-map-count role="status">5 properties · 4 on map</p>
+  </div>
+  <p class="u-sr" data-u-map-announcement role="status"></p>
+  <details data-u-map-gallery-controls hidden>
+    <summary>Gallery settings</summary>
+    <div class="u-toolbar">
+      <div class="u-field">
+        <label for="gallery-columns">Columns</label
+        ><span class="u-select"
+          ><select id="gallery-columns" data-u-map-columns>
+            <option value="auto">Automatic</option>
+            <option value="2">Two</option>
+            <option value="3">Three</option>
+          </select></span
+        >
+      </div>
+      <div class="u-field">
+        <label for="gallery-density">Card style</label
+        ><span class="u-select"
+          ><select id="gallery-density" data-u-map-card-size>
+            <option value="roomy">Photo cards</option>
+            <option value="compact">Compact cards</option>
+          </select></span
+        >
+      </div>
+    </div>
+  </details>
+  <div class="u-map__layout" data-u-view="both">
+    <div class="u-map__results" aria-label="Property results" data-u-columns="auto" data-u-card-size="roomy">
+      <article
+        class="u-map-card"
+        data-u-record="courtyard"
+        data-area="1,840 sq ft"
+        data-description="Private courtyard, a flexible main-floor workspace and a detached two-car garage."
+        data-review="Confirm roof age, garage condition and recent maintenance."
+        data-lat="41.94"
+        data-lng="-87.67"
+        data-kind="House"
+      >
+        <figure class="u-carousel">
+          <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+          <figcaption>Exterior · AI-generated sample</figcaption>
+        </figure>
+        <span class="u-eyebrow">House</span>
+        <h2 class="u-section-heading">Courtyard house</h2>
+        <p>3 beds · 2 baths</p>
+        <strong>$425,000</strong>
+        <p class="u-hint">Sample location</p>
+        <button
+          type="button"
+          class="u-map-card__select"
+          data-u-select="courtyard"
+          data-u-context-menu="property-context"
+          aria-pressed="false"
+        >
+          <span class="u-sr">Select Courtyard house</span>
+        </button>
+        <button
+          type="button"
+          class="u-context-trigger"
+          data-u-context-menu="property-context"
+          data-u-context-open
+          aria-label="Actions for Courtyard house"
+        >
+          <span aria-hidden="true">⋯</span>
+        </button>
+      </article>
+      <article
+        class="u-map-card"
+        data-u-record="terrace"
+        data-area="1,260 sq ft"
+        data-description="A corner apartment with an open living area, a covered terrace and dedicated parking."
+        data-review="Review association documents, monthly dues and rental restrictions."
+        data-lat="41.9"
+        data-lng="-87.64"
+        data-kind="Apartment"
+      >
+        <figure class="u-carousel">
+          <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
+          <figcaption>Exterior · AI-generated sample</figcaption>
+        </figure>
+        <span class="u-eyebrow">Apartment</span>
+        <h2 class="u-section-heading">Terrace apartment</h2>
+        <p>2 beds · 2 baths</p>
+        <strong>$310,000</strong>
+        <p class="u-hint">Sample location</p>
+        <button
+          type="button"
+          class="u-map-card__select"
+          data-u-select="terrace"
+          data-u-context-menu="property-context"
+          aria-pressed="false"
+        >
+          <span class="u-sr">Select Terrace apartment</span>
+        </button>
+        <button
+          type="button"
+          class="u-context-trigger"
+          data-u-context-menu="property-context"
+          data-u-context-open
+          aria-label="Actions for Terrace apartment"
+        >
+          <span aria-hidden="true">⋯</span>
+        </button>
+      </article>
+      <article
+        class="u-map-card"
+        data-u-record="garden"
+        data-area="2,420 sq ft"
+        data-description="Four bedrooms, a generous backyard and a separate lower-level living area."
+        data-review="Confirm lower-level permits, drainage and mechanical service history."
+        data-lat="41.86"
+        data-lng="-87.68"
+        data-kind="House"
+      >
+        <figure class="u-carousel">
+          <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+          <figcaption>Exterior · AI-generated sample</figcaption>
+        </figure>
+        <span class="u-eyebrow">House</span>
+        <h2 class="u-section-heading">Garden house</h2>
+        <p>4 beds · 3 baths</p>
+        <strong>$560,000</strong>
+        <p class="u-hint">Sample location</p>
+        <button
+          type="button"
+          class="u-map-card__select"
+          data-u-select="garden"
+          data-u-context-menu="property-context"
+          aria-pressed="false"
+        >
+          <span class="u-sr">Select Garden house</span>
+        </button>
+        <button
+          type="button"
+          class="u-context-trigger"
+          data-u-context-menu="property-context"
+          data-u-context-open
+          aria-label="Actions for Garden house"
+        >
+          <span aria-hidden="true">⋯</span>
+        </button>
+      </article>
+      <article
+        class="u-map-card"
+        data-u-record="courtyard-flat"
+        data-area="980 sq ft"
+        data-description="A compact two-bedroom layout near the courtyard house, with shared outdoor space."
+        data-review="Review reserves, shared-space rules and recent building improvements."
+        data-lat="41.9412"
+        data-lng="-87.6685"
+        data-kind="Apartment"
+      >
+        <figure class="u-carousel">
+          <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
+          <figcaption>Exterior · AI-generated sample</figcaption>
+        </figure>
+        <span class="u-eyebrow">Apartment</span>
+        <h2 class="u-section-heading">Courtyard flat</h2>
+        <p>2 beds · 1 bath</p>
+        <strong>$285,000</strong>
+        <p class="u-hint">Nearby sample location · About 180 m from Courtyard house</p>
+        <button
+          type="button"
+          class="u-map-card__select"
+          data-u-select="courtyard-flat"
+          data-u-context-menu="property-context"
+          aria-pressed="false"
+        >
+          <span class="u-sr">Select Courtyard flat</span>
+        </button>
+        <button
+          type="button"
+          class="u-context-trigger"
+          data-u-context-menu="property-context"
+          data-u-context-open
+          aria-label="Actions for Courtyard flat"
+        >
+          <span aria-hidden="true">⋯</span>
+        </button>
+      </article>
+      <article
+        class="u-map-card"
+        data-u-record="studio"
+        data-area="540 sq ft"
+        data-description="An efficient studio with an independent kitchen and built-in storage."
+        data-review="Request the location before planning a visit; review building documents."
+        data-kind="Apartment"
+      >
+        <figure class="u-carousel">
+          <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
+          <figcaption>Exterior · AI-generated sample</figcaption>
+        </figure>
+        <span class="u-eyebrow">Apartment</span>
+        <h2 class="u-section-heading">Corner studio</h2>
+        <p>Studio · 1 bath</p>
+        <strong>$195,000</strong>
+        <p class="u-hint" id="studio-location"><span class="u-tag u-tag--warn">Location unknown</span></p>
+        <button
+          type="button"
+          class="u-map-card__select"
+          data-u-select="studio"
+          aria-pressed="false"
+          aria-describedby="studio-location"
+        >
+          <span class="u-sr">Select Corner studio</span>
+        </button>
+        <button
+          type="button"
+          class="u-context-trigger"
+          data-u-context-menu="property-context"
+          data-u-context-open
+          aria-label="Actions for Corner studio"
+        >
+          <span aria-hidden="true">⋯</span>
+        </button>
+      </article>
+      <div class="u-empty" data-u-map-empty hidden>
+        <h2 class="u-section-heading">No matching properties</h2>
+        <p>Choose another property type or clear the filter.</p>
+      </div>
+    </div>
+    <div class="u-map__surface" aria-busy="false">
+      <div class="u-map-state" data-u-map-notice hidden>
+        <div class="u-map-state__art" aria-hidden="true">
+          <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
+            <path
+              class="u-map-state__block"
+              d="M40 35h130v115H40zM200 35h150v115H200zM40 180h130v130H40zM200 180h150v130H200zM380 35h90v275h-90zM40 340h310v140H40z"
+            />
+            <path class="u-map-state__river" d="M570-20Q450 150 560 280T570 550" />
+            <g class="u-map-state__markers">
+              <rect x="120" y="120" width="90" height="34" rx="17" />
+              <rect x="320" y="220" width="90" height="34" rx="17" />
+              <rect x="200" y="360" width="90" height="34" rx="17" />
+            </g>
+          </svg>
+        </div>
+        <div class="u-map-state__card">
+          <span class="u-map-state__icon" aria-hidden="true"
+            ><svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15" /></svg
+          ></span>
+          <div class="u-map-state__message">
+            <span class="u-eyebrow" data-u-map-notice-label>Map view</span>
+            <h3 class="u-section-heading" data-u-map-notice-title></h3>
+            <p data-u-map-notice-copy></p>
+          </div>
+          <div class="u-map-state__actions">
+            <button type="button" class="u-button" data-u-map-retry hidden>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.75"
+              >
+                <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
+              >Retry map</button
+            ><button type="button" class="u-button u-button--quiet" data-u-map-show-list>
+              View results <span class="u-map__arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+          <span class="u-map-state__track" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div
+        class="u-map-state"
+        data-u-map-location-status
+        role="region"
+        aria-labelledby="unknown-location-title"
+        hidden
+      >
+        <div class="u-map-state__card">
+          <span class="u-map-state__icon" aria-hidden="true"
+            ><svg
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+            >
+              <path d="M9 3a7 7 0 0 1 10 6c0 5-7 12-7 12l-4-5M5 6a7 7 0 0 0 0 7 M3 3l18 18" /></svg
+          ></span>
+          <div class="u-map-state__message">
+            <span class="u-eyebrow" data-u-map-location-name></span>
+            <h3 class="u-section-heading" id="unknown-location-title">Location unknown</h3>
+            <p>This property has no address or coordinates yet. There is no map pin to show.</p>
+          </div>
+          <div class="u-map-state__actions">
+            <a class="u-button" href="#map-selection">View property details</a>
+          </div>
+        </div>
+      </div>
+      <div
+        class="u-map__canvas u-geo-map"
+        tabindex="0"
+        role="region"
+        aria-label="Property map. Use arrow keys to pan, plus and minus to zoom."
+      ></div>
+    </div>
+  </div>
+  <section
+    class="u-map__selection"
+    id="map-selection"
+    tabindex="-1"
+    aria-label="Selected property details"
+    data-u-scroll-lock
+  >
+    <div class="u-map__sheet">
+      <button
+        type="button"
+        class="u-button u-button--quiet u-button--icon u-map__dismiss"
+        data-u-map-dismiss
+        aria-label="Clear selection"
+        title="Clear selection"
+        hidden
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.75"
+          aria-hidden="true"
+        >
+          <path d="M6 6L18 18M18 6L6 18" />
+        </svg>
+      </button>
+      <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
+      <p class="u-hint" data-u-selection-empty>
+        Select a property to explore its photos, features and review notes.
+      </p>
+      <div data-u-selection-facts hidden>
+        <div class="u-gallery" aria-label="Sample property photo placeholders">
+          <div
+            class="u-gallery__photos"
+            tabindex="0"
+            role="group"
+            aria-label="Property photos. Swipe or use arrow keys to browse three images."
+          >
+            <figure>
+              <img data-u-selection-photo src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
+              <figcaption>Exterior · 1 of 3</figcaption>
+            </figure>
+            <figure>
+              <img src="/design/gallery/img/modern_interior.jpg" alt="" loading="lazy" />
+              <figcaption>Living space · 2 of 3</figcaption>
+            </figure>
+            <figure>
+              <img src="/design/gallery/img/outdoor_space.jpg" alt="" loading="lazy" />
+              <figcaption>Outdoor space · 3 of 3</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="u-property">
+          <div>
+            <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+            <span class="u-tag" data-u-selection-kind></span>
+            <p class="u-property__price" data-u-selection-price></p>
+            <dl class="u-property__facts">
+              <div>
+                <dt>Layout</dt>
+                <dd data-u-selection-layout></dd>
+              </div>
+              <div>
+                <dt>Interior</dt>
+                <dd data-u-selection-area></dd>
+              </div>
+              <div>
+                <dt>Location</dt>
+                <dd data-u-selection-location></dd>
+              </div>
+            </dl>
+          </div>
+          <div class="u-property__overview">
+            <h3 class="u-section-heading">Property snapshot</h3>
+            <p data-u-selection-description></p>
+            <div class="u-callout" data-u-selection-location-notice hidden>
+              <strong>Address not provided</strong>
+              <p class="u-hint">
+                Request a confirmed location before planning a visit. Photos and property details are still
+                available.
+              </p>
+            </div>
+            <h3 class="u-section-heading">Before a tour</h3>
+            <p class="u-hint" data-u-selection-review></p>
+            <div class="u-actions">
+              <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
+                Save property
+              </button>
+              <span class="u-hint">Sample shortlist · this page only.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div
+    id="property-context"
+    class="u-context-menu"
+    popover="manual"
+    role="menu"
+    aria-label="Property actions"
+  >
+    <button type="button" role="menuitem" tabindex="-1" data-u-context-action="view">View details</button>
+    <button type="button" role="menuitem" tabindex="-1" data-u-context-action="save">Save property</button>
+    <button type="button" role="menuitem" tabindex="-1" data-u-context-action="share">Share property</button>
+  </div>
+  <p class="u-hint">Fictional listings with illustrative state-of-the-art AI-generated placeholder images.</p>
+  <details class="u-panel u-map__guide">
+    <summary id="map-contract-title">Pattern reference</summary>
+    <div class="u-columns">
+      <section aria-labelledby="map-behavior-title">
+        <h2 class="u-section-heading" id="map-behavior-title">Interaction behavior</h2>
+        <dl class="u-facts">
+          <dt>Preview</dt>
+          <dd>Hover or focus to highlight the matching card or marker.</dd>
+          <dt>Select</dt>
+          <dd>Activate a card or marker to open its details. Selection carries between views.</dd>
+          <dt>Dismiss</dt>
+          <dd>Clear selection or press Escape to return focus to the initiating control.</dd>
+          <dt>Filter</dt>
+          <dd>Update the list and map together. Clear selection only if its result is excluded.</dd>
+          <dt>Unknown location</dt>
+          <dd>
+            Keep the listing and its details available. Show an explicit location state instead of a map pin.
+          </dd>
+        </dl>
+      </section>
+      <section class="u-map__review" aria-labelledby="map-review-title">
+        <h2 class="u-section-heading" id="map-review-title">State previews</h2>
+        <div class="u-field">
+          <label for="map-state">Simulated renderer state</label>
+          <span class="u-select"
+            ><select id="map-state" data-u-map-state>
+              <option value="ready">Ready</option>
+              <option value="loading">Loading</option>
+              <option value="error">Unavailable</option>
+            </select></span
+          >
+        </div>
+        <p class="u-hint">Inspect loading and failure states while keeping filters and selection.</p>
+        <h3 class="u-section-heading">Integration notes</h3>
+        <p class="u-hint">
+          OpenFreeMap is the default provider. Keep its attribution visible when using a live map.
+        </p>
+        <ul class="u-hint">
+          <li>Retry reconnects to the configured provider.</li>
+          <li>Viewport searches require an explicit action.</li>
+          <li>Clusters expose counts and keyboard access.</li>
+        </ul>
+      </section>
+    </div>
+  </details>
+</section>
+
+<dialog id="gallery-modal" class="u-viewer" aria-label="Property photo gallery">
+  <div class="u-viewer__content">
+    <button type="button" class="u-viewer__close" aria-label="Close gallery">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <img id="gallery-image" src="" alt="" />
+    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next image">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+    <div id="gallery-caption" class="u-viewer__caption"></div>
+  </div>
+</dialog>
+```

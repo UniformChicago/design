@@ -243,6 +243,7 @@ writeFileSync(
     ),
 );
 cpSync(join(ROOT, "agent"), join(OUT, "agent"), { recursive: true });
+for (const f of ["llms.txt", "llms-full.txt"]) cpSync(join(ROOT, "dist", f), join(OUT, f)); // llmstxt.org lives at the site root
 cpSync(join(ROOT, "workflows"), join(OUT, "workflows"), { recursive: true });
 cpSync(join(ROOT, "gallery"), join(OUT, "gallery"), { recursive: true });
 cpSync(join(ROOT, "gallery"), join(OUT, "playground"), { recursive: true });

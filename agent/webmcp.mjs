@@ -1,7 +1,7 @@
 import { registerDesignTools } from "./api.mjs";
 const status = document.querySelector("#tool-status");
 try {
-  // Draft APIs have appeared on document and navigator. Feature-detect both.
+  // The current draft puts modelContext on document; early previews put it on navigator. Detect both.
   const result = await registerDesignTools(
     document.modelContext ?? navigator.modelContext,
     globalThis.UniformDesignCatalog,

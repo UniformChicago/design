@@ -21,6 +21,8 @@ Do these in order; each step says what you will notice if you skip it.
 
 ### What changed
 
+- **Agent tools:** a WebMCP tool's `execute(input, { signal })` now returns the result object itself, as the current WebMCP draft expects, instead of `{ content: [{ type: "text", text }] }`. Code that called `registerDesignTools` or `dist/agent-api.mjs` tools directly and read `content[0].text` should use the returned object. Tool definitions with their JSON Schemas are in `dist/agent-tools.json`.
+- **Agent surfaces:** generated from the catalog: a shadcn theme bridge (`dist/shadcn/registry.json` with one `registry:theme` item per brand, `variables.css` and a Tailwind v4 `theme.css`), `llms.txt` and `llms-full.txt` at the docs site root with one file per entry under `dist/llms/`, and a Custom Elements Manifest (`dist/custom-elements.json`). See `docs/agents.md`.
 - **Package:** `@uniform/design` is now `@uniformchicago/design`. Publishing to npm with provenance is decided in [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available; releases are GitHub Releases with the tarball, `SHA256SUMS` and a signed attestation.
 - **Modules:** `core.css`, `app.css`, `site.css`, `widgets.css` and `map.css`; `design.css` is core + app + site. `context-menu.css` is part of `widgets.css`. Load MapLibre and Leaflet styles through `maplibre-gl.css` and `leaflet.css`. Per-module size budgets.
 - **Cascade:** all kit rules sit in one layer, `@layer u`, so your unlayered CSS and Tailwind utilities override them without `!important`. With Tailwind v4, declare `@layer theme, base, u, components, utilities;` first.

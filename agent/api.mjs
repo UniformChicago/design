@@ -1,5 +1,62 @@
 import { lintDesign } from "./lint.mjs";
 // Pure, read-only API shared by local CLI and browser WebMCP adapter.
+// designTools is the single definition of every tool's name, title, description and JSON Schema input;
+// the WebMCP adapter, the generated dist/agent-tools.json and the tests all read it.
+const idSchema = { type: "object", properties: { id: { type: "string", minLength: 1 } }, required: ["id"] };
+const noInput = { type: "object", properties: {} };
+export const designTools = Object.freeze(
+  [
+    {
+      name: "list_design",
+      title: "List design entries",
+      description:
+        "List component and pattern ids, titles and maturity, optionally filtered by a text query.",
+      inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 500 } } },
+    },
+    {
+      name: "get_component",
+      title: "Get a component contract",
+      description: "Return one component contract: states, requirements, limitations and exact markup.",
+      inputSchema: idSchema,
+    },
+    {
+      name: "get_pattern",
+      title: "Get a pattern contract",
+      description: "Return one pattern contract with its components, states and exact markup.",
+      inputSchema: idSchema,
+    },
+    {
+      name: "get_recipe",
+      title: "Get a pattern recipe",
+      description: "Return a pattern with its components, integration dependencies, rules and verification.",
+      inputSchema: idSchema,
+    },
+    {
+      name: "validate_markup",
+      title: "Validate markup",
+      description: "Run bounded static checks on an HTML string against the catalog.",
+      inputSchema: {
+        type: "object",
+        properties: { source: { type: "string", maxLength: 200000 } },
+        required: ["source"],
+      },
+    },
+    {
+      name: "get_tokens",
+      title: "Get design tokens",
+      description: "Return the design tokens: colors for every theme, type, space, radius and motion.",
+      inputSchema: noInput,
+    },
+    {
+      name: "get_usage_rules",
+      title: "Get usage rules",
+      description: "Return the usage rules and the verification statement.",
+      inputSchema: noInput,
+    },
+  ].map((tool) =>
+    Object.freeze({ ...tool, inputSchema: { ...tool.inputSchema, additionalProperties: false } }),
+  ),
+);
 export function createDesignApi(catalog) {
   const copy = (value) => JSON.parse(JSON.stringify(value));
   function get(kind, id) {
@@ -56,37 +113,38 @@ export async function registerDesignTools(context, catalog) {
   const api = createDesignApi(catalog),
     registered = [];
   const controller = new AbortController();
+  const dispose = () => {
+    controller.abort();
+    // Early previews unregistered by name instead of by signal.
+    if (typeof context.unregisterTool === "function")
+      for (const name of registered) {
+        try {
+          context.unregisterTool(name);
+        } catch {
+          // Already unregistered.
+        }
+      }
+  };
   try {
-    for (const name of Object.keys(api)) {
-      const hasId = name === "get_component" || name === "get_pattern" || name === "get_recipe";
+    for (const { name, title, description, inputSchema } of designTools) {
+      // The current draft: execute(input, { signal }) returns the result itself, and the registration
+      // signal unregisters the tool.
       await context.registerTool(
         {
           name,
-          description: `Read-only Uniform Design ${name.replaceAll("_", " ")}. Version ${catalog.version}. Returns static documentation only.`,
-          inputSchema: {
-            type: "object",
-            properties: hasId
-              ? { id: { type: "string" } }
-              : name === "validate_markup"
-                ? { source: { type: "string", maxLength: 200000 } }
-                : name === "list_design"
-                  ? { query: { type: "string", maxLength: 500 } }
-                  : {},
-            required: hasId ? ["id"] : name === "validate_markup" ? ["source"] : [],
-            additionalProperties: false,
-          },
+          title,
+          description: `${description} Read-only; version ${catalog.version}.`,
+          inputSchema,
           annotations: { readOnlyHint: true },
-          execute: async (args = {}) => ({
-            content: [{ type: "text", text: JSON.stringify(api[name](args)) }],
-          }),
+          execute: async (args = {}) => api[name](args),
         },
         { signal: controller.signal },
       );
       registered.push(name);
     }
   } catch (error) {
-    controller.abort();
+    dispose();
     throw error;
   }
-  return { supported: true, registered, dispose: () => controller.abort() };
+  return { supported: true, registered, dispose };
 }

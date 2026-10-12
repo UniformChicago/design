@@ -17,6 +17,7 @@ import { emitDtcg } from "./dtcg.mjs";
 import { fallbackFaces } from "./type.mjs";
 import { renderPatterns } from "./patterns.mjs";
 import { workflowStarters, livePreview } from "./starters.mjs";
+import { agentSurfaces } from "./agent-surfaces.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -283,6 +284,17 @@ for (const route of renderPatterns(ROOT)) {
   } else writeFileSync(path, route.html);
   put(`patterns/${route.id}.html`, route.body);
 }
+
+// Agent surfaces (shadcn bridge, Custom Elements Manifest, llms.txt, tool schemas), from the catalog and tokens.
+for (const [path, data] of agentSurfaces({
+  catalog,
+  plain,
+  files: out,
+  header: HEADER,
+  order: ORDER,
+  defaultBrand: DEFAULT_BRAND,
+}))
+  put(path, data);
 
 // Manifest of every file with its SHA-256, for consumers that verify downloads
 const manifest = Object.fromEntries(
