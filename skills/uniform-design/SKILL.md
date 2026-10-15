@@ -42,24 +42,27 @@ Details, attributes and the verification statement: [references/rules.md](refere
 
 - [`activity`](references/components/activity.md): Display a sequence of labeled events.
 - [`button`](references/components/button.md): Trigger an action or navigate using a correctly typed element.
+- [`card`](references/components/card.md): Group one record on a surface, and show a property listing with its photo, price, facts and status.
 - [`charts`](references/components/charts.md): Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
 - [`context-menu`](references/components/context-menu.md): Offer contextual actions through a native popover.
 - [`dialog`](references/components/dialog.md): Review a consequential action in a native modal dialog.
 - [`empty`](references/components/empty.md): Explain why a collection has no content and how to proceed.
-- [`facts`](references/components/facts.md): Display stable details including financial and property information.
+- [`facts`](references/components/facts.md): Display stable details including financial and property information, with the four kinds of empty value kept apart.
 - [`feedback`](references/components/feedback.md): Explain an outcome or recovery action.
 - [`field`](references/components/field.md): Collect a labeled value with help and error feedback.
 - [`file`](references/components/file.md): Inspect a locally selected document before application upload.
 - [`icon`](references/components/icon.md): Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 - [`identity`](references/components/identity.md): Summarize a person or organization and their relationship.
+- [`matrix`](references/components/matrix.md): Compare two to four records across rows of attributes, with every row drawn on one shared scale and the best value named in words.
 - [`navigation`](references/components/navigation.md): Locate the current view and expose destinations.
 - [`panel`](references/components/panel.md): Group related content into a readable surface.
 - [`progress`](references/components/progress.md): Show task completion without relying on color.
 - [`property`](references/components/property.md): Present property information without assuming listing or map services.
 - [`select`](references/components/select.md): Choose one option using native keyboard and form behavior.
 - [`slider`](references/components/slider.md): Choose a value in a range with a native range input.
+- [`stats`](references/components/stats.md): Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
 - [`status`](references/components/status.md): Communicate state with text, not color alone.
-- [`table`](references/components/table.md): Display comparable records with column and row semantics.
+- [`table`](references/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [`viewer`](references/components/viewer.md): Full-screen photo viewer in a native modal dialog.
 
 ## Patterns

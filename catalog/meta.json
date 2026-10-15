@@ -39,6 +39,7 @@
       "UniformCalculator": "Connects calculator elements and exposes their computed breakdown.",
       "UniformCalculatorStrings": "Default English strings of the calculator, merged into UniformStrings.",
       "UniformCharts": "Draws honest SVG charts from data.",
+      "UniformMatrix": "Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM.",
       "UniformMapList": "Connects a map list: result cards, selection, filters and the details panel.",
       "UniformMap": "The map renderer adapter for Leaflet.",
       "UniformMapLibre": "The map renderer adapter for MapLibre GL.",
@@ -48,19 +49,40 @@
     },
     "attributes": {
       "data-u-state": {
-        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, and peek or expanded on the phone selection sheet."
+        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, and peek or expanded on the phone selection sheet. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card."
       },
       "data-u-series": {
         "description": "Series number (1 to 3) that picks a chart or legend color."
       },
       "data-u-value": {
-        "description": "The number a chart mark draws, or the initial value of a calculator input."
+        "description": "The number a chart mark draws, or the initial value of a calculator input, or the value a table cell sorts by."
       },
       "data-u-states": {
         "description": "The raw number a chart value text states."
       },
       "data-u-label": {
-        "description": "Accessible name of a chart mark."
+        "description": "Accessible name of a chart mark, or the column header text a stacked table cell shows as its label."
+      },
+      "data-u-min": {
+        "description": "On a chart text: the chart width in rem (12 to 48, or 99 for never) below which it is not drawn, because it would touch a more important text."
+      },
+      "data-u-max": {
+        "description": "On a comparison matrix bar: the largest value of its row, the scale the bar is drawn on."
+      },
+      "data-u-best": {
+        "description": "On a comparison matrix cell: the best value of its row, which also carries the word Best."
+      },
+      "data-u-better": {
+        "description": "On a comparison matrix row header: whether higher or lower is better in that row."
+      },
+      "data-u-sortable": {
+        "description": "Marks a table whose data-u-sort headers the script turns into sort buttons."
+      },
+      "data-u-trend": {
+        "description": "On a stat's change: up, down or flat, which picks the arrow shape."
+      },
+      "data-u-tone": {
+        "description": "On a stat's change: positive or negative, which adds a success or danger color to its text."
       },
       "data-u-domain": {
         "description": "Chart value domain as \"min max\"."
@@ -153,7 +175,7 @@
         "description": "The collection's status filter."
       },
       "data-u-sort": {
-        "description": "The collection's sort control."
+        "description": "The collection's sort control, or on a sortable table's column header: the script turns its text into a sort button."
       },
       "data-u-clear": {
         "description": "The control that clears search and filter."

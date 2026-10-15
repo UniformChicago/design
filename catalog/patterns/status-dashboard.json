@@ -4,7 +4,7 @@
   "purpose": "Update task counts and progress together; do not treat personal reminders as official deadlines.",
   "maturity": "preview",
   "source": "patterns/status-dashboard.html",
-  "components": ["progress", "status", "facts", "panel"],
+  "components": ["progress", "stats", "status", "facts", "panel"],
   "states": ["in-progress", "complete", "documents-empty", "deadlines-unknown"],
   "requirements": [
     "Update task counts and progress together; do not treat personal reminders as official deadlines.",
@@ -17,7 +17,5 @@
   ],
   "verification": ["npm run test:a11y"],
   "introduced": "1.0.0",
-  "module": "app",
-  "css": ["stats.css"],
-  "blocks": ["u-stat", "u-stats"]
+  "module": "app"
 }

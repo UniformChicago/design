@@ -13,6 +13,7 @@ import { join } from "node:path";
 import { contrast, composite, quantize, apca } from "../build/color.mjs";
 import { resolveTokens } from "../build/dtcg.mjs";
 import { contrastPairs } from "../build/theme.mjs";
+import { cvdDistance } from "../build/theme-engine.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const VERBOSE = process.argv.includes("--verbose");
@@ -33,6 +34,7 @@ let pairs = 0;
 const failures = [];
 const advisory = [];
 const combos = [];
+let statusCvd = { min: Infinity, at: "" };
 for (const brand of registry.axes.brand.values)
   for (const mode of registry.axes.mode.values)
     for (const level of registry.axes.contrast.values) combos.push({ brand, mode, contrast: level });
@@ -62,6 +64,18 @@ for (const inputs of combos) {
       else if (VERBOSE) console.log(`  ✓ ${line}`);
     }
   }
+  // Chart colors against the status roles, under normal vision and each simulated deficiency (system.dataviz).
+  const floor = system.dataviz.minStatusCvdDifference;
+  for (let i = 1; i <= system.dataviz.count; i++)
+    for (const status of ["success", "warning", "danger", "info"]) {
+      pairs++;
+      const distance = cvdDistance(get(`color.chart-${i}`).rgb, get(`color.${status}`).rgb);
+      if (distance < statusCvd.min) statusCvd = { min: distance, at: `${label} chart-${i} vs ${status}` };
+      if (distance < floor)
+        failures.push(
+          `${label}: chart-${i} vs ${status} differ by ${distance.toFixed(4)} under the simulated deficiencies (floor ${floor})`,
+        );
+    }
   // Glass: every allowed text role over every gray backdrop, tint at the published opacity, sheen on top.
   const tint = get("glass.tint");
   const sheen = tokens.get("glass.tint-sheen").value;
@@ -91,6 +105,9 @@ if (failures.length) {
   console.error(`${failures.length} pair(s) below the contrast policy:\n  ✗ ${failures.join("\n  ✗ ")}`);
   process.exit(1);
 }
+console.log(
+  `Chart vs status (color-vision simulated): smallest OKLab distance ${statusCvd.min.toFixed(4)} (${statusCvd.at}), floor ${system.dataviz.minStatusCvdDifference}.`,
+);
 console.log(
   `Contrast matrix: ${pairs} rendered pairs across ${combos.length} brand × mode × contrast combinations meet the policy.`,
 );

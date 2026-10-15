@@ -219,16 +219,21 @@ function themeReport(sources, model, name, material) {
   const mine = (row) => row.brand === name;
   const drop = ({ brand, ...row }) => row;
   const apca = model.report.apca.filter(mine).map((r) => ({ ...drop(r), Lc: round(r.Lc, 1) }));
-  const { minDifference, minDifferenceWithOther, minStatusDifference } = system.dataviz;
+  const { minDifference, minDifferenceWithOther, minStatusDifference, minStatusCvdDifference } =
+    system.dataviz;
   const dataviz = model.report.dataviz.combos.filter(mine).map((r) => ({
     ...drop(r),
     minDifference: round(r.minDifference),
     minDifferenceWithOther: round(r.minDifferenceWithOther),
     minStatusDifference: round(r.minStatusDifference),
+    minStatusCvdDifference: round(r.minStatusCvdDifference),
     pass:
       r.minDifference >= minDifference &&
       r.minDifferenceWithOther >= minDifferenceWithOther &&
       r.minStatusDifference >= minStatusDifference,
+    // Reported next to pass, not part of it: the status roles are the kit's, so an adopter's brand cannot
+    // change this distance. The shipped palette is held to the floor by scripts/contrast.mjs.
+    statusCvdAtFloor: r.minStatusCvdDifference >= minStatusCvdDifference,
   }));
   const moved = model.report.solver
     .filter((r) => mine(r) && r.adjusted)
@@ -251,7 +256,7 @@ function themeReport(sources, model, name, material) {
       pass: dataviz.every((d) => d.pass),
       simulated: ["normal vision", ...Object.keys(CVD)],
       hues: model.report.dataviz.hues,
-      needs: { minDifference, minDifferenceWithOther, minStatusDifference },
+      needs: { minDifference, minDifferenceWithOther, minStatusDifference, minStatusCvdDifference },
       combos: dataviz,
     },
     glass: { material, opacities: glass },

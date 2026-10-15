@@ -1,15 +1,29 @@
-/* Definition list of facts */
+/* Definition list of facts: label and value pairs. Two columns when the list has room, one when it does not;
+   the list's own width decides, not the viewport (a container query styles the pairs, so the pairs are what
+   change). An empty value is marked data-u-state="unknown", "not-applicable", "withheld" or "zero" and says
+   which in words (UniformFormat.put writes the words). */
 .u-facts {
+  container-type: inline-size;
   display: grid;
-  grid-template-columns: max-content minmax(0, 1fr);
-  gap: var(--u-space-4) var(--u-space-5);
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: 0 var(--u-space-5);
   margin: 0;
+}
+
+/* The space between pairs is padding on each pair's cells, so it can change when the pairs stack. */
+.u-facts > :is(dt, dd) {
+  padding-block-end: var(--u-density-gap);
+}
+
+.u-facts > :nth-last-child(-n + 2) {
+  padding-block-end: 0;
 }
 
 .u-facts dt {
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-label);
   padding-top: 3px;
+  overflow-wrap: anywhere;
 }
 
 .u-facts dd {
@@ -18,29 +32,64 @@
   overflow-wrap: anywhere;
 }
 
+/* A qualifier that belongs to the value: "Estimated", a unit, the date it was true. */
+.u-facts__note {
+  display: block;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+}
+
+.u-facts dd[data-u-state="unknown"],
+.u-facts dd[data-u-state="not-applicable"],
+.u-facts dd[data-u-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* Two lists in a row keep a gap between them. */
+.u-facts + .u-facts {
+  margin-block-start: var(--u-space-5);
+}
+
 .u-facts--stacked {
   grid-template-columns: 1fr;
-  gap: 2px;
 }
 
-.u-facts--stacked dt {
+.u-facts--stacked > dt {
   padding-top: 0;
+  padding-block-end: 2px;
 }
 
-.u-facts--stacked dd {
-  margin-bottom: var(--u-space-3);
+.u-facts--stacked > dd {
+  padding-block-end: var(--u-space-3);
 }
 
-.u-facts--stacked dd:last-child {
-  margin-bottom: 0;
+.u-facts--stacked > :last-child {
+  padding-block-end: 0;
 }
 
-@media (max-width: 43.75em) {
-  .u-facts {
-    grid-template-columns: 1fr;
-    gap: 2px;
+@container (max-width: 28rem) {
+  .u-facts > :is(dt, dd) {
+    grid-column: 1 / -1;
   }
-  .u-facts dd {
-    margin-bottom: 14px;
+
+  .u-facts > dt {
+    padding-top: 0;
+    padding-block-end: 2px;
+  }
+
+  .u-facts > dd {
+    padding-block-end: 14px;
+  }
+
+  .u-facts > :last-child {
+    padding-block-end: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-facts dt,
+  .u-facts dd[data-u-state],
+  .u-facts__note {
+    color: CanvasText;
   }
 }

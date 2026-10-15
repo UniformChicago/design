@@ -10,6 +10,8 @@
   aspect-ratio: 320 / 180;
   margin-block: var(--u-space-4) var(--u-space-2);
   overflow: visible;
+  /* The chart's own width decides which texts fit (see data-u-min below). */
+  container-type: inline-size;
 }
 
 /* The marks scale with the chart; the text sits outside that scaling so it keeps the type tokens' real size. */
@@ -81,4 +83,86 @@
   .u-bar-chart__value {
     fill: CanvasText;
   }
+}
+
+/* Thinning. A value or category text that would touch a more important one carries data-u-min, the chart
+   width in rem below which they would meet (99: not at any width the chart can take); below it the text is
+   not drawn. The first text never has one, and the svg's aria-label states every value. */
+:is(.u-bar-chart, .u-sparkline) [data-u-min="99"] {
+  display: none;
+}
+
+@container (max-width: 11.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="12"] {
+    display: none;
+  }
+}
+
+@container (max-width: 15.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="16"] {
+    display: none;
+  }
+}
+
+@container (max-width: 19.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="20"] {
+    display: none;
+  }
+}
+
+@container (max-width: 23.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="24"] {
+    display: none;
+  }
+}
+
+@container (max-width: 27.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="28"] {
+    display: none;
+  }
+}
+
+@container (max-width: 31.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="32"] {
+    display: none;
+  }
+}
+
+@container (max-width: 35.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="36"] {
+    display: none;
+  }
+}
+
+@container (max-width: 39.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="40"] {
+    display: none;
+  }
+}
+
+@container (max-width: 43.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="44"] {
+    display: none;
+  }
+}
+
+@container (max-width: 47.99rem) {
+  :is(.u-bar-chart, .u-sparkline) [data-u-min="48"] {
+    display: none;
+  }
+}
+
+/* The same data as a table, opened from a native disclosure. */
+.u-chart__data {
+  margin-block-end: var(--u-space-2);
+  font-size: var(--u-font-size-small);
+}
+
+.u-chart__data > summary {
+  padding-block: max(0px, calc((var(--u-density-row) - 1lh) / 2));
+  cursor: pointer;
+}
+
+.u-chart__data > .u-table {
+  margin-block-start: var(--u-space-2);
 }

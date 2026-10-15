@@ -26,7 +26,7 @@ const bars = { type: "bar", labels: ["a", "b", "c"], series: [{ label: "S", valu
 
 test("the renderer stays within its gzip budget", () => {
   const bytes = gzipSync(readFileSync(new URL("../../interactions/charts.js", import.meta.url))).length;
-  assert.ok(bytes <= 2450, `${bytes} gzip bytes`);
+  assert.ok(bytes <= 4500, `${bytes} gzip bytes`);
 });
 
 test("bars start at zero and are drawn in proportion to their values", () => {
@@ -136,7 +136,7 @@ test("no decorative gradients, no style attributes, only geometry and kit attrib
       for (const key of Object.keys(node[1]))
         assert.match(
           key,
-          /^(?:data-u-[a-z]+|class|role|aria-label|viewBox|x|y|x1|x2|y1|y2|cx|cy|r|d|width|height)$/,
+          /^(?:data-u-[a-z]+|class|role|aria-label|viewBox|x|y|x1|x2|y1|y2|cx|cy|r|d|width|height|tabindex|scope|preserveAspectRatio|aria-hidden)$/,
         );
   }
 });

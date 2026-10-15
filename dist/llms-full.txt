@@ -47,6 +47,7 @@
 - `UniformCalculator`: Connects calculator elements and exposes their computed breakdown.
 - `UniformCalculatorStrings`: Default English strings of the calculator, merged into UniformStrings.
 - `UniformCharts`: Draws honest SVG charts from data.
+- `UniformMatrix`: Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM.
 - `UniformMapList`: Connects a map list: result cards, selection, filters and the details panel.
 - `UniformMap`: The map renderer adapter for Leaflet.
 - `UniformMapLibre`: The map renderer adapter for MapLibre GL.
@@ -213,6 +214,136 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ---
 
+## Card and listing card (card)
+
+> Group one record on a surface, and show a property listing with its photo, price, facts and status.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### States
+
+- default
+- selected
+- saved
+- unavailable
+- loading
+- image-failed
+- long-content
+- horizontal
+
+### Requirements
+
+- A card is an article with an optional u-card__media, then a u-card__body holding the u-card__title, u-card__meta, u-card__price, u-card__facts and u-card__actions that the record has.
+- A card that opens something puts one link, u-card__link, inside its title: its ::after covers the card, so the whole card is the target and the accessible name is the title. A button inside the card (u-card__action) sits above that cover and keeps its own press, focus ring and target size; do not nest a link or button inside the title link.
+- Listing card: u-card__media holds the photo (width and height attributes, alt text, loading="lazy") and an optional u-tag u-card__status; set the photo's ratio with --u-card-ratio (default 3 / 2) and the box keeps it before the image loads or when it fails. The price is a u-card__price: write the formatted price, or fill it with UniformFormat.put(element, value, { as: "currency" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not "value"). The facts row is a u-card__facts list: an svg icon (aria-hidden) and the number with its word written out (3 beds), so the row reads the same with the icons missing.
+- Icons are the icon family's sprite markup, <svg class="u-icon u-icon--16" aria-hidden="true"><use href="…/icons.svg#u-icon-NAME"/></svg>, sized by the row; the facts row lays out the same with the sprite missing, and the number and the word carry the meaning.
+- Selected is data-u-state="selected" on the card, with a u-card__selected element that reads Selected; saved is aria-pressed on a u-card__action button whose name stays Save (a pressed layer and a check mark show it; do not also change the label); unavailable is data-u-state="unavailable" with a status tag that says why; loading is aria-busy="true" on the card with Loading in the title.
+- u-card--horizontal puts the photo beside the text when the card is wide enough for two columns of 15rem.
+
+### Customization
+
+- Content
+- --u-card-ratio
+- u-card--horizontal
+- data-u-density on an ancestor (body padding)
+
+### Dependencies
+
+- design.css
+- format.js (only to format a price)
+
+### Limitations
+
+- The kit does not save, select or load anything: the state attributes are set by your code, and a saved or selected card needs your own persistence.
+- A card holds one primary link; a second destination belongs in a button or in the page the card opens.
+
+### Classes
+
+- `u-stack`
+- `u-grid`
+- `u-card`
+- `u-card__body`
+- `u-card__title`
+- `u-card__link`
+- `u-card__meta`
+- `u-card__actions`
+- `u-button`
+- `u-button--quiet`
+- `u-card__action`
+- `u-card__media`
+- `u-tag`
+- `u-card__status`
+- `u-card__price`
+- `u-card__facts`
+- `u-icon`
+- `u-icon--16`
+- `u-card__selected`
+
+### Markup
+
+```html
+<div class="u-stack">
+  <div class="u-grid">
+    <article class="u-card">
+      <div class="u-card__body">
+        <h3 class="u-card__title"><a class="u-card__link" href="#example-card">Example record</a></h3>
+        <p class="u-card__meta">Updated 12 Oct 2026 · 3 documents</p>
+        <div class="u-card__actions">
+          <button type="button" class="u-button u-button--quiet u-card__action">Share</button>
+        </div>
+      </div>
+    </article>
+  </div>
+  <div class="u-grid">
+    <article class="u-card" data-u-state="selected">
+      <div class="u-card__media">
+        <img
+          src="/design/gallery/img/house_exterior.jpg"
+          alt="Illustrative house exterior"
+          width="640"
+          height="427"
+          loading="lazy"
+        />
+        <span class="u-tag u-card__status">Pending</span>
+      </div>
+      <div class="u-card__body">
+        <p class="u-card__price">$425,000</p>
+        <h3 class="u-card__title"><a class="u-card__link" href="#example-listing">12 Example Street</a></h3>
+        <p class="u-card__meta">Example City · Fictional property</p>
+        <ul class="u-card__facts" aria-label="Facts">
+          <li>
+            <svg class="u-icon u-icon--16" aria-hidden="true" focusable="false">
+              <use href="/design/icons.svg#u-icon-bed"></use>
+            </svg>
+            <span>3 beds</span>
+          </li>
+          <li>
+            <svg class="u-icon u-icon--16" aria-hidden="true" focusable="false">
+              <use href="/design/icons.svg#u-icon-bath"></use>
+            </svg>
+            <span>2 baths</span>
+          </li>
+          <li>
+            <svg class="u-icon u-icon--16" aria-hidden="true" focusable="false">
+              <use href="/design/icons.svg#u-icon-area"></use>
+            </svg>
+            <span>1,800 sq ft</span>
+          </li>
+        </ul>
+        <div class="u-card__actions">
+          <span class="u-card__selected">Selected</span>
+          <button type="button" class="u-button u-button--quiet u-card__action" aria-pressed="true">
+            Save
+          </button>
+        </div>
+      </div>
+    </article>
+  </div>
+</div>
+```
+
+---
+
 ## Charts (charts)
 
 > Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
@@ -223,6 +354,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - default
 - empty
+- thinned-labels
+- data-table
+- forced-colors
+- long-labels
 
 ### Requirements
 
@@ -230,6 +365,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series (a fourth throws a RangeError rather than reusing a color); bars start at zero and take no negative values.
 - The chart declares its scale in data-u-domain and data-u-range, and every value text carries data-u-states, the number it states. The lint (lintDesign, rule chart-honesty) checks these and nothing else: every rect and circle carries a numeric data-u-value inside the domain; each bar is as tall as its value, starts at zero and ends where its value puts it (a stacked bar on the sum of the segments below it); each point is at the y its value gives; every line vertex lies inside the plot and each point sits on a vertex of its own line; each value text states the value of the mark under it (a stack's total) and its digits read as that number to within one unit of the last digit. It does not check axis labels, colors, legends or the text alternative.
 - Marks are scaled with the chart; text is drawn outside the scaled plot, so labels and values stay at the label type size at every width. Numbers are truncated to the digits shown, never rounded up, so a compact label reads 1.9K for 1,999.
+- Labels never overlap. Each value or category text that would touch a more important one at a narrow width carries data-u-min, the chart's own width in rem (12 to 48, or 99 for never) below which the stylesheet does not draw it; the most important text (the largest value, the ends) is always drawn, and the rest thin out evenly as the chart narrows. The thinning is decided from the data when the chart is drawn, so it is the same in static markup and with scripts off. The aria-label states every value, and so does the data table.
+- Add table: true to the spec for a data table in a native disclosure (details.u-chart__data) after the chart: the same numbers in a named, keyboard-reachable region, readable by table navigation. The summary is the control; it is focusable without scripts.
+- Forced colors: the three series keep apart without color (fill, outline and, for lines, dash pattern), and the legend carries the series name in text. Series colors are the chart roles, which the color engine keeps apart from each other and from the status roles under simulated color-vision deficiencies at the floors in tokens/system.json; a plot area never uses a status color.
 - The svg is role img with an aria-label that states every value. Give each chart a visible caption that names the unit and the period.
 - Label series with a legend; color is never the only cue. Series colors are tokens, never status colors; to change them set --u-series-1 to --u-series-3 on the chart and on its legend.
 - Format numbers with the spec format option (Intl.NumberFormat options); the locale comes from the nearest lang attribute. Override the built-in words with the strings option.
@@ -253,7 +391,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 ### Limitations
 
 - At most three series (more throws a RangeError) and about a dozen categories; stacked bars label the total, not each segment.
-- Hover details and zoom are not provided; every value is in the aria-label.
+- Hover details and zoom are not provided; every value is in the aria-label and, with table: true, in the data table.
+- Thinning hides text by the chart's width, not by what is beside it on the page; at 12rem or narrower a chart keeps only its most important labels.
+- The status-versus-chart color distance under simulated color-vision deficiencies has a no-regression floor, not a comfortable margin: a light-mode increased-contrast chart color sits very close to the info role for some deficiencies. Charts therefore never draw status colors and never rely on color alone.
+- Plots are drawn left to right in every writing direction, as time axes usually are; the surrounding text, the data table and the comparison matrix follow the page direction.
 
 ### Classes
 
@@ -263,6 +404,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - `u-bar-chart__bar`
 - `u-bar-chart__label`
 - `u-bar-chart__value`
+- `u-chart__data`
+- `u-table`
+- `u-sr`
+- `u-table__num`
 - `u-hint`
 - `u-bar-chart--stacked`
 - `u-legend`
@@ -352,10 +497,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
         ></rect>
       </svg>
       <text class="u-bar-chart__label" x="10.42%" y="86.67%">Jan</text>
-      <text class="u-bar-chart__label" x="26.25%" y="86.67%">Feb</text>
+      <text class="u-bar-chart__label" x="26.25%" y="86.67%" data-u-min="16">Feb</text>
       <text class="u-bar-chart__label" x="42.08%" y="86.67%">Mar</text>
-      <text class="u-bar-chart__label" x="57.92%" y="86.67%">Apr</text>
-      <text class="u-bar-chart__label" x="73.75%" y="86.67%">May</text>
+      <text class="u-bar-chart__label" x="57.92%" y="86.67%" data-u-min="16">Apr</text>
+      <text class="u-bar-chart__label" x="73.75%" y="86.67%" data-u-min="16">May</text>
       <text class="u-bar-chart__label" x="89.58%" y="86.67%">Jun</text>
       <text class="u-bar-chart__value" x="10.42%" y="52.59%" data-u-states="40">40</text>
       <text class="u-bar-chart__value" x="26.25%" y="22.78%" data-u-states="75">75</text>
@@ -364,6 +509,53 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
       <text class="u-bar-chart__value" x="73.75%" y="35.56%" data-u-states="60">60</text>
       <text class="u-bar-chart__value" x="89.58%" y="44.07%" data-u-states="50">50</text>
     </svg>
+    <details class="u-chart__data">
+      <summary>Data table</summary>
+      <div
+        class="u-table"
+        role="region"
+        tabindex="0"
+        aria-label="Monthly sample revenue, thousands of dollars"
+      >
+        <table>
+          <caption class="u-sr">
+            Monthly sample revenue, thousands of dollars
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col" class="u-table__num">Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Jan</th>
+              <td class="u-table__num">40</td>
+            </tr>
+            <tr>
+              <th scope="row">Feb</th>
+              <td class="u-table__num">75</td>
+            </tr>
+            <tr>
+              <th scope="row">Mar</th>
+              <td class="u-table__num">55</td>
+            </tr>
+            <tr>
+              <th scope="row">Apr</th>
+              <td class="u-table__num">90</td>
+            </tr>
+            <tr>
+              <th scope="row">May</th>
+              <td class="u-table__num">60</td>
+            </tr>
+            <tr>
+              <th scope="row">Jun</th>
+              <td class="u-table__num">50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
     <figcaption class="u-hint">Sample revenue by month, thousands of dollars. Bars start at zero.</figcaption>
   </figure>
   <figure class="u-stack">
@@ -646,17 +838,17 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
         ></circle>
       </svg>
       <text class="u-sparkline__label" x="2.5%" y="86.67%">Jan</text>
-      <text class="u-sparkline__label" x="21.5%" y="86.67%">Feb</text>
+      <text class="u-sparkline__label" x="21.5%" y="86.67%" data-u-min="12">Feb</text>
       <text class="u-sparkline__label" x="40.5%" y="86.67%">Mar</text>
-      <text class="u-sparkline__label" x="59.5%" y="86.67%">Apr</text>
-      <text class="u-sparkline__label" x="78.5%" y="86.67%">May</text>
+      <text class="u-sparkline__label" x="59.5%" y="86.67%" data-u-min="12">Apr</text>
+      <text class="u-sparkline__label" x="78.5%" y="86.67%" data-u-min="12">May</text>
       <text class="u-sparkline__label" x="97.5%" y="86.67%">Jun</text>
       <text class="u-sparkline__value" x="2.5%" y="42.86%" data-u-states="120">Low 120</text>
       <text class="u-sparkline__value" x="78.5%" y="10%" data-u-states="210">High 210</text>
-      <text class="u-sparkline__value" x="97.5%" y="17.3%" data-u-states="190">190</text>
+      <text class="u-sparkline__value" x="97.5%" y="17.3%" data-u-states="190" data-u-min="20">190</text>
       <text class="u-sparkline__value" x="2.5%" y="75.72%" data-u-states="30">Low 30</text>
       <text class="u-sparkline__value" x="78.5%" y="64.39%" data-u-states="61">High 61</text>
-      <text class="u-sparkline__value" x="97.5%" y="67.68%" data-u-states="52">52</text>
+      <text class="u-sparkline__value" x="97.5%" y="67.68%" data-u-states="52" data-u-min="16">52</text>
     </svg>
     <ul class="u-legend">
       <li><span class="u-legend__swatch" data-u-series="1"></span>Visits</li>
@@ -895,7 +1087,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Labeled facts (facts)
 
-> Display stable details including financial and property information.
+> Display stable details including financial and property information, with the four kinds of empty value kept apart.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
@@ -904,30 +1096,41 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - known
 - unknown
 - not-applicable
+- zero
+- withheld
+- estimated
+- long-content
+- stacked
 
 ### Requirements
 
-- Unknown and missing are not zero.
-- Keep units and estimated values explicit.
+- Unknown, not applicable, withheld and zero are four different things and none is a blank. Mark the dd data-u-state="unknown", "not-applicable", "withheld" or "zero" and write the words; UniformFormat.put(dd, value, { as }) writes the words of all four (a null value is unknown, { state } names the others, a currency 0 is zero) and pairs a dash with its words for assistive technology; it returns { kind }, so set dd.dataset.uState = kind when kind is not "value".
+- Keep units and estimated values explicit: put the qualifier in a u-facts__note inside the dd.
+- Data in: write the dl as markup, or fill each dd with UniformFormat.put so numbers, currency and dates follow the page language.
+- The list is two columns when its own width is above 28rem and one column below it; u-facts--stacked is always one column.
 
 ### Customization
 
 - Labels
 - Values
 - Units
+- data-u-density on an ancestor (gap between pairs)
 
 ### Dependencies
 
 - design.css
+- format.js (only to format values)
 
 ### Limitations
 
 - Values are shown as written; the kit does not convert units or currencies.
-- Mark unknown and not-applicable values in the markup (UniformFormat supplies their text); an empty cell reads as missing, not zero.
+- A pair is one dt and one dd; several dd for one dt are not laid out as a group.
 
 ### Classes
 
 - `u-facts`
+- `u-facts__note`
+- `u-sr`
 - `u-facts--stacked`
 
 ### Markup
@@ -938,6 +1141,16 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <dd>Agreement</dd>
   <dt>Size</dt>
   <dd>2.4 MB</dd>
+  <dt>Estimated value</dt>
+  <dd>$425,000<span class="u-facts__note">Estimated, not an appraisal</span></dd>
+  <dt>Year built</dt>
+  <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
+  <dt>HOA fee</dt>
+  <dd data-u-state="not-applicable">Not applicable</dd>
+  <dt>Back taxes</dt>
+  <dd data-u-state="zero"><span aria-hidden="true">$0</span><span class="u-sr">$0, none</span></dd>
+  <dt>Owner of record</dt>
+  <dd data-u-state="withheld">Withheld</dd>
 </dl>
 <dl class="u-facts u-facts--stacked">
   <dt>Name</dt>
@@ -1226,6 +1439,319 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ```html
 <div class="u-identity"><span class="u-avatar" aria-hidden="true">E</span><div><strong>Example contact</strong><p class="u-hint">Primary contact · Pending</p></div></div>
+```
+
+---
+
+## Comparison matrix (matrix)
+
+> Compare two to four records across rows of attributes, with every row drawn on one shared scale and the best value named in words.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
+
+### States
+
+- default
+- best-marked
+- partial
+- unknown-cell
+- long-content
+- narrow
+
+### Requirements
+
+- Draw it from data: UniformMatrix.draw(element, { title, records: ["A", "B"], rows: [{ label, values: [..], better: "higher" | "lower", max, format }] }), or UniformMatrix.render(spec) for static markup. The output is plain markup with no script behind it, so a build step can render it once and the page needs neither matrix.js nor any other script. Two to four records; a value is a number from zero up or null for unknown; anything else throws a RangeError.
+- Each row has one scale from zero to its largest value (or row.max, to share a scale with other rows) for all of its records, so bar lengths in a row compare. The bar is a rect inside an aria-hidden svg; the value is always written beside it, and the svg states its value and maximum in data-u-value and data-u-max.
+- better: "higher" or "lower" marks the best cell with the word Best, a heavier edge and data-u-best, and states which direction wins in the row header ("lower is better"). Ties for best are all marked; a row where every value is equal, or with one known value, marks none.
+- An unknown value is a dash with the words No data, never a zero or an empty bar. Numbers use Intl with the nearest lang (format option) and are truncated to the digits shown, never rounded up.
+- The table sits in a named scroll region (role="region", tabindex="0") with the attribute column and the header sticky, so on a narrow screen the first column stays and the records scroll; keep the record names short.
+
+### Customization
+
+- Data
+- Number format
+- Labels (strings option)
+- --u-series-1
+
+### Dependencies
+
+- design.css
+- widgets.css
+- matrix.js (only to draw from data in the browser or at build time)
+
+### Limitations
+
+- At most four records and no negative values; a bar is not drawn for a value above row.max (it throws).
+- Dots on a shared axis and a diverging scale are not provided; bars start at zero.
+- The best mark follows the direction you give; the kit does not decide what is better.
+
+### Classes
+
+- `u-stack`
+- `u-table`
+- `u-matrix`
+- `u-table--sticky-col`
+- `u-table--sticky-head`
+- `u-sr`
+- `u-matrix__note`
+- `u-matrix__value`
+- `u-matrix__bar`
+- `u-matrix__track`
+- `u-matrix__fill`
+- `u-matrix__best`
+- `u-hint`
+
+### Markup
+
+```html
+<div class="u-stack">
+  <div
+    class="u-table u-matrix u-table--sticky-col u-table--sticky-head"
+    role="region"
+    tabindex="0"
+    aria-label="Sample homes compared"
+  >
+    <table>
+      <caption class="u-sr">
+        Sample homes compared
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Attribute</th>
+          <th scope="col">12 Example Street</th>
+          <th scope="col">48 Sample Avenue</th>
+          <th scope="col">7 Placeholder Court</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row" data-u-better="lower">
+            Price, dollars<span class="u-matrix__note">lower is better</span>
+          </th>
+          <td>
+            <span class="u-matrix__value" data-u-states="425000">$425,000</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="425000"
+              data-u-max="512000"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="83.01" height="6"></rect>
+            </svg>
+          </td>
+          <td data-u-best="">
+            <span class="u-matrix__value" data-u-states="389000">$389,000</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="389000"
+              data-u-max="512000"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="75.98" height="6"></rect></svg
+            ><span class="u-matrix__best">Best</span>
+          </td>
+          <td>
+            <span class="u-matrix__value" data-u-states="512000">$512,000</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="512000"
+              data-u-max="512000"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="100" height="6"></rect>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row" data-u-better="higher">
+            Living area, sq ft<span class="u-matrix__note">higher is better</span>
+          </th>
+          <td>
+            <span class="u-matrix__value" data-u-states="1800">1,800</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="1800"
+              data-u-max="2400"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="75" height="6"></rect>
+            </svg>
+          </td>
+          <td>
+            <span class="u-matrix__value" data-u-states="1650">1,650</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="1650"
+              data-u-max="2400"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="68.75" height="6"></rect>
+            </svg>
+          </td>
+          <td data-u-best="">
+            <span class="u-matrix__value" data-u-states="2400">2,400</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="2400"
+              data-u-max="2400"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="100" height="6"></rect></svg
+            ><span class="u-matrix__best">Best</span>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row">Bedrooms</th>
+          <td>
+            <span class="u-matrix__value" data-u-states="3">3</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="3"
+              data-u-max="6"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="50" height="6"></rect>
+            </svg>
+          </td>
+          <td>
+            <span class="u-matrix__value" data-u-states="3">3</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="3"
+              data-u-max="6"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="50" height="6"></rect>
+            </svg>
+          </td>
+          <td>
+            <span class="u-matrix__value" data-u-states="4">4</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="4"
+              data-u-max="6"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="66.67" height="6"></rect>
+            </svg>
+          </td>
+        </tr>
+        <tr>
+          <th scope="row" data-u-better="lower">
+            Days on market<span class="u-matrix__note">lower is better</span>
+          </th>
+          <td>
+            <span class="u-matrix__value" data-u-states="41">41</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="41"
+              data-u-max="41"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="100" height="6"></rect>
+            </svg>
+          </td>
+          <td data-u-best="">
+            <span class="u-matrix__value" data-u-states="12">12</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="12"
+              data-u-max="41"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="29.27" height="6"></rect></svg
+            ><span class="u-matrix__best">Best</span>
+          </td>
+          <td data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">No data</span></td>
+        </tr>
+        <tr>
+          <th scope="row" data-u-better="lower">
+            Annual taxes, dollars<span class="u-matrix__note">lower is better</span>
+          </th>
+          <td>
+            <span class="u-matrix__value" data-u-states="5200">$5,200</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="5200"
+              data-u-max="7300"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="71.23" height="6"></rect>
+            </svg>
+          </td>
+          <td data-u-best="">
+            <span class="u-matrix__value" data-u-states="4100">$4,100</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="4100"
+              data-u-max="7300"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="56.16" height="6"></rect></svg
+            ><span class="u-matrix__best">Best</span>
+          </td>
+          <td>
+            <span class="u-matrix__value" data-u-states="7300">$7,300</span
+            ><svg
+              class="u-matrix__bar"
+              viewBox="0 0 100 6"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+              data-u-value="7300"
+              data-u-max="7300"
+            >
+              <rect class="u-matrix__track" width="100" height="6"></rect>
+              <rect class="u-matrix__fill" width="100" height="6"></rect>
+            </svg>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="u-hint">
+    Sample homes, each row on one scale from zero. Best is named in words; lower or higher is better is stated
+    beside each row.
+  </p>
+</div>
 ```
 
 ---
@@ -1552,6 +2078,101 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ---
 
+## Stats (stats)
+
+> Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### States
+
+- known
+- unknown
+- not-applicable
+- zero
+- withheld
+- loading
+- trend-up
+- trend-down
+- trend-flat
+
+### Requirements
+
+- A dl.u-stats of div.u-stat, each a dt (what is counted) and a dd (the value).
+- A change is a dd.u-stat__delta with data-u-trend of up, down or flat; write the signed number and the period in text (a falling number takes a real minus sign, U+2212, or Intl signDisplay), and put the word Up or Down in a u-sr span, because the arrow is a shape and the tone color is only support. data-u-tone of positive or negative adds a success or danger color to the text; omit it when the direction is not good or bad.
+- Unknown, not applicable, withheld and zero are marked data-u-state on the value dd and say which in words (UniformFormat.put writes the words and returns the kind to set); a number never stands for an unknown.
+- While a value loads, set aria-busy="true" on the u-stat and write Loading as its value; the word is shown quieter and pulsing, and read as it is, until the number arrives.
+- A caption or note under the value is a dd.u-stat__note.
+
+### Customization
+
+- Terms
+- Values
+- --u-stat-min (smallest column, default 10rem)
+- data-u-density on an ancestor
+
+### Dependencies
+
+- design.css
+- format.js (only to format values)
+
+### Limitations
+
+- The kit computes no change or trend; the number and its period are yours to state.
+- Columns come from the width the grid has (auto-fit); the order is the document order.
+
+### Classes
+
+- `u-stats`
+- `u-stat`
+- `u-stat__delta`
+- `u-sr`
+- `u-stat__note`
+
+### Markup
+
+```html
+<dl class="u-stats">
+  <div class="u-stat">
+    <dt>Active listings</dt>
+    <dd>128</dd>
+    <dd class="u-stat__delta" data-u-trend="up" data-u-tone="positive">
+      <span><span class="u-sr">Up </span>+4.2% since last month</span>
+    </dd>
+  </div>
+  <div class="u-stat">
+    <dt>Days on market</dt>
+    <dd>41</dd>
+    <dd class="u-stat__delta" data-u-trend="down">
+      <span><span class="u-sr">Down </span>−3 days since last month</span>
+    </dd>
+  </div>
+  <div class="u-stat">
+    <dt>Closed this quarter</dt>
+    <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
+    <dd class="u-stat__note">Counts arrive after month end</dd>
+  </div>
+  <div class="u-stat">
+    <dt>Pending fees</dt>
+    <dd data-u-state="zero"><span aria-hidden="true">$0</span><span class="u-sr">$0, none</span></dd>
+  </div>
+  <div class="u-stat">
+    <dt>Referral volume</dt>
+    <dd data-u-state="not-applicable">Not applicable</dd>
+  </div>
+  <div class="u-stat">
+    <dt>Wire reference</dt>
+    <dd data-u-state="withheld">Withheld</dd>
+  </div>
+  <div class="u-stat" aria-busy="true">
+    <dt>Saved searches</dt>
+    <dd>Loading</dd>
+  </div>
+</dl>
+```
+
+---
+
 ## Status (status)
 
 > Communicate state with text, not color alone.
@@ -1599,7 +2220,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Data table (table)
 
-> Display comparable records with column and row semantics.
+> Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
@@ -1609,59 +2230,193 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - loading
 - empty
 - error
+- partial
+- offline
 - filtered-empty
+- sorted
+- long-content
+- stacked
 
 ### Requirements
 
-- Use headers with scope and a named keyboard-reachable scroll region.
-- Optional collection controller supplies title search, status filtering and title sorting. Pagination remains application-owned.
+- Use headers with scope. Wrap the table in .u-table with role="region", an aria-label and tabindex="0": the wrapper scrolls sideways, so a keyboard must be able to reach it.
+- Choose how a narrow screen is served, per table. Scroll (the default): the wrapper scrolls and shows a shadow on the edge that has more; add u-table--sticky-col to keep the first column in view and u-table--sticky-head to keep the header in view (the wrapper then scrolls vertically inside --u-table-max-block). Stack: add u-table--stack and write each cell's column header text in data-u-label; below 40rem of the table's own width every row becomes a block of labeled lines, and the header row stays for assistive technology. Give a stacked table role="table", "rowgroup", "row", "columnheader", "rowheader" and "cell" on its elements, because some browsers drop table semantics when rows are laid out as blocks.
+- Number columns carry u-table__num on the th and the tds: tabular figures, aligned at the end, on one line. An empty value is marked data-u-state="unknown", "not-applicable" or "withheld" and says which in words (UniformFormat.put writes the words and returns the kind to set).
+- Rows that stand in for data are a tr.u-table__status with a data-u-state of loading, empty, error, partial or offline and a td across all columns holding the words; a loading table also sets aria-busy="true" and puts the message in a role="status" element. Use u-table__skeleton for a placeholder bar.
+- Sorting: add data-u-sortable to the table and data-u-sort to each sortable th, then call UniformInteractions.mount(); the script wraps the header text in a u-sort button, sets aria-sort on the pressed header and reorders the first tbody (by data-u-value, else the cell text; unknown values last). Without the script the headers are plain text and the rows keep the order they were written in; to sort without scripts, render the sorted rows on the server and mark the header aria-sort. A u-sort link or button you write yourself gets the same arrow from aria-sort.
+- A table on a raised panel (.u-panel) takes that surface for its edge shadows; on any other surface set --u-table-surface.
 
 ### Customization
 
 - Columns
 - Cell content
 - Row actions
+- --u-table-surface
+- --u-table-max-block
+- Narrow screen: scroll or u-table--stack
+- u-table--sticky-col
+- u-table--sticky-head
+- u-table__num
 
 ### Dependencies
 
 - design.css
+- interactions.js (only for sorting)
 
 ### Limitations
 
-- Pagination, column resizing and virtualization are not included; sorting and filtering by title need the optional collection controller.
-- Large record sets should be paged by the application before they reach the table.
+- Pagination, column resizing, row selection and virtualization are not included; large record sets should be paged by the application before they reach the table.
+- Sorting orders the rows already in the page; it does not announce the new order, so name the sort in your own status text if people need it. Title search and status filtering come from the separate collection controller.
+- The stack breakpoint is 40rem of the table's own width and is not configurable without overriding the container query.
+- Edge shadows are not drawn in forced-colors mode; the scroll region keeps its focus ring and its scrollbar there.
 
 ### Classes
 
+- `u-stack`
 - `u-table`
-- `u-tag`
-- `u-tag--ok`
+- `u-table--sticky-col`
+- `u-table__num`
+- `u-sr`
+- `u-status`
+- `u-table--stack`
+- `u-table__status`
+- `u-table__skeleton`
+- `u-button`
+- `u-button--quiet`
 
 ### Markup
 
 ```html
-<div class="u-table" tabindex="0" role="region" aria-label="Example registry">
-  <table>
-    <thead>
-      <tr>
-        <th scope="col">Name</th>
-        <th scope="col">Role</th>
-        <th scope="col">Status</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr>
-        <td>Jordan Rivera</td>
-        <td>Example role</td>
-        <td><span class="u-tag u-tag--ok">Active</span></td>
-      </tr>
-      <tr>
-        <td>Sam Lee</td>
-        <td>Example role</td>
-        <td><span class="u-tag">Pending</span></td>
-      </tr>
-    </tbody>
-  </table>
+<div class="u-stack">
+  <div
+    class="u-table u-table--sticky-col"
+    tabindex="0"
+    role="region"
+    aria-label="Example registry, scrolls sideways"
+  >
+    <table data-u-sortable>
+      <thead>
+        <tr>
+          <th scope="col" data-u-sort aria-sort="ascending">Name</th>
+          <th scope="col">Role</th>
+          <th scope="col" class="u-table__num" data-u-sort>Open files</th>
+          <th scope="col" class="u-table__num" data-u-sort>Balance</th>
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <th scope="row">Alex Morgan</th>
+          <td>Example role</td>
+          <td class="u-table__num">27</td>
+          <td class="u-table__num" data-u-value="0">$0.00<span class="u-sr">, none</span></td>
+          <td><span class="u-status" data-u-status="success" aria-hidden="true"></span> Active</td>
+        </tr>
+        <tr>
+          <th scope="row">Jordan Rivera</th>
+          <td>Example role</td>
+          <td class="u-table__num">12</td>
+          <td class="u-table__num" data-u-value="1250">$1,250.00</td>
+          <td><span class="u-status" data-u-status="success" aria-hidden="true"></span> Active</td>
+        </tr>
+        <tr>
+          <th scope="row">Sam Lee</th>
+          <td>Example role</td>
+          <td class="u-table__num">3</td>
+          <td class="u-table__num" data-u-state="unknown">
+            <span aria-hidden="true">—</span><span class="u-sr">Unknown</span>
+          </td>
+          <td><span class="u-status" data-u-status="warning" aria-hidden="true"></span> Pending</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div
+    class="u-table u-table--stack"
+    tabindex="0"
+    role="region"
+    aria-label="Example registry, stacks when narrow"
+  >
+    <table role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">Name</th>
+          <th role="columnheader" scope="col">Role</th>
+          <th role="columnheader" scope="col" class="u-table__num">Open files</th>
+          <th role="columnheader" scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <th role="rowheader" scope="row">Jordan Rivera</th>
+          <td role="cell" data-u-label="Role">Example role</td>
+          <td role="cell" data-u-label="Open files" class="u-table__num">12</td>
+          <td role="cell" data-u-label="Status">
+            <span class="u-status" data-u-status="success" aria-hidden="true"></span> Active
+          </td>
+        </tr>
+        <tr role="row">
+          <th role="rowheader" scope="row">Sam Lee</th>
+          <td role="cell" data-u-label="Role">Example role</td>
+          <td role="cell" data-u-label="Open files" class="u-table__num">3</td>
+          <td role="cell" data-u-label="Status">
+            <span class="u-status" data-u-status="warning" aria-hidden="true"></span> Pending
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="u-table" tabindex="0" role="region" aria-label="Loading example">
+    <table aria-busy="true">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="u-table__status" data-u-state="loading">
+          <td colspan="2">
+            <div role="status">Loading the registry</div>
+            <span class="u-table__skeleton" aria-hidden="true"></span>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="u-table" tabindex="0" role="region" aria-label="Empty example">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="u-table__status" data-u-state="empty">
+          <td colspan="2">No records match these filters.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="u-table" tabindex="0" role="region" aria-label="Error example">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="u-table__status" data-u-state="error">
+          <td colspan="2">
+            The registry could not be loaded. Nothing was changed.
+            <button type="button" class="u-button u-button--quiet">Try again</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
 ```
 
@@ -3751,6 +4506,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 ### Components
 
 - `progress`
+- `stats`
 - `status`
 - `facts`
 - `panel`

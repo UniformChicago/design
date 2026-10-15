@@ -3,6 +3,7 @@
 // (then prettier --write catalog/examples/charts.html).
 import { writeFileSync } from "node:fs";
 import "../../interactions/charts.js";
+import "../../interactions/matrix.js";
 
 const { render } = globalThis.UniformCharts;
 const root = new URL("../../", import.meta.url);
@@ -11,6 +12,7 @@ export const specs = {
   revenue: {
     type: "bar",
     title: "Monthly sample revenue, thousands of dollars",
+    table: true,
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     series: [{ label: "Revenue", values: [40, 75, 55, 90, 60, 50] }],
   },
@@ -54,6 +56,30 @@ export const specs = {
   },
 };
 
+// Three sample homes on one scale per row. Placeholder data.
+export const matrixSpec = {
+  title: "Sample homes compared",
+  records: ["12 Example Street", "48 Sample Avenue", "7 Placeholder Court"],
+  format: { maximumFractionDigits: 0 },
+  rows: [
+    {
+      label: "Price, dollars",
+      better: "lower",
+      values: [425000, 389000, 512000],
+      format: { style: "currency", currency: "USD" },
+    },
+    { label: "Living area, sq ft", better: "higher", values: [1800, 1650, 2400] },
+    { label: "Bedrooms", values: [3, 3, 4], max: 6 },
+    { label: "Days on market", better: "lower", values: [41, 12, null] },
+    {
+      label: "Annual taxes, dollars",
+      better: "lower",
+      values: [5200, 4100, 7300],
+      format: { style: "currency", currency: "USD" },
+    },
+  ],
+};
+
 const figure = (name, caption, before = "") =>
   `<figure class="u-stack">\n  ${before}${render(specs[name])}\n  <figcaption class="u-hint">${caption}</figcaption>\n</figure>`;
 const views = '<p class="u-meta">52 views in week 11, up from 10 in week 1</p>\n  ';
@@ -70,6 +96,7 @@ export function pages() {
   ];
   return {
     "catalog/examples/charts.html": `<div class="u-stack">\n${body.join("\n")}\n</div>\n`,
+    "catalog/examples/matrix.html": `<div class="u-stack">\n  ${globalThis.UniformMatrix.render(matrixSpec)}\n  <p class="u-hint">Sample homes, each row on one scale from zero. Best is named in words; lower or higher is better is stated beside each row.</p>\n</div>\n`,
     "site/examples/charts.html": `<div class="s-chart-stack">\n${body.join("\n")}\n</div>\n`,
   };
 }

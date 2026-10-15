@@ -154,7 +154,12 @@ The report holds:
   palette keeps its color-vision minimums (`cvd.pass`).
 - `apca`: APCA Lc for each text pair. Advisory only; it never fails a theme.
 - `cvd`: the categorical chart palette's smallest difference under normal vision and simulated
-  protanopia, deuteranopia and tritanopia, against the system's minimums, with `pass`.
+  protanopia, deuteranopia and tritanopia, against the system's minimums, with `pass`. Each row also
+  reports `minStatusCvdDifference`, the smallest distance between a chart color and a status role seen
+  through each of those views, with `statusCvdAtFloor` against `needs.minStatusCvdDifference`. It is
+  informational for a custom theme, because the status roles are the kit's and a brand cannot change the
+  distance; `scripts/contrast.mjs` holds the shipped palette to the floor in `tokens/system.json`, which is
+  a no-regression guard set just under today's smallest value, not a comfortable margin.
 - `glass`: the solved tint opacity of each material (`solid` is always 1) per mode and contrast level.
   The stylesheet carries every material; `material` only says which one the caller is previewing.
 - `moved`: every role the solver had to move from its preference, with the OKLCH lightness before and

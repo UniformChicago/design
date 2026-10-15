@@ -153,14 +153,22 @@ export interface ThemeReport {
     pass: boolean;
     simulated: string[];
     hues: number[];
-    needs: { minDifference: number; minDifferenceWithOther: number; minStatusDifference: number };
+    needs: {
+      minDifference: number;
+      minDifferenceWithOther: number;
+      minStatusDifference: number;
+      minStatusCvdDifference: number;
+    };
     combos: {
       mode: Mode;
       contrast: ContrastLevel;
       minDifference: number;
       minDifferenceWithOther: number;
       minStatusDifference: number;
+      minStatusCvdDifference: number;
       pass: boolean;
+      /** minStatusCvdDifference meets needs.minStatusCvdDifference; informational, not part of pass. */
+      statusCvdAtFloor: boolean;
     }[];
   };
   /** Solved tint opacity of each material (solid is always 1). */

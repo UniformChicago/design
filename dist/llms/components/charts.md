@@ -8,6 +8,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - default
 - empty
+- thinned-labels
+- data-table
+- forced-colors
+- long-labels
 
 ## Requirements
 
@@ -15,6 +19,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series (a fourth throws a RangeError rather than reusing a color); bars start at zero and take no negative values.
 - The chart declares its scale in data-u-domain and data-u-range, and every value text carries data-u-states, the number it states. The lint (lintDesign, rule chart-honesty) checks these and nothing else: every rect and circle carries a numeric data-u-value inside the domain; each bar is as tall as its value, starts at zero and ends where its value puts it (a stacked bar on the sum of the segments below it); each point is at the y its value gives; every line vertex lies inside the plot and each point sits on a vertex of its own line; each value text states the value of the mark under it (a stack's total) and its digits read as that number to within one unit of the last digit. It does not check axis labels, colors, legends or the text alternative.
 - Marks are scaled with the chart; text is drawn outside the scaled plot, so labels and values stay at the label type size at every width. Numbers are truncated to the digits shown, never rounded up, so a compact label reads 1.9K for 1,999.
+- Labels never overlap. Each value or category text that would touch a more important one at a narrow width carries data-u-min, the chart's own width in rem (12 to 48, or 99 for never) below which the stylesheet does not draw it; the most important text (the largest value, the ends) is always drawn, and the rest thin out evenly as the chart narrows. The thinning is decided from the data when the chart is drawn, so it is the same in static markup and with scripts off. The aria-label states every value, and so does the data table.
+- Add table: true to the spec for a data table in a native disclosure (details.u-chart__data) after the chart: the same numbers in a named, keyboard-reachable region, readable by table navigation. The summary is the control; it is focusable without scripts.
+- Forced colors: the three series keep apart without color (fill, outline and, for lines, dash pattern), and the legend carries the series name in text. Series colors are the chart roles, which the color engine keeps apart from each other and from the status roles under simulated color-vision deficiencies at the floors in tokens/system.json; a plot area never uses a status color.
 - The svg is role img with an aria-label that states every value. Give each chart a visible caption that names the unit and the period.
 - Label series with a legend; color is never the only cue. Series colors are tokens, never status colors; to change them set --u-series-1 to --u-series-3 on the chart and on its legend.
 - Format numbers with the spec format option (Intl.NumberFormat options); the locale comes from the nearest lang attribute. Override the built-in words with the strings option.
@@ -38,7 +45,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 ## Limitations
 
 - At most three series (more throws a RangeError) and about a dozen categories; stacked bars label the total, not each segment.
-- Hover details and zoom are not provided; every value is in the aria-label.
+- Hover details and zoom are not provided; every value is in the aria-label and, with table: true, in the data table.
+- Thinning hides text by the chart's width, not by what is beside it on the page; at 12rem or narrower a chart keeps only its most important labels.
+- The status-versus-chart color distance under simulated color-vision deficiencies has a no-regression floor, not a comfortable margin: a light-mode increased-contrast chart color sits very close to the info role for some deficiencies. Charts therefore never draw status colors and never rely on color alone.
+- Plots are drawn left to right in every writing direction, as time axes usually are; the surrounding text, the data table and the comparison matrix follow the page direction.
 
 ## Classes
 
@@ -48,6 +58,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - `u-bar-chart__bar`
 - `u-bar-chart__label`
 - `u-bar-chart__value`
+- `u-chart__data`
+- `u-table`
+- `u-sr`
+- `u-table__num`
 - `u-hint`
 - `u-bar-chart--stacked`
 - `u-legend`
@@ -137,10 +151,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
         ></rect>
       </svg>
       <text class="u-bar-chart__label" x="10.42%" y="86.67%">Jan</text>
-      <text class="u-bar-chart__label" x="26.25%" y="86.67%">Feb</text>
+      <text class="u-bar-chart__label" x="26.25%" y="86.67%" data-u-min="16">Feb</text>
       <text class="u-bar-chart__label" x="42.08%" y="86.67%">Mar</text>
-      <text class="u-bar-chart__label" x="57.92%" y="86.67%">Apr</text>
-      <text class="u-bar-chart__label" x="73.75%" y="86.67%">May</text>
+      <text class="u-bar-chart__label" x="57.92%" y="86.67%" data-u-min="16">Apr</text>
+      <text class="u-bar-chart__label" x="73.75%" y="86.67%" data-u-min="16">May</text>
       <text class="u-bar-chart__label" x="89.58%" y="86.67%">Jun</text>
       <text class="u-bar-chart__value" x="10.42%" y="52.59%" data-u-states="40">40</text>
       <text class="u-bar-chart__value" x="26.25%" y="22.78%" data-u-states="75">75</text>
@@ -149,6 +163,53 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
       <text class="u-bar-chart__value" x="73.75%" y="35.56%" data-u-states="60">60</text>
       <text class="u-bar-chart__value" x="89.58%" y="44.07%" data-u-states="50">50</text>
     </svg>
+    <details class="u-chart__data">
+      <summary>Data table</summary>
+      <div
+        class="u-table"
+        role="region"
+        tabindex="0"
+        aria-label="Monthly sample revenue, thousands of dollars"
+      >
+        <table>
+          <caption class="u-sr">
+            Monthly sample revenue, thousands of dollars
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Category</th>
+              <th scope="col" class="u-table__num">Revenue</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Jan</th>
+              <td class="u-table__num">40</td>
+            </tr>
+            <tr>
+              <th scope="row">Feb</th>
+              <td class="u-table__num">75</td>
+            </tr>
+            <tr>
+              <th scope="row">Mar</th>
+              <td class="u-table__num">55</td>
+            </tr>
+            <tr>
+              <th scope="row">Apr</th>
+              <td class="u-table__num">90</td>
+            </tr>
+            <tr>
+              <th scope="row">May</th>
+              <td class="u-table__num">60</td>
+            </tr>
+            <tr>
+              <th scope="row">Jun</th>
+              <td class="u-table__num">50</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
     <figcaption class="u-hint">Sample revenue by month, thousands of dollars. Bars start at zero.</figcaption>
   </figure>
   <figure class="u-stack">
@@ -431,17 +492,17 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
         ></circle>
       </svg>
       <text class="u-sparkline__label" x="2.5%" y="86.67%">Jan</text>
-      <text class="u-sparkline__label" x="21.5%" y="86.67%">Feb</text>
+      <text class="u-sparkline__label" x="21.5%" y="86.67%" data-u-min="12">Feb</text>
       <text class="u-sparkline__label" x="40.5%" y="86.67%">Mar</text>
-      <text class="u-sparkline__label" x="59.5%" y="86.67%">Apr</text>
-      <text class="u-sparkline__label" x="78.5%" y="86.67%">May</text>
+      <text class="u-sparkline__label" x="59.5%" y="86.67%" data-u-min="12">Apr</text>
+      <text class="u-sparkline__label" x="78.5%" y="86.67%" data-u-min="12">May</text>
       <text class="u-sparkline__label" x="97.5%" y="86.67%">Jun</text>
       <text class="u-sparkline__value" x="2.5%" y="42.86%" data-u-states="120">Low 120</text>
       <text class="u-sparkline__value" x="78.5%" y="10%" data-u-states="210">High 210</text>
-      <text class="u-sparkline__value" x="97.5%" y="17.3%" data-u-states="190">190</text>
+      <text class="u-sparkline__value" x="97.5%" y="17.3%" data-u-states="190" data-u-min="20">190</text>
       <text class="u-sparkline__value" x="2.5%" y="75.72%" data-u-states="30">Low 30</text>
       <text class="u-sparkline__value" x="78.5%" y="64.39%" data-u-states="61">High 61</text>
-      <text class="u-sparkline__value" x="97.5%" y="67.68%" data-u-states="52">52</text>
+      <text class="u-sparkline__value" x="97.5%" y="67.68%" data-u-states="52" data-u-min="16">52</text>
     </svg>
     <ul class="u-legend">
       <li><span class="u-legend__swatch" data-u-series="1"></span>Visits</li>

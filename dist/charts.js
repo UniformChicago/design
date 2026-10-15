@@ -6,6 +6,8 @@
     "chart.high": "High",
     "chart.none": "No data",
     "chart.title": "Chart data",
+    "chart.table": "Data table",
+    "chart.category": "Category",
   };
   root.UniformStrings?.define(EN);
   const words = (locale, own = {}) => {
@@ -28,6 +30,51 @@
     e.append(...d.slice(2).map((c) => dom(c, ns)));
     return e;
   };
+  // Evenly spread order of n positions: both ends first, then midpoints, so thinning keeps an even spacing.
+  const rank = (n) => {
+    const o = n > 1 ? [0, n - 1] : n ? [0] : [],
+      q = [[0, n - 1]];
+    for (let e; (e = q.shift());)
+      if (e[1] - e[0] > 1) {
+        const m = (e[0] + e[1]) >> 1;
+        o.push(m);
+        q.push([e[0], m], [m, e[1]]);
+      }
+    return o.reduce((r, i, k) => ((r[i] = k), r), []);
+  };
+  // A table in a named, keyboard-reachable scroll region. A row's first cell is its row header; a number or
+  // text after it is a cell, a node is used as it is.
+  const grid = (cls, label, head, rows) => [
+    "div",
+    { class: `u-table ${cls}`.trim(), role: "region", tabindex: "0", "aria-label": label },
+    [
+      "table",
+      {},
+      ["caption", { class: "u-sr" }, label],
+      [
+        "thead",
+        {},
+        [
+          "tr",
+          {},
+          ...head.map((h, i) => ["th", { scope: "col", ...(i && !cls && { class: "u-table__num" }) }, h]),
+        ],
+      ],
+      [
+        "tbody",
+        {},
+        ...rows.map((r) => [
+          "tr",
+          {},
+          ...r.map((c, i) =>
+            typeof c == "object"
+              ? c
+              : [i ? "td" : "th", i ? (cls ? {} : { class: "u-table__num" }) : { scope: "row" }, c],
+          ),
+        ]),
+      ],
+    ],
+  ];
   function layout(o) {
     const { type = "bar", labels: L = [], series: R = [], locale = "en", format: F = {} } = o,
       s = words(locale, o.strings),
@@ -57,9 +104,12 @@
       kids = [],
       T = [],
       A = [],
+      E = [],
+      cr = rank(N),
+      br = rank(N * (stack ? 1 : R.length)),
       add = (...a) => kids.push(a),
-      t = (c, x, y, v, raw) =>
-        T.push([
+      t = (c, x, y, v, raw, p) => {
+        const n = [
           "text",
           {
             class: `${B}__${c}`,
@@ -68,7 +118,18 @@
             ...(raw != null && { "data-u-states": raw }),
           },
           v,
-        ]),
+        ];
+        T.push(n);
+        // Width in rem of the text, and its offset from y (the stylesheet's translateY).
+        E.push({
+          n,
+          x,
+          y,
+          p,
+          w: String(v).length * 0.54 + 0.5,
+          o: c == "label" ? 1.1 : line ? -0.55 : -0.27,
+        });
+      },
       m = (tag, r, j, i, a) =>
         add(tag, {
           class: `${B}__${line ? "point" : "bar"}`,
@@ -77,10 +138,10 @@
           "data-u-label": `${r.label}: ${L[i]}`,
           ...a,
         });
-    if (none) t("label", W / 2, H / 2, s("none"));
+    if (none) t("label", W / 2, H / 2, s("none"), null, 0);
     else {
       if (!spark) add("path", { class: `${B}__axis`, d: `M${x0} ${Y(0)}H${x1}` });
-      L.forEach((l, i) => !spark && i % Math.ceil(N / 6) == 0 && t("label", X(i), y1, l));
+      L.forEach((l, i) => !spark && t("label", X(i), y1, l, null, cr[i]));
       R.forEach((r, j) => {
         if (line) {
           add("path", {
@@ -94,7 +155,14 @@
             const v = r.values[i];
             m("circle", r, j, i, { cx: f(X(i)), cy: Y(v), r: 3 });
             if (K.has(i))
-              t("value", X(i), Y(v), (v == z ? s("high") + " " : v == a ? s("low") + " " : "") + fmt(v), v);
+              t(
+                "value",
+                X(i),
+                Y(v),
+                (v == z ? s("high") + " " : v == a ? s("low") + " " : "") + fmt(v),
+                v,
+                100 + j * 10 + (v == z ? 0 : i == N - 1 ? 1 : i == 0 ? 2 : 3),
+              );
           }
         } else
           r.values.forEach((v, i) => {
@@ -102,13 +170,41 @@
               x = x0 + i * cw + cw * 0.15 + (stack ? 0 : j * w),
               top = stack ? (A[i] = (A[i] || 0) + v) : v;
             m("rect", r, j, i, { x: f(x), y: Y(top), width: f(w), height: f(v * k) });
-            if (!stack || j == R.length - 1) t("value", x + w / 2, Y(top), fmt(top), top);
+            if (!stack || j == R.length - 1)
+              t(
+                "value",
+                x + w / 2,
+                Y(top),
+                fmt(top),
+                top,
+                100 + br[stack ? i : i * R.length + j] - (top == max) * 99,
+              );
           });
       });
     }
-    const desc = L.map((l, i) => `${l} ${R.map((r) => r.label + " " + fmt(r.values[i])).join(", ")}`).join(
-      "; ",
-    );
+    // A text that would touch a more important one at a narrow width is hidden by the stylesheet below the
+    // container width (in rem, data-u-min) where they would meet; the aria-label still states every value.
+    const P = E.sort((a, b) => a.p - b.p);
+    P.forEach((b, k) => {
+      let need = 0;
+      for (const a of P.slice(0, k)) {
+        const dx = Math.abs(a.x - b.x),
+          dy = b.y - a.y,
+          d = b.o - a.o;
+        let lo = 0,
+          hi = dx ? (a.w + b.w) / 2 / dx : Infinity;
+        if (dy) {
+          const u = (-1.1 - d) / dy,
+            v = (1.1 - d) / dy;
+          lo = Math.max(lo, Math.min(u, v));
+          hi = Math.min(hi, Math.max(u, v));
+        } else if (Math.abs(d) >= 1.1) hi = 0;
+        if (lo < hi) need = Math.max(need, hi * W);
+      }
+      if (need > 10) b.n[1]["data-u-min"] = need > 48 ? 99 : Math.ceil(need / 4) * 4;
+    });
+    const title = o.title ?? s("title"),
+      desc = L.map((l, i) => `${l} ${R.map((r) => r.label + " " + fmt(r.values[i])).join(", ")}`).join("; ");
     return {
       nodes: [
         [
@@ -116,7 +212,7 @@
           {
             class: B + (line && !spark ? ` ${B}--plot` : stack ? ` ${B}--stacked` : ""),
             role: "img",
-            "aria-label": `${o.title ?? s("title")}: ${desc || s("none")}`,
+            "aria-label": `${title}: ${desc || s("none")}`,
             "data-u-domain": `${f(lo)} ${f(hi)}`,
             "data-u-range": `${y0} ${y1}`,
             ...(stack && { "data-u-stack": "" }),
@@ -138,16 +234,33 @@
               ],
             ]
           : []),
+        ...(o.table && !none
+          ? [
+              [
+                "details",
+                { class: "u-chart__data" },
+                ["summary", {}, s("table")],
+                grid(
+                  "",
+                  title,
+                  [s("category"), ...R.map((r) => r.label)],
+                  L.map((l, i) => [l, ...R.map((r) => fmt(r.values[i]))]),
+                ),
+              ],
+            ]
+          : []),
       ],
     };
   }
+  const put = (make) => (o) => make(o).nodes.map(ser).join("");
+  const into = (make) => (el, o) => {
+    const d = make({ locale: el.closest("[lang]")?.lang || "en", ...o });
+    el.replaceChildren(...d.nodes.map((x) => dom(x)));
+    return d;
+  };
   root.UniformCharts = Object.freeze({
     layout,
-    render: (o) => layout(o).nodes.map(ser).join(""),
-    draw(el, o) {
-      const d = layout({ locale: el.closest("[lang]")?.lang || "en", ...o });
-      el.replaceChildren(...d.nodes.map((x) => dom(x)));
-      return d;
-    },
+    render: put(layout),
+    draw: into(layout),
   });
 })(globalThis);

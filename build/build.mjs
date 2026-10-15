@@ -275,6 +275,7 @@ put("strings.js", readFileSync(join(ROOT, "interactions/strings.js")));
 put("format.js", readFileSync(join(ROOT, "interactions/format.js")));
 put("calculator.js", behaviorScript(ROOT, "calculator"));
 put("charts.js", readFileSync(join(ROOT, "interactions/charts.js")));
+put("matrix.js", readFileSync(join(ROOT, "interactions/matrix.js")));
 put("interactions.js", behaviorScript(ROOT, "interactions"));
 put("map-list.js", behaviorScript(ROOT, "map-list"));
 put("maplibre.js", behaviorScript(ROOT, "maplibre"));

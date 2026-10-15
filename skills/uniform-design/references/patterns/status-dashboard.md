@@ -7,6 +7,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Components
 
 - `progress`
+- `stats`
 - `status`
 - `facts`
 - `panel`

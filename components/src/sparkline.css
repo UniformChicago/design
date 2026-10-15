@@ -10,6 +10,7 @@
   aspect-ratio: 240 / 56;
   margin-block: var(--u-space-2);
   overflow: visible;
+  container-type: inline-size;
 }
 
 .u-sparkline--plot {

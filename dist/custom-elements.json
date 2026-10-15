@@ -291,6 +291,27 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/matrix.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMatrix",
+          "description": "Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMatrix",
+          "declaration": {
+            "name": "UniformMatrix",
+            "module": "dist/matrix.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/strings.js",
       "declarations": [
         {

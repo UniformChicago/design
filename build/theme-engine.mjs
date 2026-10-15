@@ -572,6 +572,10 @@ export function resolveTheme(sources) {
           minStatusDifference: Math.min(
             ...series.flatMap((c) => statusNames.slice(0, 4).map((n) => deltaE(c, solved[n].rgb))),
           ),
+          // The same pairs under each simulated color-vision deficiency too (the smallest of the four views).
+          minStatusCvdDifference: Math.min(
+            ...series.flatMap((c) => statusNames.slice(0, 4).map((n) => cvdDistance(c, solved[n].rgb))),
+          ),
         });
       }
 

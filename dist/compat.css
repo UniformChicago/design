@@ -32,11 +32,26 @@
   border-color: var(--u-color-warning);
   background: linear-gradient(90deg, var(--u-color-warning) 50%, transparent 50%);
   }
+  .u-facts dd[data-state="unknown"],
+.u-facts dd[data-state="not-applicable"],
+.u-facts dd[data-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
+  }
+  @media (forced-colors: active) {
+    .u-facts dd[data-state] {
+    color: CanvasText;
+    }
+  }
   .u-field-error {
   display: block;
   margin-top: var(--u-space-2);
   color: var(--u-color-on-surface);
   font-size: var(--u-font-size-small);
+  }
+  .u-table [data-state="unknown"],
+.u-table [data-state="not-applicable"],
+.u-table [data-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
   }
   .u-table-detail {
   width: var(--u-density-row);
@@ -45,6 +60,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  }
+  .u-table__status[data-state="error"] > td,
+.u-table__status[data-state="partial"] > td {
+  color: var(--u-color-on-surface);
+  border-inline-start: 3px solid var(--u-color-border-strong);
   }
 }
 @layer u.utilities {
@@ -240,6 +260,40 @@
     .u-root .u-app-brand {
     min-height: var(--u-target-coarse);
     align-content: center;
+    }
+  }
+  .u-card__price[data-state] {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+  }
+  .u-card[data-state="selected"] {
+  border-color: var(--u-color-primary);
+  box-shadow: inset 0 0 0 2px var(--u-color-primary);
+  }
+  .u-card[data-state="selected"] .u-card__selected {
+  display: inline-block;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+  }
+  .u-card[data-state="unavailable"] .u-card__media > img {
+  opacity: 0.55;
+  }
+  @media (forced-colors: active) {
+    .u-card[data-state="selected"] {
+
+    border: 3px solid Highlight;
+    }
+  }
+  .u-stat dd[data-state="unknown"],
+.u-stat dd[data-state="not-applicable"],
+.u-stat dd[data-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+  }
+  @media (forced-colors: active) {
+    .u-stat dd[data-state] {
+    color: CanvasText;
     }
   }
   .u-step-list [data-complete="true"]::before {

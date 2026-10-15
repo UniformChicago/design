@@ -1,0 +1,235 @@
+/* Card: a surface that groups one record. The listing card is the same block with a photo, a price and a row of
+   facts. A card that opens something puts one link in its title; the link's ::after covers the card, so the
+   whole card is the target while any button inside it (u-card__action) stays above it and keeps its own press.
+   <article class="u-card"><h3 class="u-card__title"><a class="u-card__link" href="…">Title</a></h3>…</article> */
+.u-card {
+  --u-card-ratio: 3 / 2;
+  position: relative;
+  /* Its own stacking context, so the link's cover and the buttons above it stay inside the card. */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+}
+
+/* Photo. The box has its ratio before the image arrives, so nothing moves when it loads or fails. */
+.u-card__media {
+  position: relative;
+  aspect-ratio: var(--u-card-ratio);
+  overflow: hidden;
+  background: var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+}
+
+.u-card__media > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* A status over the photo (Pending, Sold). It is text in a tag; the tag's fill only keeps it legible. */
+.u-card__status {
+  position: absolute;
+  inset-block-start: var(--u-space-3);
+  inset-inline-start: var(--u-space-3);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+}
+
+.u-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--u-space-2);
+  padding: var(--u-density-pad);
+}
+
+.u-card__title {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.u-card__meta {
+  margin: 0;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.u-card__price {
+  margin: 0;
+  font-size: var(--u-font-size-display-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--u-letter-spacing-tight);
+}
+
+.u-card__price[data-u-state] {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+
+/* Facts row: beds, baths, area. An icon, the number and, for assistive technology, the word. */
+.u-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-1) var(--u-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-card__facts > li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+
+.u-card__facts svg {
+  flex: none;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-card__actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--u-space-2);
+}
+
+/* Whole-card link. */
+.u-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.u-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--u-z-base);
+}
+
+/* The ring is drawn around the whole card (below); the link's own, around its text, is made invisible. */
+.u-card__link:focus-visible {
+  outline-color: transparent;
+}
+
+.u-card__link:focus-visible::after {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: calc(var(--u-state-focus-offset) * -1 - var(--u-state-focus-width));
+}
+
+/* Anything else that can be pressed sits above the link's cover. */
+.u-card__action {
+  position: relative;
+  z-index: var(--u-z-raised);
+}
+
+.u-card:has(.u-card__link:active) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+}
+
+@media (any-hover: hover) {
+  .u-card__link:hover {
+    text-decoration: underline;
+  }
+
+  .u-card:has(.u-card__link:hover) {
+    border-color: var(--u-color-border-strong);
+  }
+}
+
+/* Saved: a button inside the card whose name stays "Save"; aria-pressed says it is on. The pressed layer and a
+   check mark show it, so it reads as a state and not as a focus ring. */
+.u-card__action[aria-pressed="true"] {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  font-weight: 600;
+}
+
+@supports (content: "a" / "b") {
+  .u-card__action[aria-pressed="true"]::before {
+    content: "✓" / "";
+    margin-inline-end: var(--u-space-2);
+  }
+}
+
+/* Selected: a heavier edge and a written mark, so selection does not rest on color. */
+.u-card__selected {
+  display: none;
+}
+
+.u-card[data-u-state="selected"] {
+  border-color: var(--u-color-primary);
+  box-shadow: inset 0 0 0 2px var(--u-color-primary);
+}
+
+.u-card[data-u-state="selected"] .u-card__selected {
+  display: inline-block;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+}
+
+/* No longer available: the photo is muted and the tag says so. */
+.u-card[data-u-state="unavailable"] .u-card__media > img {
+  opacity: 0.55;
+}
+
+/* Loading: the photo box pulses and the title says Loading, so the words are never hidden. */
+.u-card[aria-busy="true"] .u-card__media {
+  animation: u-card-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
+}
+
+.u-card[aria-busy="true"] .u-card__title {
+  color: var(--u-color-on-surface-muted);
+}
+
+@keyframes u-card-pulse {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Room for the photo beside the text: two columns when the card is wide enough for both, one when it is not. */
+.u-card--horizontal {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+.u-card--horizontal .u-card__media {
+  aspect-ratio: auto;
+  min-block-size: 11rem;
+}
+
+@media (forced-colors: active) {
+  .u-card {
+    border-color: CanvasText;
+  }
+
+  .u-card[data-u-state="selected"] {
+    /* A box-shadow is not drawn in forced colors, so the edge itself gets heavier. */
+    border: 3px solid Highlight;
+  }
+
+  .u-card__link:focus-visible::after {
+    outline-color: Highlight;
+  }
+}

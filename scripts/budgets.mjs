@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
+import { entryProblems } from "./budget-entries.mjs";
 // Gzip budgets per shipped module. The published targets are core CSS ≤ 12 KB and core + app + site
 // (design.css) ≤ 30 KB; optional modules carry their own budgets. A budget measures download size, not
 // runtime latency.
@@ -20,15 +21,17 @@ const budgets = {
   // The icon sprite is fetched once and cached; icons.json is for tools and never loads on a page.
   "icons.svg": 11200,
   "icons.json": 10000,
-  "interactions.js": 5250,
+  "interactions.js": 6000,
   "context-menu.js": 4100,
-  "charts.js": 2450,
+  "charts.js": 3850,
+  "matrix.js": 2050,
   "strings.js": 2100,
   "format.js": 5200,
   "calculator.js": 4850,
   "agent-api.mjs": 3500,
   "theme.js": 36000,
-  "catalog.json": 40000,
+  // catalog.json is held per entry (below) with this total as a backstop.
+  "catalog.json": 80000,
   "map.js": 3450,
   "maplibre.js": 7400,
   "map-list.js": 7550,
@@ -46,4 +49,9 @@ for (const [path, max] of Object.entries(budgets)) {
   console.log(`${path}: ${bytes} gzip bytes / ${max}`);
   if (bytes > max) failed = true;
 }
+const problems = entryProblems(
+  JSON.parse(readFileSync(new URL("../dist/catalog.json", import.meta.url), "utf8")),
+);
+for (const problem of problems) console.log(problem);
+if (problems.length) failed = true;
 if (failed) process.exitCode = 1;
