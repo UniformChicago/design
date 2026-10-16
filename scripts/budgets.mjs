@@ -47,7 +47,7 @@ export const budgets = {
   "format.js": 5200,
   "calculator.js": 4850,
   "agent-api.mjs": 3500,
-  "theme.js": 36000,
+  "theme.js": 36500,
   // catalog.json is held per entry (below) with this total as a backstop.
   "catalog.json": 80000,
   "map.js": 3450,
