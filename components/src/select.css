@@ -40,6 +40,17 @@
   pointer-events: none;
 }
 
+.u-select:has(select:disabled)::after {
+  border-color: var(--u-color-border-strong);
+}
+
+/* Room for the caret on a coarse pointer, where the control is at least the touch size. */
+@media (any-pointer: coarse) {
+  .u-field .u-select select {
+    height: max(var(--u-target-coarse), var(--u-density-control));
+  }
+}
+
 @supports (appearance: base-select) {
   .u-field .u-select select,
   .u-field .u-select select::picker(select) {

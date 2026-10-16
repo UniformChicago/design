@@ -1,29 +1,35 @@
 # Actions (button)
 
-> Trigger an action or navigate using a correctly typed element.
+> Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## States
 
 - default
+- hover
+- pressed
+- focus
 - quiet
+- danger
 - disabled
 - busy
-- danger
+- long label
 
 ## Requirements
 
 - Use a button for actions and an anchor for navigation.
 - Set type=button outside submission actions.
-- Keep a visible label or accessible name; explain disabled actions.
+- Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon.
+- Explain a disabled action next to it, or prefer aria-disabled with an explanation so the button stays focusable.
 - Busy: keep the button focusable with aria-busy="true" and aria-disabled="true" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element.
+- Use u-button--danger for destructive actions and say what is destroyed in the label.
 
 ## Customization
 
-- Labels
-- Documented variants
-- Adjacent layout
+- Variants: u-button--quiet, u-button--danger, u-icon-button
+- Density: data-u-density="compact" on any container
+- Labels and icons (u-icon)
 
 ## Dependencies
 
@@ -31,16 +37,43 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Limitations
 
-- CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for multi-step forms.
+- CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for forms marked data-u-validate and for multi-step forms.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
 
+- `u-cluster`
 - `u-button`
 - `u-button--quiet`
+- `u-button--danger`
+- `u-icon-button`
+- `u-icon`
+- `u-icon--20`
+- `u-hint`
 
 ## Markup
 
 ```html
-<a class="u-button" href="#buttons">Primary action</a>
-<button class="u-button u-button--quiet" type="button">Quiet action</button>
+<div class="u-cluster">
+  <a class="u-button" href="#buttons">Primary action</a>
+  <button class="u-button u-button--quiet" type="button">Quiet action</button>
+  <button class="u-button u-button--danger" type="button">Delete draft</button>
+  <button class="u-button u-button--quiet u-icon-button" type="button" aria-label="Save to favorites">
+    <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>
+  </button>
+</div>
+<div class="u-cluster">
+  <button
+    class="u-button"
+    type="button"
+    aria-busy="true"
+    aria-disabled="true"
+    aria-describedby="buttons-status"
+  >
+    Saving…
+  </button>
+  <span class="u-hint" id="buttons-status" role="status">Saving your changes.</span>
+  <button class="u-button" type="button" disabled>Submit</button>
+  <span class="u-hint">Submit is available once every section is complete.</span>
+</div>
 ```

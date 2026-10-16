@@ -207,6 +207,9 @@ if (doc && !root.UniformDebug) {
     needs("[data-u-map-list]", "UniformMapList", "map-list.js");
     if (all("[data-u-calculator]").length && root.UniformCalculator && !root.UniformFormat)
       add("dependency", "calculator.js needs format.js (UniformFormat) loaded before it");
+    // Numeric fields of a validated form are parsed by format.js; without it they get only the browser's checks.
+    if (all("[data-u-validate] [data-u-number]").length && !root.UniformFormat)
+      add("dependency", "data-u-number fields need format.js (UniformFormat) to be parsed and validated");
   }
 
   // A map list whose cards carry attributes of their own and none of the default record fields.

@@ -188,6 +188,12 @@ const marks = ["wordmark", "real-estate", "transaction", "icon"]
 const STACKED = new Set([
   "typography",
   "forms",
+  "segmented",
+  "choice",
+  "switch",
+  "search",
+  "combobox",
+  "date",
   "progress",
   "callouts",
   "activity",

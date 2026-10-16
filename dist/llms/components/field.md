@@ -1,6 +1,6 @@
 # Fields (field)
 
-> Collect a labeled value with help and error feedback.
+> Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
@@ -11,54 +11,98 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - invalid
 - disabled
 - readonly
+- error summary
+- busy submit
+- long label
 
 ## Requirements
 
 - Associate a visible label with each control.
-- Link help and error text through aria-describedby.
+- Link hint text through aria-describedby. Give each field an error element (u-field__error, id <field id>-error, hidden) holding its message; name it in aria-describedby only while it shows.
 - Use aria-invalid=true only for an actual error.
+- Mark a one-page form data-u-validate and call UniformInteractions.mount(document). The script adds novalidate (never put it in the markup), shows and focuses the error summary on a submit with errors, prefixes the page title, clears each error live once fixed and adds new ones only on blur or change. Error text is never a live region.
+- Without JavaScript the browser validates natively; validate again on the server and re-render the form with a u-error-summary (data-u-error-summary) at the top, which the script focuses on load.
+- Whole-dollar fields: type=text inputmode=numeric data-u-number="whole"; rates: inputmode=decimal data-u-number="rate". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.
+- uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
 
 ## Customization
 
-- Label
-- Help text
-- Input type
-- Validation message
+- Label, hint and error text
+- Input type and inputmode
+- data-u-busy on the submit button: the status text while sending
+- Strings: validation.*
 
 ## Dependencies
 
 - design.css
+- interactions.js (forms marked data-u-validate)
+- format.js (fields marked data-u-number)
 
 ## Limitations
 
-- The kit styles invalid state and error text but does not validate values; validation is native or application code.
-- Outside the multi-step form, focus is not moved to the first invalid field.
+- Validation reads the browser's constraint validation and the number parser; rules beyond those (cross-field checks, server lookups) are application code that calls setCustomValidity.
+- A multi-step form (data-u-stepper) validates each step itself and does not show an error summary.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
 
 - `u-field`
-- `u-select`
+- `u-field__error`
 - `u-hint`
+- `u-select`
+- `u-choice`
+- `u-form-footer`
+- `u-button`
 
 ## Markup
 
 ```html
-<div class="u-field">
-  <label for="ex-deal">Transaction</label>
-  <input id="ex-deal" type="text" placeholder="e.g. 100 Example St" />
-</div>
-<div class="u-field">
-  <label for="ex-category">Category</label>
-  <span class="u-select">
-    <select id="ex-category" aria-describedby="ex-category-hint">
-      <option>agreement</option>
-      <option>disclosure</option>
-    </select>
-  </span>
-  <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
-</div>
-<div class="u-field">
-  <label for="ex-file">File</label>
-  <input id="ex-file" type="file" />
-</div>
+<form data-u-validate action="#forms">
+  <input type="hidden" name="attempt" data-u-attempt-key />
+  <div class="u-field">
+    <label for="ex-deal">Transaction</label>
+    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 100 Example St" />
+    <span class="u-field__error" id="ex-deal-error" hidden>Enter the property address.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-price">Offer price</label>
+    <input
+      id="ex-price"
+      name="price"
+      type="text"
+      inputmode="numeric"
+      data-u-number="whole"
+      required
+      aria-describedby="ex-price-hint"
+    />
+    <span class="u-hint" id="ex-price-hint">Whole dollars, for example 450,000.</span>
+    <span class="u-field__error" id="ex-price-error" hidden>Enter the offer price.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-rate">Interest rate (%)</label>
+    <input id="ex-rate" name="rate" type="text" inputmode="decimal" data-u-number="rate" />
+  </div>
+  <div class="u-field">
+    <label for="ex-category">Category</label>
+    <span class="u-select">
+      <select id="ex-category" name="category" aria-describedby="ex-category-hint">
+        <option>agreement</option>
+        <option>disclosure</option>
+      </select>
+    </span>
+    <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-notes">Notes</label>
+    <textarea id="ex-notes" name="notes" rows="3"></textarea>
+  </div>
+  <label class="u-choice"
+    ><input type="checkbox" name="terms" id="ex-terms" required /> I have read the disclosure</label
+  >
+  <span class="u-field__error" id="ex-terms-error" hidden>Confirm that you have read the disclosure.</span>
+  <div class="u-form-footer">
+    <span class="u-hint" role="status"></span>
+    <button class="u-button" type="submit" data-u-busy="Sending your offer…">Send offer</button>
+  </div>
+</form>
 ```

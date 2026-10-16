@@ -29,10 +29,14 @@
       "uniform:map-select": "A listing was selected in the map list. detail: { id }.",
       "uniform:map-preview": "A listing was previewed by hover or focus in the map list. detail: { id }.",
       "uniform:map-filter": "The visible listings changed. detail: { ids }.",
-      "uniform:map-retry": "The user asked to reload the map after a failure."
+      "uniform:map-retry": "The user asked to reload the map after a failure.",
+      "uniform:submit": "A form marked data-u-validate was submitted and is valid. detail: { key, wait(promise) }; wait() keeps the submit button busy until the promise settles and stops the browser's own submission.",
+      "uniform:submit-error": "The promise passed to detail.wait() of uniform:submit rejected. detail: { error }. The form's status element shows the validation.failed string.",
+      "uniform:combobox-search": "A combobox needs suggestions. detail: { query, signal, respond(promise or list) }; call respond() during the event, with strings or { value, label, detail }.",
+      "uniform:combobox-select": "A combobox suggestion was picked. detail: { value, label }."
     },
     "globals": {
-      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file) on a document or element.",
+      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation) on a document or element.",
       "UniformContextMenu": "Mounts context menus and returns a disposer.",
       "UniformStrings": "The string catalog: add or replace the text the kit scripts show, per language.",
       "UniformFormat": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.",
@@ -49,7 +53,7 @@
     },
     "attributes": {
       "data-u-state": {
-        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, and peek or expanded on the phone selection sheet. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card."
+        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek or expanded on the phone selection sheet. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card."
       },
       "data-u-series": {
         "description": "Series number (1 to 3) that picks a chart or legend color."
@@ -151,7 +155,7 @@
         "description": "Any control that stays disabled until its script has connected."
       },
       "data-u-busy": {
-        "description": "On a submit button: the status text shown while a submit is pending."
+        "description": "On a submit button: the status text shown while a submit is pending (multi-step forms and forms marked data-u-validate)."
       },
       "data-u-final-label": {
         "description": "On the next button: label shown on the last step."
@@ -163,7 +167,7 @@
         "description": "On <html>: makes the kit's scripts load debug.js, which reports setup problems to the console. ?u-debug in the URL does the same."
       },
       "data-u-ready": {
-        "description": "Set on a form once its script has connected."
+        "description": "Set on a form, field or control once its script has connected."
       },
       "data-u-collection": {
         "description": "Marks a searchable, filterable, sortable collection."
@@ -327,6 +331,27 @@
       "data-u-selection-review": {
         "description": "Selection panel: review of the selected record.",
         "dynamic": true
+      },
+      "data-u-validate": {
+        "description": "Marks a one-page form whose fields the kit validates, with an error summary."
+      },
+      "data-u-error-summary": {
+        "description": "The error summary of a validated form; rendered by the server or added by the script."
+      },
+      "data-u-attempt-key": {
+        "description": "On a hidden input in a validated form: holds the idempotency key of the current submit attempt."
+      },
+      "data-u-number": {
+        "description": "On a text input: parse its value as a number in the page locale, \"whole\" or \"rate\"."
+      },
+      "data-u-combobox": {
+        "description": "Marks a combobox: a label, a search field with a datalist, and the suggestions the script adds."
+      },
+      "data-u-combobox-value": {
+        "description": "On a hidden input in a combobox: receives the value of the picked suggestion."
+      },
+      "data-u-date-range": {
+        "description": "Marks a fieldset of two date inputs whose min and max follow each other."
       }
     }
   },

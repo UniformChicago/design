@@ -1,24 +1,63 @@
 {
   "id": "field",
   "title": "Fields",
-  "purpose": "Collect a labeled value with help and error feedback.",
+  "purpose": "Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.",
   "maturity": "preview",
   "source": "site/examples/forms.html",
-  "states": ["default", "required", "invalid", "disabled", "readonly"],
+  "states": [
+    "default",
+    "required",
+    "invalid",
+    "disabled",
+    "readonly",
+    "error summary",
+    "busy submit",
+    "long label"
+  ],
   "requirements": [
     "Associate a visible label with each control.",
-    "Link help and error text through aria-describedby.",
-    "Use aria-invalid=true only for an actual error."
+    "Link hint text through aria-describedby. Give each field an error element (u-field__error, id <field id>-error, hidden) holding its message; name it in aria-describedby only while it shows.",
+    "Use aria-invalid=true only for an actual error.",
+    "Mark a one-page form data-u-validate and call UniformInteractions.mount(document). The script adds novalidate (never put it in the markup), shows and focuses the error summary on a submit with errors, prefixes the page title, clears each error live once fixed and adds new ones only on blur or change. Error text is never a live region.",
+    "Without JavaScript the browser validates natively; validate again on the server and re-render the form with a u-error-summary (data-u-error-summary) at the top, which the script focuses on load.",
+    "Whole-dollar fields: type=text inputmode=numeric data-u-number=\"whole\"; rates: inputmode=decimal data-u-number=\"rate\". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.",
+    "uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success."
   ],
-  "customization": ["Label", "Help text", "Input type", "Validation message"],
-  "dependencies": ["design.css"],
+  "customization": [
+    "Label, hint and error text",
+    "Input type and inputmode",
+    "data-u-busy on the submit button: the status text while sending",
+    "Strings: validation.*"
+  ],
+  "dependencies": [
+    "design.css",
+    "interactions.js (forms marked data-u-validate)",
+    "format.js (fields marked data-u-number)"
+  ],
   "limitations": [
-    "The kit styles invalid state and error text but does not validate values; validation is native or application code.",
-    "Outside the multi-step form, focus is not moved to the first invalid field."
+    "Validation reads the browser's constraint validation and the number parser; rules beyond those (cross-field checks, server lookups) are application code that calls setCustomValidity.",
+    "A multi-step form (data-u-stepper) validates each step itself and does not show an error summary.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/validation.spec.mjs",
+    "npx playwright test tests/components/fields.spec.mjs",
+    "npx playwright test tests/no-js/controls.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "core",
-  "css": ["field.css", "choice.css"],
-  "blocks": ["u-choice", "u-choice-group", "u-field"]
+  "css": ["field.css"],
+  "blocks": ["u-error-summary", "u-field"],
+  "strings": [
+    "validation.summary",
+    "validation.title",
+    "validation.prefix",
+    "validation.number",
+    "validation.ambiguous",
+    "validation.busy",
+    "validation.failed"
+  ],
+  "behavior": ["interactions/parts/validation.js"]
 }

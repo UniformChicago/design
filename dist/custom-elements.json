@@ -192,7 +192,7 @@
         {
           "kind": "variable",
           "name": "UniformInteractions",
-          "description": "Mounts the native interactions (dialog, stepper, collection, file) on a document or element."
+          "description": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation) on a document or element."
         }
       ],
       "exports": [

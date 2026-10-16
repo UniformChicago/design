@@ -21,7 +21,7 @@ const budgets = {
   // The icon sprite is fetched once and cached; icons.json is for tools and never loads on a page.
   "icons.svg": 11200,
   "icons.json": 10000,
-  "interactions.js": 6000,
+  "interactions.js": 11300,
   "context-menu.js": 4100,
   "charts.js": 3850,
   "matrix.js": 2050,
@@ -36,7 +36,7 @@ const budgets = {
   "maplibre.js": 7400,
   "map-list.js": 7550,
   // Loaded only with data-u-debug or ?u-debug, so outside the core path; carries the pre-1.0 names inline.
-  "debug.js": 6450,
+  "debug.js": 6550,
   "vendor/maplibre/maplibre-gl.mjs": 350000,
   "vendor/maplibre/maplibre-gl-worker.mjs": 170000,
   "vendor/maplibre/maplibre-gl.css": 14000,

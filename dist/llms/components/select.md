@@ -1,6 +1,6 @@
 # Select (select)
 
-> Choose one option using native keyboard and form behavior.
+> Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
@@ -10,12 +10,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - required
 - invalid
 - disabled
+- long option
+- customizable picker
 
 ## Requirements
 
 - Wrap the select in u-select within u-field.
-- Browser picker styling is progressive; unsupported browsers retain native menus.
-- Searchable combobox behavior is not included.
+- Browser picker styling is progressive: inside @supports (appearance: base-select); other browsers keep the native menu, which is the fallback and fully usable.
+- For search-as-you-type over many options use the combobox.
 
 ## Customization
 
@@ -31,6 +33,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - The styled picker needs appearance: base-select; other browsers show the native menu.
 - No search, multi-select or asynchronous options.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
 
@@ -40,5 +43,23 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Markup
 
 ```html
-<div class="u-field"><label for="example-status">Status</label><span class="u-select"><select id="example-status"><option>Draft</option><option>Complete</option></select></span></div>
+<div class="u-field">
+  <label for="example-status">Status</label>
+  <span class="u-select"
+    ><select id="example-status" name="status">
+      <option>Draft</option>
+      <option>Under review</option>
+      <option>Complete</option>
+      <option>Withdrawn after the inspection period and returned to the seller</option>
+    </select></span
+  >
+</div>
+<div class="u-field">
+  <label for="example-county">County</label>
+  <span class="u-select"
+    ><select id="example-county" name="county" disabled>
+      <option>Choose a state first</option>
+    </select></span
+  >
+</div>
 ```

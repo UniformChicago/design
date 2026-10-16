@@ -1,18 +1,48 @@
-<div class="u-field">
-  <label for="ex-deal">Transaction</label>
-  <input id="ex-deal" type="text" placeholder="e.g. 100 Example St" />
-</div>
-<div class="u-field">
-  <label for="ex-category">Category</label>
-  <span class="u-select">
-    <select id="ex-category" aria-describedby="ex-category-hint">
-      <option>agreement</option>
-      <option>disclosure</option>
-    </select>
-  </span>
-  <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
-</div>
-<div class="u-field">
-  <label for="ex-file">File</label>
-  <input id="ex-file" type="file" />
-</div>
+<form data-u-validate action="#forms">
+  <input type="hidden" name="attempt" data-u-attempt-key />
+  <div class="u-field">
+    <label for="ex-deal">Transaction</label>
+    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 100 Example St" />
+    <span class="u-field__error" id="ex-deal-error" hidden>Enter the property address.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-price">Offer price</label>
+    <input
+      id="ex-price"
+      name="price"
+      type="text"
+      inputmode="numeric"
+      data-u-number="whole"
+      required
+      aria-describedby="ex-price-hint"
+    />
+    <span class="u-hint" id="ex-price-hint">Whole dollars, for example 450,000.</span>
+    <span class="u-field__error" id="ex-price-error" hidden>Enter the offer price.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-rate">Interest rate (%)</label>
+    <input id="ex-rate" name="rate" type="text" inputmode="decimal" data-u-number="rate" />
+  </div>
+  <div class="u-field">
+    <label for="ex-category">Category</label>
+    <span class="u-select">
+      <select id="ex-category" name="category" aria-describedby="ex-category-hint">
+        <option>agreement</option>
+        <option>disclosure</option>
+      </select>
+    </span>
+    <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-notes">Notes</label>
+    <textarea id="ex-notes" name="notes" rows="3"></textarea>
+  </div>
+  <label class="u-choice"
+    ><input type="checkbox" name="terms" id="ex-terms" required /> I have read the disclosure</label
+  >
+  <span class="u-field__error" id="ex-terms-error" hidden>Confirm that you have read the disclosure.</span>
+  <div class="u-form-footer">
+    <span class="u-hint" role="status"></span>
+    <button class="u-button" type="submit" data-u-busy="Sending your offer…">Send offer</button>
+  </div>
+</form>

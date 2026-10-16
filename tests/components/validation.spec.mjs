@@ -1,0 +1,311 @@
+import { test, expect } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { example, openControls } from "../support/controls.mjs";
+import { openKitPage } from "../support/kit-page.mjs";
+
+// Form validation, the GOV.UK pattern: the summary always shows on a submit with errors (even one) and takes
+// focus; the title gets "Error: "; after the first submit an error clears while typing once fixed, but a new
+// one is added only on blur or change; error text is never a live region; the script adds novalidate;
+// numbers are parsed in the page locale and never rewritten; a busy submit ignores repeats and rotates its key.
+const form = (page) => page.locator("form[data-u-validate]");
+const summary = (page) => page.locator(".u-error-summary");
+const submit = (page) => page.getByRole("button", { name: "Send offer" });
+const open = async (page, extra = {}) => {
+  await openControls(page, { body: example("forms"), ...extra });
+  await page.evaluate(() => (document.title = "Offer"));
+};
+const fillValid = async (page) => {
+  await page.locator("#ex-deal").fill("100 Example St");
+  await page.locator("#ex-price").fill("450,000");
+  await page.locator("#ex-terms").check();
+};
+
+test("the markup never carries novalidate; the script adds it and dispose takes it away", async ({
+  page,
+}) => {
+  expect(readFileSync(new URL("../../site/examples/forms.html", import.meta.url), "utf8")).not.toMatch(
+    /novalidate/i,
+  );
+  await open(page, { mount: false });
+  expect(await form(page).evaluate((el) => el.noValidate)).toBe(false);
+  await page.evaluate(() => (window.__dispose = UniformInteractions.mount(document)));
+  expect(await form(page).evaluate((el) => el.noValidate)).toBe(true);
+  await expect(form(page)).toHaveAttribute("data-u-ready", "");
+  await submit(page).click();
+  await expect(summary(page)).toBeVisible();
+  await page.evaluate(() => window.__dispose());
+  expect(await form(page).evaluate((el) => el.noValidate)).toBe(false);
+  await expect(summary(page)).toHaveCount(0);
+  expect(await page.title()).toBe("Offer");
+  await expect(page.locator("#ex-deal")).not.toHaveAttribute("aria-invalid", /./);
+  await expect(page.locator("#ex-deal-error")).toBeHidden();
+});
+
+test("a submit with errors shows and focuses the summary, prefixes the title and marks each field", async ({
+  page,
+}) => {
+  await open(page);
+  await submit(page).click();
+  await expect(summary(page)).toBeVisible();
+  await expect(summary(page)).toBeFocused();
+  expect(await page.title()).toBe("Error: Offer");
+  await expect(summary(page).getByRole("heading")).toHaveText("There is a problem");
+  await expect(summary(page).getByRole("link")).toHaveText([
+    "Enter the property address.",
+    "Enter the offer price.",
+    "Confirm that you have read the disclosure.",
+  ]);
+  for (const id of ["ex-deal", "ex-price", "ex-terms"]) {
+    await expect(page.locator(`#${id}`)).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator(`#${id}-error`)).toBeVisible();
+    await expect(page.locator(`#${id}`)).toHaveAttribute("aria-describedby", new RegExp(`\\b${id}-error\\b`));
+  }
+  // The error text reads "Error: <message>" to a screen reader; the prefix is visually hidden.
+  await expect(page.locator("#ex-deal-error")).toHaveText("Error: Enter the property address.");
+  await expect(page.locator("#ex-deal-error .u-sr")).toHaveText("Error: ");
+  // Never a live region.
+  for (const selector of [".u-error-summary", ".u-field__error"])
+    for (const el of await page.locator(selector).all()) {
+      expect(await el.getAttribute("aria-live")).toBeNull();
+      expect(await el.getAttribute("role")).toBeNull();
+      expect(await el.locator("[aria-live], [role='alert'], [role='status']").count()).toBe(0);
+    }
+  // A valid field does not point at a hidden error.
+  await expect(page.locator("#ex-category")).toHaveAttribute("aria-describedby", "ex-category-hint");
+});
+
+test("the summary shows for a single error too, and its link moves focus to the field", async ({ page }) => {
+  await open(page);
+  await page.locator("#ex-deal").fill("100 Example St");
+  await page.locator("#ex-terms").check();
+  await submit(page).click();
+  await expect(summary(page)).toBeFocused();
+  await expect(summary(page).getByRole("link")).toHaveText(["Enter the offer price."]);
+  await summary(page).getByRole("link").click();
+  await expect(page.locator("#ex-price")).toBeFocused();
+});
+
+test("after the first submit errors clear while typing, but new errors wait for blur or change", async ({
+  page,
+}) => {
+  await open(page);
+  // Before any submit nothing is flagged on blur.
+  await page.locator("#ex-deal").focus();
+  await page.locator("#ex-price").focus();
+  await expect(page.locator("#ex-deal")).not.toHaveAttribute("aria-invalid", /./);
+  await submit(page).click();
+  await expect(summary(page).getByRole("link")).toHaveCount(3);
+  await page.locator("#ex-deal").focus();
+  await page.keyboard.type("1");
+  // Cleared live, without leaving the field.
+  await expect(page.locator("#ex-deal")).toBeFocused();
+  await expect(page.locator("#ex-deal")).not.toHaveAttribute("aria-invalid", /./);
+  await expect(page.locator("#ex-deal-error")).toBeHidden();
+  await expect(page.locator("#ex-deal")).not.toHaveAttribute("aria-describedby", /ex-deal-error/);
+  await expect(summary(page).getByRole("link")).toHaveCount(2);
+  // Emptying it again adds no error while typing ...
+  await page.keyboard.press("Backspace");
+  await page.waitForTimeout(100);
+  await expect(page.locator("#ex-deal")).not.toHaveAttribute("aria-invalid", /./);
+  await expect(summary(page).getByRole("link")).toHaveCount(2);
+  // ... only when the field is left.
+  await page.locator("#ex-notes").focus();
+  await expect(page.locator("#ex-deal")).toHaveAttribute("aria-invalid", "true");
+  await expect(summary(page).getByRole("link")).toHaveCount(3);
+  // Fix everything: the summary goes and the title loses its prefix.
+  await fillValid(page);
+  await page.locator("#ex-notes").focus();
+  await expect(summary(page)).toBeHidden();
+  expect(await page.title()).toBe("Offer");
+});
+
+test("numbers are parsed in the page locale, ambiguous text is flagged and nothing is rewritten", async ({
+  page,
+}) => {
+  await open(page);
+  await fillValid(page);
+  const price = page.locator("#ex-price");
+  const rate = page.locator("#ex-rate");
+  await expect(price).toHaveAttribute("inputmode", "numeric");
+  await expect(rate).toHaveAttribute("inputmode", "decimal");
+  await price.fill("450.000");
+  await rate.fill("6,5");
+  await submit(page).click();
+  await expect(summary(page).getByRole("link")).toHaveText([
+    "This could be read two ways. Enter it like 450,000.",
+    "This could be read two ways. Enter it like 6.25.",
+  ]);
+  await expect(price).toHaveValue("450.000");
+  await expect(rate).toHaveValue("6,5");
+  await price.fill("four hundred");
+  await price.blur();
+  await expect(page.locator("#ex-price-error")).toHaveText("Error: Enter a number, like 450,000.");
+  await expect(price).toHaveValue("four hundred");
+  await price.fill("450,000");
+  await rate.fill("6.5");
+  await rate.blur();
+  await expect(summary(page)).toBeHidden();
+  await expect(price).toHaveValue("450,000");
+});
+
+test("a German page reads 450.000 as a whole number", async ({ page }) => {
+  await open(page, { html: 'lang="de"' });
+  await page.locator("#ex-deal").fill("Beispielstraße 1");
+  await page.locator("#ex-terms").check();
+  await page.locator("#ex-price").fill("450.000");
+  await page.evaluate(() =>
+    document.addEventListener("uniform:submit", (e) => e.detail.wait(new Promise(() => {}))),
+  );
+  await submit(page).click();
+  await expect(summary(page)).toBeHidden();
+  await expect(page.locator("#ex-price")).not.toHaveAttribute("aria-invalid", /./);
+});
+
+test("a busy submit keeps focus, ignores repeats, then rotates the attempt key", async ({ page }) => {
+  await open(page);
+  const key = page.locator("[data-u-attempt-key]");
+  const first = await key.inputValue();
+  expect(first).toMatch(/^[\w-]{8,}$/);
+  await page.evaluate(() => {
+    window.__submits = [];
+    document.addEventListener("uniform:submit", (event) => {
+      window.__submits.push(event.detail.key);
+      event.detail.wait(new Promise((resolve) => (window.__finish = resolve)));
+    });
+  });
+  await fillValid(page);
+  const url = page.url();
+  await submit(page).focus();
+  await page.keyboard.press("Enter");
+  await expect(submit(page)).toHaveAttribute("aria-busy", "true");
+  await expect(submit(page)).toHaveAttribute("aria-disabled", "true");
+  expect(await submit(page).evaluate((el) => el.disabled)).toBe(false);
+  await expect(submit(page)).toBeFocused();
+  await expect(page.locator("form [role='status']")).toHaveText("Sending your offer…");
+  await page.keyboard.press("Enter");
+  await submit(page).click({ force: true });
+  await submit(page).dispatchEvent("click");
+  expect(await page.evaluate(() => window.__submits)).toEqual([first]);
+  await page.evaluate(() => window.__finish());
+  await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
+  await expect(submit(page)).not.toHaveAttribute("aria-disabled", /./);
+  await expect(page.locator("form [role='status']")).toHaveText("");
+  const second = await key.inputValue();
+  expect(second).not.toBe(first);
+  expect(page.url()).toBe(url);
+  await submit(page).click();
+  expect(await page.evaluate(() => window.__submits)).toEqual([first, second]);
+});
+
+test("a failed submit says so where the user acted and tells the application", async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => {
+    document.addEventListener("uniform:submit", (event) =>
+      event.detail.wait(Promise.reject(new Error("503"))),
+    );
+    document.addEventListener(
+      "uniform:submit-error",
+      (event) => (window.__failed = event.detail.error.message),
+    );
+  });
+  await fillValid(page);
+  const key = await page.locator("[data-u-attempt-key]").inputValue();
+  await submit(page).click();
+  await expect(page.locator("form [role='status']")).toHaveText("Something went wrong. Try again.");
+  expect(await page.evaluate(() => window.__failed)).toBe("503");
+  await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
+  // The same attempt is retried with the same key.
+  expect(await page.locator("[data-u-attempt-key]").inputValue()).toBe(key);
+});
+
+test("a page the server rendered with errors focuses its summary, and the errors clear live", async ({
+  page,
+}) => {
+  const body = example("forms")
+    .replace(
+      "<form data-u-validate",
+      '<div class="u-error-summary" data-u-error-summary aria-labelledby="server-title"><h2 class="u-error-summary__title" id="server-title">There is a problem</h2><ul class="u-error-summary__list"><li><a href="#ex-deal">Enter the property address.</a></li></ul></div><form data-u-validate',
+    )
+    .replace(
+      'name="deal" type="text" required',
+      'name="deal" type="text" required aria-invalid="true" aria-describedby="ex-deal-error"',
+    )
+    .replace('id="ex-deal-error" hidden', 'id="ex-deal-error"');
+  // The summary sits inside the form in this kit; move it in, as a server template would render it.
+  await openControls(page, {
+    body: body.replace(/(<div class="u-error-summary"[\s\S]*?<\/div>)(<form data-u-validate[^>]*>)/, "$2$1"),
+  });
+  await expect(summary(page)).toBeFocused();
+  await page.locator("#ex-deal").fill("1 Example St");
+  await expect(page.locator("#ex-deal")).not.toHaveAttribute("aria-invalid", /./);
+  await expect(summary(page)).toBeHidden();
+});
+
+test("the words come from the string catalog", async ({ page }) => {
+  await open(page, {
+    options: { strings: { "validation.summary": "Fix these", "validation.title": "Problem – {title}" } },
+  });
+  await submit(page).click();
+  await expect(summary(page).getByRole("heading")).toHaveText("Fix these");
+  expect(await page.title()).toBe("Problem – Offer");
+});
+
+test("a multi-step form keeps its own validation", async ({ page }) => {
+  await openControls(page, {
+    body: '<form data-u-validate data-u-stepper><div data-u-step><input id="a" required /></div></form>',
+  });
+  await expect(page.locator("form")).not.toHaveAttribute("data-u-ready", /./);
+  await expect(page.locator(".u-error-summary")).toHaveCount(0);
+});
+
+test("the error summary and invalid fields have no axe violations in both themes", async ({ page }) => {
+  const { default: AxeBuilder } = await import("@axe-core/playwright");
+  for (const theme of ["light", "dark"]) {
+    await open(page, { html: `lang="en" data-u-theme="${theme}"` });
+    await submit(page).click();
+    await expect(summary(page)).toBeVisible();
+    const { violations } = await new AxeBuilder({ page }).include("main").analyze();
+    expect(violations.map((v) => v.id)).toEqual([]);
+  }
+});
+
+test("a submit that leaves the page stays busy until it has left: no second request", async ({ page }) => {
+  test.setTimeout(30_000);
+  let posts = 0;
+  await page.route("**/slow-post", async (route) => {
+    posts++;
+    await new Promise((resolve) => setTimeout(resolve, 8000));
+    await route.fulfill({ contentType: "text/html", body: "<p>done</p>" }).catch(() => {});
+  });
+  await openControls(page, {
+    body:
+      '<form data-u-validate method="post" action="/slow-post"><input type="hidden" name="k" data-u-attempt-key />' +
+      '<input id="n" name="n" required value="x" /><button type="submit">Send</button><p role="status"></p></form>',
+  });
+  const send = page.getByRole("button", { name: "Send" });
+  const box = await send.boundingBox();
+  // Clicked from the page, so the test does not wait for the navigation the click starts; the page cannot
+  // be queried while that navigation is pending, so the busy state is read in the same step.
+  expect(
+    await send.evaluate((button) => {
+      button.click();
+      return [button.getAttribute("aria-busy"), button.getAttribute("aria-disabled")];
+    }),
+  ).toEqual(["true", "true"]);
+  // Well past any fixed release time, a real second press on the still-displayed page sends nothing.
+  await page.waitForTimeout(5500);
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await page.waitForTimeout(500);
+  expect(posts).toBe(1);
+});
+
+test("debug mode reports number fields when format.js is missing", async ({ page }) => {
+  await openKitPage(page, {
+    query: "?u-debug",
+    scripts: ["strings.js", "interactions.js"],
+    body: '<form data-u-validate><input data-u-number="whole" inputmode="numeric" /></form>',
+  });
+  await page.waitForFunction(() => globalThis.UniformDebug);
+  const found = await page.evaluate(() => UniformDebug.scan());
+  expect(JSON.stringify(found)).toContain("data-u-number fields need format.js");
+});

@@ -11,7 +11,9 @@
   background: var(--u-color-primary);
   color: var(--u-color-on-primary);
   font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
+  text-align: center;
   text-decoration: none;
+  overflow-wrap: anywhere;
   cursor: pointer;
   transition-property: transform;
   transition-duration: var(--u-motion-duration-fast);
@@ -20,6 +22,11 @@
 
 .u-root a.u-button {
   color: var(--u-color-on-primary);
+}
+
+/* An icon beside the label keeps its size; the label wraps rather than overflowing a narrow container. */
+.u-button > .u-icon {
+  flex: none;
 }
 
 .u-root a.u-button--quiet {
@@ -92,6 +99,28 @@
   .u-button[aria-busy="true"] {
     border-style: dashed;
     border-color: ButtonText;
+  }
+  /* The system palette drops fills, so every button keeps a visible edge, and an unavailable one reads as
+     GrayText the way a native disabled button does. */
+  .u-button {
+    border-color: ButtonText;
+  }
+  .u-button:disabled,
+  .u-button[aria-disabled="true"]:not([aria-busy="true"]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+/* Increased contrast: the quiet and danger edges are drawn at the strong control boundary and a little
+   thicker, so the button shape does not depend on a hairline. */
+@media (prefers-contrast: more) {
+  .u-button--quiet,
+  .u-button--danger {
+    border-width: 2px;
+  }
+  .u-button--quiet {
+    border-color: var(--u-color-border-strong);
   }
 }
 

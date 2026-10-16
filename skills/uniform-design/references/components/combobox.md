@@ -1,0 +1,89 @@
+# Combobox (combobox)
+
+> Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+## States
+
+- closed
+- suggestions
+- active option
+- loading
+- no matches
+- error
+- offline
+
+## Requirements
+
+- Wrap a label and a u-search field in an element marked data-u-combobox. Give the input a datalist (list attribute) so it suggests and submits without script.
+- The script takes over: role=combobox, aria-expanded, aria-controls and aria-activedescendant on the input, a listbox popup and a role=status line. Focus never leaves the input.
+- Keys follow the APG combobox: Down and Up move through suggestions (Alt+Down opens without moving), Enter picks, Escape closes or else clears, Tab closes.
+- For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.
+- A pick dispatches uniform:combobox-select with { value, label } and fills a hidden input marked data-u-combobox-value.
+
+## Customization
+
+- Label and placeholder
+- Suggestion source (datalist or uniform:combobox-search)
+- Strings: combobox.*
+
+## Dependencies
+
+- design.css
+- interactions.js
+- UniformInteractions.mount(document)
+
+## Limitations
+
+- Shows at most ten datalist suggestions; an asynchronous source decides its own count.
+- The popup is placed below the field and is not repositioned to stay in the viewport.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+## Classes
+
+- `u-combobox`
+- `u-search`
+- `u-icon`
+- `u-icon--20`
+- `u-search__icon`
+- `u-search__input`
+- `u-search__clear`
+- `u-button`
+- `u-hint`
+
+## Markup
+
+```html
+<form class="u-combobox" data-u-combobox action="#select">
+  <label for="combobox-area">Area or address</label>
+  <div class="u-search">
+    <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true">
+      <use href="dist/icons.svg#u-icon-map-pin" />
+    </svg>
+    <input
+      class="u-search__input"
+      id="combobox-area"
+      name="area"
+      type="search"
+      list="combobox-area-list"
+      autocomplete="off"
+      aria-describedby="combobox-area-hint"
+    />
+    <button class="u-search__clear" type="button" aria-label="Clear area" disabled>
+      <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
+    </button>
+    <button class="u-button" type="submit">Search</button>
+  </div>
+  <input type="hidden" name="area-id" data-u-combobox-value />
+  <datalist id="combobox-area-list">
+    <option value="Lakeview">Neighborhood</option>
+    <option value="Lake Forest">City</option>
+    <option value="Lincoln Park">Neighborhood</option>
+    <option value="Logan Square">Neighborhood</option>
+    <option value="60614">ZIP code</option>
+    <option value="100 Example Street">Address</option>
+  </datalist>
+  <span class="u-hint" id="combobox-area-hint">A neighborhood, city, ZIP code or street address.</span>
+</form>
+```

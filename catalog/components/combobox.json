@@ -1,0 +1,38 @@
+{
+  "id": "combobox",
+  "title": "Combobox",
+  "purpose": "Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.",
+  "maturity": "preview",
+  "source": "site/examples/combobox.html",
+  "states": ["closed", "suggestions", "active option", "loading", "no matches", "error", "offline"],
+  "requirements": [
+    "Wrap a label and a u-search field in an element marked data-u-combobox. Give the input a datalist (list attribute) so it suggests and submits without script.",
+    "The script takes over: role=combobox, aria-expanded, aria-controls and aria-activedescendant on the input, a listbox popup and a role=status line. Focus never leaves the input.",
+    "Keys follow the APG combobox: Down and Up move through suggestions (Alt+Down opens without moving), Enter picks, Escape closes or else clears, Tab closes.",
+    "For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.",
+    "A pick dispatches uniform:combobox-select with { value, label } and fills a hidden input marked data-u-combobox-value."
+  ],
+  "customization": [
+    "Label and placeholder",
+    "Suggestion source (datalist or uniform:combobox-search)",
+    "Strings: combobox.*"
+  ],
+  "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": [
+    "Shows at most ten datalist suggestions; an asynchronous source decides its own count.",
+    "The popup is placed below the field and is not repositioned to stay in the viewport.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/combobox.spec.mjs",
+    "npx playwright test tests/no-js/controls.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["combobox.css"],
+  "blocks": ["u-combobox"],
+  "strings": ["combobox.loading", "combobox.empty", "combobox.error", "combobox.offline", "combobox.count"],
+  "behavior": ["interactions/parts/combobox.js"]
+}

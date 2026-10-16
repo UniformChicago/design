@@ -465,6 +465,7 @@
   background: transparent;
   cursor: pointer;
   margin-block: var(--u-space-3);
+  margin-inline: 0;
   min-height: var(--u-target-fine);
 }
 
@@ -567,6 +568,41 @@
 @media (any-pointer: coarse) {
   .u-slider {
     min-height: var(--u-target-coarse);
+  }
+}
+
+.u-slider:disabled {
+  cursor: not-allowed;
+}
+
+.u-slider:disabled::-webkit-slider-thumb {
+  background: var(--u-color-on-surface-muted);
+}
+
+.u-slider:disabled::-moz-range-thumb {
+  background: var(--u-color-on-surface-muted);
+}
+
+@media (forced-colors: active) {
+  @supports (forced-color-adjust: none) {
+    .u-slider::-webkit-slider-runnable-track {
+      forced-color-adjust: none;
+      background: GrayText;
+    }
+    .u-slider::-moz-range-track {
+      forced-color-adjust: none;
+      background: GrayText;
+    }
+    .u-slider::-webkit-slider-thumb {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Canvas;
+    }
+    .u-slider::-moz-range-thumb {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Canvas;
+    }
   }
 }
 .u-sparkline {

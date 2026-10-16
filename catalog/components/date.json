@@ -1,0 +1,31 @@
+{
+  "id": "date",
+  "title": "Date and range",
+  "purpose": "Enter a date, time or date range with the browser's native inputs, styled as fields.",
+  "maturity": "preview",
+  "source": "site/examples/date.html",
+  "states": ["empty", "filled", "invalid", "disabled", "range out of order", "narrow container"],
+  "requirements": [
+    "Use input type=date (or time, datetime-local, month) inside u-field; the browser supplies the picker and the locale's order.",
+    "A range is a fieldset (u-date-range, data-u-date-range) with a legend and two date fields in u-date-range__fields; they sit side by side when the container is at least 26rem wide.",
+    "With interactions.js mounted (UniformInteractions.mount(document)) the end date's min follows the start and the start's max follows the end, so impossible ranges are refused by the picker and by validation; these limits only ever tighten an authored min or max."
+  ],
+  "customization": ["min and max", "Labels", "Container width decides one or two columns"],
+  "dependencies": ["design.css", "interactions.js (date ranges)"],
+  "limitations": [
+    "Values are calendar dates (yyyy-mm-dd) without a time zone; a time with a zone is application data (see UniformFormat).",
+    "The picker's look is the browser's own.",
+    "Safari on iOS shows today's date in an empty date input; that is the native control, and the value stays empty.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/fields.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["date.css"],
+  "blocks": ["u-date-range"],
+  "behavior": ["interactions/parts/date.js"]
+}

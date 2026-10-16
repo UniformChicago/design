@@ -32,6 +32,10 @@
   border-color: var(--u-color-warning);
   background: linear-gradient(90deg, var(--u-color-warning) 50%, transparent 50%);
   }
+  .u-choice-group > :is(.u-hint, .u-field-error) {
+  flex-basis: 100%;
+  margin: 0;
+  }
   .u-facts dd[data-state="unknown"],
 .u-facts dd[data-state="not-applicable"],
 .u-facts dd[data-state="withheld"] {
@@ -45,8 +49,9 @@
   .u-field-error {
   display: block;
   margin-top: var(--u-space-2);
-  color: var(--u-color-on-surface);
+  color: var(--u-color-danger);
   font-size: var(--u-font-size-small);
+  font-weight: 600;
   }
   .u-table [data-state="unknown"],
 .u-table [data-state="not-applicable"],
@@ -283,6 +288,28 @@
 
     border: 3px solid Highlight;
     }
+  }
+  .u-combobox[data-state="loading"] .u-combobox__message::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-combobox-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+  }
+  .u-combobox[data-state="error"] .u-combobox__message {
+  color: var(--u-color-on-surface);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .u-combobox[data-state="loading"] .u-combobox__message::before {
+    animation: none;
+    }
+  }
+  .u-date-range__fields > :is(.u-hint, .u-field-error) {
+  grid-column: 1 / -1;
+  margin-block-start: 0;
   }
   .u-stat dd[data-state="unknown"],
 .u-stat dd[data-state="not-applicable"],

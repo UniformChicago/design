@@ -1,24 +1,32 @@
 {
   "id": "button",
   "title": "Actions",
-  "purpose": "Trigger an action or navigate using a correctly typed element.",
+  "purpose": "Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.",
   "maturity": "preview",
   "source": "site/examples/buttons.html",
-  "states": ["default", "quiet", "disabled", "busy", "danger"],
+  "states": ["default", "hover", "pressed", "focus", "quiet", "danger", "disabled", "busy", "long label"],
   "requirements": [
     "Use a button for actions and an anchor for navigation.",
     "Set type=button outside submission actions.",
-    "Keep a visible label or accessible name; explain disabled actions.",
-    "Busy: keep the button focusable with aria-busy=\"true\" and aria-disabled=\"true\" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element."
+    "Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon.",
+    "Explain a disabled action next to it, or prefer aria-disabled with an explanation so the button stays focusable.",
+    "Busy: keep the button focusable with aria-busy=\"true\" and aria-disabled=\"true\" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element.",
+    "Use u-button--danger for destructive actions and say what is destroyed in the label."
   ],
-  "customization": ["Labels", "Documented variants", "Adjacent layout"],
+  "customization": [
+    "Variants: u-button--quiet, u-button--danger, u-icon-button",
+    "Density: data-u-density=\"compact\" on any container",
+    "Labels and icons (u-icon)"
+  ],
   "dependencies": ["design.css"],
   "limitations": [
-    "CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for multi-step forms."
+    "CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for forms marked data-u-validate and for multi-step forms.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
   "verification": [
     "npm run test:contracts",
     "npm run test:a11y",
+    "npx playwright test tests/components/actions.spec.mjs",
     "npx playwright test tests/busy-button.spec.mjs"
   ],
   "introduced": "1.0.0",

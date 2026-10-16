@@ -22,7 +22,7 @@ const { layout: matrix, render: renderMatrix } = globalThis.UniformMatrix;
 const STATUS = ["success", "warning", "danger", "info"];
 const CHARTS_BUDGET = 3850;
 const MATRIX_BUDGET = 2050;
-const INTERACTIONS_BUDGET = 6000;
+const INTERACTIONS_BUDGET = 11300; // scripts/budgets.mjs; raised for the controls parts
 
 // --- Engine ----------------------------------------------------------------------------------------
 

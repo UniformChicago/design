@@ -1,0 +1,144 @@
+/* Search field: a native search input in a pill, with a leading search icon, an optional clear button and
+   an optional submit button. Without script it is a plain search form; with script the clear button appears
+   once there is text. The icon and the clear button overlap the input's padding, so the input itself draws
+   the boundary and the focus ring.
+     <form class="u-search" role="search">
+       <label class="u-sr" for="q">Search listings</label>
+       <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="icons.svg#u-icon-search" /></svg>
+       <input class="u-search__input" id="q" name="q" type="search" />
+       <button class="u-search__clear" type="button" aria-label="Clear search" disabled>…</button>
+       <button class="u-button" type="submit">Search</button>
+     </form> */
+.u-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-inline-size: 100%;
+  margin: 0;
+}
+
+.u-search__icon {
+  position: relative;
+  z-index: var(--u-z-raised);
+  flex: none;
+  margin-inline: var(--u-space-3) calc(-1.25rem - var(--u-space-3));
+  color: var(--u-color-on-surface-muted);
+  pointer-events: none;
+}
+
+.u-search__input {
+  flex: 1 1 auto;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: var(--u-density-control);
+  margin: 0;
+  padding-block: 0;
+  padding-inline: var(--u-space-4) calc(var(--u-density-control) - 8px + var(--u-space-2));
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 400 var(--u-font-size-body)/var(--u-line-height-normal) var(--u-font-sans);
+  text-overflow: ellipsis;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.u-search__icon + .u-search__input {
+  padding-inline-start: calc(var(--u-space-3) + 1.25rem + var(--u-space-2));
+}
+
+.u-search__input::placeholder {
+  color: var(--u-color-on-surface-muted);
+  opacity: 1;
+}
+
+.u-search__clear {
+  position: relative;
+  z-index: var(--u-z-raised);
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  /* A little inside the input; the touch size on a coarse pointer (below). */
+  inline-size: calc(var(--u-density-control) - 8px);
+  block-size: calc(var(--u-density-control) - 8px);
+  margin: 0;
+  margin-inline-start: calc(8px - var(--u-density-control) - var(--u-space-1));
+  margin-inline-end: var(--u-space-1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--u-radius-full);
+  background: transparent;
+  color: var(--u-color-on-surface-muted);
+  cursor: pointer;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+/* The clear button needs the script; until it has mounted, or while the field is empty, it is not shown. */
+.u-search:not([data-u-ready]) .u-search__clear,
+.u-search__clear[hidden] {
+  display: none;
+}
+
+@media (any-hover: hover) {
+  .u-search__clear:hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+}
+
+.u-search__clear:active {
+  background: var(--u-state-pressed-layer);
+  color: var(--u-color-on-surface);
+  transform: scale(var(--u-state-pressed-scale));
+}
+
+/* A submit button follows the field. */
+.u-search > .u-button {
+  flex: none;
+  margin-inline-start: var(--u-space-2);
+  border-radius: var(--u-radius-full);
+}
+
+/* The kit draws its own clear button once the script runs; until then the browser's own stays. */
+@supports selector(::-webkit-search-cancel-button) {
+  .u-search[data-u-ready] .u-search__input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+  }
+}
+
+@media (any-pointer: coarse) {
+  .u-search__input {
+    min-block-size: max(var(--u-target-coarse), var(--u-density-control));
+    padding-inline-end: calc(var(--u-target-coarse) + var(--u-space-2));
+  }
+  .u-search__clear {
+    inline-size: var(--u-target-coarse);
+    block-size: var(--u-target-coarse);
+    margin-inline-start: calc(-1 * var(--u-target-coarse) - var(--u-space-1));
+  }
+}
+
+/* On glass (a search bar over a photo or map) the field takes the material's tint. Its text is primary
+   text, which every material carries; the clear glass material carries no muted text, so the placeholder
+   and icon there are primary too. */
+.u-glass .u-search__input {
+  background: transparent;
+}
+
+.u-glass[data-u-material="glass"] .u-search__input::placeholder,
+.u-glass[data-u-material="glass"] .u-search__icon,
+.u-glass[data-u-material="glass"] .u-search__clear {
+  color: var(--u-color-on-surface);
+}
+
+@media (forced-colors: active) {
+  .u-search__icon,
+  .u-search__clear {
+    color: CanvasText;
+  }
+}

@@ -9,6 +9,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - empty
 - selected
 - invalid
+- disabled
 
 ## Requirements
 
@@ -31,6 +32,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents.
 - It never uploads or reads file contents; the server must validate and authorize every file.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
 
@@ -41,13 +43,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ```html
 <div class="u-field">
-  <label for="example-file">Sample PDF</label
-  ><input
+  <label for="example-file">Sample PDF</label>
+  <input
     id="example-file"
     type="file"
     accept="application/pdf,.pdf"
     data-u-file
     aria-describedby="example-file-status"
-  /><span id="example-file-status" role="status" class="u-hint">No file selected.</span>
+  />
+  <span id="example-file-status" role="status" class="u-hint">No file selected.</span>
 </div>
 ```

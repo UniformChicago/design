@@ -6,6 +6,7 @@ import { readFileSync, writeFileSync, readdirSync, mkdirSync, rmSync, existsSync
 import { join, dirname, resolve, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createHash } from "node:crypto";
+import { gzipSync } from "node:zlib";
 import { contoursSvg } from "../atmosphere/waves.js";
 
 import { buildCatalog, catalogMarkdown, loadCatalog, cssSources, LAYERS, MODULES } from "./catalog.mjs";
@@ -22,6 +23,7 @@ import { agentSurfaces } from "./agent-surfaces.mjs";
 import { cdnManifest } from "./cdn.mjs";
 import { skillFiles, SKILL_DIR } from "./skill.mjs";
 import { behaviorScript, behaviorProblems } from "./behaviors.mjs";
+import { stripLineComments } from "./strip-comments.mjs";
 import {
   loadIcons,
   sprite,
@@ -109,7 +111,32 @@ const sources = cssSources(ROOT, catalogSource);
     process.exit(1);
   }
   for (const kind of ["foundations", "components", "patterns"])
-    for (const item of catalogSource[kind]) delete item.behavior;
+    for (const item of catalogSource[kind]) {
+      // Measured weight, in gzip bytes, of the entry's own script: its behavior parts as placed in
+      // interactions.js (comments removed), plus the standalone dist/<id>.js it depends on, if it has one
+      // (charts.js, calculator.js, context-menu.js …). Shared scripts (interactions core, strings.js,
+      // format.js, map renderers) are not counted; dist/cdn.json lists every file.
+      if (kind !== "foundations") {
+        const own = `${item.id}.js`;
+        const script =
+          (item.dependencies || []).some((dep) => dep.split(" ")[0] === own) &&
+          existsSync(join(ROOT, "interactions", own));
+        item.weight = {
+          js:
+            gzipBytes(
+              (item.behavior || []).map((path) =>
+                stripLineComments(readFileSync(join(ROOT, path), "utf8"), path),
+              ),
+            ) + (script ? gzipBytes([behaviorScript(ROOT, item.id)]) : 0),
+        };
+      }
+      delete item.behavior;
+    }
+}
+// Gzip bytes of the joined texts, 0 for none: a component's measured weight in the catalog.
+function gzipBytes(texts) {
+  const text = texts.join("\n").trim();
+  return text ? gzipSync(text).length : 0;
 }
 // Keep explanatory comments in source; omit them from the shipped stylesheets.
 const strip = (css) =>
@@ -128,6 +155,15 @@ const moduleCss = (module) =>
     ),
   ).join("");
 const modules = Object.fromEntries(MODULES.map((module) => [module, moduleCss(module)]));
+// Measured weight, in gzip bytes, of each entry's own stylesheet sources as shipped (comments removed).
+for (const kind of ["components", "patterns"])
+  for (const item of catalogSource[kind])
+    item.weight = {
+      css: gzipBytes(
+        (item.css || []).map((f) => strip(readFileSync(join(ROOT, "components/src", f), "utf8"))),
+      ),
+      ...item.weight,
+    };
 put("core.css", tokensCss + modules.core);
 put("app.css", HEADER + ORDER + modules.app);
 put("site.css", HEADER + ORDER + modules.site);

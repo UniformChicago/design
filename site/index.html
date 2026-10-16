@@ -49,6 +49,9 @@
           <li><a href="#facts">Facts</a></li>
           <li><a href="#tables">Tables</a></li>
           <li><a href="#forms">Forms</a></li>
+          <li><a href="#choices">Choices and switches</a></li>
+          <li><a href="#search">Search and combobox</a></li>
+          <li><a href="#dates">Dates</a></li>
           <li><a href="#sliders">Sliders</a></li>
           <li><a href="#navigation">Navigation</a></li>
           <li><a href="#empty">Empty state</a></li>
@@ -256,9 +259,39 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="forms" aria-labelledby="forms-h">
           <h2 id="forms-h" class="s-h2">Forms</h2>
           <p>
-            Wrap or associate every control with its label. Validation and error messages belong to your app.
+            Wrap or associate every control with its label. Mark a form
+            <code class="u-code">data-u-validate</code> and the script shows an error summary on submit,
+            clears errors as they are fixed and parses numbers in the page language; without it the browser
+            and your server validate. Submit this one empty to see it.
           </p>
           <!--example:forms-->
+        </section>
+
+        <section id="choices" aria-labelledby="choices-h">
+          <h2 id="choices-h" class="s-h2">Choices and switches</h2>
+          <p>
+            Native radios drawn as a segmented control, checkboxes and radios inside their labels, and a
+            checkbox with <code class="u-code">role="switch"</code> for settings that apply at once.
+          </p>
+          <!--example:segmented-->
+          <!--example:choice-->
+          <!--example:switch-->
+        </section>
+
+        <section id="search" aria-labelledby="search-h">
+          <h2 id="search-h" class="s-h2">Search and combobox</h2>
+          <p>
+            A search field with a clear button, and a combobox that suggests areas and addresses while focus
+            stays in the field. Without scripts the combobox is a datalist input that submits.
+          </p>
+          <!--example:search-->
+          <!--example:combobox-->
+        </section>
+
+        <section id="dates" aria-labelledby="dates-h">
+          <h2 id="dates-h" class="s-h2">Dates</h2>
+          <p>Native date inputs; a range keeps its end after its start.</p>
+          <!--example:date-->
         </section>
 
         <section id="sliders" aria-labelledby="sliders-h">

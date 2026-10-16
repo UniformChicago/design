@@ -1,22 +1,27 @@
 {
   "id": "select",
   "title": "Select",
-  "purpose": "Choose one option using native keyboard and form behavior.",
+  "purpose": "Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.",
   "maturity": "preview",
   "source": "site/examples/select.html",
-  "states": ["default", "required", "invalid", "disabled"],
+  "states": ["default", "required", "invalid", "disabled", "long option", "customizable picker"],
   "requirements": [
     "Wrap the select in u-select within u-field.",
-    "Browser picker styling is progressive; unsupported browsers retain native menus.",
-    "Searchable combobox behavior is not included."
+    "Browser picker styling is progressive: inside @supports (appearance: base-select); other browsers keep the native menu, which is the fallback and fully usable.",
+    "For search-as-you-type over many options use the combobox."
   ],
   "customization": ["Label", "Options", "Required/disabled state"],
   "dependencies": ["design.css"],
   "limitations": [
     "The styled picker needs appearance: base-select; other browsers show the native menu.",
-    "No search, multi-select or asynchronous options."
+    "No search, multi-select or asynchronous options.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/fields.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["select.css"],

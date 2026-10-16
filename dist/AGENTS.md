@@ -62,24 +62,40 @@ Limitations: Events appear in the order the markup gives them; the kit does not 
 
 ## button: Actions
 
-Trigger an action or navigate using a correctly typed element.
+Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
 
-Maturity: preview. States: default, quiet, disabled, busy, danger.
+Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabled, busy, long label.
 
 - Use a button for actions and an anchor for navigation.
 - Set type=button outside submission actions.
-- Keep a visible label or accessible name; explain disabled actions.
+- Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon.
+- Explain a disabled action next to it, or prefer aria-disabled with an explanation so the button stays focusable.
 - Busy: keep the button focusable with aria-busy="true" and aria-disabled="true" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element.
+- Use u-button--danger for destructive actions and say what is destroyed in the label.
 
 Dependencies: design.css.
 
-Customization: Labels, Documented variants, Adjacent layout.
+Customization: Variants: u-button--quiet, u-button--danger, u-icon-button, Density: data-u-density="compact" on any container, Labels and icons (u-icon).
 
-Limitations: CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for multi-step forms.
+Limitations: CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for forms marked data-u-validate and for multi-step forms. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
-<a class="u-button" href="#buttons">Primary action</a>
-<button class="u-button u-button--quiet" type="button">Quiet action</button>
+<div class="u-cluster">
+  <a class="u-button" href="#buttons">Primary action</a>
+  <button class="u-button u-button--quiet" type="button">Quiet action</button>
+  <button class="u-button u-button--danger" type="button">Delete draft</button>
+  <button class="u-button u-button--quiet u-icon-button" type="button" aria-label="Save to favorites">
+    <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>
+  </button>
+</div>
+<div class="u-cluster">
+  <button class="u-button" type="button" aria-busy="true" aria-disabled="true" aria-describedby="buttons-status">
+    Saving…
+  </button>
+  <span class="u-hint" id="buttons-status" role="status">Saving your changes.</span>
+  <button class="u-button" type="button" disabled>Submit</button>
+  <span class="u-hint">Submit is available once every section is complete.</span>
+</div>
 ```
 
 ## card: Card and listing card
@@ -664,6 +680,91 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
 </div>
 ```
 
+## choice: Checkbox and radio
+
+Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.
+
+Maturity: preview. States: default, checked, indeterminate, focus, disabled, invalid, long labels.
+
+- Wrap each native input in a label (u-choice) so the words are part of the hit area.
+- Group related choices in a fieldset (u-choice-group) with a legend.
+- Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows.
+
+Dependencies: design.css.
+
+Customization: u-choice-group--stack (one per line), u-choice__hint (a line under one choice), Density: data-u-density="compact".
+
+Limitations: The box and circle are the browser's own, tinted with accent-color; their exact drawing differs by browser. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+```html
+<fieldset class="u-choice-group">
+  <legend>Property type</legend>
+  <label class="u-choice"><input type="checkbox" name="choice-type" value="house" checked /> House</label>
+  <label class="u-choice"><input type="checkbox" name="choice-type" value="condo" /> Condo</label>
+  <label class="u-choice"><input type="checkbox" name="choice-type" value="townhouse" /> Townhouse</label>
+  <label class="u-choice"><input type="checkbox" name="choice-type" value="land" disabled /> Land</label>
+</fieldset>
+<fieldset class="u-choice-group u-choice-group--stack">
+  <legend>Financing</legend>
+  <label class="u-choice"><input type="radio" name="choice-financing" value="mortgage" checked /> Mortgage</label>
+  <span class="u-choice__hint">Pre-approval letter attached.</span>
+  <label class="u-choice"><input type="radio" name="choice-financing" value="cash" /> Cash</label>
+  <label class="u-choice"><input type="radio" name="choice-financing" value="other" /> Something else</label>
+</fieldset>
+```
+
+## combobox: Combobox
+
+Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
+
+Maturity: preview. States: closed, suggestions, active option, loading, no matches, error, offline.
+
+- Wrap a label and a u-search field in an element marked data-u-combobox. Give the input a datalist (list attribute) so it suggests and submits without script.
+- The script takes over: role=combobox, aria-expanded, aria-controls and aria-activedescendant on the input, a listbox popup and a role=status line. Focus never leaves the input.
+- Keys follow the APG combobox: Down and Up move through suggestions (Alt+Down opens without moving), Enter picks, Escape closes or else clears, Tab closes.
+- For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.
+- A pick dispatches uniform:combobox-select with { value, label } and fills a hidden input marked data-u-combobox-value.
+
+Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
+
+Customization: Label and placeholder, Suggestion source (datalist or uniform:combobox-search), Strings: combobox.*.
+
+Limitations: Shows at most ten datalist suggestions; an asynchronous source decides its own count. The popup is placed below the field and is not repositioned to stay in the viewport. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+```html
+<form class="u-combobox" data-u-combobox action="#select">
+  <label for="combobox-area">Area or address</label>
+  <div class="u-search">
+    <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true">
+      <use href="dist/icons.svg#u-icon-map-pin" />
+    </svg>
+    <input
+      class="u-search__input"
+      id="combobox-area"
+      name="area"
+      type="search"
+      list="combobox-area-list"
+      autocomplete="off"
+      aria-describedby="combobox-area-hint"
+    />
+    <button class="u-search__clear" type="button" aria-label="Clear area" disabled>
+      <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
+    </button>
+    <button class="u-button" type="submit">Search</button>
+  </div>
+  <input type="hidden" name="area-id" data-u-combobox-value />
+  <datalist id="combobox-area-list">
+    <option value="Lakeview">Neighborhood</option>
+    <option value="Lake Forest">City</option>
+    <option value="Lincoln Park">Neighborhood</option>
+    <option value="Logan Square">Neighborhood</option>
+    <option value="60614">ZIP code</option>
+    <option value="100 Example Street">Address</option>
+  </datalist>
+  <span class="u-hint" id="combobox-area-hint">A neighborhood, city, ZIP code or street address.</span>
+</form>
+```
+
 ## context-menu: Context menu
 
 Offer contextual actions through a native popover.
@@ -689,6 +790,43 @@ Limitations: Browser and assistive-technology verification pending.
 </div>
 <p class="u-hint">Right-click the button, use Shift+F10, or open its actions directly.</p>
 <p class="u-hint" id="example-context-status" role="status">No action taken.</p>
+```
+
+## date: Date and range
+
+Enter a date, time or date range with the browser's native inputs, styled as fields.
+
+Maturity: preview. States: empty, filled, invalid, disabled, range out of order, narrow container.
+
+- Use input type=date (or time, datetime-local, month) inside u-field; the browser supplies the picker and the locale's order.
+- A range is a fieldset (u-date-range, data-u-date-range) with a legend and two date fields in u-date-range__fields; they sit side by side when the container is at least 26rem wide.
+- With interactions.js mounted (UniformInteractions.mount(document)) the end date's min follows the start and the start's max follows the end, so impossible ranges are refused by the picker and by validation; these limits only ever tighten an authored min or max.
+
+Dependencies: design.css, interactions.js (date ranges).
+
+Customization: min and max, Labels, Container width decides one or two columns.
+
+Limitations: Values are calendar dates (yyyy-mm-dd) without a time zone; a time with a zone is application data (see UniformFormat). The picker's look is the browser's own. Safari on iOS shows today's date in an empty date input; that is the native control, and the value stays empty. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+```html
+<div class="u-field">
+  <label for="date-closing">Closing date</label>
+  <input id="date-closing" name="closing" type="date" min="2026-01-01" />
+</div>
+<fieldset class="u-date-range" data-u-date-range>
+  <legend>Open house</legend>
+  <div class="u-date-range__fields">
+    <div class="u-field">
+      <label for="date-from">From</label>
+      <input id="date-from" name="from" type="date" />
+    </div>
+    <div class="u-field">
+      <label for="date-to">To</label>
+      <input id="date-to" name="to" type="date" />
+    </div>
+    <span class="u-hint">The end date cannot be before the start date.</span>
+  </div>
+</fieldset>
 ```
 
 ## dialog: Confirmation dialog
@@ -820,46 +958,80 @@ Limitations: A callout is static: it cannot be dismissed and announces itself on
 
 ## field: Fields
 
-Collect a labeled value with help and error feedback.
+Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
 
-Maturity: preview. States: default, required, invalid, disabled, readonly.
+Maturity: preview. States: default, required, invalid, disabled, readonly, error summary, busy submit, long label.
 
 - Associate a visible label with each control.
-- Link help and error text through aria-describedby.
+- Link hint text through aria-describedby. Give each field an error element (u-field__error, id <field id>-error, hidden) holding its message; name it in aria-describedby only while it shows.
 - Use aria-invalid=true only for an actual error.
+- Mark a one-page form data-u-validate and call UniformInteractions.mount(document). The script adds novalidate (never put it in the markup), shows and focuses the error summary on a submit with errors, prefixes the page title, clears each error live once fixed and adds new ones only on blur or change. Error text is never a live region.
+- Without JavaScript the browser validates natively; validate again on the server and re-render the form with a u-error-summary (data-u-error-summary) at the top, which the script focuses on load.
+- Whole-dollar fields: type=text inputmode=numeric data-u-number="whole"; rates: inputmode=decimal data-u-number="rate". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.
+- uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
 
-Dependencies: design.css.
+Dependencies: design.css, interactions.js (forms marked data-u-validate), format.js (fields marked data-u-number).
 
-Customization: Label, Help text, Input type, Validation message.
+Customization: Label, hint and error text, Input type and inputmode, data-u-busy on the submit button: the status text while sending, Strings: validation.*.
 
-Limitations: The kit styles invalid state and error text but does not validate values; validation is native or application code. Outside the multi-step form, focus is not moved to the first invalid field.
+Limitations: Validation reads the browser's constraint validation and the number parser; rules beyond those (cross-field checks, server lookups) are application code that calls setCustomValidity. A multi-step form (data-u-stepper) validates each step itself and does not show an error summary. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
-<div class="u-field">
-  <label for="ex-deal">Transaction</label>
-  <input id="ex-deal" type="text" placeholder="e.g. 100 Example St" />
-</div>
-<div class="u-field">
-  <label for="ex-category">Category</label>
-  <span class="u-select">
-    <select id="ex-category" aria-describedby="ex-category-hint">
-      <option>agreement</option>
-      <option>disclosure</option>
-    </select>
-  </span>
-  <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
-</div>
-<div class="u-field">
-  <label for="ex-file">File</label>
-  <input id="ex-file" type="file" />
-</div>
+<form data-u-validate action="#forms">
+  <input type="hidden" name="attempt" data-u-attempt-key />
+  <div class="u-field">
+    <label for="ex-deal">Transaction</label>
+    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 100 Example St" />
+    <span class="u-field__error" id="ex-deal-error" hidden>Enter the property address.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-price">Offer price</label>
+    <input
+      id="ex-price"
+      name="price"
+      type="text"
+      inputmode="numeric"
+      data-u-number="whole"
+      required
+      aria-describedby="ex-price-hint"
+    />
+    <span class="u-hint" id="ex-price-hint">Whole dollars, for example 450,000.</span>
+    <span class="u-field__error" id="ex-price-error" hidden>Enter the offer price.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-rate">Interest rate (%)</label>
+    <input id="ex-rate" name="rate" type="text" inputmode="decimal" data-u-number="rate" />
+  </div>
+  <div class="u-field">
+    <label for="ex-category">Category</label>
+    <span class="u-select">
+      <select id="ex-category" name="category" aria-describedby="ex-category-hint">
+        <option>agreement</option>
+        <option>disclosure</option>
+      </select>
+    </span>
+    <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
+  </div>
+  <div class="u-field">
+    <label for="ex-notes">Notes</label>
+    <textarea id="ex-notes" name="notes" rows="3"></textarea>
+  </div>
+  <label class="u-choice"
+    ><input type="checkbox" name="terms" id="ex-terms" required /> I have read the disclosure</label
+  >
+  <span class="u-field__error" id="ex-terms-error" hidden>Confirm that you have read the disclosure.</span>
+  <div class="u-form-footer">
+    <span class="u-hint" role="status"></span>
+    <button class="u-button" type="submit" data-u-busy="Sending your offer…">Send offer</button>
+  </div>
+</form>
 ```
 
 ## file: Document selection
 
 Inspect a locally selected document before application upload.
 
-Maturity: preview. States: empty, selected, invalid.
+Maturity: preview. States: empty, selected, invalid, disabled.
 
 - This controller validates metadata only, never file contents.
 - Applications must validate and authorize files on the server.
@@ -869,10 +1041,20 @@ Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
 
 Customization: Label, Help.
 
-Limitations: The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents. It never uploads or reads file contents; the server must validate and authorize every file.
+Limitations: The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents. It never uploads or reads file contents; the server must validate and authorize every file. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
-<div class="u-field"><label for="example-file">Sample PDF</label><input id="example-file" type="file" accept="application/pdf,.pdf" data-u-file aria-describedby="example-file-status"><span id="example-file-status" role="status" class="u-hint">No file selected.</span></div>
+<div class="u-field">
+  <label for="example-file">Sample PDF</label>
+  <input
+    id="example-file"
+    type="file"
+    accept="application/pdf,.pdf"
+    data-u-file
+    aria-describedby="example-file-status"
+  />
+  <span id="example-file-status" role="status" class="u-hint">No file selected.</span>
+</div>
 ```
 
 ## icon: Icon
@@ -1332,45 +1514,174 @@ Limitations: Shows the facts it is given; it does not look up, geocode or verify
 </article>
 ```
 
+## search: Search field
+
+A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
+
+Maturity: preview. States: empty, filled, focus, on glass, right-to-left.
+
+- Use a form with role=search, a label (visible or u-sr) and an input type=search (u-search__input).
+- The clear button (u-search__clear) is type=button, carries aria-label and an aria-hidden x icon, and is disabled in the markup: it appears once UniformInteractions.mount(document) has run and the field has text.
+- Escape also clears the field; the clear button returns focus to the field.
+
+Dependencies: design.css, icons.svg, interactions.js (the clear button).
+
+Customization: Placeholder, Submit button (u-button inside u-search), Inside u-glass over photos or maps.
+
+Limitations: Without the script the browser's own clear control shows where the browser has one. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+```html
+<form class="u-search" role="search" action="#search">
+  <label class="u-sr" for="search-listings">Search listings</label>
+  <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-search" /></svg>
+  <input
+    class="u-search__input"
+    id="search-listings"
+    name="q"
+    type="search"
+    placeholder="City, ZIP or address"
+    autocomplete="off"
+  />
+  <button class="u-search__clear" type="button" aria-label="Clear search" disabled>
+    <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
+  </button>
+  <button class="u-button" type="submit">Search</button>
+</form>
+```
+
+## segmented: Segmented control
+
+Pick one of two to five views or modes from a single track of segments, built from native radio buttons.
+
+Maturity: preview. States: default, selected, hover, pressed, focus, disabled, long labels, on glass.
+
+- Use a fieldset with a legend (visible or u-sr) and one native input type=radio per segment, sharing a name, each inside its u-segmented__option label.
+- Keep exactly one radio checked in the markup so the group has a value without script.
+- Arrow keys move and select within the group, Tab leaves it: the browser's radio behavior, unchanged.
+- For actions rather than a choice of value, use buttons, not a segmented control.
+
+Dependencies: design.css.
+
+Customization: u-segmented--block (equal full-width segments), Icons inside u-segmented__label, Density: data-u-density="compact".
+
+Limitations: Segments wrap onto a second line when their labels do not fit; keep labels short. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+```html
+<fieldset class="u-segmented">
+  <legend>View</legend>
+  <div class="u-segmented__track">
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-view" value="list" checked /><span
+        class="u-segmented__label"
+        >List</span
+      ></label
+    >
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-view" value="gallery" /><span
+        class="u-segmented__label"
+        >Gallery</span
+      ></label
+    >
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-view" value="map" /><span
+        class="u-segmented__label"
+        >Map</span
+      ></label
+    >
+  </div>
+</fieldset>
+<fieldset class="u-segmented u-segmented--block">
+  <legend>Bedrooms</legend>
+  <div class="u-segmented__track">
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="any" checked /><span
+        class="u-segmented__label"
+        >Any</span
+      ></label
+    >
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="1" /><span
+        class="u-segmented__label"
+        >1+</span
+      ></label
+    >
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="2" /><span
+        class="u-segmented__label"
+        >2+</span
+      ></label
+    >
+    <label class="u-segmented__option"
+      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="3" disabled /><span
+        class="u-segmented__label"
+        >3+</span
+      ></label
+    >
+  </div>
+</fieldset>
+```
+
 ## select: Select
 
-Choose one option using native keyboard and form behavior.
+Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.
 
-Maturity: preview. States: default, required, invalid, disabled.
+Maturity: preview. States: default, required, invalid, disabled, long option, customizable picker.
 
 - Wrap the select in u-select within u-field.
-- Browser picker styling is progressive; unsupported browsers retain native menus.
-- Searchable combobox behavior is not included.
+- Browser picker styling is progressive: inside @supports (appearance: base-select); other browsers keep the native menu, which is the fallback and fully usable.
+- For search-as-you-type over many options use the combobox.
 
 Dependencies: design.css.
 
 Customization: Label, Options, Required/disabled state.
 
-Limitations: The styled picker needs appearance: base-select; other browsers show the native menu. No search, multi-select or asynchronous options.
+Limitations: The styled picker needs appearance: base-select; other browsers show the native menu. No search, multi-select or asynchronous options. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
-<div class="u-field"><label for="example-status">Status</label><span class="u-select"><select id="example-status"><option>Draft</option><option>Complete</option></select></span></div>
+<div class="u-field">
+  <label for="example-status">Status</label>
+  <span class="u-select"
+    ><select id="example-status" name="status">
+      <option>Draft</option>
+      <option>Under review</option>
+      <option>Complete</option>
+      <option>Withdrawn after the inspection period and returned to the seller</option>
+    </select></span
+  >
+</div>
+<div class="u-field">
+  <label for="example-county">County</label>
+  <span class="u-select"
+    ><select id="example-county" name="county" disabled>
+      <option>Choose a state first</option>
+    </select></span
+  >
+</div>
 ```
 
 ## slider: Slider
 
-Choose a value in a range with a native range input.
+Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 
-Maturity: preview. States: default, focus, disabled.
+Maturity: preview. States: default, hover, pressed, focus, disabled, right-to-left.
 
 - Use a native input type=range inside a labelled u-field.
-- Show the chosen value as text next to the control when it matters.
+- Show the chosen value as text next to the control when it matters, and keep it equal to the input's value.
 
 Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
 
-Customization: Range limits, Step.
+Customization: Range limits, Step, --u-slider-progress (set by the script).
 
-Limitations: The filled track needs interactions.js; without it the track shows a neutral fill.
+Limitations: The filled track needs interactions.js; without it the track shows a neutral fill. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
 <div class="u-field">
   <label for="slider-demo">Estimated amount</label>
   <input type="range" id="slider-demo" class="u-slider" min="0" max="100" value="50" />
+</div>
+<div class="u-field">
+  <label for="slider-disabled">Down payment (locked)</label>
+  <input type="range" id="slider-disabled" class="u-slider" min="0" max="100" value="20" disabled />
 </div>
 ```
 
@@ -1450,6 +1761,48 @@ Limitations: A static marker: it does not update itself, and its color or wordin
 <span class="u-tag">Neutral</span>
 <span class="u-tag u-tag--ok">Final</span>
 <span class="u-tag u-tag--warn">Inbox</span>
+```
+
+## switch: Switch
+
+Turn a setting on or off at once with a native checkbox exposed as a switch.
+
+Maturity: preview. States: off, on, hover, pressed, focus, disabled, long label.
+
+- Use input type=checkbox role="switch" (u-switch__input) followed by an aria-hidden u-switch__track, inside a u-switch label with the words.
+- Use a switch only for a setting that applies immediately; inside a form that is submitted later, use a checkbox.
+- It toggles and submits without script: the browser's checkbox does the work.
+
+Dependencies: design.css.
+
+Customization: Label text, Density: data-u-density="compact".
+
+Limitations: The words do not change with the state; the thumb's position and fill show it, and assistive technology announces on or off. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+```html
+<div class="u-stack">
+  <label class="u-switch"
+    ><input class="u-switch__input" type="checkbox" role="switch" name="alerts" checked /><span
+      class="u-switch__track"
+      aria-hidden="true"
+    ></span>
+    Email me new listings</label
+  >
+  <label class="u-switch"
+    ><input class="u-switch__input" type="checkbox" role="switch" name="sms" /><span
+      class="u-switch__track"
+      aria-hidden="true"
+    ></span>
+    Text me about showings</label
+  >
+  <label class="u-switch"
+    ><input class="u-switch__input" type="checkbox" role="switch" name="calls" disabled /><span
+      class="u-switch__track"
+      aria-hidden="true"
+    ></span>
+    Phone calls (unavailable)</label
+  >
+</div>
 ```
 
 ## table: Data table

@@ -1,0 +1,28 @@
+{
+  "id": "switch",
+  "title": "Switch",
+  "purpose": "Turn a setting on or off at once with a native checkbox exposed as a switch.",
+  "maturity": "preview",
+  "source": "site/examples/switch.html",
+  "states": ["off", "on", "hover", "pressed", "focus", "disabled", "long label"],
+  "requirements": [
+    "Use input type=checkbox role=\"switch\" (u-switch__input) followed by an aria-hidden u-switch__track, inside a u-switch label with the words.",
+    "Use a switch only for a setting that applies immediately; inside a form that is submitted later, use a checkbox.",
+    "It toggles and submits without script: the browser's checkbox does the work."
+  ],
+  "customization": ["Label text", "Density: data-u-density=\"compact\""],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "The words do not change with the state; the thumb's position and fill show it, and assistive technology announces on or off.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/choices.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "core",
+  "css": ["switch.css"],
+  "blocks": ["u-switch"]
+}

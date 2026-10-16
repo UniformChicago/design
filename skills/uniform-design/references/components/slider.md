@@ -1,24 +1,28 @@
 # Slider (slider)
 
-> Choose a value in a range with a native range input.
+> Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## States
 
 - default
+- hover
+- pressed
 - focus
 - disabled
+- right-to-left
 
 ## Requirements
 
 - Use a native input type=range inside a labelled u-field.
-- Show the chosen value as text next to the control when it matters.
+- Show the chosen value as text next to the control when it matters, and keep it equal to the input's value.
 
 ## Customization
 
 - Range limits
 - Step
+- --u-slider-progress (set by the script)
 
 ## Dependencies
 
@@ -30,6 +34,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 ## Limitations
 
 - The filled track needs interactions.js; without it the track shows a neutral fill.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
 
@@ -42,5 +47,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 <div class="u-field">
   <label for="slider-demo">Estimated amount</label>
   <input type="range" id="slider-demo" class="u-slider" min="0" max="100" value="50" />
+</div>
+<div class="u-field">
+  <label for="slider-disabled">Down payment (locked)</label>
+  <input type="range" id="slider-disabled" class="u-slider" min="0" max="100" value="20" disabled />
 </div>
 ```

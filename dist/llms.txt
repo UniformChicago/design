@@ -17,15 +17,18 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 ## Components
 
 - [Activity timeline](https://design.uniformrealestate.com/dist/llms/components/activity.md): Display a sequence of labeled events.
-- [Actions](https://design.uniformrealestate.com/dist/llms/components/button.md): Trigger an action or navigate using a correctly typed element.
+- [Actions](https://design.uniformrealestate.com/dist/llms/components/button.md): Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
 - [Card and listing card](https://design.uniformrealestate.com/dist/llms/components/card.md): Group one record on a surface, and show a property listing with its photo, price, facts and status.
 - [Charts](https://design.uniformrealestate.com/dist/llms/components/charts.md): Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
+- [Checkbox and radio](https://design.uniformrealestate.com/dist/llms/components/choice.md): Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.
+- [Combobox](https://design.uniformrealestate.com/dist/llms/components/combobox.md): Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
 - [Context menu](https://design.uniformrealestate.com/dist/llms/components/context-menu.md): Offer contextual actions through a native popover.
+- [Date and range](https://design.uniformrealestate.com/dist/llms/components/date.md): Enter a date, time or date range with the browser's native inputs, styled as fields.
 - [Confirmation dialog](https://design.uniformrealestate.com/dist/llms/components/dialog.md): Review a consequential action in a native modal dialog.
 - [Empty state](https://design.uniformrealestate.com/dist/llms/components/empty.md): Explain why a collection has no content and how to proceed.
 - [Labeled facts](https://design.uniformrealestate.com/dist/llms/components/facts.md): Display stable details including financial and property information, with the four kinds of empty value kept apart.
 - [Feedback](https://design.uniformrealestate.com/dist/llms/components/feedback.md): Explain an outcome or recovery action.
-- [Fields](https://design.uniformrealestate.com/dist/llms/components/field.md): Collect a labeled value with help and error feedback.
+- [Fields](https://design.uniformrealestate.com/dist/llms/components/field.md): Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
 - [Document selection](https://design.uniformrealestate.com/dist/llms/components/file.md): Inspect a locally selected document before application upload.
 - [Icon](https://design.uniformrealestate.com/dist/llms/components/icon.md): Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 - [Person or firm](https://design.uniformrealestate.com/dist/llms/components/identity.md): Summarize a person or organization and their relationship.
@@ -34,10 +37,13 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Panel](https://design.uniformrealestate.com/dist/llms/components/panel.md): Group related content into a readable surface.
 - [Progress](https://design.uniformrealestate.com/dist/llms/components/progress.md): Show task completion without relying on color.
 - [Property facts](https://design.uniformrealestate.com/dist/llms/components/property.md): Present property information without assuming listing or map services.
-- [Select](https://design.uniformrealestate.com/dist/llms/components/select.md): Choose one option using native keyboard and form behavior.
-- [Slider](https://design.uniformrealestate.com/dist/llms/components/slider.md): Choose a value in a range with a native range input.
+- [Search field](https://design.uniformrealestate.com/dist/llms/components/search.md): A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
+- [Segmented control](https://design.uniformrealestate.com/dist/llms/components/segmented.md): Pick one of two to five views or modes from a single track of segments, built from native radio buttons.
+- [Select](https://design.uniformrealestate.com/dist/llms/components/select.md): Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.
+- [Slider](https://design.uniformrealestate.com/dist/llms/components/slider.md): Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 - [Stats](https://design.uniformrealestate.com/dist/llms/components/stats.md): Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
 - [Status](https://design.uniformrealestate.com/dist/llms/components/status.md): Communicate state with text, not color alone.
+- [Switch](https://design.uniformrealestate.com/dist/llms/components/switch.md): Turn a setting on or off at once with a native checkbox exposed as a switch.
 - [Data table](https://design.uniformrealestate.com/dist/llms/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [Photo viewer](https://design.uniformrealestate.com/dist/llms/components/viewer.md): Full-screen photo viewer in a native modal dialog.
 

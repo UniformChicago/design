@@ -1,0 +1,32 @@
+{
+  "id": "choice",
+  "title": "Checkbox and radio",
+  "purpose": "Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.",
+  "maturity": "preview",
+  "source": "site/examples/choice.html",
+  "states": ["default", "checked", "indeterminate", "focus", "disabled", "invalid", "long labels"],
+  "requirements": [
+    "Wrap each native input in a label (u-choice) so the words are part of the hit area.",
+    "Group related choices in a fieldset (u-choice-group) with a legend.",
+    "Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows."
+  ],
+  "customization": [
+    "u-choice-group--stack (one per line)",
+    "u-choice__hint (a line under one choice)",
+    "Density: data-u-density=\"compact\""
+  ],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "The box and circle are the browser's own, tinted with accent-color; their exact drawing differs by browser.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/choices.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "core",
+  "css": ["choice.css"],
+  "blocks": ["u-choice", "u-choice-group"]
+}

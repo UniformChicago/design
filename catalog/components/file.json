@@ -4,7 +4,7 @@
   "purpose": "Inspect a locally selected document before application upload.",
   "maturity": "preview",
   "source": "site/examples/file.html",
-  "states": ["empty", "selected", "invalid"],
+  "states": ["empty", "selected", "invalid", "disabled"],
   "requirements": [
     "This controller validates metadata only, never file contents.",
     "Applications must validate and authorize files on the server.",
@@ -14,9 +14,14 @@
   "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
   "limitations": [
     "The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents.",
-    "It never uploads or reads file contents; the server must validate and authorize every file."
+    "It never uploads or reads file contents; the server must validate and authorize every file.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/fields.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "core",
   "css": [],
