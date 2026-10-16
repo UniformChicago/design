@@ -1041,10 +1041,7 @@
       ],
       "owner": "system",
       "readOnly": true,
-      "derived": {
-        "alias": "color.surface"
-      },
-      "description": "Tint color of the glass materials (the surface color)"
+      "description": "Tint color of the glass materials: the surface color, moved by the mode's lightness shift (one step darker in dark mode)"
     },
     "glass.tint-sheen": {
       "css": "--u-glass-tint-sheen",
@@ -1056,7 +1053,21 @@
       "axes": [],
       "owner": "system",
       "readOnly": true,
-      "description": "Opacity of the white sheen layered over glass"
+      "description": "Opacity of the white sheen on glass: the top rim in every mode"
+    },
+    "glass.tint-sheen-fill": {
+      "css": "--u-glass-tint-sheen-fill",
+      "category": "glass",
+      "role": "tint",
+      "variant": "sheen-fill",
+      "tier": "comp",
+      "type": "number",
+      "axes": [
+        "mode"
+      ],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Opacity of the white sheen over the glass fill: the sheen in light mode, none in dark mode (rim only)"
     },
     "glass.tint-alpha-glass": {
       "css": "--u-glass-tint-alpha-glass",
@@ -1088,7 +1099,7 @@
       ],
       "owner": "system",
       "readOnly": true,
-      "description": "Solved tint opacity for the frosted material (primary and muted text)"
+      "description": "Solved tint opacity for the frosted material (primary text only)"
     },
     "radius.xs": {
       "css": "--u-radius-xs",
@@ -1397,6 +1408,7 @@
       "--u-dark-color-surface-raised",
       "--u-dark-color-track",
       "--u-dark-color-warning",
+      "--u-dark-glass-tint",
       "--u-dark-glass-tint-alpha-frosted",
       "--u-dark-glass-tint-alpha-glass",
       "--u-dark-more-color-border",
@@ -1424,6 +1436,7 @@
       "--u-dark-more-color-surface-raised",
       "--u-dark-more-color-track",
       "--u-dark-more-color-warning",
+      "--u-dark-more-glass-tint",
       "--u-dark-more-glass-tint-alpha-frosted",
       "--u-dark-more-glass-tint-alpha-glass",
       "--u-light-color-border",
@@ -1451,6 +1464,7 @@
       "--u-light-color-surface-raised",
       "--u-light-color-track",
       "--u-light-color-warning",
+      "--u-light-glass-tint",
       "--u-light-glass-tint-alpha-frosted",
       "--u-light-glass-tint-alpha-glass",
       "--u-light-more-color-border",
@@ -1478,6 +1492,7 @@
       "--u-light-more-color-surface-raised",
       "--u-light-more-color-track",
       "--u-light-more-color-warning",
+      "--u-light-more-glass-tint",
       "--u-light-more-glass-tint-alpha-frosted",
       "--u-light-more-glass-tint-alpha-glass",
       "--u-mode-dark",

@@ -318,8 +318,10 @@ function solveCombination(sources, brandName, mode, level, palettesFor) {
     let backgrounds = (role.contrast?.on || []).map((p) => ctx.solved[p.slice("color.".length)].rgb);
     if (role.contrast?.states) backgrounds = stateBackgrounds(backgrounds, ctx.solved.primary, opacities);
     // Text allowed on glass also has to hold on the fully opaque tint under its sheen.
-    if (Object.values(strip(system.glass.materials)).some((list) => list.includes(`color.${name}`)))
-      backgrounds = [...backgrounds, quantize(composite(WHITE, sheen, ctx.solved.surface.rgb))];
+    if (Object.values(strip(system.glass.materials)).some((list) => list.includes(`color.${name}`))) {
+      const fill = glassFill(system, sheen, ctx.solved.surface, mode);
+      backgrounds = [...backgrounds, quantize(composite(WHITE, fill.sheen, fill.tint.rgb))];
+    }
     const ratio = role.contrast ? policy[role.contrast.kind] : 0;
     const reach = Math.max(0, ...(dependents[name] || []).map((d) => policy[d]));
     const extra = also(role).map((g) => {
@@ -481,6 +483,21 @@ function searchDataviz(sources, statuses, surfaces, others) {
 // --- Glass -----------------------------------------------------------------------------------------
 
 const GRAYS = Array.from({ length: 256 }, (_, i) => [i / 255, i / 255, i / 255]);
+
+// Tint and fill sheen per mode (system.glass).
+function glassFill({ glass }, sheen, { L, lch, rgb }, mode) {
+  const shift = glass.tint[mode];
+  return {
+    tint: {
+      rgb: shift ? quantize(gamutMap([L + shift, lch[1], lch[2]])) : rgb,
+      L: L + shift,
+      source: "color.surface",
+      adjusted: !!shift,
+    },
+    sheen: glass.sheen[mode] === "fill" ? sheen : 0,
+  };
+}
+
 export const glassBackdrop = (tint, alpha, gray, sheen) =>
   quantize(composite(WHITE, sheen, composite(tint, alpha, gray)));
 
@@ -586,17 +603,17 @@ export function resolveTheme(sources) {
     for (const mode of MODES)
       for (const level of CONTRASTS) {
         const solved = combos[b][mode][level];
-        const tint = solved.surface.rgb;
+        const fill = glassFill(system, sheen, solved.surface, mode);
         const ratio = system.contrast[level].text;
         const out = {};
         for (const [material, roles] of Object.entries(strip(system.glass.materials))) {
           const texts = roles.map((p) => solved[p.slice("color.".length)].rgb);
-          const alpha = solveGlass(tint, texts, ratio, sheen);
+          const alpha = solveGlass(fill.tint.rgb, texts, ratio, fill.sheen);
           if (alpha === null)
             throw new Error(`${b}/${mode}/${level}: ${material} cannot carry ${roles.join(", ")}`);
           out[material] = alpha;
         }
-        solved.__glass = { tint, ...out };
+        solved.__glass = { tint: fill.tint, fill: fill.sheen, ...out };
         glassReport.push({ brand: b, mode, contrast: level, ...out });
       }
 

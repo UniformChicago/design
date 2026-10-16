@@ -246,28 +246,41 @@ test("data visualization: five series plus other stay apart under three simulate
 });
 
 test("glass: the solved tint is the smallest opacity that keeps every allowed role readable", () => {
-  const sheen = sources.base.glass["tint-sheen"].$value;
+  const sheenValue = sources.base.glass["tint-sheen"].$value;
   const grays = Array.from({ length: 256 }, (_, i) => [i / 255, i / 255, i / 255]);
   for (const combo of combos) {
     const s = solved(combo);
     const need = system.contrast[combo.level].text;
+    // The tint is the surface moved by the mode's lightness shift, away from its text; the sheen covers
+    // the fill only where the mode draws it there (system.glass).
+    const shift = system.glass.tint[combo.mode];
+    assert.ok(
+      shift === 0 || Math.sign(shift) === (combo.mode === "dark" ? -1 : 1),
+      "tint moves away from text",
+    );
+    if (!shift) assert.deepEqual(s.__glass.tint.rgb, s.surface.rgb);
+    else assert.ok(Math.abs(s.__glass.tint.L - (s.surface.L + shift)) < 1e-9);
+    const sheen = system.glass.sheen[combo.mode] === "fill" ? sheenValue : 0;
+    assert.equal(s.__glass.fill, sheen);
     for (const [material, roles] of Object.entries(system.glass.materials)) {
       if (material.startsWith("$")) continue;
-      assert.ok(!roles.some((r) => /brand|primary|link|focus/.test(r)), "no accent text on glass");
+      assert.deepEqual(roles, ["color.on-surface"], "glass carries primary text only");
       const alpha = s.__glass[material];
       const texts = roles.map((r) => s[r.slice(6)].rgb);
       const worst = (a) =>
         Math.min(
           ...grays.flatMap((g) =>
-            glassBackdrops(s.surface.rgb, a, g, sheen).flatMap((bg) => texts.map((t) => contrast(t, bg))),
+            glassBackdrops(s.__glass.tint.rgb, a, g, sheen).flatMap((bg) =>
+              texts.map((t) => contrast(t, bg)),
+            ),
           ),
         );
       const label = `${combo.brand}/${combo.mode}/${combo.level} ${material}`;
       assert.ok(worst(alpha) >= need, `${label} at ${alpha}`);
       assert.ok(worst(alpha - 0.01) < need, `${label}: ${alpha} is not the smallest opacity`);
-      assert.equal(solveGlass(s.surface.rgb, texts, need, sheen), alpha);
+      assert.equal(solveGlass(s.__glass.tint.rgb, texts, need, sheen), alpha);
     }
-    assert.ok(s.__glass.frosted >= s.__glass.glass, "frosted carries more roles, so it is never thinner");
+    assert.equal(s.__glass.frosted, s.__glass.glass, "both materials carry the same text, so one tint");
   }
 });
 

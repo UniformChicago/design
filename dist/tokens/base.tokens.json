@@ -330,7 +330,7 @@
     "tint-sheen": {
       "$type": "number",
       "$value": 0.06,
-      "$description": "Opacity of the white sheen layered over glass"
+      "$description": "Opacity of the white sheen on glass: the top rim in every mode"
     }
   },
   "motion": {

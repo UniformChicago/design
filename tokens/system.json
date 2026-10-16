@@ -49,10 +49,20 @@
     "other": { "light": [0.5, 0, 0], "dark": [0.75, 0, 0] }
   },
   "glass": {
-    "$description": "Glass materials: a tint of the surface over any backdrop, with a white sheen layer (glass.tint-sheen in base.tokens.json) on top. Each material lists the text roles allowed on it; accent-colored text never sits on glass. Solid is opaque.",
+    "$description": "Glass materials: a tint over any backdrop, with a white sheen (glass.tint-sheen in base.tokens.json). Each material lists the text roles allowed on it: both carry primary text only, so both solve to the same tint opacity, and they differ by blur (components/src/glass.css). Muted and accent-colored text never sit on glass. Solid is opaque.",
     "materials": {
       "glass": ["color.on-surface"],
-      "frosted": ["color.on-surface", "color.on-surface-muted"]
+      "frosted": ["color.on-surface"]
+    },
+    "tint": {
+      "$description": "OKLCH lightness added to the solved surface's to make the tint, per mode: dark mode moves the tint one step darker, away from its light text, so a lower opacity keeps the same contrast. Light mode's surface is already white.",
+      "light": 0,
+      "dark": -0.05
+    },
+    "sheen": {
+      "$description": "Where the white sheen is drawn, per mode: over the whole fill (\"fill\") or on the top rim only (\"rim\"). In light mode the sheen lifts the fill away from the dark text; in dark mode it would lift it toward the light text, so it stays on the rim.",
+      "light": "fill",
+      "dark": "rim"
     }
   },
   "type": {

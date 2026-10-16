@@ -125,6 +125,10 @@
       "$type": "color",
       "$value": "{mode.more.glass.tint}"
     },
+    "tint-sheen-fill": {
+      "$type": "number",
+      "$value": "{mode.more.glass.tint-sheen-fill}"
+    },
     "tint-alpha-glass": {
       "$type": "number",
       "$value": "{mode.more.glass.tint-alpha-glass}"

@@ -718,13 +718,17 @@
           "$type": "color",
           "$value": "{theme.light-standard.color.surface}"
         },
+        "tint-sheen-fill": {
+          "$type": "number",
+          "$value": 0.06
+        },
         "tint-alpha-glass": {
           "$type": "number",
           "$value": 0.47
         },
         "tint-alpha-frosted": {
           "$type": "number",
-          "$value": 0.87
+          "$value": 0.47
         }
       }
     },
@@ -1076,13 +1080,17 @@
           "$type": "color",
           "$value": "{theme.light-more.color.surface}"
         },
+        "tint-sheen-fill": {
+          "$type": "number",
+          "$value": 0.06
+        },
         "tint-alpha-glass": {
           "$type": "number",
           "$value": 0.61
         },
         "tint-alpha-frosted": {
           "$type": "number",
-          "$value": 0.87
+          "$value": 0.61
         }
       }
     },
@@ -1334,15 +1342,33 @@
       "glass": {
         "tint": {
           "$type": "color",
-          "$value": "{theme.dark-standard.color.surface}"
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0118,
+              0.0118,
+              0.0157
+            ],
+            "hex": "#030304"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "color.surface",
+              "solvedLightness": 0.1
+            }
+          }
+        },
+        "tint-sheen-fill": {
+          "$type": "number",
+          "$value": 0
         },
         "tint-alpha-glass": {
           "$type": "number",
-          "$value": 0.65
+          "$value": 0.59
         },
         "tint-alpha-frosted": {
           "$type": "number",
-          "$value": 0.88
+          "$value": 0.59
         }
       }
     },
@@ -1692,15 +1718,33 @@
       "glass": {
         "tint": {
           "$type": "color",
-          "$value": "{theme.dark-more.color.surface}"
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.0118,
+              0.0118,
+              0.0157
+            ],
+            "hex": "#030304"
+          },
+          "$extensions": {
+            "com.uniformrealestate.design": {
+              "from": "color.surface",
+              "solvedLightness": 0.1
+            }
+          }
+        },
+        "tint-sheen-fill": {
+          "$type": "number",
+          "$value": 0
         },
         "tint-alpha-glass": {
           "$type": "number",
-          "$value": 0.77
+          "$value": 0.71
         },
         "tint-alpha-frosted": {
           "$type": "number",
-          "$value": 0.88
+          "$value": 0.71
         }
       }
     }

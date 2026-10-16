@@ -158,7 +158,6 @@ const GRAYS = Array.from({ length: 256 }, (_, i) => [i / 255, i / 255, i / 255])
 
 function themeReport(sources, model, name, material) {
   const { registry, system } = sources;
-  const sheen = sources.base.glass["tint-sheen"].$value;
   const pairs = [];
   const glass = [];
   for (const mode of MODES)
@@ -199,7 +198,7 @@ function themeReport(sources, model, name, material) {
         opacities[mat] = alpha;
         let worst = Infinity;
         for (const gray of GRAYS) {
-          const bg = glassBackdrop(solved.__glass.tint, alpha, gray, sheen);
+          const bg = glassBackdrop(solved.__glass.tint.rgb, alpha, gray, solved.__glass.fill);
           for (const role of roles) worst = Math.min(worst, contrast(solved[role.slice(6)].rgb, bg));
         }
         for (const role of roles)

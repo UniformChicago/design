@@ -33,8 +33,8 @@
   opacity: 1;
 }
 
-/* The full-screen viewer is the frosted glass material (solved tint, so the caption keeps its contrast
-   over any photo). Solid is the base: forced colors, reduced transparency and a browser without
+/* The full-screen viewer is the frosted glass material (solved tint under the fill sheen, so the
+   caption, primary text, keeps its contrast over any photo). Solid is the base: forced colors, reduced transparency and a browser without
    backdrop-filter keep the opaque surface. */
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   @media screen and (min-width: 43.8125em) {
@@ -44,12 +44,17 @@
         var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
         transparent
       );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
+      );
       -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
       backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
     }
     @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
       .u-viewer {
         background: var(--u-color-surface);
+        background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
       }

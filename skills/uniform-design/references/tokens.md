@@ -44,7 +44,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## glass
 
-`--u-glass-blur`, `--u-glass-saturation`, `--u-glass-tint`, `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`, `--u-glass-tint-sheen`
+`--u-glass-blur`, `--u-glass-saturation`, `--u-glass-tint`, `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`, `--u-glass-tint-sheen`, `--u-glass-tint-sheen-fill`
 
 ## grid
 

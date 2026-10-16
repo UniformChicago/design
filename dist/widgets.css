@@ -758,12 +758,17 @@
         var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
         transparent
       );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
+      );
       -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
       backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
     }
     @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
       .u-viewer {
         background: var(--u-color-surface);
+        background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
       }

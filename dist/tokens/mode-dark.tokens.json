@@ -127,6 +127,10 @@
           "$type": "color",
           "$value": "{theme.dark-standard.glass.tint}"
         },
+        "tint-sheen-fill": {
+          "$type": "number",
+          "$value": "{theme.dark-standard.glass.tint-sheen-fill}"
+        },
         "tint-alpha-glass": {
           "$type": "number",
           "$value": "{theme.dark-standard.glass.tint-alpha-glass}"
@@ -262,6 +266,10 @@
         "tint": {
           "$type": "color",
           "$value": "{theme.dark-more.glass.tint}"
+        },
+        "tint-sheen-fill": {
+          "$type": "number",
+          "$value": "{theme.dark-more.glass.tint-sheen-fill}"
         },
         "tint-alpha-glass": {
           "$type": "number",

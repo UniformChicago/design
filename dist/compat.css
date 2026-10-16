@@ -753,12 +753,17 @@
         var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
         transparent
       );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
+      );
       -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
       backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
       }
       @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
         .u-gallery-modal {
         background: var(--u-color-surface);
+        background-image: none;
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
         }
@@ -1714,11 +1719,12 @@
   --u-color-scheme: var(--u-mode-dark, light) var(--u-mode-light, dark);
   --u-state-hover-opacity: var(--u-mode-dark, 0.06) var(--u-mode-light, 0.08);
   --u-state-pressed-opacity: var(--u-mode-dark, 0.12) var(--u-mode-light, 0.16);
+  --u-glass-tint: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint)) var(--u-contrast-standard, var(--u-light-more-glass-tint))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint)) var(--u-contrast-standard, var(--u-dark-more-glass-tint)));
+  --u-glass-tint-sheen-fill: var(--u-mode-dark, 0.06) var(--u-mode-light, 0);
   --u-glass-tint-alpha-glass: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint-alpha-glass)) var(--u-contrast-standard, var(--u-light-more-glass-tint-alpha-glass))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint-alpha-glass)) var(--u-contrast-standard, var(--u-dark-more-glass-tint-alpha-glass)));
   --u-glass-tint-alpha-frosted: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint-alpha-frosted)) var(--u-contrast-standard, var(--u-light-more-glass-tint-alpha-frosted))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint-alpha-frosted)) var(--u-contrast-standard, var(--u-dark-more-glass-tint-alpha-frosted)));
   --u-state-hover-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-hover-opacity) * 100%), transparent);
   --u-state-pressed-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-pressed-opacity) * 100%), transparent);
-  --u-glass-tint: var(--u-color-surface);
 }
 :where(:root, .u-root, [data-u-theme], [data-u-brand], [data-u-contrast], [data-theme]) {
   --u-bg: var(--u-color-surface);

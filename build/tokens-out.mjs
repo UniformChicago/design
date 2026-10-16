@@ -81,7 +81,11 @@ export function tokenValue(sources, model, path, brand, mode, level) {
     const amount = model.states[path.slice("state.".length)][mode];
     return { css: String(amount), dtcg: amount };
   }
-  if (path.startsWith("glass.tint-alpha-")) {
+  if (path === "glass.tint") {
+    const value = solved.__glass.tint;
+    return { css: cssColor(value), dtcg: dtcgColor(value), solved: value };
+  }
+  if (/^glass\.tint-(alpha|sheen)-/.test(path)) {
     const amount = solved.__glass[path.slice("glass.tint-alpha-".length)];
     return { css: String(amount), dtcg: amount };
   }

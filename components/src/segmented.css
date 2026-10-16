@@ -125,16 +125,12 @@
   }
 }
 
-/* On glass the track takes the material's tint; segment text is primary text, which glass carries. */
+/* On glass the track takes the material's tint. Glass carries primary text only, so segment text and
+   the track edge are drawn in the primary text color. */
 .u-glass .u-segmented__track,
 .u-segmented__track.u-glass {
-  border-color: var(--u-color-on-surface-muted);
-  background: transparent;
-}
-
-/* Clear glass carries no muted color: the track edge is drawn in the primary text color there. */
-.u-glass[data-u-material="glass"] .u-segmented__track {
   border-color: var(--u-color-on-surface);
+  background: transparent;
 }
 
 /* Forced colors drop fills: the chosen segment is drawn in the system highlight pair. */

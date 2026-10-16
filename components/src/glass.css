@@ -4,10 +4,13 @@
      <nav class="u-glass">…</nav>
      <section class="u-glass" data-u-material="glass">…</section>
    data-u-state="expanded" or "dragging" on the surface forces solid (an open or moving sheet).
-   The tint opacities are solved per brand, mode and contrast (--u-glass-tint-alpha-*, read-only) so
-   primary text keeps its contrast over any backdrop from black to white; frosted also carries muted
-   text. Accent-colored text never sits on glass. The rim is an inset shadow and the sheen is a
-   background layer; there are no pseudo-elements. */
+   Both materials carry primary text only, never muted or accent-colored text, so both take the same
+   solved tint opacity (--u-glass-tint-alpha-*, read-only), which keeps primary text at its contrast over
+   any backdrop from black to white. They differ by blur: frosted blurs by --u-glass-blur (20px), glass by
+   two fifths of it (8px), so the photo behind stays recognizable. The tint (--u-glass-tint) is the
+   surface, one step darker in dark mode. The white sheen lies over the fill in light mode
+   (--u-glass-tint-sheen-fill) and on the top rim in every mode; it is a background layer and an inset
+   shadow, never a pseudo-element. */
 :where(:root, .u-root) {
   --u-glass-blur: 20px;
   --u-glass-saturation: 1.6;
@@ -28,8 +31,8 @@
         transparent
       );
       background-image: linear-gradient(
-        rgb(255 255 255 / var(--u-glass-tint-sheen)),
-        rgb(255 255 255 / var(--u-glass-tint-sheen))
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
       );
       box-shadow:
         inset 0 0 0 1px var(--u-color-border),
@@ -44,6 +47,8 @@
         var(--u-glass-tint) calc(var(--u-glass-tint-alpha-glass) * 100%),
         transparent
       );
+      -webkit-backdrop-filter: blur(calc(var(--u-glass-blur) * 0.4)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(calc(var(--u-glass-blur) * 0.4)) saturate(var(--u-glass-saturation));
     }
 
     .u-glass[data-u-material="solid"],

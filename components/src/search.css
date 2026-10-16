@@ -123,16 +123,15 @@
   }
 }
 
-/* On glass (a search bar over a photo or map) the field takes the material's tint. Its text is primary
-   text, which every material carries; the clear glass material carries no muted text, so the placeholder
-   and icon there are primary too. */
+/* On glass (a search bar over a photo or map) the field takes the material's tint. Glass carries primary
+   text only, so the placeholder, icon and clear button there are primary too. */
 .u-glass .u-search__input {
   background: transparent;
 }
 
-.u-glass[data-u-material="glass"] .u-search__input::placeholder,
-.u-glass[data-u-material="glass"] .u-search__icon,
-.u-glass[data-u-material="glass"] .u-search__clear {
+.u-glass .u-search__input::placeholder,
+.u-glass .u-search__icon,
+.u-glass .u-search__clear {
   color: var(--u-color-on-surface);
 }
 

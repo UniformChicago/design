@@ -76,9 +76,10 @@ for (const inputs of combos) {
           `${label}: chart-${i} vs ${status} differ by ${distance.toFixed(4)} under the simulated deficiencies (floor ${floor})`,
         );
     }
-  // Glass: every allowed text role over every gray backdrop, tint at the published opacity, sheen on top.
+  // Glass: every allowed text role over every gray backdrop, tint at the published opacity, under the
+  // sheen the mode draws over the fill.
   const tint = get("glass.tint");
-  const sheen = tokens.get("glass.tint-sheen").value;
+  const sheen = tokens.get("glass.tint-sheen-fill").value;
   for (const [material, roles] of Object.entries(system.glass.materials)) {
     if (material.startsWith("$")) continue;
     const alpha = tokens.get(`glass.tint-alpha-${material}`).value;

@@ -225,11 +225,13 @@ trim it when you read it from script.
    `chart-other`**, in every brand, mode and contrast level (tested). Charts expose them as
    `--u-series-1` to `--u-series-3` (bar chart, sparkline, legend), which default to `--u-color-chart-1`
    to `-3`.
-4. **Glass.** For each material the engine finds the smallest tint opacity of the surface color at which
-   every text role allowed on that material keeps the text policy over every gray backdrop from black to
-   white, with a 6% white sheen on top. Glass carries `on-surface` only; frosted also carries
-   `on-surface-muted`; accent-colored text never sits on glass. The results are read-only tokens:
-   `--u-glass-tint`, `--u-glass-tint-sheen`, `--u-glass-tint-alpha-glass` and
+4. **Glass.** For each material the engine finds the smallest tint opacity at which every text role
+   allowed on that material keeps the text policy over every gray backdrop from black to white. The tint
+   is the surface color moved by the mode's lightness shift (one step, 0.05 OKLCH lightness, darker in
+   dark mode); a 6% white sheen lies over the fill in light mode and only on the rim in dark mode
+   (`system.glass`). Both materials carry `on-surface` only, so both solve to the same opacity; muted and
+   accent-colored text never sit on glass. The results are read-only tokens: `--u-glass-tint`,
+   `--u-glass-tint-sheen`, `--u-glass-tint-sheen-fill`, `--u-glass-tint-alpha-glass` and
    `--u-glass-tint-alpha-frosted`. The `u-glass` utility reads them (blur and saturation are the public
    `--u-glass-blur` and `--u-glass-saturation`); see [theming.md](theming.md#glass).
 

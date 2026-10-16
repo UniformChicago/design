@@ -2,6 +2,9 @@ import { test, expect } from "@playwright/test";
 import { tokens } from "../dist/tokens.js";
 import { contrast, parseHex } from "../build/color.mjs";
 import { readPng } from "./support/png.mjs";
+import { fileURLToPath } from "node:url";
+import { loadSources, resolveTheme } from "../build/theme.mjs";
+import { example, openControls } from "./support/controls.mjs";
 
 // The glass material (u-glass): legible over any backdrop at the solved tint, and an opaque surface
 // wherever translucency is not available or not wanted (no backdrop-filter, forced colors, print).
@@ -44,7 +47,7 @@ test.describe("legibility over a white and a black backdrop", () => {
     for (const mode of ["light", "dark"])
       for (const level of ["standard", "more"])
         for (const [material, texts] of [
-          ["frosted", ["on-surface", "on-surface-muted"]],
+          ["frosted", ["on-surface"]],
           ["glass", ["on-surface"]],
         ])
           for (const [name, backdrop] of [
@@ -149,7 +152,7 @@ test("print renders solid", async ({ page }) => {
   expect(rendered.image).toBe("none");
 });
 
-// The shell header is the frosted material: muted text included, legible over any backdrop at the
+// The shell header is the frosted material: primary text legible over any backdrop at the
 // standard and the more-contrast policy, and opaque wherever glass is.
 const header = ({ root = "", backdrop = "#808080" }) =>
   `<!doctype html><html${root}><head><meta name="viewport" content="width=device-width, initial-scale=1" />` +
@@ -190,7 +193,7 @@ test.describe("shell header legibility over a white and a black backdrop", () =>
             const clip = { x: box.x + box.width - 40, y: box.y + 16, width: 24, height: 24 };
             const png = readPng(await page.screenshot({ clip }));
             const pixel = png.pixel(Math.floor(png.width / 2), Math.floor(png.height / 2));
-            for (const text of ["on-surface", "on-surface-muted"]) {
+            for (const text of ["on-surface"]) {
               const color = parseHex(tokens.themes[brand][mode][level].color[text]);
               expect(contrast(color, pixel), `${text} on the rendered header`).toBeGreaterThanOrEqual(
                 POLICY[level],
@@ -236,4 +239,100 @@ test("the shell header is opaque without backdrop-filter, in forced colors and i
     expect(rendered.image, JSON.stringify(media)).toBe("none");
     await page.emulateMedia({ forcedColors: "none", media: "screen" });
   }
+});
+
+// Both materials carry primary text only, so they take one solved tint; they differ by blur.
+const sources = loadSources(fileURLToPath(new URL("..", import.meta.url)));
+const solvedTheme = resolveTheme(sources);
+const hex = (rgb) =>
+  "#" +
+  rgb
+    .map((c) =>
+      Math.round(c * 255)
+        .toString(16)
+        .padStart(2, "0"),
+    )
+    .join("");
+
+test("glass carries primary text only: no material allows muted or accent text", () => {
+  for (const [key, roles] of Object.entries(sources.system.glass.materials))
+    if (!key.startsWith("$")) expect(roles).toEqual(["color.on-surface"]);
+});
+
+test.describe("the rendered tints are the solver's output", () => {
+  for (const brand of ["neutral", "uniform"])
+    for (const mode of ["light", "dark"])
+      for (const level of ["standard", "more"])
+        test(`${brand} ${mode} ${level}`, async ({ page }) => {
+          const solved = solvedTheme.combos[brand][mode][level].__glass;
+          for (const material of ["frosted", "glass"]) {
+            await open(page, {
+              root: ` data-u-brand="${brand}" data-u-theme="${mode}" data-u-contrast="${level}"`,
+              glass: ` data-u-material="${material}"`,
+            });
+            const rendered = await style(page);
+            expect(alphaOf(rendered.background), `${material} opacity`).toBeCloseTo(solved[material], 2);
+            // The tint color the surface mixes (a color-mix result may serialize as color(srgb …)).
+            const tint = await page.evaluate(() => {
+              const probe = document.createElement("i");
+              probe.style.color = "var(--u-glass-tint)";
+              document.getElementById("card").append(probe);
+              return getComputedStyle(probe).color;
+            });
+            expect(hex(channels(tint)), `${material} tint`).toBe(hex(solved.tint.rgb));
+            // The sheen lies over the fill in light mode and on the rim only in dark mode.
+            const sheen = rendered.image
+              .match(/rgba?\(([^)]*)\)/)[1]
+              .split(/[\s,/]+/)
+              .filter(Boolean);
+            expect(Number(sheen[3] ?? 1), `${material} fill sheen`).toBeCloseTo(solved.fill, 2);
+          }
+          expect(solved.frosted).toBe(solved.glass);
+        });
+});
+
+test("frosted blurs by --u-glass-blur and glass by two fifths of it", async ({ page }) => {
+  await open(page, {});
+  expect((await style(page)).filter).toContain("blur(20px)");
+  await open(page, { glass: ' data-u-material="glass"' });
+  expect((await style(page)).filter).toContain("blur(8px)");
+});
+
+// No text on a translucent surface is drawn in the muted color: every text-bearing element, placeholder
+// and track edge on frosted, glass and the shell header (disabled controls are exempt from contrast).
+test.describe("no muted color on glass", () => {
+  for (const mode of ["light", "dark"])
+    for (const material of ["frosted", "glass"])
+      test(`${mode} ${material}`, async ({ page }) => {
+        await openControls(page, {
+          body:
+            `<header class="u-shell-header"><span>Title</span><a href="#">Link</a></header>` +
+            `<div class="u-glass" data-u-material="${material}"><p>Text</p>` +
+            example("search") +
+            example("segmented") +
+            `</div>`,
+          html: `lang="en" data-u-theme="${mode}"`,
+          stylesheets: ["design.css"],
+        });
+        const found = await page.evaluate(() => {
+          const probe = document.createElement("i");
+          probe.style.color = "var(--u-color-on-surface-muted)";
+          document.body.append(probe);
+          const muted = getComputedStyle(probe).color;
+          const out = [];
+          for (const host of document.querySelectorAll(".u-glass, .u-shell-header"))
+            for (const el of [host, ...host.querySelectorAll("*")]) {
+              if (el.matches(":disabled, :disabled + *, [aria-disabled='true']")) continue;
+              const css = getComputedStyle(el);
+              const hasText = [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+              if ((hasText || el.matches("svg, svg *")) && css.color === muted)
+                out.push(`${el.className} color`);
+              if (el.matches("input") && getComputedStyle(el, "::placeholder").color === muted)
+                out.push(`${el.className} placeholder`);
+              if (el.matches(".u-segmented__track") && css.borderTopColor === muted) out.push("track edge");
+            }
+          return out;
+        });
+        expect(found).toEqual([]);
+      });
 });

@@ -102,13 +102,17 @@
   --u-light-more-color-chart-other: #636363;
   --u-dark-color-chart-other: #aeaeae;
   --u-dark-more-color-chart-other: #aeaeae;
+  --u-light-glass-tint: #ffffff;
+  --u-light-more-glass-tint: #ffffff;
+  --u-dark-glass-tint: #050c13;
+  --u-dark-more-glass-tint: #050c13;
   --u-light-glass-tint-alpha-glass: 0.51;
   --u-light-more-glass-tint-alpha-glass: 0.65;
-  --u-dark-glass-tint-alpha-glass: 0.66;
-  --u-dark-more-glass-tint-alpha-glass: 0.79;
-  --u-light-glass-tint-alpha-frosted: 0.88;
-  --u-light-more-glass-tint-alpha-frosted: 0.89;
-  --u-dark-glass-tint-alpha-frosted: 0.88;
-  --u-dark-more-glass-tint-alpha-frosted: 0.93;
+  --u-dark-glass-tint-alpha-glass: 0.6;
+  --u-dark-more-glass-tint-alpha-glass: 0.71;
+  --u-light-glass-tint-alpha-frosted: 0.51;
+  --u-light-more-glass-tint-alpha-frosted: 0.65;
+  --u-dark-glass-tint-alpha-frosted: 0.6;
+  --u-dark-more-glass-tint-alpha-frosted: 0.71;
 }
 }

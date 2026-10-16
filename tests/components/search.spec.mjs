@@ -95,7 +95,8 @@ test.describe("legible on glass over a white and a black backdrop", () => {
               };
               // A text-free patch of the empty input, between the placeholder and the end.
               const field = await sample(input(page), 20);
-              const placeholder = material === "glass" ? "on-surface" : "on-surface-muted";
+              // Glass carries primary text only: the placeholder is primary on every material.
+              const placeholder = "on-surface";
               for (const role of ["on-surface", placeholder])
                 expect(
                   contrast(parseHex(colors[role]), field),

@@ -467,8 +467,9 @@
         ]
       },
       "customization": [
-        "--u-glass-blur: blur radius, default 20px",
+        "--u-glass-blur: frosted blur radius, default 20px; the glass material blurs by two fifths of it (8px)",
         "--u-glass-saturation: backdrop saturation, default 1.6",
+        "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
         "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
       ],
       "dependencies": []
@@ -1929,7 +1930,7 @@
         "u-search"
       ],
       "weight": {
-        "css": 942,
+        "css": 925,
         "js": 435
       },
       "markup": "<form class=\"u-search\" role=\"search\" action=\"#search\">\n  <label class=\"u-sr\" for=\"search-listings\">Search listings</label>\n  <svg class=\"u-icon u-icon--20 u-search__icon\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-search\" /></svg>\n  <input\n    class=\"u-search__input\"\n    id=\"search-listings\"\n    name=\"q\"\n    type=\"search\"\n    placeholder=\"City, ZIP or address\"\n    autocomplete=\"off\"\n  />\n  <button class=\"u-search__clear\" type=\"button\" aria-label=\"Clear search\" disabled>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-x\" /></svg>\n  </button>\n  <button class=\"u-button\" type=\"submit\">Search</button>\n</form>\n",
@@ -1992,7 +1993,7 @@
         "u-segmented"
       ],
       "weight": {
-        "css": 969,
+        "css": 941,
         "js": 0
       },
       "markup": "<fieldset class=\"u-segmented\">\n  <legend>View</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"list\" checked /><span\n        class=\"u-segmented__label\"\n        >List</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"gallery\" /><span\n        class=\"u-segmented__label\"\n        >Gallery</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"map\" /><span\n        class=\"u-segmented__label\"\n        >Map</span\n      ></label\n    >\n  </div>\n</fieldset>\n<fieldset class=\"u-segmented u-segmented--block\">\n  <legend>Bedrooms</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"any\" checked /><span\n        class=\"u-segmented__label\"\n        >Any</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"1\" /><span\n        class=\"u-segmented__label\"\n        >1+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"2\" /><span\n        class=\"u-segmented__label\"\n        >2+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"3\" disabled /><span\n        class=\"u-segmented__label\"\n        >3+</span\n      ></label\n    >\n  </div>\n</fieldset>\n",
@@ -2406,7 +2407,7 @@
         "u-viewer"
       ],
       "weight": {
-        "css": 1594,
+        "css": 1626,
         "js": 559
       },
       "markup": "<button type=\"button\" class=\"u-button\" data-u-dialog-open=\"photo-viewer\" hidden>Open photos</button>\n<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button type=\"button\" data-u-dialog-close class=\"u-viewer__close\" aria-label=\"Close\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with large windows\"\n      width=\"640\"\n      height=\"400\"\n    />\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
@@ -3384,8 +3385,9 @@
             },
             "glass": {
               "tint": "#ffffff",
+              "tint-sheen-fill": 0.06,
               "tint-alpha-glass": 0.47,
-              "tint-alpha-frosted": 0.87
+              "tint-alpha-frosted": 0.47
             }
           },
           "more": {
@@ -3425,8 +3427,9 @@
             },
             "glass": {
               "tint": "#ffffff",
+              "tint-sheen-fill": 0.06,
               "tint-alpha-glass": 0.61,
-              "tint-alpha-frosted": 0.87
+              "tint-alpha-frosted": 0.61
             }
           }
         },
@@ -3467,9 +3470,10 @@
               "pressed-layer": "rgb(220 222 225 / 0.16)"
             },
             "glass": {
-              "tint": "#0a0b0d",
-              "tint-alpha-glass": 0.65,
-              "tint-alpha-frosted": 0.88
+              "tint": "#030304",
+              "tint-sheen-fill": 0,
+              "tint-alpha-glass": 0.59,
+              "tint-alpha-frosted": 0.59
             }
           },
           "more": {
@@ -3508,9 +3512,10 @@
               "pressed-layer": "rgb(220 222 225 / 0.16)"
             },
             "glass": {
-              "tint": "#0a0b0d",
-              "tint-alpha-glass": 0.77,
-              "tint-alpha-frosted": 0.88
+              "tint": "#030304",
+              "tint-sheen-fill": 0,
+              "tint-alpha-glass": 0.71,
+              "tint-alpha-frosted": 0.71
             }
           }
         }
@@ -3554,8 +3559,9 @@
             },
             "glass": {
               "tint": "#ffffff",
+              "tint-sheen-fill": 0.06,
               "tint-alpha-glass": 0.51,
-              "tint-alpha-frosted": 0.88
+              "tint-alpha-frosted": 0.51
             }
           },
           "more": {
@@ -3595,8 +3601,9 @@
             },
             "glass": {
               "tint": "#ffffff",
+              "tint-sheen-fill": 0.06,
               "tint-alpha-glass": 0.65,
-              "tint-alpha-frosted": 0.89
+              "tint-alpha-frosted": 0.65
             }
           }
         },
@@ -3637,9 +3644,10 @@
               "pressed-layer": "rgb(143 195 217 / 0.16)"
             },
             "glass": {
-              "tint": "#0e171e",
-              "tint-alpha-glass": 0.66,
-              "tint-alpha-frosted": 0.88
+              "tint": "#050c13",
+              "tint-sheen-fill": 0,
+              "tint-alpha-glass": 0.6,
+              "tint-alpha-frosted": 0.6
             }
           },
           "more": {
@@ -3678,9 +3686,10 @@
               "pressed-layer": "rgb(143 195 217 / 0.16)"
             },
             "glass": {
-              "tint": "#0e171e",
-              "tint-alpha-glass": 0.79,
-              "tint-alpha-frosted": 0.93
+              "tint": "#050c13",
+              "tint-sheen-fill": 0,
+              "tint-alpha-glass": 0.71,
+              "tint-alpha-frosted": 0.71
             }
           }
         }
@@ -3749,6 +3758,7 @@
     "--u-glass-tint-alpha-frosted",
     "--u-glass-tint-alpha-glass",
     "--u-glass-tint-sheen",
+    "--u-glass-tint-sheen-fill",
     "--u-grid-min",
     "--u-grid-space",
     "--u-halo-opacity",

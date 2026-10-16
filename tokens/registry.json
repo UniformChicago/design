@@ -846,10 +846,7 @@
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
       "readOnly": true,
-      "derived": {
-        "alias": "color.surface"
-      },
-      "description": "Tint color of the glass materials (the surface color)"
+      "description": "Tint color of the glass materials: the surface color, moved by the mode's lightness shift (one step darker in dark mode)"
     },
     "glass.tint-sheen": {
       "css": "--u-glass-tint-sheen",
@@ -861,7 +858,19 @@
       "axes": [],
       "owner": "system",
       "readOnly": true,
-      "description": "Opacity of the white sheen layered over glass"
+      "description": "Opacity of the white sheen on glass: the top rim in every mode"
+    },
+    "glass.tint-sheen-fill": {
+      "css": "--u-glass-tint-sheen-fill",
+      "category": "glass",
+      "role": "tint",
+      "variant": "sheen-fill",
+      "tier": "comp",
+      "type": "number",
+      "axes": ["mode"],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Opacity of the white sheen over the glass fill: the sheen in light mode, none in dark mode (rim only)"
     },
     "glass.tint-alpha-glass": {
       "css": "--u-glass-tint-alpha-glass",
@@ -885,7 +894,7 @@
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
       "readOnly": true,
-      "description": "Solved tint opacity for the frosted material (primary and muted text)"
+      "description": "Solved tint opacity for the frosted material (primary text only)"
     },
     "radius.xs": {
       "css": "--u-radius-xs",

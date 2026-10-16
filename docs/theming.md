@@ -218,23 +218,34 @@ does not reset them. Load the face named in `display` yourself; the kit ships no
 <section class="u-glass" data-u-material="glass">…</section>
 ```
 
-| API                                                           | Meaning                                                               |
-| ------------------------------------------------------------- | --------------------------------------------------------------------- |
-| `u-glass`                                                     | Frosted, the default material: carries text and muted text.           |
-| `data-u-material="glass"`                                     | Clearer, opt-in per section: carries text only.                       |
-| `data-u-material="solid"`                                     | Opaque surface.                                                       |
-| `data-u-state="expanded"` or `"dragging"` on the same element | Forces solid, for open or moving sheets.                              |
-| `--u-glass-blur`, `--u-glass-saturation`                      | Blur radius (default `20px`) and backdrop saturation (default `1.6`). |
-| `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`  | Read-only, solved per brand, mode and contrast.                       |
+| API                                                           | Meaning                                                                                                           |
+| ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `u-glass`                                                     | Frosted, the default material: strong blur, primary text only.                                                    |
+| `data-u-material="glass"`                                     | Clearer, opt-in per section: the same tint under a lighter blur, primary text only.                               |
+| `data-u-material="solid"`                                     | Opaque surface.                                                                                                   |
+| `data-u-state="expanded"` or `"dragging"` on the same element | Forces solid, for open or moving sheets.                                                                          |
+| `--u-glass-blur`, `--u-glass-saturation`                      | Frosted blur radius (default `20px`; glass uses two fifths of it, `8px`) and backdrop saturation (default `1.6`). |
+| `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`  | Read-only, solved per brand, mode and contrast.                                                                   |
 
-The tint is the surface color at the smallest opacity at which every allowed text role keeps its contrast
-policy over every gray backdrop from black to white, with the sheen layer on top. The rim is an inset
+Both materials carry primary text (`on-surface`) only: muted and accent-colored text never sit on glass,
+so a component on glass draws its placeholders, icons and edges in the primary text color. Both therefore
+solve to the same tint opacity and differ by blur: frosted hides the backdrop's detail, glass keeps it
+recognizable.
+
+The tint (`--u-glass-tint`) is the surface color, moved one step darker in dark mode (`system.glass.tint`),
+at the smallest opacity at which primary text keeps its contrast policy over every gray backdrop from black
+to white. The white sheen (`--u-glass-tint-sheen`) lies over the fill in light mode, where it lifts the fill
+away from the dark text (`--u-glass-tint-sheen-fill`), and only on the top rim in dark mode, where it would
+lift the fill toward the light text (`system.glass.sheen`). The solved opacities are 47 to 51% in light
+mode and 59 to 60% in dark mode at standard contrast, 61 to 65% and 71% at more contrast. Stronger blur
+cannot lower them: a black or white area wider than the blur stays black or white. The rim is an inset
 shadow, the sheen is a background layer, and the radius is `--u-radius-lg`. Do not nest glass, and do not
 put it on lists, tables, forms or map pins; accent-colored text never sits on it (the design lint reports
 these).
 
-The shell header (`u-shell-header`) is the frosted material with a bottom border: it reads the same solved
-tint, sheen and blur, carries text and muted text, and falls back to the opaque surface in the same cases.
+The shell header (`u-shell-header`) and the full-screen viewer are the frosted material: they read the same
+solved tint, sheen and blur, carry primary text only, and fall back to the opaque surface in the same
+cases.
 
 The solved opacity allows for a browser rounding the composite one 8-bit step to either side, so the
 policy holds on the rendered pixels, not only on paper.

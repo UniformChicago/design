@@ -162,8 +162,9 @@ TOKENS = {
                     },
                     "glass": {
                         "tint": "#ffffff",
+                        "tint-sheen-fill": 0.06,
                         "tint-alpha-glass": 0.47,
-                        "tint-alpha-frosted": 0.87
+                        "tint-alpha-frosted": 0.47
                     }
                 },
                 "more": {
@@ -203,8 +204,9 @@ TOKENS = {
                     },
                     "glass": {
                         "tint": "#ffffff",
+                        "tint-sheen-fill": 0.06,
                         "tint-alpha-glass": 0.61,
-                        "tint-alpha-frosted": 0.87
+                        "tint-alpha-frosted": 0.61
                     }
                 }
             },
@@ -245,9 +247,10 @@ TOKENS = {
                         "pressed-layer": "rgb(220 222 225 / 0.16)"
                     },
                     "glass": {
-                        "tint": "#0a0b0d",
-                        "tint-alpha-glass": 0.65,
-                        "tint-alpha-frosted": 0.88
+                        "tint": "#030304",
+                        "tint-sheen-fill": 0,
+                        "tint-alpha-glass": 0.59,
+                        "tint-alpha-frosted": 0.59
                     }
                 },
                 "more": {
@@ -286,9 +289,10 @@ TOKENS = {
                         "pressed-layer": "rgb(220 222 225 / 0.16)"
                     },
                     "glass": {
-                        "tint": "#0a0b0d",
-                        "tint-alpha-glass": 0.77,
-                        "tint-alpha-frosted": 0.88
+                        "tint": "#030304",
+                        "tint-sheen-fill": 0,
+                        "tint-alpha-glass": 0.71,
+                        "tint-alpha-frosted": 0.71
                     }
                 }
             }
@@ -332,8 +336,9 @@ TOKENS = {
                     },
                     "glass": {
                         "tint": "#ffffff",
+                        "tint-sheen-fill": 0.06,
                         "tint-alpha-glass": 0.51,
-                        "tint-alpha-frosted": 0.88
+                        "tint-alpha-frosted": 0.51
                     }
                 },
                 "more": {
@@ -373,8 +378,9 @@ TOKENS = {
                     },
                     "glass": {
                         "tint": "#ffffff",
+                        "tint-sheen-fill": 0.06,
                         "tint-alpha-glass": 0.65,
-                        "tint-alpha-frosted": 0.89
+                        "tint-alpha-frosted": 0.65
                     }
                 }
             },
@@ -415,9 +421,10 @@ TOKENS = {
                         "pressed-layer": "rgb(143 195 217 / 0.16)"
                     },
                     "glass": {
-                        "tint": "#0e171e",
-                        "tint-alpha-glass": 0.66,
-                        "tint-alpha-frosted": 0.88
+                        "tint": "#050c13",
+                        "tint-sheen-fill": 0,
+                        "tint-alpha-glass": 0.6,
+                        "tint-alpha-frosted": 0.6
                     }
                 },
                 "more": {
@@ -456,9 +463,10 @@ TOKENS = {
                         "pressed-layer": "rgb(143 195 217 / 0.16)"
                     },
                     "glass": {
-                        "tint": "#0e171e",
-                        "tint-alpha-glass": 0.79,
-                        "tint-alpha-frosted": 0.93
+                        "tint": "#050c13",
+                        "tint-sheen-fill": 0,
+                        "tint-alpha-glass": 0.71,
+                        "tint-alpha-frosted": 0.71
                     }
                 }
             }
