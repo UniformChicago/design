@@ -67,7 +67,7 @@ const files = {
       2,
     ) + "\n",
   ...(behavior && {
-    // Assembled into dist/interactions.js by build/behaviors.mjs, which documents strings(), register() and api.
+    // Shipped as dist/behaviors/<id>.js and in dist/interactions.js by build/behaviors.mjs, which documents strings(), register() and api.
     [part]: `// ${title}: enhances each .${block} when UniformInteractions.mount() runs. The markup works without it.
 register("${id}", ".${block}", (element, { options, listen, cleanups }) => {
   // TODO: add listeners with listen(target, event, fn) and other teardown to cleanups. Text a person reads
