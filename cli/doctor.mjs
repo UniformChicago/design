@@ -230,6 +230,12 @@ export function scan(paths, { cwd, ignore = [] }) {
     return (entry.blocks || []).some(usesBlock);
   };
   const references = (file) => {
+    // A behavior file is also loaded by interactions.js, which holds every part.
+    if (file.startsWith("behaviors/"))
+      return (
+        /(?<![\w.-])interactions\.js(?![\w-])/.test(all) ||
+        new RegExp(`(?<![\\w.-])${file.replace(/[.]/g, "\\.")}(?![\\w-])`).test(all)
+      );
     const alternatives = file === "design.css" ? ["design.css", "design.embed.css", "core.css"] : [file];
     return alternatives.some((f) =>
       new RegExp(`(?<![\\w.-])${basename(f).replace(/[.]/g, "\\.")}(?![\\w-])`).test(all),

@@ -35,7 +35,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Dependencies
 
 - design.css
-- interactions.js (forms marked data-u-validate)
+- behaviors/core.js (forms marked data-u-validate)
+- behaviors/validation.js (forms marked data-u-validate)
 - format.js (fields marked data-u-number)
 
 ## Limitations

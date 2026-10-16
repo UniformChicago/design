@@ -43,6 +43,10 @@ Every component is held to these before it is called stable. Each item is a test
 
 A behavior that `UniformInteractions.mount()` runs lives in its own file, `interactions/parts/<name>.js`, so components never share a behavior source. To add one, run `npm run new-component -- <id> --behavior` (or create the file and list it yourself): the fragment's `"behavior": ["interactions/parts/<id>.js"]` makes it the owner, and `npm run lint:api` and the build fail when a part is unowned or owned twice. Like `css`, `behavior` names source files: it is a contributor rule, and the build leaves it out of the shipped `catalog.json`. The build (`build/behaviors.mjs`) places every part, each in its own block, into `interactions/core.js` to make `dist/interactions.js`: the shipped parts first, in a fixed order, then new ones by file name. Never edit another part to add yours.
 
+The same sources also ship one file each: `dist/behaviors/core.js` (the core without parts) and `dist/behaviors/<name>.js` per part, which hands its body to the core when it loads, so a page loads the core and only the parts it uses (see `docs/distribution.md`). A new part gets its file, its `cdn.json` hash and its place in the catalog's `dependencies` with no further edit: the fragment's `"interactions.js"` line (with any condition) becomes `behaviors/core.js` and `behaviors/<name>.js` in the shipped catalog. An entry that uses a part it does not own names it in that line's condition: `"interactions.js (popover part, for placement)"`. Give the part its own line in `scripts/budgets.mjs` (its measured gzip size plus about 10%); until then it is held to the part ceiling there.
+
+A part that needs a standalone script (such as `format.js`) or another part declares it on a whole-line comment of its own, one per need, with an optional condition: `// requires: format.js (fields marked data-u-number)` or `// requires: popover`. The build fails when a part uses a `Uniform*` global that a standalone script defines, or an `api.<name>` that another part adds, without declaring it, when a declared need does not exist, and when parts require each other in a cycle. The catalog lists what a part requires with it.
+
 A part uses three calls and the core's `root`, `guard` and `translate`:
 
 - `strings({ "<id>.<key>": "English" })` registers its English defaults (plural forms as `{ one, other }`).
@@ -50,5 +54,7 @@ A part uses three calls and the core's `root`, `guard` and `translate`:
 - `api.<name> = fn` adds a function to `UniformInteractions`.
 
 - [ ] The part works on any number of matches and on a second `mount()` after `dispose()`, and sets `data-u-ready` only as the last step of a setup that succeeded.
-- [ ] It does not depend on another part, or on the order parts mount in.
-- [ ] Its whole-line comments stay in the source; the build removes them with a parser (`build/strip-comments.mjs`, which also checks the code is unchanged) because `dist/interactions.js` has a gzip budget.
+- [ ] It does not depend on the order parts load or mount in, and it uses another part only through `api` and a `// requires:` line.
+- [ ] It uses only `root`, `guard`, `translate`, `strings`, `register` and `api` from the core, so it works the same inside `dist/interactions.js` and as `dist/behaviors/<name>.js` after `behaviors/core.js`, including when loaded after `mount()`.
+- [ ] It has its own line in `scripts/budgets.mjs`.
+- [ ] Its whole-line comments stay in the source; the build removes them with a parser (`build/strip-comments.mjs`, which also checks the code is unchanged) because `dist/interactions.js` and each `dist/behaviors/` file have a gzip budget.

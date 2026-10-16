@@ -37,7 +37,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - design.css
 - widgets.css
-- interactions.js
+- behaviors/core.js
+- behaviors/collection.js
 - UniformInteractions.mount(document)
 
 ## Limitations

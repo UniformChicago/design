@@ -6,6 +6,7 @@ import { gzipSync } from "node:zlib";
 import { loadIcons, symbolId, statusGeometry, STROKE_PX, SIZES } from "../../build/icons.mjs";
 import { verifyVendored } from "../../scripts/vendor-lucide.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
+import { budgets } from "../../scripts/budgets.mjs";
 import { LUCIDE, icon as siteIcon } from "../../site/icons.js";
 
 const root = new URL("../..", import.meta.url).pathname;
@@ -238,8 +239,11 @@ test("Lucide drawings are stroke-only at 24 and take their stroke per size from 
 });
 
 test("the sprite and manifest stay within their budgets", () => {
-  assert.ok(gzipSync(sprite).length <= 11200, `icons.svg ${gzipSync(sprite).length} gzip bytes`);
-  assert.ok(gzipSync(read("dist/icons.json")).length <= 10000, "icons.json");
+  assert.ok(
+    gzipSync(sprite).length <= budgets["icons.svg"],
+    `icons.svg ${gzipSync(sprite).length} gzip bytes`,
+  );
+  assert.ok(gzipSync(read("dist/icons.json")).length <= budgets["icons.json"], "icons.json");
   assert.ok(icons.filter((i) => i.source === "lucide").length >= 100);
 });
 

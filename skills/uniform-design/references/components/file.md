@@ -25,7 +25,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Dependencies
 
 - design.css
-- interactions.js
+- behaviors/core.js
+- behaviors/file.js
 - UniformInteractions.mount(document)
 
 ## Limitations

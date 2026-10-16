@@ -406,7 +406,8 @@
       ],
       "blocks": [
         "u-atmosphere"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "base",
@@ -421,7 +422,8 @@
       ],
       "blocks": [
         "u-root"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "brand-dot",
@@ -436,7 +438,8 @@
       ],
       "blocks": [
         "u-dot"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "glass",
@@ -467,7 +470,8 @@
         "--u-glass-blur: blur radius, default 20px",
         "--u-glass-saturation: backdrop saturation, default 1.6",
         "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "layout",
@@ -489,7 +493,8 @@
         "u-sidebar",
         "u-stack",
         "u-switcher"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "reset",
@@ -501,7 +506,8 @@
       "module": "core",
       "css": [
         "reset.css"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "site-shell",
@@ -518,7 +524,8 @@
         "u-shell-header",
         "u-shell-layout",
         "u-shell-main"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "theme",
@@ -533,7 +540,8 @@
       ],
       "blocks": [
         "u-status"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "type",
@@ -556,7 +564,8 @@
         "u-page-title",
         "u-section-heading",
         "u-title"
-      ]
+      ],
+      "dependencies": []
     },
     {
       "id": "utilities",
@@ -572,7 +581,8 @@
       "blocks": [
         "u-flow",
         "u-sr"
-      ]
+      ],
+      "dependencies": []
     }
   ],
   "components": [
@@ -964,7 +974,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/combobox.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
@@ -1089,7 +1100,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js (date ranges)"
+        "behaviors/core.js (date ranges)",
+        "behaviors/date.js (date ranges)"
       ],
       "limitations": [
         "Values are calendar dates (yyyy-mm-dd) without a time zone; a time with a zone is application data (see UniformFormat).",
@@ -1147,7 +1159,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/dialog.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
@@ -1371,7 +1384,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js (forms marked data-u-validate)",
+        "behaviors/core.js (forms marked data-u-validate)",
+        "behaviors/validation.js (forms marked data-u-validate)",
         "format.js (fields marked data-u-number)"
       ],
       "limitations": [
@@ -1442,7 +1456,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/file.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
@@ -1775,7 +1790,9 @@
         "Fill share of a custom bar (--u-progress, 0 to 1)"
       ],
       "dependencies": [
-        "design.css"
+        "design.css",
+        "behaviors/core.js (optional)",
+        "behaviors/progress.js (optional)"
       ],
       "limitations": [
         "Fill animation needs UniformInteractions.setProgress; without scripts the value changes without animation.",
@@ -1891,7 +1908,8 @@
       "dependencies": [
         "design.css",
         "icons.svg",
-        "interactions.js (the clear button)"
+        "behaviors/core.js (the clear button)",
+        "behaviors/search.js (the clear button)"
       ],
       "limitations": [
         "Without the script the browser's own clear control shows where the browser has one.",
@@ -2068,7 +2086,8 @@
       "dependencies": [
         "design.css",
         "widgets.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/slider.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
@@ -2304,7 +2323,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js (only for sorting)"
+        "behaviors/core.js (only for sorting)",
+        "behaviors/table.js (only for sorting)"
       ],
       "limitations": [
         "Pagination, column resizing, row selection and virtualization are not included; large record sets should be paged by the application before they reach the table.",
@@ -2365,7 +2385,8 @@
       "dependencies": [
         "design.css",
         "widgets.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/viewer.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
@@ -2974,7 +2995,8 @@
       ],
       "dependencies": [
         "design.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/stepper.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
@@ -3066,7 +3088,8 @@
       "dependencies": [
         "design.css",
         "widgets.css",
-        "interactions.js",
+        "behaviors/core.js",
+        "behaviors/collection.js",
         "UniformInteractions.mount(document)"
       ],
       "limitations": [

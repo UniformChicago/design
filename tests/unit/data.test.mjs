@@ -9,6 +9,7 @@ import { deltaE } from "../../build/color.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
 import { parse, serialize } from "../../build/css.mjs";
 import { matrixSpec, specs } from "../fixtures/charts-data.mjs";
+import { budgets } from "../../scripts/budgets.mjs";
 
 // The data family: the color engine's chart-versus-status distance under simulated color-vision deficiencies,
 // label thinning and the data table in the chart layout, the comparison matrix layout, and the family's
@@ -20,9 +21,10 @@ const catalog = JSON.parse(read("dist/catalog.json"));
 const { layout, render } = globalThis.UniformCharts;
 const { layout: matrix, render: renderMatrix } = globalThis.UniformMatrix;
 const STATUS = ["success", "warning", "danger", "info"];
-const CHARTS_BUDGET = 3850;
-const MATRIX_BUDGET = 2050;
-const INTERACTIONS_BUDGET = 11300; // scripts/budgets.mjs; raised for the controls parts
+// The limits come from scripts/budgets.mjs, the one list the budget check reads.
+const CHARTS_BUDGET = budgets["charts.js"];
+const MATRIX_BUDGET = budgets["matrix.js"];
+const INTERACTIONS_BUDGET = budgets["interactions.js"];
 
 // --- Engine ----------------------------------------------------------------------------------------
 

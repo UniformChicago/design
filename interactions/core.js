@@ -25,16 +25,33 @@
     t.locale = lang;
     return t;
   };
-  // Each behavior below adds its strings, registers a setup for its selector and may add to the public API.
+  // Scopes mounted and not yet disposed, each with its mount context.
+  const mounted = new Map();
+  // Sets up each match of one part on its own: one that throws is reported, its listeners are removed and
+  // `undo` restores its script-free state, and the rest still mount.
+  const attach = ([name, selector, setup, undo], context) =>
+    context.scope.querySelectorAll(selector).forEach((element) => {
+      const mark = context.cleanups.length;
+      guard(name, setup, () => {
+        context.cleanups.splice(mark).forEach((fn) => fn());
+        undo?.(element);
+      })(element, context);
+    });
+  // Each behavior adds its strings, registers a setup for its selector and may add to the public API. A part
+  // registered after a scope was mounted (its own file, loaded late) sets up in that scope at once.
   const parts = [];
-  const register = (name, selector, setup, undo) => parts.push([name, selector, setup, undo]);
-  const strings = (entries) => Object.assign(EN, entries);
+  const register = (...part) => {
+    parts.push(part);
+    for (const [context] of mounted.values()) attach(part, context);
+  };
+  const strings = (entries) => {
+    Object.assign(EN, entries);
+    root.UniformStrings?.define(entries);
+  };
   const api = {};
   // parts:inject
-  root.UniformStrings?.define(EN);
-  const mounted = new WeakMap();
   function mount(scope = document, options = {}) {
-    if (mounted.has(scope)) return mounted.get(scope);
+    if (mounted.has(scope)) return mounted.get(scope)[1];
     const cleanups = [];
     const listen = (target, event, fn) => {
       const handler = guard("interactions", fn);
@@ -42,22 +59,35 @@
       cleanups.push(() => target.removeEventListener(event, handler));
     };
     const context = { scope, options, listen, cleanups };
-    // Sets up each match on its own: one that throws is reported, its listeners are removed and `undo`
-    // restores its script-free state, and the rest still mount.
-    for (const [name, selector, setup, undo] of parts)
-      scope.querySelectorAll(selector).forEach((element) => {
-        const mark = cleanups.length;
-        guard(name, setup, () => {
-          cleanups.splice(mark).forEach((fn) => fn());
-          undo?.(element);
-        })(element, context);
-      });
     const dispose = () => {
       cleanups.forEach((fn) => fn());
       mounted.delete(scope);
     };
-    mounted.set(scope, dispose);
+    for (const part of parts) attach(part, context);
+    mounted.set(scope, [context, dispose]);
     return dispose;
   }
+  // bundle:begin  dist/interactions.js: every part is above, so the API is complete and frozen.
   root.UniformInteractions = Object.freeze({ mount, ...api });
+  // bundle:end
+  // split:begin  dist/behaviors/core.js: each part is its own file, loaded after this one, that hands its body
+  // to the hook below; the hook runs it in this scope and publishes what it added to api as read-only members.
+  // A second copy of this file leaves the first in place, so parts already loaded keep working.
+  const HOOK = Symbol.for("uniform.part");
+  if (!root.UniformInteractions?.[HOOK]) {
+    const face = {};
+    const publish = (members) => {
+      for (const [key, value] of Object.entries(members))
+        if (!(key in face)) Object.defineProperty(face, key, { value, enumerable: true });
+    };
+    publish({ mount });
+    Object.defineProperty(face, HOOK, {
+      value: (body) => {
+        body(guard, translate, register, strings, api);
+        publish(api);
+      },
+    });
+    root.UniformInteractions = face;
+  }
+  // split:end
 })(globalThis);

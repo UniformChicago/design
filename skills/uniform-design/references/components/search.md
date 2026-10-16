@@ -28,7 +28,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - design.css
 - icons.svg
-- interactions.js (the clear button)
+- behaviors/core.js (the clear button)
+- behaviors/search.js (the clear button)
 
 ## Limitations
 

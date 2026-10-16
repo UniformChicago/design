@@ -1,10 +1,12 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { gzipSync } from "node:zlib";
+import { fileURLToPath } from "node:url";
 import { entryProblems } from "./budget-entries.mjs";
 // Gzip budgets per shipped module. The published targets are core CSS ≤ 12 KB and core + app + site
 // (design.css) ≤ 30 KB; optional modules carry their own budgets. A budget measures download size, not
 // runtime latency.
-const budgets = {
+// Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
+export const budgets = {
   "core.css": 12000,
   "app.css": 8000,
   "site.css": 10000,
@@ -21,7 +23,23 @@ const budgets = {
   // The icon sprite is fetched once and cached; icons.json is for tools and never loads on a page.
   "icons.svg": 11200,
   "icons.json": 10000,
-  "interactions.js": 11300,
+  // Every behavior in one file, for pages that want them all; generous, since each new part lands here too.
+  "interactions.js": 13000,
+  // The same behaviors one file each (see docs/distribution.md): the core every part needs, held tight, and
+  // each part at its measured size plus about 10%.
+  "behaviors/core.js": 1500,
+  "behaviors/collection.js": 1200,
+  "behaviors/combobox.js": 3450,
+  "behaviors/date.js": 750,
+  "behaviors/dialog.js": 700,
+  "behaviors/file.js": 1000,
+  "behaviors/progress.js": 1200,
+  "behaviors/search.js": 750,
+  "behaviors/slider.js": 600,
+  "behaviors/stepper.js": 1600,
+  "behaviors/table.js": 1250,
+  "behaviors/validation.js": 3600,
+  "behaviors/viewer.js": 900,
   "context-menu.js": 4100,
   "charts.js": 3850,
   "matrix.js": 2050,
@@ -43,15 +61,28 @@ const budgets = {
   "vendor/leaflet.js": 45000,
   "vendor/leaflet.css": 5000,
 };
-let failed = false;
-for (const [path, max] of Object.entries(budgets)) {
-  const bytes = gzipSync(readFileSync(new URL(`../dist/${path}`, import.meta.url))).length;
-  console.log(`${path}: ${bytes} gzip bytes / ${max}`);
-  if (bytes > max) failed = true;
+// A behavior part the list above does not name yet (one just added) is held to this ceiling until it gets
+// its own line; the run says so.
+export const PART_CEILING = 2000;
+export const budgetFor = (path) =>
+  budgets[path] ?? (/^behaviors\/[a-z][a-z0-9-]*\.js$/.test(path) ? PART_CEILING : undefined);
+const dist = (path) => new URL(`../dist/${path}`, import.meta.url);
+export const gzipSize = (path) => gzipSync(readFileSync(dist(path))).length;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  let failed = false;
+  const parts = readdirSync(dist("behaviors"))
+    .filter((file) => file.endsWith(".js"))
+    .map((file) => `behaviors/${file}`);
+  for (const path of [...new Set([...Object.keys(budgets), ...parts])]) {
+    const bytes = gzipSize(path);
+    const max = budgetFor(path);
+    const note = budgets[path] === undefined ? " (default part ceiling; give it its own line)" : "";
+    console.log(`${path}: ${bytes} gzip bytes / ${max}${note}`);
+    if (bytes > max) failed = true;
+  }
+  const problems = entryProblems(JSON.parse(readFileSync(dist("catalog.json"), "utf8")));
+  for (const problem of problems) console.log(problem);
+  if (problems.length) failed = true;
+  if (failed) process.exitCode = 1;
 }
-const problems = entryProblems(
-  JSON.parse(readFileSync(new URL("../dist/catalog.json", import.meta.url), "utf8")),
-);
-for (const problem of problems) console.log(problem);
-if (problems.length) failed = true;
-if (failed) process.exitCode = 1;

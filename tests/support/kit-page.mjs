@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { behaviorScripts } from "./bundles.mjs";
 
 // Builds a small page from the shipped pattern fragments and kit scripts, for specs that need components
 // from different patterns side by side. The page is written into a same-origin document so scripts load
@@ -22,7 +23,7 @@ export async function openKitPage(
   await page.setContent(
     `<!doctype html><html ${htmlAttributes}><head><meta charset="utf-8" />` +
       stylesheets.map((name) => `<link rel="stylesheet" href="/dist/${name}" />`).join("") +
-      scripts
+      behaviorScripts(scripts)
         .map((name) => (name.startsWith("<") ? name : `<script src="/dist/${name}"></script>`))
         .join("") +
       `</head><body class="u-root"><main>${body}</main></body></html>`,

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import "../../interactions/format.js";
 import { behaviorSource, loadBehavior } from "../support/behaviors.mjs";
+import { budgets } from "../../scripts/budgets.mjs";
 
 loadBehavior("calculator");
 
@@ -154,7 +155,7 @@ test("the calculator behavior ships in the package, and the catalog says how to 
   assert.ok(fragment.dependencies.includes("calculator.js"));
   assert.ok(fragment.dependencies.includes("format.js"));
   assert.ok(!fragment.dependencies.some((item) => item.startsWith("interactions.js")));
-  assert.match(budgets(), /"calculator\.js": \d+/);
+  assert.ok(Number.isInteger(budgets["calculator.js"]));
   // The workflow page only loads the shipped files; the behavior is not in it.
   const preview = read("workflows/calculator-preview.js")
     .replace(/\/\/.*$/gm, "")
@@ -164,4 +165,3 @@ test("the calculator behavior ships in the package, and the catalog says how to 
   for (const name of ["connect", "breakdown", "monthlyPayment", "parseNumber"])
     assert.equal(typeof UniformCalculator[name], "function", name);
 });
-const budgets = () => readFileSync(new URL("../../scripts/budgets.mjs", import.meta.url), "utf8");

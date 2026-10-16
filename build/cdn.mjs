@@ -4,8 +4,12 @@
 import { createHash } from "node:crypto";
 
 const sri = (bytes) => "sha384-" + createHash("sha384").update(bytes).digest("base64");
-// Top-level dist files only. vendor/, gallery/ and waves/ are not public API, and lint.mjs is a tool.
-const isPublic = (path) => !path.includes("/") && /\.(css|js|mjs)$/.test(path) && path !== "lint.mjs";
+// Top-level dist files and the per-behavior scripts in behaviors/. vendor/, gallery/ and waves/ are not
+// public API, and lint.mjs is a tool.
+const isPublic = (path) =>
+  (!path.includes("/") || /^behaviors\/[a-z][a-z0-9-]*\.js$/.test(path)) &&
+  /\.(css|js|mjs)$/.test(path) &&
+  path !== "lint.mjs";
 const isModule = (text) => /^\s*(import|export)\s/m.test(text);
 
 export function cdnManifest(pkg, files) {

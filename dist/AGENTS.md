@@ -725,7 +725,7 @@ Maturity: preview. States: closed, suggestions, active option, loading, no match
 - For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.
 - A pick dispatches uniform:combobox-select with { value, label } and fills a hidden input marked data-u-combobox-value.
 
-Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, behaviors/core.js, behaviors/combobox.js, UniformInteractions.mount(document).
 
 Customization: Label and placeholder, Suggestion source (datalist or uniform:combobox-search), Strings: combobox.*.
 
@@ -802,7 +802,7 @@ Maturity: preview. States: empty, filled, invalid, disabled, range out of order,
 - A range is a fieldset (u-date-range, data-u-date-range) with a legend and two date fields in u-date-range__fields; they sit side by side when the container is at least 26rem wide.
 - With interactions.js mounted (UniformInteractions.mount(document)) the end date's min follows the start and the start's max follows the end, so impossible ranges are refused by the picker and by validation; these limits only ever tighten an authored min or max.
 
-Dependencies: design.css, interactions.js (date ranges).
+Dependencies: design.css, behaviors/core.js (date ranges), behaviors/date.js (date ranges).
 
 Customization: min and max, Labels, Container width decides one or two columns.
 
@@ -840,7 +840,7 @@ Maturity: preview. States: closed, open, cancelled, confirmed.
 - Initialize focus on the least destructive action.
 - Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
 
-Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, behaviors/core.js, behaviors/dialog.js, UniformInteractions.mount(document).
 
 Customization: Title, Description, Action labels.
 
@@ -970,7 +970,7 @@ Maturity: preview. States: default, required, invalid, disabled, readonly, error
 - Whole-dollar fields: type=text inputmode=numeric data-u-number="whole"; rates: inputmode=decimal data-u-number="rate". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.
 - uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
 
-Dependencies: design.css, interactions.js (forms marked data-u-validate), format.js (fields marked data-u-number).
+Dependencies: design.css, behaviors/core.js (forms marked data-u-validate), behaviors/validation.js (forms marked data-u-validate), format.js (fields marked data-u-number).
 
 Customization: Label, hint and error text, Input type and inputmode, data-u-busy on the submit button: the status text while sending, Strings: validation.*.
 
@@ -1037,7 +1037,7 @@ Maturity: preview. States: empty, selected, invalid, disabled.
 - Applications must validate and authorize files on the server.
 - Announce selection and errors.
 
-Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, behaviors/core.js, behaviors/file.js, UniformInteractions.mount(document).
 
 Customization: Label, Help.
 
@@ -1453,7 +1453,7 @@ Maturity: preview. States: incomplete, complete, reduced-motion.
 - Respect reduced motion. For animated native progress, use optional UniformInteractions.setProgress(element, value); accessible values update immediately.
 - Progress is not license approval.
 
-Dependencies: design.css.
+Dependencies: design.css, behaviors/core.js (optional), behaviors/progress.js (optional).
 
 Customization: Label, Value, Maximum, Fill share of a custom bar (--u-progress, 0 to 1).
 
@@ -1524,7 +1524,7 @@ Maturity: preview. States: empty, filled, focus, on glass, right-to-left.
 - The clear button (u-search__clear) is type=button, carries aria-label and an aria-hidden x icon, and is disabled in the markup: it appears once UniformInteractions.mount(document) has run and the field has text.
 - Escape also clears the field; the clear button returns focus to the field.
 
-Dependencies: design.css, icons.svg, interactions.js (the clear button).
+Dependencies: design.css, icons.svg, behaviors/core.js (the clear button), behaviors/search.js (the clear button).
 
 Customization: Placeholder, Submit button (u-button inside u-search), Inside u-glass over photos or maps.
 
@@ -1668,7 +1668,7 @@ Maturity: preview. States: default, hover, pressed, focus, disabled, right-to-le
 - Use a native input type=range inside a labelled u-field.
 - Show the chosen value as text next to the control when it matters, and keep it equal to the input's value.
 
-Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, widgets.css, behaviors/core.js, behaviors/slider.js, UniformInteractions.mount(document).
 
 Customization: Range limits, Step, --u-slider-progress (set by the script).
 
@@ -1818,7 +1818,7 @@ Maturity: preview. States: populated, loading, empty, error, partial, offline, f
 - Sorting: add data-u-sortable to the table and data-u-sort to each sortable th, then call UniformInteractions.mount(); the script wraps the header text in a u-sort button, sets aria-sort on the pressed header and reorders the first tbody (by data-u-value, else the cell text; unknown values last). Without the script the headers are plain text and the rows keep the order they were written in; to sort without scripts, render the sorted rows on the server and mark the header aria-sort. A u-sort link or button you write yourself gets the same arrow from aria-sort.
 - A table on a raised panel (.u-panel) takes that surface for its edge shadows; on any other surface set --u-table-surface.
 
-Dependencies: design.css, interactions.js (only for sorting).
+Dependencies: design.css, behaviors/core.js (only for sorting), behaviors/table.js (only for sorting).
 
 Customization: Columns, Cell content, Row actions, --u-table-surface, --u-table-max-block, Narrow screen: scroll or u-table--stack, u-table--sticky-col, u-table--sticky-head, u-table__num.
 
@@ -1968,7 +1968,7 @@ Maturity: preview. States: closed, open.
 - Keep a visible close control and a caption for each photo.
 - On phones the viewer is a sheet on CSS scroll snap with a visible grab handle and close control: the browser's own scroll physics drag, reverse and spring it back, and the script only opens, closes and places it. Photos keep the system long-press save and share menu.
 
-Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, widgets.css, behaviors/core.js, behaviors/viewer.js, UniformInteractions.mount(document).
 
 Customization: Photos, Captions.
 
@@ -3126,7 +3126,7 @@ Maturity: preview. States: initial, invalid, draft-saved, review.
 - Never put hidden or novalidate in the markup. Controls and steps that need the script (Back, Save draft, the review step) carry data-u-needs-js (on any element: a button, a step, a route item), and buttons are also disabled: the stylesheet keeps them out of the page until the stepper has mounted, which then enables them. Put the final action label in the submit button markup so the page without scripts names what it does.
 - uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element. If the promise rejects the button leaves the busy state, the status line shows the stepper.error text and the form dispatches uniform:complete-error with detail.error.
 
-Dependencies: design.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, behaviors/core.js, behaviors/stepper.js, UniformInteractions.mount(document).
 
 Customization: Content, Data bindings, Composition using documented components.
 
@@ -3256,7 +3256,7 @@ Maturity: preview. States: populated, filtered, filtered-empty.
 - Replace fixture copy and persistence with application-owned data and policy.
 - Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM.
 
-Dependencies: design.css, widgets.css, interactions.js, UniformInteractions.mount(document).
+Dependencies: design.css, widgets.css, behaviors/core.js, behaviors/collection.js, UniformInteractions.mount(document).
 
 Customization: Content, Data bindings, Composition using documented components.
 

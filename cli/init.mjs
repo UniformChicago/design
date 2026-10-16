@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, resolve } from "node:path";
 import { cdn, distFile, entries, entriesUsing, parseDependency, pkg } from "./kit.mjs";
 import { buildTheme, resolveThemeInput, summarize, UsageError } from "./theme.mjs";
-import { includeLines } from "./add.mjs";
+import { behaviorFiles, includeLines } from "./add.mjs";
 
 const CDN_ORIGIN = () => new URL(cdn().base).origin;
 
@@ -160,6 +160,9 @@ export async function init(args, io) {
       !local.includes(dep.file)
     )
       (dep.file.endsWith(".css") ? styles : scripts).push(dep.file);
+
+  // A page that needs few behaviors loads the core and those parts; one that needs many loads interactions.js.
+  scripts.splice(0, scripts.length, ...behaviorFiles(scripts));
 
   // Files to write: { path, data, label }.
   const writes = [];

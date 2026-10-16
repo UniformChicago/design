@@ -1033,7 +1033,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ### Dependencies
 
 - design.css
-- interactions.js
+- behaviors/core.js
+- behaviors/combobox.js
 - UniformInteractions.mount(document)
 
 ### Limitations
@@ -1176,7 +1177,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ### Dependencies
 
 - design.css
-- interactions.js (date ranges)
+- behaviors/core.js (date ranges)
+- behaviors/date.js (date ranges)
 
 ### Limitations
 
@@ -1246,7 +1248,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ### Dependencies
 
 - design.css
-- interactions.js
+- behaviors/core.js
+- behaviors/dialog.js
 - UniformInteractions.mount(document)
 
 ### Limitations
@@ -1501,7 +1504,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ### Dependencies
 
 - design.css
-- interactions.js (forms marked data-u-validate)
+- behaviors/core.js (forms marked data-u-validate)
+- behaviors/validation.js (forms marked data-u-validate)
 - format.js (fields marked data-u-number)
 
 ### Limitations
@@ -1602,7 +1606,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ### Dependencies
 
 - design.css
-- interactions.js
+- behaviors/core.js
+- behaviors/file.js
 - UniformInteractions.mount(document)
 
 ### Limitations
@@ -2196,6 +2201,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ### Dependencies
 
 - design.css
+- behaviors/core.js (optional)
+- behaviors/progress.js (optional)
 
 ### Limitations
 
@@ -2327,7 +2334,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - design.css
 - icons.svg
-- interactions.js (the clear button)
+- behaviors/core.js (the clear button)
+- behaviors/search.js (the clear button)
 
 ### Limitations
 
@@ -2573,7 +2581,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - design.css
 - widgets.css
-- interactions.js
+- behaviors/core.js
+- behaviors/slider.js
 - UniformInteractions.mount(document)
 
 ### Limitations
@@ -2857,7 +2866,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ### Dependencies
 
 - design.css
-- interactions.js (only for sorting)
+- behaviors/core.js (only for sorting)
+- behaviors/table.js (only for sorting)
 
 ### Limitations
 
@@ -3044,7 +3054,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - design.css
 - widgets.css
-- interactions.js
+- behaviors/core.js
+- behaviors/viewer.js
 - UniformInteractions.mount(document)
 
 ### Limitations
@@ -4561,7 +4572,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 ### Dependencies
 
 - design.css
-- interactions.js
+- behaviors/core.js
+- behaviors/stepper.js
 - UniformInteractions.mount(document)
 
 ### Limitations
@@ -4750,7 +4762,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - design.css
 - widgets.css
-- interactions.js
+- behaviors/core.js
+- behaviors/collection.js
 - UniformInteractions.mount(document)
 
 ### Limitations

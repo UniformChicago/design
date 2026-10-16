@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { behaviorScripts } from "./bundles.mjs";
 
 // Helpers for the data family specs (table, facts, stats, charts, matrix, card): a page built around a
 // catalog example or a fragment of markup, with the stylesheets and scripts an adopter links.
@@ -24,7 +25,9 @@ export async function openData(
   await page.setContent(
     `<!doctype html><html ${attrs}><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />` +
       `<link rel="stylesheet" href="/dist/design.css" /><link rel="stylesheet" href="/dist/widgets.css" />${head}` +
-      scripts.map((name) => `<script src="/dist/${name}"></script>`).join("") +
+      behaviorScripts(scripts)
+        .map((name) => `<script src="/dist/${name}"></script>`)
+        .join("") +
       `</head><body class="u-root"><main>${body}</main></body></html>`,
     { waitUntil: wait },
   );

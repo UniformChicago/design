@@ -24,7 +24,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - design.css
 - widgets.css
-- interactions.js
+- behaviors/core.js
+- behaviors/viewer.js
 - UniformInteractions.mount(document)
 
 ## Limitations

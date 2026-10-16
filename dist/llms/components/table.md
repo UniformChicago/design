@@ -41,7 +41,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Dependencies
 
 - design.css
-- interactions.js (only for sorting)
+- behaviors/core.js (only for sorting)
+- behaviors/table.js (only for sorting)
 
 ## Limitations
 

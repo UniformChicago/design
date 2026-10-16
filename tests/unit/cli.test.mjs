@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { join } from "node:path";
 import { run, temp, files, encodePng, rgbPng } from "./cli-helpers.mjs";
@@ -191,7 +191,12 @@ test("add prints the catalog markup and dependencies; --list lists every id", as
   const entry = catalog.components.find((e) => e.id === "viewer");
   assert.equal(viewer.out, entry.markup.replace(/\n$/, ""));
   assert.match(viewer.err, /<link rel="stylesheet" href="uniform\/widgets.css" \/>/);
-  assert.match(viewer.err, /<script src="uniform\/interactions.js" defer><\/script>/);
+  // The exact behavior files: the core, then the viewer part, in that order.
+  assert.match(
+    viewer.err,
+    /<script src="uniform\/behaviors\/core.js" defer><\/script>\n  <script src="uniform\/behaviors\/viewer.js" defer><\/script>/,
+  );
+  assert.doesNotMatch(viewer.err, /<script src="uniform\/interactions.js"/);
   assert.match(viewer.err, /Then call: UniformInteractions\.mount\(document\)/);
   const map = await run(["add", "map-list", "--cdn"], cwd);
   assert.match(
@@ -532,4 +537,43 @@ test("doctor accepts optional chaining for setup calls, so init --map's output i
     report.findings.filter((f) => f.severity !== "note"),
     [],
   );
+});
+
+// ---- behavior files ---------------------------------------------------------------------------------
+
+test("a page with few behaviors loads the core and its parts; one with many loads interactions.js", async () => {
+  const { behaviorFiles } = await import("../../cli/add.mjs");
+  const few = ["design.css", "behaviors/core.js", "behaviors/dialog.js", "format.js"];
+  assert.deepEqual(behaviorFiles(few), few);
+  const parts = readdirSync(join(ROOT, "dist/behaviors"))
+    .filter((f) => f !== "core.js")
+    .map((f) => `behaviors/${f}`);
+  assert.deepEqual(behaviorFiles(["design.css", "behaviors/core.js", ...parts, "format.js"]), [
+    "design.css",
+    "interactions.js",
+    "format.js",
+  ]);
+  assert.deepEqual(behaviorFiles(["design.css"]), ["design.css"]);
+});
+
+test("doctor accepts interactions.js in place of the behaviors/ files, and names a missing part", async () => {
+  const missing = async (head) => {
+    const cwd = temp();
+    files(cwd, {
+      "index.html": `<link rel="stylesheet" href="design.css" />\n${head}<dialog class="u-dialog" aria-label="d"></dialog>\n`,
+      "app.js": "UniformInteractions.mount(document);\n",
+    });
+    const { findings } = JSON.parse((await run(["doctor", "--json"], cwd)).out);
+    return findings.filter((f) => f.kind === "missing-include").map((f) => f.message);
+  };
+  assert.deepEqual(await missing('<script src="kit/interactions.js"></script>\n'), []);
+  assert.deepEqual(
+    await missing(
+      '<script src="kit/behaviors/core.js"></script>\n<script src="kit/behaviors/dialog.js"></script>\n',
+    ),
+    [],
+  );
+  const without = await missing('<script src="kit/behaviors/core.js"></script>\n');
+  assert.equal(without.length, 1);
+  assert.match(without[0], /behaviors\/dialog\.js/);
 });

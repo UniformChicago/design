@@ -26,6 +26,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Dependencies
 
 - design.css
+- behaviors/core.js (optional)
+- behaviors/progress.js (optional)
 
 ## Limitations
 

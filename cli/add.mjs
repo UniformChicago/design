@@ -1,8 +1,9 @@
 // design add <id> [--write file] [--cdn] [--json]   |   design add --list
 // Prints a catalog entry's markup and what it needs, straight from dist/catalog.json.
-import { existsSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { cdn, entries, parseDependency } from "./kit.mjs";
+import { gzipSync } from "node:zlib";
+import { cdn, distFile, entries, parseDependency } from "./kit.mjs";
 import { UsageError } from "./theme.mjs";
 
 // <link>/<script> lines for files, from a folder ("uniform/") or from the CDN manifest with SRI.
@@ -16,6 +17,21 @@ export function includeLines(files, { mode = "local", base = "uniform/" } = {}) 
       return `<script type="module" src="${href}"></script>`;
     return `<script src="${href}" defer></script>`;
   });
+}
+
+// The catalog names the exact behavior files an entry needs: behaviors/core.js and one behaviors/<part>.js per
+// part. A page that needs so many parts that together they weigh as much as interactions.js (every part in
+// one file) loads that one file instead, in the core's place: fewer requests for the same bytes.
+const gzipOf = (file) => gzipSync(readFileSync(distFile(file))).length;
+export function behaviorFiles(files) {
+  const split = files.filter((file) => /^behaviors\/[a-z][a-z0-9-]*\.js$/.test(file));
+  if (!split.length || !existsSync(distFile("interactions.js"))) return files;
+  const total = split.reduce((sum, file) => sum + gzipOf(file), 0);
+  if (total < gzipOf("interactions.js")) return files;
+  const at = files.indexOf(split[0]);
+  const rest = files.filter((file) => !split.includes(file));
+  rest.splice(at, 0, "interactions.js");
+  return rest;
 }
 
 export function findEntry(id) {
@@ -65,7 +81,7 @@ export async function add(args, io) {
     return 0;
   }
   const mode = args.cdn ? "cdn" : "local";
-  const always = files.filter((f) => !f.condition).map((f) => f.file);
+  const always = behaviorFiles(files.filter((f) => !f.condition).map((f) => f.file));
   const say = args.write ? io.out : io.err;
   say(`${entry.title} (${entry.id}, ${entry.kind}, ${entry.maturity})`);
   say(`  ${entry.purpose}`);
@@ -80,6 +96,8 @@ export async function add(args, io) {
     for (const line of includeLines(tags, { mode })) say(`  ${line}`);
   }
   for (const f of files.filter((x) => x.condition)) say(`  optional: ${f.file} (${f.condition})`);
+  if (files.some((f) => f.file === "behaviors/core.js"))
+    say("  (or interactions.js: every behavior in one file, in place of the behaviors/ files)");
   for (const d of deps.filter((x) => x.type === "call")) say(`\nThen call: ${d.call}`);
   if (integration) {
     if (integration.modules?.length) say(`\nModules: ${integration.modules.join(", ")}`);

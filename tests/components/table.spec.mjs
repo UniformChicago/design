@@ -3,6 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { readPng } from "../support/png.mjs";
 import { contrast } from "../../build/color.mjs";
 import { example, openData, fitsWidth } from "../support/data.mjs";
+import { eachBundle } from "../support/bundles.mjs";
 
 // Table: the two narrow-screen choices (scroll with a visible affordance, stack with header labels), sticky
 // parts, number columns, sorting, status rows, right-to-left, forced colors and the keyboard.
@@ -299,155 +300,159 @@ test.describe("status rows", () => {
   });
 });
 
-test.describe("sorting", () => {
-  const sortable = (rows) =>
-    `<div class="u-table" tabindex="0" role="region" aria-label="Sortable"><table data-u-sortable><thead><tr><th scope="col" data-u-sort>Name</th><th scope="col" class="u-table__num" data-u-sort>Amount</th></tr></thead><tbody>${rows}</tbody></table></div>`;
-  const names = (page) => page.locator("tbody th").allTextContents();
+eachBundle(["table"], () =>
+  test.describe("sorting", () => {
+    const sortable = (rows) =>
+      `<div class="u-table" tabindex="0" role="region" aria-label="Sortable"><table data-u-sortable><thead><tr><th scope="col" data-u-sort>Name</th><th scope="col" class="u-table__num" data-u-sort>Amount</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+    const names = (page) => page.locator("tbody th").allTextContents();
 
-  test("pressing a header sorts the rows and sets aria-sort; unknown values stay last", async ({ page }) => {
-    await openData(
+    test("pressing a header sorts the rows and sets aria-sort; unknown values stay last", async ({
       page,
-      sortable(
-        `<tr><th scope="row">Bravo</th><td class="u-table__num" data-u-value="10">$10</td></tr>` +
-          `<tr><th scope="row">Alpha</th><td class="u-table__num" data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></td></tr>` +
-          `<tr><th scope="row">Charlie</th><td class="u-table__num" data-u-value="9">$9</td></tr>` +
-          `<tr><th scope="row">Delta 10</th><td class="u-table__num" data-u-value="100">$100</td></tr>` +
-          `<tr><th scope="row">Delta 9</th><td class="u-table__num" data-u-value="1">$1</td></tr>`,
-      ),
-      { scripts: ["strings.js", "interactions.js"] },
-    );
-    // Without mount() the headers are plain text.
-    await expect(page.locator("th button")).toHaveCount(0);
-    await page.evaluate(() => UniformInteractions.mount());
-    await expect(page.locator("th button.u-sort")).toHaveCount(2);
-    await expect(page.locator("table")).toHaveAttribute("data-u-ready", "");
-    const name = page.getByRole("button", { name: "Name" });
-    await name.click();
-    await expect(page.locator("th", { hasText: "Name" })).toHaveAttribute("aria-sort", "ascending");
-    expect(await names(page)).toEqual(["Alpha", "Bravo", "Charlie", "Delta 9", "Delta 10"]);
-    await name.click();
-    await expect(page.locator("th", { hasText: "Name" })).toHaveAttribute("aria-sort", "descending");
-    expect(await names(page)).toEqual(["Delta 10", "Delta 9", "Charlie", "Bravo", "Alpha"]);
-    // Numbers sort as numbers, the unknown value is last in both directions, and the other header resets.
-    const amount = page.getByRole("button", { name: "Amount" });
-    await amount.click();
-    await expect(page.locator("th", { hasText: "Name" })).not.toHaveAttribute("aria-sort", /.+/);
-    expect(await names(page)).toEqual(["Delta 9", "Charlie", "Bravo", "Delta 10", "Alpha"]);
-    await amount.click();
-    expect(await names(page)).toEqual(["Delta 10", "Bravo", "Charlie", "Delta 9", "Alpha"]);
-  });
-
-  test("the keyboard sorts, focus stays on the button, and status rows stay at the end", async ({
-    page,
-    browserName,
-  }) => {
-    await openData(
-      page,
-      sortable(
-        `<tr><th scope="row">B</th><td class="u-table__num">2</td></tr><tr><th scope="row">A</th><td class="u-table__num">1</td></tr>` +
-          `<tr class="u-table__status" data-u-state="partial"><td colspan="2">Some rows are missing.</td></tr>`,
-      ),
-      { scripts: ["strings.js", "interactions.js"] },
-    );
-    await page.evaluate(() => UniformInteractions.mount());
-    const button = page.getByRole("button", { name: "Name" });
-    await button.focus();
-    await page.keyboard.press("Enter");
-    await expect(button).toBeFocused();
-    expect(await names(page)).toEqual(["A", "B"]);
-    expect(await page.locator("tbody tr").last().getAttribute("data-u-state")).toBe("partial");
-    await page.keyboard.press("Space");
-    expect(await names(page)).toEqual(["B", "A"]);
-    void browserName;
-  });
-
-  test("a header that already says it is sorted is sorted when the script mounts", async ({ page }) => {
-    await openData(
-      page,
-      `<div class="u-table" tabindex="0" role="region" aria-label="Sorted"><table data-u-sortable><thead><tr><th scope="col" data-u-sort aria-sort="ascending">Name</th></tr></thead><tbody><tr><th scope="row">Charlie</th></tr><tr><th scope="row">Alpha</th></tr><tr><th scope="row">Bravo</th></tr></tbody></table></div>`,
-      { scripts: ["strings.js", "interactions.js"] },
-    );
-    await page.evaluate(() => UniformInteractions.mount());
-    expect(await names(page)).toEqual(["Alpha", "Bravo", "Charlie"]);
-    await expect(page.locator("thead th")).toHaveAttribute("aria-sort", "ascending");
-  });
-
-  test("the catalog example's aria-sort is true before and after the script", async ({ page }) => {
-    await openData(page, markup, { scripts: ["strings.js", "interactions.js"] });
-    const first = () => page.locator("table[data-u-sortable] tbody th").allTextContents();
-    const before = await first();
-    expect(before).toEqual([...before].sort((a, b) => a.localeCompare(b)));
-    await page.evaluate(() => UniformInteractions.mount());
-    expect(await first()).toEqual(before);
-  });
-
-  test("a sortable header is the same height before and after the buttons are added", async ({ page }) => {
-    await openData(page, markup, { scripts: ["strings.js", "interactions.js"] });
-    const heights = () =>
-      page
-        .locator("table[data-u-sortable] th[data-u-sort]")
-        .evaluateAll((ths) => ths.map((th) => Math.round(th.getBoundingClientRect().height)));
-    const before = await heights();
-    await page.evaluate(() => UniformInteractions.mount());
-    await expect(page.locator("th button.u-sort").first()).toBeVisible();
-    expect(await heights()).toEqual(before);
-  });
-
-  test("dispose restores plain headers and a second mount works", async ({ page }) => {
-    await openData(page, sortable(`<tr><th scope="row">B</th><td>1</td></tr>`), {
-      scripts: ["strings.js", "interactions.js"],
-    });
-    for (let i = 0; i < 2; i++) {
-      const dispose = await page.evaluateHandle(() => UniformInteractions.mount());
-      await expect(page.locator("th button")).toHaveCount(2);
-      await dispose.evaluate((fn) => fn());
+    }) => {
+      await openData(
+        page,
+        sortable(
+          `<tr><th scope="row">Bravo</th><td class="u-table__num" data-u-value="10">$10</td></tr>` +
+            `<tr><th scope="row">Alpha</th><td class="u-table__num" data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></td></tr>` +
+            `<tr><th scope="row">Charlie</th><td class="u-table__num" data-u-value="9">$9</td></tr>` +
+            `<tr><th scope="row">Delta 10</th><td class="u-table__num" data-u-value="100">$100</td></tr>` +
+            `<tr><th scope="row">Delta 9</th><td class="u-table__num" data-u-value="1">$1</td></tr>`,
+        ),
+        { scripts: ["strings.js", "interactions.js"] },
+      );
+      // Without mount() the headers are plain text.
       await expect(page.locator("th button")).toHaveCount(0);
-      await expect(page.locator("th", { hasText: "Name" })).toHaveText("Name");
-      await expect(page.locator("table")).not.toHaveAttribute("data-u-ready", "");
-    }
-  });
-
-  test("a sort button shows a pressed layer while it is pressed", async ({ page }) => {
-    await openData(page, sortable(`<tr><th scope="row">B</th><td>1</td></tr>`), {
-      scripts: ["strings.js", "interactions.js"],
+      await page.evaluate(() => UniformInteractions.mount());
+      await expect(page.locator("th button.u-sort")).toHaveCount(2);
+      await expect(page.locator("table")).toHaveAttribute("data-u-ready", "");
+      const name = page.getByRole("button", { name: "Name" });
+      await name.click();
+      await expect(page.locator("th", { hasText: "Name" })).toHaveAttribute("aria-sort", "ascending");
+      expect(await names(page)).toEqual(["Alpha", "Bravo", "Charlie", "Delta 9", "Delta 10"]);
+      await name.click();
+      await expect(page.locator("th", { hasText: "Name" })).toHaveAttribute("aria-sort", "descending");
+      expect(await names(page)).toEqual(["Delta 10", "Delta 9", "Charlie", "Bravo", "Alpha"]);
+      // Numbers sort as numbers, the unknown value is last in both directions, and the other header resets.
+      const amount = page.getByRole("button", { name: "Amount" });
+      await amount.click();
+      await expect(page.locator("th", { hasText: "Name" })).not.toHaveAttribute("aria-sort", /.+/);
+      expect(await names(page)).toEqual(["Delta 9", "Charlie", "Bravo", "Delta 10", "Alpha"]);
+      await amount.click();
+      expect(await names(page)).toEqual(["Delta 10", "Bravo", "Charlie", "Delta 9", "Alpha"]);
     });
-    await page.evaluate(() => UniformInteractions.mount());
-    const button = page.getByRole("button", { name: "Name" });
-    const bg = () => button.evaluate((el) => getComputedStyle(el).backgroundColor);
-    const idle = await bg();
-    const box = await button.boundingBox();
-    await page.mouse.move(box.x + 4, box.y + 4);
-    await page.mouse.down();
-    expect(await bg()).not.toBe(idle);
-    await page.mouse.up();
-  });
 
-  test("the sort arrow shows the state as a shape, and the button is a touch target", async ({ page }) => {
-    await openData(page, markup, { scripts: ["strings.js", "interactions.js"] });
-    await page.evaluate(() => UniformInteractions.mount());
-    const shape = (selector) =>
-      page
-        .locator(selector)
+    test("the keyboard sorts, focus stays on the button, and status rows stay at the end", async ({
+      page,
+      browserName,
+    }) => {
+      await openData(
+        page,
+        sortable(
+          `<tr><th scope="row">B</th><td class="u-table__num">2</td></tr><tr><th scope="row">A</th><td class="u-table__num">1</td></tr>` +
+            `<tr class="u-table__status" data-u-state="partial"><td colspan="2">Some rows are missing.</td></tr>`,
+        ),
+        { scripts: ["strings.js", "interactions.js"] },
+      );
+      await page.evaluate(() => UniformInteractions.mount());
+      const button = page.getByRole("button", { name: "Name" });
+      await button.focus();
+      await page.keyboard.press("Enter");
+      await expect(button).toBeFocused();
+      expect(await names(page)).toEqual(["A", "B"]);
+      expect(await page.locator("tbody tr").last().getAttribute("data-u-state")).toBe("partial");
+      await page.keyboard.press("Space");
+      expect(await names(page)).toEqual(["B", "A"]);
+      void browserName;
+    });
+
+    test("a header that already says it is sorted is sorted when the script mounts", async ({ page }) => {
+      await openData(
+        page,
+        `<div class="u-table" tabindex="0" role="region" aria-label="Sorted"><table data-u-sortable><thead><tr><th scope="col" data-u-sort aria-sort="ascending">Name</th></tr></thead><tbody><tr><th scope="row">Charlie</th></tr><tr><th scope="row">Alpha</th></tr><tr><th scope="row">Bravo</th></tr></tbody></table></div>`,
+        { scripts: ["strings.js", "interactions.js"] },
+      );
+      await page.evaluate(() => UniformInteractions.mount());
+      expect(await names(page)).toEqual(["Alpha", "Bravo", "Charlie"]);
+      await expect(page.locator("thead th")).toHaveAttribute("aria-sort", "ascending");
+    });
+
+    test("the catalog example's aria-sort is true before and after the script", async ({ page }) => {
+      await openData(page, markup, { scripts: ["strings.js", "interactions.js"] });
+      const first = () => page.locator("table[data-u-sortable] tbody th").allTextContents();
+      const before = await first();
+      expect(before).toEqual([...before].sort((a, b) => a.localeCompare(b)));
+      await page.evaluate(() => UniformInteractions.mount());
+      expect(await first()).toEqual(before);
+    });
+
+    test("a sortable header is the same height before and after the buttons are added", async ({ page }) => {
+      await openData(page, markup, { scripts: ["strings.js", "interactions.js"] });
+      const heights = () =>
+        page
+          .locator("table[data-u-sortable] th[data-u-sort]")
+          .evaluateAll((ths) => ths.map((th) => Math.round(th.getBoundingClientRect().height)));
+      const before = await heights();
+      await page.evaluate(() => UniformInteractions.mount());
+      await expect(page.locator("th button.u-sort").first()).toBeVisible();
+      expect(await heights()).toEqual(before);
+    });
+
+    test("dispose restores plain headers and a second mount works", async ({ page }) => {
+      await openData(page, sortable(`<tr><th scope="row">B</th><td>1</td></tr>`), {
+        scripts: ["strings.js", "interactions.js"],
+      });
+      for (let i = 0; i < 2; i++) {
+        const dispose = await page.evaluateHandle(() => UniformInteractions.mount());
+        await expect(page.locator("th button")).toHaveCount(2);
+        await dispose.evaluate((fn) => fn());
+        await expect(page.locator("th button")).toHaveCount(0);
+        await expect(page.locator("th", { hasText: "Name" })).toHaveText("Name");
+        await expect(page.locator("table")).not.toHaveAttribute("data-u-ready", "");
+      }
+    });
+
+    test("a sort button shows a pressed layer while it is pressed", async ({ page }) => {
+      await openData(page, sortable(`<tr><th scope="row">B</th><td>1</td></tr>`), {
+        scripts: ["strings.js", "interactions.js"],
+      });
+      await page.evaluate(() => UniformInteractions.mount());
+      const button = page.getByRole("button", { name: "Name" });
+      const bg = () => button.evaluate((el) => getComputedStyle(el).backgroundColor);
+      const idle = await bg();
+      const box = await button.boundingBox();
+      await page.mouse.move(box.x + 4, box.y + 4);
+      await page.mouse.down();
+      expect(await bg()).not.toBe(idle);
+      await page.mouse.up();
+    });
+
+    test("the sort arrow shows the state as a shape, and the button is a touch target", async ({ page }) => {
+      await openData(page, markup, { scripts: ["strings.js", "interactions.js"] });
+      await page.evaluate(() => UniformInteractions.mount());
+      const shape = (selector) =>
+        page
+          .locator(selector)
+          .first()
+          .evaluate((el) => {
+            const css = getComputedStyle(el, "::after");
+            return `${css.clipPath}|${css.opacity}`;
+          });
+      const up = await shape('th[aria-sort="ascending"] .u-sort');
+      const none = await shape("th[data-u-sort]:not([aria-sort]) .u-sort");
+      expect(up).not.toBe(none);
+      await page.getByRole("button", { name: "Open files" }).click();
+      const down = await shape('th[aria-sort="ascending"] .u-sort');
+      expect(down).toBe(up);
+      await page.getByRole("button", { name: "Open files" }).click();
+      expect(await shape('th[aria-sort="descending"] .u-sort')).not.toBe(up);
+      const height = await page
+        .locator(".u-sort")
         .first()
-        .evaluate((el) => {
-          const css = getComputedStyle(el, "::after");
-          return `${css.clipPath}|${css.opacity}`;
-        });
-    const up = await shape('th[aria-sort="ascending"] .u-sort');
-    const none = await shape("th[data-u-sort]:not([aria-sort]) .u-sort");
-    expect(up).not.toBe(none);
-    await page.getByRole("button", { name: "Open files" }).click();
-    const down = await shape('th[aria-sort="ascending"] .u-sort');
-    expect(down).toBe(up);
-    await page.getByRole("button", { name: "Open files" }).click();
-    expect(await shape('th[aria-sort="descending"] .u-sort')).not.toBe(up);
-    const height = await page
-      .locator(".u-sort")
-      .first()
-      .evaluate((el) => el.getBoundingClientRect().height);
-    expect(height).toBeGreaterThanOrEqual(44);
-  });
-});
+        .evaluate((el) => el.getBoundingClientRect().height);
+      expect(height).toBeGreaterThanOrEqual(44);
+    });
+  }),
+);
 
 test.describe("right-to-left, forced colors and increased contrast", () => {
   test("the sticky column sticks to the start edge in right-to-left", async ({ page }) => {

@@ -31,7 +31,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Dependencies
 
 - design.css
-- interactions.js
+- behaviors/core.js
+- behaviors/combobox.js
 - UniformInteractions.mount(document)
 
 ## Limitations

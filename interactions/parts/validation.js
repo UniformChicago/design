@@ -11,6 +11,7 @@
 // An idempotency key in a hidden data-u-attempt-key input is filled when empty and rotated after each success.
 // Fields marked data-u-number="whole" or "rate" are parsed in the page locale with UniformFormat (format.js);
 // text that could mean two numbers is flagged, and the field's text is never rewritten.
+// requires: format.js (fields marked data-u-number)
 strings({
   "validation.summary": "There is a problem",
   "validation.title": "Error: {title}",

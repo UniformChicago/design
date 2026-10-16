@@ -22,7 +22,7 @@ import { workflowStarters, livePreview } from "./starters.mjs";
 import { agentSurfaces } from "./agent-surfaces.mjs";
 import { cdnManifest } from "./cdn.mjs";
 import { skillFiles, SKILL_DIR } from "./skill.mjs";
-import { behaviorScript, behaviorProblems } from "./behaviors.mjs";
+import { behaviorScript, behaviorProblems, behaviorParts, behaviorDependencies } from "./behaviors.mjs";
 import { stripLineComments } from "./strip-comments.mjs";
 import {
   loadIcons,
@@ -130,6 +130,8 @@ const sources = cssSources(ROOT, catalogSource);
             ) + (script ? gzipBytes([behaviorScript(ROOT, item.id)]) : 0),
         };
       }
+      // The exact behavior files the entry needs: behaviors/core.js and its parts (see build/behaviors.mjs).
+      item.dependencies = behaviorDependencies(ROOT, item).dependencies;
       delete item.behavior;
     }
 }
@@ -313,6 +315,10 @@ put("calculator.js", behaviorScript(ROOT, "calculator"));
 put("charts.js", readFileSync(join(ROOT, "interactions/charts.js")));
 put("matrix.js", readFileSync(join(ROOT, "interactions/matrix.js")));
 put("interactions.js", behaviorScript(ROOT, "interactions"));
+// The same behaviors one file each: the core, then any parts a page needs, in any order.
+put("behaviors/core.js", behaviorScript(ROOT, "behaviors/core"));
+for (const part of behaviorParts(ROOT))
+  put(`behaviors/${part}.js`, behaviorScript(ROOT, `behaviors/${part}`));
 put("map-list.js", behaviorScript(ROOT, "map-list"));
 put("maplibre.js", behaviorScript(ROOT, "maplibre"));
 for (const name of [

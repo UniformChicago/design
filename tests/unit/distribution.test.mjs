@@ -131,7 +131,14 @@ test("dist/cdn.json holds a jsDelivr URL and a matching sha384 for every public 
   }
   assert.equal(cdn.files["tokens.js"].type, "module");
   assert.equal(cdn.files["interactions.js"].type, "script");
-  assert.ok(!cdn.files["lint.mjs"] && !Object.keys(cdn.files).some((f) => f.includes("/")));
+  // Top-level files plus the per-behavior scripts in behaviors/; nothing else from a subfolder.
+  assert.ok(!cdn.files["lint.mjs"]);
+  assert.deepEqual(
+    Object.keys(cdn.files).filter((f) => f.includes("/") && !/^behaviors\/[a-z][a-z0-9-]*\.js$/.test(f)),
+    [],
+  );
+  for (const f of ["behaviors/core.js", "behaviors/dialog.js", "behaviors/table.js"])
+    assert.equal(cdn.files[f]?.type, "script", f);
   const files = new Map([["x.css", Buffer.from("a{}")]]);
   assert.deepEqual(cdnManifest(pkg, files), cdnManifest(pkg, files));
 });

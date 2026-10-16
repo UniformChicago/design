@@ -110,7 +110,50 @@ stale. Notes:
 - `crossorigin="anonymous"` is required for the integrity check on a cross-origin file.
 - The hash covers the file you link, not the files it loads. `design.css` loads fonts by relative path from
   the same folder, so they resolve on the CDN without further setup. `maplibre-gl.css` and `leaflet.css` import further files that SRI does not cover; self-host those.
-- `cdn.json` lists top-level files only (`vendor/`, `gallery/`, `waves/` and `lint.mjs` are not public API).
+- `cdn.json` lists top-level files and the behavior files in `behaviors/` (`vendor/`, `gallery/`, `waves/` and
+  `lint.mjs` are not public API).
+
+### Behaviors: the core and only the parts a page uses
+
+The optional behaviors ship two ways, built from the same sources and behaving the same:
+
+- `interactions.js`: every behavior in one file. Convenient, and the right choice for a page that uses most of
+  them.
+- `behaviors/core.js` plus one `behaviors/<part>.js` per behavior (`dialog`, `table`, `combobox`, `validation`
+  and so on): the core is about 1.4 KB gzip, and a page pays only for the parts it uses.
+
+Each catalog entry's `dependencies` names the exact files it needs, for example the table's
+`behaviors/core.js (only for sorting)` and `behaviors/table.js (only for sorting)`; `npx @uniformchicago/design
+add <id> --cdn` prints them as tags with their hashes. Load the core first and the parts after it, in any
+order, each with its own hash from `cdn.json`:
+
+```html
+<script
+  src="https://cdn.jsdelivr.net/npm/@uniformchicago/design@X.Y.Z/dist/behaviors/core.js"
+  integrity="sha384-…"
+  crossorigin="anonymous"
+  defer
+></script>
+<script
+  src="https://cdn.jsdelivr.net/npm/@uniformchicago/design@X.Y.Z/dist/behaviors/dialog.js"
+  integrity="sha384-…"
+  crossorigin="anonymous"
+  defer
+></script>
+```
+
+- They are classic scripts with no inline code, so they run under `script-src` with the CDN origin and no
+  `'unsafe-inline'`. There are no ES-module copies: a module page loads the same files with `<script>` tags.
+- `UniformInteractions.mount()` can run before or after a part arrives. A part loaded after `mount()` sets up
+  at once in every scope that is mounted and not disposed, so a part can be loaded lazily.
+- A part loaded without the core reports one error, `Uniform: <part> failed` (in `console.error` and
+  `UniformErrors`), and does nothing.
+- Use one shape per page: `interactions.js` already holds every part, and a part file loaded beside it reports
+  the missing core.
+- With `?u-debug`, the core loads `debug.js` from the folder above `behaviors/`, as `interactions.js` does from
+  its own.
+- `npx @uniformchicago/design init` writes the core and the parts its page needs, and switches to
+  `interactions.js` when those parts weigh as much as the all-in file. `doctor` accepts either shape.
 - A content security policy must allow `https://cdn.jsdelivr.net` in `style-src`, `script-src` and
   `font-src` as needed. SRI does not replace a policy.
 - jsDelivr's cache is outside this repository. To avoid the dependency, self-host.

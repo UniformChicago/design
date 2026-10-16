@@ -28,7 +28,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Dependencies
 
 - design.css
-- interactions.js (date ranges)
+- behaviors/core.js (date ranges)
+- behaviors/date.js (date ranges)
 
 ## Limitations
 

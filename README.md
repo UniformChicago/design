@@ -82,7 +82,7 @@ Keep the directory structure intact: CSS references fonts through relative paths
 <link rel="stylesheet" href="/design/design.css" />
 ```
 
-Optional calculator, slider and fullscreen photo-viewer styles live in `widgets.css`; load it after `design.css`. Mount `dist/interactions.js` to keep slider fills synchronized. The bundled photos under `gallery/img/` are Google Gemini AI-generated samples of fictional properties, not real listings. Keep their sample labels or supply verified listing photos. Agent examples assume the documented `/design/` asset mount; adjust URLs when using a different mount.
+Optional calculator, slider and fullscreen photo-viewer styles live in `widgets.css`; load it after `design.css`. Mount `dist/interactions.js` (or `dist/behaviors/core.js` with `dist/behaviors/slider.js`) to keep slider fills synchronized. The bundled photos under `gallery/img/` are Google Gemini AI-generated samples of fictional properties, not real listings. Keep their sample labels or supply verified listing photos. Agent examples assume the documented `/design/` asset mount; adjust URLs when using a different mount.
 
 Before using payment estimates in brokerage marketing, have an attorney review the required advertising and lending disclosures. The calculator is a demonstration, not an offer of credit.
 
@@ -150,14 +150,14 @@ Provide application-specific validation, error announcements, loading states, an
 
 The package maps `"./*"` to `dist/*`, so every file in `dist/` can be imported by path. Only these paths are public API and follow semantic versioning; anything else in `dist/` (`vendor/`, `gallery/`, `lint.mjs`, `waves/`) can change in any release.
 
-| Paths                                                                                                                                                                    | What they are                                                |
-| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------ |
-| `design.css`, `core.css`, `app.css`, `site.css`, `widgets.css`, `map.css`, `design.embed.css`, `tokens.css`, `vars.css`, `uniform.css`, `maplibre-gl.css`, `leaflet.css` | Stylesheets, and `<brand>.css` for each brand                |
-| `interactions.js`, `context-menu.js`, `strings.js`, `format.js`, `calculator.js`, `charts.js`, `map-list.js`, `map.js`, `maplibre.js`, `atmosphere.js`                   | Optional browser scripts                                     |
-| `tokens.js`, `tokens.d.ts`, `tokens.py`, `tokens/*.json`, `waves.js`, `waves.d.ts`, `agent-api.mjs`                                                                      | Values and modules for code (`tokens/*.json` are DTCG files) |
-| `catalog.json`, `catalog.js`, `AGENTS.md`, `patterns/*.html`, `renames.json`, `manifest.json`                                                                            | Contracts, examples and the rename map                       |
-| `svg/*`, `fonts/*`                                                                                                                                                       | Brand marks (separate license) and self-hosted fonts         |
-| `compat.css`                                                                                                                                                             | Opt-in aliases for 0.3.x names; transitional, removed in 2.0 |
+| Paths                                                                                                                                                                                                     | What they are                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `design.css`, `core.css`, `app.css`, `site.css`, `widgets.css`, `map.css`, `design.embed.css`, `tokens.css`, `vars.css`, `uniform.css`, `maplibre-gl.css`, `leaflet.css`                                  | Stylesheets, and `<brand>.css` for each brand                |
+| `interactions.js` (or `behaviors/core.js` and `behaviors/<part>.js`), `context-menu.js`, `strings.js`, `format.js`, `calculator.js`, `charts.js`, `map-list.js`, `map.js`, `maplibre.js`, `atmosphere.js` | Optional browser scripts                                     |
+| `tokens.js`, `tokens.d.ts`, `tokens.py`, `tokens/*.json`, `waves.js`, `waves.d.ts`, `agent-api.mjs`                                                                                                       | Values and modules for code (`tokens/*.json` are DTCG files) |
+| `catalog.json`, `catalog.js`, `AGENTS.md`, `patterns/*.html`, `renames.json`, `manifest.json`                                                                                                             | Contracts, examples and the rename map                       |
+| `svg/*`, `fonts/*`                                                                                                                                                                                        | Brand marks (separate license) and self-hosted fonts         |
+| `compat.css`                                                                                                                                                                                              | Opt-in aliases for 0.3.x names; transitional, removed in 2.0 |
 
 For your own components, use semantic variables from `design.css`, plus spacing and radius tokens:
 
@@ -264,7 +264,7 @@ npm run check
 npm run test:a11y
 ```
 
-Generated `dist/catalog.json`, `dist/AGENTS.md` and `dist/patterns/` ship with the package. Optional `dist/interactions.js` supplies explicitly mounted native dialog, local file metadata and collection behaviors. CSS-only consumers need no additional script. See [the architecture decision](docs/adr/0003-agent-contract-and-native-interactions.md).
+Generated `dist/catalog.json`, `dist/AGENTS.md` and `dist/patterns/` ship with the package. Optional `dist/interactions.js` supplies explicitly mounted native dialog, local file metadata and collection behaviors; `dist/behaviors/core.js` plus one `dist/behaviors/<part>.js` per behavior does the same for a page that loads only the parts it uses (see [distribution](docs/distribution.md)). CSS-only consumers need no additional script. See [the architecture decision](docs/adr/0003-agent-contract-and-native-interactions.md).
 
 `patterns/` holds canonical body fragments and a shared review shell. Build regenerates `workflows/*.html`; edit the sources, not those generated files. `node build/site.mjs` produces `_site/agent/` and `_site/workflows/` for local review. The documentation build registers read-only WebMCP tools on `/agent/` when supported; local files and CLI remain available without that API.
 
