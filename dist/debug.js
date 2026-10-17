@@ -43,7 +43,7 @@ if (doc && !root.UniformDebug) {
     ],
     scrollLock: [
       "data-u-scroll-lock is not on a dialog",
-      "Only a modal dialog (or the map selection sheet) locks scrolling; move the attribute or remove it.",
+      "Only a modal dialog or a sheet locks scrolling; move the attribute or remove it.",
     ],
     renames: [
       "Pre-1.0 names are still in use",
@@ -179,7 +179,7 @@ if (doc && !root.UniformDebug) {
         add("markup", '[data-u-file] has no aria-describedby pointing at a role="status" element');
     }
     for (const element of all("[data-u-scroll-lock]"))
-      if (element.localName !== "dialog" && !element.matches(".u-map__selection"))
+      if (element.localName !== "dialog" && !element.matches(".u-map__selection,.u-sheet"))
         add("scrollLock", `<${element.localName}> carries data-u-scroll-lock`);
   }
 
