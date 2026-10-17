@@ -82,8 +82,8 @@
   --u-light-more-color-on-surface: #151618;
   --u-dark-color-on-surface: #eceff2;
   --u-dark-more-color-on-surface: #eceff2;
-  --u-light-color-on-surface-muted: #616265;
-  --u-light-more-color-on-surface-muted: #444649;
+  --u-light-color-on-surface-muted: #5b5c5f;
+  --u-light-more-color-on-surface-muted: #3f4043;
   --u-dark-color-on-surface-muted: #9d9ea2;
   --u-dark-more-color-on-surface-muted: #c4c5c9;
   --u-light-color-border: #dcdee1;
@@ -130,42 +130,42 @@
   --u-light-more-color-focus: #634bd4;
   --u-dark-color-focus: #8676ff;
   --u-dark-more-color-focus: #8676ff;
-  --u-light-color-success: #077133;
-  --u-light-more-color-success: #005122;
+  --u-light-color-success: #006d30;
+  --u-light-more-color-success: #004d20;
   --u-dark-color-success: #5cb572;
-  --u-dark-more-color-success: #7fd994;
-  --u-light-color-warning: #8a5600;
-  --u-light-more-color-warning: #643d00;
+  --u-dark-more-color-success: #80d994;
+  --u-light-color-warning: #825100;
+  --u-light-more-color-warning: #5b3800;
   --u-dark-color-warning: #f7ac4d;
   --u-dark-more-color-warning: #ffb75c;
-  --u-light-color-danger: #b71824;
-  --u-light-more-color-danger: #910014;
+  --u-light-color-danger: #b61723;
+  --u-light-more-color-danger: #860012;
   --u-dark-color-danger: #ff716a;
   --u-dark-more-color-danger: #ffb2aa;
-  --u-light-color-info: #006d72;
-  --u-light-more-color-info: #004e52;
+  --u-light-color-info: #00686d;
+  --u-light-more-color-info: #00494d;
   --u-dark-color-info: #2bb3b9;
   --u-dark-more-color-info: #5ad7dd;
-  --u-light-color-chart-1: #b64e10;
-  --u-light-more-color-chart-1: #b64e10;
-  --u-dark-color-chart-1: #ff9462;
-  --u-dark-more-color-chart-1: #ff9462;
-  --u-light-color-chart-2: #0070a6;
-  --u-light-more-color-chart-2: #0070a6;
-  --u-dark-color-chart-2: #0099e0;
-  --u-dark-more-color-chart-2: #0099e0;
-  --u-light-color-chart-3: #494400;
-  --u-light-more-color-chart-3: #494400;
-  --u-dark-color-chart-3: #938a00;
-  --u-dark-more-color-chart-3: #938a00;
-  --u-light-color-chart-4: #740e54;
-  --u-light-more-color-chart-4: #740e54;
-  --u-dark-color-chart-4: #cd65a4;
-  --u-dark-more-color-chart-4: #cd65a4;
-  --u-light-color-chart-5: #4b3d9d;
-  --u-light-more-color-chart-5: #4b3d9d;
-  --u-dark-color-chart-5: #cbcbff;
-  --u-dark-more-color-chart-5: #cbcbff;
+  --u-light-color-chart-1: #4b3d9d;
+  --u-light-more-color-chart-1: #4b3d9d;
+  --u-dark-color-chart-1: #cbcbff;
+  --u-dark-more-color-chart-1: #cbcbff;
+  --u-light-color-chart-2: #9a2a1e;
+  --u-light-more-color-chart-2: #9a2a1e;
+  --u-dark-color-chart-2: #db6656;
+  --u-dark-more-color-chart-2: #db6656;
+  --u-light-color-chart-3: #0070a6;
+  --u-light-more-color-chart-3: #0070a6;
+  --u-dark-color-chart-3: #39b5ff;
+  --u-dark-more-color-chart-3: #39b5ff;
+  --u-light-color-chart-4: #986600;
+  --u-light-more-color-chart-4: #986600;
+  --u-dark-color-chart-4: #e19b1b;
+  --u-dark-more-color-chart-4: #e19b1b;
+  --u-light-color-chart-5: #6b1667;
+  --u-light-more-color-chart-5: #6b1667;
+  --u-dark-color-chart-5: #c16aba;
+  --u-dark-more-color-chart-5: #c16aba;
   --u-light-color-chart-other: #636363;
   --u-light-more-color-chart-other: #636363;
   --u-dark-color-chart-other: #aeaeae;
@@ -182,6 +182,26 @@
   --u-light-more-glass-tint-alpha-frosted: 0.61;
   --u-dark-glass-tint-alpha-frosted: 0.59;
   --u-dark-more-glass-tint-alpha-frosted: 0.71;
+  --u-light-color-success-container: #c7ffd1;
+  --u-light-more-color-success-container: #c7ffd1;
+  --u-dark-color-success-container: #001d07;
+  --u-dark-more-color-success-container: #001d07;
+  --u-light-color-warning-container: #ffebd5;
+  --u-light-more-color-warning-container: #ffebd5;
+  --u-dark-color-warning-container: #221200;
+  --u-dark-more-color-warning-container: #221200;
+  --u-light-color-danger-container: #ffe9e6;
+  --u-light-more-color-danger-container: #ffe9e6;
+  --u-dark-color-danger-container: #320003;
+  --u-dark-more-color-danger-container: #320003;
+  --u-light-color-info-container: #befcff;
+  --u-light-more-color-info-container: #befcff;
+  --u-dark-color-info-container: #001b1c;
+  --u-dark-more-color-info-container: #001b1c;
+  --u-light-color-neutral-container: #eceff2;
+  --u-light-more-color-neutral-container: #eceff2;
+  --u-dark-color-neutral-container: #151618;
+  --u-dark-more-color-neutral-container: #151618;
 }
 :where(:root) {
   --u-mode-light:  ;
@@ -256,6 +276,11 @@
   --u-glass-tint-sheen-fill: var(--u-mode-dark, 0.06) var(--u-mode-light, 0);
   --u-glass-tint-alpha-glass: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint-alpha-glass)) var(--u-contrast-standard, var(--u-light-more-glass-tint-alpha-glass))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint-alpha-glass)) var(--u-contrast-standard, var(--u-dark-more-glass-tint-alpha-glass)));
   --u-glass-tint-alpha-frosted: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-glass-tint-alpha-frosted)) var(--u-contrast-standard, var(--u-light-more-glass-tint-alpha-frosted))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-glass-tint-alpha-frosted)) var(--u-contrast-standard, var(--u-dark-more-glass-tint-alpha-frosted)));
+  --u-color-success-container: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-success-container)) var(--u-contrast-standard, var(--u-light-more-color-success-container))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-success-container)) var(--u-contrast-standard, var(--u-dark-more-color-success-container)));
+  --u-color-warning-container: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-warning-container)) var(--u-contrast-standard, var(--u-light-more-color-warning-container))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-warning-container)) var(--u-contrast-standard, var(--u-dark-more-color-warning-container)));
+  --u-color-danger-container: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-danger-container)) var(--u-contrast-standard, var(--u-light-more-color-danger-container))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-danger-container)) var(--u-contrast-standard, var(--u-dark-more-color-danger-container)));
+  --u-color-info-container: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-info-container)) var(--u-contrast-standard, var(--u-light-more-color-info-container))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-info-container)) var(--u-contrast-standard, var(--u-dark-more-color-info-container)));
+  --u-color-neutral-container: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-neutral-container)) var(--u-contrast-standard, var(--u-light-more-color-neutral-container))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-neutral-container)) var(--u-contrast-standard, var(--u-dark-more-color-neutral-container)));
   --u-state-hover-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-hover-opacity) * 100%), transparent);
   --u-state-pressed-layer: color-mix(in srgb, var(--u-color-primary) calc(var(--u-state-pressed-opacity) * 100%), transparent);
 }
@@ -2420,12 +2445,16 @@ table[data-u-sortable] th[data-u-sort] {
   display: inline-block;
   max-inline-size: 100%;
   padding: var(--u-space-1) var(--u-space-2);
-  border: 1px solid var(--u-color-border);
+
+  border: 1px solid transparent;
   border-radius: var(--u-radius-sm);
+  background: var(--u-color-neutral-container);
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   color: var(--u-color-on-surface-muted);
 
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
   vertical-align: middle;
 }
 
@@ -2450,6 +2479,7 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 .u-tag--ok {
+  background: var(--u-color-success-container);
   color: var(--u-color-success);
 }
 
@@ -2460,6 +2490,7 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 .u-tag--warn {
+  background: var(--u-color-warning-container);
   color: var(--u-color-warning);
 }
 
@@ -2472,6 +2503,7 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 .u-tag--danger {
+  background: var(--u-color-danger-container);
   color: var(--u-color-danger);
 }
 
@@ -2483,6 +2515,7 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 .u-tag--info {
+  background: var(--u-color-info-container);
   color: var(--u-color-info);
 }
 
@@ -2505,6 +2538,10 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 @media (forced-colors: active) {
+  .u-tag {
+    border-color: CanvasText;
+  }
+
   .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {
     background: CanvasText;
     color: Canvas;
@@ -4458,11 +4495,13 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   min-block-size: var(--u-target-coarse);
   padding-block: var(--u-space-2);
   padding-inline: var(--u-space-4) var(--u-space-2);
-  border: 1px solid var(--u-color-border);
+
+  border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface-raised);
+  background: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer))
+    var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-3);
+  box-shadow: var(--u-elevation-3), var(--u-elevation-1);
   pointer-events: auto;
   animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
 }

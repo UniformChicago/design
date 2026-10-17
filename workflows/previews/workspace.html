@@ -53,32 +53,40 @@
       </button>
     </div>
     <p class="u-hint" id="document-count" data-u-count role="status">3 documents</p>
-    <div class="u-table" data-u-results tabindex="0" role="region" aria-label="Sample documents">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" aria-sort="none">
+    <div
+      class="u-table u-table--stack"
+      data-u-results
+      tabindex="0"
+      role="region"
+      aria-label="Sample documents"
+    >
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col" aria-sort="none">
               <button type="button" class="u-sort" data-u-sort>
                 Document <span aria-hidden="true">↕</span>
               </button>
             </th>
-            <th scope="col">Category</th>
-            <th scope="col">Status</th>
-            <th scope="col">Details</th>
+            <th role="columnheader" scope="col">Category</th>
+            <th role="columnheader" scope="col">Status</th>
+            <th role="columnheader" scope="col">Details</th>
           </tr>
         </thead>
-        <tbody>
-          <tr data-u-row data-u-state="ready">
-            <th scope="row">
+        <tbody role="rowgroup">
+          <tr role="row" data-u-row data-u-state="ready">
+            <th role="rowheader" scope="row">
               <span data-document-title>Education certificate</span>
               <p class="u-hint">Sample PDF record • No file attached</p>
             </th>
-            <td>
-              Education
-              <p class="u-hint">Pre-license requirement</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Education
+                <p class="u-hint">Pre-license requirement</p>
+              </div>
             </td>
-            <td><span class="u-tag u-tag--ok">Ready</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag u-tag--ok">Ready</span></td>
+            <td role="cell">
               <button
                 type="button"
                 class="u-button u-button--quiet u-icon-button u-table__detail"
@@ -94,17 +102,19 @@
               </button>
             </td>
           </tr>
-          <tr data-u-row data-u-state="review">
-            <th scope="row">
+          <tr role="row" data-u-row data-u-state="review">
+            <th role="rowheader" scope="row">
               <span data-document-title>Application checklist</span>
               <p class="u-hint">Sample internal form</p>
             </th>
-            <td>
-              Application
-              <p class="u-hint">State documentation</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Application
+                <p class="u-hint">State documentation</p>
+              </div>
             </td>
-            <td><span class="u-tag u-tag--warn">Needs review</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag u-tag--warn">Needs review</span></td>
+            <td role="cell">
               <button
                 type="button"
                 class="u-button u-button--quiet u-icon-button u-table__detail"
@@ -119,17 +129,19 @@
               </button>
             </td>
           </tr>
-          <tr data-u-row data-u-state="requested">
-            <th scope="row">
+          <tr role="row" data-u-row data-u-state="requested">
+            <th role="rowheader" scope="row">
               <span data-document-title>Firm confirmation</span>
               <p class="u-hint">Sample request • Awaiting signature</p>
             </th>
-            <td>
-              Sponsorship
-              <p class="u-hint">Brokerage verification</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Sponsorship
+                <p class="u-hint">Brokerage verification</p>
+              </div>
             </td>
-            <td><span class="u-tag">Requested</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag">Requested</span></td>
+            <td role="cell">
               <button
                 type="button"
                 class="u-button u-button--quiet u-icon-button u-table__detail"

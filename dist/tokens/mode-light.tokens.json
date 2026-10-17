@@ -102,6 +102,26 @@
         "chart-other": {
           "$type": "color",
           "$value": "{theme.light-standard.color.chart-other}"
+        },
+        "success-container": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.success-container}"
+        },
+        "warning-container": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.warning-container}"
+        },
+        "danger-container": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.danger-container}"
+        },
+        "info-container": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.info-container}"
+        },
+        "neutral-container": {
+          "$type": "color",
+          "$value": "{theme.light-standard.color.neutral-container}"
         }
       },
       "state": {
@@ -242,6 +262,26 @@
         "chart-other": {
           "$type": "color",
           "$value": "{theme.light-more.color.chart-other}"
+        },
+        "success-container": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.success-container}"
+        },
+        "warning-container": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.warning-container}"
+        },
+        "danger-container": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.danger-container}"
+        },
+        "info-container": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.info-container}"
+        },
+        "neutral-container": {
+          "$type": "color",
+          "$value": "{theme.light-more.color.neutral-container}"
         }
       },
       "state": {

@@ -92,7 +92,8 @@
         "kind": "text",
         "on": [
           "color.surface",
-          "color.surface-raised"
+          "color.surface-raised",
+          "color.neutral-container"
         ],
         "states": true
       },
@@ -343,7 +344,8 @@
         "kind": "text",
         "on": [
           "color.surface",
-          "color.surface-raised"
+          "color.surface-raised",
+          "color.success-container"
         ],
         "states": true
       },
@@ -369,7 +371,8 @@
         "kind": "text",
         "on": [
           "color.surface",
-          "color.surface-raised"
+          "color.surface-raised",
+          "color.warning-container"
         ],
         "states": true
       },
@@ -395,7 +398,8 @@
         "kind": "text",
         "on": [
           "color.surface",
-          "color.surface-raised"
+          "color.surface-raised",
+          "color.danger-container"
         ],
         "states": true
       },
@@ -421,7 +425,8 @@
         "kind": "text",
         "on": [
           "color.surface",
-          "color.surface-raised"
+          "color.surface-raised",
+          "color.info-container"
         ],
         "states": true
       },
@@ -1376,6 +1381,76 @@
       "axes": [],
       "owner": "system",
       "description": "Smallest target on a fine pointer, spacing included"
+    },
+    "color.success-container": {
+      "css": "--u-color-success-container",
+      "category": "color",
+      "role": "success-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "description": "Soft wash behind a success tag; the status color's text and glyph sit on it"
+    },
+    "color.warning-container": {
+      "css": "--u-color-warning-container",
+      "category": "color",
+      "role": "warning-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "description": "Soft wash behind a warning tag; the status color's text and glyph sit on it"
+    },
+    "color.danger-container": {
+      "css": "--u-color-danger-container",
+      "category": "color",
+      "role": "danger-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "description": "Soft wash behind a danger tag; the status color's text and glyph sit on it"
+    },
+    "color.info-container": {
+      "css": "--u-color-info-container",
+      "category": "color",
+      "role": "info-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "description": "Soft wash behind an info tag; the status color's text and glyph sit on it"
+    },
+    "color.neutral-container": {
+      "css": "--u-color-neutral-container",
+      "category": "color",
+      "role": "neutral-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "description": "Soft neutral wash behind a plain tag; muted text sits on it"
     }
   },
   "internal": {
@@ -1393,10 +1468,13 @@
       "--u-dark-color-chart-5",
       "--u-dark-color-chart-other",
       "--u-dark-color-danger",
+      "--u-dark-color-danger-container",
       "--u-dark-color-focus",
       "--u-dark-color-info",
+      "--u-dark-color-info-container",
       "--u-dark-color-inverse-surface",
       "--u-dark-color-link",
+      "--u-dark-color-neutral-container",
       "--u-dark-color-on-inverse-surface",
       "--u-dark-color-on-primary",
       "--u-dark-color-on-surface",
@@ -1404,10 +1482,12 @@
       "--u-dark-color-primary",
       "--u-dark-color-scrim",
       "--u-dark-color-success",
+      "--u-dark-color-success-container",
       "--u-dark-color-surface",
       "--u-dark-color-surface-raised",
       "--u-dark-color-track",
       "--u-dark-color-warning",
+      "--u-dark-color-warning-container",
       "--u-dark-glass-tint",
       "--u-dark-glass-tint-alpha-frosted",
       "--u-dark-glass-tint-alpha-glass",
@@ -1421,10 +1501,13 @@
       "--u-dark-more-color-chart-5",
       "--u-dark-more-color-chart-other",
       "--u-dark-more-color-danger",
+      "--u-dark-more-color-danger-container",
       "--u-dark-more-color-focus",
       "--u-dark-more-color-info",
+      "--u-dark-more-color-info-container",
       "--u-dark-more-color-inverse-surface",
       "--u-dark-more-color-link",
+      "--u-dark-more-color-neutral-container",
       "--u-dark-more-color-on-inverse-surface",
       "--u-dark-more-color-on-primary",
       "--u-dark-more-color-on-surface",
@@ -1432,10 +1515,12 @@
       "--u-dark-more-color-primary",
       "--u-dark-more-color-scrim",
       "--u-dark-more-color-success",
+      "--u-dark-more-color-success-container",
       "--u-dark-more-color-surface",
       "--u-dark-more-color-surface-raised",
       "--u-dark-more-color-track",
       "--u-dark-more-color-warning",
+      "--u-dark-more-color-warning-container",
       "--u-dark-more-glass-tint",
       "--u-dark-more-glass-tint-alpha-frosted",
       "--u-dark-more-glass-tint-alpha-glass",
@@ -1449,10 +1534,13 @@
       "--u-light-color-chart-5",
       "--u-light-color-chart-other",
       "--u-light-color-danger",
+      "--u-light-color-danger-container",
       "--u-light-color-focus",
       "--u-light-color-info",
+      "--u-light-color-info-container",
       "--u-light-color-inverse-surface",
       "--u-light-color-link",
+      "--u-light-color-neutral-container",
       "--u-light-color-on-inverse-surface",
       "--u-light-color-on-primary",
       "--u-light-color-on-surface",
@@ -1460,10 +1548,12 @@
       "--u-light-color-primary",
       "--u-light-color-scrim",
       "--u-light-color-success",
+      "--u-light-color-success-container",
       "--u-light-color-surface",
       "--u-light-color-surface-raised",
       "--u-light-color-track",
       "--u-light-color-warning",
+      "--u-light-color-warning-container",
       "--u-light-glass-tint",
       "--u-light-glass-tint-alpha-frosted",
       "--u-light-glass-tint-alpha-glass",
@@ -1477,10 +1567,13 @@
       "--u-light-more-color-chart-5",
       "--u-light-more-color-chart-other",
       "--u-light-more-color-danger",
+      "--u-light-more-color-danger-container",
       "--u-light-more-color-focus",
       "--u-light-more-color-info",
+      "--u-light-more-color-info-container",
       "--u-light-more-color-inverse-surface",
       "--u-light-more-color-link",
+      "--u-light-more-color-neutral-container",
       "--u-light-more-color-on-inverse-surface",
       "--u-light-more-color-on-primary",
       "--u-light-more-color-on-surface",
@@ -1488,10 +1581,12 @@
       "--u-light-more-color-primary",
       "--u-light-more-color-scrim",
       "--u-light-more-color-success",
+      "--u-light-more-color-success-container",
       "--u-light-more-color-surface",
       "--u-light-more-color-surface-raised",
       "--u-light-more-color-track",
       "--u-light-more-color-warning",
+      "--u-light-more-color-warning-container",
       "--u-light-more-glass-tint",
       "--u-light-more-glass-tint-alpha-frosted",
       "--u-light-more-glass-tint-alpha-glass",

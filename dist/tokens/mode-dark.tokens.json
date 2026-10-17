@@ -102,6 +102,26 @@
         "chart-other": {
           "$type": "color",
           "$value": "{theme.dark-standard.color.chart-other}"
+        },
+        "success-container": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.success-container}"
+        },
+        "warning-container": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.warning-container}"
+        },
+        "danger-container": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.danger-container}"
+        },
+        "info-container": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.info-container}"
+        },
+        "neutral-container": {
+          "$type": "color",
+          "$value": "{theme.dark-standard.color.neutral-container}"
         }
       },
       "state": {
@@ -242,6 +262,26 @@
         "chart-other": {
           "$type": "color",
           "$value": "{theme.dark-more.color.chart-other}"
+        },
+        "success-container": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.success-container}"
+        },
+        "warning-container": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.warning-container}"
+        },
+        "danger-container": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.danger-container}"
+        },
+        "info-container": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.info-container}"
+        },
+        "neutral-container": {
+          "$type": "color",
+          "$value": "{theme.dark-more.color.neutral-container}"
         }
       },
       "state": {

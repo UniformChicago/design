@@ -21,7 +21,12 @@
     "warning": { "light": "{palette.warning.50}", "dark": "{palette.warning.80}" },
     "danger": { "light": "{palette.danger.50}", "dark": "{palette.danger.70}" },
     "info": { "light": "{palette.info.50}", "dark": "{palette.info.70}" },
-    "track": { "light": "{color.border-strong}", "dark": "{color.border-strong}" }
+    "track": { "light": "{color.border-strong}", "dark": "{color.border-strong}" },
+    "success-container": { "light": "{palette.success.95}", "dark": "{palette.success.20}" },
+    "warning-container": { "light": "{palette.warning.95}", "dark": "{palette.warning.20}" },
+    "danger-container": { "light": "{palette.danger.95}", "dark": "{palette.danger.20}" },
+    "info-container": { "light": "{palette.info.95}", "dark": "{palette.info.20}" },
+    "neutral-container": { "light": "{palette.neutral.95}", "dark": "{palette.neutral.20}" }
   },
   "states": {
     "$description": "State-layer opacities per mode. Hover and pressed fills are primary at these opacities over whatever surface the control sits on.",
@@ -29,7 +34,7 @@
     "pressed-opacity": { "light": 0.12, "dark": 0.16 }
   },
   "dataviz": {
-    "$description": "Categorical chart colors. The engine searches these hue candidates for the set whose smallest pairwise difference, with and without simulated color-vision deficiency, is largest, keeps hues at least minHueGap degrees apart and each color at least minStatusDifference away from every status role, and solves each color's lightness against the surfaces it is drawn on. minStatusCvdDifference is a no-regression floor on the same distance under normal vision and each simulated deficiency (the smallest of the four views); it sits just under the smallest value the shipped palette has today (about 0.0026, a light-mode increased-contrast chart color against the info role), so it records that gap rather than closing it. Charts never draw a status color in a plot area and never rely on color alone. The \"other\" series is a system gray, OKLCH [lightness, chroma, hue] per mode, the same for every brand.",
+    "$description": "Categorical chart colors. The engine searches these hue candidates for the set whose smallest pairwise difference, with and without simulated color-vision deficiency, is largest, keeps hues at least minHueGap degrees apart and each color at least minStatusDifference away from every status role, and solves each color's lightness against the surfaces it is drawn on. minStatusCvdDifference is a no-regression floor on the same distance under normal vision and each simulated deficiency (the smallest of the four views); it sits just under the smallest value the shipped palette has today (about 0.0075, a light-mode increased-contrast chart color against the info role), so it records that gap rather than closing it. Charts never draw a status color in a plot area and never rely on color alone. The \"other\" series is a system gray, OKLCH [lightness, chroma, hue] per mode, the same for every brand.",
     "count": 5,
     "chroma": 0.15,
     "hues": [
@@ -45,7 +50,7 @@
     "minDifference": 0.075,
     "minDifferenceWithOther": 0.07,
     "minStatusDifference": 0.05,
-    "minStatusCvdDifference": 0.002,
+    "minStatusCvdDifference": 0.005,
     "other": { "light": [0.5, 0, 0], "dark": [0.75, 0, 0] }
   },
   "glass": {

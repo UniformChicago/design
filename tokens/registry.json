@@ -62,7 +62,7 @@
       "owner": "brand",
       "contrast": {
         "kind": "text",
-        "on": ["color.surface", "color.surface-raised"],
+        "on": ["color.surface", "color.surface-raised", "color.neutral-container"],
         "states": true
       },
       "description": "Secondary text"
@@ -212,7 +212,12 @@
       "contrast": {
         "kind": "ui",
         "on": ["color.surface", "color.surface-raised"],
-        "also": [{ "kind": "indicator", "on": ["color.inverse-surface"] }]
+        "also": [
+          {
+            "kind": "indicator",
+            "on": ["color.inverse-surface"]
+          }
+        ]
       },
       "description": "Keyboard focus ring, drawn outside the control at the focus offset; it never draws on primary"
     },
@@ -230,7 +235,7 @@
       },
       "contrast": {
         "kind": "text",
-        "on": ["color.surface", "color.surface-raised"],
+        "on": ["color.surface", "color.surface-raised", "color.success-container"],
         "states": true
       },
       "description": "Complete, saved, passed"
@@ -249,7 +254,7 @@
       },
       "contrast": {
         "kind": "text",
-        "on": ["color.surface", "color.surface-raised"],
+        "on": ["color.surface", "color.surface-raised", "color.warning-container"],
         "states": true
       },
       "description": "Needs attention"
@@ -268,7 +273,7 @@
       },
       "contrast": {
         "kind": "text",
-        "on": ["color.surface", "color.surface-raised"],
+        "on": ["color.surface", "color.surface-raised", "color.danger-container"],
         "states": true
       },
       "description": "Errors and destructive actions"
@@ -287,7 +292,7 @@
       },
       "contrast": {
         "kind": "text",
-        "on": ["color.surface", "color.surface-raised"],
+        "on": ["color.surface", "color.surface-raised", "color.info-container"],
         "states": true
       },
       "description": "Neutral information"
@@ -1171,6 +1176,56 @@
       "axes": [],
       "owner": "system",
       "description": "Smallest target on a fine pointer, spacing included"
+    },
+    "color.success-container": {
+      "css": "--u-color-success-container",
+      "category": "color",
+      "role": "success-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft wash behind a success tag; the status color's text and glyph sit on it"
+    },
+    "color.warning-container": {
+      "css": "--u-color-warning-container",
+      "category": "color",
+      "role": "warning-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft wash behind a warning tag; the status color's text and glyph sit on it"
+    },
+    "color.danger-container": {
+      "css": "--u-color-danger-container",
+      "category": "color",
+      "role": "danger-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft wash behind a danger tag; the status color's text and glyph sit on it"
+    },
+    "color.info-container": {
+      "css": "--u-color-info-container",
+      "category": "color",
+      "role": "info-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft wash behind an info tag; the status color's text and glyph sit on it"
+    },
+    "color.neutral-container": {
+      "css": "--u-color-neutral-container",
+      "category": "color",
+      "role": "neutral-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft neutral wash behind a plain tag; muted text sits on it"
     }
   }
 }
