@@ -1120,6 +1120,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-facts {
   container-type: inline-size;
+
+  inline-size: 100%;
   display: grid;
   grid-template-columns: fit-content(45%) minmax(0, 1fr);
   gap: 0 var(--u-space-5);
@@ -2341,6 +2343,8 @@ table[data-u-sortable] th[data-u-sort] {
 
 .u-table--stack {
   container-type: inline-size;
+
+  inline-size: 100%;
 }
 
 @container (max-width: 40rem) {

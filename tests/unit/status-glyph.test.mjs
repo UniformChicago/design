@@ -99,20 +99,31 @@ test("a marker counts only in the same element, before or after its words", () =
 });
 
 test("the status-glyph check stays linear on long inputs", () => {
-  // Each case alone, against a budget a quadratic pass would far exceed at these sizes.
+  // Growth, not wall time: quadrupling the input should cost about four times as much (a quadratic pass
+  // costs about sixteen). The ratio holds on a loaded machine where a fixed time budget does not.
   const time = (source) => {
-    const started = performance.now();
-    lintDesign(source, catalog);
-    return performance.now() - started;
+    const runs = [];
+    for (let i = 0; i < 3; i++) {
+      const started = performance.now();
+      lintDesign(source, catalog);
+      runs.push(performance.now() - started);
+    }
+    return runs.sort((a, b) => a - b)[1];
   };
   const cases = {
-    braces: "a{".repeat(500000),
-    "one long declaration run": `.x{${"color:var(--u-color-danger) ".repeat(20000)}}`,
-    "many rules": ".x{color:var(--u-color-danger)}".repeat(20000),
-    "many elements": `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x</span>'.repeat(50000)}`,
-    "unclosed elements": `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x'.repeat(50000)}`,
+    braces: (n) => "a{".repeat(n * 25),
+    "one long declaration run": (n) => `.x{${"color:var(--u-color-danger) ".repeat(n)}}`,
+    "many rules": (n) => ".x{color:var(--u-color-danger)}".repeat(n),
+    "many elements": (n) =>
+      `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x</span>'.repeat(n * 2)}`,
+    "unclosed elements": (n) =>
+      `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x'.repeat(n * 2)}`,
   };
-  for (const [name, source] of Object.entries(cases)) assert.ok(time(source) < 1500, name);
+  for (const [name, make] of Object.entries(cases)) {
+    const small = Math.max(time(make(20000)), 5);
+    const large = time(make(80000));
+    assert.ok(large / small < 9, `${name}: 4x the input took ${(large / small).toFixed(1)}x as long`);
+  }
 });
 
 test("no catalog example, docs page, docs example or pattern trips the status-glyph rule", () => {

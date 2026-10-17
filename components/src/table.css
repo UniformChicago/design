@@ -243,6 +243,8 @@ table[data-u-sortable] th[data-u-sort] {
 /* Stack. The wrapper is the container, so the choice follows the width the table has, not the viewport. */
 .u-table--stack {
   container-type: inline-size;
+  /* A size container has no width of its own: claim the line, or it collapses to zero inside a shrink-to-fit parent. */
+  inline-size: 100%;
 }
 
 @container (max-width: 40rem) {

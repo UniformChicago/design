@@ -28,8 +28,20 @@ function* tags(source) {
 export function lintDesign(source, catalog) {
   if (typeof source !== "string") throw new TypeError("source must be a string");
   const findings = [];
-  const add = (index, rule, message) =>
-    findings.push({ line: source.slice(0, index).split("\n").length, rule, message });
+  // Line starts, found once: each finding then costs a binary search, not a rescan of the source.
+  const starts = [0];
+  for (let i = source.indexOf("\n"); i !== -1; i = source.indexOf("\n", i + 1)) starts.push(i + 1);
+  const lineOf = (index) => {
+    let low = 0;
+    let high = starts.length - 1;
+    while (low < high) {
+      const mid = (low + high + 1) >> 1;
+      if (starts[mid] <= index) low = mid;
+      else high = mid - 1;
+    }
+    return low + 1;
+  };
+  const add = (index, rule, message) => findings.push({ line: lineOf(index), rule, message });
   for (const m of source.matchAll(/var\(\s*(--u-[\w-]+)/g))
     if (catalog.customProperties && !catalog.customProperties.includes(m[1]))
       add(

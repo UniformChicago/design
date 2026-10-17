@@ -1120,6 +1120,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-facts {
   container-type: inline-size;
+
+  inline-size: 100%;
   display: grid;
   grid-template-columns: fit-content(45%) minmax(0, 1fr);
   gap: 0 var(--u-space-5);
@@ -2341,6 +2343,8 @@ table[data-u-sortable] th[data-u-sort] {
 
 .u-table--stack {
   container-type: inline-size;
+
+  inline-size: 100%;
 }
 
 @container (max-width: 40rem) {
@@ -3057,6 +3061,8 @@ table[data-u-sortable] th[data-u-sort] {
 }
 .u-breadcrumbs {
   container-type: inline-size;
+
+  inline-size: 100%;
   font-size: var(--u-font-size-small);
 }
 
@@ -3531,6 +3537,8 @@ table[data-u-sortable] th[data-u-sort] {
 
 .u-date-range {
   container-type: inline-size;
+
+  inline-size: 100%;
   min-inline-size: 0;
   margin: 0 0 var(--u-space-4);
   padding: 0;
@@ -3642,6 +3650,8 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 }
 .u-pagination {
   container-type: inline-size;
+
+  inline-size: 100%;
 }
 
 .u-pagination ul {
@@ -4841,6 +4851,8 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 .u-navbar {
   container-type: inline-size;
+
+  inline-size: 100%;
   display: flex;
   align-items: center;
   justify-content: flex-end;

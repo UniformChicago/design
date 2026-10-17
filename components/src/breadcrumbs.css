@@ -8,6 +8,8 @@
    own heading names where you are. */
 .u-breadcrumbs {
   container-type: inline-size;
+  /* A size container has no width of its own: claim the line, or it collapses to zero inside a shrink-to-fit parent. */
+  inline-size: 100%;
   font-size: var(--u-font-size-small);
 }
 

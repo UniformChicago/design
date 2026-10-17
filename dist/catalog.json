@@ -700,7 +700,7 @@
         "u-breadcrumbs"
       ],
       "weight": {
-        "css": 623,
+        "css": 633,
         "js": 0
       },
       "markup": "<nav class=\"u-breadcrumbs\" aria-label=\"Breadcrumb\">\n  <ol>\n    <li><a href=\"#home\">Home</a></li>\n    <li><a href=\"#listings\">Listings</a></li>\n    <li><a href=\"#area\">Example area</a></li>\n    <li><a aria-current=\"page\">Example listing</a></li>\n  </ol>\n</nav>\n",
@@ -1195,7 +1195,7 @@
         "u-date-range"
       ],
       "weight": {
-        "css": 472,
+        "css": 482,
         "js": 422
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"date-closing\">Closing date</label>\n  <input id=\"date-closing\" name=\"closing\" type=\"date\" min=\"2026-01-01\" />\n</div>\n<fieldset class=\"u-date-range\" data-u-date-range>\n  <legend>Open house</legend>\n  <div class=\"u-date-range__fields\">\n    <div class=\"u-field\">\n      <label for=\"date-from\">From</label>\n      <input id=\"date-from\" name=\"from\" type=\"date\" />\n    </div>\n    <div class=\"u-field\">\n      <label for=\"date-to\">To</label>\n      <input id=\"date-to\" name=\"to\" type=\"date\" />\n    </div>\n    <span class=\"u-hint\">The end date cannot be before the start date.</span>\n  </div>\n</fieldset>\n",
@@ -1374,7 +1374,7 @@
         "u-facts"
       ],
       "weight": {
-        "css": 540,
+        "css": 550,
         "js": 0
       },
       "markup": "<dl class=\"u-facts\">\n  <dt>Category</dt>\n  <dd>Agreement</dd>\n  <dt>Size</dt>\n  <dd>2.4 MB</dd>\n  <dt>Estimated value</dt>\n  <dd>$425,000<span class=\"u-facts__note\">Estimated, not an appraisal</span></dd>\n  <dt>Year built</dt>\n  <dd data-u-state=\"unknown\"><span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span></dd>\n  <dt>HOA fee</dt>\n  <dd data-u-state=\"not-applicable\">Not applicable</dd>\n  <dt>Back taxes</dt>\n  <dd data-u-state=\"zero\"><span aria-hidden=\"true\">$0</span><span class=\"u-sr\">$0, none</span></dd>\n  <dt>Owner of record</dt>\n  <dd data-u-state=\"withheld\">Withheld</dd>\n</dl>\n<dl class=\"u-facts u-facts--stacked\">\n  <dt>Name</dt>\n  <dd>Jordan Rivera</dd>\n  <dt>Service area</dt>\n  <dd>Example City</dd>\n</dl>\n",
@@ -1807,7 +1807,7 @@
         "u-navbar"
       ],
       "weight": {
-        "css": 1033,
+        "css": 1039,
         "js": 518
       },
       "markup": "<header class=\"u-shell-header\">\n  <strong>Example site</strong>\n  <nav class=\"u-navbar\" aria-label=\"Main\">\n    <button type=\"button\" class=\"u-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"navbar-list\" hidden>\n      Menu\n    </button>\n    <ul class=\"u-navbar__list\" id=\"navbar-list\">\n      <li><a href=\"#buy\" aria-current=\"page\">Buy</a></li>\n      <li><a href=\"#rent\">Rent</a></li>\n      <li><a href=\"#sell\">Sell</a></li>\n      <li><a href=\"#about\">About</a></li>\n    </ul>\n  </nav>\n</header>\n",
@@ -1915,7 +1915,7 @@
         "u-pagination"
       ],
       "weight": {
-        "css": 797,
+        "css": 807,
         "js": 0
       },
       "markup": "<nav class=\"u-pagination\" aria-label=\"Pagination\">\n  <ul>\n    <li><a class=\"u-pagination__prev\" href=\"#page-2\" rel=\"prev\">Previous</a></li>\n    <li><a href=\"#page-1\">1</a></li>\n    <li><a href=\"#page-2\">2</a></li>\n    <li><a href=\"#page-3\" aria-current=\"page\">3</a></li>\n    <li><a href=\"#page-4\">4</a></li>\n    <li class=\"u-pagination__gap\" aria-hidden=\"true\">…</li>\n    <li><a href=\"#page-12\">12</a></li>\n    <li class=\"u-pagination__status\">Page 3 of 12</li>\n    <li><a class=\"u-pagination__next\" href=\"#page-4\" rel=\"next\">Next</a></li>\n  </ul>\n</nav>\n",
@@ -2752,7 +2752,7 @@
         "u-table"
       ],
       "weight": {
-        "css": 1914,
+        "css": 1922,
         "js": 866
       },
       "markup": "<div class=\"u-stack\">\n  <div\n    class=\"u-table u-table--sticky-col\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Example registry, scrolls sideways\"\n  >\n    <table data-u-sortable>\n      <thead>\n        <tr>\n          <th scope=\"col\" data-u-sort aria-sort=\"ascending\">Name</th>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\" class=\"u-table__num\" data-u-sort>Open files</th>\n          <th scope=\"col\" class=\"u-table__num\" data-u-sort>Balance</th>\n          <th scope=\"col\">Status</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Alex Morgan</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">27</td>\n          <td class=\"u-table__num\" data-u-value=\"0\">$0.00<span class=\"u-sr\">, none</span></td>\n          <td><span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Jordan Rivera</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">12</td>\n          <td class=\"u-table__num\" data-u-value=\"1250\">$1,250.00</td>\n          <td><span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Sam Lee</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">3</td>\n          <td class=\"u-table__num\" data-u-state=\"unknown\">\n            <span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span>\n          </td>\n          <td><span class=\"u-status\" data-u-status=\"warning\" aria-hidden=\"true\"></span> Pending</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div\n    class=\"u-table u-table--stack\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Example registry, stacks when narrow\"\n  >\n    <table role=\"table\">\n      <thead role=\"rowgroup\">\n        <tr role=\"row\">\n          <th role=\"columnheader\" scope=\"col\">Name</th>\n          <th role=\"columnheader\" scope=\"col\">Role</th>\n          <th role=\"columnheader\" scope=\"col\" class=\"u-table__num\">Open files</th>\n          <th role=\"columnheader\" scope=\"col\">Status</th>\n        </tr>\n      </thead>\n      <tbody role=\"rowgroup\">\n        <tr role=\"row\">\n          <th role=\"rowheader\" scope=\"row\">Jordan Rivera</th>\n          <td role=\"cell\" data-u-label=\"Role\">Example role</td>\n          <td role=\"cell\" data-u-label=\"Open files\" class=\"u-table__num\">12</td>\n          <td role=\"cell\" data-u-label=\"Status\">\n            <span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active\n          </td>\n        </tr>\n        <tr role=\"row\">\n          <th role=\"rowheader\" scope=\"row\">Sam Lee</th>\n          <td role=\"cell\" data-u-label=\"Role\">Example role</td>\n          <td role=\"cell\" data-u-label=\"Open files\" class=\"u-table__num\">3</td>\n          <td role=\"cell\" data-u-label=\"Status\">\n            <span class=\"u-status\" data-u-status=\"warning\" aria-hidden=\"true\"></span> Pending\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Loading example\">\n    <table aria-busy=\"true\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"loading\">\n          <td colspan=\"2\">\n            <div role=\"status\">Loading the registry</div>\n            <span class=\"u-table__skeleton\" aria-hidden=\"true\"></span>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Empty example\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"empty\">\n          <td colspan=\"2\">No records match these filters.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Error example\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"error\">\n          <td colspan=\"2\">\n            The registry could not be loaded. Nothing was changed.\n            <button type=\"button\" class=\"u-button u-button--quiet\">Try again</button>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n",
