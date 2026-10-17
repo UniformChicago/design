@@ -31,3 +31,9 @@ Skills follow the open Agent Skills format and live in `.claude/skills/`; subage
 Agents: `component-builder`, `gatekeeper`, and the reviewers `panel-typography`, `panel-honesty`, `panel-systems`, `panel-governance`, `panel-interaction`. The quality bar for every component is `docs/quality-checklists.md`.
 
 Every commit made for a planned task ends with a `Task-Id: stage-N-of-8/<name>` trailer in its final paragraph.
+
+## Current map/media handoff
+
+Before changing map/list card layout, read [the photo-first card handoff](docs/photo-first-cards.md).
+It records the approved photo proportions and compact spacing to preserve during the remaining
+map/media work. Source comments and the Unreleased changelog also identify this adjustment.

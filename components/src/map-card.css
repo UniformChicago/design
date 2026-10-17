@@ -1,9 +1,46 @@
 .u-map-card {
   position: relative;
-  padding: var(--u-density-pad);
+  padding: var(--u-space-4);
+  min-inline-size: 0;
+  align-self: start;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
+}
+
+/* Photo-first result cards (approved proportion pass): full-width media, compact details.
+   Keep these defaults when extending map/media behavior; list and compact layouts override the inset. */
+.u-map-card > .u-carousel {
+  inline-size: calc(100% + var(--u-space-4) * 2);
+  margin-block: calc(-1 * var(--u-space-4)) var(--u-space-3);
+  margin-inline: calc(-1 * var(--u-space-4));
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: var(--u-radius-md) var(--u-radius-md) 0 0;
+}
+
+.u-map-card > :is(h2, p, strong, .u-eyebrow) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-map-card > :is(h2, p, strong, .u-eyebrow) + :is(h2, p, strong, .u-eyebrow) {
+  margin-block-start: var(--u-space-2);
+}
+
+.u-map-card > h2 {
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
+}
+
+.u-map-card > strong {
+  display: block;
+}
+
+.u-map-card .u-carousel figcaption {
+  max-inline-size: calc(100% - var(--u-space-2) * 2);
+  font-size: var(--u-font-size-label);
+  line-height: var(--u-line-height-snug);
 }
 
 .u-map-card[data-u-selected="true"] {
@@ -18,6 +55,9 @@
   inset-block: 0;
   inset-inline-start: 0;
   width: 3px;
+  /* Stay visible over full-bleed media without intercepting card or photo actions. */
+  z-index: var(--u-z-raised);
+  pointer-events: none;
   border-start-start-radius: inherit;
   border-end-start-radius: inherit;
   background: var(--u-color-link);
@@ -27,10 +67,6 @@
   .u-map-card[data-u-selected="true"]::before {
     background: Highlight;
   }
-}
-
-.u-map-card p {
-  margin-block: var(--u-space-2);
 }
 
 /* The list price. */

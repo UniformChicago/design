@@ -4,16 +4,19 @@
   padding: 0;
 }
 
-@media (max-width: 33.75em) {
-  .u-task-list li {
-    align-items: flex-start;
-  }
-}
-
 .u-task-list input {
   accent-color: var(--u-color-link);
   width: 18px;
   height: 18px;
+  margin: 0;
+  flex: none;
+}
+
+/* Align native checkboxes with their labels for mouse and touch alike. */
+.u-task-list label {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
 }
 
 .u-task-list {
@@ -28,7 +31,8 @@
 .u-task-list li {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+  /* A taller trailing tag must not leave the checkbox/label pinned to the row's top. */
+  align-items: center;
   padding: var(--u-space-3);
   background: var(--u-color-surface);
   border: 1px solid var(--u-color-border);
@@ -48,9 +52,6 @@
 /* A task's label is its touch target: it grows to the touch size on a coarse pointer. */
 @media (any-pointer: coarse) {
   .u-task-list label {
-    display: flex;
-    align-items: center;
-    gap: var(--u-space-2);
     min-height: var(--u-target-coarse);
   }
 }

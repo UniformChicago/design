@@ -1655,16 +1655,18 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   padding: 0;
 }
 
-@media (max-width: 33.75em) {
-  .u-task-list li {
-    align-items: flex-start;
-  }
-}
-
 .u-task-list input {
   accent-color: var(--u-color-link);
   width: 18px;
   height: 18px;
+  margin: 0;
+  flex: none;
+}
+
+.u-task-list label {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
 }
 
 .u-task-list {
@@ -1679,7 +1681,8 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 .u-task-list li {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
+
+  align-items: center;
   padding: var(--u-space-3);
   background: var(--u-color-surface);
   border: 1px solid var(--u-color-border);
@@ -1698,9 +1701,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 
 @media (any-pointer: coarse) {
   .u-task-list label {
-    display: flex;
-    align-items: center;
-    gap: var(--u-space-2);
     min-height: var(--u-target-coarse);
   }
 }
