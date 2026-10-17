@@ -1525,6 +1525,10 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   accent-color: var(--u-color-primary);
 }
 
+.u-meter:not(:last-child) {
+  margin-block-end: var(--u-space-4);
+}
+
 .u-meter::-webkit-progress-bar {
   border-radius: inherit;
   background: var(--u-color-border);

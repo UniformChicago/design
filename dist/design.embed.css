@@ -1368,6 +1368,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   background: var(--u-color-border);
   accent-color: var(--u-color-primary);
 }
+.u-root .u-meter:not(:last-child) {
+  margin-block-end: var(--u-space-4);
+}
 .u-root .u-meter::-webkit-progress-bar {
   border-radius: inherit;
   background: var(--u-color-border);
@@ -3827,20 +3830,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   list-style: none;
   margin: 0;
   padding: 0;
-}
-.u-root .u-task-list li {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--u-space-4);
-  padding-block: var(--u-space-3);
-  border-bottom: 1px solid var(--u-color-border);
-}
-.u-root .u-task-list li:last-child {
-  border-bottom: 0;
-}
-.u-root .u-task-list p {
-  margin: var(--u-space-1) 0 0;
 }
 @media (max-width: 33.75em) {
   .u-root .u-task-list li {

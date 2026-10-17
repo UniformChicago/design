@@ -42,6 +42,11 @@
   accent-color: var(--u-color-primary);
 }
 
+/* A meter that something follows (a list, a paragraph) keeps a gap below it; its label sits just above. */
+.u-meter:not(:last-child) {
+  margin-block-end: var(--u-space-4);
+}
+
 .u-meter::-webkit-progress-bar {
   border-radius: inherit;
   background: var(--u-color-border);

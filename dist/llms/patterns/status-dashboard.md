@@ -105,7 +105,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
       <section class="u-panel" id="tasks">
         <h2 class="u-section-heading">Your working checklist</h2>
         <p class="u-hint">Sample tasks for exploring the interface.</p>
-        <progress class="u-meter" value="1" max="3" aria-label="Sample checklist progress"></progress>
+        <p class="u-hint"><label for="task-meter" id="task-progress">1 of 3 done</label></p>
+        <progress class="u-meter" id="task-meter" value="1" max="3"></progress>
         <ul class="u-task-list">
           <li>
             <label><input type="checkbox" data-task checked /> Set your starting point</label

@@ -100,12 +100,38 @@ const STATES = [
   "state.focus-offset",
   "glass.tint",
 ].map((path) => registry.roles[path]);
-const semantic = STATES.map((role) => {
+// Each token type gets a preview drawn with the live token, so every row shows what the value does:
+//   layer   a translucent fill over a sample surface and a checkerboard (right half carries the layer)
+//   opacity the state strength: primary at that opacity over the same sample
+//   width   a line drawn at the token's thickness
+//   offset  a control with a focus ring at the token's width and gap
+//   tint    the glass tint over a colorful backdrop (right half carries the tint)
+const sampleOver = (k, rule) => {
+  demoCss.push(`.s-pv__over--${k} {\n  ${rule}\n}`);
+  return `<span class="s-pv__base"></span><span class="s-pv__over s-pv__over--${k}"></span>`;
+};
+const preview = (role) => {
   const k = role.css.slice("--u-".length);
-  if (role.type === "color") demoCss.push(`.s-chip--sem-${k} {\n  background: var(${role.css});\n}`);
-  const chip = role.type === "color" ? `<div class="s-chip--sem-${k} s-table-chip" ></div>` : "";
-  return `<tr>\n    <td>${chip}</td>\n    <td><div class="s-token-heading"><code>${role.css}</code>${copyBtn(`var(${role.css})`)}</div></td>\n    <td class="u-muted">${esc(role.description)}</td>\n  </tr>`;
-});
+  if (role.variant === "layer")
+    return `<div class="s-pv s-pv--checker" aria-hidden="true">${sampleOver(k, `background: var(${role.css});`)}</div>`;
+  if (role.variant === "opacity")
+    return `<div class="s-pv s-pv--checker" aria-hidden="true">${sampleOver(k, `background: var(--u-color-primary);\n  opacity: var(${role.css});`)}</div>`;
+  if (role.variant === "width") {
+    demoCss.push(`.s-pv__line--${k} {\n  height: var(${role.css});\n}`);
+    return `<div class="s-pv" aria-hidden="true"><span class="s-pv__line s-pv__line--${k}"></span></div>`;
+  }
+  if (role.variant === "offset") {
+    demoCss.push(`.s-pv__ring--${k} {\n  outline-offset: var(${role.css});\n}`);
+    return `<div class="s-pv" aria-hidden="true"><span class="s-pv__ring s-pv__ring--${k}"></span></div>`;
+  }
+  if (role.type === "color")
+    return `<div class="s-pv s-pv--photo" aria-hidden="true">${sampleOver(k, `background: color-mix(in srgb, var(${role.css}) calc(var(--u-glass-tint-alpha-glass) * 100%), transparent);`).replace('<span class="s-pv__base"></span>', "")}</div>`;
+  throw new Error(`no token preview for ${role.css}`);
+};
+const semantic = STATES.map(
+  (role) =>
+    `<tr>\n    <td>${preview(role)}</td>\n    <td><div class="s-token-heading"><code>${role.css}</code>${copyBtn(`var(${role.css})`)}</div></td>\n    <td class="u-muted">${esc(role.description)}</td>\n  </tr>`,
+);
 
 const HEADER_SVG_GH = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
 

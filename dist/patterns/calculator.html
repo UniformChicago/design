@@ -151,40 +151,81 @@
         </p>
 
         <div class="u-calculator__breakdown">
-          <div class="u-table" tabindex="0" role="region" aria-label="Monthly payment breakdown">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Part</th>
-                  <th scope="col" class="u-calculator__amount">Per month</th>
-                  <th scope="col">Assumption (example values)</th>
+          <div
+            class="u-table u-table--stack"
+            tabindex="0"
+            role="region"
+            aria-label="Monthly payment breakdown"
+          >
+            <table role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Part</th>
+                  <th role="columnheader" scope="col" class="u-calculator__amount">Per month</th>
+                  <th role="columnheader" scope="col">Assumption (example values)</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr data-u-part="pi">
-                  <th scope="row">Principal &amp; interest</th>
-                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-principal">$2,275</td>
-                  <td data-u-cell="assumption">6.5% over 30 years, $360,000 borrowed</td>
+              <tbody role="rowgroup">
+                <tr role="row" data-u-part="pi">
+                  <th role="rowheader" scope="row">Principal &amp; interest</th>
+                  <td
+                    role="cell"
+                    data-u-label="Per month"
+                    class="u-calculator__amount"
+                    data-u-cell="amount"
+                    id="calc-principal"
+                  >
+                    $2,275
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    6.5% over 30 years, $360,000 borrowed
+                  </td>
                 </tr>
-                <tr data-u-part="tax">
-                  <th scope="row">Property tax</th>
-                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-taxes-val">$450</td>
-                  <td data-u-cell="assumption">1.2% of the home price per year</td>
+                <tr role="row" data-u-part="tax">
+                  <th role="rowheader" scope="row">Property tax</th>
+                  <td
+                    role="cell"
+                    data-u-label="Per month"
+                    class="u-calculator__amount"
+                    data-u-cell="amount"
+                    id="calc-taxes-val"
+                  >
+                    $450
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    1.2% of the home price per year
+                  </td>
                 </tr>
-                <tr data-u-part="insurance">
-                  <th scope="row">Home insurance</th>
-                  <td class="u-calculator__amount" data-u-cell="amount">$83</td>
-                  <td data-u-cell="assumption">$1,000 per year</td>
+                <tr role="row" data-u-part="insurance">
+                  <th role="rowheader" scope="row">Home insurance</th>
+                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                    $83
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">$1,000 per year</td>
                 </tr>
-                <tr data-u-part="pmi" data-u-state="excluded">
-                  <th scope="row">Mortgage insurance</th>
-                  <td class="u-calculator__amount" data-u-cell="amount">Not applicable</td>
-                  <td data-u-cell="assumption">Not applied, because the down payment is 20% or more</td>
+                <tr role="row" data-u-part="pmi" data-u-state="excluded">
+                  <th role="rowheader" scope="row">Mortgage insurance</th>
+                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                    Not applicable
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    Not applied, because the down payment is 20% or more
+                  </td>
                 </tr>
-                <tr data-u-part="hoa">
-                  <th scope="row">HOA fees</th>
-                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-hoa">$250</td>
-                  <td data-u-cell="assumption">$250 per month, as entered</td>
+                <tr role="row" data-u-part="hoa">
+                  <th role="rowheader" scope="row">HOA fees</th>
+                  <td
+                    role="cell"
+                    data-u-label="Per month"
+                    class="u-calculator__amount"
+                    data-u-cell="amount"
+                    id="calc-hoa"
+                  >
+                    $250
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    $250 per month, as entered
+                  </td>
                 </tr>
               </tbody>
             </table>

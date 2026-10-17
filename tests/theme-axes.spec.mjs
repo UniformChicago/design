@@ -229,6 +229,15 @@ for (const [name, path] of [
           },
           [brand, mode],
         );
+        // Colors fade between themes (state transitions); audit the settled colors, not a mid-fade blend.
+        await page.evaluate(() =>
+          Promise.all(
+            document
+              .getAnimations()
+              .filter((a) => a instanceof CSSTransition)
+              .map((a) => a.finished.catch(() => {})),
+          ),
+        );
         const result = await new AxeBuilder({ page })
           .setLegacyMode()
           .withTags(TAGS)

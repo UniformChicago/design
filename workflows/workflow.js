@@ -15,6 +15,7 @@ const EN = {
   "example.planFailed":
     "Your browser could not save the plan. Keep this page open or use navigation to view the default dashboard.",
   "example.taskCount": "{done} of {total}",
+  "example.tasksDone": "{done} of {total} done",
   "example.tasksAll": "All sample tasks complete.",
   "example.tasksSome": "{done} of {total} sample tasks complete.",
   "example.dialogConfirmed": "Example confirmed. No record was deleted.",
@@ -116,6 +117,10 @@ for (const task of tasks)
   task.addEventListener("change", () => {
     const count = tasks.filter((el) => el.checked).length;
     document.querySelector("#task-count").textContent = t("example.taskCount", {
+      done: count,
+      total: tasks.length,
+    });
+    document.querySelector("#task-progress").textContent = t("example.tasksDone", {
       done: count,
       total: tasks.length,
     });

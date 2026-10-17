@@ -3913,6 +3913,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - `u-calculator__total`
 - `u-calculator__breakdown`
 - `u-table`
+- `u-table--stack`
 - `u-calculator__amount`
 
 ### Markup
@@ -4071,40 +4072,81 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
         </p>
 
         <div class="u-calculator__breakdown">
-          <div class="u-table" tabindex="0" role="region" aria-label="Monthly payment breakdown">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Part</th>
-                  <th scope="col" class="u-calculator__amount">Per month</th>
-                  <th scope="col">Assumption (example values)</th>
+          <div
+            class="u-table u-table--stack"
+            tabindex="0"
+            role="region"
+            aria-label="Monthly payment breakdown"
+          >
+            <table role="table">
+              <thead role="rowgroup">
+                <tr role="row">
+                  <th role="columnheader" scope="col">Part</th>
+                  <th role="columnheader" scope="col" class="u-calculator__amount">Per month</th>
+                  <th role="columnheader" scope="col">Assumption (example values)</th>
                 </tr>
               </thead>
-              <tbody>
-                <tr data-u-part="pi">
-                  <th scope="row">Principal &amp; interest</th>
-                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-principal">$2,275</td>
-                  <td data-u-cell="assumption">6.5% over 30 years, $360,000 borrowed</td>
+              <tbody role="rowgroup">
+                <tr role="row" data-u-part="pi">
+                  <th role="rowheader" scope="row">Principal &amp; interest</th>
+                  <td
+                    role="cell"
+                    data-u-label="Per month"
+                    class="u-calculator__amount"
+                    data-u-cell="amount"
+                    id="calc-principal"
+                  >
+                    $2,275
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    6.5% over 30 years, $360,000 borrowed
+                  </td>
                 </tr>
-                <tr data-u-part="tax">
-                  <th scope="row">Property tax</th>
-                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-taxes-val">$450</td>
-                  <td data-u-cell="assumption">1.2% of the home price per year</td>
+                <tr role="row" data-u-part="tax">
+                  <th role="rowheader" scope="row">Property tax</th>
+                  <td
+                    role="cell"
+                    data-u-label="Per month"
+                    class="u-calculator__amount"
+                    data-u-cell="amount"
+                    id="calc-taxes-val"
+                  >
+                    $450
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    1.2% of the home price per year
+                  </td>
                 </tr>
-                <tr data-u-part="insurance">
-                  <th scope="row">Home insurance</th>
-                  <td class="u-calculator__amount" data-u-cell="amount">$83</td>
-                  <td data-u-cell="assumption">$1,000 per year</td>
+                <tr role="row" data-u-part="insurance">
+                  <th role="rowheader" scope="row">Home insurance</th>
+                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                    $83
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">$1,000 per year</td>
                 </tr>
-                <tr data-u-part="pmi" data-u-state="excluded">
-                  <th scope="row">Mortgage insurance</th>
-                  <td class="u-calculator__amount" data-u-cell="amount">Not applicable</td>
-                  <td data-u-cell="assumption">Not applied, because the down payment is 20% or more</td>
+                <tr role="row" data-u-part="pmi" data-u-state="excluded">
+                  <th role="rowheader" scope="row">Mortgage insurance</th>
+                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                    Not applicable
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    Not applied, because the down payment is 20% or more
+                  </td>
                 </tr>
-                <tr data-u-part="hoa">
-                  <th scope="row">HOA fees</th>
-                  <td class="u-calculator__amount" data-u-cell="amount" id="calc-hoa">$250</td>
-                  <td data-u-cell="assumption">$250 per month, as entered</td>
+                <tr role="row" data-u-part="hoa">
+                  <th role="rowheader" scope="row">HOA fees</th>
+                  <td
+                    role="cell"
+                    data-u-label="Per month"
+                    class="u-calculator__amount"
+                    data-u-cell="amount"
+                    id="calc-hoa"
+                  >
+                    $250
+                  </td>
+                  <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
+                    $250 per month, as entered
+                  </td>
                 </tr>
               </tbody>
             </table>
@@ -5397,7 +5439,10 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-table`
 - `u-sort`
 - `u-tag--ok`
+- `u-icon-button`
 - `u-table__detail`
+- `u-icon`
+- `u-icon--20`
 - `u-sr`
 - `u-tag--warn`
 - `u-empty`
@@ -5483,23 +5528,13 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
             <td>
               <button
                 type="button"
-                class="u-button u-button--quiet u-table__detail"
+                class="u-button u-button--quiet u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-0"
                 title="
                 File information"
                 hidden
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="u-icon u-icon--20" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 11v6m0-10v1" /></svg
                 ><span class="u-sr"> File information: Education certificate </span>
@@ -5519,23 +5554,13 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
             <td>
               <button
                 type="button"
-                class="u-button u-button--quiet u-table__detail"
+                class="u-button u-button--quiet u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-1"
                 title="
                 Review items"
                 hidden
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="u-icon u-icon--20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m4 6 2 2 4-4m-6 9 2 2 4-4m3-4h7m-7 7h7m-7 6h7" /></svg
                 ><span class="u-sr"> Review items: Application checklist </span>
               </button>
@@ -5554,23 +5579,13 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
             <td>
               <button
                 type="button"
-                class="u-button u-button--quiet u-table__detail"
+                class="u-button u-button--quiet u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-2"
                 title="
                 Request information"
                 hidden
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="u-icon u-icon--20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 11a8 8 0 0 1-8 8H5l-3 3V11a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z" />
                   <path d="M7 10h10m-10 4h6" /></svg
                 ><span class="u-sr"> Request information: Firm confirmation </span>
@@ -5821,7 +5836,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
       <section class="u-panel" id="tasks">
         <h2 class="u-section-heading">Your working checklist</h2>
         <p class="u-hint">Sample tasks for exploring the interface.</p>
-        <progress class="u-meter" value="1" max="3" aria-label="Sample checklist progress"></progress>
+        <p class="u-hint"><label for="task-meter" id="task-progress">1 of 3 done</label></p>
+        <progress class="u-meter" id="task-meter" value="1" max="3"></progress>
         <ul class="u-task-list">
           <li>
             <label><input type="checkbox" data-task checked /> Set your starting point</label

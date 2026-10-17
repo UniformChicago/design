@@ -223,6 +223,12 @@ html {
 .s-token-heading code {
   overflow-wrap: anywhere;
 }
+/* In the token table a name stays on one line when there is room; it only breaks on a phone. */
+@media (min-width: 40em) {
+  td .s-token-heading code {
+    white-space: nowrap;
+  }
+}
 .s-card .s-token-heading {
   padding-inline-end: var(--u-space-2);
 }
@@ -375,7 +381,7 @@ html {
     align-items: center;
     padding: var(--u-space-2) var(--u-space-4);
     color: var(--u-color-on-surface-muted);
-    background: var(--u-bg-raised);
+    background: var(--u-color-surface-raised);
     border: 1px solid var(--u-color-border);
     border-radius: var(--u-radius-full);
     text-decoration: none;
@@ -494,7 +500,7 @@ html {
   font-size: var(--u-font-size-small);
   color: var(--u-color-on-surface-muted);
   border: 1px solid var(--u-color-border);
-  background: var(--u-bg-raised);
+  background: var(--u-color-surface-raised);
   padding: var(--u-space-2) var(--u-space-3);
   border-radius: var(--u-radius-sm);
   margin-bottom: var(--u-space-5);
@@ -541,7 +547,7 @@ html {
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
   overflow: hidden;
-  margin: var(--u-space-8) 0;
+  margin: var(--u-space-7) 0;
 }
 @media (max-width: 43.75em) {
   .s-specimen-board {
@@ -589,7 +595,7 @@ html {
 
 /* Overview hero polish */
 .s-hero {
-  padding: var(--u-space-8) 0;
+  padding: var(--u-space-7) 0;
 }
 .s-hero-title {
   font-size: clamp(
@@ -652,7 +658,7 @@ html {
   gap: var(--u-space-3);
 }
 .s-spec-raised {
-  background: var(--u-bg-raised);
+  background: var(--u-color-surface-raised);
 }
 .s-spec-menu-override {
   position: relative;
@@ -713,7 +719,7 @@ html {
   overflow: hidden;
 }
 .s-typo-main {
-  padding: var(--u-space-8);
+  padding: var(--u-space-7);
   background: var(--u-color-surface);
 }
 .s-typo-huge {
@@ -732,8 +738,8 @@ html {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--u-space-5);
-  padding: var(--u-space-8);
-  background: var(--u-bg-raised);
+  padding: var(--u-space-7);
+  background: var(--u-color-surface-raised);
 }
 @media (max-width: 43.75em) {
   .s-typo-grid {
@@ -779,7 +785,7 @@ html {
   border-inline-start: 2px solid var(--u-color-border);
   margin-bottom: var(--u-space-4);
   font-size: var(--u-font-size-body);
-  background: var(--u-bg-raised);
+  background: var(--u-color-surface-raised);
 }
 
 .s-spacing-demo {
@@ -787,7 +793,7 @@ html {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: var(--u-space-8);
+  padding: var(--u-space-7);
   background: var(--u-color-surface);
 }
 .s-spacing-field {
@@ -821,17 +827,17 @@ html {
 }
 
 .s-spec-clean-wrap {
-  margin: var(--u-space-8) 0;
+  margin: var(--u-space-7) 0;
 }
 .s-spec-clean-box {
-  padding: var(--u-space-8);
+  padding: var(--u-space-7);
   background: var(--u-color-surface);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--u-space-8);
+  gap: var(--u-space-7);
 }
 .s-spec-clean-row {
   display: flex;
@@ -867,16 +873,63 @@ html {
   margin-top: var(--u-space-4);
 }
 
-.s-table-chip {
-  width: 24px;
-  height: 24px;
-  margin: 0;
+/* Token previews (theme variables table). A sample surface with a checkerboard beneath, so a translucent
+   layer shows as a layer; widths and offsets are drawn at their real size. Colors come from tokens. */
+.s-pv {
+  position: relative;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 112px;
+  block-size: 48px;
+  overflow: hidden;
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+}
+.s-pv--checker {
+  background:
+    conic-gradient(
+        var(--u-color-border-strong) 25%,
+        transparent 0 50%,
+        var(--u-color-border-strong) 0 75%,
+        transparent 0
+      )
+      0 0 / 12px 12px,
+    var(--u-color-surface);
+}
+.s-pv--photo {
+  background:
+    radial-gradient(circle at 20% 30%, var(--u-color-brand) 0 20%, transparent 21%),
+    radial-gradient(circle at 80% 70%, var(--u-color-link) 0 24%, transparent 25%),
+    linear-gradient(135deg, var(--u-color-primary), var(--u-color-inverse-surface));
+}
+.s-pv__base {
+  position: absolute;
+  inset: 0 0 35%;
+  background: var(--u-color-surface-raised);
+}
+.s-pv__over {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: 0;
+  inline-size: 50%;
+  border-inline-start: 1px dashed var(--u-color-on-surface-muted);
+}
+.s-pv__line {
+  inline-size: 72%;
+  background: var(--u-color-focus);
+}
+.s-pv__ring {
+  inline-size: 20px;
+  block-size: 20px;
   border-radius: var(--u-radius-sm);
-  border: 1px solid var(--u-color-border);
+  background: var(--u-color-primary);
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
 }
 
 .s-th-swatch {
-  width: 64px;
+  width: 128px;
 }
 
 /* Chart Dashboard Demo Utilities */
@@ -1004,11 +1057,14 @@ html {
   }
   .s-theme-table tbody tr {
     display: grid;
-    grid-template-columns: 24px minmax(0, 1fr);
+    grid-template-columns: 88px minmax(0, 1fr);
     align-items: center;
     gap: var(--u-space-1) var(--u-space-3);
     padding-block: var(--u-space-3);
     border-bottom: 1px solid var(--u-color-border);
+  }
+  .s-theme-table .s-pv {
+    inline-size: 88px;
   }
   .s-theme-table td {
     padding: 0;

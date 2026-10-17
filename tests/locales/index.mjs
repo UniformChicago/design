@@ -157,6 +157,11 @@ export function clippedText(sideways = true) {
       el.closest("script,style,.u-sr,.u-skip:not(:focus),.maplibregl-marker")
     )
       continue;
+    // Text kept for assistive technology only (a stacked table's header row) is cut to a pixel on purpose.
+    let hidden = false;
+    for (let box = el; box && !hidden; box = box.parentElement)
+      hidden = getComputedStyle(box).clipPath !== "none" && box.getBoundingClientRect().width <= 1;
+    if (hidden) continue;
     const range = document.createRange();
     range.selectNodeContents(node);
     const rect = range.getBoundingClientRect();
