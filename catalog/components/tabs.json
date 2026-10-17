@@ -1,0 +1,33 @@
+{
+  "id": "tabs",
+  "title": "Tabs",
+  "purpose": "Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.",
+  "maturity": "preview",
+  "source": "catalog/examples/tabs.html",
+  "states": ["no-script", "selected", "keyboard", "narrow", "long-content", "right-to-left"],
+  "requirements": [
+    "Write a .u-tabs holding .u-tabs__panel sections, each with an id and a .u-tabs__heading. Without a script every panel shows under its heading.",
+    "UniformInteractions.mount() builds the tab list from the headings (data-u-tab-label on a panel overrides a name; data-u-tabs-label names the list) or fills a .u-tabs__list you wrote, which may carry u-glass to float as a sticky glass bar. It follows the APG tabs pattern with automatic activation: one tab stop, Left and Right (mirrored right to left) move and select, Home and End go to the ends, and the selected panel is focusable.",
+    "The first panel is selected unless a panel carries data-u-selected or the page address names a panel id. Selecting fires uniform:tab-change with { index, id }.",
+    "On a narrow container the tab list scrolls sideways and snaps to tabs; every tab is at least the coarse target tall."
+  ],
+  "customization": [
+    "Panels and headings",
+    "data-u-tab-label",
+    "data-u-tabs-label",
+    "data-u-selected",
+    "u-glass on .u-tabs__list"
+  ],
+  "dependencies": ["design.css", "interactions.js (tabs part)"],
+  "limitations": [
+    "Horizontal tabs only; the selection is not written to the address.",
+    "Panels are in the page from the start; loading a panel's content on demand is application code.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["tabs.css"],
+  "blocks": ["u-tabs"],
+  "behavior": ["interactions/parts/tabs.js"]
+}

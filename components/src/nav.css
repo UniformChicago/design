@@ -48,3 +48,18 @@
   color: var(--u-color-on-surface);
   font-weight: 600;
 }
+
+/* Touch: every destination is at least the coarse target tall. */
+@media (pointer: coarse) {
+  .u-nav :is(a, button) {
+    min-height: var(--u-target-coarse);
+  }
+}
+
+/* Forced colors drop the pressed layer, so the selected item is marked by a thick edge in the highlight
+   color; the others keep a thin one. */
+@media (forced-colors: active) {
+  .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
+    border-inline-start: 4px solid Highlight;
+  }
+}

@@ -1,0 +1,131 @@
+/* Pagination: links to the pages of a long result, written by the server.
+     <nav class="u-pagination" aria-label="Pagination"><ul>
+       <li><a class="u-pagination__prev" href="?page=2" rel="prev">Previous</a></li>
+       <li><a href="?page=1">1</a></li> <li class="u-pagination__gap">…</li>
+       <li><a href="?page=3" aria-current="page">3</a></li> …
+       <li class="u-pagination__status">Page 3 of 12</li>
+       <li><a class="u-pagination__next" href="?page=4" rel="next">Next</a></li>
+     </ul></nav>
+   The current page carries aria-current="page". A missing previous or next page is an <a> with no href and
+   aria-disabled="true", so it is not focusable. In a narrow container (below 30rem) the page numbers give way
+   to the status text, so a phone shows Previous, "Page 3 of 12" and Next. */
+.u-pagination {
+  container-type: inline-size;
+}
+
+.u-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.u-pagination a {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u-space-1);
+  min-inline-size: var(--u-target-coarse);
+  min-block-size: var(--u-target-coarse);
+  padding: 0 var(--u-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--u-radius-md);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@media (any-hover: hover) {
+  .u-pagination a[href]:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-pagination a[href]:active {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-pagination a[aria-current="page"] {
+  border-color: var(--u-color-on-surface);
+  font-weight: 600;
+}
+
+.u-pagination a[aria-disabled="true"] {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+}
+
+.u-pagination__gap {
+  padding: 0 var(--u-space-1);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-pagination__status {
+  display: none;
+  padding: 0 var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+}
+
+/* Chevrons drawn from borders, turned by the writing direction. */
+.u-pagination__prev::before,
+.u-pagination__next::after {
+  content: "";
+  inline-size: 0.45em;
+  block-size: 0.45em;
+  border-block-start: 1.5px solid currentColor;
+  border-inline-end: 1.5px solid currentColor;
+  /* lint-allow physical: the back chevron points to the inline start; :dir(rtl) mirrors it. */
+  transform: rotate(-135deg);
+}
+
+.u-pagination__next::after {
+  /* lint-allow physical: the forward chevron points to the inline end; :dir(rtl) mirrors it. */
+  transform: rotate(45deg);
+}
+
+.u-pagination__prev:dir(rtl)::before {
+  /* lint-allow physical: the mirror of the back chevron. */
+  transform: rotate(135deg);
+}
+
+.u-pagination__next:dir(rtl)::after {
+  /* lint-allow physical: the mirror of the forward chevron. */
+  transform: rotate(-45deg);
+}
+
+.u-pagination li:has(> .u-pagination__next) {
+  margin-inline-start: auto;
+}
+
+.u-pagination li:has(> .u-pagination__prev) + li {
+  margin-inline-start: auto;
+}
+
+@container (max-width: 30rem) {
+  .u-pagination li:not(:has(> .u-pagination__prev, > .u-pagination__next), .u-pagination__status) {
+    display: none;
+  }
+
+  .u-pagination__status {
+    display: block;
+    margin-inline: auto;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-pagination a[aria-current="page"] {
+    border-color: Highlight;
+    border-width: 2px;
+  }
+
+  .u-pagination a[aria-disabled="true"] {
+    color: GrayText;
+  }
+}

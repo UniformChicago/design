@@ -311,6 +311,15 @@
   grid-column: 1 / -1;
   margin-block-start: 0;
   }
+  .u-popover[data-state="placed"],
+.u-tooltip[data-state="placed"] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  }
+  html:has(.u-sheet[data-u-scroll-lock][data-state="expanded"]) {
+  overflow: hidden;
+  }
   .u-stat dd[data-state="unknown"],
 .u-stat dd[data-state="not-applicable"],
 .u-stat dd[data-state="withheld"] {
@@ -330,6 +339,12 @@
   }
   .u-step-list [data-complete="true"]::after {
   background: var(--u-color-link);
+  }
+  .u-toaster[data-state="placed"] {
+  inset-inline: auto;
+  inset-block-end: auto;
+  inline-size: min(28rem, calc(100vw - 32px));
+  align-items: flex-start;
   }
 }
 @layer u.blocks {

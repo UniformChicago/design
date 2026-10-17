@@ -118,6 +118,106 @@ export function lintDesign(source, catalog) {
       );
     if (!VOID.test(tag) && !selfClosing) stack.push({ tag, glass });
   }
+  // Status needs a glyph: an element colored by a status role (success, warning, danger, info) carries a
+  // .u-status marker, a status icon (#u-icon-status-*) or a trend shape (data-u-trend) on itself or anywhere
+  // inside it (before or after its words), or its own rule draws a glyph with ::before or ::after content.
+  // Checked for rules in the source that set a status color on a non-kit class; a rule whose class no markup
+  // in the source uses is flagged at the rule. Kit status classes (u-tag--ok, u-callout--*) draw their own
+  // marker. A stat change's data-u-tone (its color) needs data-u-trend (its arrow). Linear in the source: the
+  // rules, their declarations and the tags are each read once, with no regular expression over a long run.
+  {
+    const STATUS_VALUE = /var\(\s*--u-color-(?:success|warning|danger|info)\b/;
+    const COLOR_PROPERTY =
+      /^(?:color|background(?:-color)?|border(?:-[a-z-]+)?|fill|stroke|outline(?:-color)?)$/;
+    const GLYPH = /\bu-status\b|#u-icon-status-|\bdata-u-trend\b/;
+    const PSEUDO = /::?(?:before|after)/;
+    const classesOf = (selector) => selector.match(/\.[a-zA-Z][\w-]*/g)?.map((name) => name.slice(1)) || [];
+    // Innermost rules as { selector, body, index }, in one pass over the characters.
+    const rules = [];
+    for (let i = 0, start = 0, from = 0, open = -1; i < source.length; i++) {
+      const c = source[i];
+      if (c === "{") [open, from, start] = [i, start, i + 1];
+      else if (c === "}") {
+        if (open >= 0)
+          rules.push({ selector: source.slice(from, open), body: source.slice(open + 1, i), index: from });
+        [open, start] = [-1, i + 1];
+      }
+    }
+    // Each declaration as [property, value]: split once on ";" and at its first ":".
+    const declarations = (body) =>
+      body.split(";").flatMap((text) => {
+        const at = text.indexOf(":");
+        return at < 0 ? [] : [[text.slice(0, at).trim().toLowerCase(), text.slice(at + 1)]];
+      });
+    // Classes whose own rule draws a glyph, and status-colored classes with the rule that colors them first.
+    const drawn = new Set();
+    const colored = new Map();
+    for (const rule of rules) {
+      const list = declarations(rule.body);
+      if (PSEUDO.test(rule.selector) && list.some(([p, v]) => p === "content" && /^\s*["'][^"']/.test(v)))
+        classesOf(rule.selector).forEach((cls) => drawn.add(cls));
+      else if (
+        !GLYPH.test(rule.selector) &&
+        list.some(([p, v]) => COLOR_PROPERTY.test(p) && STATUS_VALUE.test(v))
+      ) {
+        const at = rule.index + rule.selector.length - rule.selector.trimStart().length;
+        for (const cls of classesOf(rule.selector))
+          if (!cls.startsWith("u-") && !colored.has(cls)) colored.set(cls, at);
+      }
+    }
+    for (const cls of drawn) colored.delete(cls);
+    const message =
+      "A status color needs its shape too: put a .u-status marker, a status icon or a trend shape in the same element as the words, or draw a glyph with ::before content.";
+    const toned = source.includes("data-u-tone");
+    if (colored.size || toned) {
+      const used = new Set();
+      // Open elements; a colored one remembers where it opened. lastGlyph is where the latest marker tag was,
+      // so a colored element is satisfied when a marker came after it opened and before it closed.
+      const stack = [];
+      const counts = new Map();
+      let lastGlyph = -1;
+      const settle = (item) => {
+        if (item.colored && !item.own && !(lastGlyph > item.index)) add(item.index, "status-glyph", message);
+      };
+      for (const m of tags(source)) {
+        const [text, closing, name, attributes, selfClosing] = m;
+        const tag = name.toLowerCase();
+        if (closing) {
+          // Only a tag that is open is searched for, from the top; what it closes leaves the stack for good.
+          if (!(counts.get(tag) > 0)) continue;
+          let at = stack.length - 1;
+          while (stack[at].tag !== tag) at--;
+          for (const item of stack.splice(at)) {
+            counts.set(item.tag, counts.get(item.tag) - 1);
+            settle(item);
+          }
+          continue;
+        }
+        const own = GLYPH.test(text);
+        if (own) lastGlyph = m.index;
+        if (toned && /\bdata-u-tone\s*=/.test(attributes) && !/\bdata-u-trend\s*=/.test(attributes))
+          add(
+            m.index,
+            "status-glyph",
+            "data-u-tone colors a change; add data-u-trend so it carries its arrow.",
+          );
+        const mine = colored.size
+          ? (/\bclass\s*=\s*["']([^"']*)["']/.exec(attributes)?.[1] || "")
+              .split(/\s+/)
+              .filter((cls) => colored.has(cls))
+          : [];
+        mine.forEach((cls) => used.add(cls));
+        const item = { tag, index: m.index, own, colored: mine.length > 0 };
+        if (VOID.test(tag) || selfClosing) settle(item);
+        else {
+          stack.push(item);
+          counts.set(tag, (counts.get(tag) || 0) + 1);
+        }
+      }
+      stack.forEach(settle);
+      for (const [cls, index] of colored) if (!used.has(cls)) add(index, "status-glyph", message);
+    }
+  }
   // Chart honesty, for every svg that declares data-u-domain="min max" (values) and data-u-range="top bottom"
   // (the plot's y span, in the units of its viewBox). Checked, and nothing more:
   //   - every rect and circle carries a numeric data-u-value inside the declared domain;

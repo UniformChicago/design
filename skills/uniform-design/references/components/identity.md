@@ -8,6 +8,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - known
 - pending
+- long-content
 
 ## Requirements
 
@@ -27,6 +28,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Limitations
 
 - Shows only the data it is given; it does not verify a person or organization or fetch photos.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 

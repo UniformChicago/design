@@ -56,3 +56,57 @@
   border-radius: inherit;
   background: var(--u-color-primary);
 }
+
+/* Indeterminate: a progressbar without aria-valuenow is working with no known end. A short bar travels along
+   the track (transform only); under reduced motion it rests as a half-strength full bar. */
+.u-progress[role="progressbar"]:not([aria-valuenow]) > span {
+  width: 40%;
+  /* lint-allow physical: travels from the inline start; the :dir(rtl) rule mirrors it. */
+  transform: translateX(-100%);
+  transition: none;
+  animation: u-progress-travel var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+.u-progress[role="progressbar"]:not([aria-valuenow]) > span:dir(rtl) {
+  animation-name: u-progress-travel-rtl;
+}
+
+@keyframes u-progress-travel {
+  to {
+    /* lint-allow physical: to past the inline end; u-progress-travel-rtl is the mirror. */
+    transform: translateX(250%);
+  }
+}
+
+@keyframes u-progress-travel-rtl {
+  from {
+    /* lint-allow physical: the mirror of u-progress-travel. */
+    transform: translateX(100%);
+  }
+
+  to {
+    /* lint-allow physical: the mirror of u-progress-travel. */
+    transform: translateX(-250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-progress[role="progressbar"]:not([aria-valuenow]) > span {
+    width: 100%;
+    transform: none;
+    opacity: 0.5;
+    animation: none;
+  }
+}
+
+/* Forced colors: the track keeps an outline and the fill is drawn in the highlight color. */
+@media (forced-colors: active) {
+  .u-progress,
+  .u-meter {
+    outline: 1px solid CanvasText;
+  }
+
+  .u-progress > span {
+    background: Highlight;
+  }
+}

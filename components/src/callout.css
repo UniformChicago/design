@@ -1,31 +1,109 @@
+/* Callout: a static message about an outcome or what to do next. The stripe at the start edge takes the
+   meaning role's color and the status marker beside the title carries its shape and glyph (the .u-status
+   shapes: info square i, success circle ✓, warning triangle !, danger octagon ×), so the variant never
+   rests on color alone. Write the words; the marker and stripe are drawn by the callout. */
 .u-callout {
+  --u-callout-role: var(--u-color-info);
   position: relative;
-  padding: 18px 20px;
+  padding: var(--u-space-4) var(--u-space-5);
+  padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
   border: 1px solid var(--u-color-border);
+  border-inline-start: 3px solid var(--u-callout-role);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
   overflow-wrap: anywhere;
-  overflow: hidden;
 }
 
 .u-callout p {
   margin: var(--u-space-2) 0 0;
 }
 
+.u-callout > :first-child {
+  margin-block-start: 0;
+}
+
+.u-callout .u-actions {
+  margin-block-start: var(--u-space-3);
+}
+
+/* The marker: decorative, the words carry the meaning. */
 .u-callout::before {
-  content: "";
+  content: "i";
   position: absolute;
-  top: 0;
-  inset-inline-start: 0;
-  bottom: 0;
-  width: 2px;
-  background: var(--u-color-info);
+  inset-block-start: var(--u-space-4);
+  inset-inline-start: var(--u-space-5);
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  inline-size: 1.5em;
+  block-size: 1.5em;
+  border-radius: var(--u-radius-xs);
+  background: var(--u-callout-role);
+  color: var(--u-color-surface);
+  font: 700 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
+}
+
+.u-callout--success {
+  --u-callout-role: var(--u-color-success);
+}
+
+.u-callout--success::before {
+  content: "\2713";
+  border-radius: var(--u-radius-full);
+}
+
+.u-callout--warning {
+  --u-callout-role: var(--u-color-warning);
+}
+
+.u-callout--warning::before {
+  content: "!";
+  padding-block-start: 0.35em;
+  border-radius: 0;
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
 
 .u-callout--danger {
-  color: var(--u-color-danger);
+  --u-callout-role: var(--u-color-danger);
 }
 
 .u-callout--danger::before {
-  background: var(--u-color-danger);
+  content: "\00d7";
+  border-radius: 0;
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+/* The danger title takes the danger color; the body stays in the text color so it reads at full contrast. */
+.u-callout--danger > :is(strong, h2, h3, h4):first-child {
+  color: var(--u-color-danger);
+}
+
+@supports (content: "x" / "") {
+  .u-callout::before {
+    content: "i" / "";
+  }
+
+  .u-callout.u-callout--success::before {
+    content: "\2713" / "";
+  }
+
+  .u-callout.u-callout--warning::before {
+    content: "!" / "";
+  }
+
+  .u-callout.u-callout--danger::before {
+    content: "\00d7" / "";
+  }
+}
+
+@media (forced-colors: active) {
+  .u-callout {
+    border-inline-start-width: 6px;
+  }
+
+  .u-callout::before {
+    background: CanvasText;
+    color: Canvas;
+  }
 }

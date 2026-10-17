@@ -305,6 +305,27 @@
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   transform: scale(var(--u-state-pressed-scale));
 }
+
+@media (pointer: coarse) {
+  .u-context-menu [role="menuitem"] {
+    min-height: var(--u-target-coarse);
+  }
+}
+
+@media (forced-colors: active) {
+  .u-context-menu {
+    border-color: CanvasText;
+  }
+
+  .u-context-menu [role="menuitem"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .u-context-menu [role="menuitem"]:disabled {
+    color: GrayText;
+  }
+}
 .u-legend {
   --u-series-1: var(--u-color-chart-1);
   --u-series-2: var(--u-color-chart-2);

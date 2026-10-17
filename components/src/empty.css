@@ -1,14 +1,28 @@
+/* Empty state: why a collection has nothing to show and what to do next. Three situations, each with its own
+   words: nothing yet, no matches for a filter, and a request that failed (u-empty--failure). An optional
+   icon (svg.u-icon) sits above the heading. */
 .u-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--u-space-2);
   padding: var(--u-space-5);
   text-align: center;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface-muted);
+  overflow-wrap: anywhere;
 }
 
 .u-empty p {
-  margin: var(--u-space-2) 0 0;
+  margin: 0;
+  max-inline-size: 40ch;
+}
+
+.u-empty > .u-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-empty .u-heading,
@@ -23,8 +37,14 @@
   font-size: var(--u-font-size-heading);
 }
 
+.u-empty .u-button,
+.u-empty .u-actions {
+  margin-block-start: var(--u-space-2);
+}
+
 /* A request that failed is not an empty collection: the danger role marks the outline and the heading,
-   and the words say what happened and offer the retry. */
+   and the words say what happened and offer the retry. The heading carries the danger status marker, so
+   the failure never rests on color alone. */
 .u-empty--failure {
   border-color: var(--u-color-danger);
 }
@@ -34,6 +54,30 @@
   color: var(--u-color-danger);
 }
 
-.u-empty--failure .u-button {
-  margin-block-start: var(--u-space-3);
+.u-empty--failure :is(.u-heading, .u-section-heading)::before {
+  content: "\00d7";
+  display: inline-grid;
+  place-items: center;
+  margin-inline-end: var(--u-space-2);
+  vertical-align: -0.15em;
+  box-sizing: border-box;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  background: var(--u-color-danger);
+  color: var(--u-color-surface);
+  font: 700 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
+  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
+}
+
+@supports (content: "x" / "") {
+  .u-empty--failure :is(.u-heading, .u-section-heading)::before {
+    content: "\00d7" / "";
+  }
+}
+
+@media (forced-colors: active) {
+  .u-empty--failure :is(.u-heading, .u-section-heading)::before {
+    background: CanvasText;
+    color: Canvas;
+  }
 }

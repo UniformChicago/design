@@ -87,3 +87,26 @@
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   transform: scale(var(--u-state-pressed-scale));
 }
+
+/* Touch: each item is at least the coarse target tall. */
+@media (pointer: coarse) {
+  .u-context-menu [role="menuitem"] {
+    min-height: var(--u-target-coarse);
+  }
+}
+
+/* Forced colors drop the hover layer, so the focused item is outlined and the menu keeps its edge. */
+@media (forced-colors: active) {
+  .u-context-menu {
+    border-color: CanvasText;
+  }
+
+  .u-context-menu [role="menuitem"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .u-context-menu [role="menuitem"]:disabled {
+    color: GrayText;
+  }
+}

@@ -1,0 +1,105 @@
+/* Skeleton: placeholder shapes for content that is on its way, in the layout it will take, so nothing
+   shifts when it arrives. Skeletons are decorative (aria-hidden="true"); the region they fill carries
+   aria-busy="true" and one status message says that it is loading. They swap for content the moment it
+   arrives, with no minimum time; UniformInteractions.loading() does the timing (see the catalog entry).
+     <div class="u-skeleton u-skeleton--text" aria-hidden="true"><span></span><span></span><span></span></div>
+     <div class="u-skeleton u-skeleton--block" aria-hidden="true"></div>
+   The sweep is a transform on a pseudo-element and stops under reduced motion. */
+.u-skeleton {
+  --u-skeleton-size: 1em;
+  position: relative;
+  display: block;
+  block-size: var(--u-skeleton-size);
+  border-radius: var(--u-radius-sm);
+  background: var(--u-color-border);
+  overflow: hidden;
+}
+
+.u-skeleton--text {
+  display: grid;
+  gap: 0.6em;
+  block-size: auto;
+  background: transparent;
+}
+
+.u-skeleton--text > span {
+  display: block;
+  block-size: 0.8em;
+  border-radius: var(--u-radius-sm);
+  background: var(--u-color-border);
+}
+
+/* The last line of a paragraph is shorter. */
+.u-skeleton--text > span:last-child:not(:only-child) {
+  inline-size: 60%;
+}
+
+.u-skeleton--block {
+  block-size: auto;
+  max-block-size: 16rem;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--u-radius-md);
+}
+
+.u-skeleton--circle {
+  inline-size: var(--u-skeleton-size);
+  border-radius: var(--u-radius-full);
+}
+
+.u-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--u-color-surface) calc(var(--u-state-hover-opacity) * 100%), transparent),
+    transparent
+  );
+  /* lint-allow physical: the sweep runs across the shape from the inline start; :dir(rtl) mirrors it. */
+  transform: translateX(-100%);
+  animation: u-skeleton-sweep var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+.u-skeleton:dir(rtl)::after {
+  animation-name: u-skeleton-sweep-rtl;
+}
+
+@keyframes u-skeleton-sweep {
+  to {
+    /* lint-allow physical: across to the inline end; u-skeleton-sweep-rtl is the mirror. */
+    transform: translateX(100%);
+  }
+}
+
+@keyframes u-skeleton-sweep-rtl {
+  from {
+    /* lint-allow physical: the mirror of u-skeleton-sweep. */
+    transform: translateX(100%);
+  }
+
+  to {
+    /* lint-allow physical: the mirror of u-skeleton-sweep. */
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-skeleton::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Forced colors drop the fills; an outline keeps each shape visible. */
+@media (forced-colors: active) {
+  .u-skeleton:not(.u-skeleton--text),
+  .u-skeleton--text > span {
+    outline: 1px dashed GrayText;
+    outline-offset: -1px;
+  }
+
+  .u-skeleton::after {
+    display: none;
+  }
+}

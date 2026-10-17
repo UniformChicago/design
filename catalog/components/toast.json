@@ -1,0 +1,27 @@
+{
+  "id": "toast",
+  "title": "Toast",
+  "purpose": "Confirm an action in a short polite notice near where it happened, with a real Undo button.",
+  "maturity": "preview",
+  "source": "catalog/examples/toast.html",
+  "states": ["shown", "with-undo", "paused", "stacked", "dismissed", "long-content"],
+  "requirements": [
+    "Call UniformInteractions.toast(message, { undo, action: { label, run }, near, timeout }). It writes into the page's one toast region (div.u-toaster role=\"status\" aria-live=\"polite\"; the script adds one if missing), so it is announced politely and never takes focus.",
+    "undo adds an Undo button (a real button) that calls it and closes the toast. A toast with a button stays until it is dismissed (timeout 0), so a keyboard user can always reach Undo; a plain one leaves after 6 s (timeout sets it). The time stops while the pointer is over the region or focus is in it.",
+    "At most three show; a fourth sends the oldest away. On a phone toasts sit at the bottom, by the thumb; from 40em the stack appears next to the element passed as near, below it or above it where it would not fit, always inside the viewport. While a modal dialog is open the region moves into it, so Undo is reachable.",
+    "Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close)."
+  ],
+  "customization": ["Message", "Undo or one action", "near", "timeout", "Strings toast.undo and toast.close"],
+  "dependencies": ["design.css", "interactions.js (toast part)"],
+  "limitations": [
+    "Needs the script; a message the server renders is a callout.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["toast.css"],
+  "blocks": ["u-toast", "u-toaster"],
+  "behavior": ["interactions/parts/toast.js"],
+  "strings": ["toast.undo", "toast.close"]
+}

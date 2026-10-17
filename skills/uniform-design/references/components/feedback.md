@@ -1,23 +1,29 @@
 # Feedback (feedback)
 
-> Explain an outcome or recovery action.
+> Explain an outcome or recovery action in a static message whose status never rests on color alone.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## States
 
 - informational
+- success
+- warning
 - error
+- long-content
+- narrow
 
 ## Requirements
 
 - Describe what happened and what the user can do next.
-- Use live announcements for dynamic events only.
+- Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (square i, circle check, triangle !, octagon x) and a stripe in its role color; the words carry the meaning and the marker is decorative.
+- Use live announcements for dynamic events only: a callout added after an action goes in a role="status" (or, for a failure the user caused, role="alert") container; a toast is the transient alternative.
 
 ## Customization
 
 - Message
-- Recovery action
+- Recovery action (u-actions)
+- Variant
 
 ## Dependencies
 
@@ -26,15 +32,20 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Limitations
 
 - A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 
 - `u-callout`
+- `u-callout--success`
+- `u-callout--warning`
 - `u-callout--danger`
 
 ## Markup
 
 ```html
 <p class="u-callout">Audit chain verified: 42 entries.</p>
+<p class="u-callout u-callout--success">Example changes saved.</p>
+<p class="u-callout u-callout--warning">Two example documents expire this week.</p>
 <p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
 ```

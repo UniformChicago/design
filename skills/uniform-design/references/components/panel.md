@@ -8,6 +8,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - default
 - accent
+- long-content
 
 ## Requirements
 
@@ -27,6 +28,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Limitations
 
 - A static surface: it does not collapse, drag or resize.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 

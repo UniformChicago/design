@@ -1,6 +1,6 @@
 # Navigation (navigation)
 
-> Locate the current view and expose destinations.
+> Locate the current view in a side rail and let a keyboard skip past repeated navigation.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
@@ -8,11 +8,15 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - default
 - current
+- pressed
+- long-content
+- right-to-left
 
 ## Requirements
 
-- Use aria-current=page for the current route and aria-current=location for the current section.
-- Use aria-pressed for buttons that select an in-page preview.
+- Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The selected item has a brand edge and, in forced colors, a thick highlight edge.
+- Put a.u-skip ("Skip to content", linking to the main landmark's id) first in the body: it is visually hidden until focused, never moved off-screen, so a right-to-left page never scrolls sideways.
+- Items are at least the density row tall, and the coarse target on touch.
 
 ## Customization
 
@@ -26,7 +30,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Limitations
 
 - The current item is set in markup with aria-current; the kit does not read the URL.
-- No dropdown or nested menu is included.
+- No dropdown or nested menu; for a header use the header navigation (u-navbar), for a path breadcrumbs.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 

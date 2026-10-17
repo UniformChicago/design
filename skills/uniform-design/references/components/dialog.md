@@ -10,12 +10,15 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - open
 - cancelled
 - confirmed
+- long-content
+- narrow
 
 ## Requirements
 
 - Use showModal through the optional interaction controller.
 - Provide aria-labelledby and an explicit cancel button.
 - Initialize focus on the least destructive action.
+- Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the actions stack at full width in source order. u-dialog--wide allows 720px for longer content.
 - Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
 
 ## Customization
@@ -23,6 +26,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - Title
 - Description
 - Action labels
+- u-dialog--wide
 
 ## Dependencies
 
@@ -33,7 +37,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Limitations
 
-- Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed.
+- Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed and its opener stays hidden.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 

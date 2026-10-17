@@ -19,8 +19,13 @@
   border-top: 2px solid var(--u-color-brand);
 }
 
-@media (max-width: 43.75em) {
-  .u-panel {
-    padding: 20px;
+/* Long words wrap inside the panel instead of widening it. */
+.u-panel {
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .u-panel--accent {
+    border-top-color: Highlight;
   }
 }

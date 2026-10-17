@@ -781,12 +781,6 @@ html {
   font-size: var(--u-font-size-body);
   background: var(--u-bg-raised);
 }
-.s-rule--do {
-  border-inline-start-color: var(--u-color-success);
-}
-.s-rule--dont {
-  border-inline-start-color: var(--u-color-danger);
-}
 
 .s-spacing-demo {
   display: flex;
@@ -910,11 +904,6 @@ html {
   font-family: var(--u-font-mono);
   line-height: var(--u-line-height-tight);
   margin-top: var(--u-space-2);
-}
-.s-color-ok {
-  color: var(--u-color-success);
-  margin-top: var(--u-space-1);
-  display: inline-block;
 }
 
 .s-mt-3 {
@@ -1064,4 +1053,12 @@ html {
   .s-mark-info a {
     min-height: var(--u-target-coarse);
   }
+}
+
+/* The header navigation demo sits in the page flow with its open menu inside the preview. */
+.s-demo-header {
+  position: relative;
+  z-index: auto;
+  inline-size: 100%;
+  box-sizing: border-box;
 }

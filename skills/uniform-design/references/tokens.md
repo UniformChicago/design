@@ -2,6 +2,10 @@
 
 Every value comes from one of these custom properties. Read their values for each brand and mode with `get_tokens`, `dist/tokens.js` or `dist/tokens/`. Do not copy a resolved value into your code.
 
+## callout
+
+`--u-callout-role`
+
 ## card
 
 `--u-card-ratio`
@@ -89,6 +93,10 @@ Every value comes from one of these custom properties. Read their values for eac
 ## sidebar
 
 `--u-sidebar-content-min`, `--u-sidebar-space`, `--u-sidebar-width`
+
+## skeleton
+
+`--u-skeleton-size`
 
 ## slider
 

@@ -4,16 +4,17 @@
   "purpose": "Offer contextual actions through a native popover.",
   "maturity": "preview",
   "source": "site/examples/context-menu.html",
-  "states": ["closed", "open", "disabled"],
+  "states": ["closed", "open", "disabled", "held", "keyboard", "right-to-left"],
   "requirements": [
     "Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).",
     "Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.",
     "Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.",
-    "A touch or pen press held for 500 ms opens the menu while the finger is still down; moving more than 10 px or lifting first cancels it. Right-click, the ContextMenu key, Shift+F10 and the visible opener keep working."
+    "A touch or pen press held for 500 ms opens the menu while the finger is still down; moving more than 10 px or lifting first cancels it. Right-click, the ContextMenu key, Shift+F10 and the visible opener keep working.",
+    "Arrow keys, Home and End move between items; Escape closes and returns focus to the trigger; Tab closes the menu. Items are at least the coarse target tall on touch, and the focused item is outlined in forced colors."
   ],
   "customization": ["Actions", "Labels"],
   "dependencies": ["design.css", "widgets.css", "context-menu.js"],
-  "limitations": ["Browser and assistive-technology verification pending."],
+  "limitations": ["Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "widgets",

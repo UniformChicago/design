@@ -1,0 +1,25 @@
+{
+  "id": "navbar",
+  "title": "Header navigation",
+  "purpose": "Put a site's or app's main destinations in its header, with a disclosure menu on a narrow header.",
+  "maturity": "preview",
+  "source": "catalog/examples/navbar.html",
+  "states": ["no-script", "wide", "collapsed", "expanded", "current", "long-content"],
+  "requirements": [
+    "Use <nav class=\"u-navbar\" aria-label> holding a button.u-navbar__toggle (aria-expanded=\"false\", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current=\"page\".",
+    "Without a script the toggle stays hidden and the list is always visible, wrapping onto more lines. With UniformInteractions.mount(), below 36rem of the navbar's width the toggle shows and the list opens below the header as a solid panel; Escape (focus returns to the toggle), a chosen link, a press outside or focus leaving closes it.",
+    "Place it in a positioned header (u-shell-header is sticky) so the open panel spans the header. The header may be glass; the open list is always solid."
+  ],
+  "customization": ["Destinations", "Toggle label (markup)"],
+  "dependencies": ["design.css", "interactions.js (navbar part, only for the narrow-header menu)"],
+  "limitations": [
+    "One level: no nested menus or mega menus.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "site",
+  "css": ["navbar.css"],
+  "blocks": ["u-navbar"],
+  "behavior": ["interactions/parts/navbar.js"]
+}

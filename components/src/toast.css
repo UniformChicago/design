@@ -1,0 +1,136 @@
+/* Toast: a short, polite notice after an action, with an optional real button such as Undo.
+   UniformInteractions.toast(message, { undo, action, near, timeout }) writes it into the page's one toast
+   region (.u-toaster, role="status"; the script adds one if the page has none), so it is announced once and
+   never takes focus. It waits while the pointer is over it or focus is in it, shows at most three at a time
+   (the oldest leaves first) and appears where the person acted: at the bottom of a phone screen, by their
+   thumb, and next to the element named by near on a wider screen. A toast needs the script; a message the
+   server renders is a callout. */
+.u-toaster {
+  position: fixed;
+  inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
+  inset-inline: var(--u-space-4);
+  z-index: var(--u-z-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+/* Near the element that acted (set by the script on a wider screen). */
+.u-toaster[data-u-state="placed"] {
+  inset-inline: auto;
+  inset-block-end: auto;
+  inline-size: min(28rem, calc(100vw - 32px));
+  align-items: flex-start;
+}
+
+.u-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2) var(--u-space-3);
+  inline-size: min(28rem, 100%);
+  min-block-size: var(--u-target-coarse);
+  padding-block: var(--u-space-2);
+  padding-inline: var(--u-space-4) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-elevation-3);
+  pointer-events: auto;
+  animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
+}
+
+.u-toast__message {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-toast__action {
+  flex: none;
+  min-block-size: var(--u-target-coarse);
+  padding: 0 var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-sm);
+  background: transparent;
+  color: var(--u-color-on-surface);
+  font: 600 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
+  cursor: pointer;
+}
+
+.u-toast__close {
+  position: relative;
+  flex: none;
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
+  padding: 0;
+  border: 0;
+  border-radius: var(--u-radius-sm);
+  background: transparent;
+  color: var(--u-color-on-surface-muted);
+  cursor: pointer;
+}
+
+/* The cross, drawn from two bars so it needs no glyph or image. */
+.u-toast__close::before,
+.u-toast__close::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 14px;
+  block-size: 2px;
+  margin-block-start: -1px;
+  margin-inline-start: -7px;
+  background: currentColor;
+  /* lint-allow physical: a symmetric cross, the same in either direction. */
+  transform: rotate(45deg);
+}
+
+.u-toast__close::after {
+  /* lint-allow physical: the other bar of the symmetric cross. */
+  transform: rotate(-45deg);
+}
+
+@media (any-hover: hover) {
+  :is(.u-toast__action, .u-toast__close):hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+:is(.u-toast__action, .u-toast__close):active {
+  background: var(--u-state-pressed-layer);
+}
+
+/* A long message puts the buttons on their own line. */
+@container (max-width: 20rem) {
+  .u-toast {
+    flex-wrap: wrap;
+  }
+}
+
+@keyframes u-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-toast {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-toast {
+    border-color: CanvasText;
+  }
+}

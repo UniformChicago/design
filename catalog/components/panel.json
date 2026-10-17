@@ -4,14 +4,17 @@
   "purpose": "Group related content into a readable surface.",
   "maturity": "preview",
   "source": "site/examples/panels.html",
-  "states": ["default", "accent"],
+  "states": ["default", "accent", "long-content"],
   "requirements": [
     "Provide a heading for meaningful sections.",
     "Avoid nested cards when a divider would suffice."
   ],
   "customization": ["Heading", "Content", "Accent variant"],
   "dependencies": ["design.css"],
-  "limitations": ["A static surface: it does not collapse, drag or resize."],
+  "limitations": [
+    "A static surface: it does not collapse, drag or resize.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
   "module": "core",

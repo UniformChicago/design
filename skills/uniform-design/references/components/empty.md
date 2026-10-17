@@ -9,11 +9,13 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - initial
 - filtered-empty
 - error
+- long-content
 
 ## Requirements
 
 - Distinguish no data from no matching results and failed requests.
-- For a failed request use u-empty--failure: say what failed and offer a retry action; the words carry the meaning, the danger color only supports them. Add role="alert" only when the failure appears after the user acted.
+- For a failed request use u-empty--failure: say what failed and offer a retry action; the heading carries the danger status marker (octagon x) and the danger color, so the failure never rests on color alone. Add role="alert" only when the failure appears after the user acted.
+- An optional svg.u-icon (aria-hidden) sits above the heading.
 
 ## Customization
 
@@ -30,6 +32,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request).
 - Retrying after a failed request is application code; the failure variant only presents the retry action.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 

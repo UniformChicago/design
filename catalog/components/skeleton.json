@@ -1,0 +1,26 @@
+{
+  "id": "skeleton",
+  "title": "Skeleton and loading",
+  "purpose": "Hold the layout of content on its way with placeholder shapes, and time loading indicators so fast answers never flash.",
+  "maturity": "preview",
+  "source": "catalog/examples/skeleton.html",
+  "states": ["loading", "loaded", "error", "reduced-motion", "fast", "slow"],
+  "requirements": [
+    "Skeletons are decorative (aria-hidden=\"true\") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy=\"true\".",
+    "UniformInteractions.loading(region, work, options) sets aria-busy at once, shows the indicator ([data-u-loading], written hidden) only after 400 ms (delay), writes one status message to the region's role=\"status\" element (at most once every 3 seconds), removes a skeleton the moment the work settles and keeps any other indicator at least 500 ms (minimum) once shown. It resolves with the work's value once the indicator is gone.",
+    "The sweep animates transform only and stops under reduced motion."
+  ],
+  "customization": ["--u-skeleton-size", "Shapes", "delay", "minimum", "message (or string loading.busy)"],
+  "dependencies": ["design.css", "interactions.js (loading part, only for the timing)"],
+  "limitations": [
+    "The caller swaps the content in; the kit does not fetch.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["skeleton.css"],
+  "blocks": ["u-skeleton"],
+  "behavior": ["interactions/parts/loading.js"],
+  "strings": ["loading.busy"]
+}

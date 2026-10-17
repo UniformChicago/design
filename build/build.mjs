@@ -112,26 +112,28 @@ const sources = cssSources(ROOT, catalogSource);
   }
   for (const kind of ["foundations", "components", "patterns"])
     for (const item of catalogSource[kind]) {
-      // Measured weight, in gzip bytes, of the entry's own script: its behavior parts as placed in
-      // interactions.js (comments removed), plus the standalone dist/<id>.js it depends on, if it has one
-      // (charts.js, calculator.js, context-menu.js …). Shared scripts (interactions core, strings.js,
-      // format.js, map renderers) are not counted; dist/cdn.json lists every file.
+      // The exact behavior files the entry needs: behaviors/core.js and its parts (see build/behaviors.mjs).
+      const own = `${item.id}.js`;
+      const script =
+        (item.dependencies || []).some((dep) => dep.split(" ")[0] === own) &&
+        existsSync(join(ROOT, "interactions", own));
+      item.dependencies = behaviorDependencies(ROOT, item).dependencies;
+      // Measured weight, in gzip bytes, of the entry's own script: the behavior parts its dependencies name
+      // (the parts it owns and any it uses, such as the tooltip's popover part) as placed in interactions.js
+      // (comments removed), plus the standalone dist/<id>.js it depends on, if it has one (charts.js,
+      // calculator.js, context-menu.js …). Shared scripts (interactions core, strings.js, format.js, map
+      // renderers) are not counted; dist/cdn.json lists every file.
       if (kind !== "foundations") {
-        const own = `${item.id}.js`;
-        const script =
-          (item.dependencies || []).some((dep) => dep.split(" ")[0] === own) &&
-          existsSync(join(ROOT, "interactions", own));
+        const parts = item.dependencies
+          .map((dep) => /^behaviors\/([a-z][a-z0-9-]*)\.js\b/.exec(dep)?.[1])
+          .filter((part) => part && part !== "core")
+          .map((part) => `interactions/parts/${part}.js`);
         item.weight = {
           js:
-            gzipBytes(
-              (item.behavior || []).map((path) =>
-                stripLineComments(readFileSync(join(ROOT, path), "utf8"), path),
-              ),
-            ) + (script ? gzipBytes([behaviorScript(ROOT, item.id)]) : 0),
+            gzipBytes(parts.map((path) => stripLineComments(readFileSync(join(ROOT, path), "utf8"), path))) +
+            (script ? gzipBytes([behaviorScript(ROOT, item.id)]) : 0),
         };
       }
-      // The exact behavior files the entry needs: behaviors/core.js and its parts (see build/behaviors.mjs).
-      item.dependencies = behaviorDependencies(ROOT, item).dependencies;
       delete item.behavior;
     }
 }

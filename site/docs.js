@@ -89,6 +89,12 @@ document.addEventListener("uniform:context-action", (event) => {
 const mountExamples = () => globalThis.UniformInteractions?.mount(document);
 if (globalThis.UniformInteractions || document.readyState === "complete") mountExamples();
 else document.addEventListener("DOMContentLoaded", mountExamples, { once: true });
+// The toast example: archiving shows a toast with Undo next to the button; nothing is changed.
+document
+  .getElementById("toast-archive")
+  ?.addEventListener("click", (event) =>
+    globalThis.UniformInteractions?.toast("Example archived.", { undo() {}, near: event.currentTarget }),
+  );
 document.addEventListener("uniform:dialog-close", (event) => {
   if (event.target.dataset.uDialogOpen !== "example-dialog") return;
   document.getElementById("example-dialog-status").textContent =

@@ -1,0 +1,24 @@
+{
+  "id": "breadcrumbs",
+  "title": "Breadcrumbs",
+  "purpose": "Show where a page sits as links up its path, compact to one back link on a narrow screen.",
+  "maturity": "preview",
+  "source": "catalog/examples/breadcrumbs.html",
+  "states": ["default", "current", "compact", "long-content", "right-to-left"],
+  "requirements": [
+    "Use <nav class=\"u-breadcrumbs\" aria-label=\"Breadcrumb\"> around an <ol> of links; the last item is the current page with aria-current=\"page\".",
+    "Separators are drawn chevrons that turn with the writing direction and are never read aloud; do not type separator characters.",
+    "Below 30rem of its own width only the parent shows, as a back link with a leading chevron, so the page heading must name the current page."
+  ],
+  "customization": ["Links", "Labels"],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "The trail is written by the page; the kit does not read the URL.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["breadcrumbs.css"],
+  "blocks": ["u-breadcrumbs"]
+}

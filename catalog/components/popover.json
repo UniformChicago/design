@@ -1,0 +1,29 @@
+{
+  "id": "popover",
+  "title": "Popover",
+  "purpose": "Open a small non-modal panel from a button with the native popover attribute, placed next to its button.",
+  "maturity": "preview",
+  "source": "catalog/examples/popover.html",
+  "states": ["closed", "open", "light-dismissed", "no-popover-support", "flipped"],
+  "requirements": [
+    "Use <button popovertarget=\"id\"> and div.u-popover with that id and popover. The browser opens, closes and light-dismisses it without a script; a browser without popover support shows the content inline.",
+    "Placement: CSS anchor positioning under @supports (below the button, flipping when it would overflow); elsewhere UniformInteractions.mount() measures and places it and follows scroll and resize. With neither it opens in the middle of the screen.",
+    "Light dismiss shim: where a tap outside does not close it (iOS before 18.3), the script closes it after a press that started and ended outside. It is detected by behavior, not browser name.",
+    "Menus, popovers and tooltips never lock page scroll and never trap focus. UniformInteractions.place(floating, anchor) is the placement helper."
+  ],
+  "customization": ["Content"],
+  "dependencies": [
+    "design.css",
+    "interactions.js (popover part, for placement where anchor positioning is missing)"
+  ],
+  "limitations": [
+    "Non-modal only; for a decision use the dialog.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["popover.css"],
+  "blocks": ["u-popover"],
+  "behavior": ["interactions/parts/popover.js"]
+}

@@ -32,3 +32,14 @@
   color: var(--u-color-on-surface);
   font-weight: 600;
 }
+
+/* A long name or relationship wraps inside its column instead of widening the row. */
+.u-identity :is(strong, .u-hint) {
+  overflow-wrap: anywhere;
+}
+
+@media (forced-colors: active) {
+  .u-avatar {
+    border: 1px solid CanvasText;
+  }
+}

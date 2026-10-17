@@ -1,20 +1,52 @@
+/* Confirmation dialog: a native <dialog> opened with showModal, so the browser traps focus, makes the page
+   inert and closes it on Escape. The kit adds the surface, a scrim, a page scroll lock with a reserved
+   scrollbar gutter (base.css) and, on a narrow screen, actions that stack at full width. */
 .u-dialog {
+  box-sizing: border-box;
   margin: auto;
   max-width: min(480px, calc(100vw - 32px));
   max-height: calc(100dvh - 48px);
   overflow: auto;
+  overscroll-behavior: contain;
   padding: var(--u-space-6);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
   color: var(--u-color-on-surface);
   background: var(--u-color-surface);
   font-family: var(--u-font-sans);
+  overflow-wrap: anywhere;
+}
+
+.u-dialog--wide {
+  max-width: min(720px, calc(100vw - 32px));
 }
 
 .u-dialog::backdrop {
   background: color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
 }
 
+.u-dialog > :first-child {
+  margin-block-start: 0;
+}
+
 .u-dialog .u-actions {
   margin-top: var(--u-space-5);
+  justify-content: flex-end;
+}
+
+@media (max-width: 30em) {
+  .u-dialog {
+    padding: var(--u-space-5);
+  }
+
+  .u-dialog .u-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-dialog {
+    border-color: CanvasText;
+  }
 }

@@ -60,6 +60,33 @@ Limitations: Events appear in the order the markup gives them; the kit does not 
 </ul>
 ```
 
+## breadcrumbs: Breadcrumbs
+
+Show where a page sits as links up its path, compact to one back link on a narrow screen.
+
+Maturity: preview. States: default, current, compact, long-content, right-to-left.
+
+- Use <nav class="u-breadcrumbs" aria-label="Breadcrumb"> around an <ol> of links; the last item is the current page with aria-current="page".
+- Separators are drawn chevrons that turn with the writing direction and are never read aloud; do not type separator characters.
+- Below 30rem of its own width only the parent shows, as a back link with a leading chevron, so the page heading must name the current page.
+
+Dependencies: design.css.
+
+Customization: Links, Labels.
+
+Limitations: The trail is written by the page; the kit does not read the URL. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<nav class="u-breadcrumbs" aria-label="Breadcrumb">
+  <ol>
+    <li><a href="#home">Home</a></li>
+    <li><a href="#listings">Listings</a></li>
+    <li><a href="#area">Example area</a></li>
+    <li><a aria-current="page">Example listing</a></li>
+  </ol>
+</nav>
+```
+
 ## button: Actions
 
 Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
@@ -769,18 +796,19 @@ Limitations: Shows at most ten datalist suggestions; an asynchronous source deci
 
 Offer contextual actions through a native popover.
 
-Maturity: preview. States: closed, open, disabled.
+Maturity: preview. States: closed, open, disabled, held, keyboard, right-to-left.
 
 - Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).
 - Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.
 - Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.
 - A touch or pen press held for 500 ms opens the menu while the finger is still down; moving more than 10 px or lifting first cancels it. Right-click, the ContextMenu key, Shift+F10 and the visible opener keep working.
+- Arrow keys, Home and End move between items; Escape closes and returns focus to the trigger; Tab closes the menu. Items are at least the coarse target tall on touch, and the focused item is outlined in forced colors.
 
 Dependencies: design.css, widgets.css, context-menu.js.
 
 Customization: Actions, Labels.
 
-Limitations: Browser and assistive-technology verification pending.
+Limitations: Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <button type="button" class="u-button" data-u-context-menu="example-context" data-u-context-open>Open actions</button>
@@ -833,18 +861,19 @@ Limitations: Values are calendar dates (yyyy-mm-dd) without a time zone; a time 
 
 Review a consequential action in a native modal dialog.
 
-Maturity: preview. States: closed, open, cancelled, confirmed.
+Maturity: preview. States: closed, open, cancelled, confirmed, long-content, narrow.
 
 - Use showModal through the optional interaction controller.
 - Provide aria-labelledby and an explicit cancel button.
 - Initialize focus on the least destructive action.
+- Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the actions stack at full width in source order. u-dialog--wide allows 720px for longer content.
 - Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
 
 Dependencies: design.css, behaviors/core.js, behaviors/dialog.js, UniformInteractions.mount(document).
 
-Customization: Title, Description, Action labels.
+Customization: Title, Description, Action labels, u-dialog--wide.
 
-Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed.
+Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed and its opener stays hidden. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <div class="u-stack">
@@ -870,16 +899,17 @@ Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (
 
 Explain why a collection has no content and how to proceed.
 
-Maturity: preview. States: initial, filtered-empty, error.
+Maturity: preview. States: initial, filtered-empty, error, long-content.
 
 - Distinguish no data from no matching results and failed requests.
-- For a failed request use u-empty--failure: say what failed and offer a retry action; the words carry the meaning, the danger color only supports them. Add role="alert" only when the failure appears after the user acted.
+- For a failed request use u-empty--failure: say what failed and offer a retry action; the heading carries the danger status marker (octagon x) and the danger color, so the failure never rests on color alone. Add role="alert" only when the failure appears after the user acted.
+- An optional svg.u-icon (aria-hidden) sits above the heading.
 
 Dependencies: design.css.
 
 Customization: Heading, Explanation, Action, Failure variant (u-empty--failure).
 
-Limitations: The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request). Retrying after a failed request is application code; the failure variant only presents the retry action.
+Limitations: The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request). Retrying after a failed request is application code; the failure variant only presents the retry action. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <div class="u-empty">
@@ -938,21 +968,24 @@ Limitations: Values are shown as written; the kit does not convert units or curr
 
 ## feedback: Feedback
 
-Explain an outcome or recovery action.
+Explain an outcome or recovery action in a static message whose status never rests on color alone.
 
-Maturity: preview. States: informational, error.
+Maturity: preview. States: informational, success, warning, error, long-content, narrow.
 
 - Describe what happened and what the user can do next.
-- Use live announcements for dynamic events only.
+- Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (square i, circle check, triangle !, octagon x) and a stripe in its role color; the words carry the meaning and the marker is decorative.
+- Use live announcements for dynamic events only: a callout added after an action goes in a role="status" (or, for a failure the user caused, role="alert") container; a toast is the transient alternative.
 
 Dependencies: design.css.
 
-Customization: Message, Recovery action.
+Customization: Message, Recovery action (u-actions), Variant.
 
-Limitations: A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region.
+Limitations: A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <p class="u-callout">Audit chain verified: 42 entries.</p>
+<p class="u-callout u-callout--success">Example changes saved.</p>
+<p class="u-callout u-callout--warning">Two example documents expire this week.</p>
 <p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
 ```
 
@@ -1110,7 +1143,7 @@ Limitations: Custom glyphs ship at 16, 20 and 24; Lucide and status symbols ship
 
 Summarize a person or organization and their relationship.
 
-Maturity: preview. States: known, pending.
+Maturity: preview. States: known, pending, long-content.
 
 - Use placeholder identity data in fixtures.
 - Show role and relationship explicitly.
@@ -1119,7 +1152,7 @@ Dependencies: design.css.
 
 Customization: Name, Relationship, Avatar initials.
 
-Limitations: Shows only the data it is given; it does not verify a person or organization or fetch photos.
+Limitations: Shows only the data it is given; it does not verify a person or organization or fetch photos. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <div class="u-identity"><span class="u-avatar" aria-hidden="true">E</span><div><strong>Example contact</strong><p class="u-hint">Primary contact · Pending</p></div></div>
@@ -1394,20 +1427,54 @@ Limitations: At most four records and no negative values; a bar is not drawn for
 </div>
 ```
 
+## navbar: Header navigation
+
+Put a site's or app's main destinations in its header, with a disclosure menu on a narrow header.
+
+Maturity: preview. States: no-script, wide, collapsed, expanded, current, long-content.
+
+- Use <nav class="u-navbar" aria-label> holding a button.u-navbar__toggle (aria-expanded="false", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current="page".
+- Without a script the toggle stays hidden and the list is always visible, wrapping onto more lines. With UniformInteractions.mount(), below 36rem of the navbar's width the toggle shows and the list opens below the header as a solid panel; Escape (focus returns to the toggle), a chosen link, a press outside or focus leaving closes it.
+- Place it in a positioned header (u-shell-header is sticky) so the open panel spans the header. The header may be glass; the open list is always solid.
+
+Dependencies: design.css, behaviors/core.js (only for the narrow-header menu), behaviors/navbar.js (only for the narrow-header menu).
+
+Customization: Destinations, Toggle label (markup).
+
+Limitations: One level: no nested menus or mega menus. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<header class="u-shell-header">
+  <strong>Example site</strong>
+  <nav class="u-navbar" aria-label="Main">
+    <button type="button" class="u-navbar__toggle" aria-expanded="false" aria-controls="navbar-list" hidden>
+      Menu
+    </button>
+    <ul class="u-navbar__list" id="navbar-list">
+      <li><a href="#buy" aria-current="page">Buy</a></li>
+      <li><a href="#rent">Rent</a></li>
+      <li><a href="#sell">Sell</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+  </nav>
+</header>
+```
+
 ## navigation: Navigation
 
-Locate the current view and expose destinations.
+Locate the current view in a side rail and let a keyboard skip past repeated navigation.
 
-Maturity: preview. States: default, current.
+Maturity: preview. States: default, current, pressed, long-content, right-to-left.
 
-- Use aria-current=page for the current route and aria-current=location for the current section.
-- Use aria-pressed for buttons that select an in-page preview.
+- Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The selected item has a brand edge and, in forced colors, a thick highlight edge.
+- Put a.u-skip ("Skip to content", linking to the main landmark's id) first in the body: it is visually hidden until focused, never moved off-screen, so a right-to-left page never scrolls sideways.
+- Items are at least the density row tall, and the coarse target on touch.
 
 Dependencies: design.css.
 
 Customization: Destinations, Labels.
 
-Limitations: The current item is set in markup with aria-current; the kit does not read the URL. No dropdown or nested menu is included.
+Limitations: The current item is set in markup with aria-current; the kit does not read the URL. No dropdown or nested menu; for a header use the header navigation (u-navbar), for a path breadcrumbs. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <nav class="u-nav" aria-label="Example navigation">
@@ -1417,11 +1484,44 @@ Limitations: The current item is set in markup with aria-current; the kit does n
 </nav>
 ```
 
+## pagination: Pagination
+
+Link to the pages of a long result, with the current page marked and a compact form on phones.
+
+Maturity: preview. States: first, middle, last, compact, right-to-left.
+
+- Use <nav class="u-pagination" aria-label="Pagination"> around a <ul> of links written by the server. The current page link carries aria-current="page".
+- Previous and next are links with u-pagination__prev and u-pagination__next (rel="prev" and rel="next"); a missing one is an <a> with no href and aria-disabled="true". A gap is li.u-pagination__gap with aria-hidden="true".
+- Include li.u-pagination__status ("Page 3 of 12"): below 30rem of its own width the page numbers give way to it, between previous and next.
+- Every link is at least the coarse target in both directions.
+
+Dependencies: design.css.
+
+Customization: Links, Labels, Status text.
+
+Limitations: The kit does not compute which pages to show; the server writes the list. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<nav class="u-pagination" aria-label="Pagination">
+  <ul>
+    <li><a class="u-pagination__prev" href="#page-2" rel="prev">Previous</a></li>
+    <li><a href="#page-1">1</a></li>
+    <li><a href="#page-2">2</a></li>
+    <li><a href="#page-3" aria-current="page">3</a></li>
+    <li><a href="#page-4">4</a></li>
+    <li class="u-pagination__gap" aria-hidden="true">…</li>
+    <li><a href="#page-12">12</a></li>
+    <li class="u-pagination__status">Page 3 of 12</li>
+    <li><a class="u-pagination__next" href="#page-4" rel="next">Next</a></li>
+  </ul>
+</nav>
+```
+
 ## panel: Panel
 
 Group related content into a readable surface.
 
-Maturity: preview. States: default, accent.
+Maturity: preview. States: default, accent, long-content.
 
 - Provide a heading for meaningful sections.
 - Avoid nested cards when a divider would suffice.
@@ -1430,7 +1530,7 @@ Dependencies: design.css.
 
 Customization: Heading, Content, Accent variant.
 
-Limitations: A static surface: it does not collapse, drag or resize.
+Limitations: A static surface: it does not collapse, drag or resize. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <div class="u-panel">
@@ -1443,24 +1543,63 @@ Limitations: A static surface: it does not collapse, drag or resize.
 </div>
 ```
 
+## popover: Popover
+
+Open a small non-modal panel from a button with the native popover attribute, placed next to its button.
+
+Maturity: preview. States: closed, open, light-dismissed, no-popover-support, flipped.
+
+- Use <button popovertarget="id"> and div.u-popover with that id and popover. The browser opens, closes and light-dismisses it without a script; a browser without popover support shows the content inline.
+- Placement: CSS anchor positioning under @supports (below the button, flipping when it would overflow); elsewhere UniformInteractions.mount() measures and places it and follows scroll and resize. With neither it opens in the middle of the screen.
+- Light dismiss shim: where a tap outside does not close it (iOS before 18.3), the script closes it after a press that started and ended outside. It is detected by behavior, not browser name.
+- Menus, popovers and tooltips never lock page scroll and never trap focus. UniformInteractions.place(floating, anchor) is the placement helper.
+
+Dependencies: design.css, behaviors/core.js (for placement where anchor positioning is missing), behaviors/popover.js (for placement where anchor positioning is missing).
+
+Customization: Content.
+
+Limitations: Non-modal only; for a decision use the dialog. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<button type="button" class="u-button u-button--quiet" popovertarget="popover-price">About this price</button>
+<div class="u-popover" id="popover-price" popover>
+  <p class="u-heading">About this price</p>
+  <p>The example asking price, before fees. It is not an offer.</p>
+</div>
+```
+
 ## progress: Progress
 
 Show task completion without relying on color.
 
-Maturity: preview. States: incomplete, complete, reduced-motion.
+Maturity: preview. States: incomplete, complete, indeterminate, reduced-motion.
 
 - Use accessible progress values and text.
+- A .u-progress with role="progressbar" and no aria-valuenow is indeterminate: a short bar travels along the track (a half-strength full bar under reduced motion). Pair it with UniformInteractions.loading() so it appears only after 400 ms and stays at least 500 ms.
 - Respect reduced motion. For animated native progress, use optional UniformInteractions.setProgress(element, value); accessible values update immediately.
 - Progress is not license approval.
 
 Dependencies: design.css, behaviors/core.js (optional), behaviors/progress.js (optional).
 
-Customization: Label, Value, Maximum, Fill share of a custom bar (--u-progress, 0 to 1).
+Customization: Label, Value, Maximum, Fill share of a custom bar (--u-progress, 0 to 1), Indeterminate (omit aria-valuenow).
 
-Limitations: Fill animation needs UniformInteractions.setProgress; without scripts the value changes without animation. Progress states the user's own task, never a decision or approval.
+Limitations: Fill animation needs UniformInteractions.setProgress; without scripts the value changes without animation. Progress states the user's own task, never a decision or approval. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
+<div class="u-stack">
+  <progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
+  <div
+    class="u-progress"
+    role="progressbar"
+    aria-label="Example upload"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="65"
+  >
+    <span></span>
+  </div>
+  <div class="u-progress" role="progressbar" aria-label="Example import, time unknown"><span></span></div>
+</div>
 <div class="u-check" data-u-state="done">
   <span class="u-check__status" aria-hidden="true"></span>
   <span>
@@ -1659,6 +1798,61 @@ Limitations: The styled picker needs appearance: base-select; other browsers sho
 </div>
 ```
 
+## sheet: Sheet and drawer
+
+Slide a panel over the page: a draggable bottom sheet on a phone, a drawer on a wider screen, inline content without a script.
+
+Maturity: preview. States: no-script, closed, peek, expanded, dragging, drawer, glass, right-to-left.
+
+- Write the content as a section.u-sheet with an id and aria-labelledby, and an opener that links to it with data-u-sheet-open="id" (a link to #id works without a script). Close buttons inside carry data-u-sheet-close and hidden; the script shows them.
+- UniformInteractions.mount() moves the section into a dialog. Below 48em it opens at peek on CSS scroll snap, so the browser's own scroll physics drag it between peek, expanded and dismissed; at peek the page stays usable, expanded makes the rest of the page inert and focus stays in the sheet. From 48em it is a drawer at the inline end over a scrim, always expanded.
+- Escape, the Back button, a close button and, for the drawer, a press on the scrim close it; focus returns to the opener and uniform:sheet-close fires. UniformInteractions.sheet(element, open) opens or closes it from code.
+- data-u-state on the sheet is peek, expanded or dragging. A sheet may carry u-glass: frosted at peek, solid once expanded or dragged; like all glass it carries primary text only, never muted or accent text. data-u-scroll-lock on the sheet locks the page while it is expanded and reserves the scrollbar gutter.
+
+Dependencies: design.css, behaviors/core.js, behaviors/sheet.js.
+
+Customization: Content, u-glass, data-u-scroll-lock.
+
+Limitations: Opening adds one history entry so Back closes the sheet; a page that manages history itself should close sheets on its own navigation. Snap positions are fixed (peek shows the top 45%). Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<a class="u-button" href="#sheet-filters" data-u-sheet-open="sheet-filters">Filters</a>
+<section class="u-sheet" id="sheet-filters" aria-labelledby="sheet-filters-title">
+  <h2 id="sheet-filters-title" class="u-section-heading">Filters</h2>
+  <p>Narrow the example results by price and size.</p>
+  <div class="u-actions">
+    <button type="button" class="u-button" data-u-sheet-close hidden>Show results</button>
+  </div>
+</section>
+```
+
+## skeleton: Skeleton and loading
+
+Hold the layout of content on its way with placeholder shapes, and time loading indicators so fast answers never flash.
+
+Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow.
+
+- Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy="true".
+- UniformInteractions.loading(region, work, options) sets aria-busy at once, shows the indicator ([data-u-loading], written hidden) only after 400 ms (delay), writes one status message to the region's role="status" element (at most once every 3 seconds), removes a skeleton the moment the work settles and keeps any other indicator at least 500 ms (minimum) once shown. It resolves with the work's value once the indicator is gone.
+- The sweep animates transform only and stops under reduced motion.
+
+Dependencies: design.css, behaviors/core.js (only for the timing), behaviors/loading.js (only for the timing).
+
+Customization: --u-skeleton-size, Shapes, delay, minimum, message (or string loading.busy).
+
+Limitations: The caller swaps the content in; the kit does not fetch. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<section class="u-panel" aria-labelledby="skeleton-title" aria-busy="true">
+  <h3 id="skeleton-title" class="u-section-heading">Recent activity</h3>
+  <p class="u-hint" role="status">Loading…</p>
+  <div class="u-stack" data-u-loading aria-hidden="true">
+    <div class="u-skeleton u-skeleton--block"></div>
+    <div class="u-skeleton u-skeleton--text"><span></span><span></span><span></span></div>
+  </div>
+</section>
+```
+
 ## slider: Slider
 
 Choose a value in a range with a native range input, with a 44px hit area on touch screens.
@@ -1743,24 +1937,28 @@ Limitations: The kit computes no change or trend; the number and its period are 
 </dl>
 ```
 
-## status: Status
+## status: Tag and status
 
-Communicate state with text, not color alone.
+Label a record with a short tag; a status tag carries its status marker as well as its color.
 
-Maturity: preview. States: neutral, attention, complete.
+Maturity: preview. States: neutral, success, warning, danger, info, long-content.
 
 - Do not infer verification or authorization from a status color.
+- A plain u-tag is a neutral label with no marker. u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info take their meaning role's color and always draw that role's status marker (circle check, triangle !, octagon x, square i), so status never rests on color alone; the words carry the meaning.
+- Any other element colored by a status role needs a .u-status marker, a status icon or a trend shape beside its words; the design lint (rule status-glyph) flags one that has none.
 
 Dependencies: design.css.
 
-Customization: Text, Documented status variants.
+Customization: Text, Status variants (ok, warn, danger, info).
 
-Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization.
+Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization. A tag wider than its container wraps onto more lines; keep tags to a word or two. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
 <span class="u-tag">Neutral</span>
 <span class="u-tag u-tag--ok">Final</span>
 <span class="u-tag u-tag--warn">Inbox</span>
+<span class="u-tag u-tag--danger">Expired</span>
+<span class="u-tag u-tag--info">Draft</span>
 ```
 
 ## switch: Switch
@@ -1956,6 +2154,86 @@ Limitations: Pagination, column resizing, row selection and virtualization are n
     </table>
   </div>
 </div>
+```
+
+## tabs: Tabs
+
+Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
+
+Maturity: preview. States: no-script, selected, keyboard, narrow, long-content, right-to-left.
+
+- Write a .u-tabs holding .u-tabs__panel sections, each with an id and a .u-tabs__heading. Without a script every panel shows under its heading.
+- UniformInteractions.mount() builds the tab list from the headings (data-u-tab-label on a panel overrides a name; data-u-tabs-label names the list) or fills a .u-tabs__list you wrote, which may carry u-glass to float as a sticky glass bar. It follows the APG tabs pattern with automatic activation: one tab stop, Left and Right (mirrored right to left) move and select, Home and End go to the ends, and the selected panel is focusable.
+- The first panel is selected unless a panel carries data-u-selected or the page address names a panel id. Selecting fires uniform:tab-change with { index, id }.
+- On a narrow container the tab list scrolls sideways and snaps to tabs; every tab is at least the coarse target tall.
+
+Dependencies: design.css, behaviors/core.js, behaviors/tabs.js.
+
+Customization: Panels and headings, data-u-tab-label, data-u-tabs-label, data-u-selected, u-glass on .u-tabs__list.
+
+Limitations: Horizontal tabs only; the selection is not written to the address. Panels are in the page from the start; loading a panel's content on demand is application code. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<div class="u-tabs" data-u-tabs-label="Listing details">
+  <section class="u-tabs__panel" id="tabs-overview">
+    <h3 class="u-tabs__heading">Overview</h3>
+    <p>A two-bedroom example home with a garden and a short walk to the station.</p>
+  </section>
+  <section class="u-tabs__panel" id="tabs-costs">
+    <h3 class="u-tabs__heading">Costs</h3>
+    <p>Example monthly costs: rent, service charge and utilities.</p>
+  </section>
+  <section class="u-tabs__panel" id="tabs-documents">
+    <h3 class="u-tabs__heading">Documents</h3>
+    <p>No documents yet.</p>
+  </section>
+</div>
+```
+
+## toast: Toast
+
+Confirm an action in a short polite notice near where it happened, with a real Undo button.
+
+Maturity: preview. States: shown, with-undo, paused, stacked, dismissed, long-content.
+
+- Call UniformInteractions.toast(message, { undo, action: { label, run }, near, timeout }). It writes into the page's one toast region (div.u-toaster role="status" aria-live="polite"; the script adds one if missing), so it is announced politely and never takes focus.
+- undo adds an Undo button (a real button) that calls it and closes the toast. A toast with a button stays until it is dismissed (timeout 0), so a keyboard user can always reach Undo; a plain one leaves after 6 s (timeout sets it). The time stops while the pointer is over the region or focus is in it.
+- At most three show; a fourth sends the oldest away. On a phone toasts sit at the bottom, by the thumb; from 40em the stack appears next to the element passed as near, below it or above it where it would not fit, always inside the viewport. While a modal dialog is open the region moves into it, so Undo is reachable.
+- Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close).
+
+Dependencies: design.css, behaviors/core.js, behaviors/toast.js.
+
+Customization: Message, Undo or one action, near, timeout, Strings toast.undo and toast.close.
+
+Limitations: Needs the script; a message the server renders is a callout. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<button type="button" class="u-button" id="toast-archive">Archive example</button>
+<div class="u-toaster" role="status" aria-live="polite"></div>
+<!-- On click: UniformInteractions.toast("Example archived.", { undo: restore, near: button }) -->
+```
+
+## tooltip: Tooltip
+
+Describe a control in a few words on hover and keyboard focus, without ever holding information a person needs.
+
+Maturity: preview. States: hidden, hover, focus, dismissed, long-content.
+
+- Write span.u-tooltip with an id, role="tooltip" and popover="manual", and point the control's aria-describedby at it: assistive technology reads the description whether or not it shows.
+- UniformInteractions.mount() (popover part) shows it after a 300 ms hover or at once on keyboard focus, keeps it while the pointer is over it, and hides it on Escape (before any dialog around it), blur or leave. Touch never shows it.
+- Placement: above the control with CSS anchor positioning where supported, else measured by the script; it flips below when there is no room.
+
+Dependencies: design.css, behaviors/core.js, behaviors/popover.js.
+
+Customization: Text.
+
+Limitations: Never the only place for essential information: touch screens do not show it, and without a script it stays hidden. Plain text only; for links or controls use a popover. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+
+```html
+<button type="button" class="u-button u-button--quiet" aria-describedby="tooltip-save">Save search</button>
+<span class="u-tooltip" id="tooltip-save" role="tooltip" popover="manual"
+  >Saved searches are kept on this device.</span
+>
 ```
 
 ## viewer: Photo viewer

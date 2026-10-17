@@ -697,6 +697,206 @@
     );
   }
   {
+    strings({ "loading.busy": "Loading\u2026" });
+    const lastSaid = new WeakMap();
+    function loading(region, work, options = {}) {
+      const indicator = options.indicator ?? region.querySelector("[data-u-loading]");
+      const skeleton =
+        !!indicator && (indicator.matches(".u-skeleton") || !!indicator.querySelector(".u-skeleton"));
+      const status = options.status ?? region.querySelector('[role="status"]');
+      const clock = () => root.performance.now();
+      let shown = 0;
+      region.setAttribute("aria-busy", "true");
+      const timer = root.setTimeout(
+        guard("loading", () => {
+          shown = clock();
+          if (indicator) indicator.hidden = false;
+          if (status && !(shown - (lastSaid.get(status) ?? -Infinity) < 3000)) {
+            status.textContent = options.message ?? translate(region, options)("loading.busy");
+            lastSaid.set(status, shown);
+          }
+        }),
+        options.delay ?? 400,
+      );
+      const finish = async () => {
+        root.clearTimeout(timer);
+        const left = shown && !skeleton ? (options.minimum ?? 500) - (clock() - shown) : 0;
+        if (left > 0) await new Promise((done) => root.setTimeout(done, left));
+        if (indicator) indicator.hidden = true;
+        region.removeAttribute("aria-busy");
+      };
+      return Promise.resolve()
+        .then(() => (typeof work === "function" ? work() : work))
+        .then(
+          async (value) => {
+            await finish();
+            return value;
+          },
+          async (error) => {
+            await finish();
+            throw error;
+          },
+        );
+    }
+    api.loading = loading;
+    register("loading", "[data-u-loading]:not([aria-hidden])", (indicator, { cleanups }) => {
+      indicator.setAttribute("aria-hidden", "true");
+      cleanups.push(() => indicator.removeAttribute("aria-hidden"));
+    });
+  }
+  {
+    register(
+      "navbar",
+      ".u-navbar",
+      (nav, { listen, cleanups }) => {
+        const toggle = nav.querySelector(".u-navbar__toggle");
+        const list = nav.querySelector(".u-navbar__list");
+        if (!toggle || !list) return;
+        if (!list.id) list.id = `u-navbar-${Math.random().toString(36).slice(2)}`;
+        toggle.setAttribute("aria-controls", list.id);
+        const set = (open) => toggle.setAttribute("aria-expanded", String(open));
+        const open = () => toggle.getAttribute("aria-expanded") === "true";
+        set(false);
+        listen(toggle, "click", () => set(!open()));
+        listen(nav, "keydown", (event) => {
+          if (event.key !== "Escape" || !open()) return;
+          event.preventDefault();
+          set(false);
+          toggle.focus();
+        });
+        listen(list, "click", (event) => event.target.closest?.("a[href]") && set(false));
+        listen(nav.ownerDocument, "pointerdown", (event) => open() && !nav.contains(event.target) && set(false));
+        listen(nav, "focusout", (event) => open() && !nav.contains(event.relatedTarget) && set(false));
+        toggle.hidden = false;
+        cleanups.push(() => {
+          set(false);
+          toggle.hidden = true;
+          delete nav.dataset.uReady;
+        });
+        nav.dataset.uReady = "";
+      },
+      (nav) => {
+        const toggle = nav.querySelector(".u-navbar__toggle");
+        if (toggle) toggle.hidden = true;
+      },
+    );
+  }
+  {
+    const anchored = !!root.CSS?.supports?.("position-area: block-end");
+    let anchors = 0;
+    const unplace = (floating) => {
+      delete floating.dataset.uState;
+      for (const name of ["top", "left", "position-anchor"]) floating.style.removeProperty(name);
+    };
+    function place(floating, anchor, tooltip) {
+      if (anchored) {
+        const name = anchor.style.getPropertyValue("anchor-name") || `--u-anchor-${++anchors}`;
+        anchor.style.setProperty("anchor-name", name);
+        floating.style.setProperty("position-anchor", name);
+        return;
+      }
+      floating.dataset.uState = "placed";
+      floating.style.left = "0px";
+      const a = anchor.getBoundingClientRect();
+      const f = floating.getBoundingClientRect();
+      const width = anchor.ownerDocument.documentElement.clientWidth;
+      const height = root.innerHeight;
+      const below = a.bottom + 4;
+      const above = a.top - 4 - f.height;
+      const fitsBelow = below + f.height <= height - 8;
+      const fitsAbove = above >= 8;
+      const top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
+      const rtl = root.getComputedStyle(anchor).direction === "rtl";
+      const left = tooltip ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
+      const clamp = (value, size, limit) => Math.max(8, Math.min(value, limit - 8 - size));
+      floating.style.top = `${clamp(top, f.height, height)}px`;
+      floating.style.left = `${clamp(left, f.width, width)}px`;
+    }
+    api.place = place;
+    register(
+      "popover",
+      ".u-popover[popover][id]",
+      (pop, { scope, listen, cleanups }) => {
+        if (typeof pop.showPopover !== "function") return;
+        const doc = pop.ownerDocument;
+        const openers = [...scope.querySelectorAll(`[popovertarget="${CSS.escape(pop.id)}"]`)];
+        let opener = openers[0];
+        for (const button of openers) listen(button, "click", () => (opener = button));
+        const follow = () => opener && pop.matches(":popover-open") && place(pop, opener, false);
+        listen(pop, "beforetoggle", (event) => event.newState === "open" && opener && place(pop, opener, false));
+        listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
+        if (!anchored) {
+          listen(root, "resize", follow);
+          listen(root, "scroll", follow);
+        }
+        const outside = (target) => !pop.contains(target) && !openers.some((button) => button.contains(target));
+        let pressed = false;
+        listen(doc, "pointerdown", (event) => (pressed = outside(event.target)));
+        listen(doc, "pointerup", (event) => {
+          if (pressed && outside(event.target) && pop.getAttribute("popover") !== "manual")
+            root.setTimeout(
+              guard("popover", () => pop.matches(":popover-open") && pop.hidePopover()),
+              0,
+            );
+          pressed = false;
+        });
+        cleanups.push(() => {
+          unplace(pop);
+          delete pop.dataset.uReady;
+        });
+        pop.dataset.uReady = "";
+      },
+      unplace,
+    );
+    register("tooltip", ".u-tooltip[id]", (tip, { scope, listen, cleanups }) => {
+      if (typeof tip.showPopover !== "function") return;
+      const triggers = [...scope.querySelectorAll("[aria-describedby]")].filter((element) =>
+        element.getAttribute("aria-describedby").split(/\s+/).includes(tip.id),
+      );
+      if (!triggers.length) return;
+      const written = tip.getAttribute("popover");
+      if (written === null) tip.setAttribute("popover", "manual");
+      let timer;
+      const open = () => tip.matches(":popover-open");
+      const later = (fn, wait) => {
+        root.clearTimeout(timer);
+        timer = root.setTimeout(guard("tooltip", fn), wait);
+      };
+      const show = (trigger, wait) =>
+        later(() => {
+          if (!open()) tip.showPopover();
+          place(tip, trigger, true);
+        }, wait);
+      const hide = (wait) =>
+        later(() => {
+          if (open()) tip.hidePopover();
+          unplace(tip);
+        }, wait);
+      for (const trigger of triggers) {
+        listen(trigger, "pointerenter", (event) => event.pointerType !== "touch" && show(trigger, 300));
+        listen(trigger, "pointerleave", () => hide(100));
+        listen(trigger, "focus", () => trigger.matches(":focus-visible") && show(trigger, 0));
+        listen(trigger, "blur", () => hide(0));
+      }
+      listen(tip, "pointerenter", () => root.clearTimeout(timer));
+      listen(tip, "pointerleave", () => hide(100));
+      listen(tip.ownerDocument, "keydown", (event) => {
+        if (event.key !== "Escape" || !open()) return;
+        event.preventDefault();
+        event.stopPropagation();
+        hide(0);
+      });
+      cleanups.push(() => {
+        root.clearTimeout(timer);
+        if (open()) tip.hidePopover();
+        unplace(tip);
+        if (written === null) tip.removeAttribute("popover");
+        delete tip.dataset.uReady;
+      });
+      tip.dataset.uReady = "";
+    });
+  }
+  {
     register(
       "search",
       ".u-search",
@@ -731,6 +931,152 @@
       },
       (search) => {
         delete search.dataset.uReady;
+      },
+    );
+  }
+  {
+    const sheets = new WeakMap();
+    const homes = new WeakMap();
+    api.sheet = (panel, open = true) => sheets.get(panel)?.(open);
+    register(
+      "sheet",
+      ".u-sheet[id]",
+      (panel, { scope, listen, cleanups }) => {
+        const doc = panel.ownerDocument;
+        const win = doc.defaultView;
+        const shell = doc.createElement("dialog");
+        if (typeof shell.show !== "function") return;
+        shell.className = "u-sheet__dialog";
+        for (const name of ["aria-labelledby", "aria-label"])
+          if (panel.hasAttribute(name)) shell.setAttribute(name, panel.getAttribute(name));
+        const home = doc.createComment("u-sheet");
+        homes.set(panel, home);
+        panel.replaceWith(home);
+        shell.append(panel);
+        doc.body.append(shell);
+        const heading = doc.getElementById(panel.getAttribute("aria-labelledby") || "");
+        const start = heading && panel.contains(heading) ? heading : panel;
+        const madeFocusable = !start.hasAttribute("tabindex");
+        if (madeFocusable) start.tabIndex = -1;
+        const wide = win.matchMedia("(min-width: 48em)");
+        const shut = new Set();
+        let opener = null;
+        let settle = 0;
+        let rest = 0;
+        let active = false;
+        let pendingBack = false;
+        const keep = (node) =>
+          node === shell ||
+          node.inert ||
+          node.matches("script, dialog, .u-toaster, .u-sheet__dialog") ||
+          !!node.querySelector("dialog");
+        const trap = (on) => {
+          shut.forEach((node) => (node.inert = false));
+          shut.clear();
+          if (on)
+            for (const node of doc.body.children)
+              if (!keep(node)) {
+                node.inert = true;
+                shut.add(node);
+              }
+        };
+        const state = (value) => {
+          panel.dataset.uState = value;
+          trap(value === "expanded");
+        };
+        const peekTop = () =>
+          Math.max(0, panel.offsetTop - (parseFloat(win.getComputedStyle(shell, "::after").height) || 0));
+        const rested = () => {
+          if (wide.matches) return state("expanded");
+          shell.scrollTop = rest = peekTop();
+          state("peek");
+        };
+        const open = (from) => {
+          if (shell.open) return;
+          opener = from || doc.activeElement;
+          active = true;
+          shell.show();
+          if (!pendingBack) win.history.pushState({ uSheet: panel.id }, "");
+          rested();
+          start.focus({ preventScroll: true });
+          root.requestAnimationFrame(guard("sheet", () => shell.open && rested()));
+        };
+        const closed = (popped) => {
+          if (!active || shell.open) return;
+          active = false;
+          root.clearTimeout(settle);
+          trap(false);
+          delete panel.dataset.uState;
+          if (!popped && !pendingBack && win.history.state?.uSheet === panel.id) {
+            pendingBack = true;
+            win.history.back();
+          }
+          if (opener?.isConnected) opener.focus({ preventScroll: true });
+          panel.dispatchEvent(new CustomEvent("uniform:sheet-close", { bubbles: true }));
+        };
+        const close = (popped = false) => {
+          if (shell.open) shell.close();
+          closed(popped);
+        };
+        sheets.set(panel, (want) => (want ? open() : close()));
+        listen(shell, "close", () => closed(false));
+        listen(win, "popstate", () => {
+          if (pendingBack) {
+            pendingBack = false;
+            if (shell.open) win.history.pushState({ uSheet: panel.id }, "");
+            return;
+          }
+          if (shell.open && win.history.state?.uSheet !== panel.id) close(true);
+        });
+        listen(shell, "keydown", (event) => {
+          if (event.key !== "Escape") return;
+          event.preventDefault();
+          close();
+        });
+        listen(shell, "click", (event) => {
+          if (event.target === shell && wide.matches) close();
+          if (event.target.closest?.("[data-u-sheet-close]")) close();
+        });
+        listen(shell, "scroll", () => {
+          if (wide.matches || !shell.open || Math.abs(shell.scrollTop - rest) < 2) return;
+          panel.dataset.uState = "dragging";
+          root.clearTimeout(settle);
+          settle = root.setTimeout(
+            guard("sheet", () => {
+              rest = shell.scrollTop;
+              if (rest <= 1) return close();
+              state(rest >= (peekTop() + panel.offsetTop) / 2 ? "expanded" : "peek");
+            }),
+            120,
+          );
+        });
+        listen(wide, "change", () => shell.open && rested());
+        const openers = [...scope.querySelectorAll(`[data-u-sheet-open="${CSS.escape(panel.id)}"]`)];
+        const closers = [...panel.querySelectorAll("[data-u-sheet-close]")];
+        for (const button of openers)
+          listen(button, "click", (event) => {
+            event.preventDefault();
+            open(button);
+          });
+        const hidden = [...openers, ...closers].filter((element) => element.hidden);
+        hidden.forEach((element) => (element.hidden = false));
+        cleanups.push(() => {
+          close();
+          trap(false);
+          hidden.forEach((element) => (element.hidden = true));
+          home.replaceWith(panel);
+          shell.remove();
+          if (madeFocusable) start.removeAttribute("tabindex");
+          delete panel.dataset.uState;
+          delete panel.dataset.uReady;
+          sheets.delete(panel);
+        });
+        panel.dataset.uReady = "";
+      },
+      (panel) => {
+        const shell = panel.parentElement;
+        homes.get(panel)?.replaceWith(panel);
+        if (shell?.matches(".u-sheet__dialog")) shell.remove();
       },
     );
   }
@@ -779,6 +1125,255 @@
       table.dataset.uReady = "";
       cleanups.push(() => delete table.dataset.uReady);
     });
+  }
+  {
+    register(
+      "tabs",
+      ".u-tabs",
+      (tabs, { listen, cleanups }) => {
+        const panels = [...tabs.children].filter((child) => child.matches(".u-tabs__panel[id]"));
+        if (!panels.length) return;
+        const doc = tabs.ownerDocument;
+        let list = tabs.querySelector(":scope > .u-tabs__list");
+        const built = !list;
+        if (built) {
+          list = doc.createElement("div");
+          list.className = "u-tabs__list";
+          tabs.prepend(list);
+        }
+        list.setAttribute("role", "tablist");
+        const label = tabs.dataset.uTabsLabel;
+        if (label && !list.hasAttribute("aria-label")) list.setAttribute("aria-label", label);
+        const buttons = panels.map((panel) => {
+          const tab = doc.createElement("button");
+          tab.type = "button";
+          tab.className = "u-tabs__tab";
+          tab.id = `${panel.id}-tab`;
+          tab.setAttribute("role", "tab");
+          tab.setAttribute("aria-controls", panel.id);
+          tab.textContent =
+            panel.dataset.uTabLabel || panel.querySelector(".u-tabs__heading")?.textContent.trim() || panel.id;
+          panel.setAttribute("role", "tabpanel");
+          panel.setAttribute("aria-labelledby", tab.id);
+          panel.tabIndex = 0;
+          list.append(tab);
+          return tab;
+        });
+        const select = (index, focus) => {
+          buttons.forEach((tab, i) => {
+            const on = i === index;
+            tab.setAttribute("aria-selected", String(on));
+            tab.tabIndex = on ? 0 : -1;
+            panels[i].hidden = !on;
+          });
+          if (focus) {
+            buttons[index].focus();
+            buttons[index].scrollIntoView?.({ block: "nearest", inline: "nearest" });
+          }
+          return index;
+        };
+        const targeted = () => {
+          let id = "";
+          try {
+            id = decodeURIComponent(doc.defaultView?.location.hash.slice(1) || "");
+          } catch {}
+          const target = id && doc.getElementById(id);
+          return target ? panels.findIndex((panel) => panel.contains(target)) : -1;
+        };
+        let current = targeted();
+        if (current < 0)
+          current = Math.max(
+            0,
+            panels.findIndex((panel) => panel.hasAttribute("data-u-selected")),
+          );
+        select(current, false);
+        const change = (index, focus) => {
+          if (index === current) return focus && buttons[index].focus();
+          current = select(index, focus);
+          tabs.dispatchEvent(
+            new CustomEvent("uniform:tab-change", { bubbles: true, detail: { index, id: panels[index].id } }),
+          );
+        };
+        if (doc.defaultView)
+          listen(doc.defaultView, "hashchange", () => {
+            const index = targeted();
+            if (index >= 0) change(index, false);
+          });
+        listen(list, "click", (event) => {
+          const index = buttons.indexOf(event.target.closest?.(".u-tabs__tab"));
+          if (index >= 0) change(index, true);
+        });
+        listen(list, "keydown", (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          const rtl = root.getComputedStyle(list).direction === "rtl";
+          const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[event.key];
+          const last = buttons.length - 1;
+          const index =
+            event.key === "Home"
+              ? 0
+              : event.key === "End"
+                ? last
+                : step
+                  ? (current + step + last + 1) % (last + 1)
+                  : -1;
+          if (index < 0) return;
+          event.preventDefault();
+          change(index, true);
+        });
+        cleanups.push(() => {
+          buttons.forEach((tab) => tab.remove());
+          if (built) list.remove();
+          else list.removeAttribute("role");
+          for (const panel of panels) {
+            panel.hidden = false;
+            panel.removeAttribute("role");
+            panel.removeAttribute("aria-labelledby");
+            panel.removeAttribute("tabindex");
+          }
+          delete tabs.dataset.uReady;
+        });
+        tabs.dataset.uReady = "";
+      },
+      (tabs) => {
+        tabs.querySelectorAll(":scope > .u-tabs__list > .u-tabs__tab").forEach((tab) => tab.remove());
+        for (const panel of tabs.querySelectorAll(":scope > .u-tabs__panel")) panel.hidden = false;
+      },
+    );
+  }
+  {
+    strings({ "toast.undo": "Undo", "toast.close": "Dismiss" });
+    const toasts = [];
+    let placedNear = null;
+    function place(region) {
+      const doc = region.ownerDocument;
+      const near = placedNear;
+      if (!near?.isConnected || !root.matchMedia?.("(min-width: 40em)").matches) {
+        delete region.dataset.uState;
+        region.style.removeProperty("top");
+        region.style.removeProperty("left");
+        return;
+      }
+      region.dataset.uState = "placed";
+      const box = near.getBoundingClientRect();
+      const height = root.visualViewport?.height ?? root.innerHeight;
+      const width = Math.min(448, doc.documentElement.clientWidth - 32);
+      const stack = region.getBoundingClientRect().height;
+      const below = box.bottom + 8;
+      const above = box.top - 8 - stack;
+      const top = below + stack <= height - 16 ? below : above >= 16 ? above : height - 16 - stack;
+      region.style.top = `${Math.max(16, top)}px`;
+      const start = root.getComputedStyle(near).direction === "rtl" ? box.right - width : box.left;
+      region.style.left = `${Math.max(16, Math.min(start, doc.documentElement.clientWidth - 16 - width))}px`;
+    }
+    function host(region) {
+      const doc = region.ownerDocument;
+      const modal = [...doc.querySelectorAll("dialog[open]")].filter((d) => d.matches(":modal")).pop();
+      const home = modal || doc.body;
+      if (region.parentElement === home) return;
+      home.append(region);
+      if (modal)
+        modal.addEventListener(
+          "close",
+          guard("toast", () => {
+            doc.body.append(region);
+            place(region);
+          }),
+          { once: true },
+        );
+    }
+    function toaster(doc) {
+      let region = doc.querySelector(".u-toaster");
+      if (!region) {
+        region = doc.createElement("div");
+        region.className = "u-toaster";
+        doc.body.append(region);
+      }
+      if (region.dataset.uReady == null) {
+        region.setAttribute("role", "status");
+        region.setAttribute("aria-live", "polite");
+        const hold = (on) => () => toasts.forEach((item) => (on ? item.hold() : item.run()));
+        for (const [event, on] of [
+          ["pointerenter", true],
+          ["pointerleave", false],
+          ["focusin", true],
+          ["focusout", false],
+        ])
+          region.addEventListener(event, guard("toast", hold(on)));
+        const follow = guard("toast", () => region.dataset.uState === "placed" && place(region));
+        root.addEventListener("scroll", follow, { passive: true });
+        root.addEventListener("resize", follow, { passive: true });
+        region.dataset.uReady = "";
+      }
+      return region;
+    }
+    function toast(message, options = {}) {
+      const near = options.near;
+      const doc = near?.ownerDocument || root.document;
+      const fresh = !doc.querySelector(".u-toaster");
+      const region = toaster(doc);
+      const t = translate(near || region, options);
+      const item = doc.createElement("div");
+      item.className = "u-toast";
+      const text = doc.createElement("p");
+      text.className = "u-toast__message";
+      text.textContent = String(message);
+      item.append(text);
+      const button = (label, className, run) => {
+        const element = doc.createElement("button");
+        element.type = "button";
+        element.className = className;
+        element.addEventListener(
+          "click",
+          guard("toast", () => {
+            close();
+            run?.();
+          }),
+        );
+        if (className === "u-toast__close") element.setAttribute("aria-label", label);
+        else element.textContent = label;
+        item.append(element);
+      };
+      const run = options.undo || options.action?.run;
+      if (options.undo) button(t("toast.undo"), "u-toast__action", options.undo);
+      else if (options.action) button(String(options.action.label), "u-toast__action", options.action.run);
+      button(t("toast.close"), "u-toast__close");
+      const wait = options.timeout ?? (run ? 0 : 6000);
+      let timer = 0;
+      const entry = {
+        hold: () => root.clearTimeout(timer),
+        run: () => {
+          root.clearTimeout(timer);
+          if (wait > 0) timer = root.setTimeout(guard("toast", close), wait);
+        },
+      };
+      function close() {
+        root.clearTimeout(timer);
+        const at = toasts.indexOf(entry);
+        if (at < 0) return;
+        toasts.splice(at, 1);
+        const focused = item.contains(doc.activeElement);
+        item.remove();
+        place(region);
+        if (focused) (near?.isConnected ? near : doc.body).focus?.({ preventScroll: true });
+      }
+      entry.close = close;
+      toasts.push(entry);
+      while (toasts.length > 3) toasts[0].close();
+      placedNear = near || null;
+      const show = () => {
+        if (!toasts.includes(entry)) return;
+        host(region);
+        region.append(item);
+        place(region);
+        if (region.matches(":hover") || region.contains(doc.activeElement)) entry.hold();
+        else entry.run();
+      };
+      if (fresh) root.setTimeout(guard("toast", show), 100);
+      else show();
+      return { close };
+    }
+    api.toast = toast;
+    register("toast", ".u-toaster", (region) => toaster(region.ownerDocument));
   }
   {
     strings({

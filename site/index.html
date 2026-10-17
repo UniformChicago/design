@@ -54,6 +54,14 @@
           <li><a href="#dates">Dates</a></li>
           <li><a href="#sliders">Sliders</a></li>
           <li><a href="#navigation">Navigation</a></li>
+          <li><a href="#header-nav">Header navigation</a></li>
+          <li><a href="#tabs">Tabs</a></li>
+          <li><a href="#breadcrumbs">Breadcrumbs</a></li>
+          <li><a href="#pagination">Pagination</a></li>
+          <li><a href="#sheet">Sheet and drawer</a></li>
+          <li><a href="#popover">Popovers and tooltips</a></li>
+          <li><a href="#toast">Toasts</a></li>
+          <li><a href="#skeleton">Skeletons</a></li>
           <li><a href="#empty">Empty state</a></li>
           <li><a href="#progress">Progress and checks</a></li>
           <li><a href="#select">Select controls</a></li>
@@ -306,6 +314,75 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
             Mark the current page with <code class="u-code">aria-current="page"</code>; the style follows it.
           </p>
           <!--example:navigation-->
+        </section>
+
+        <section id="header-nav" aria-labelledby="header-nav-h">
+          <h2 id="header-nav-h" class="s-h2">Header navigation</h2>
+          <p>
+            The list is always visible without a script. With <code class="u-code">interactions.js</code>, a
+            header narrower than 36rem shows the menu button and opens the list below it; Escape, a link or a
+            press outside closes it.
+          </p>
+          <!--example:navbar-->
+        </section>
+
+        <section id="tabs" aria-labelledby="tabs-h">
+          <h2 id="tabs-h" class="s-h2">Tabs</h2>
+          <p>
+            Write the panels with their headings; the script builds the tabs from them. Without it, every
+            panel shows under its heading. Arrow keys move between tabs, Home and End go to the ends.
+          </p>
+          <!--example:tabs-->
+        </section>
+
+        <section id="breadcrumbs" aria-labelledby="breadcrumbs-h">
+          <h2 id="breadcrumbs-h" class="s-h2">Breadcrumbs</h2>
+          <p>In a narrow container only the parent shows, as a back link.</p>
+          <!--example:breadcrumbs-->
+        </section>
+
+        <section id="pagination" aria-labelledby="pagination-h">
+          <h2 id="pagination-h" class="s-h2">Pagination</h2>
+          <p>On a phone the page numbers give way to the page status between Previous and Next.</p>
+          <!--example:pagination-->
+        </section>
+
+        <section id="sheet" aria-labelledby="sheet-h">
+          <h2 id="sheet-h" class="s-h2">Sheet and drawer</h2>
+          <p>
+            A bottom sheet you can drag on a phone, a drawer at the side on a wider screen, and ordinary
+            content on the page without a script. Escape, Back or the close button closes it.
+          </p>
+          <!--example:sheet-->
+        </section>
+
+        <section id="popover" aria-labelledby="popover-h">
+          <h2 id="popover-h" class="s-h2">Popovers and tooltips</h2>
+          <p>
+            A popover opens from its button with the native popover attribute. A tooltip describes a control
+            on hover and keyboard focus; never put something a person needs only in a tooltip.
+          </p>
+          <!--example:popover-->
+          <!--example:tooltip-->
+        </section>
+
+        <section id="toast" aria-labelledby="toast-h">
+          <h2 id="toast-h" class="s-h2">Toasts</h2>
+          <p>
+            <code class="u-code">UniformInteractions.toast(message, { undo, near })</code> confirms an action
+            politely, next to where it happened, with a real Undo button. It never takes focus.
+          </p>
+          <!--example:toast-->
+        </section>
+
+        <section id="skeleton" aria-labelledby="skeleton-h">
+          <h2 id="skeleton-h" class="s-h2">Skeletons</h2>
+          <p>
+            Placeholders in the shape of the content.
+            <code class="u-code">UniformInteractions.loading()</code>
+            shows them only after 400 ms and swaps them the moment the content arrives.
+          </p>
+          <!--example:skeleton-->
         </section>
 
         <section id="empty" aria-labelledby="empty-h">

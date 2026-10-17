@@ -9,6 +9,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - closed
 - open
 - disabled
+- held
+- keyboard
+- right-to-left
 
 ## Requirements
 
@@ -16,6 +19,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - Use named buttons with menuitem roles and data-u-context-action. Handle uniform:context-action on the trigger.
 - Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.
 - A touch or pen press held for 500 ms opens the menu while the finger is still down; moving more than 10 px or lifting first cancels it. Right-click, the ContextMenu key, Shift+F10 and the visible opener keep working.
+- Arrow keys, Home and End move between items; Escape closes and returns focus to the trigger; Tab closes the menu. Items are at least the coarse target tall on touch, and the focused item is outlined in forced colors.
 
 ## Customization
 
@@ -30,7 +34,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Limitations
 
-- Browser and assistive-technology verification pending.
+- Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ## Classes
 

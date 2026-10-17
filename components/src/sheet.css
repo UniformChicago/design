@@ -1,0 +1,176 @@
+/* Sheet and drawer: a panel that slides over the page, from the bottom on a phone and from the inline end on
+   a wider screen.
+     <a class="u-button" href="#filters" data-u-sheet-open="filters">Filters</a>
+     <section class="u-sheet" id="filters" aria-labelledby="filters-title">
+       <h2 id="filters-title">Filters</h2> …
+       <button type="button" class="u-button" data-u-sheet-close hidden>Done</button>
+     </section>
+   Without a script the section is ordinary content where it is written, and the opener is a link to it.
+   The interactions script moves it into a dialog and opens it there. On a phone (below 48em) the sheet rides
+   CSS scroll snap: the dialog is a full-screen scroller holding two clear strips above the sheet, so the
+   browser's own scroll physics drag it between peek (its top 45%), expanded (the whole screen) and
+   dismissed. At peek the page above stays usable; expanded, the rest of the page is inert and focus stays
+   in the sheet. A wider screen shows it as a drawer at the inline end over a scrim, always expanded.
+   data-u-state on the sheet is peek, expanded or dragging. A sheet may be glass (class u-glass): frosted at
+   peek, solid once expanded or dragged. data-u-scroll-lock on the sheet locks the page while it is
+   expanded, and the page keeps its scrollbar gutter so locking never shifts the layout. */
+.u-sheet__dialog {
+  position: fixed;
+  inset: 0;
+  z-index: var(--u-z-overlay);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--u-color-on-surface);
+}
+
+.u-sheet__dialog[open] {
+  display: flex;
+}
+
+.u-sheet__dialog > .u-sheet {
+  box-sizing: border-box;
+  padding: var(--u-space-5);
+  outline-offset: var(--u-state-focus-inset);
+}
+
+/* A glass sheet keeps the material's own background and rim. */
+/* A raised surface with a visible edge, so the sheet stands apart from the page in dark mode too. */
+.u-sheet__dialog > .u-sheet:not(.u-glass) {
+  border: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
+  box-shadow: var(--u-elevation-3);
+}
+
+.u-sheet__dialog > .u-sheet > :first-child {
+  margin-block-start: 0;
+}
+
+@media (max-width: 47.99em) {
+  .u-sheet__dialog {
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    /* At peek the page above the sheet stays usable: only the sheet takes presses. */
+    pointer-events: none;
+  }
+
+  /* The snap positions: dismissed (the scroller at its start), peek (the sheet's top 45% shows) and
+     expanded (the sheet fills the screen). */
+  .u-sheet__dialog::before,
+  .u-sheet__dialog::after {
+    content: "";
+    display: block;
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .u-sheet__dialog::before {
+    block-size: 30dvh;
+  }
+
+  .u-sheet__dialog::after {
+    order: 1;
+    block-size: 55dvh;
+  }
+
+  .u-sheet__dialog > .u-sheet {
+    order: 2;
+    flex: none;
+    min-block-size: 100%;
+    padding-block-start: 0;
+    padding-block-end: max(var(--u-space-5), env(safe-area-inset-bottom));
+    border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
+    scroll-snap-align: start;
+    pointer-events: auto;
+  }
+
+  /* The whole scroller rises, not the sheet inside it, so the snap positions never move while it does. */
+  .u-sheet__dialog[open] {
+    animation: u-sheet-rise var(--u-motion-duration-slow) var(--u-motion-easing-enter);
+  }
+
+  /* The grab handle: a visible sign that the sheet can be dragged. */
+  .u-sheet__dialog > .u-sheet::before {
+    content: "";
+    display: block;
+    inline-size: 40px;
+    block-size: 5px;
+    margin: var(--u-space-2) auto var(--u-space-3);
+    border-radius: var(--u-radius-full);
+    background: var(--u-color-on-surface-muted);
+  }
+}
+
+@media (min-width: 48em) {
+  .u-sheet__dialog {
+    justify-content: flex-end;
+    background: color-mix(
+      in srgb,
+      var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%),
+      transparent
+    );
+  }
+
+  .u-sheet__dialog > .u-sheet {
+    inline-size: min(26rem, 100%);
+    block-size: 100%;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-block-end: max(var(--u-space-5), env(safe-area-inset-bottom));
+    animation: u-sheet-slide var(--u-motion-duration-slow) var(--u-motion-easing-enter);
+  }
+
+  .u-sheet__dialog > .u-sheet:dir(rtl) {
+    animation-name: u-sheet-slide-rtl;
+  }
+}
+
+@keyframes u-sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes u-sheet-slide {
+  from {
+    /* lint-allow physical: the drawer enters from the inline end; u-sheet-slide-rtl is its mirror. */
+    transform: translateX(100%);
+  }
+}
+
+@keyframes u-sheet-slide-rtl {
+  from {
+    /* lint-allow physical: the mirror of u-sheet-slide for right-to-left pages. */
+    transform: translateX(-100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-sheet__dialog[open],
+  .u-sheet__dialog > .u-sheet {
+    animation: none;
+  }
+}
+
+html:has(.u-sheet[data-u-scroll-lock]) {
+  scrollbar-gutter: stable;
+}
+
+html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
+  overflow: hidden;
+}
+
+@media (forced-colors: active) {
+  .u-sheet__dialog > .u-sheet {
+    border: 1px solid CanvasText;
+  }
+}

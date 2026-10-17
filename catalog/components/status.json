@@ -1,15 +1,21 @@
 {
   "id": "status",
-  "title": "Status",
-  "purpose": "Communicate state with text, not color alone.",
+  "title": "Tag and status",
+  "purpose": "Label a record with a short tag; a status tag carries its status marker as well as its color.",
   "maturity": "preview",
   "source": "site/examples/tags.html",
-  "states": ["neutral", "attention", "complete"],
-  "requirements": ["Do not infer verification or authorization from a status color."],
-  "customization": ["Text", "Documented status variants"],
+  "states": ["neutral", "success", "warning", "danger", "info", "long-content"],
+  "requirements": [
+    "Do not infer verification or authorization from a status color.",
+    "A plain u-tag is a neutral label with no marker. u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info take their meaning role's color and always draw that role's status marker (circle check, triangle !, octagon x, square i), so status never rests on color alone; the words carry the meaning.",
+    "Any other element colored by a status role needs a .u-status marker, a status icon or a trend shape beside its words; the design lint (rule status-glyph) flags one that has none."
+  ],
+  "customization": ["Text", "Status variants (ok, warn, danger, info)"],
   "dependencies": ["design.css"],
   "limitations": [
-    "A static marker: it does not update itself, and its color or wording is not proof of verification or authorization."
+    "A static marker: it does not update itself, and its color or wording is not proof of verification or authorization.",
+    "A tag wider than its container wraps onto more lines; keep tags to a word or two.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",

@@ -1,18 +1,20 @@
 {
   "id": "feedback",
   "title": "Feedback",
-  "purpose": "Explain an outcome or recovery action.",
+  "purpose": "Explain an outcome or recovery action in a static message whose status never rests on color alone.",
   "maturity": "preview",
   "source": "site/examples/callouts.html",
-  "states": ["informational", "error"],
+  "states": ["informational", "success", "warning", "error", "long-content", "narrow"],
   "requirements": [
     "Describe what happened and what the user can do next.",
-    "Use live announcements for dynamic events only."
+    "Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (square i, circle check, triangle !, octagon x) and a stripe in its role color; the words carry the meaning and the marker is decorative.",
+    "Use live announcements for dynamic events only: a callout added after an action goes in a role=\"status\" (or, for a failure the user caused, role=\"alert\") container; a toast is the transient alternative."
   ],
-  "customization": ["Message", "Recovery action"],
+  "customization": ["Message", "Recovery action (u-actions)", "Variant"],
   "dependencies": ["design.css"],
   "limitations": [
-    "A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region."
+    "A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
   "verification": ["npm run test:contracts", "npm run test:a11y"],
   "introduced": "1.0.0",
