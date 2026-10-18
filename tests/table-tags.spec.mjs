@@ -34,26 +34,28 @@ for (const theme of ["dark", "light"]) {
   });
 }
 
-test("a tag in a squeezed table cell wraps between words and never inside one", async ({ page }) => {
+test("a tag in a squeezed container wraps between words and never inside one", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await page.goto("/workflows/workspace.html");
   const result = await page.evaluate(() => {
     const host = document.createElement("div");
-    host.className = "u-table";
+    // Set the width through CSSOM: an inline style attribute is rejected by the fixture's CSP.
+    host.style.width = "72px";
     host.innerHTML =
-      '<table style="inline-size:40px"><tbody><tr><td><span class="u-tag u-tag--warn">Pending</span></td>' +
-      '<td><span class="u-tag">Two words here</span></td></tr></tbody></table>';
+      '<span class="u-tag u-tag--warn">Pending</span>' + '<span class="u-tag">Two words here</span>';
     document.body.append(host);
     const [one, many] = host.querySelectorAll(".u-tag");
-    const line = parseFloat(getComputedStyle(one).lineHeight);
-    const out = {
-      oneLines: Math.round((one.getBoundingClientRect().height - 10) / line),
-      manyLines: Math.round((many.getBoundingClientRect().height - 10) / line),
+    const textLines = (el) => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return new Set(Array.from(range.getClientRects(), (rect) => Math.round(rect.top))).size;
     };
+    const out = { oneLines: textLines(one), manyLines: textLines(many) };
     host.remove();
     return out;
   });
   expect(result.oneLines).toBe(1);
+  expect(result.manyLines).toBeGreaterThan(1);
   // "Two words here" wraps at most between its three words.
   expect(result.manyLines).toBeLessThanOrEqual(3);
 });
@@ -124,4 +126,34 @@ test("the playground searchable collection stacks on a phone", async ({ page }) 
     .first()
     .evaluate((el) => getComputedStyle(el).borderTopColor);
   expect(border).toBe("rgba(0, 0, 0, 0)");
+});
+
+// A system-color border replaces the fill while all four semantic glyphs stay visible.
+test("forced colors preserve tag borders and contrasting status glyphs", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/workflows/workspace.html");
+  const tags = await page.evaluate(() => {
+    const host = document.createElement("div");
+    host.innerHTML = ["ok", "warn", "danger", "info"]
+      .map((status) => `<span class="u-tag u-tag--${status}">${status}</span>`)
+      .join("");
+    document.body.append(host);
+    const result = Array.from(host.children, (el) => {
+      const tag = getComputedStyle(el);
+      const marker = getComputedStyle(el, "::before");
+      return {
+        border: tag.borderTopColor,
+        content: marker.content,
+        fill: marker.backgroundColor,
+        ink: marker.color,
+      };
+    });
+    host.remove();
+    return result;
+  });
+  for (const tag of tags) {
+    expect(tag.border).not.toBe("rgba(0, 0, 0, 0)");
+    expect(tag.content).not.toBe("none");
+    expect(tag.fill).not.toBe(tag.ink);
+  }
 });
