@@ -3143,6 +3143,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - Do not infer verification or authorization from a status color.
 - A plain u-tag is a neutral label with no marker. u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info take their meaning role's color and always draw that role's status marker (circle check, triangle !, octagon x, square i), so status never rests on color alone; the words carry the meaning.
+- No tag has an outline. A plain u-tag sits on a soft neutral fill (--u-color-neutral-container); a status tag sits on a soft wash of its role (--u-color-success-container, warning-, danger-, info-), in a table cell, a list row, a card or alone. The system solves each status color's text and glyph against its wash to WCAG AA in every brand, mode and contrast. In forced colors the fill is gone, so the tag draws a border in the text color.
+- A tag never breaks inside a word: a long label wraps only between words, and a one-word tag keeps its width in a narrow table cell.
 - Any other element colored by a status role needs a .u-status marker, a status icon or a trend shape beside its words; the design lint (rule status-glyph) flags one that has none.
 
 ### Customization
@@ -3547,6 +3549,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - Call UniformInteractions.toast(message, { undo, action: { label, run }, near, timeout }). It writes into the page's one toast region (div.u-toaster role="status" aria-live="polite"; the script adds one if missing), so it is announced politely and never takes focus.
 - undo adds an Undo button (a real button) that calls it and closes the toast. A toast with a button stays until it is dismissed (timeout 0), so a keyboard user can always reach Undo; a plain one leaves after 6 s (timeout sets it). The time stops while the pointer is over the region or focus is in it.
 - At most three show; a fourth sends the oldest away. On a phone toasts sit at the bottom, by the thumb; from 40em the stack appears next to the element passed as near, below it or above it where it would not fit, always inside the viewport. While a modal dialog is open the region moves into it, so Undo is reachable.
+- A toast floats above the page: a raised surface lifted one step, a visible edge, the elevation-3 shadow and a short rise-and-fade on enter (transform and opacity only; none under reduced motion), so it never reads as part of the layout beneath it.
 - Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close).
 
 ### Customization
@@ -5437,6 +5440,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-button`
 - `u-button--quiet`
 - `u-table`
+- `u-table--stack`
 - `u-sort`
 - `u-tag--ok`
 - `u-icon-button`
@@ -5500,32 +5504,40 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
       </button>
     </div>
     <p class="u-hint" id="document-count" data-u-count role="status">3 documents</p>
-    <div class="u-table" data-u-results tabindex="0" role="region" aria-label="Sample documents">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" aria-sort="none">
+    <div
+      class="u-table u-table--stack"
+      data-u-results
+      tabindex="0"
+      role="region"
+      aria-label="Sample documents"
+    >
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col" aria-sort="none">
               <button type="button" class="u-sort" data-u-sort>
                 Document <span aria-hidden="true">↕</span>
               </button>
             </th>
-            <th scope="col">Category</th>
-            <th scope="col">Status</th>
-            <th scope="col">Details</th>
+            <th role="columnheader" scope="col">Category</th>
+            <th role="columnheader" scope="col">Status</th>
+            <th role="columnheader" scope="col">Details</th>
           </tr>
         </thead>
-        <tbody>
-          <tr data-u-row data-u-state="ready">
-            <th scope="row">
+        <tbody role="rowgroup">
+          <tr role="row" data-u-row data-u-state="ready">
+            <th role="rowheader" scope="row">
               <span data-document-title>Education certificate</span>
               <p class="u-hint">Sample PDF record • No file attached</p>
             </th>
-            <td>
-              Education
-              <p class="u-hint">Pre-license requirement</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Education
+                <p class="u-hint">Pre-license requirement</p>
+              </div>
             </td>
-            <td><span class="u-tag u-tag--ok">Ready</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag u-tag--ok">Ready</span></td>
+            <td role="cell">
               <button
                 type="button"
                 class="u-button u-button--quiet u-icon-button u-table__detail"
@@ -5541,17 +5553,19 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
               </button>
             </td>
           </tr>
-          <tr data-u-row data-u-state="review">
-            <th scope="row">
+          <tr role="row" data-u-row data-u-state="review">
+            <th role="rowheader" scope="row">
               <span data-document-title>Application checklist</span>
               <p class="u-hint">Sample internal form</p>
             </th>
-            <td>
-              Application
-              <p class="u-hint">State documentation</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Application
+                <p class="u-hint">State documentation</p>
+              </div>
             </td>
-            <td><span class="u-tag u-tag--warn">Needs review</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag u-tag--warn">Needs review</span></td>
+            <td role="cell">
               <button
                 type="button"
                 class="u-button u-button--quiet u-icon-button u-table__detail"
@@ -5566,17 +5580,19 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
               </button>
             </td>
           </tr>
-          <tr data-u-row data-u-state="requested">
-            <th scope="row">
+          <tr role="row" data-u-row data-u-state="requested">
+            <th role="rowheader" scope="row">
               <span data-document-title>Firm confirmation</span>
               <p class="u-hint">Sample request • Awaiting signature</p>
             </th>
-            <td>
-              Sponsorship
-              <p class="u-hint">Brokerage verification</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Sponsorship
+                <p class="u-hint">Brokerage verification</p>
+              </div>
             </td>
-            <td><span class="u-tag">Requested</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag">Requested</span></td>
+            <td role="cell">
               <button
                 type="button"
                 class="u-button u-button--quiet u-icon-button u-table__detail"

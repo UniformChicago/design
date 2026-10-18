@@ -73,22 +73,22 @@
           <!-- Document List -->
           <section class="u-panel">
             <h2 class="u-section-heading">Documents</h2>
-            <div class="u-table" tabindex="0" role="region" aria-label="Uploaded documents">
-              <table>
-                <thead>
-                  <tr>
-                    <th scope="col">File name</th>
-                    <th scope="col">Status</th>
+            <div class="u-table u-table--stack" tabindex="0" role="region" aria-label="Uploaded documents">
+              <table role="table">
+                <thead role="rowgroup">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">File name</th>
+                    <th role="columnheader" scope="col">Status</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr>
-                    <th scope="row">Property_Deed.pdf</th>
-                    <td><span class="u-tag u-tag--ok">Uploaded</span></td>
+                <tbody role="rowgroup">
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Property_Deed.pdf</th>
+                    <td role="cell" data-u-label="Status"><span class="u-tag u-tag--ok">Uploaded</span></td>
                   </tr>
-                  <tr>
-                    <th scope="row">Floorplan.png</th>
-                    <td>
+                  <tr role="row">
+                    <th role="rowheader" scope="row">Floorplan.png</th>
+                    <td role="cell" data-u-label="Status">
                       <div class="u-callout u-callout--danger">
                         <strong>Upload Error</strong>
                         <p>The file size exceeds the maximum limit or the upload was interrupted.</p>

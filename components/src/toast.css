@@ -37,11 +37,14 @@
   min-block-size: var(--u-target-coarse);
   padding-block: var(--u-space-2);
   padding-inline: var(--u-space-4) var(--u-space-2);
-  border: 1px solid var(--u-color-border);
+  /* It floats: a visible edge, a raised surface (lifted a step by the hover layer, so it also reads apart
+     from a raised panel in dark mode, where a shadow barely shows) and the largest elevation. */
+  border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface-raised);
+  background: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer))
+    var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-3);
+  box-shadow: var(--u-elevation-3), var(--u-elevation-1);
   pointer-events: auto;
   animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
 }

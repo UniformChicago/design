@@ -100,6 +100,26 @@
     "chart-other": {
       "$type": "color",
       "$value": "{mode.standard.color.chart-other}"
+    },
+    "success-container": {
+      "$type": "color",
+      "$value": "{mode.standard.color.success-container}"
+    },
+    "warning-container": {
+      "$type": "color",
+      "$value": "{mode.standard.color.warning-container}"
+    },
+    "danger-container": {
+      "$type": "color",
+      "$value": "{mode.standard.color.danger-container}"
+    },
+    "info-container": {
+      "$type": "color",
+      "$value": "{mode.standard.color.info-container}"
+    },
+    "neutral-container": {
+      "$type": "color",
+      "$value": "{mode.standard.color.neutral-container}"
     }
   },
   "state": {

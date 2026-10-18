@@ -1,4 +1,4 @@
-/* Tag / badge. A plain tag is a neutral label. A status tag (ok, warn, danger, info) is colored by its
+/* Tag / badge. A plain tag is a neutral label on a soft neutral fill; no tag has an outline. A status tag (ok, warn, danger, info) is colored by its
    meaning role and always carries that role's status marker, the same shape and glyph as .u-status
    (tokens/registry.json, "status"): success circle ✓, warning triangle !, danger octagon ×, info square i.
    The marker is drawn by the tag itself, so status never rests on color alone and no extra markup is needed;
@@ -8,13 +8,18 @@
   display: inline-block;
   max-inline-size: 100%;
   padding: var(--u-space-1) var(--u-space-2);
-  border: 1px solid var(--u-color-border);
+  /* No outline: the soft fill is the container. The border is kept transparent so forced colors, which
+     drop fills, can draw it. */
+  border: 1px solid transparent;
   border-radius: var(--u-radius-sm);
+  background: var(--u-color-neutral-container);
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   color: var(--u-color-on-surface-muted);
-  /* A tag stays on one line where it fits; one wider than its container wraps rather than clip its words
-     or widen the page. */
-  overflow-wrap: anywhere;
+  /* A tag stays on one line where it fits; one wider than its container wraps between words, never inside a
+     word. */
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
   vertical-align: middle;
 }
 
@@ -39,6 +44,7 @@
 }
 
 .u-tag--ok {
+  background: var(--u-color-success-container);
   color: var(--u-color-success);
 }
 
@@ -49,6 +55,7 @@
 }
 
 .u-tag--warn {
+  background: var(--u-color-warning-container);
   color: var(--u-color-warning);
 }
 
@@ -61,6 +68,7 @@
 }
 
 .u-tag--danger {
+  background: var(--u-color-danger-container);
   color: var(--u-color-danger);
 }
 
@@ -72,6 +80,7 @@
 }
 
 .u-tag--info {
+  background: var(--u-color-info-container);
   color: var(--u-color-info);
 }
 
@@ -94,8 +103,12 @@
   }
 }
 
-/* Forced colors: the hue gives way to system colors; the marker keeps its shape and glyph. */
+/* Forced colors: fills vanish, so the tag draws a border in the text color; the marker keeps its shape and glyph. */
 @media (forced-colors: active) {
+  .u-tag {
+    border-color: CanvasText;
+  }
+
   .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {
     background: CanvasText;
     color: Canvas;
