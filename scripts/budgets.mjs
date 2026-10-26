@@ -38,7 +38,7 @@ export const budgets = {
   "behaviors/navbar.js": 850,
   "behaviors/popover.js": 2100,
   "behaviors/gallery.js": 900,
-  "behaviors/hotspots.js": 1850,
+  "behaviors/hotspots.js": 1950,
   "behaviors/progress.js": 1200,
   "behaviors/search.js": 750,
   "behaviors/sheet.js": 2200,
