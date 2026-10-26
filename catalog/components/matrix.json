@@ -23,7 +23,7 @@
     "Dots on a shared axis and a diverging scale are not provided; bars start at zero.",
     "The best mark follows the direction you give; the kit does not decide what is better."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/matrix.spec.mjs"],
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["matrix.css"],

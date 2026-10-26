@@ -16,7 +16,11 @@
     "Shows the facts it is given; it does not look up, geocode or verify a listing.",
     "The sample photo URL assumes dist/ is served at /design/; point it at your own image mount."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/type-details.spec.mjs",
+    "npx playwright test tests/mobile-photo-overlay.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "site",
   "css": ["property.css"],

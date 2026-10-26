@@ -19,7 +19,7 @@
     "A tag wider than its container wraps onto more lines; keep tags to a word or two.",
     "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/table-tags.spec.mjs"],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["tag.css"],

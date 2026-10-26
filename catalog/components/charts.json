@@ -34,7 +34,11 @@
     "Plots are drawn left to right in every writing direction, as time axes usually are; the surrounding text, the data table and the comparison matrix follow the page direction."
   ],
   "maturity": "preview",
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/charts.spec.mjs",
+    "npx playwright test tests/components/charts.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["bar-chart.css", "sparkline.css", "legend.css"],

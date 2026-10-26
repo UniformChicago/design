@@ -307,3 +307,52 @@ test("dispose also calls unregisterTool on hosts that have it", async () => {
     designTools.map((t) => t.name),
   );
 });
+
+test("every event a custom element dispatches is in its manifest entry, and its members are typed", () => {
+  const manifest = JSON.parse(read("custom-elements.json"));
+  const decl = manifest.modules.flatMap((m) => m.declarations).find((d) => d.tagName === "u-map-list");
+  const listed = decl.events.map((e) => e.name);
+  // The element and the area tools it loads dispatch these on its root.
+  const dispatched = new Set();
+  for (const file of ["map-list.js", "map-draw.js"])
+    for (const m of read(file).matchAll(/new CustomEvent\(\s*["'](uniform:[\w-]+)["']/g))
+      dispatched.add(m[1]);
+  assert.ok(dispatched.size >= 7, [...dispatched].join());
+  for (const name of dispatched) assert.ok(listed.includes(name), `${name} is dispatched but not listed`);
+  for (const name of listed) assert.ok(dispatched.has(name), `${name} is listed but never dispatched`);
+  // Members: described, with types.
+  const members = Object.fromEntries(decl.members.map((m) => [m.name, m]));
+  const classBody = read("map-list.js").slice(read("map-list.js").indexOf("class MapListElement"));
+  for (const name of ["options", "connection", "setData", "setOverlays", "load", "select"]) {
+    assert.ok(members[name], `${name} is not in the manifest`);
+    assert.match(classBody, new RegExp(`\\b${name}\\(`), `${name} is not on the class`);
+  }
+  for (const m of decl.members) {
+    assert.ok(m.description, m.name);
+    if (m.kind === "field") assert.ok(m.type?.text, m.name);
+    else {
+      assert.ok(m.return?.type?.text, m.name);
+      for (const p of m.parameters) assert.ok(p.name && p.type?.text, `${m.name}(${p.name})`);
+    }
+  }
+  assert.equal(members.connection.readonly, true);
+  assert.deepEqual(
+    members.setData.parameters.map((p) => p.name),
+    ["items"],
+  );
+  assert.equal(members.setOverlays.parameters[0].name, "layers");
+  const element = { tag: "u-fake", className: "Fake", module: "map-list.js", description: "x" };
+  const fake = (members) => ({
+    catalog: {
+      foundations: [],
+      components: [],
+      patterns: [{ id: "x", customElements: [{ ...element, members }] }],
+    },
+    files: new Map([["map-list.js", Buffer.from("")]]),
+  });
+  assert.throws(() => customElementsManifest(fake([{ name: "x" }])), /needs kind/);
+  const out = customElementsManifest(fake([{ kind: "field", name: "x", type: "string", description: "d" }]));
+  assert.deepEqual(out.modules[0].declarations.at(-1).members, [
+    { kind: "field", name: "x", type: { text: "string" }, description: "d" },
+  ]);
+});

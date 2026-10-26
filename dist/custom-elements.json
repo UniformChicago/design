@@ -192,7 +192,7 @@
         {
           "kind": "variable",
           "name": "UniformInteractions",
-          "description": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener })."
+          "description": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress(), openViewer(dialog, photos, { index, opener }), validateStep(form, event) and resetStep(form). validateStep checks the shown step of a data-u-stepper form on its submit event and returns \"invalid\" (errors shown, submit prevented), \"next\" (valid, more steps follow, submit prevented) or \"sent\" (valid last step, uniform:submit dispatched), or undefined when the form is not a mounted stepper. resetStep clears the errors, summary and title prefix of the step being left and returns nothing. See docs/validation.md."
         }
       ],
       "exports": [
@@ -320,6 +320,27 @@
               "type": {
                 "text": "CustomEvent<{ cleared: boolean, shape: \"polygon\" | \"radius\" | \"view\" | null, geometry: object | null, center?: [number, number], radius?: number, ids: string[], count: number }>"
               }
+            },
+            {
+              "name": "uniform:map-preview",
+              "description": "A result was previewed by hover or focus. detail: { id }; id is null when the preview ends.",
+              "type": {
+                "text": "CustomEvent<{ id: string | null }>"
+              }
+            },
+            {
+              "name": "uniform:map-retry",
+              "description": "The person asked to reload the map after a failure or before it loaded.",
+              "type": {
+                "text": "CustomEvent<null>"
+              }
+            },
+            {
+              "name": "uniform:map-overlay",
+              "description": "A layer was shown or hidden in the legend. detail: { id, visible }.",
+              "type": {
+                "text": "CustomEvent<{ id: string, visible: boolean }>"
+              }
             }
           ],
           "slots": [
@@ -330,7 +351,93 @@
           ],
           "cssProperties": [],
           "cssParts": [],
-          "members": []
+          "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "description": "Options for the next load: fields (setData paths or functions), attributeFields, renderer, provider, providers, clustering, overlays, draw, strings and locale. Assigning replaces the object; set it before the element loads its renderer.",
+              "type": {
+                "text": "UniformMapListOptions"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "connection",
+              "description": "The live map connection once the renderer has loaded (reload(), setRecords(), setOverlays(layers), destroy()), otherwise null.",
+              "type": {
+                "text": "UniformMapConnection | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setData",
+              "description": "Replaces the results with items of any shape, mapped through options.fields. Throws a TypeError before the page changes if ids repeat or are missing. Before the element is wired the items are held and applied when it is.",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "object[]"
+                  },
+                  "description": "The records, in any shape."
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setOverlays",
+              "description": "Replaces the GeoJSON layers drawn over the map and listed in the legend. Layer ids must be unique.",
+              "parameters": [
+                {
+                  "name": "layers",
+                  "type": {
+                    "text": "{ id: string, label: string, data: object, visible?: boolean, series?: number | \"other\" }[]"
+                  },
+                  "description": "GeoJSON layers; each takes a chart color."
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "load",
+              "description": "Loads the map renderer now, without waiting for the element to near the viewport.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "Promise<UniformMapConnection | null>"
+                },
+                "description": "The connection, or null before the element is wired."
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "description": "Selects a record by id, or clears the selection.",
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ]
         }
       ],
       "exports": [

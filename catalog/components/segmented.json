@@ -21,11 +21,7 @@
     "Segments wrap onto a second line when their labels do not fit; keep labels short.",
     "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
-  "verification": [
-    "npm run test:contracts",
-    "npm run test:a11y",
-    "npx playwright test tests/components/actions.spec.mjs"
-  ],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/actions.spec.mjs"],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["segmented.css"],

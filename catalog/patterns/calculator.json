@@ -27,7 +27,12 @@
     "Fixture values for tax, insurance and mortgage insurance are examples, not quotes.",
     "Mortgage insurance applies below a 20% down payment; real programs differ."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/calculator.spec.mjs",
+    "npx playwright test tests/docs-polish.spec.mjs",
+    "npx playwright test tests/locales.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["calculator.css"],

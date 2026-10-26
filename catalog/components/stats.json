@@ -33,7 +33,7 @@
     "The kit computes no change or trend; the number and its period are yours to state.",
     "Columns come from the width the grid has (auto-fit); the order is the document order."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/stats.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["stats.css"],

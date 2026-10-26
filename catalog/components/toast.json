@@ -18,7 +18,12 @@
     "Needs the script; a message the server renders is a callout.",
     "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/components/toast.spec.mjs",
+    "npx playwright test tests/icon-buttons.spec.mjs",
+    "npx playwright test tests/components/review.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["toast.css"],

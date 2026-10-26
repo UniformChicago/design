@@ -11,6 +11,8 @@ const GROUPS = {
   "old-name": "Pre-1.0 names",
   removed: "Removed classes",
   review: "Old names to check by hand",
+  "removed-api": "Removed events and strings",
+  "moved-api": "Moved globals",
   "unknown-class": "Unknown u-* classes",
   "missing-include": "Missing stylesheets and scripts",
   "missing-setup": "Missing setup calls",
@@ -162,13 +164,15 @@ export function scan(paths, { cwd, ignore = [] }) {
     for (const n of result.notes)
       add(
         n.type,
-        n.type === "removed" ? "error" : "warning",
+        n.type === "removed" || n.type === "removed-api" ? "error" : "warning",
         file.rel,
         n.line,
         n.message,
         n.type === "removed"
           ? "rebuild the part without it (CHANGELOG, Upgrading from 0.3.x)"
-          : "check it by hand",
+          : n.type === "removed-api"
+            ? "use the replacement named above (CHANGELOG, Upgrading from 0.3.x, step 9)"
+            : "check it by hand",
       );
     for (const t of result.classTokens) tokens.push({ ...t, file: file.rel });
   }
@@ -433,7 +437,7 @@ export function scan(paths, { cwd, ignore = [] }) {
   const wasPre =
     pins.length > 0 ||
     kitCopies.some((k) => k.name !== pkg().name) ||
-    findings.some((f) => ["old-name", "removed", "review"].includes(f.kind)) ||
+    findings.some((f) => ["old-name", "removed", "review", "removed-api", "moved-api"].includes(f.kind)) ||
     texts.some((t) => [...maps.packages.keys()].some((name) => t.text.includes(name)));
   const look = lookFinding(texts, wasPre);
   if (look) add("look", "warning", look.file, look.line, look.message, look.fix);

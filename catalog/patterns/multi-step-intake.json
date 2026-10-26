@@ -22,7 +22,7 @@
     "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied.",
     "Back, Save draft and the review step are unavailable, and not shown, without JavaScript."
   ],
-  "verification": ["npm run test:a11y", "npx playwright test tests/no-js/multi-step-intake.spec.mjs"],
+  "verification": ["npx playwright test tests/no-js/multi-step-intake.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["step-list.css", "form.css"],

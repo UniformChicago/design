@@ -69,6 +69,9 @@ export function prepare(renames, { blocks = [] } = {}) {
     customProperties,
     looseProperties,
     packages: new Map(Object.entries(renames.package || {})),
+    events: new Map(Object.entries(renames.removedEvents || {})),
+    globals: new Map(Object.entries(renames.movedGlobals || {})),
+    strings: new Map(Object.entries(renames.removedStrings || {})),
     files: new Map(Object.entries(renames.files || {})),
   };
   // A one-word attribute (data-state, data-view, data-theme …) is common outside the kit; it is renamed
@@ -194,8 +197,40 @@ export function rewrite(text, path, maps, context = {}) {
   // A class name inside a class context.
   const classAt = (start, token, region) => {
     classTokens.push({ line: lineOf(start), token });
-    if (maps.classes.has(token)) edit(start, start + token.length, maps.classes.get(token), "class");
-    else if (maps.removed.has(token))
+    if (maps.classes.has(token)) {
+      // A rename may name several classes ("u-icon-button u-icon-button--overlay u-viewer__close").
+      // Class lists take them space-separated, a selector compounds them (.a.b.c), and a call that
+      // takes one token at a time (classList.add, class:name) is left for the adopter.
+      const parts = maps.classes.get(token).split(/\s+/);
+      if (parts.length === 1) edit(start, start + token.length, parts[0], "class");
+      else if (!region) edit(start, start + token.length, parts.join("."), "class");
+      else if (region.single)
+        note(
+          start,
+          "review",
+          token,
+          `${token} is now ${parts.join(" ")}; this call takes one class at a time`,
+        );
+      else {
+        // Tokens the value already has (or an earlier rename here added) are not repeated.
+        region.emitted ??= new Set(
+          [...text.slice(region.start, region.end).matchAll(CLASS_TOKEN)]
+            .map((m) => m[0])
+            .filter((t) => !maps.classes.has(t)),
+        );
+        const fresh = parts.filter((p) => !region.emitted.has(p));
+        for (const p of parts) region.emitted.add(p);
+        if (fresh.length) edit(start, start + token.length, fresh.join(" "), "class");
+        else {
+          // Drop the token with one neighboring space.
+          let from = start;
+          let to = start + token.length;
+          if (/\s/.test(text[to] ?? "")) to++;
+          else if (from > region.start && /\s/.test(text[from - 1])) from--;
+          edit(from, to, "", "class", token);
+        }
+      }
+    } else if (maps.removed.has(token))
       note(
         start,
         "removed",
@@ -223,8 +258,8 @@ export function rewrite(text, path, maps, context = {}) {
         );
     }
   };
-  const classRegion = (start, end) => {
-    const region = { start, end };
+  const classRegion = (start, end, single = false) => {
+    const region = { start, end, single };
     for (const m of text.slice(start, end).matchAll(CLASS_TOKEN)) classAt(start + m.index, m[0], region);
   };
   const attributeName = (start, name, inKitContext, form) => {
@@ -364,7 +399,7 @@ export function rewrite(text, path, maps, context = {}) {
     }
     // Svelte: class:u-name={…}
     for (const m of text.matchAll(/(?<![\w$-])class:(u-[A-Za-z0-9_-]*[A-Za-z0-9_])(?=[\s=/>])/g))
-      classAt(m.index + 6, m[1], null);
+      classAt(m.index + 6, m[1], { start: m.index + 6, end: m.index + 6 + m[1].length, single: true });
     // classList calls, getElementsByClassName and setAttribute("class", …).
     for (const m of text.matchAll(
       /\bclassList\s*\.\s*(?:add|remove|toggle|contains|replace)\s*(?=\()|\bgetElementsByClassName\s*(?=\()|\bsetAttribute\s*(?=\(\s*["']class["'])/g,
@@ -373,7 +408,8 @@ export function rewrite(text, path, maps, context = {}) {
       const end = skipParens(text, open);
       if (end > 0)
         for (const lit of literals(text, open, end))
-          if (text.slice(lit.start, lit.end) !== "class") classRegion(lit.start, lit.end);
+          if (text.slice(lit.start, lit.end) !== "class")
+            classRegion(lit.start, lit.end, m[0].startsWith("classList"));
     }
     // Selector strings.
     for (const m of text.matchAll(
@@ -509,6 +545,33 @@ export function rewrite(text, path, maps, context = {}) {
             name,
             `${name} is now ${to} on the slider; rename it if it is the kit's property`,
           );
+
+  // Events, globals and strings cannot be rewritten safely (a listener's detail or a call's shape may
+  // differ), so each use is reported with its replacement.
+  if (kind !== "style") {
+    const reportUses = (names, pattern, type, message) => {
+      for (const [name, to] of names)
+        for (const m of text.matchAll(pattern(escape(name)))) note(m.index, type, name, message(name, to));
+    };
+    reportUses(
+      maps.events,
+      (name) => new RegExp(`(?<![\\w:.-])${name}(?![\\w-])`, "g"),
+      "removed-api",
+      (name, to) => `the ${name} event was removed in 1.0; listen for ${to} instead (see the upgrade notes)`,
+    );
+    reportUses(
+      maps.globals,
+      (name) => new RegExp(`(?<![\\w$.])${name.replace(/\\\./g, "\\s*\\??\\.\\s*")}(?![\\w$])`, "g"),
+      "moved-api",
+      (name, to) => `${name} moved to ${to}; load map-list.js first and call the new name`,
+    );
+    reportUses(
+      maps.strings,
+      (name) => new RegExp(`(?<![\\w.-])${name}(?![\\w-])`, "g"),
+      "removed-api",
+      (name, why) => `the string ${name} was removed in 1.0 (${why}); drop it from your strings`,
+    );
+  }
 
   notes.sort((a, b) => a.line - b.line);
   return {

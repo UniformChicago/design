@@ -20,11 +20,7 @@
     "Without the script the browser's own clear control shows where the browser has one.",
     "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
-  "verification": [
-    "npm run test:contracts",
-    "npm run test:a11y",
-    "npx playwright test tests/components/search.spec.mjs"
-  ],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/search.spec.mjs"],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["search.css"],
