@@ -80,7 +80,9 @@ test("the four empty values read as different words", async ({ page }) => {
     await text("withheld"),
   ];
   expect(new Set(words).size).toBe(4);
-  expect(words[0]).toContain("Unknown");
+  // Unknown is plain visible words, muted, as UniformFormat writes it; not a dash with a hidden word.
+  expect(words[0].trim()).toBe("Unknown");
+  await expect(page.locator('.u-stat dd[data-u-state="unknown"] .u-sr')).toHaveCount(0);
   expect(words[1]).toContain("none");
   expect(words[2]).toContain("Not applicable");
   expect(words[3]).toContain("Withheld");

@@ -20,7 +20,7 @@
   "api": {
     "$comment": "Every event, global and data-u-* attribute the kit's scripts and stylesheets use, except the theme attributes above. npm run lint:api fails when a source uses a name that is not listed here and when a listed name is not used (entries marked dynamic are assembled at run time).",
     "events": {
-      "uniform:review": "A review bar button was used. Cancelable. detail: { decision: approve|edit|reject|undo, key } where key is an idempotency key for the attempt.",
+      "uniform:review": "A review bar button was used. Cancelable. detail: { decision: approve|edit|reject|undo, key, waitUntil(promise) } where key is an idempotency key for the attempt and waitUntil() holds the decision as applying until the promise settles (a rejection returns the bar to pending with the same key).",
       "uniform:context-open": "A context menu opened. detail: { menu, trigger }.",
       "uniform:context-action": "A context menu item was chosen. detail: { action, trigger }.",
       "uniform:dialog-close": "A dialog closed. detail: { value } is the dialog's return value.",
@@ -65,11 +65,14 @@
       "data-u-review": {
         "description": "On a button in a u-review bar: the decision it makes, approve, edit or reject."
       },
+      "data-u-needs-review": {
+        "description": "On a u-diff__field, u-review__item, u-card or table row: the item needs a person's review. Draws an inline-start edge; a u-review-mark inside names it."
+      },
       "data-u-undo": {
-        "description": "On a u-review bar: how many milliseconds Undo stays available after Approve (default 10000)."
+        "description": "On a u-review bar: how many milliseconds Undo stays available after Approve or Reject (default 10000)."
       },
       "data-u-applied": {
-        "description": "On a u-review bar: the sentence shown after Approve applies the change."
+        "description": "On a u-review bar: the sentence shown with Undo after Approve applies the change (default \"Approved.\"); when the Undo window closes the status line reads the default."
       },
       "data-u-source": {
         "description": "On a u-provenance label: who produced the value, such as agent or you."

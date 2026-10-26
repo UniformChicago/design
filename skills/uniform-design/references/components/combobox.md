@@ -32,6 +32,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - design.css
 - behaviors/core.js
+- behaviors/popover.js
 - behaviors/combobox.js
 - UniformInteractions.mount(document)
 

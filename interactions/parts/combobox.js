@@ -12,6 +12,7 @@ strings({
   "combobox.offline": "You are offline. Suggestions return when you reconnect.",
   "combobox.count": { one: "{count} suggestion", other: "{count} suggestions" },
 });
+// requires: popover
 let comboboxes = 0;
 register("combobox", "[data-u-combobox]", (box, { options, listen, cleanups }) => {
   const input = box.querySelector("input:not([type='hidden'])");
@@ -91,24 +92,11 @@ register("combobox", "[data-u-combobox]", (box, { options, listen, cleanups }) =
     option.scrollIntoView?.({ block: "nearest" });
   };
   // The popup fits the visible viewport (the part above a phone keyboard): below the field, capped to the
-  // room there, or above it when there is more room above. Set through CSSOM, which a strict CSP allows.
+  // room there, or above it when there is more room above. UniformInteractions.place does the measuring.
   const place = () => {
-    const css = popup.style;
-    css.maxBlockSize = css.insetBlockEnd = css.marginBlockStart = "";
-    const view = root.visualViewport;
-    const top = view ? view.offsetTop : 0;
-    const bottom = top + (view ? view.height : root.innerHeight);
-    const at = field.getBoundingClientRect();
-    const below = bottom - at.bottom - 8;
-    const above = at.top - top - 8;
-    if (popup.scrollHeight > below && above > below) {
-      css.insetBlockEnd = `${box.getBoundingClientRect().bottom - at.top + 4}px`;
-      css.marginBlockStart = "0";
-      css.maxBlockSize = `${above}px`;
-    } else {
-      css.maxBlockSize = `${Math.max(below, 120)}px`;
-      if (below < 120) popup.scrollIntoView?.({ block: "nearest" });
-    }
+    api.place(popup, field, false, { within: box, fit: true, across: false, gap: 4 });
+    if (popup.getBoundingClientRect().bottom > (root.visualViewport?.height ?? root.innerHeight))
+      popup.scrollIntoView?.({ block: "nearest" });
   };
   const show = (on) => {
     open = on && doc.activeElement === input;

@@ -13,29 +13,55 @@
       delete floating.dataset.uState;
       for (const name of ["top", "left", "position-anchor"]) floating.style.removeProperty(name);
     };
-    function place(floating, anchor, tooltip) {
-      if (anchored) {
+    function place(floating, anchor, tooltip, options = {}) {
+      const { within, contain, gap = 4, edge = 8, center = tooltip, across = true, fit } = options;
+      if (anchored && !within) {
         const name = anchor.style.getPropertyValue("anchor-name") || `--u-anchor-${++anchors}`;
         anchor.style.setProperty("anchor-name", name);
         floating.style.setProperty("position-anchor", name);
         return;
       }
-      floating.dataset.uState = "placed";
-      floating.style.left = "0px";
+      if (!within) {
+        floating.dataset.uState = "placed";
+        floating.style.left = "0px";
+      }
+      if (fit) floating.style.maxBlockSize = "";
       const a = anchor.getBoundingClientRect();
       const f = floating.getBoundingClientRect();
-      const width = anchor.ownerDocument.documentElement.clientWidth;
-      const height = root.innerHeight;
-      const below = a.bottom + 4;
-      const above = a.top - 4 - f.height;
-      const fitsBelow = below + f.height <= height - 8;
-      const fitsAbove = above >= 8;
-      const top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
+      const origin = within?.getBoundingClientRect();
+      const view = fit && root.visualViewport;
+      const page = anchor.ownerDocument.documentElement;
+      const [dx, dy] = origin ? [origin.left + within.clientLeft, origin.top + within.clientTop] : [0, 0];
+      const [x0, y0, x1, y1] =
+        contain && origin
+          ? [dx, dy, dx + within.clientWidth, dy + within.clientHeight]
+          : [
+              0,
+              view ? view.offsetTop : 0,
+              page.clientWidth,
+              view ? view.offsetTop + view.height : root.innerHeight,
+            ];
+      const clamp = (value, size, low, high) => Math.max(low + edge, Math.min(value, high - edge - size));
+      let height = f.height;
+      let top;
+      if (fit) {
+        const room = [y1 - a.bottom - gap - edge, a.top - y0 - gap - edge];
+        const up = f.height > room[0] && room[1] > room[0];
+        const cap = up ? room[1] : Math.max(room[0], 120);
+        floating.style.maxBlockSize = `${cap}px`;
+        height = Math.min(f.height, cap);
+        top = up ? a.top - gap - height : a.bottom + gap;
+      } else {
+        const below = a.bottom + gap;
+        const above = a.top - gap - height;
+        const fitsBelow = below + height <= y1 - edge;
+        const fitsAbove = above >= y0 + edge;
+        top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
+      }
       const rtl = root.getComputedStyle(anchor).direction === "rtl";
-      const left = tooltip ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
-      const clamp = (value, size, limit) => Math.max(8, Math.min(value, limit - 8 - size));
-      floating.style.top = `${clamp(top, f.height, height)}px`;
-      floating.style.left = `${clamp(left, f.width, width)}px`;
+      const left = center ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
+      floating.style.top = `${clamp(top, height, y0, y1) - dy}px`;
+      if (across) floating.style.left = `${clamp(left, f.width, x0, x1) - dx}px`;
     }
     api.place = place;
     register(

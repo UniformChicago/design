@@ -82,8 +82,8 @@ test.describe("the four empty values", () => {
     expect(shown.known).toMatchObject({ text: "$425,000", state: null });
     expect(shown.unknown).toMatchObject({ state: "unknown" });
     expect(shown.unknown.text).toContain("Unknown");
-    // (The dash itself is not asserted: the harness page can decode kit scripts as Latin-1.)
-    expect(shown.unknown.visible.length).toBeGreaterThan("Unknown".length);
+    // Unknown is written in words anyone can see, not a dash only a screen reader explains.
+    expect(shown.unknown.visible).toBe("Unknown");
     expect(shown.na).toMatchObject({ state: "not-applicable", text: "Not applicable" });
     expect(shown.withheld).toMatchObject({ state: "withheld", text: "Withheld" });
     expect(shown.zero.state).toBe("zero");

@@ -375,3 +375,51 @@ test("charts render as static markup without JavaScript, thinning included", asy
   expect(result.items.length).toBeGreaterThan(0);
   await context.close();
 });
+
+test.describe("null is unknown", () => {
+  const months3 = ["Jan", "Feb", "Mar", "Apr"];
+  const values = [40, null, 25, 60];
+  const gaps = {
+    bar: {
+      type: "bar",
+      table: true,
+      title: "Visits",
+      labels: months3,
+      series: [{ label: "Visits", values }],
+    },
+    line: {
+      type: "line",
+      table: true,
+      title: "Visits",
+      labels: months3,
+      series: [{ label: "Visits", values }],
+    },
+  };
+  for (const [name, spec] of Object.entries(gaps))
+    test(`${name}: no mark at the gap, a dash and Unknown in its place, and nothing overlaps`, async ({
+      page,
+    }) => {
+      for (const width of [240, 480]) {
+        await draw(page, spec, width);
+        expect(await page.locator(name === "bar" ? "#c rect" : "#c circle").count()).toBe(3);
+        const dash = page.locator('#c text[data-u-states="unknown"]');
+        await expect(dash).toHaveCount(1);
+        expect(await dash.evaluate((el) => getComputedStyle(el).display)).not.toBe("none");
+        expect(await dash.textContent()).toContain("Unknown");
+        expect(await dash.evaluate((el) => el.firstChild.textContent)).toBe("—");
+        expect((await shown(page)).bad).toEqual([]);
+      }
+      expect(await page.locator("#c svg[role=img]").getAttribute("aria-label")).toContain(
+        "Feb Visits Unknown",
+      );
+      await page.locator("#c summary").click();
+      await expect(page.locator("#c tbody tr").nth(1).locator("td")).toHaveText("Unknown");
+    });
+
+  test("the line breaks at the gap", async ({ page }) => {
+    await draw(page, gaps.line, 480);
+    const d = await page.locator("#c path.u-sparkline__line").getAttribute("d");
+    expect(d.match(/M/g)).toHaveLength(2);
+    expect(d.match(/L/g)).toHaveLength(1);
+  });
+});

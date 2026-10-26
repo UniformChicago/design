@@ -60,7 +60,7 @@ Unknown, not applicable, withheld and zero are different statements, so facts, s
 
 ## Comparison matrix
 
-`UniformMatrix.draw(element, { title, records, rows })` (from `matrix.js`, an opt-in file separate from `charts.js`) draws two to four records against rows of attributes. Each row has one scale from zero (or `row.max`, to share a scale across rows), so bar lengths in a row compare. `better: "higher" | "lower"` marks the best cell with the word Best and states the direction in the row header; ties are all marked; a row where everything is equal marks none. An unknown cell is a dash and "No data", never an empty bar. The output is static markup: `UniformMatrix.render(spec)` can run at build time and the page then needs no script.
+`UniformMatrix.draw(element, { title, records, rows })` (from `matrix.js`, an opt-in file separate from `charts.js`) draws two to four records against rows of attributes. Each row has one scale from zero (or `row.max`, to share a scale across rows), so bar lengths in a row compare. `better: "higher" | "lower"` marks the best cell with the word Best and states the direction in the row header; ties are all marked; a row where everything is equal marks none. An empty cell says Unknown, Not applicable or Withheld in words (from `UniformFormat.empty`, so load `format.js` before `matrix.js`), never an empty bar; a value is `null` or `{ state }`. The output is static markup: `UniformMatrix.render(spec)` can run at build time and the page then needs no script.
 
 ## Card and listing card
 

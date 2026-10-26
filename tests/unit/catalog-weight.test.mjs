@@ -21,7 +21,11 @@ test("an entry with its own script weighs that script as shipped", () => {
 });
 
 test("an entry with behavior parts weighs those parts; one without script weighs 0", () => {
-  assert.equal(entry("combobox").weight.js, part("combobox"));
+  // The combobox and the hotspots place their popup with the popover part, so its weight counts too.
+  for (const id of ["combobox", "hotspots"]) {
+    assert.ok(entry(id).weight.js > part(id), id);
+    assert.ok(entry(id).weight.js <= part(id) + part("popover"), id);
+  }
   assert.equal(entry("field").weight.js, part("validation"));
   assert.equal(entry("button").weight.js, 0);
 });

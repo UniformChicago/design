@@ -295,7 +295,8 @@ Maturity: preview. States: default, empty, thinned-labels, data-table, forced-co
 
 - Draw from data with charts.js: UniformCharts.draw(element, { type, title, labels, series }) for live data, or UniformCharts.render(spec) to write static SVG at build time. The rendered markup works without JavaScript.
 - Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series (a fourth throws a RangeError rather than reusing a color); bars start at zero and take no negative values.
-- The chart declares its scale in data-u-domain and data-u-range, and every value text carries data-u-states, the number it states. The lint (lintDesign, rule chart-honesty) checks these and nothing else: every rect and circle carries a numeric data-u-value inside the domain; each bar is as tall as its value, starts at zero and ends where its value puts it (a stacked bar on the sum of the segments below it); each point is at the y its value gives; every line vertex lies inside the plot and each point sits on a vertex of its own line; each value text states the value of the mark under it (a stack's total) and its digits read as that number to within one unit of the last digit. It does not check axis labels, colors, legends or the text alternative.
+- A value of null is unknown, never zero: a line breaks with no vertex, a bar is not drawn, and a dash labeled Unknown (a title inside the text) stands where the mark would be; the aria-label and the data table say Unknown, and the scale comes from the known values. A stacked chart refuses null, since its total would be invented. With no known value at all the chart shows its No data state.
+- The chart declares its scale in data-u-domain and data-u-range, and every value text carries data-u-states, the number it states. The lint (lintDesign, rule chart-honesty) checks these and nothing else: every rect and circle carries a numeric data-u-value inside the domain; each bar is as tall as its value, starts at zero and ends where its value puts it (a stacked bar on the sum of the segments below it); each point is at the y its value gives; every line vertex lies inside the plot and each point sits on a vertex of its own line; each value text states the value of the mark under it (a stack's total) and its digits read as that number to within one unit of the last digit; a mark may be missing only where a value text states data-u-states="unknown" (null). It does not check axis labels, colors, legends or the text alternative.
 - Marks are scaled with the chart; text is drawn outside the scaled plot, so labels and values stay at the label type size at every width. Numbers are truncated to the digits shown, never rounded up, so a compact label reads 1.9K for 1,999.
 - Labels never overlap. Each value or category text that would touch a more important one at a narrow width carries data-u-min, the chart's own width in rem (12 to 48, or 99 for never) below which the stylesheet does not draw it; the most important text (the largest value, the ends) is always drawn, and the rest thin out evenly as the chart narrows. The thinning is decided from the data when the chart is drawn, so it is the same in static markup and with scripts off. The aria-label states every value, and so does the data table.
 - Add table: true to the spec for a data table in a native disclosure (details.u-chart__data) after the chart: the same numbers in a named, keyboard-reachable region, readable by table navigation. The summary is the control; it is focusable without scripts.
@@ -834,7 +835,7 @@ Maturity: preview. States: closed, suggestions, active option, loading, no match
 - For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.
 - A pick dispatches uniform:combobox-select with { value, label } and fills a hidden input marked data-u-combobox-value.
 
-Dependencies: design.css, behaviors/core.js, behaviors/combobox.js, UniformInteractions.mount(document).
+Dependencies: design.css, behaviors/core.js, behaviors/popover.js, behaviors/combobox.js, UniformInteractions.mount(document).
 
 Customization: Label and placeholder, Suggestion source (datalist or uniform:combobox-search), Strings: combobox.*.
 
@@ -1362,7 +1363,7 @@ Maturity: preview. States: closed, point open, near an edge, long labels, no scr
 - Each point sets data-u-x and data-u-y: its position in percent of the image's width and height (0 to 100). Positions are physical and do not mirror in right-to-left text, because the image does not.
 - Without script the list beneath the image is the content. The script adds a numbered marker button per point (named "<label>, point <n>") that opens the point's detail beside it; Escape or the close button returns focus to the marker. The list stays as the legend and marks the open point.
 
-Dependencies: design.css, behaviors/core.js, behaviors/hotspots.js, UniformInteractions.mount(document).
+Dependencies: design.css, behaviors/core.js, behaviors/popover.js, behaviors/hotspots.js, UniformInteractions.mount(document).
 
 Customization: Strings: hotspots.marker, hotspots.close.
 
@@ -1480,13 +1481,13 @@ Compare two to four records across rows of attributes, with every row drawn on o
 
 Maturity: preview. States: default, best-marked, partial, unknown-cell, long-content, narrow.
 
-- Draw it from data: UniformMatrix.draw(element, { title, records: ["A", "B"], rows: [{ label, values: [..], better: "higher" | "lower", max, format }] }), or UniformMatrix.render(spec) for static markup. The output is plain markup with no script behind it, so a build step can render it once and the page needs neither matrix.js nor any other script. Two to four records; a value is a number from zero up or null for unknown; anything else throws a RangeError.
+- Draw it from data: UniformMatrix.draw(element, { title, records: ["A", "B"], rows: [{ label, values: [..], better: "higher" | "lower", max, format }] }), or UniformMatrix.render(spec) for static markup. The output is plain markup with no script behind it, so a build step can render it once and the page needs neither matrix.js nor any other script. Two to four records; a value is a number from zero up, null for unknown, or { state: "unknown" | "not-applicable" | "withheld" | "zero" }; anything else throws a RangeError.
 - Each row has one scale from zero to its largest value (or row.max, to share a scale with other rows) for all of its records, so bar lengths in a row compare. The bar is a rect inside an aria-hidden svg; the value is always written beside it, and the svg states its value and maximum in data-u-value and data-u-max.
 - better: "higher" or "lower" marks the best cell with the word Best, a heavier edge and data-u-best, and states which direction wins in the row header ("lower is better"). Ties for best are all marked; a row where every value is equal, or with one known value, marks none.
-- An unknown value is a dash with the words No data, never a zero or an empty bar. Numbers use Intl with the nearest lang (format option) and are truncated to the digits shown, never rounded up.
+- An empty cell is written in words from UniformFormat.empty (Unknown, Not applicable, Withheld, or the amount and "none" for zero), muted, with data-u-state set to the kind, never a zero or an empty bar; load format.js before matrix.js. Numbers use Intl with the nearest lang (format option) and are truncated to the digits shown, never rounded up.
 - The table sits in a named scroll region (role="region", tabindex="0") with the attribute column and the header sticky, so on a narrow screen the first column stays and the records scroll; keep the record names short.
 
-Dependencies: design.css, widgets.css, matrix.js (only to draw from data in the browser or at build time).
+Dependencies: design.css, widgets.css, matrix.js (only to draw from data in the browser or at build time), format.js (the words of an empty cell).
 
 Customization: Data, Number format, Labels (strings option), --u-series-1.
 
@@ -1684,7 +1685,7 @@ Limitations: At most four records and no negative values; a bar is not drawn for
               <rect class="u-matrix__fill" width="29.27" height="6"></rect></svg
             ><span class="u-matrix__best">Best</span>
           </td>
-          <td data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">No data</span></td>
+          <td data-u-state="unknown">Unknown</td>
         </tr>
         <tr>
           <th scope="row" data-u-better="lower">
@@ -1973,30 +1974,31 @@ Limitations: Shows the facts it is given; it does not look up, geocode or verify
 
 Review work an AI agent did on someone's behalf: approve, edit or reject with the effect stated first, see what changed, see who produced it, and undo an approval.
 
-Maturity: preview. States: pending, approved, rejected, needs-review, inline, split, stacked, long-content.
+Maturity: preview. States: pending, applying, approved, rejected, needs-review, inline, split, stacked, long-content.
 
 - Review bar (u-review): Approve, Edit and Reject are real buttons marked data-u-review="approve|edit|reject"; each has a sentence under it (u-review__effect, from the adopter) that states its effect before the click, and the button names it with aria-describedby, for example "Approve: sends the email to 3 recipients". Without the script the buttons still submit nothing; the adopter wires them.
-- The script raises a cancelable uniform:review event on the bar, detail { decision, key }; key is an idempotency key for that attempt, replaced after each decision, so a retried send of the same attempt repeats it. Approve applies at once (data-u-state="approved") and the toast part shows data-u-applied with Undo for data-u-undo milliseconds (default 10000); Undo raises uniform:review with decision "undo" and the bar returns to pending. Edit changes no state. Reject sets rejected.
-- Apply plus undo for email: apply the approval at once in the interface, and hold the actual send in an outbox for at least the Undo window (it waits a few seconds so undo works). Undo cancels the queued send. Say so in the effect or applied text.
+- The script raises a cancelable uniform:review event on the bar, detail { decision, key, waitUntil(promise) }; key is an idempotency key, replaced after each applied decision and kept after a failure. Approve and Reject apply at once (data-u-state="approved" or "rejected") and the toast shows Undo for data-u-undo milliseconds (default 10000); data-u-applied is the approve sentence (default "Approved."), and when the window closes the status line drops its Undo wording. Undo raises decision "undo" and the bar returns to pending. The window pauses while focus is in the bar or toast. A listener that must confirm first calls event.detail.waitUntil(promise): the bar is data-u-state="applying" until it settles, then applies, or on rejection returns to pending with a failure message. Edit changes no state. Focus moves to the status line after a decision; the toast is the live announcement.
+- Apply plus undo for email: apply the approval at once in the interface and hold the actual send in an outbox for at least the Undo window; Undo cancels the queued send. Say so in the effect or applied text, with the same number of seconds as data-u-undo.
 - Diff (u-diff): insertions are <ins class="u-diff__ins"> and deletions <del class="u-diff__del">, each with a visible + or − glyph, an underline or strike-through and a wash, and a .u-sr "Added:" or "Removed:" label in the markup, so a change never rests on color. u-diff--split puts u-diff__side Before and After next to each other; inline puts them in one u-diff__text; a u-diff__field row is name, before, after. Both stack when the container is narrower than 36rem.
 - Provenance (u-provenance): who or what produced a value (u-provenance__who, such as "Drafted by agent" or "Edited by you"), an optional u-provenance__source and a <time class="u-provenance__time" datetime>. The script rewrites the time with Intl.DateTimeFormat in the page's language; the markup's own text shows without it.
-- Needs review is data-u-state="needs-review" on a row, card or field: an edge on the inline start, with a u-tag u-tag--warn u-review-mark inside that draws the warning glyph and says "Needs review". Status never rests on color alone.
+- Needs review is the attribute data-u-needs-review on a u-diff__field, a u-review__item, a u-card or a table row: an edge on the inline start, with a u-tag u-tag--warn u-review-mark inside that draws the warning glyph and says "Needs review". Status never rests on color alone.
 
 Dependencies: design.css, behaviors/core.js, behaviors/toast.js, behaviors/review.js.
 
-Customization: Effect sentences and button labels, data-u-undo (Undo window, ms) and data-u-applied (applied sentence), Provenance wording and time, Strings review.applied, review.rejected and review.undone.
+Customization: Effect sentences and button labels, data-u-undo (Undo window, ms) and data-u-applied (applied sentence), Provenance wording and time, Strings review.applied, review.rejected, review.undone, review.applying and review.failed.
 
 Limitations: The kit does not apply, send, queue or undo anything: the adopter's listener for uniform:review does, and its outbox must outlast the Undo window. A diff is marked up by the adopter; the kit does not compute differences. Needs the script for events, the toast and time formatting; the markup renders without it. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds.
-     Sending email: the server queues the message in an outbox and waits a few seconds (at least the Undo window)
-     so undo works; the event fires at once, the send does not. -->
+<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds
+     (10000 is 10 seconds) and the applied sentence must say the same time. Sending email: the server queues the
+     message in an outbox and waits at least the Undo window so undo works; the event fires at once, the send
+     does not. A listener that must confirm first calls event.detail.waitUntil(promise). -->
 <section
   class="u-review"
   aria-labelledby="review-title"
   data-u-undo="10000"
-  data-u-applied="Approved. The email waits a few seconds before it sends, so Undo works."
+  data-u-applied="Approved. The email waits 10 seconds before it sends, so you can undo it."
 >
   <h2 class="u-review__title" id="review-title">Reply drafted by the agent</h2>
   <p class="u-provenance" data-u-source="agent">
@@ -2037,9 +2039,9 @@ Limitations: The kit does not apply, send, queue or undo anything: the adopter's
   <p class="u-review__status" role="status"></p>
 </section>
 
-<!-- Needs review on a row and a field: the state is data-u-state, the marker carries the glyph and the words. -->
+<!-- Needs review on a row and a field: the opt-in attribute is data-u-needs-review, the marker carries the glyph and the words. -->
 <ul>
-  <li data-u-state="needs-review">
+  <li class="u-review__item" data-u-needs-review>
     <span class="u-tag u-tag--warn u-review-mark">Needs review</span>
     Price changed on 12 Elm Street
     <span class="u-provenance" data-u-source="you">
@@ -2077,7 +2079,7 @@ Limitations: The kit does not apply, send, queue or undo anything: the adopter's
 </div>
 
 <div class="u-diff" role="group" aria-label="Changes to listing fields">
-  <div class="u-diff__field" data-u-state="needs-review">
+  <div class="u-diff__field" data-u-needs-review>
     <p class="u-diff__name">List price <span class="u-tag u-tag--warn u-review-mark">Needs review</span></p>
     <p class="u-diff__before">
       <del class="u-diff__del"><span class="u-sr">Removed: </span>$425,000</del>
@@ -2351,7 +2353,7 @@ Limitations: The kit computes no change or trend; the number and its period are 
   </div>
   <div class="u-stat">
     <dt>Closed this quarter</dt>
-    <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
+    <dd data-u-state="unknown">Unknown</dd>
     <dd class="u-stat__note">Counts arrive after month end</dd>
   </div>
   <div class="u-stat">

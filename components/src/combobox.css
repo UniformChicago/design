@@ -23,9 +23,8 @@
 .u-combobox__popup {
   position: absolute;
   z-index: var(--u-z-overlay);
-  /* No block offset: the popup sits where it is placed, right below the field, over any hint text. */
+  /* The script sets its block offset (below the field, or above when there is no room), over any hint text. */
   inset-inline: 0;
-  margin-block-start: var(--u-space-1);
   max-block-size: min(22rem, 60vh);
   overflow-y: auto;
   overscroll-behavior: contain;

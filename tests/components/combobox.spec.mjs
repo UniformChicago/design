@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { example, openControls } from "../support/controls.mjs";
 import { eachBundle } from "../support/bundles.mjs";
 
-eachBundle(["combobox", "search", "validation"], () => {
+eachBundle(["combobox", "popover", "search", "validation"], () => {
   // Combobox (APG combobox with a listbox popup): focus stays in the input, aria-activedescendant moves,
   // requests wait for a pause, the loading line appears only for a slow request, older replies are dropped,
   // and the empty, error and offline states are shown and announced. Without script it is a datalist input.

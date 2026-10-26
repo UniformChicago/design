@@ -10,10 +10,16 @@
     strings({ "toast.undo": "Undo", "toast.close": "Dismiss" });
     const toasts = [];
     let placedNear = null;
+    const shown = (element) => !!element.getClientRects().length;
+    function anchorOf(near) {
+      for (let node = near; node; node = node.parentElement) if (node.isConnected && shown(node)) return node;
+      return null;
+    }
+    const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
     function place(region) {
       const doc = region.ownerDocument;
-      const near = placedNear;
-      if (!near?.isConnected || !root.matchMedia?.("(min-width: 40em)").matches) {
+      const near = anchorOf(placedNear);
+      if (!near || !root.matchMedia?.("(min-width: 40em)").matches) {
         delete region.dataset.uState;
         region.style.removeProperty("top");
         region.style.removeProperty("left");
@@ -129,7 +135,12 @@
         const focused = item.contains(doc.activeElement);
         item.remove();
         place(region);
-        if (focused) (near?.isConnected ? near : doc.body).focus?.({ preventScroll: true });
+        if (focused) {
+          let back = near;
+          while (back && !(shown(back) && back.matches(FOCUSABLE))) back = back.parentElement;
+          (back || doc.body).focus?.({ preventScroll: true });
+        }
+        options.onclose?.();
       }
       entry.close = close;
       toasts.push(entry);

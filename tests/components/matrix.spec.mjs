@@ -5,7 +5,7 @@ import { openData, fitsWidth } from "../support/data.mjs";
 
 // Comparison matrix: records side by side, every row on one scale from zero, the best value named in words,
 // a sticky header and first column, a narrow layout, unknown cells, right-to-left and forced colors.
-const SCRIPTS = ["strings.js", "matrix.js"];
+const SCRIPTS = ["strings.js", "format.js", "matrix.js"];
 const draw = async (page, spec = matrixSpec, options = {}) => {
   await openData(page, `<div id="m"></div>`, { scripts: SCRIPTS, ...options });
   await page.evaluate((spec) => UniformMatrix.draw(document.getElementById("m"), spec), spec);
@@ -106,12 +106,67 @@ test("ties for best are all marked; a row of equal values or one value marks non
   expect(marked).toEqual([2, 0, 0]);
 });
 
-test("an unknown cell is a dash with the words No data, never a zero or an empty bar", async ({ page }) => {
+test("an unknown cell says Unknown in visible, muted words, never a zero or an empty bar", async ({
+  page,
+}) => {
   await draw(page);
   const cell = page.locator('#m td[data-u-state="unknown"]');
   await expect(cell).toHaveCount(1);
-  expect(await cell.locator(".u-sr").textContent()).toBe("No data");
+  await expect(cell).toHaveText("Unknown");
+  await expect(cell.locator(".u-sr")).toHaveCount(0);
   await expect(cell.locator("svg")).toHaveCount(0);
+  const [muted, plain] = await page.evaluate(() => [
+    getComputedStyle(document.querySelector('#m td[data-u-state="unknown"]')).color,
+    getComputedStyle(document.querySelector("#m td:not([data-u-state])")).color,
+  ]);
+  expect(muted).not.toBe(plain);
+});
+
+test("the four empty kinds take their words from UniformFormat.empty", async ({ page }) => {
+  await draw(page, {
+    title: "Empty kinds",
+    records: ["A", "B", "C", "D"],
+    rows: [
+      {
+        label: "Rate",
+        better: "higher",
+        values: [5, null, { state: "not-applicable" }, { state: "withheld" }],
+        format: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+      },
+      {
+        label: "Fees",
+        values: [{ state: "zero" }, 3, 4, { state: "unknown" }],
+        format: { style: "currency", currency: "USD", maximumFractionDigits: 0 },
+      },
+    ],
+  });
+  const words = await page.evaluate(() =>
+    [...document.querySelectorAll("#m td[data-u-state]")].map((td) => [td.dataset.uState, td.textContent]),
+  );
+  expect(words).toEqual([
+    ["unknown", "Unknown"],
+    ["not-applicable", "Not applicable"],
+    ["withheld", "Withheld"],
+    ["zero", "$0$0, none"],
+    ["unknown", "Unknown"],
+  ]);
+  // Each word is the one UniformFormat writes, in the page language too.
+  await draw(
+    page,
+    { records: ["A", "B"], rows: [{ label: "R", values: [1, { state: "withheld" }] }] },
+    { lang: "de" },
+  );
+  const german = await page.evaluate(() => UniformFormat.empty("withheld", { locale: "de" }).text);
+  await expect(page.locator('#m td[data-u-state="withheld"]')).toHaveText(german);
+  expect(
+    await page.evaluate(() => {
+      try {
+        UniformMatrix.layout({ records: ["A", "B"], rows: [{ label: "R", values: [1, { state: "nope" }] }] });
+      } catch (error) {
+        return error.name;
+      }
+    }),
+  ).toBe("RangeError");
 });
 
 test("values are truncated to the digits shown and follow the page language", async ({ page }) => {

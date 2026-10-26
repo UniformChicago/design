@@ -3108,7 +3108,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   z-index: var(--u-z-overlay);
 
   inset-inline: 0;
-  margin-block-start: var(--u-space-1);
   max-block-size: min(22rem, 60vh);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -3643,7 +3642,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-review__status:empty {
   display: none;
 }
-.u-root .u-review:is([data-u-state="approved"], [data-u-state="rejected"]) .u-review__actions {
+.u-root .u-review:is([data-u-state="approved"], [data-u-state="rejected"], [data-u-state="applying"]) .u-review__actions {
   display: none;
 }
 @container (max-inline-size: 24rem) {
@@ -3659,11 +3658,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     min-block-size: var(--u-target-coarse);
   }
 }
-.u-root [data-u-state="needs-review"]:not(tr) {
+.u-root :is(.u-diff__field, .u-review__item, .u-card)[data-u-needs-review] {
   border-inline-start: 3px solid var(--u-color-warning);
   padding-inline-start: var(--u-space-3);
 }
-.u-root tr[data-u-state="needs-review"] > :first-child {
+.u-root tr[data-u-needs-review] > :first-child {
   border-inline-start: 3px solid var(--u-color-warning);
 }
 .u-root .u-review-mark {

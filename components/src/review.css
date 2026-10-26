@@ -1,9 +1,9 @@
 /* Agent review bar and the needs-review marker. The bar puts three actions (Approve, Edit, Reject) in a row on a
    wide container and in a stack on a narrow one; each action sits above the sentence that states what it will do,
    which the adopter supplies and the button names with aria-describedby. State is data-u-state on the bar
-   (pending, approved, rejected). Needs review is data-u-state="needs-review" on any row, card or field: an edge on
-   the inline start, plus a .u-review-mark inside it, which carries the glyph and the words, so status never rests
-   on color alone. */
+   (pending, applying while the adopter confirms, approved, rejected). Needs review is the attribute
+   data-u-needs-review on a diff field, a review item, a card or a table row: an edge on the inline start, plus a
+   .u-review-mark inside it, which carries the glyph and the words, so status never rests on color alone. */
 .u-review {
   container-type: inline-size;
   box-sizing: border-box;
@@ -50,7 +50,8 @@
 }
 
 /* After a decision the actions are gone and the status line says what happened. */
-.u-review:is([data-u-state="approved"], [data-u-state="rejected"]) .u-review__actions {
+.u-review:is([data-u-state="approved"], [data-u-state="rejected"], [data-u-state="applying"])
+  .u-review__actions {
   display: none;
 }
 
@@ -70,13 +71,13 @@
   }
 }
 
-/* Needs review: an edge on the inline start. The marker inside names it. */
-[data-u-state="needs-review"]:not(tr) {
+/* Needs review: an edge on the inline start. The marker inside names it. Only these blocks opt in. */
+:is(.u-diff__field, .u-review__item, .u-card)[data-u-needs-review] {
   border-inline-start: 3px solid var(--u-color-warning);
   padding-inline-start: var(--u-space-3);
 }
 
-tr[data-u-state="needs-review"] > :first-child {
+tr[data-u-needs-review] > :first-child {
   border-inline-start: 3px solid var(--u-color-warning);
 }
 

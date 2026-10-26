@@ -239,7 +239,9 @@ export function lintDesign(source, catalog) {
   //   - every vertex of a line path lies inside the plot, and each point sits on a vertex of its own line;
   //   - each value text carries data-u-states (the raw number it states), sits over a mark that has that value
   //     (a stack's total over its column), and its digits read as that number to within one unit of its last
-  //     digit (a compact suffix such as K or M is accepted).
+  //     digit (a compact suffix such as K or M is accepted);
+  //   - a mark may be missing only where a value text states data-u-states="unknown" (null), and then no mark
+  //     sits under that text; every series of a bar or line chart has one mark or one unknown text per label.
   // It does not check axis labels, colors, legends or the text alternative.
   const attr = (text, name) => new RegExp(`\\b${name}\\s*=\\s*["']([^"']*)["']`).exec(text)?.[1];
   const numbers = (text) => (text || "").split(/\s+/).map(Number);
@@ -382,12 +384,29 @@ export function lintDesign(source, catalog) {
     const width =
       numbers(attr(chart.body.match(/<svg\b[^>]*>/i)?.[0] || chart.attrs, "viewBox"))[2] ||
       numbers(attr(chart.attrs, "viewBox"))[2];
+    const unknowns = new Map();
     for (const text of chart.body.matchAll(
-      /<text\b([^>]*\bclass\s*=\s*["'][^"']*__value\b[^"']*["'][^>]*)>([^<]*)<\/text>/gi,
+      /<text\b([^>]*\bclass\s*=\s*["'][^"']*__value\b[^"']*["'][^>]*)>([\s\S]*?)<\/text>/gi,
     )) {
       const fail = (message) => add(at(text), "chart-honesty", message);
-      const shown = text[2].trim();
+      const shown = text[2].replace(/<title>[\s\S]*?<\/title>/gi, "").trim();
       const states = attr(text[1], "data-u-states");
+      if (states === "unknown") {
+        const x = attr(text[1], "x") || "";
+        const position = x.endsWith("%") ? (parseFloat(x) / 100) * width : parseFloat(x);
+        if (
+          checked.some(
+            (item) =>
+              Number.isFinite(item.center) &&
+              close(item.center, position, 0.1) &&
+              item.series === Number(attr(text[1], "data-u-series")),
+          )
+        )
+          fail(`"${shown}" states an unknown value but a mark of the same series is drawn under it.`);
+        const series = Number(attr(text[1], "data-u-series"));
+        unknowns.set(series, (unknowns.get(series) || 0) + 1);
+        continue;
+      }
       if (states === undefined || !Number.isFinite(Number(states))) {
         fail(`"${shown}": a value text carries data-u-states, the number it states.`);
         continue;
@@ -411,6 +430,19 @@ export function lintDesign(source, catalog) {
         fail(
           `"${shown}" does not read as ${stated}; a label may differ from its value by less than one unit of its last digit.`,
         );
+    }
+    // A missing mark is allowed only for an unknown value: every series has one mark or one unknown text per label.
+    const labels = [...chart.body.matchAll(/<text\b[^>]*\bclass\s*=\s*["'][^"']*__label\b/gi)].length;
+    if (labels && !stacked) {
+      const counts = new Map(unknowns);
+      for (const item of checked) counts.set(item.series, (counts.get(item.series) || 0) + 1);
+      for (const [series, n] of counts)
+        if (n !== labels)
+          add(
+            chart.index,
+            "chart-honesty",
+            `Series ${series} has ${n} marks for ${labels} labels; a mark may be missing only where a value text states data-u-states="unknown".`,
+          );
     }
   }
   // Icons: aria-hidden removes the icon from the accessibility tree, so a label on the same svg is never read.
