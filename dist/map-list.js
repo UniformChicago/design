@@ -26,6 +26,11 @@
   )
     import(new URL("debug.js", script));
   // guard:end
+  // The phone details are a u-sheet: the page loads the sheet part and calls UniformInteractions.mount().
+  // requires: sheet
+  // requires: toast
+  // Marker prices are format.js's markerPrice: the one compact-price implementation.
+  // requires: format.js
   // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
   // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
   const EN = {
@@ -79,6 +84,7 @@
       other: "{count} properties, {range}. Expand group",
     },
     "map.range": "{from}\u2013{to}",
+    "map.clusterText": "{count} \u00b7 {value}",
     "map.withStatus": "{label}. {status}",
     "map.statusSuccess": "Status: good",
     "map.statusWarning": "Status: needs attention",
@@ -197,50 +203,43 @@
     info: "map.statusInfo",
   };
   const roleOf = (status) => ROLES[String(status ?? "").toLowerCase()] ?? null;
-  // A number as a compact price and as its full value, through Intl.
-  function priceOf(value, currency, locale) {
-    if (globalThis.UniformFormat?.markerPrice)
-      return globalThis.UniformFormat.markerPrice(value, { currency, locale });
-    const whole = Number.isInteger(value) ? 0 : undefined;
-    const money = { style: "currency", currency: currency || "USD", roundingMode: "trunc" };
-    return {
-      text: new Intl.NumberFormat(locale, {
-        ...money,
-        notation: "compact",
-        maximumSignificantDigits: 3,
-      }).format(value),
-      label: new Intl.NumberFormat(locale, {
-        ...money,
-        minimumFractionDigits: whole,
-        maximumFractionDigits: whole,
-      }).format(value),
-    };
-  }
   // What a marker says for its members: { text, label, range } where label is the full-value wording for the
-  // accessible name (null for a plain count).
+  // accessible name (null for a plain count). Prices are format.js's markerPrice: a single price and the low
+  // end of a range round down, the high end rounds up, and a range collapses to one value only when its two
+  // formatted ends are the same text.
   function summarize(members, t) {
-    const money = (record) => {
+    const money = (record, round) => {
       if (!Number.isFinite(record.price)) return null;
       try {
-        return priceOf(record.price, record.currency, t.locale);
+        return globalThis.UniformFormat.markerPrice(record.price, {
+          currency: record.currency,
+          locale: t.locale,
+          round,
+        });
       } catch {
         return null;
       }
     };
     if (members.length === 1) {
-      const price = money(members[0]);
+      const price = money(members[0], "down");
       return { text: price?.text ?? members[0].label, label: price?.label ?? members[0].label, range: false };
     }
-    const prices = members.map(money);
-    if (!prices.every(Boolean) || new Set(members.map((member) => member.currency || "")).size > 1)
+    if (
+      !members.every((member) => Number.isFinite(member.price)) ||
+      new Set(members.map((member) => member.currency || "")).size > 1
+    )
       return { text: new Intl.NumberFormat(t.locale).format(members.length), label: null, range: false };
-    const ranked = members.map((member, index) => [member.price, prices[index]]).sort((a, b) => a[0] - b[0]);
-    const [low, high] = [ranked[0], ranked.at(-1)];
-    return low[0] === high[0]
-      ? { text: low[1].text, label: low[1].label, range: true }
+    const ranked = [...members].sort((a, b) => a.price - b.price);
+    const low = money(ranked[0], "down");
+    // Members at one price have no range to round up: that price is both ends.
+    const high = ranked.at(-1).price === ranked[0].price ? low : money(ranked.at(-1), "up");
+    if (!low || !high)
+      return { text: new Intl.NumberFormat(t.locale).format(members.length), label: null, range: false };
+    return low.text === high.text
+      ? { text: low.text, label: low.label, range: true }
       : {
-          text: t("map.range", { from: low[1].text, to: high[1].text }),
-          label: t("map.range", { from: low[1].label, to: high[1].label }),
+          text: t("map.range", { from: low.text, to: high.text }),
+          label: t("map.range", { from: low.label, to: high.label }),
           range: true,
         };
   }
@@ -260,7 +259,15 @@
         ? "u-map-marker u-map-marker--cluster u-map-marker--range"
         : "u-map-marker u-map-marker--cluster"
       : "u-map-marker";
-    button.textContent = summary.text;
+    // A group says how many it holds as well as what they cost, so a group of equal prices is never read as one
+    // listing; a plain count already is the count.
+    button.textContent =
+      clustered && summary.label
+        ? t("map.clusterText", {
+            count: new Intl.NumberFormat(t.locale).format(members.length),
+            value: summary.text,
+          })
+        : summary.text;
     let name = clustered
       ? summary.label
         ? t("map.clusterRange", { count: members.length, range: summary.label })
@@ -530,7 +537,41 @@
       };
     });
   }
+  // ---- One provider failure rule, for every renderer -------------------------------------------------------
+  // A tile provider has failed when FAILURES tile requests fail within WINDOW ms, or when more than SHARE of at
+  // least MINIMUM requests within that window fail, whether the map was ready yet or not. A view that settles
+  // before the map is ready with no tile loaded and some failed has failed too. One lost tile is a flaky
+  // network, not a failed provider: it is counted and otherwise ignored. A renderer reports each request
+  // (loaded() or failed()) and the rule says when to give up; onFail runs once.
+  const TILE_RULE = Object.freeze({ failures: 6, share: 0.5, minimum: 4, window: 10000 });
+  function tileHealth(onFail, { now = () => Date.now(), rule = TILE_RULE } = {}) {
+    let log = [];
+    let tripped = false;
+    const trip = () => {
+      if (tripped) return;
+      tripped = true;
+      onFail(log.filter(([, ok]) => !ok).length, log.length);
+    };
+    const record = (ok) => {
+      if (tripped) return;
+      const at = now();
+      log = log.filter(([time]) => at - time <= rule.window);
+      log.push([at, ok]);
+      const bad = log.filter(([, fine]) => !fine).length;
+      if (bad >= rule.failures || (log.length >= rule.minimum && bad / log.length > rule.share)) trip();
+    };
+    return {
+      loaded: () => record(true),
+      failed: () => record(false),
+      // The first view settled, before the map was ready: nothing loaded and something failed.
+      settled() {
+        if (log.length && log.every(([, ok]) => !ok)) trip();
+      },
+    };
+  }
   const grammar = Object.freeze({
+    tileHealth,
+    tileRule: TILE_RULE,
     clusterPoints,
     summarize,
     fillMarker,
@@ -561,69 +602,34 @@
     let selected = null;
     let trigger = null;
     const summary = root.querySelector("[data-u-map-selection]");
+    // The details are a real u-sheet (parts/sheet.js, u-sheet--inline): a side panel from 48em, a sheet
+    // below it. The sheet script owns the snap positions, the handle, the dismissal and the inert page; this
+    // file only opens and closes it with the selection.
     const sheet = root.querySelector(".u-map__sheet");
-    const phone = matchMedia("(max-width: 43.75em)");
-    let sheetReady = false;
-    let settle;
+    const phone = matchMedia("(max-width: 47.99em)");
+    const showSheet = (open) => sheet && globalThis.UniformInteractions?.sheet?.(sheet, open);
+    const sheetOpen = () => Boolean(sheet?.closest(".u-sheet__dialog")?.open);
     let pointerType = "";
-    let noteTimer;
-    // Snap positions: dismissed (0), peek (the second dimmed strip above the sheet) and expanded.
-    const peekTop = () =>
-      Math.max(0, sheet.offsetTop - (parseFloat(getComputedStyle(details, "::after").height) || 0));
-    function sheetState() {
-      if (selected && phone.matches && details.dataset.uState !== "dismissing")
-        details.dataset.uState = details.scrollTop >= (peekTop() + sheet.offsetTop) / 2 ? "expanded" : "peek";
-    }
-    function placeSheet() {
-      if (!sheet || !phone.matches) return;
-      details.scrollTop = peekTop();
-      sheetReady = true;
-      sheetState();
-    }
-    function settleSheet() {
-      if (sheetReady && selected && details.scrollTop <= 1) {
-        sheetReady = false;
-        dismissWithMotion();
-      } else sheetState();
-    }
-    // An open phone sheet makes everything beside it inert (a dialog it opened stays reachable).
-    const shut = new Set();
-    function trapSheet() {
-      if (!(sheet && phone.matches && selected)) {
-        shut.forEach((node) => (node.inert = false));
-        return shut.clear();
-      }
-      for (let node = details; node !== document.documentElement; node = node.parentElement)
-        for (const other of node.parentElement.children)
-          if (
-            other !== node &&
-            !other.inert &&
-            !other.matches("script, dialog") &&
-            !other.querySelector("dialog")
-          )
-            ((other.inert = true), shut.add(other));
-    }
-    // Show a result where the user acted, beside the card they used. The status line announces it.
+    // Show a result where the user acted: a toast beside the card they used. The status line announces it.
     function feedback(origin, text, announce = text) {
       if (announce) summary.textContent = announce;
       const card = origin?.closest("[data-u-record]");
       if (!card) return;
-      root.querySelectorAll(".u-map-card__note").forEach((item) => {
-        item.hidden = true;
-      });
-      let note = card.querySelector(".u-map-card__note");
-      if (!note) {
-        note = card.ownerDocument.createElement("span");
-        note.className = "u-map-card__note";
-        note.setAttribute("aria-hidden", "true");
-        card.append(note);
+      // The status line announces it, so the toast's own text stays silent: one announcement, not two. The toast
+      // reaches the page now or a beat later (a new live region waits), so watch for it once.
+      const silence = () => {
+        const message = [...document.querySelectorAll(".u-toast__message")].find(
+          (m) => m.textContent === text,
+        );
+        message?.setAttribute("aria-hidden", "true");
+        return Boolean(message);
+      };
+      globalThis.UniformInteractions?.toast(text, { near: card });
+      if (!silence()) {
+        const watch = new MutationObserver(() => silence() && watch.disconnect());
+        watch.observe(document.body, { childList: true, subtree: true });
+        setTimeout(() => watch.disconnect(), 1000);
       }
-      note.textContent = text;
-      note.hidden = false;
-      clearTimeout(noteTimer);
-      noteTimer = setTimeout(() => {
-        note.hidden = true;
-      }, 3500);
     }
     function revealResult(card) {
       const pane = root.querySelector(".u-map__results");
@@ -643,9 +649,9 @@
         });
     }
     function revealDetails(keyboard = false) {
-      const panel = root.querySelector(".u-map__selection");
-      const mobile = matchMedia("(max-width: 43.75em)").matches;
-      if (keyboard || mobile) panel.focus({ preventScroll: true });
+      // An open phone sheet took focus when it opened.
+      if (sheetOpen()) return;
+      if (keyboard || phone.matches) details.focus({ preventScroll: true });
     }
     function syncLocationView() {
       const card = cards.find((item) => item.dataset.uRecord === selected);
@@ -666,13 +672,7 @@
       canvas.setAttribute("aria-hidden", String(obscured));
     }
     function select(id) {
-      // Opening from nothing puts the sheet at its open snap position; switching records keeps scroll.
-      const opening = id !== null && selected === null;
       selected = id;
-      if (id === null) {
-        sheetReady = false;
-        delete details.dataset.uState;
-      }
       cards.forEach((card) => {
         const active = card.dataset.uRecord === id;
         card.dataset.uSelected = String(active);
@@ -731,8 +731,7 @@
         root.querySelector("[data-u-selection-location]").textContent =
           card.querySelector(".u-hint").textContent;
       }
-      trapSheet();
-      if (opening && card) placeSheet();
+      showSheet(Boolean(card));
       root.dispatchEvent(new CustomEvent("uniform:map-select", { detail: { id }, bubbles: true }));
     }
     // The area filter (see map-draw.js): a test of [latitude, longitude]. A record without a location is
@@ -778,7 +777,6 @@
       if (event.detail.action === "view") {
         trigger = card.querySelector("[data-u-select]");
         select(id);
-        root.querySelector(".u-map__selection").focus({ preventScroll: true });
         revealDetails(true);
       } else if (event.detail.action === "save") {
         // Saving from a card's menu changes the shortlist and nothing else: the sheet stays closed, and
@@ -839,11 +837,11 @@
       if (settings) settings.hidden = view !== "gallery";
       root
         .querySelectorAll("[data-u-map-view]")
-        .forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.uMapView === view)));
+        .forEach((item) => (item.checked = item.dataset.uMapView === view));
     }
     root
       .querySelectorAll("[data-u-map-view]")
-      .forEach((button) => listen(button, "click", () => setView(button.dataset.uMapView)));
+      .forEach((radio) => listen(radio, "change", () => radio.checked && setView(radio.dataset.uMapView)));
     listen(root.querySelector("[data-u-map-columns]"), "change", (event) => {
       root.querySelector(".u-map__results").dataset.uColumns = event.target.value;
     });
@@ -1142,7 +1140,7 @@
       root.querySelector(".u-map__layout").dataset.uView = "list";
       root
         .querySelectorAll("[data-u-map-view]")
-        .forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.uMapView === "list")));
+        .forEach((radio) => (radio.checked = radio.dataset.uMapView === "list"));
       const first = cards.find((card) => !card.hidden);
       (first ? first.querySelector("button") : filter).focus({ preventScroll: true });
     });
@@ -1153,42 +1151,9 @@
     }
     listen(root.querySelector("[data-u-map-dismiss]"), "click", dismiss);
     const details = root.querySelector(".u-map__selection");
-    function dismissWithMotion() {
-      if (details.dataset.uState === "dismissing") return;
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        dismiss();
-        return;
-      }
-      const id = selected;
-      const finish = (event) => {
-        if (event && event.target !== details) return;
-        clearTimeout(timer);
-        details.removeEventListener("animationend", finish);
-        if (!abort.signal.aborted && selected === id) dismiss();
-        delete details.dataset.uState;
-      };
-      details.addEventListener("animationend", finish);
-      const timer = setTimeout(guard("map-list", finish), 400);
-      details.dataset.uState = "dismissing";
-    }
-    // On phones the details are a sheet on CSS scroll snap: the browser's own scroll physics drag it,
-    // coast it and spring it back. The script places it when it opens and dismisses it once the scroll
-    // has settled on the dismissed snap position.
-    listen(details, "scroll", () => {
-      clearTimeout(settle);
-      if (sheetReady) settle = setTimeout(guard("map-list", settleSheet), 120);
-    });
-    // A tap on the dimmed backdrop (the scroller itself, outside the sheet) dismisses the sheet.
-    listen(details, "click", (event) => {
-      if (event.target === details && selected && phone.matches) dismissWithMotion();
-    });
-    listen(phone, "change", () => {
-      trapSheet();
-      if (phone.matches && selected) placeSheet();
-      else {
-        sheetReady = false;
-        delete details.dataset.uState;
-      }
+    // A sheet dragged down, closed with its button or with Escape reports it; the selection follows.
+    listen(sheet, "uniform:sheet-close", () => {
+      if (selected) dismiss();
     });
     listen(root, "keydown", (event) => {
       if (event.target.closest("dialog[open]")) return;
@@ -1222,7 +1187,9 @@
       select(card.dataset.uRecord);
       revealResult(card);
       // On a phone the sheet now covers the list and the list is inert, so focus goes to the sheet.
-      (shut.size ? details : trigger).focus({ preventScroll: true });
+      (sheet?.dataset.uState === "expanded" ? root.querySelector("[data-u-selection-title]") : trigger).focus(
+        { preventScroll: true },
+      );
     });
     function preview(id) {
       root.dispatchEvent(new CustomEvent("uniform:map-preview", { detail: { id }, bubbles: true }));
@@ -1304,9 +1271,7 @@
         draw?.destroy();
         draw = null;
         selected = null;
-        trapSheet();
-        clearTimeout(settle);
-        clearTimeout(noteTimer);
+        showSheet(false);
         mounts.delete(root);
       },
     };

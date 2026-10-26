@@ -20,12 +20,15 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - Write the content as a section.u-sheet with an id and aria-labelledby, and an opener that links to it with data-u-sheet-open="id" (a link to #id works without a script). Close buttons inside carry data-u-sheet-close and hidden; the script shows them.
 - UniformInteractions.mount() moves the section into a dialog. Below 48em it opens at peek on CSS scroll snap, so the browser's own scroll physics drag it between peek, expanded and dismissed; at peek the page stays usable, expanded makes the rest of the page inert and focus stays in the sheet. From 48em it is a drawer at the inline end over a scrim, always expanded.
 - Escape, the Back button, a close button and, for the drawer, a press on the scrim close it; focus returns to the opener and uniform:sheet-close fires. UniformInteractions.sheet(element, open) opens or closes it from code.
+- The script adds a grab handle at the top of the phone sheet: a real button (.u-sheet__handle, labeled from the string catalog key sheet.handle) across the whole bar, at least 44px tall, with the pill drawn in it. A drag on it drags the sheet; a tap toggles peek and expanded, and aria-expanded follows. It also adds a close icon button (.u-icon-button, key sheet.close) at the end of the header bar, unless the section brings its own .u-sheet__close as its first child.
+- u-sheet--inline makes the section a panel of the page from 48em, where it stays where it is written, and a sheet below it, wrapped in its dialog in place. UniformInteractions.sheet(element, true) opens it on a phone and does nothing on a wider screen; an inline sheet adds no history entry and reopens if it was open when the screen narrows.
 - data-u-state on the sheet is peek, expanded or dragging. A sheet may carry u-glass: frosted at peek, solid once expanded or dragged; like all glass it carries primary text only, never muted or accent text. data-u-scroll-lock on the sheet locks the page while it is expanded and reserves the scrollbar gutter.
 
 ## Customization
 
 - Content
 - u-glass
+- u-sheet--inline
 - data-u-scroll-lock
 
 ## Dependencies

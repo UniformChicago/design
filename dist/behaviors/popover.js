@@ -14,8 +14,10 @@
       for (const name of ["top", "left", "position-anchor"]) floating.style.removeProperty(name);
     };
     function place(floating, anchor, tooltip, options = {}) {
-      const { within, contain, gap = 4, edge = 8, center = tooltip, across = true, fit } = options;
-      if (anchored && !within) {
+      const { within, contain, edge = 8, center = tooltip, across = true, fit, measured } = options;
+      const point = typeof anchor.getBoundingClientRect !== "function";
+      const gap = point ? 0 : (options.gap ?? 4);
+      if (anchored && !within && !point && !measured) {
         const name = anchor.style.getPropertyValue("anchor-name") || `--u-anchor-${++anchors}`;
         anchor.style.setProperty("anchor-name", name);
         floating.style.setProperty("position-anchor", name);
@@ -24,13 +26,21 @@
       if (!within) {
         floating.dataset.uState = "placed";
         floating.style.left = "0px";
+        if (point || measured) floating.style.top = "0px";
       }
       if (fit) floating.style.maxBlockSize = "";
-      const a = anchor.getBoundingClientRect();
+      const a = point
+        ? {
+            left: anchor.x,
+            right: anchor.x,
+            top: anchor.y - (anchor.gap || 0),
+            bottom: anchor.y + (anchor.gap || 0),
+          }
+        : anchor.getBoundingClientRect();
       const f = floating.getBoundingClientRect();
       const origin = within?.getBoundingClientRect();
       const view = fit && root.visualViewport;
-      const page = anchor.ownerDocument.documentElement;
+      const page = floating.ownerDocument.documentElement;
       const [dx, dy] = origin ? [origin.left + within.clientLeft, origin.top + within.clientTop] : [0, 0];
       const [x0, y0, x1, y1] =
         contain && origin
@@ -58,8 +68,9 @@
         const fitsAbove = above >= y0 + edge;
         top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
       }
-      const rtl = root.getComputedStyle(anchor).direction === "rtl";
-      const left = center ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
+      const rtl = !point && root.getComputedStyle(anchor).direction === "rtl";
+      const beside = a.left + f.width + edge <= x1 || a.left - f.width < edge ? a.left : a.left - f.width;
+      const left = point ? beside : center ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
       floating.style.top = `${clamp(top, height, y0, y1) - dy}px`;
       if (across) floating.style.left = `${clamp(left, f.width, x0, x1) - dx}px`;
     }
