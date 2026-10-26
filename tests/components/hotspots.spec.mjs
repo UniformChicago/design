@@ -10,7 +10,7 @@ const markup = example("hotspots");
 const marker = (page, n) => page.locator(".u-hotspots__marker").nth(n);
 const card = (page) => page.locator(".u-hotspots__card");
 
-eachBundle(["hotspots"], () => {
+eachBundle(["hotspots", "popover"], () => {
   test("each point gets a numbered marker at its position, named by its label", async ({ page }) => {
     await page.setViewportSize({ width: 1000, height: 900 });
     await openMedia(page, markup);

@@ -1,11 +1,12 @@
-<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds.
-     Sending email: the server queues the message in an outbox and waits a few seconds (at least the Undo window)
-     so undo works; the event fires at once, the send does not. -->
+<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds
+     (10000 is 10 seconds) and the applied sentence must say the same time. Sending email: the server queues the
+     message in an outbox and waits at least the Undo window so undo works; the event fires at once, the send
+     does not. A listener that must confirm first calls event.detail.waitUntil(promise). -->
 <section
   class="u-review"
   aria-labelledby="review-title"
   data-u-undo="10000"
-  data-u-applied="Approved. The email waits a few seconds before it sends, so Undo works."
+  data-u-applied="Approved. The email waits 10 seconds before it sends, so you can undo it."
 >
   <h2 class="u-review__title" id="review-title">Reply drafted by the agent</h2>
   <p class="u-provenance" data-u-source="agent">
@@ -46,9 +47,9 @@
   <p class="u-review__status" role="status"></p>
 </section>
 
-<!-- Needs review on a row and a field: the state is data-u-state, the marker carries the glyph and the words. -->
+<!-- Needs review on a row and a field: the opt-in attribute is data-u-needs-review, the marker carries the glyph and the words. -->
 <ul>
-  <li data-u-state="needs-review">
+  <li class="u-review__item" data-u-needs-review>
     <span class="u-tag u-tag--warn u-review-mark">Needs review</span>
     Price changed on 12 Elm Street
     <span class="u-provenance" data-u-source="you">
@@ -86,7 +87,7 @@
 </div>
 
 <div class="u-diff" role="group" aria-label="Changes to listing fields">
-  <div class="u-diff__field" data-u-state="needs-review">
+  <div class="u-diff__field" data-u-needs-review>
     <p class="u-diff__name">List price <span class="u-tag u-tag--warn u-review-mark">Needs review</span></p>
     <p class="u-diff__before">
       <del class="u-diff__del"><span class="u-sr">Removed: </span>$425,000</del>

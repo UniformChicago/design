@@ -9,6 +9,7 @@ strings({
   "hotspots.marker": "{label}, point {number}",
   "hotspots.close": "Close",
 });
+// requires: popover
 let cards = 0;
 register("hotspots", "[data-u-hotspots]", (figure, { options, listen, cleanups }) => {
   const media = figure.querySelector(".u-hotspots__media");
@@ -47,18 +48,7 @@ register("hotspots", "[data-u-hotspots]", (figure, { options, listen, cleanups }
   close.append(svg);
   let open = null;
   const place = () => {
-    if (!open) return;
-    const gap = 22;
-    const edge = 8;
-    const x = open.offsetLeft;
-    const y = open.offsetTop;
-    const width = card.offsetWidth;
-    const height = card.offsetHeight;
-    const left = Math.max(edge, Math.min(x - width / 2, media.clientWidth - width - edge));
-    let top = y + gap;
-    if (top + height > media.clientHeight - edge && y - gap - height >= edge) top = y - gap - height;
-    card.style.left = `${left}px`;
-    card.style.top = `${top}px`;
+    if (open) api.place(card, open, false, { within: media, contain: true, center: true, gap: 8 });
   };
   const hide = (focus) => {
     if (!open) return;

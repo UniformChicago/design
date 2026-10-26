@@ -69,7 +69,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
   </div>
   <div class="u-stat">
     <dt>Closed this quarter</dt>
-    <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
+    <dd data-u-state="unknown">Unknown</dd>
     <dd class="u-stat__note">Counts arrive after month end</dd>
   </div>
   <div class="u-stat">

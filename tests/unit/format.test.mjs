@@ -50,7 +50,7 @@ function fake() {
   return element;
 }
 
-test("four empty states have distinct wording; unknown is an aria-hidden dash plus a hidden word", () => {
+test("four empty states have distinct wording; unknown is the visible word Unknown", () => {
   const states = [
     ["unknown", null],
     ["not-applicable", { state: "not-applicable" }],
@@ -65,10 +65,9 @@ test("four empty states have distinct wording; unknown is an aria-hidden dash pl
   }
   const unknown = fake();
   F.put(unknown, undefined);
-  assert.equal(unknown.children[0].attrs["aria-hidden"], "true");
-  assert.equal(unknown.children[0].textContent, "—");
-  assert.equal(unknown.children[1].className, "u-sr");
-  assert.equal(unknown.children[1].textContent, "Unknown");
+  // Unknown is words anyone can see, like not-applicable and withheld; no dash stands in for them.
+  assert.equal(unknown.textContent, "Unknown");
+  assert.equal(unknown.children.length, 0);
   const zero = fake();
   F.put(zero, 0, { as: "currency", digits: 0 });
   assert.equal(zero.children[0].textContent, "$0");

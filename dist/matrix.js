@@ -4,7 +4,6 @@
 (function (root) {
   const EN = {
     "matrix.title": "Comparison",
-    "matrix.none": "No data",
     "matrix.attribute": "Attribute",
     "matrix.best": "Best",
     "matrix.lower": "lower is better",
@@ -32,6 +31,18 @@
     return e;
   };
   const span = (c, ...k) => ["span", { class: c }, ...k];
+  const KINDS = ["unknown", "not-applicable", "withheld", "zero"];
+  // An empty cell takes its words from UniformFormat.empty, so a matrix says "Unknown" as every other part does.
+  const gap = (v, locale, own, fmt) => {
+    if (!root.UniformFormat) throw new Error("matrix.js needs format.js for empty cells");
+    const kind = v == null ? "unknown" : v.state,
+      e = root.UniformFormat.empty(kind, { locale, strings: own, amount: fmt(0) });
+    return [
+      "td",
+      { "data-u-state": e.kind },
+      ...(e.srText ? [["span", { "aria-hidden": "true" }, e.text], span("u-sr", e.srText)] : [e.text]),
+    ];
+  };
   function layout(o) {
     const { records: C = [], rows: M = [], locale = "en", format: F = {} } = o,
       s = words(locale, o.strings),
@@ -43,13 +54,17 @@
         (r) =>
           (r.better && r.better != "lower" && r.better != "higher") ||
           r.values.length != C.length ||
-          r.values.some((v) => v != null && (!Number.isFinite(v) || v < 0 || v > (r.max ?? Infinity))),
+          r.values.some((v) =>
+            v != null && typeof v == "object"
+              ? !KINDS.includes(v.state)
+              : v != null && (!Number.isFinite(v) || v < 0 || v > (r.max ?? Infinity)),
+          ),
       )
     )
       throw new RangeError("Invalid matrix data");
     const body = M.map((r) => {
       const fmt = new Intl.NumberFormat(locale, { ...F, ...r.format, roundingMode: "trunc" }).format,
-        K = r.values.filter((v) => v != null),
+        K = r.values.filter((v) => typeof v == "number"),
         top = r.max ?? (Math.max(...K) || 1),
         mark = r.better && K.length > 1 && Math.min(...K) != Math.max(...K),
         pick = r.better == "lower" ? Math.min(...K) : Math.max(...K);
@@ -63,13 +78,8 @@
           ...(r.better ? [span("u-matrix__note", s(r.better))] : []),
         ],
         ...r.values.map((v) =>
-          v == null
-            ? [
-                "td",
-                { "data-u-state": "unknown" },
-                ["span", { "aria-hidden": "true" }, "—"],
-                span("u-sr", s("none")),
-              ]
+          typeof v != "number"
+            ? gap(v, locale, o.strings, fmt)
             : [
                 "td",
                 mark && v == pick ? { "data-u-best": "" } : {},

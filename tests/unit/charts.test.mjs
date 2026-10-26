@@ -546,3 +546,56 @@ test("compact chart labels truncate and never round up, in every locale", () => 
     });
   }
 });
+
+test("null is unknown: a bar is not drawn, a dash and the word Unknown stand in, and only null may be missing", () => {
+  const bar = {
+    type: "bar",
+    table: true,
+    labels: ["a", "b", "c"],
+    series: [{ label: "S", values: [40, null, 10] }],
+  };
+  assert.equal(marks(bar).length, 2);
+  const html = render(bar);
+  assert.match(html, /aria-label="[^"]*b S Unknown/);
+  assert.match(html, /data-u-states="unknown"[^>]*>\u2014<title>Unknown<\/title><\/text>/);
+  assert.match(html, /<td class="u-table__num">Unknown<\/td>/);
+  assert.doesNotMatch(html, /NaN|undefined/);
+  assert.deepEqual(lintDesign(html, catalog), []);
+  // The scale comes from the known values only.
+  assert.deepEqual(domain(bar), [0, 40]);
+  // A mark removed without an unknown text standing for it is a finding; so is a mark under an unknown text.
+  const drawn = html.match(/<rect[^>]*data-u-value="10"[^>]*><\/rect>/)[0];
+  const dropped = lintDesign(html.replace(drawn, ""), catalog).filter((f) => f.rule === "chart-honesty");
+  assert.ok(
+    dropped.some((f) =>
+      /may be missing only where a value text states data-u-states="unknown"/.test(f.message),
+    ),
+  );
+  const note = html.match(/<text[^>]*data-u-states="unknown"[^>]*>/)[0];
+  const lie = note.replace(/ x="[\d.]+%"/, ' x="18.33%"');
+  assert.ok(lintDesign(html.replace(note, lie), catalog).some((f) => f.rule === "chart-honesty"));
+});
+
+test("null breaks a line: no vertex and no point at the gap, and a stack refuses null", () => {
+  const line = {
+    type: "line",
+    labels: ["a", "b", "c", "d"],
+    series: [{ label: "S", values: [10, null, 30, 40] }],
+  };
+  assert.equal(marks(line).length, 3);
+  const html = render(line);
+  const path = /class="u-sparkline__line"[^>]*d="([^"]*)"/.exec(html)[1];
+  assert.equal(path.split("M").length - 1, 2, path);
+  assert.equal(path.split("L").length - 1, 1, path);
+  assert.match(html, /aria-label="[^"]*b S Unknown/);
+  assert.deepEqual(lintDesign(html, catalog), []);
+  const spark = render({ ...line, spark: true });
+  assert.doesNotMatch(spark, /NaN|undefined/);
+  assert.throws(
+    () => layout({ type: "stacked", labels: ["a"], series: [{ label: "S", values: [null] }] }),
+    RangeError,
+  );
+  assert.throws(() => layout({ ...bars, series: [{ label: "S", values: [1, undefined, 2] }] }), RangeError);
+  // Nothing known at all is the empty state.
+  assert.match(render({ ...bars, series: [{ label: "S", values: [null, null, null] }] }), /No data/);
+});

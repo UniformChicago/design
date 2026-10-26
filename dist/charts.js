@@ -1,10 +1,13 @@
-// Honest SVG charts: layout() is pure, render() gives markup, draw() writes the DOM.
+// Honest SVG charts: layout() is pure, render() gives markup, draw() writes the DOM. A value of null is unknown:
+// a line breaks (no vertex), a bar is not drawn, and a dash labeled "Unknown" stands where the mark would be.
+// A stacked chart refuses null, since its total would be a made-up number.
 (function (root) {
   // Words: the strings option, else UniformStrings (strings.js), else English.
   const EN = {
     "chart.low": "Low",
     "chart.high": "High",
     "chart.none": "No data",
+    "chart.unknown": "Unknown",
     "chart.title": "Chart data",
     "chart.table": "Data table",
     "chart.category": "Category",
@@ -86,11 +89,15 @@
       N = L.length;
     if (
       R.length > 3 ||
-      R.some((r) => r.values.length != N || r.values.some((v) => !Number.isFinite(v) || (!line && v < 0)))
+      R.some(
+        (r) =>
+          r.values.length != N ||
+          r.values.some((v) => (v === null ? stack : !Number.isFinite(v) || (!line && v < 0))),
+      )
     )
       throw new RangeError("Invalid chart data");
     const [W, H, x0, x1, y0, y1] = spark ? [240, 56, 20, 220, 22, 46] : [320, 180, 8, 312, 18, 156],
-      all = R.flatMap((r) => r.values),
+      all = R.flatMap((r) => r.values).filter((v) => v !== null),
       none = !all.length,
       max = Math.max(...(stack ? L.map((_, i) => R.reduce((a, r) => a + r.values[i], 0)) : all)),
       min = Math.min(...all),
@@ -105,10 +112,15 @@
       T = [],
       A = [],
       E = [],
+      unknown =
+        o.strings?.unknown ??
+        o.strings?.["chart.unknown"] ??
+        root.UniformFormat?.empty("unknown", { locale }).text ??
+        s("unknown"),
       cr = rank(N),
       br = rank(N * (stack ? 1 : R.length)),
       add = (...a) => kids.push(a),
-      t = (c, x, y, v, raw, p) => {
+      t = (c, x, y, v, raw, p, a, ...rest) => {
         const n = [
           "text",
           {
@@ -116,8 +128,10 @@
             x: f((x / W) * 100) + "%",
             y: f((y / H) * 100) + "%",
             ...(raw != null && { "data-u-states": raw }),
+            ...a,
           },
           v,
+          ...rest,
         ];
         T.push(n);
         // Width in rem of the text, and its offset from y (the stylesheet's translateY).
@@ -130,6 +144,9 @@
           o: c == "label" ? 1.1 : line ? -0.55 : -0.27,
         });
       },
+      // The dash where an unknown value would be drawn; its title and the aria-label say Unknown.
+      gap = (r, j, x, y, p) =>
+        t("value", x, y, "\u2014", "unknown", p, { "data-u-series": j + 1 }, ["title", {}, unknown]),
       m = (tag, r, j, i, a) =>
         add(tag, {
           class: `${B}__${line ? "point" : "bar"}`,
@@ -147,12 +164,21 @@
           add("path", {
             class: `${B}__line`,
             "data-u-series": j + 1,
-            d: r.values.map((v, i) => `${i ? "L" : "M"}${f(X(i))} ${Y(v)}`).join(""),
+            d: r.values
+              .map((v, i) =>
+                v === null ? "" : `${i && r.values[i - 1] !== null ? "L" : "M"}${f(X(i))} ${Y(v)}`,
+              )
+              .join(""),
           });
-          const [a, z] = [Math.min(...r.values), Math.max(...r.values)],
+          const known = r.values.filter((v) => v !== null),
+            [a, z] = [Math.min(...known), Math.max(...known)],
             K = new Set([0, N - 1, r.values.indexOf(a), r.values.indexOf(z)]);
           for (const i of spark ? K : r.values.keys()) {
             const v = r.values[i];
+            if (v == null) {
+              if (!spark && v === null) gap(r, j, X(i), Y(lo), 100 + j * 10 + 4);
+              continue;
+            }
             m("circle", r, j, i, { cx: f(X(i)), cy: Y(v), r: 3 });
             if (K.has(i))
               t(
@@ -167,8 +193,9 @@
         } else
           r.values.forEach((v, i) => {
             const w = (cw * 0.7) / (stack ? 1 : R.length),
-              x = x0 + i * cw + cw * 0.15 + (stack ? 0 : j * w),
-              top = stack ? (A[i] = (A[i] || 0) + v) : v;
+              x = x0 + i * cw + cw * 0.15 + (stack ? 0 : j * w);
+            if (v === null) return gap(r, j, x + w / 2, Y(0), 100 + br[i * R.length + j]);
+            const top = stack ? (A[i] = (A[i] || 0) + v) : v;
             m("rect", r, j, i, { x: f(x), y: Y(top), width: f(w), height: f(v * k) });
             if (!stack || j == R.length - 1)
               t(
@@ -204,7 +231,8 @@
       if (need > 10) b.n[1]["data-u-min"] = need > 48 ? 99 : Math.ceil(need / 4) * 4;
     });
     const title = o.title ?? s("title"),
-      desc = L.map((l, i) => `${l} ${R.map((r) => r.label + " " + fmt(r.values[i])).join(", ")}`).join("; ");
+      show = (v) => (v === null ? unknown : fmt(v)),
+      desc = L.map((l, i) => `${l} ${R.map((r) => r.label + " " + show(r.values[i])).join(", ")}`).join("; ");
     return {
       nodes: [
         [
@@ -244,7 +272,7 @@
                   "",
                   title,
                   [s("category"), ...R.map((r) => r.label)],
-                  L.map((l, i) => [l, ...R.map((r) => fmt(r.values[i]))]),
+                  L.map((l, i) => [l, ...R.map((r) => show(r.values[i]))]),
                 ),
               ],
             ]

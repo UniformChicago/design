@@ -7,6 +7,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## States
 
 - pending
+- applying
 - approved
 - rejected
 - needs-review
@@ -18,18 +19,18 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Requirements
 
 - Review bar (u-review): Approve, Edit and Reject are real buttons marked data-u-review="approve|edit|reject"; each has a sentence under it (u-review__effect, from the adopter) that states its effect before the click, and the button names it with aria-describedby, for example "Approve: sends the email to 3 recipients". Without the script the buttons still submit nothing; the adopter wires them.
-- The script raises a cancelable uniform:review event on the bar, detail { decision, key }; key is an idempotency key for that attempt, replaced after each decision, so a retried send of the same attempt repeats it. Approve applies at once (data-u-state="approved") and the toast part shows data-u-applied with Undo for data-u-undo milliseconds (default 10000); Undo raises uniform:review with decision "undo" and the bar returns to pending. Edit changes no state. Reject sets rejected.
-- Apply plus undo for email: apply the approval at once in the interface, and hold the actual send in an outbox for at least the Undo window (it waits a few seconds so undo works). Undo cancels the queued send. Say so in the effect or applied text.
+- The script raises a cancelable uniform:review event on the bar, detail { decision, key, waitUntil(promise) }; key is an idempotency key, replaced after each applied decision (a failed one keeps it, so a retry repeats it). Approve and Reject apply at once (data-u-state="approved" or "rejected") and the toast shows Undo for data-u-undo milliseconds (default 10000); data-u-applied is the approve sentence (default "Approved."), and when the window closes the status line drops its Undo wording. Undo raises decision "undo" and the bar returns to pending. The window pauses while keyboard focus is in the bar or toast. A listener that must confirm first calls event.detail.waitUntil(promise): the bar is data-u-state="applying" until it settles, then applies, or on rejection returns to pending with a failure message. Edit changes no state. Focus moves to the status line after a decision; the toast is the live announcement.
+- Apply plus undo for email: apply the approval at once in the interface and hold the actual send in an outbox for at least the Undo window; Undo cancels the queued send. Say so in the effect or applied text, with the same number of seconds as data-u-undo.
 - Diff (u-diff): insertions are <ins class="u-diff__ins"> and deletions <del class="u-diff__del">, each with a visible + or − glyph, an underline or strike-through and a wash, and a .u-sr "Added:" or "Removed:" label in the markup, so a change never rests on color. u-diff--split puts u-diff__side Before and After next to each other; inline puts them in one u-diff__text; a u-diff__field row is name, before, after. Both stack when the container is narrower than 36rem.
 - Provenance (u-provenance): who or what produced a value (u-provenance__who, such as "Drafted by agent" or "Edited by you"), an optional u-provenance__source and a <time class="u-provenance__time" datetime>. The script rewrites the time with Intl.DateTimeFormat in the page's language; the markup's own text shows without it.
-- Needs review is data-u-state="needs-review" on a row, card or field: an edge on the inline start, with a u-tag u-tag--warn u-review-mark inside that draws the warning glyph and says "Needs review". Status never rests on color alone.
+- Needs review is the attribute data-u-needs-review on a u-diff__field, a u-review__item, a u-card or a table row: an edge on the inline start, with a u-tag u-tag--warn u-review-mark inside that draws the warning glyph and says "Needs review". Status never rests on color alone.
 
 ## Customization
 
 - Effect sentences and button labels
 - data-u-undo (Undo window, ms) and data-u-applied (applied sentence)
 - Provenance wording and time
-- Strings review.applied, review.rejected and review.undone
+- Strings review.applied, review.rejected, review.undone, review.applying and review.failed
 
 ## Dependencies
 
@@ -60,6 +61,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-button--quiet`
 - `u-button--danger`
 - `u-review__status`
+- `u-review__item`
 - `u-tag`
 - `u-tag--warn`
 - `u-review-mark`
@@ -79,14 +81,15 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Markup
 
 ```html
-<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds.
-     Sending email: the server queues the message in an outbox and waits a few seconds (at least the Undo window)
-     so undo works; the event fires at once, the send does not. -->
+<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds
+     (10000 is 10 seconds) and the applied sentence must say the same time. Sending email: the server queues the
+     message in an outbox and waits at least the Undo window so undo works; the event fires at once, the send
+     does not. A listener that must confirm first calls event.detail.waitUntil(promise). -->
 <section
   class="u-review"
   aria-labelledby="review-title"
   data-u-undo="10000"
-  data-u-applied="Approved. The email waits a few seconds before it sends, so Undo works."
+  data-u-applied="Approved. The email waits 10 seconds before it sends, so you can undo it."
 >
   <h2 class="u-review__title" id="review-title">Reply drafted by the agent</h2>
   <p class="u-provenance" data-u-source="agent">
@@ -127,9 +130,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
   <p class="u-review__status" role="status"></p>
 </section>
 
-<!-- Needs review on a row and a field: the state is data-u-state, the marker carries the glyph and the words. -->
+<!-- Needs review on a row and a field: the opt-in attribute is data-u-needs-review, the marker carries the glyph and the words. -->
 <ul>
-  <li data-u-state="needs-review">
+  <li class="u-review__item" data-u-needs-review>
     <span class="u-tag u-tag--warn u-review-mark">Needs review</span>
     Price changed on 12 Elm Street
     <span class="u-provenance" data-u-source="you">
@@ -167,7 +170,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 </div>
 
 <div class="u-diff" role="group" aria-label="Changes to listing fields">
-  <div class="u-diff__field" data-u-state="needs-review">
+  <div class="u-diff__field" data-u-needs-review>
     <p class="u-diff__name">List price <span class="u-tag u-tag--warn u-review-mark">Needs review</span></p>
     <p class="u-diff__before">
       <del class="u-diff__del"><span class="u-sr">Removed: </span>$425,000</del>

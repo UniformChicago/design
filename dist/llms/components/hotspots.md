@@ -27,6 +27,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 - design.css
 - behaviors/core.js
+- behaviors/popover.js
 - behaviors/hotspots.js
 - UniformInteractions.mount(document)
 

@@ -93,22 +93,9 @@
         option.scrollIntoView?.({ block: "nearest" });
       };
       const place = () => {
-        const css = popup.style;
-        css.maxBlockSize = css.insetBlockEnd = css.marginBlockStart = "";
-        const view = root.visualViewport;
-        const top = view ? view.offsetTop : 0;
-        const bottom = top + (view ? view.height : root.innerHeight);
-        const at = field.getBoundingClientRect();
-        const below = bottom - at.bottom - 8;
-        const above = at.top - top - 8;
-        if (popup.scrollHeight > below && above > below) {
-          css.insetBlockEnd = `${box.getBoundingClientRect().bottom - at.top + 4}px`;
-          css.marginBlockStart = "0";
-          css.maxBlockSize = `${above}px`;
-        } else {
-          css.maxBlockSize = `${Math.max(below, 120)}px`;
-          if (below < 120) popup.scrollIntoView?.({ block: "nearest" });
-        }
+        api.place(popup, field, false, { within: box, fit: true, across: false, gap: 4 });
+        if (popup.getBoundingClientRect().bottom > (root.visualViewport?.height ?? root.innerHeight))
+          popup.scrollIntoView?.({ block: "nearest" });
       };
       const show = (on) => {
         open = on && doc.activeElement === input;

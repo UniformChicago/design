@@ -2,6 +2,7 @@
 // this data, so they work without JavaScript. Regenerate them with:  node tests/fixtures/charts-data.mjs --write
 // (then prettier --write catalog/examples/charts.html).
 import { writeFileSync } from "node:fs";
+import "../../interactions/format.js";
 import "../../interactions/charts.js";
 import "../../interactions/matrix.js";
 

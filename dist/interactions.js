@@ -781,22 +781,9 @@
         option.scrollIntoView?.({ block: "nearest" });
       };
       const place = () => {
-        const css = popup.style;
-        css.maxBlockSize = css.insetBlockEnd = css.marginBlockStart = "";
-        const view = root.visualViewport;
-        const top = view ? view.offsetTop : 0;
-        const bottom = top + (view ? view.height : root.innerHeight);
-        const at = field.getBoundingClientRect();
-        const below = bottom - at.bottom - 8;
-        const above = at.top - top - 8;
-        if (popup.scrollHeight > below && above > below) {
-          css.insetBlockEnd = `${box.getBoundingClientRect().bottom - at.top + 4}px`;
-          css.marginBlockStart = "0";
-          css.maxBlockSize = `${above}px`;
-        } else {
-          css.maxBlockSize = `${Math.max(below, 120)}px`;
-          if (below < 120) popup.scrollIntoView?.({ block: "nearest" });
-        }
+        api.place(popup, field, false, { within: box, fit: true, across: false, gap: 4 });
+        if (popup.getBoundingClientRect().bottom > (root.visualViewport?.height ?? root.innerHeight))
+          popup.scrollIntoView?.({ block: "nearest" });
       };
       const show = (on) => {
         open = on && doc.activeElement === input;
@@ -1058,18 +1045,7 @@
       close.append(svg);
       let open = null;
       const place = () => {
-        if (!open) return;
-        const gap = 22;
-        const edge = 8;
-        const x = open.offsetLeft;
-        const y = open.offsetTop;
-        const width = card.offsetWidth;
-        const height = card.offsetHeight;
-        const left = Math.max(edge, Math.min(x - width / 2, media.clientWidth - width - edge));
-        let top = y + gap;
-        if (top + height > media.clientHeight - edge && y - gap - height >= edge) top = y - gap - height;
-        card.style.left = `${left}px`;
-        card.style.top = `${top}px`;
+        if (open) api.place(card, open, false, { within: media, contain: true, center: true, gap: 8 });
       };
       const hide = (focus) => {
         if (!open) return;
@@ -1225,29 +1201,55 @@
       delete floating.dataset.uState;
       for (const name of ["top", "left", "position-anchor"]) floating.style.removeProperty(name);
     };
-    function place(floating, anchor, tooltip) {
-      if (anchored) {
+    function place(floating, anchor, tooltip, options = {}) {
+      const { within, contain, gap = 4, edge = 8, center = tooltip, across = true, fit } = options;
+      if (anchored && !within) {
         const name = anchor.style.getPropertyValue("anchor-name") || `--u-anchor-${++anchors}`;
         anchor.style.setProperty("anchor-name", name);
         floating.style.setProperty("position-anchor", name);
         return;
       }
-      floating.dataset.uState = "placed";
-      floating.style.left = "0px";
+      if (!within) {
+        floating.dataset.uState = "placed";
+        floating.style.left = "0px";
+      }
+      if (fit) floating.style.maxBlockSize = "";
       const a = anchor.getBoundingClientRect();
       const f = floating.getBoundingClientRect();
-      const width = anchor.ownerDocument.documentElement.clientWidth;
-      const height = root.innerHeight;
-      const below = a.bottom + 4;
-      const above = a.top - 4 - f.height;
-      const fitsBelow = below + f.height <= height - 8;
-      const fitsAbove = above >= 8;
-      const top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
+      const origin = within?.getBoundingClientRect();
+      const view = fit && root.visualViewport;
+      const page = anchor.ownerDocument.documentElement;
+      const [dx, dy] = origin ? [origin.left + within.clientLeft, origin.top + within.clientTop] : [0, 0];
+      const [x0, y0, x1, y1] =
+        contain && origin
+          ? [dx, dy, dx + within.clientWidth, dy + within.clientHeight]
+          : [
+              0,
+              view ? view.offsetTop : 0,
+              page.clientWidth,
+              view ? view.offsetTop + view.height : root.innerHeight,
+            ];
+      const clamp = (value, size, low, high) => Math.max(low + edge, Math.min(value, high - edge - size));
+      let height = f.height;
+      let top;
+      if (fit) {
+        const room = [y1 - a.bottom - gap - edge, a.top - y0 - gap - edge];
+        const up = f.height > room[0] && room[1] > room[0];
+        const cap = up ? room[1] : Math.max(room[0], 120);
+        floating.style.maxBlockSize = `${cap}px`;
+        height = Math.min(f.height, cap);
+        top = up ? a.top - gap - height : a.bottom + gap;
+      } else {
+        const below = a.bottom + gap;
+        const above = a.top - gap - height;
+        const fitsBelow = below + height <= y1 - edge;
+        const fitsAbove = above >= y0 + edge;
+        top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
+      }
       const rtl = root.getComputedStyle(anchor).direction === "rtl";
-      const left = tooltip ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
-      const clamp = (value, size, limit) => Math.max(8, Math.min(value, limit - 8 - size));
-      floating.style.top = `${clamp(top, f.height, height)}px`;
-      floating.style.left = `${clamp(left, f.width, width)}px`;
+      const left = center ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
+      floating.style.top = `${clamp(top, height, y0, y1) - dy}px`;
+      if (across) floating.style.left = `${clamp(left, f.width, x0, x1) - dx}px`;
     }
     api.place = place;
     register(
@@ -1335,61 +1337,144 @@
   }
   {
     strings({
-      "review.applied": "Approved. The change is applied.",
+      "review.applied": "Approved.",
       "review.rejected": "Rejected. Nothing was applied.",
-      "review.undone": "Approval undone.",
+      "review.undone": "Decision undone.",
+      "review.applying": "Applying…",
+      "review.failed": "Could not complete that. Nothing changed. Try again.",
     });
     register(
       "review",
       ".u-review",
       (bar, { options, listen, cleanups }) => {
         const t = translate(bar, options);
+        const doc = bar.ownerDocument;
         const status = bar.querySelector(".u-review__status");
-        const say = (text) => {
-          if (status) status.textContent = text;
+        if (status) status.tabIndex = -1;
+        const say = (text, live = true) => {
+          if (!status) return;
+          status.setAttribute("aria-live", live ? "polite" : "off");
+          status.textContent = text;
         };
         const fresh = () =>
           root.crypto?.randomUUID ? root.crypto.randomUUID() : `${Date.now()}-${Math.random()}`;
         let key = fresh();
-        const announce = (decision) =>
-          bar.dispatchEvent(
-            new CustomEvent("uniform:review", { bubbles: true, cancelable: true, detail: { decision, key } }),
+        let stop = () => {};
+        let timed = false;
+        const announce = (decision) => {
+          const waits = [];
+          const detail = { decision, key, waitUntil: (promise) => waits.push(Promise.resolve(promise)) };
+          const go = bar.dispatchEvent(
+            new CustomEvent("uniform:review", { bubbles: true, cancelable: true, detail }),
           );
+          return go && waits;
+        };
+        const open = (handle, wait, settle) => {
+          let left = wait;
+          let since = 0;
+          let timer = 0;
+          const inside = (node) =>
+            !!node &&
+            (!!doc.querySelector(".u-toaster")?.contains(node) ||
+              (bar.contains(node) && node.matches(":focus-visible")));
+          const run = () => {
+            since = Date.now();
+            timer = root.setTimeout(guard("review", end), left);
+          };
+          const hold = () => {
+            if (!timer) return;
+            root.clearTimeout(timer);
+            timer = 0;
+            left -= Date.now() - since;
+          };
+          const into = (event) => inside(event.target) && hold();
+          const out = (event) => !timer && !inside(event.relatedTarget) && run();
+          function end() {
+            root.clearTimeout(timer);
+            doc.removeEventListener("focusin", into);
+            doc.removeEventListener("focusout", out);
+            stop = () => {};
+            timed = true;
+            handle.close();
+            timed = false;
+            settle();
+          }
+          doc.addEventListener("focusin", into);
+          doc.addEventListener("focusout", out);
+          stop = end;
+          if (!inside(doc.activeElement)) run();
+        };
+        const apply = (decision, button) => {
+          const rejected = decision === "reject";
+          const text = rejected ? t("review.rejected") : t("review.applied");
+          const during = rejected || !api.toast ? text : bar.dataset.uApplied || text;
+          bar.dataset.uState = rejected ? "rejected" : "approved";
+          key = fresh();
+          bar.removeAttribute("aria-busy");
+          say(during, !api.toast);
+          status?.focus({ preventScroll: true });
+          if (!api.toast) return;
+          let done = false;
+          const settle = () => {
+            if (done) return;
+            done = true;
+            if (bar.dataset.uState === (rejected ? "rejected" : "approved")) say(text, false);
+          };
+          const handle = api.toast(during, {
+            near: status || bar,
+            timeout: 0,
+            undo: () => {
+              done = true;
+              if (!announce("undo")) return;
+              key = fresh();
+              bar.dataset.uState = "pending";
+              say(t("review.undone"));
+              button.focus();
+            },
+            onclose: () => {
+              stop();
+              settle();
+              if (!timed && (!doc.activeElement || doc.activeElement === doc.body))
+                status?.focus({ preventScroll: true });
+            },
+          });
+          open(handle, Number(bar.dataset.uUndo) || 10000, settle);
+        };
         listen(bar, "click", (event) => {
           const button = event.target.closest?.("[data-u-review]");
+          const state = bar.dataset.uState;
           if (
             !button ||
             !bar.contains(button) ||
-            bar.dataset.uState === "approved" ||
-            bar.dataset.uState === "rejected"
+            state === "approved" ||
+            state === "rejected" ||
+            state === "applying"
           )
             return;
           const decision = button.dataset.uReview;
-          if (!announce(decision)) return;
-          key = fresh();
-          if (decision === "reject") {
-            bar.dataset.uState = "rejected";
-            say(t("review.rejected"));
-          } else if (decision === "approve") {
-            bar.dataset.uState = "approved";
-            const applied = bar.dataset.uApplied || t("review.applied");
-            say(applied);
-            api.toast?.(applied, {
-              near: button,
-              timeout: Number(bar.dataset.uUndo) || 10000,
-              undo: () => {
-                if (!announce("undo")) return;
-                key = fresh();
-                bar.dataset.uState = "pending";
-                say(t("review.undone"));
-                button.focus();
-              },
-            });
-          }
+          const waits = announce(decision);
+          if (!waits || (decision !== "approve" && decision !== "reject")) return;
+          if (!waits.length) return apply(decision, button);
+          bar.dataset.uState = "applying";
+          bar.setAttribute("aria-busy", "true");
+          say(t("review.applying"));
+          Promise.all(waits).then(
+            () => bar.isConnected && bar.dataset.uState === "applying" && apply(decision, button),
+            () => {
+              if (!bar.isConnected || bar.dataset.uState !== "applying") return;
+              bar.dataset.uState = "pending";
+              bar.removeAttribute("aria-busy");
+              say(t("review.failed"));
+              button.focus();
+            },
+          );
         });
         bar.dataset.uState ||= "pending";
         bar.dataset.uReady = "";
-        cleanups.push(() => delete bar.dataset.uReady);
+        cleanups.push(() => {
+          stop();
+          delete bar.dataset.uReady;
+        });
       },
       (bar) => {
         delete bar.dataset.uReady;
@@ -1758,10 +1843,16 @@
     strings({ "toast.undo": "Undo", "toast.close": "Dismiss" });
     const toasts = [];
     let placedNear = null;
+    const shown = (element) => !!element.getClientRects().length;
+    function anchorOf(near) {
+      for (let node = near; node; node = node.parentElement) if (node.isConnected && shown(node)) return node;
+      return null;
+    }
+    const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
     function place(region) {
       const doc = region.ownerDocument;
-      const near = placedNear;
-      if (!near?.isConnected || !root.matchMedia?.("(min-width: 40em)").matches) {
+      const near = anchorOf(placedNear);
+      if (!near || !root.matchMedia?.("(min-width: 40em)").matches) {
         delete region.dataset.uState;
         region.style.removeProperty("top");
         region.style.removeProperty("left");
@@ -1877,7 +1968,12 @@
         const focused = item.contains(doc.activeElement);
         item.remove();
         place(region);
-        if (focused) (near?.isConnected ? near : doc.body).focus?.({ preventScroll: true });
+        if (focused) {
+          let back = near;
+          while (back && !(shown(back) && back.matches(FOCUSABLE))) back = back.parentElement;
+          (back || doc.body).focus?.({ preventScroll: true });
+        }
+        options.onclose?.();
       }
       entry.close = close;
       toasts.push(entry);

@@ -4,6 +4,9 @@
 //   action    { label, run }: any other one button
 //   near      the element the person acted on: on a wider screen the toasts appear next to it, below it or,
 //             where the stack would not fit, above it, always inside the viewport
+//             (an element with no box, such as a hidden button, counts as absent: its nearest visible
+//             ancestor stands in)
+//   onclose   a function called when the toast leaves, however it left
 //   timeout   milliseconds before it leaves (default 6000); a toast with a button stays until it is
 //             dismissed (default 0), so a keyboard user can always reach its Undo
 // The time stops while the pointer is over the region or focus is in it, and starts again in full after.
@@ -13,10 +16,17 @@ strings({ "toast.undo": "Undo", "toast.close": "Dismiss" });
 const toasts = [];
 let placedNear = null;
 // The whole stack next to the element that acted: below it if it fits, else above it, else as low as it fits.
+const shown = (element) => !!element.getClientRects().length;
+// The element to line up with: the one that acted, else its nearest ancestor that has a box.
+function anchorOf(near) {
+  for (let node = near; node; node = node.parentElement) if (node.isConnected && shown(node)) return node;
+  return null;
+}
+const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
 function place(region) {
   const doc = region.ownerDocument;
-  const near = placedNear;
-  if (!near?.isConnected || !root.matchMedia?.("(min-width: 40em)").matches) {
+  const near = anchorOf(placedNear);
+  if (!near || !root.matchMedia?.("(min-width: 40em)").matches) {
     delete region.dataset.uState;
     region.style.removeProperty("top");
     region.style.removeProperty("left");
@@ -138,7 +148,12 @@ function toast(message, options = {}) {
     const focused = item.contains(doc.activeElement);
     item.remove();
     place(region);
-    if (focused) (near?.isConnected ? near : doc.body).focus?.({ preventScroll: true });
+    if (focused) {
+      let back = near;
+      while (back && !(shown(back) && back.matches(FOCUSABLE))) back = back.parentElement;
+      (back || doc.body).focus?.({ preventScroll: true });
+    }
+    options.onclose?.();
   }
   entry.close = close;
   toasts.push(entry);

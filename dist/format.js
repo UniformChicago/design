@@ -89,10 +89,10 @@
     };
   }
 
-  // Four empty values, four wordings (unknown, not-applicable, zero, withheld); a dash is never the only signal.
+  // Four empty values, four wordings (unknown, not-applicable, zero, withheld), each in words anyone can see.
   function empty(kind, options = {}) {
     const t = words(options.scope, options);
-    if (kind === "unknown") return { kind, text: "—", srText: t("format.unknown") };
+    if (kind === "unknown") return { kind, text: t("format.unknown") };
     if (kind === "not-applicable") return { kind, text: t("format.notApplicable") };
     if (kind === "withheld") return { kind, text: t("format.withheld") };
     if (kind === "zero")

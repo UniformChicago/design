@@ -15,10 +15,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Requirements
 
-- Draw it from data: UniformMatrix.draw(element, { title, records: ["A", "B"], rows: [{ label, values: [..], better: "higher" | "lower", max, format }] }), or UniformMatrix.render(spec) for static markup. The output is plain markup with no script behind it, so a build step can render it once and the page needs neither matrix.js nor any other script. Two to four records; a value is a number from zero up or null for unknown; anything else throws a RangeError.
+- Draw it from data: UniformMatrix.draw(element, { title, records: ["A", "B"], rows: [{ label, values: [..], better: "higher" | "lower", max, format }] }), or UniformMatrix.render(spec) for static markup. The output is plain markup with no script behind it, so a build step can render it once and the page needs neither matrix.js nor any other script. Two to four records; a value is a number from zero up, null for unknown, or { state: "unknown" | "not-applicable" | "withheld" | "zero" }; anything else throws a RangeError.
 - Each row has one scale from zero to its largest value (or row.max, to share a scale with other rows) for all of its records, so bar lengths in a row compare. The bar is a rect inside an aria-hidden svg; the value is always written beside it, and the svg states its value and maximum in data-u-value and data-u-max.
 - better: "higher" or "lower" marks the best cell with the word Best, a heavier edge and data-u-best, and states which direction wins in the row header ("lower is better"). Ties for best are all marked; a row where every value is equal, or with one known value, marks none.
-- An unknown value is a dash with the words No data, never a zero or an empty bar. Numbers use Intl with the nearest lang (format option) and are truncated to the digits shown, never rounded up.
+- An empty cell is written in words from UniformFormat.empty (Unknown, Not applicable, Withheld, or the amount and "none" for zero), muted, with data-u-state set to the kind, never a zero or an empty bar; load format.js before matrix.js. Numbers use Intl with the nearest lang (format option) and are truncated to the digits shown, never rounded up.
 - The table sits in a named scroll region (role="region", tabindex="0") with the attribute column and the header sticky, so on a narrow screen the first column stays and the records scroll; keep the record names short.
 
 ## Customization
@@ -33,6 +33,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - design.css
 - widgets.css
 - matrix.js (only to draw from data in the browser or at build time)
+- format.js (the words of an empty cell)
 
 ## Limitations
 
@@ -250,7 +251,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
               <rect class="u-matrix__fill" width="29.27" height="6"></rect></svg
             ><span class="u-matrix__best">Best</span>
           </td>
-          <td data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">No data</span></td>
+          <td data-u-state="unknown">Unknown</td>
         </tr>
         <tr>
           <th scope="row" data-u-better="lower">
