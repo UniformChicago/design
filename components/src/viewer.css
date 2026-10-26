@@ -3,10 +3,10 @@
    CSS scroll snap that lists every photo, grouped by room, under a grab handle.
      <dialog id="photos" class="u-viewer" aria-label="Photos">
        <div class="u-viewer__content">
-         <button type="button" class="u-viewer__close" data-u-dialog-close aria-label="Close">…</button>
-         <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>…</button>
+         <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__close" data-u-dialog-close aria-label="Close">…</button>
+         <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>…</button>
          <img src="…" alt="…" width="1600" height="1067" />
-         <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>…</button>
+         <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>…</button>
          <p class="u-viewer__caption">…</p>
        </div>
      </dialog>
@@ -139,64 +139,23 @@
   display: none;
 }
 
+/* Close, previous and next are .u-icon-button.u-icon-button--overlay; this file only places them. */
 .u-viewer__close {
   position: absolute;
   top: var(--u-space-5);
   inset-inline-end: var(--u-space-5);
-  background: var(--u-color-surface);
-  border: 0;
-  box-shadow:
-    0 0 0 1px var(--u-color-border-strong),
-    var(--u-elevation-1);
-  color: var(--u-color-on-surface);
-  width: 48px;
-  height: 48px;
-  border-radius: var(--u-radius-full);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: var(--u-z-sticky);
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
-}
-
-.u-viewer__close svg {
-  width: 24px;
-  height: 24px;
 }
 
 .u-viewer__nav {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  background: var(--u-color-surface);
-  border: 0;
-  box-shadow:
-    0 0 0 1px var(--u-color-border-strong),
-    var(--u-elevation-1);
-  color: var(--u-color-on-surface);
-  width: 56px;
-  height: 56px;
-  border-radius: var(--u-radius-full);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-block-start: calc(var(--u-target-coarse) / -2);
   z-index: var(--u-z-sticky);
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-viewer__nav[hidden] {
   display: none;
-}
-
-.u-viewer__nav svg {
-  width: 24px;
-  height: 24px;
 }
 
 /* The chevrons point at the previous and next photo, so they mirror where the buttons swap sides. */
@@ -403,8 +362,6 @@
     top: calc((var(--u-viewer-bar) - var(--u-target-coarse)) / 2);
     align-self: flex-end;
     flex: none;
-    width: var(--u-target-coarse);
-    height: var(--u-target-coarse);
     margin: calc((var(--u-viewer-bar) + var(--u-target-coarse)) / -2) var(--u-space-2)
       calc((var(--u-viewer-bar) - var(--u-target-coarse)) / 2);
   }
@@ -414,41 +371,9 @@
   }
 }
 
-/* The close and navigation controls are opaque (they sit over photos), so their layers are gradients over
-   the surface. */
-@media (any-hover: hover) {
-  .u-viewer__close:hover,
-  .u-viewer__nav:hover {
-    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
-  }
-}
-
-/* Pressed */
-.u-viewer__close:active {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  transform: scale(var(--u-state-pressed-scale));
-}
-
-.u-viewer__nav:active:not([disabled]) {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  transform: translateY(-50%) scale(var(--u-state-pressed-scale));
-}
-
-/* Forced colors: the controls keep an edge, and the handle is drawn in the text color. Increased contrast
-   gives the controls the strong border over the photo. */
+/* Forced colors: the handle is drawn in the text color. */
 @media (forced-colors: active) {
-  .u-viewer__close,
-  .u-viewer__nav {
-    border: 1px solid ButtonText;
-  }
   .u-viewer__content::before {
     background: CanvasText;
-  }
-}
-
-@media (prefers-contrast: more) {
-  .u-viewer__close,
-  .u-viewer__nav {
-    box-shadow: 0 0 0 2px var(--u-color-border-strong);
   }
 }

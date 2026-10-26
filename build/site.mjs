@@ -141,9 +141,9 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
       <span class="u-shell-header__actions">
-        <nav class="s-pages" aria-label="Site navigation"><a class="u-button u-button--quiet u-button--icon" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
-        <button type="button" class="u-button u-button--quiet s-theme u-button--icon" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
-        <a class="u-button u-button--quiet u-button--icon" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
+        <nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
+        <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
+        <a class="u-icon-button" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
       </span>
 
     </header>`;

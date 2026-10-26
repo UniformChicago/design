@@ -172,12 +172,12 @@
   max-width: 320px;
 }
 
+/* The clear-selection control is a .u-icon-button.u-icon-button--overlay in the panel's header row: its own
+   line above the photos, at the end, so it never covers an image at rest. */
 .u-map__dismiss {
-  position: absolute;
-  top: var(--u-space-2);
-  inset-inline-end: var(--u-space-2);
-  z-index: var(--u-z-raised);
-  background: var(--u-color-surface);
+  display: grid;
+  margin-inline-start: auto;
+  margin-block-end: var(--u-space-2);
 }
 
 .u-map__sheet > [data-u-selection-empty] {
@@ -192,12 +192,6 @@
 .u-map__arrow:dir(rtl) {
   /* lint-allow physical: mirrors the arrow glyph under :dir(rtl) */
   transform: scaleX(-1);
-}
-
-.u-map__dismiss svg {
-  position: static;
-  width: 20px;
-  height: 20px;
 }
 
 /* Phones: the details are a sheet on CSS scroll snap. The section is a full-screen scroller holding a
@@ -327,13 +321,9 @@
     position: sticky;
     top: calc((var(--u-map-bar) - var(--u-target-coarse)) / 2 + env(safe-area-inset-top));
     inset-inline-end: auto;
-    display: grid;
-    inline-size: var(--u-target-coarse);
-    block-size: var(--u-target-coarse);
     margin-block: calc((var(--u-target-coarse) + 5px) / -2)
       calc((var(--u-map-bar) - var(--u-target-coarse)) / 2);
     margin-inline: auto var(--u-space-2);
-    box-shadow: 0 0 0 1px var(--u-color-border);
   }
 }
 
@@ -341,19 +331,12 @@
   .u-map__canvas a:hover rect {
     stroke-width: 5;
   }
-  .u-map__dismiss:hover {
-    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
-  }
 }
 
 /* Pressed */
 .u-map__canvas a:active rect {
   stroke-width: 5;
   fill: var(--u-state-pressed-layer);
-}
-
-.u-map__dismiss:active {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 
 /* Compact property rows: keep photo and metadata aligned instead of stretching grid tracks. */

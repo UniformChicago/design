@@ -13,10 +13,18 @@
   stroke: var(--u-color-on-surface-muted);
 }
 
+/* Leaflet's zoom bar wears the same radius, rim, elevation and size as the joined stack below. */
+.u-geo-map .leaflet-bar {
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-md);
+  box-shadow: var(--u-elevation-1);
+  overflow: hidden;
+}
+
 .u-geo-map .leaflet-bar a {
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  border-color: var(--u-color-border);
+  border-color: var(--u-color-border-strong);
   width: var(--u-target-coarse);
   height: var(--u-target-coarse);
   display: flex;
@@ -35,37 +43,32 @@
   color: var(--u-color-link);
 }
 
+/* The joined stack of map controls. Each button is a .u-icon-button; the group only joins them, wearing the
+   same radius, rim and elevation as an overlay icon button and clipping the buttons to its rounded edge. */
 .u-geo-map__zoom {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--u-color-border);
+  border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
+  box-shadow: var(--u-elevation-1);
+  background: var(--u-color-surface);
   overflow: hidden;
 }
 
-.u-geo-map__zoom button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--u-target-coarse);
-  height: var(--u-target-coarse);
-  border: 0;
-  background: var(--u-color-surface);
-  color: var(--u-color-on-surface);
-  font: var(--u-font-size-section) var(--u-font-sans);
-  cursor: pointer;
+.u-geo-map__zoom .u-icon-button {
+  position: relative;
+  background-color: var(--u-color-surface);
+  border-color: transparent;
+  box-shadow: none;
 }
 
-.u-geo-map__zoom svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.u-geo-map__zoom button + button {
-  border-top: 1px solid var(--u-color-border);
+/* A straight divider between joined buttons, drawn on the lower one's top edge. */
+.u-geo-map__zoom .u-icon-button + .u-icon-button::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  border-block-start: 1px solid var(--u-color-border-strong);
 }
 
 .u-geo-map .maplibregl-ctrl-attrib {
@@ -85,12 +88,12 @@
 /* The zoom controls are opaque over the map, so their layers are gradients over the surface. */
 @media (any-hover: hover) {
   .u-geo-map .leaflet-bar a:hover,
-  .u-geo-map__zoom button:hover {
+  .u-geo-map__zoom .u-icon-button:hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
 }
 
 .u-geo-map .leaflet-bar a:active,
-.u-geo-map__zoom button:active {
+.u-geo-map__zoom .u-icon-button:active {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
