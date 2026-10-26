@@ -1065,6 +1065,12 @@
         (item) => within(item.dataset.uX ?? "") && within(item.dataset.uY ?? ""),
       );
       if (!media || !items.length) return;
+      const written = [...figure.querySelectorAll(".u-hotspots__item")];
+      const band = (item) => Math.floor(Number(item.dataset.uY) / 10);
+      items.sort((a, b) => band(a) - band(b) || Number(a.dataset.uX) - Number(b.dataset.uX));
+      const slots = items.map((item) => item.parentNode);
+      const inList = items.length === written.length && slots.every((parent) => parent === slots[0]);
+      if (inList) slots[0].append(...items);
       const t = translate(figure, options);
       const card = doc.createElement("div");
       card.className = "u-hotspots__card";
@@ -1154,6 +1160,7 @@
       cleanups.push(() => {
         resized?.disconnect();
         hide(false);
+        if (inList) slots[0].append(...written);
         markers.forEach((marker) => marker.remove());
         card.remove();
       });

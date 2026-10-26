@@ -18,6 +18,14 @@ register("hotspots", "[data-u-hotspots]", (figure, { options, listen, cleanups }
     (item) => within(item.dataset.uX ?? "") && within(item.dataset.uY ?? ""),
   );
   if (!media || !items.length) return;
+  // Reading order is visual order: top to bottom in bands of 10% of the height, then left to right. The
+  // legend follows it, so the numbers, the tab order and the list agree; dispose puts the list back.
+  const written = [...figure.querySelectorAll(".u-hotspots__item")];
+  const band = (item) => Math.floor(Number(item.dataset.uY) / 10);
+  items.sort((a, b) => band(a) - band(b) || Number(a.dataset.uX) - Number(b.dataset.uX));
+  const slots = items.map((item) => item.parentNode);
+  const inList = items.length === written.length && slots.every((parent) => parent === slots[0]);
+  if (inList) slots[0].append(...items);
   const t = translate(figure, options);
   const card = doc.createElement("div");
   card.className = "u-hotspots__card";
@@ -111,6 +119,7 @@ register("hotspots", "[data-u-hotspots]", (figure, { options, listen, cleanups }
   cleanups.push(() => {
     resized?.disconnect();
     hide(false);
+    if (inList) slots[0].append(...written);
     markers.forEach((marker) => marker.remove());
     card.remove();
   });

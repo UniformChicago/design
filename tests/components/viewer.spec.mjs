@@ -248,6 +248,8 @@ test.describe("the phone sheet", () => {
         photoTop: photo.getBoundingClientRect().top,
         heading: start.matches(".u-viewer__heading"),
         handle: { top: handleTop, bottom: handleTop + parseFloat(handle.height) },
+        above: parseFloat(handle.top),
+        below: bar - parseFloat(handle.top) - parseFloat(handle.height),
         close: { top: close.top, bottom: close.bottom },
         hits: [
           hit(16, bar / 2),
@@ -292,6 +294,9 @@ test.describe("the phone sheet", () => {
       // The handle and the close control sit inside the bar, above the photo.
       expect(m.handle.top).toBeGreaterThanOrEqual(0);
       expect(m.handle.bottom).toBeLessThanOrEqual(m.barBottom);
+      // Equal space above and below the handle, whichever photo it opened at.
+      expect(Math.abs(m.above - m.below), JSON.stringify(m)).toBeLessThan(1);
+      expect(m.above).toBeGreaterThanOrEqual(8);
       expect(m.close.top).toBeGreaterThanOrEqual(0);
       expect(m.close.bottom).toBeLessThanOrEqual(m.photoTop + 0.5);
       expect(m.hits, JSON.stringify(m)).toEqual(["bar", "bar", "bar", "close"]);

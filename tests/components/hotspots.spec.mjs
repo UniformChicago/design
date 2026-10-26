@@ -78,6 +78,27 @@ eachBundle(["hotspots"], () => {
     await expect(card(page)).toBeVisible();
   });
 
+  test("points written out of order are numbered, tabbed and listed in visual order, and dispose restores the list", async ({
+    page,
+  }) => {
+    const plan = `<figure class="u-hotspots" data-u-hotspots><div class="u-hotspots__media"><img src="/brand/none.png" alt="Plan" width="400" height="300"></div><ol class="u-hotspots__list">
+      <li class="u-hotspots__item" data-u-x="80" data-u-y="80"><span class="u-hotspots__label">Low right</span></li>
+      <li class="u-hotspots__item" data-u-x="70" data-u-y="12"><span class="u-hotspots__label">Top right</span></li>
+      <li class="u-hotspots__item" data-u-x="20" data-u-y="15"><span class="u-hotspots__label">Top left</span></li>
+    </ol></figure>`;
+    await openMedia(page, plan);
+    const names = () =>
+      page
+        .locator(".u-hotspots__marker")
+        .evaluateAll((all) => all.map((el) => el.getAttribute("aria-label")));
+    expect(await names()).toEqual(["Top left, point 1", "Top right, point 2", "Low right, point 3"]);
+    const legend = () =>
+      page.locator(".u-hotspots__label").evaluateAll((all) => all.map((el) => el.textContent));
+    expect(await legend()).toEqual(["Top left", "Top right", "Low right"]);
+    await page.evaluate(() => window.__dispose());
+    expect(await legend()).toEqual(["Low right", "Top right", "Top left"]);
+  });
+
   test("a point near the bottom of a small plan opens its card above it", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await openMedia(page, markup);

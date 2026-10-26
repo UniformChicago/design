@@ -140,6 +140,45 @@ test.describe("finger-tracking sheets", () => {
     await expect(viewer).toBeHidden();
   });
 
+  test("the map sheet's grab handle sits inside the sheet with equal space above and below, for every listing", async ({
+    page,
+  }) => {
+    await page.setViewportSize(phone);
+    await page.goto(map);
+    const ids = await page
+      .locator("[data-u-select]")
+      .evaluateAll((all) => [...new Set(all.map((el) => el.getAttribute("data-u-select")))]);
+    expect(ids.length).toBeGreaterThan(1);
+    for (const id of ids) {
+      await page.locator(`[data-u-select="${id}"]`).first().click();
+      const details = page.locator(".u-map__selection");
+      await expect.poll(() => details.evaluate((element) => element.scrollTop)).toBeGreaterThan(100);
+      const m = await page.locator(".u-map__sheet").evaluate((sheet) => {
+        const handle = getComputedStyle(sheet, "::before");
+        const top = sheet.getBoundingClientRect().top;
+        const above = parseFloat(handle.marginTop);
+        // The content starts right after the dismiss control; the handle is centered between that and the edge.
+        const control = sheet.querySelector(".u-map__dismiss");
+        const next = [...sheet.children]
+          .slice([...sheet.children].indexOf(control) + 1)
+          .find((c) => getComputedStyle(c).position !== "absolute" && c.getBoundingClientRect().height > 0);
+        const below = next.getBoundingClientRect().top - top - above - parseFloat(handle.height);
+        const dismiss = control.getBoundingClientRect();
+        return {
+          above,
+          below,
+          dismissBottom: dismiss.bottom - top,
+          bar: above + parseFloat(handle.height) + below,
+        };
+      });
+      expect(Math.abs(m.above - m.below), `${id}: ${JSON.stringify(m)}`).toBeLessThan(1);
+      expect(m.above).toBeGreaterThanOrEqual(8);
+      expect(m.dismissBottom).toBeLessThanOrEqual(m.bar + 0.5);
+      await details.evaluate(scrollToDismissed);
+      await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
+    }
+  });
+
   test("the grab handle and close controls are visible on phones", async ({ page }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
