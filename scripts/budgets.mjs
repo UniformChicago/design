@@ -7,7 +7,7 @@ import { entryProblems } from "./budget-entries.mjs";
 // runtime latency.
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
-  "core.css": 12320, // +20: base.css names the map placeholder's loading markers on the one busy pulse (one selector)
+  "core.css": 12500, // status ledger markers (+123) and the map placeholder on the one busy pulse (+20); reset to measured +10% at stage close
   "app.css": 8000,
   "site.css": 10000,
   "design.css": 30000,

@@ -1,20 +1,20 @@
-/* Tag / badge. A plain tag is a neutral label on a soft neutral fill; no tag has an outline. A status tag (ok, warn, danger, info) is colored by its
-   meaning role and always carries that role's status marker, the same shape and glyph as .u-status
-   (tokens/registry.json, "status"): success circle ✓, warning triangle !, danger octagon ×, info square i.
-   The marker is drawn by the tag itself, so status never rests on color alone and no extra markup is needed;
-   the words in the tag carry the meaning and the marker is hidden from assistive technology where the
-   browser supports alternative text for generated content. */
+/* Tag / badge, the "ledger" tag: a neutral surface, a hairline border (the border role) and, on a status tag, a
+   2px edge in the status color at the inline start only (it mirrors in right-to-left text). The label is
+   sentence-case sans in the normal text color. A status tag (ok, warn, danger, info) also draws the one shared
+   status marker, a line icon in the status color (components/src/theme.css, "The status marker, drawn once"):
+   check, triangle with !, octagon with a cross, rounded square with i, so status never rests on color alone.
+   A plain tag has the hairline only: no edge and no marker. The tag only places the marker; the words carry the
+   meaning and the marker is decorative: it has no content, so there is nothing to read twice. */
 .u-tag {
+  --u-status-size: 1.25em;
   display: inline-block;
   max-inline-size: 100%;
   padding: var(--u-space-1) var(--u-space-2);
-  /* No outline: the soft fill is the container. The border is kept transparent so forced colors, which
-     drop fills, can draw it. */
-  border: 1px solid transparent;
+  border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
-  background: var(--u-color-neutral-container);
-  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
-  color: var(--u-color-on-surface-muted);
+  background: var(--u-color-surface-raised);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
+  color: var(--u-color-on-surface);
   /* A tag stays on one line where it fits; one wider than its container wraps between words, never inside a
      word. A single word wider than the container cannot wrap and a flex row will not shrink below it, so the tag
      clips at its own edge, as a last resort, rather than push the page wider (see the status tags below). */
@@ -27,7 +27,8 @@
 .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
   display: inline-flex;
   align-items: center;
-  gap: var(--u-space-1);
+  gap: var(--u-space-2);
+  border-inline-start: 2px solid var(--u-status-color);
   overflow: clip;
 }
 
@@ -38,88 +39,15 @@
   }
 }
 
-.u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {
-  content: "i";
-  display: inline-grid;
-  place-items: center;
-  flex: none;
-  box-sizing: border-box;
-  inline-size: 1.4em;
-  block-size: 1.4em;
-  border-radius: var(--u-radius-xs);
-  background: var(--u-color-info);
-  color: var(--u-color-surface);
-  font: 700 var(--u-font-size-label) / var(--u-line-height-none) var(--u-font-sans);
-}
-
-.u-tag--ok {
-  background: var(--u-color-success-container);
-  color: var(--u-color-success);
-}
-
-.u-tag.u-tag--ok::before {
-  content: "\2713";
-  border-radius: var(--u-radius-full);
-  background: var(--u-color-success);
-}
-
-.u-tag--warn {
-  background: var(--u-color-warning-container);
-  color: var(--u-color-warning);
-}
-
-.u-tag.u-tag--warn::before {
-  content: "!";
-  padding-block-start: 0.3em;
-  border-radius: 0;
-  background: var(--u-color-warning);
-  clip-path: polygon(50% 0, 100% 100%, 0 100%);
-}
-
-.u-tag--danger {
-  background: var(--u-color-danger-container);
-  color: var(--u-color-danger);
-}
-
-.u-tag.u-tag--danger::before {
-  content: "\00d7";
-  border-radius: 0;
-  background: var(--u-color-danger);
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
-}
-
-.u-tag--info {
-  background: var(--u-color-info-container);
-  color: var(--u-color-info);
-}
-
-/* The words carry the meaning: the glyph is given empty alternative text so it is not read twice. */
-@supports (content: "x" / "") {
-  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {
-    content: "i" / "";
-  }
-
-  .u-tag.u-tag--ok::before {
-    content: "\2713" / "";
-  }
-
-  .u-tag.u-tag--warn::before {
-    content: "!" / "";
-  }
-
-  .u-tag.u-tag--danger::before {
-    content: "\00d7" / "";
-  }
-}
-
-/* Forced colors: fills vanish, so the tag draws a border in the text color; the marker keeps its shape and glyph. */
+/* Forced colors: fills vanish, so the tag keeps its border in the text color and the edge in the highlight
+   color; the marker is drawn in the text color by the shared status marker. */
 @media (forced-colors: active) {
   .u-tag {
     border-color: CanvasText;
   }
 
-  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {
-    background: CanvasText;
-    color: Canvas;
+  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+    border-inline-start-color: Highlight;
+    border-inline-start-width: 4px;
   }
 }

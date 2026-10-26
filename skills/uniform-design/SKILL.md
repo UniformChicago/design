@@ -76,7 +76,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`skeleton`](references/components/skeleton.md): Hold the layout of content on its way with placeholder shapes, and time loading indicators so fast answers never flash.
 - [`slider`](references/components/slider.md): Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 - [`stats`](references/components/stats.md): Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
-- [`status`](references/components/status.md): Label a record with a short tag; a status tag carries its status marker as well as its color.
+- [`status`](references/components/status.md): Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.
 - [`switch`](references/components/switch.md): Turn a setting on or off at once with a native checkbox exposed as a switch.
 - [`table`](references/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [`tabs`](references/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.

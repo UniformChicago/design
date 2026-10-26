@@ -13,51 +13,105 @@ const dialog = site("dialog");
 const identity = site("identity");
 const panels = site("panels");
 const contextMenu = site("context-menu");
+// The marker is the ::before of the host: a polygon clip filled with the role color, no text character.
 const glyph = (locator) =>
   locator.evaluate((el) => {
     const s = getComputedStyle(el, "::before");
-    return { content: s.content, clip: s.clipPath, radius: s.borderTopLeftRadius };
+    return { content: s.content, clip: s.clipPath, fill: s.backgroundColor, width: s.width };
   });
+const NO_TEXT = /^(""|none|normal)$/;
 
 test.describe("status markers", () => {
-  test("each callout variant draws its own marker shape and glyph", async ({ page }) => {
+  test("each callout variant draws its own marker shape in its role color, with no text character", async ({
+    page,
+  }) => {
     await openKit(page, callouts);
     const marks = await Promise.all(
       ["", "--success", "--warning", "--danger"].map((v) =>
         glyph(page.locator(v ? `.u-callout${v}` : ".u-callout:not([class*='--'])")),
       ),
     );
-    expect(marks[0].content).toMatch(/"i"/);
-    expect(marks[1].content).toMatch(/"✓"/);
-    expect(marks[2].content).toMatch(/"!"/);
-    expect(marks[3].content).toMatch(/"×"/);
-    expect(marks[2].clip).toMatch(/polygon/);
-    expect(marks[3].clip).toMatch(/polygon/);
-    expect(marks[2].clip).not.toBe(marks[3].clip);
+    for (const mark of marks) {
+      expect(mark.content).toMatch(NO_TEXT);
+      expect(mark.clip).toMatch(/polygon/);
+    }
+    expect(new Set(marks.map((m) => m.clip)).size).toBe(4);
+    expect(new Set(marks.map((m) => m.fill)).size).toBe(4);
   });
 
-  test("a status tag carries its marker; a plain tag has none", async ({ page }) => {
+  test("a status tag is a ledger tag: hairline, role-colored inline-start edge, line marker, plain label", async ({
+    page,
+  }) => {
     await openKit(page, tags);
-    expect((await glyph(page.locator(".u-tag:not([class*='--'])"))).content).toBe("none");
-    const expected = { ok: /✓/, warn: /!/, danger: /×/, info: /"i"/ };
-    for (const [variant, content] of Object.entries(expected))
-      expect((await glyph(page.locator(`.u-tag--${variant}`))).content).toMatch(content);
-    // The words, not the glyph, are the accessible name.
+    const plain = page.locator(".u-tag:not([class*='--'])").first();
+    expect((await glyph(plain)).content).toBe("none");
+    expect((await glyph(plain)).clip).toBe("none");
+    const read = (locator) =>
+      locator.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return {
+          start: [s.borderInlineStartWidth, s.borderInlineStartColor],
+          others: [s.borderInlineEndWidth, s.borderTopWidth, s.borderBottomWidth],
+          fill: s.backgroundColor,
+          text: s.color,
+          font: s.fontFamily,
+          transform: s.textTransform,
+          radius: s.borderTopLeftRadius,
+        };
+      });
+    const base = await read(plain);
+    expect(base.start[0]).toBe("1px");
+    const edges = new Set();
+    for (const variant of ["ok", "warn", "danger", "info"]) {
+      const tag = page.locator(`.u-tag--${variant}`).first();
+      const mark = await glyph(tag);
+      expect(mark.content, variant).toMatch(NO_TEXT);
+      expect(mark.clip, variant).toMatch(/polygon/);
+      const own = await read(tag);
+      // The 2px edge is on the inline start only; the other sides are the hairline.
+      expect(own.start[0], variant).toBe("2px");
+      expect(own.others, variant).toEqual(["1px", "1px", "1px"]);
+      // The edge and the marker are the status color; the surface, label color, font and radius are the plain tag's.
+      expect(own.start[1], variant).toBe(mark.fill);
+      expect(own.fill, variant).toBe(base.fill);
+      expect(own.text, variant).toBe(base.text);
+      expect(own.font, variant).toBe(base.font);
+      expect(own.font, variant).not.toMatch(/mono/i);
+      expect(own.transform, variant).toBe("none");
+      expect(own.radius, variant).toBe(base.radius);
+      edges.add(own.start[1]);
+    }
+    expect(edges.size).toBe(4);
+    // The words, not the marker, are the accessible name.
     await expect(page.locator(".u-tag--ok")).toHaveText("Final");
-    // Every status tag is as tall as the others: the triangle's glyph offset stays inside its marker.
+    // Every status tag is as tall as the others.
     const heights = await page
       .locator(".u-tag")
       .evaluateAll((all) => all.map((tag) => Math.round(tag.getBoundingClientRect().height)));
     expect(new Set(heights.slice(1)).size, String(heights)).toBe(1);
   });
 
-  test("the failed empty state's heading carries the danger marker", async ({ page }) => {
-    await openKit(page, empty);
-    expect((await glyph(page.locator(".u-empty--failure .u-heading"))).content).toMatch(/×/);
-    expect((await glyph(page.locator(".u-empty:not(.u-empty--failure) .u-heading"))).content).toBe("none");
+  test("the edge moves to the right in right-to-left text", async ({ page }) => {
+    await openKit(page, `<div dir="rtl">${tags}</div>`);
+    const sides = await page
+      .locator(".u-tag--danger")
+      .first()
+      .evaluate((el) => {
+        const s = getComputedStyle(el);
+        return [s.borderRightWidth, s.borderLeftWidth];
+      });
+    expect(sides).toEqual(["2px", "1px"]);
   });
 
-  test("forced colors: the markers keep their shape and draw in system colors", async ({
+  test("the failed empty state's heading carries the danger marker", async ({ page }) => {
+    await openKit(page, empty);
+    const mark = await glyph(page.locator(".u-empty--failure .u-heading"));
+    expect(mark.clip).toMatch(/polygon/);
+    expect(mark.content).toMatch(NO_TEXT);
+    expect((await glyph(page.locator(".u-empty:not(.u-empty--failure) .u-heading"))).clip).toBe("none");
+  });
+
+  test("forced colors: the border stays, the edge turns to the highlight color, the marker keeps its shape", async ({
     page,
     browserName,
   }) => {
@@ -66,10 +120,21 @@ test.describe("status markers", () => {
     await openKit(page, callouts + tags);
     const danger = await page.locator(".u-tag--danger").evaluate((el) => {
       const s = getComputedStyle(el, "::before");
-      return [s.clipPath, s.backgroundColor, s.color];
+      const own = getComputedStyle(el);
+      return {
+        clip: s.clipPath,
+        fill: s.backgroundColor,
+        border: own.borderTopColor,
+        edge: own.borderInlineStartColor,
+        edgeWidth: own.borderInlineStartWidth,
+        page: getComputedStyle(document.body).backgroundColor,
+      };
     });
-    expect(danger[0]).toMatch(/polygon/);
-    expect(danger[1]).not.toBe(danger[2]);
+    expect(danger.clip).toMatch(/polygon/);
+    expect(danger.fill).not.toBe(danger.page);
+    expect(danger.border).not.toBe(danger.page);
+    expect(danger.edge).not.toBe(danger.page);
+    expect(parseFloat(danger.edgeWidth)).toBeGreaterThanOrEqual(3);
     expect(
       await page.locator(".u-callout--warning").evaluate((el) => getComputedStyle(el, "::before").clipPath),
     ).toMatch(/polygon/);

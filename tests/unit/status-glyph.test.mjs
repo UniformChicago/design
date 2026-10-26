@@ -20,41 +20,72 @@ const find = (node, key) => {
   }
 };
 const marker = (role) => find(registry, `color.${role}`).status;
-// CSS writes a non-ASCII glyph as an escape such as "\2713".
-const cssGlyph = (glyph) =>
-  glyph.charCodeAt(0) > 127 ? `\\\\0*${glyph.charCodeAt(0).toString(16)}` : glyph.replace(/[!]/g, "\\$&");
-const SHAPE = {
-  circle: /border-radius: var\(--u-radius-full\)/,
-  triangle: /clip-path: polygon\(50% 0, 100% 100%, 0 100%\)/,
-  octagon: /clip-path: polygon\(30% 0, 70% 0, 100% 30%/,
-  square: /border-radius: var\(--u-radius-xs\)/,
-};
-const ruleBody = (css, selector) =>
-  new RegExp(`${selector.replace(/[.()]/g, "\\$&")} \\{([^}]*)\\}`).exec(css)?.[1];
+const css = (path) => read(path).replace(/\/\*[\s\S]*?\*\//g, "");
 
-test("each status tag draws the registry's glyph and shape for its role", () => {
-  const css = read("components/src/tag.css");
-  for (const [role, variant] of Object.entries({ success: "ok", warning: "warn", danger: "danger" })) {
-    const body = ruleBody(css, `.u-tag.u-tag--${variant}::before`);
-    assert.ok(body, variant);
-    assert.match(body, new RegExp(`content: "${cssGlyph(marker(role).glyph)}"`, "i"), variant);
-    assert.match(body, SHAPE[marker(role).shape], variant);
+// The shared marker: theme.css holds the one drawing; each status maps to one polygon.
+const MAP = {
+  success: [".u-tag--ok", ".u-callout--success", '.u-status[data-u-status="success"]'],
+  warning: [".u-tag--warn", ".u-callout--warning", '.u-status[data-u-status="warning"]'],
+  danger: [
+    ".u-tag--danger",
+    ".u-callout--danger",
+    '.u-status[data-u-status="danger"]',
+    ".u-empty--failure :is(.u-heading, .u-section-heading)",
+  ],
+  info: [".u-tag--info", ".u-callout", ".u-status"],
+};
+const mapping = (role) => {
+  const theme = css("components/src/theme.css");
+  for (const rule of theme.matchAll(/([^{}]+)\{([^{}]*--u-status-shape:[^{}]*)\}/g)) {
+    const selectors = rule[1].split(/,\s*(?![^(]*\))/).map((x) => x.trim());
+    if (MAP[role].every((sel) => selectors.includes(sel))) return rule[2];
   }
-  // Info is the default marker of every status tag.
-  assert.equal(marker("info").glyph, "i");
-  const base = ruleBody(css, ".u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before");
-  assert.match(base, /content: "i";/);
-  assert.match(base, SHAPE[marker("info").shape]);
+};
+
+test("each status draws one line-icon polygon and its role color, from the registry's four shapes", () => {
+  const polygons = new Set();
+  for (const role of ["success", "warning", "danger", "info"]) {
+    assert.ok(["circle", "triangle", "octagon", "square"].includes(marker(role).shape), role);
+    const body = mapping(role);
+    assert.ok(body, `${role} has a status mapping`);
+    assert.match(body, new RegExp(`--u-status-color: var\\(--u-color-${role}\\);`), role);
+    const polygon = /--u-status-shape:\s*(polygon\(\s*evenodd,[^;]+\));/.exec(body)?.[1];
+    assert.ok(polygon, `${role} draws a polygon`);
+    polygons.add(polygon);
+  }
+  assert.equal(polygons.size, 4, "four distinct shapes");
 });
 
-test("each callout variant draws the registry's glyph for its role", () => {
-  const css = read("components/src/callout.css");
-  for (const role of ["success", "warning", "danger"])
-    assert.match(
-      ruleBody(css, `.u-callout--${role}::before`),
-      new RegExp(`content: "${cssGlyph(marker(role).glyph)}"`, "i"),
-      role,
-    );
+test("the marker is drawn once: no text character and no second copy of the drawing", () => {
+  const theme = css("components/src/theme.css");
+  // The shared rule fills the pseudo-element with the role color and clips it to the role's polygon.
+  assert.match(theme, /content: "";/);
+  assert.match(theme, /background: var\(--u-status-color\);\s*clip-path: var\(--u-status-shape\);/);
+  assert.equal((theme.match(/--u-status-shape:\s*polygon/g) || []).length, 4);
+  // Nowhere else in the kit does a status host draw a glyph, a shape or a polygon of its own.
+  const host = /(\.u-tag|\.u-callout|\.u-status|\.u-empty--failure)[^{}]*\{([^{}]*)\}/g;
+  for (const file of readdirSync(new URL("../../components/src", import.meta.url)).filter((f) =>
+    f.endsWith(".css"),
+  )) {
+    if (file === "theme.css") continue;
+    for (const [, , body] of css(`components/src/${file}`).matchAll(host)) {
+      assert.doesNotMatch(body, /clip-path|--u-status-shape:|--u-status-color:/, `${file}: ${body}`);
+      assert.doesNotMatch(body, /content: "[^"]/, `${file}: a text character in a status marker`);
+    }
+  }
+  assert.doesNotMatch(theme, /content: "[^"]/);
+});
+
+test("every kind of status host is in the shared marker's selector list", () => {
+  const theme = css("components/src/theme.css");
+  const list = /([^{}]+)\{\s*content: "";/.exec(theme)[1];
+  for (const host of [
+    ".u-status::before",
+    ".u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before",
+    ".u-callout::before",
+    ".u-empty--failure :is(.u-heading, .u-section-heading)::before",
+  ])
+    assert.ok(list.includes(host), host);
 });
 
 test("the lint flags a status color with no shape, and accepts a marker, an icon, a trend or a drawn glyph", () => {

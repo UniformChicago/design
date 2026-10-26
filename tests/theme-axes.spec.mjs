@@ -78,7 +78,7 @@ test("prefers-contrast: more is followed in both modes, and a forced theme keeps
   expect(normalize(await roles(p, "inner"))).toEqual(expected("neutral", "dark", "more"));
 });
 
-test("status markers carry a shape and a glyph as well as a hue", async ({ page: p }) => {
+test("status markers carry a shape as well as a hue", async ({ page: p }) => {
   await p.goto("/dist/vars.css");
   await p.setContent(
     `<!doctype html><html><head><link rel="stylesheet" href="/dist/design.css" /></head><body class="u-root">` +
@@ -91,44 +91,34 @@ test("status markers carry a shape and a glyph as well as a hue", async ({ page:
       `</body></html>`,
     { waitUntil: "load" },
   );
-  const marks = await p.evaluate(() =>
-    ["success", "warning", "danger", "info"].map((s) => {
-      const el = document.getElementById(s);
-      const style = getComputedStyle(el);
-      return {
-        glyph: getComputedStyle(el, "::before").content,
-        shape: `${style.borderRadius} ${style.clipPath}`,
-        fill: style.backgroundColor,
-      };
-    }),
-  );
-  expect(marks.map((m) => m.glyph)).toEqual(['"✓"', '"!"', '"×"', '"i"']);
-  expect(new Set(marks.map((m) => m.shape)).size).toBe(4);
-  expect(new Set(marks.map((m) => m.fill)).size).toBe(4);
-  // Forced colors swap the hues for system colors; the four shapes and the glyphs stay visible.
-  await p.emulateMedia({ forcedColors: "active" });
-  if (await p.evaluate(() => matchMedia("(forced-colors: active)").matches)) {
-    const forced = await p.evaluate(() =>
+  const read = () =>
+    p.evaluate(() =>
       ["success", "warning", "danger", "info"].map((s) => {
-        const el = document.getElementById(s);
-        const style = getComputedStyle(el);
+        const mark = getComputedStyle(document.getElementById(s), "::before");
         return {
-          glyph: getComputedStyle(el, "::before").content,
-          shape: `${style.borderRadius} ${style.clipPath}`,
-          fill: style.backgroundColor,
-          color: style.color,
+          content: mark.content,
+          shape: mark.clipPath,
+          fill: mark.backgroundColor,
           page: getComputedStyle(document.body).backgroundColor,
         };
       }),
     );
-    expect(new Set(forced.map((m) => m.shape)).size).toBe(4);
+  const marks = await read();
+  // A line icon drawn by a polygon: no text character, one distinct shape and one distinct color per status.
+  for (const mark of marks) {
+    expect(mark.content).toBe('""');
+    expect(mark.shape).toMatch(/^polygon\(/);
+  }
+  expect(new Set(marks.map((m) => m.shape)).size).toBe(4);
+  expect(new Set(marks.map((m) => m.fill)).size).toBe(4);
+  // Forced colors swap the hues for the system text color; the four shapes stay visible.
+  await p.emulateMedia({ forcedColors: "active" });
+  if (await p.evaluate(() => matchMedia("(forced-colors: active)").matches)) {
+    const forced = await read();
     expect(forced.map((m) => m.shape)).toEqual(marks.map((m) => m.shape));
     for (const mark of forced) {
-      expect(mark.glyph).not.toBe("none");
-      // The shape is filled in a color that differs from the page, and the glyph differs from the fill.
       expect(mark.fill).not.toBe(mark.page);
       expect(mark.fill).not.toMatch(/rgba\(\d+, \d+, \d+, 0\)|transparent/);
-      expect(mark.color).not.toBe(mark.fill);
     }
   }
 });

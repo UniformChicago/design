@@ -52,7 +52,7 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Skeleton and loading](https://design.uniformrealestate.com/dist/llms/components/skeleton.md): Hold the layout of content on its way with placeholder shapes, and time loading indicators so fast answers never flash.
 - [Slider](https://design.uniformrealestate.com/dist/llms/components/slider.md): Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 - [Stats](https://design.uniformrealestate.com/dist/llms/components/stats.md): Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
-- [Tag and status](https://design.uniformrealestate.com/dist/llms/components/status.md): Label a record with a short tag; a status tag carries its status marker as well as its color.
+- [Tag and status](https://design.uniformrealestate.com/dist/llms/components/status.md): Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.
 - [Switch](https://design.uniformrealestate.com/dist/llms/components/switch.md): Turn a setting on or off at once with a native checkbox exposed as a switch.
 - [Data table](https://design.uniformrealestate.com/dist/llms/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [Tabs](https://design.uniformrealestate.com/dist/llms/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.

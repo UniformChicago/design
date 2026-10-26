@@ -70,16 +70,14 @@ test("markers say price, price range, count and status, at 44px or more", async 
     "aria-label",
     "2 properties, $310,000–$560,000. Expand group. Active",
   );
-  // Status carries a glyph: a shape and a character, not only a color.
+  // Status carries a shape: the shared line-icon marker, not only a color.
   const sold = markers.filter({ hasText: "$425K" });
   await expect(sold).toHaveAttribute("aria-label", "Select Oak, $425,000. Sold");
   const glyph = await sold.locator(".u-status").evaluate((node) => ({
-    content: getComputedStyle(node, "::before").content,
-    clip: getComputedStyle(node).clipPath,
+    clip: getComputedStyle(node, "::before").clipPath,
     role: node.getAttribute("data-u-status"),
   }));
-  expect(glyph.content).toContain("×");
-  expect(glyph.clip).not.toBe("none");
+  expect(glyph.clip).toMatch(/^polygon\(/);
   expect(glyph.role).toBe("danger");
 });
 

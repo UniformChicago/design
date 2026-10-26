@@ -1442,7 +1442,7 @@
         "u-empty"
       ],
       "weight": {
-        "css": 614,
+        "css": 406,
         "js": 0
       },
       "markup": "<div class=\"u-empty\">\n  <p class=\"u-heading\">No records yet</p>\n  <p>Upload a document to start.</p>\n</div>\n\n<div class=\"u-empty u-empty--failure\">\n  <p class=\"u-heading\">Records could not be loaded</p>\n  <p>The request did not finish. Check your connection and try again.</p>\n  <button class=\"u-button\" type=\"button\">Try again</button>\n</div>\n",
@@ -1529,7 +1529,7 @@
       ],
       "requirements": [
         "Describe what happened and what the user can do next.",
-        "Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (square i, circle check, triangle !, octagon x) and a stripe in its role color; the words carry the meaning and the marker is decorative.",
+        "Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (rounded square i, circle check, triangle !, octagon x), one shared line-icon marker and a stripe in its role color; the words carry the meaning and the marker is decorative.",
         "Use live announcements for dynamic events only: a callout added after an action goes in a role=\"status\" (or, for a failure the user caused, role=\"alert\") container; a toast is the transient alternative."
       ],
       "customization": [
@@ -1557,7 +1557,7 @@
         "u-callout"
       ],
       "weight": {
-        "css": 684,
+        "css": 378,
         "js": 0
       },
       "markup": "<p class=\"u-callout\">Audit chain verified: 42 entries.</p>\n<p class=\"u-callout u-callout--success\">Example changes saved.</p>\n<p class=\"u-callout u-callout--warning\">Two example documents expire this week.</p>\n<p class=\"u-callout u-callout--danger\">Audit chain broken at entry 17.</p>\n",
@@ -2961,7 +2961,7 @@
     {
       "id": "status",
       "title": "Tag and status",
-      "purpose": "Label a record with a short tag; a status tag carries its status marker as well as its color.",
+      "purpose": "Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.",
       "maturity": "preview",
       "source": "site/examples/tags.html",
       "states": [
@@ -2974,8 +2974,10 @@
       ],
       "requirements": [
         "Do not infer verification or authorization from a status color.",
-        "A plain u-tag is a neutral label with no marker. u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info take their meaning role's color and always draw that role's status marker (circle check, triangle !, octagon x, square i), so status never rests on color alone; the words carry the meaning.",
-        "No tag has an outline. A plain u-tag sits on a soft neutral fill (--u-color-neutral-container); a status tag sits on a soft wash of its role (--u-color-success-container, warning-, danger-, info-), in a table cell, a list row, a card or alone. The system solves each status color's text and glyph against its wash to WCAG AA in every brand, mode and contrast. In forced colors the fill is gone, so the tag draws a border in the text color.",
+        "Ledger tag: a neutral surface (--u-color-surface-raised) with a hairline border (--u-color-border), label in sentence-case sans and the normal text color. A plain u-tag has the hairline only: no edge and no marker.",
+        "u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info add a 2px edge in the status color on the inline start only (it mirrors in right-to-left text) and the shared status marker, a line icon in the status color: check in a circle, triangle with !, octagon with a cross, rounded square with i. Every status keeps its own shape, so status never rests on color alone; the words carry the meaning.",
+        "The marker is the same drawing in .u-status, the status tag, the callout and the failed-request heading: pure CSS (a clip-path polygon on a 20-unit grid at a 2-unit stroke), no text characters, no image and no script. Its ink is centered on its optical center, not its box.",
+        "The system solves each status color against the tag surface to WCAG AA in every brand, mode and contrast, and the line marker as a graphic at 3:1 or better. In forced colors the border stays in the text color, the edge turns to the highlight color and the marker is drawn in the text color.",
         "A tag never breaks inside a word: a long label wraps only between words, and a one-word tag keeps its width in a narrow table cell.",
         "Any other element colored by a status role needs a .u-status marker, a status icon or a trend shape beside its words; the design lint (rule status-glyph) flags one that has none."
       ],
@@ -3004,7 +3006,7 @@
         "u-tag"
       ],
       "weight": {
-        "css": 745,
+        "css": 457,
         "js": 0
       },
       "markup": "<span class=\"u-tag\">Neutral</span>\n<span class=\"u-tag u-tag--ok\">Final</span>\n<span class=\"u-tag u-tag--warn\">Inbox</span>\n<span class=\"u-tag u-tag--danger\">Expired</span>\n<span class=\"u-tag u-tag--info\">Draft</span>\n",
@@ -4939,7 +4941,6 @@
     }
   },
   "customProperties": [
-    "--u-callout-role",
     "--u-card-ratio",
     "--u-carousel-ratio",
     "--u-center-gutter",
@@ -5069,6 +5070,9 @@
     "--u-state-pressed-opacity",
     "--u-state-pressed-scale",
     "--u-state-pressed-scale-surface",
+    "--u-status-color",
+    "--u-status-shape",
+    "--u-status-size",
     "--u-switcher-space",
     "--u-switcher-threshold",
     "--u-table-max-block",

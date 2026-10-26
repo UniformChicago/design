@@ -16,7 +16,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Requirements
 
 - Describe what happened and what the user can do next.
-- Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (square i, circle check, triangle !, octagon x) and a stripe in its role color; the words carry the meaning and the marker is decorative.
+- Pick the variant by meaning: u-callout (info), u-callout--success, u-callout--warning or u-callout--danger. Each draws its status marker (rounded square i, circle check, triangle !, octagon x), one shared line-icon marker and a stripe in its role color; the words carry the meaning and the marker is decorative.
 - Use live announcements for dynamic events only: a callout added after an action goes in a role="status" (or, for a failure the user caused, role="alert") container; a toast is the transient alternative.
 
 ## Customization

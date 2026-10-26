@@ -1,10 +1,11 @@
 import { test, expect } from "@playwright/test";
 import { SITE } from "./support/browser.mjs";
 
-// Tags are a soft fill with no outline anywhere (table cell, list row, card, standalone), never break inside
-// a word, and text tables fit a phone.
+// Tags are ledger tags: a neutral surface and a hairline border everywhere (table cell, list row, card,
+// standalone); a status tag adds a 2px inline-start edge in its color. Tags never break inside a word, and text
+// tables fit a phone.
 for (const theme of ["dark", "light"]) {
-  test(`tags are filled, not outlined, in a table, a list and on their own (${theme})`, async ({ page }) => {
+  test(`tags are a hairline ledger, in a table, a list and on their own (${theme})`, async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto("/workflows/workspace.html");
     await page.evaluate((t) => document.documentElement.setAttribute("data-u-theme", t), theme);
@@ -15,7 +16,10 @@ for (const theme of ["dark", "light"]) {
         return {
           where,
           status: /u-tag--/.test(el.className),
+          hairline: [s.borderTopWidth, s.borderRightWidth, s.borderBottomWidth],
+          start: s.borderInlineStartWidth,
           borderColor: s.borderTopColor,
+          edgeColor: s.borderInlineStartColor,
           fill: s.backgroundColor,
           text: s.color,
         };
@@ -23,14 +27,16 @@ for (const theme of ["dark", "light"]) {
     );
     expect(new Set(tags.map((t) => t.where))).toEqual(new Set(["table", "list", "standalone"]));
     for (const t of tags) {
-      expect(t.borderColor, t.where).toBe("rgba(0, 0, 0, 0)");
+      expect(t.hairline, t.where).toEqual(["1px", "1px", "1px"]);
+      expect(t.borderColor, t.where).not.toBe("rgba(0, 0, 0, 0)");
       expect(t.fill, t.where).not.toBe("rgba(0, 0, 0, 0)");
-      expect(t.fill, t.where).not.toBe(t.text);
+      // A neutral surface, the same for every tag, never a tint of the status.
+      expect(t.fill, t.where).toBe(tags[0].fill);
+      expect(t.start, t.where).toBe(t.status ? "2px" : "1px");
+      expect(t.edgeColor === t.borderColor, t.where).toBe(!t.status);
+      expect(t.text, t.where).toBe(tags[0].text);
     }
-    // A status wash differs from the plain one, so the fill carries the status too.
-    const fills = new Set(tags.filter((t) => t.status).map((t) => t.fill));
-    expect(fills.size).toBeGreaterThanOrEqual(2);
-    expect(fills.has(tags.find((t) => !t.status).fill)).toBe(false);
+    expect(tags.some((t) => t.status)).toBe(true);
   });
 }
 
@@ -125,11 +131,12 @@ test("the playground searchable collection stacks on a phone", async ({ page }) 
     .locator(".u-table td .u-tag")
     .first()
     .evaluate((el) => getComputedStyle(el).borderTopColor);
-  expect(border).toBe("rgba(0, 0, 0, 0)");
+  // The hairline of a ledger tag, not a transparent border.
+  expect(border).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-// A system-color border replaces the fill while all four semantic glyphs stay visible.
-test("forced colors preserve tag borders and contrasting status glyphs", async ({ page }) => {
+// A system-color border and edge replace the fills while all four status markers stay visible.
+test("forced colors preserve tag borders and contrasting status markers", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/workflows/workspace.html");
   const tags = await page.evaluate(() => {
@@ -143,9 +150,10 @@ test("forced colors preserve tag borders and contrasting status glyphs", async (
       const marker = getComputedStyle(el, "::before");
       return {
         border: tag.borderTopColor,
-        content: marker.content,
+        shape: marker.clipPath,
         fill: marker.backgroundColor,
-        ink: marker.color,
+        page: getComputedStyle(document.body).backgroundColor,
+        edge: tag.borderInlineStartColor,
       };
     });
     host.remove();
@@ -153,7 +161,8 @@ test("forced colors preserve tag borders and contrasting status glyphs", async (
   });
   for (const tag of tags) {
     expect(tag.border).not.toBe("rgba(0, 0, 0, 0)");
-    expect(tag.content).not.toBe("none");
-    expect(tag.fill).not.toBe(tag.ink);
+    expect(tag.shape).toMatch(/^polygon\(/);
+    expect(tag.fill).not.toBe(tag.page);
+    expect(tag.edge).not.toBe(tag.page);
   }
 });
