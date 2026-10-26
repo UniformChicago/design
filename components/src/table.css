@@ -248,7 +248,18 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 @container (max-width: 40rem) {
-  .u-table--stack thead {
+  /* The header row goes, except that a sortable column keeps its sort control: that button is the only way to
+     order the stacked rows, so only the cells without sorting give way. */
+  .u-table--stack thead:has([aria-sort]) th:not([aria-sort]) {
+    display: none;
+  }
+
+  .u-table--stack thead:has([aria-sort]) tr {
+    padding-block: 0;
+    border: 0;
+  }
+
+  .u-table--stack thead:not(:has([aria-sort])) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
