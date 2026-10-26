@@ -14,6 +14,7 @@ function harness() {
     append(...nodes) {
       this.children.push(...nodes);
     }
+    remove() {}
     // Kit scripts must never use markup strings: any assignment fails the test.
     set innerHTML(value) {
       throw new Error(`innerHTML assigned: ${value}`);
@@ -27,6 +28,11 @@ function harness() {
       state.layers.delete(layer);
     },
     invalidateSize() {},
+    on() {},
+    latLngToContainerPoint: ([lat, lng]) => ({ x: lng * 100, y: lat * 100 }),
+    containerPointToLatLng: ([x, y]) => ({ lat: y / 100, lng: x / 100 }),
+    getZoom: () => 5,
+    getMaxZoom: () => 18,
     fitBounds() {},
     remove() {
       state.removed++;
@@ -70,26 +76,37 @@ function harness() {
         return this;
       },
       setZIndexOffset() {},
+      setLatLng() {},
     }),
-    geoJSON: (data) => ({
+    circleMarker: () => ({}),
+    geoJSON: (data, options) => ({
       data,
+      options,
       addTo() {
         state.layers.add(this);
         return this;
+      },
+      setStyle(style) {
+        this.restyled = style;
       },
       bringToBack() {},
       getBounds() {
         return { isValid: () => true };
       },
     }),
-    latLngBounds: () => ({ isValid: () => true }),
+    latLngBounds: () => ({ isValid: () => true, getCenter: () => [0, 0] }),
   };
   const scope = {
     AbortController,
     setTimeout,
     clearTimeout,
-    document: { createElement: () => new Element() },
+    getComputedStyle: (element) => ({ backgroundColor: `chart-${element.dataset.uSeries}` }),
+    document: { createElement: () => new Element(), documentElement: {} },
     matchMedia: () => ({ matches: true }),
+    MutationObserver: class {
+      observe() {}
+      disconnect() {}
+    },
     ResizeObserver: class {
       observe() {}
       disconnect() {
@@ -97,8 +114,17 @@ function harness() {
       }
     },
   };
+  // The marker grammar comes with map-list.js, which the adapter needs loaded before it.
+  vm.runInNewContext(behaviorSource("map-list"), scope);
   vm.runInNewContext(behaviorSource("map"), scope);
-  return { mount: scope.UniformMap.mount, L, state, root: {} };
+  return {
+    mount: scope.UniformMap.mount,
+    adapter: scope.UniformMap,
+    methods: scope.UniformMapList.adapterMethods,
+    L,
+    state,
+    root: {},
+  };
 }
 const records = [
   { id: "one", title: "One", label: "$1", location: [41.9, -87.6] },
@@ -211,4 +237,84 @@ test("a string attribution renders as a single text node", () => {
   });
   assert.deepEqual(h.state.controls[0].element.children, ["<img src=x>"]);
   api.destroy();
+});
+
+test("Leaflet sits behind the adapter interface and loads a raster tile provider", async () => {
+  const h = harness();
+  const events = {};
+  h.L.tileLayer = (url, options) => {
+    h.state.tiles = { url, options };
+    return {
+      on: (name, fn) => (events[name] = fn),
+      addTo() {
+        return this;
+      },
+      remove() {},
+    };
+  };
+  const states = [];
+  const api = h.mount(h.root, {
+    leaflet: h.L,
+    records,
+    provider: { tiles: "https://tiles.example/{z}/{x}/{y}.png", attribution: "Example tiles", maxZoom: 16 },
+    onState: (state, error) => states.push([state, error?.message]),
+  });
+  assert.equal(h.adapter.id, "leaflet");
+  assert.deepEqual(
+    Array.from(h.methods).filter((name) => typeof api[name] !== "function"),
+    [],
+  );
+  assert.equal(h.state.tiles.url, "https://tiles.example/{z}/{x}/{y}.png");
+  assert.equal(h.state.tiles.options.maxZoom, 16);
+  assert.equal(h.state.controls[0].element.children[0], "Example tiles", "the provider's own attribution");
+  // Three failed tiles with none loaded fail the provider; one loaded tile makes it ready.
+  events.tileerror();
+  events.tileerror();
+  events.tileerror();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(states.at(-1), ["error", "Map tiles failed to load"]);
+  api.destroy();
+  const other = harness();
+  other.L.tileLayer = h.L.tileLayer;
+  const again = other.mount(other.root, {
+    leaflet: other.L,
+    records,
+    provider: { tiles: "https://tiles.example/{z}/{x}/{y}.png" },
+    onState: (state) => states.push([state]),
+  });
+  events.tileload();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(states.at(-1), ["ready"]);
+  again.destroy();
+});
+
+test("Leaflet draws overlays in the chart roles and toggles them", () => {
+  const h = harness();
+  const api = h.mount(h.root, { leaflet: h.L, records, source: async () => data });
+  const layers = [
+    { id: "parks", label: "Parks", series: 1, visible: true, data },
+    { id: "transit", label: "Transit", series: 2, visible: false, data },
+  ];
+  h.root.append = () => {};
+  api.setOverlays(layers);
+  const drawn = [...h.state.layers].filter((layer) => layer.options?.style);
+  assert.equal(drawn.length, 1, "only the visible layer is on the map");
+  const style = drawn[0].options.style();
+  assert.equal(style.color, "chart-1");
+  assert.equal(style.fillColor, "chart-1");
+  api.setOverlayVisible("transit", true);
+  assert.equal([...h.state.layers].filter((layer) => layer.options?.style).length, 2);
+  api.setOverlayVisible("parks", false);
+  assert.equal([...h.state.layers].filter((layer) => layer.options?.style).length, 1);
+  api.destroy();
+});
+
+test("map scripts hold no color values: layers are painted in the system's chart roles", () => {
+  for (const name of ["map", "maplibre", "map-list"]) {
+    const source = behaviorSource(name)
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\b/, `${name} writes a hex color`);
+    assert.doesNotMatch(source, /\b(?:rgb|hsl|oklch)a?\(/, `${name} writes a color function`);
+  }
 });

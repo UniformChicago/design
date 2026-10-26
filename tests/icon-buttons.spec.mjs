@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { example, openMedia } from "./support/media.mjs";
+import { openMapElement, mapReady } from "./support/map-element.mjs";
 
 // One icon button. Every icon-only button in the kit (close, previous, next, clear selection, toast close,
 // the map's zoom and fit group, the shell's header actions) is a .u-icon-button: the same rounded square
@@ -153,6 +154,55 @@ test.describe("icon buttons share one shape", () => {
       });
     });
     expect(overlap).toBe(false);
+  });
+
+  // The map's own tools: the layers toggle, each layer's show/hide toggle and the zoom group, in the state
+  // where the legend is open.
+  test("the <u-map-list> element: the layers toggle, the legend toggles and the zoom group", async ({
+    page,
+  }) => {
+    await page.setViewportSize(wide);
+    await openMapElement(page);
+    await page.evaluate(() => {
+      const point = (n) => ({
+        type: "Feature",
+        properties: {},
+        geometry: { type: "Point", coordinates: [-87.65 + n / 100, 41.92] },
+      });
+      const list = document.querySelector("u-map-list");
+      list.setOverlays([
+        { id: "a", label: "Parks", data: point(0) },
+        { id: "b", label: "Stops", data: point(1) },
+      ]);
+      return list.load();
+    });
+    await mapReady(page);
+    await page.getByRole("button", { name: "Layers" }).click();
+    const buttons = await audit(page, "map element", 5);
+    const names = buttons.map((b) => b.name);
+    expect(names).toEqual(expect.arrayContaining(["Layers", "Parks", "Stops"]));
+    expect(
+      buttons.filter((b) => b.className.includes("u-icon-button--overlay")).length,
+    ).toBeGreaterThanOrEqual(3);
+  });
+
+  // The area tools: the toggle, draw, radius and clear, in the state where an area is applied.
+  test("the <u-map-list> element: the area toggle and the draw, radius and clear buttons", async ({
+    page,
+  }) => {
+    await page.setViewportSize(wide);
+    await openMapElement(page, { attributes: 'data-u-renderer="leaflet" data-u-draw' });
+    await page.evaluate(() => document.querySelector("u-map-list").load());
+    await mapReady(page);
+    await page.getByRole("button", { name: "Filter by area" }).click();
+    await page.getByRole("button", { name: "Search this area" }).click();
+    const buttons = await audit(page, "map area tools", 5);
+    const names = buttons.map((b) => b.name);
+    expect(names).toEqual(
+      expect.arrayContaining(["Filter by area", "Draw an area", "Set a radius", "Clear area"]),
+    );
+    for (const name of ["Filter by area", "Draw an area", "Set a radius", "Clear area"])
+      expect(buttons.find((b) => b.name === name).className).toContain("u-icon-button--overlay");
   });
 
   test("the docs gallery and shell patterns", async ({ page }) => {

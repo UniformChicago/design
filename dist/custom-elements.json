@@ -228,12 +228,109 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/map-draw.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapDraw",
+          "description": "The area tools of a map list (draw, radius, search this area, clear); map-draw.js, loaded when they are first used."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapDraw",
+          "declaration": {
+            "name": "UniformMapDraw",
+            "module": "dist/map-draw.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/map-list.js",
       "declarations": [
         {
           "kind": "variable",
           "name": "UniformMapList",
           "description": "Connects a map list: result cards, selection, filters and the details panel."
+        },
+        {
+          "kind": "class",
+          "name": "MapListElement",
+          "tagName": "u-map-list",
+          "customElement": true,
+          "description": "Wraps the static map-and-list markup (cards, filter, details) so the page works without script. Wires it when connected and loads its map renderer only when the element is near the viewport. setData(items) replaces the results with items of any shape, mapped through options.fields.",
+          "attributes": [
+            {
+              "name": "data-u-renderer",
+              "description": "The renderer to load: maplibre (default) or leaflet.",
+              "type": {
+                "text": "\"maplibre\" | \"leaflet\""
+              }
+            },
+            {
+              "name": "data-u-base",
+              "description": "Folder the lazy map files load from. Default: the folder map-list.js was served from.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "data-u-margin",
+              "description": "How far outside the viewport the map starts loading, as a CSS margin. Default 200px.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "data-u-draw",
+              "description": "Adds the area tools (draw an area, set a radius, search this area, clear). Their script, map-draw.js, loads when the tools are first used.",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "uniform:map-select",
+              "description": "A result or marker was selected. detail: { id }.",
+              "type": {
+                "text": "CustomEvent<{ id: string | null }>"
+              }
+            },
+            {
+              "name": "uniform:map-filter",
+              "description": "The visible results changed. detail: { ids }.",
+              "type": {
+                "text": "CustomEvent<{ ids: string[] }>"
+              }
+            },
+            {
+              "name": "uniform:map-state",
+              "description": "The renderer changed state. detail: { state }.",
+              "type": {
+                "text": "CustomEvent<{ state: string }>"
+              }
+            },
+            {
+              "name": "uniform:map-area",
+              "description": "The area filter changed. detail: { cleared, shape, geometry, ids, count }; geometry is a GeoJSON Polygon, or null once cleared.",
+              "type": {
+                "text": "CustomEvent<{ cleared: boolean, shape: \"polygon\" | \"radius\" | \"view\" | null, geometry: object | null, center?: [number, number], radius?: number, ids: string[], count: number }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The static markup: a [data-u-map-list] section with .u-map__results, .u-map__canvas and .u-map__selection."
+            }
+          ],
+          "cssProperties": [],
+          "cssParts": [],
+          "members": []
         }
       ],
       "exports": [
@@ -242,6 +339,22 @@
           "name": "UniformMapList",
           "declaration": {
             "name": "UniformMapList",
+            "module": "dist/map-list.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MapListElement",
+          "declaration": {
+            "name": "MapListElement",
+            "module": "dist/map-list.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "u-map-list",
+          "declaration": {
+            "name": "MapListElement",
             "module": "dist/map-list.js"
           }
         }

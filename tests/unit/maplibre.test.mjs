@@ -41,10 +41,10 @@ function harness() {
       maps.push(this);
     }
     on(name, fn) {
-      this.events.set(name, fn);
+      this.events.set(name, [...(this.events.get(name) ?? []), fn]);
     }
     fire(name, data) {
-      this.events.get(name)?.(data);
+      for (const fn of this.events.get(name) ?? []) fn(data);
     }
     controls = [];
     styleSpec = { sources: {} };
@@ -87,6 +87,29 @@ function harness() {
       return 0;
     }
     resize() {}
+    sources = new Map();
+    layers = new Map();
+    addSource(id, spec) {
+      this.sources.set(id, spec);
+    }
+    getSource(id) {
+      return this.sources.get(id);
+    }
+    removeSource(id) {
+      this.sources.delete(id);
+    }
+    addLayer(spec, before) {
+      this.layers.set(spec.id, { ...spec, before });
+    }
+    getLayer(id) {
+      return this.layers.get(id);
+    }
+    removeLayer(id) {
+      this.layers.delete(id);
+    }
+    setLayoutProperty(id, name, value) {
+      this.layers.get(id).layout[name] = value;
+    }
     remove() {
       this.removed = true;
     }
@@ -125,6 +148,8 @@ function harness() {
     setTimeout,
     clearTimeout,
     matchMedia: () => ({ matches: true }),
+    // The chart colors are read from the legend swatch of each series; here each answers with its own name.
+    getComputedStyle: (element) => ({ backgroundColor: `chart-${element.dataset.uSeries}` }),
     document: {
       documentElement: themeRoot,
       createElement: () => new Element(),
@@ -145,10 +170,14 @@ function harness() {
       }
     },
   };
+  // The marker grammar comes with map-list.js, which the adapter needs loaded before it.
+  vm.runInNewContext(behaviorSource("map-list"), scope);
   vm.runInNewContext(behaviorSource("maplibre"), scope);
   return {
     adapter: scope.UniformMapLibre,
-    root: { closest: () => themeRoot, focus() {}, parentElement: new Element() },
+    methods: scope.UniformMapList.adapterMethods,
+    grammar: scope.UniformMapList.grammar,
+    root: { closest: () => themeRoot, focus() {}, append() {}, parentElement: new Element() },
     M,
     maps,
     markers,
@@ -236,7 +265,7 @@ test("clustering joins overlapping marker areas, splits separated points and is 
     { id: "d", x: 700, y: 0 },
   ];
   const memberships = (input) =>
-    Array.from(h.adapter.clusterPoints(input), (group) =>
+    Array.from(h.grammar.clusterPoints(input), (group) =>
       Array.from(group, (point) => point.id)
         .sort()
         .join(","),
@@ -244,7 +273,7 @@ test("clustering joins overlapping marker areas, splits separated points and is 
   assert.deepEqual(memberships(points), ["a,b,c", "d"]);
   assert.deepEqual(memberships([...points].reverse()), memberships(points));
   assert.equal(
-    h.adapter.clusterPoints([
+    h.grammar.clusterPoints([
       { x: 0, y: 0 },
       { x: 0, y: 60 },
     ]).length,
@@ -441,4 +470,74 @@ test("credits parse from style HTML without a parser: text, safe links, everythi
     ["", []],
   ];
   for (const [input, expected] of hostile) assert.deepEqual(plain(creditsFromHtml(input)), expected, input);
+});
+
+test("MapLibre sits behind the adapter interface", () => {
+  const h = harness();
+  const api = h.adapter.mount(h.root, { maplibre: h.M, records });
+  try {
+    assert.equal(h.adapter.id, "maplibre");
+    assert.deepEqual(
+      Array.from(h.methods).filter((name) => typeof api[name] !== "function"),
+      [],
+    );
+  } finally {
+    api.destroy();
+  }
+});
+
+const layers = [
+  {
+    id: "parks",
+    label: "Parks",
+    series: 1,
+    visible: true,
+    data: { type: "FeatureCollection", features: [] },
+  },
+  {
+    id: "transit",
+    label: "Transit",
+    series: 2,
+    visible: false,
+    data: { type: "FeatureCollection", features: [] },
+  },
+  { id: "late", label: "Late", series: 7, visible: true, data: { type: "Feature" } },
+];
+test("overlays are drawn in the chart roles, kept across reloads and toggled without redrawing", () => {
+  const h = harness();
+  const api = h.adapter.mount(h.root, { maplibre: h.M, records });
+  try {
+    api.setOverlays(layers);
+    assert.equal(h.maps[0].layers.size, 0, "nothing is added before the style has loaded");
+    h.maps[0].fire("load");
+    const map = h.maps[0];
+    const fill = (id) => map.layers.get(`u-overlay-${id}-fill`);
+    assert.equal(fill("parks").paint["fill-color"], "chart-1");
+    assert.equal(fill("transit").paint["fill-color"], "chart-2");
+    assert.equal(
+      fill("late").paint["fill-color"],
+      "chart-other",
+      "the sixth and later layers take the other role",
+    );
+    assert.equal(map.layers.get("u-overlay-parks-line").paint["line-dasharray"], undefined);
+    assert.deepEqual(Array.from(map.layers.get("u-overlay-transit-line").paint["line-dasharray"]), [4, 3]);
+    assert.equal(map.layers.get("u-overlay-parks-point").type, "circle");
+    assert.equal(fill("parks").layout.visibility, "visible");
+    assert.equal(fill("transit").layout.visibility, "none");
+    api.setOverlayVisible("transit", true);
+    assert.equal(map.layers.get("u-overlay-transit-point").layout.visibility, "visible");
+    const count = map.layers.size;
+    api.setOverlays(layers);
+    assert.equal(map.layers.size, count, "redrawing replaces the layers instead of stacking them");
+    api.reload();
+    assert.equal(h.maps[1].layers.size, 0);
+    h.maps[1].fire("load");
+    assert.equal(
+      h.maps[1].layers.get("u-overlay-transit-fill").layout.visibility,
+      "visible",
+      "the person's choice survives",
+    );
+  } finally {
+    api.destroy();
+  }
 });

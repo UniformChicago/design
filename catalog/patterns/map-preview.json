@@ -8,7 +8,8 @@
   "states": ["ready", "loading", "error"],
   "requirements": [
     "Provide data-lat and data-lng attributes on the canvas.",
-    "Initialize with UniformMapLibre or Leaflet adapter."
+    "Initialize with UniformMapLibre or Leaflet adapter.",
+    "Load map-list.js before maplibre.js or map.js: the adapters draw their markers through its marker grammar."
   ],
   "customization": ["Coordinates", "Provider styles"],
   "dependencies": ["design.css", "map.css"],

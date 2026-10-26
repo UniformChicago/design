@@ -26,6 +26,48 @@ Styles, in order: `design.css`, `maplibre-gl.css` (MapLibre styles in the lowest
 
 Record locations use `[latitude, longitude]`, converted internally for MapLibre. IDs must match the `data-u-record` cards. Records without locations stay in the list. Replace the example cards and data together. Records are fixed for a mount; destroy/remount to replace the dataset. Use unique HTML IDs across instances. The optional state controls inside “Pattern reference” can be omitted.
 
+## The `<u-map-list>` element
+
+One line around the static markup gives the page a self-wiring map list that loads its renderer lazily:
+
+```html
+<u-map-list data-u-renderer="maplibre">…the pattern's <section data-u-map-list> markup…</u-map-list>
+```
+
+The element is light DOM, so the cards, filter and details are the page's own markup and work with scripts off. When it is connected it wires the list (selection, filters, details, shortlist). It loads no map code until it is within `data-u-margin` of the viewport (default `200px`): then it imports `maplibre.js` and `vendor/maplibre/maplibre-gl.mjs` (or `vendor/leaflet.js` and `map.js` for `data-u-renderer="leaflet"`) from `data-u-base`, which defaults to the folder `map-list.js` was served from. Load `map-list.js` with a classic script; keep `maplibre-gl.css` and `map.css` as ordinary stylesheets. `element.load()` loads the renderer at once.
+
+Live data goes in with `setData(items)`. Items can have any shape: `options.fields` maps each record field to a path (`"price.amount"`) or a function of the item. Adopter fields are never `data-u-*` attributes.
+
+```js
+const list = document.querySelector("u-map-list");
+list.options = {
+  fields: {
+    id: "listing.key",
+    title: "listing.name",
+    price: "ask",
+    currency: "cur",
+    lat: "geo.lat",
+    lng: (item) => item.geo.lon,
+  },
+};
+list.setData(items); // throws a TypeError before touching the page if ids repeat or are missing
+```
+
+The fields are `id`, `title`, `kind`, `layout`, `label`, `price`, `currency`, `place`, `area`, `description`, `review`, `lat`, `lng`, `status`, `statusLabel` and `image` (`UniformMapList.dataFields`). `setData` replaces the result cards (not the empty-state notice beside them), offers the kinds in the data in the filter, hands the map the new records and keeps the camera where the person left it. A selected record that is gone is cleared. Records without a valid location stay in the list. `options.attributeFields` renames the data attributes the cards carry (`UniformMapList.fields`: `kind`, `area`, `description`, `review`, `lat`, `lng`, `price`, `currency`, `status`, `statusLabel`). The map reads `price`, `currency` and `status` from the cards, so static markup and generated cards behave the same.
+
+Disconnecting the element destroys its map, listeners, observers and timers and stops any load in flight; connecting it again wires it anew. A renderer that fails to load puts the map in its error state with Retry, and the list keeps working. The element dispatches the list's events (`uniform:map-select`, `uniform:map-filter`, `uniform:map-preview`) and `uniform:map-state` with `detail.state`.
+
+## Marker grammar
+
+Both adapters draw markers through one grammar, `UniformMapList.grammar`, in `map-list.js` (load it before `maplibre.js` or `map.js`). The renderer supplies only where a point sits on screen and how to add, move and remove an element; what a marker says does not depend on the renderer or the tile provider.
+
+- **Price.** A record with a numeric `price` shows it as compact currency through `Intl` (`$310K`), truncated rather than rounded, so `$999,999` never reads `$1M`. The full value (`$310,000`) is in the accessible name. A record without a price shows its `label`.
+- **Price-range clusters.** Markers whose hit areas overlap join one group in screen space. A group of priced records shows the range of its members, `$310K\u2013$560K` (equal prices show one price). When any member has no price, or the currencies differ, it shows the count. The accessible name always says both the count and the range: "2 properties, $310,000\u2013$560,000. Expand group". Activating a group zooms just far enough to split it; members at one location, or at the maximum zoom, open a dialog of choices.
+- **Status.** A record's `status` is `success`, `warning`, `danger` or `info` (`ok`, `warn` and `error` also work). The marker adds the shared `u-status` glyph (circle \u2713, triangle !, octagon \u00d7, square i) on a surface chip, and the status words join the accessible name: the record's `statusLabel`, or the catalog's `map.statusSuccess` and its siblings. A group shows a status only when its members share one.
+- **Selection and preview.** Selection is `aria-pressed="true"` (inverted marker); preview, from hovering or focusing the matching card, is `data-u-preview="true"` (a ring, never an outline).
+- **Targets.** Every marker is at least 44px by 44px; a range marker is as wide as its text needs.
+- **Words.** The joiner is the catalog string `map.range` (`{from}\u2013{to}`), so any language can change it; the prices follow the page language.
+
 ## Choose a different provider
 
 Supply a MapLibre-compatible style URL or style object. A single style stays the same across theme changes:
@@ -44,6 +86,44 @@ const connection = UniformMapList.connect(root, {
 Or provide `lightStyle` and `darkStyle` URLs/objects. Custom configuration fully replaces the OpenFreeMap default; failure never silently sends requests to another provider. Style changes and retry preserve the viewport, selection and filters.
 
 Provider keys, usage limits, browser-origin restrictions, attribution and CSP origins belong to the consuming application. Use only browser-safe public credentials. Style definitions are trusted application configuration. A Mapbox/Google-specific SDK is not interchangeable with a MapLibre style; it needs its own renderer adapter.
+
+## Provider fallback chain, list-only state and placeholder
+
+`options.providers` is an ordered list. Each entry names its renderer (`"maplibre"`, `"leaflet"` or an adapter object) and carries that renderer's settings: a `style` (or `lightStyle` and `darkStyle`, `transformRequest`, `attribution`) for MapLibre; `tiles` (a `{z}/{x}/{y}` URL template), `subdomains`, `maxZoom` and `attribution` for Leaflet. The first entry is tried first.
+
+```js
+list.options = {
+  providers: [
+    { renderer: "maplibre", style: "https://tiles.example/style.json" },
+    { renderer: "leaflet", tiles: "https://backup.example/{z}/{x}/{y}.png", attribution: "Backup tiles" },
+  ],
+};
+```
+
+A style, tile or library failure (including a timeout, or a renderer file that does not load) moves to the next entry. The new renderer takes up the records, the filter and the selection the person already has. A renderer is loaded only when its turn comes, so a healthy first provider never downloads the fallback's library. When every entry has failed, the map is replaced by a **list-only state**: the results take the full width, a callout says "Showing the list only" (`mapList.listOnlyTitle` and `mapList.listOnlyCopy`, in the string catalog like every other word), the map and split views are disabled and a "Try the map again" button starts the chain over from the first entry. `uniform:map-state` reports `loading`, `ready`, `error` and `list-only`. Without `providers`, one provider that fails keeps the earlier error state with Retry.
+
+Until the renderer is ready the canvas shows a **static placeholder**: a light SVG, drawn from the records' own locations, that fills the canvas without changing its size, so nothing shifts when the map arrives. It is decorative (`aria-hidden`) and is removed at `ready` or `list-only`.
+
+### The adapter interface
+
+MapLibre and Leaflet sit behind one interface, and so can any other renderer. An adapter is `{ id, mount(root, options) }`. `options` carries `records`, `provider`, `clustering`, `strings`, `locale`, the renderer's own library (`maplibre` or `leaflet`) and three callbacks: `onState(state, error)`, `onPreview(id | null)` and `onSelect(id, keyboard, originElement)`. What `mount` returns has `select(id)`, `preview(id)`, `filter(ids)`, `setRecords(records)`, `reload()`, `resize()` and `destroy()` (`UniformMapList.adapterMethods`); `connect()` throws a `TypeError` naming any that are missing. An adapter draws markers by building a host for `UniformMapList.grammar.markerLayer` (`project`, `unproject`, `add`, `atMaxZoom`, `expand`), so grouping, price ranges, status and member choices are the same for every renderer.
+
+## Layers and the legend
+
+GeoJSON layers draw over the basemap, in both adapters:
+
+```js
+list.setOverlays([
+  { id: "parks", label: "Parks", data: parksGeoJson },
+  { id: "transit", label: "Transit lines", data: linesGeoJson, visible: false },
+]);
+```
+
+(`options.overlays` takes the same list before the map loads; on a bare `connect()` use `connection.setOverlays(layers)`.) A layer is `{ id, label, data, visible?, series? }`; `data` is any GeoJSON object, and ids must be unique. Polygons are filled and outlined, lines are stroked and points are dots; MapLibre draws them under the style's labels.
+
+The colors are the system's chart roles and nothing else: layer 1 takes `--u-color-chart-1`, up to layer 5, and the sixth and later take `--u-color-chart-other`. The renderer reads each color from the legend swatch that wears the role, so a theme change redraws them, and no hex value or brand color is involved. Lines also differ by pattern (solid, dashed, dotted) so layers are not told apart by hue alone.
+
+A layers button (an overlay icon button) sits in the tools column at the start edge of the map. It opens the **legend**: one row per layer, with a swatch in its chart role, its label and an icon-button toggle named for the layer (`aria-pressed` while it shows). Toggling shows or hides the layer without redrawing the others, announces the change through the list's status line and dispatches `uniform:map-overlay` with `{ id, visible }`. Escape closes the legend. The tools show while the map is ready. An adapter without `setOverlays` (the optional half of the adapter interface, with `setOverlayVisible`) still gets the legend, with a stated note that its map cannot draw the layers.
 
 ## Renderer alternatives
 
@@ -140,3 +220,9 @@ The sheet opens at a peek position and expands when dragged up. The script repor
 While the sheet is open, everything outside the sheet and its ancestors is made `inert`, so Tab, taps and assistive technology stay inside it. Elements that were already inert stay inert, dialogs (such as the photo viewer) stay reachable, and the page is restored exactly as it was when the sheet closes, the viewport widens or the map list is destroyed. A live region outside the sheet does not announce while it is open; put announcements that must be heard inside the sheet.
 
 Add `data-u-scroll-lock` to the selection to lock page scrolling while the sheet is expanded; menus and tooltips never lock.
+
+## Area filter: draw, radius, search this area
+
+Add `data-u-draw` to `<u-map-list>` (or `draw: true` to `UniformMapList.connect` with `loadDraw`) and the map gets an Area tools toggle under the layers toggle. Its panel offers Draw an area and Set a radius (press and drag on the map), Search this area and Clear area. Search this area is the keyboard alternative: it filters to what the map shows now. The tools are `map-draw.js`, which is not requested until the toggle is first used. The filter limits the cards and the markers together and composes with the kind filter; the list count, a polite status, reads "N properties in this area". Records without a location are outside any area.
+
+`uniform:map-area` carries `{ cleared, shape, geometry, ids, count }`: `shape` is `polygon`, `radius` or `view`, `geometry` is a GeoJSON Polygon (a radius also gives `center` as `[latitude, longitude]` and `radius` in meters), and clearing sends `cleared: true` with `geometry: null`. Both shipped adapters have `geo()` (the view's bounds, `project`, `unproject` and `onMove`), which the tools need. An adapter without `geo()` gets the panel with its buttons disabled and a stated message.

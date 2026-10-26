@@ -30,6 +30,9 @@
       "uniform:map-filter": "The visible listings changed. detail: { ids }.",
       "uniform:map-retry": "The user asked to reload the map after a failure.",
       "uniform:submit": "A form marked data-u-validate, or the last step of a multi-step form (data-u-stepper), was submitted and is valid. detail: { key, wait(promise) }; wait() keeps the submit button busy until the promise settles and stops the browser's own submission.",
+      "uniform:map-area": "The area filter of a map list changed (drawn, a radius, or the current view; or cleared). detail: { cleared, shape, geometry, ids, count }; geometry is a GeoJSON Polygon, null once cleared.",
+      "uniform:map-overlay": "A layer was shown or hidden from the map legend. detail: { id, visible }.",
+      "uniform:map-state": "The map renderer changed state. detail: { state } is loading, ready, error or list-only.",
       "uniform:submit-error": "The promise passed to detail.wait() of uniform:submit rejected. detail: { error }. The form's status element shows the validation.failed string.",
       "uniform:combobox-search": "A combobox needs suggestions. detail: { query, signal, respond(promise or list) }; call respond() during the event, with strings or { value, label, detail }.",
       "uniform:combobox-select": "A combobox suggestion was picked. detail: { value, label }.",
@@ -48,6 +51,7 @@
       "UniformCharts": "Draws honest SVG charts from data.",
       "UniformMatrix": "Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM.",
       "UniformMapList": "Connects a map list: result cards, selection, filters and the details panel.",
+      "UniformMapDraw": "The area tools of a map list (draw, radius, search this area, clear); map-draw.js, loaded when they are first used.",
       "UniformMap": "The map renderer adapter for Leaflet.",
       "UniformMapLibre": "The map renderer adapter for MapLibre GL.",
       "UniformDebug": "Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs.",
@@ -71,7 +75,7 @@
         "description": "On a u-provenance label: who produced the value, such as agent or you."
       },
       "data-u-series": {
-        "description": "Series number (1 to 3) that picks a chart or legend color."
+        "description": "Series number (1 to 3; 4, 5 and other on a map legend) that picks a chart or legend color."
       },
       "data-u-value": {
         "description": "The number a chart mark draws, or the initial value of a calculator input, or the value a table cell sorts by."
@@ -243,6 +247,18 @@
       },
       "data-u-card-size": {
         "description": "Result card size in the gallery view."
+      },
+      "data-u-renderer": {
+        "description": "On a u-map-list element: the map renderer it loads when it nears the viewport, maplibre (the default) or leaflet."
+      },
+      "data-u-base": {
+        "description": "On a u-map-list element: the folder the lazy map files load from (default: the folder map-list.js was served from)."
+      },
+      "data-u-draw": {
+        "description": "On a u-map-list element: adds the area tools (draw an area, set a radius, search this area, clear); their script loads when they are first used."
+      },
+      "data-u-margin": {
+        "description": "On a u-map-list element: how far outside the viewport it starts loading the map, as a CSS margin (default 200px)."
       },
       "data-u-map-list": {
         "description": "Marks a map list and picks how results preview."

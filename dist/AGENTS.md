@@ -3316,7 +3316,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 
 Keep property selection and filtering consistent between an accessible list and a map.
 
-Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery.
+Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery, price-range-cluster, count-cluster, status-markers, placeholder, provider-fallback, layers, layers-hidden, area-drawn, area-radius, area-view, area-cleared.
 
 - Keep records without coordinates in the list.
 - The optional sample shortlist is held only for the mounted page lifetime. Expose its toggle with aria-pressed and announce changes; never imply saved server data.
@@ -3337,8 +3337,17 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - The phone sheet opens at a peek position and expands when dragged up; the script reports the position as data-u-state="peek" or "expanded" on .u-map__selection. Tapping the dimmed backdrop above the sheet, dragging it down, Escape or Clear selection dismisses it.
 - While the phone sheet is open, everything outside it and its ancestors is made inert so Tab and taps stay in the sheet; elements that were already inert, and dialogs such as the photo viewer, are left as they were, and the page is restored exactly when the sheet closes. Put any live region that must keep announcing inside the sheet.
 - Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
+- One line: <u-map-list data-u-renderer="maplibre"> around the static markup, then list.setData(items) for live data. Set list.options = { fields: { id: "listing.id", title: "name", lat: "geo.lat", lng: "geo.lng", price: "price.amount" } } before setData; every field is a path or a function, and adopter fields are never data-u-* attributes. Bad data throws before the page changes.
+- The element loads no map code until it is within data-u-margin of the viewport (list.load() loads at once). Disconnecting it destroys the map and the wiring; connecting it again wires it anew.
+- Markers follow one grammar in every renderer: a record with a numeric price shows a compact price that never rounds up ($999,999 reads $999K) with the full value in its accessible name; a group shows its members' price range ($310K–$560K) or, when any member has no price or the currencies differ, its count. A status (success, warning, danger or info; ok, warn and error also work) adds the shared u-status glyph on a surface chip and its words to the accessible name; color is never the only signal. Selection is aria-pressed and preview is data-u-preview. Every marker is at least 44px.
+- Grouping works in screen space from pixel positions alone, so it is the same for every tile provider and renderer. The MapLibre and Leaflet adapters both draw markers through UniformMapList.grammar: load map-list.js before maplibre.js or map.js.
+- Give providers as an ordered list (options.providers): each entry names its renderer ("maplibre", "leaflet" or an adapter object) and carries that renderer's settings (a style for MapLibre; tiles, subdomains, maxZoom and attribution for Leaflet). A style, tile or library failure moves to the next entry, keeping the filter, the selection and the records. When every entry has failed the map is replaced by a list-only state: the results take the full width, a message from the string catalog says so (mapList.listOnlyTitle, mapList.listOnlyCopy), the map views are disabled and Try the map again starts the chain over. uniform:map-state reports loading, ready, error or list-only.
+- A static placeholder, an SVG drawn from the records' own locations, fills the map canvas until the renderer is ready, so nothing shifts when the map arrives. It is decorative (aria-hidden) and is removed at ready or list-only.
+- Renderers sit behind one adapter interface: an object with mount(root, options) whose result has select(id), preview(id), filter(ids), setRecords(records), reload(), resize() and destroy(), reporting onState(state, error), onPreview(id) and onSelect(id, keyboard, origin). UniformMapList.adapterMethods lists them and connect() refuses an adapter that lacks one.
+- Layers are GeoJSON: list.options = { overlays: [{ id, label, data, visible? }] } or list.setOverlays(layers) (connection.setOverlays on a bare connect). Each layer is drawn in a system chart role (the first five in chart-1 to chart-5, later ones in chart-other, read from the legend swatch that wears the role, never a brand or hex value) with a line pattern per layer (solid, dashed, dotted), under the map's labels and over its fills. The layers button (an overlay icon button) opens a legend listing every layer with its swatch and an icon-button toggle (aria-pressed, named for the layer); toggling announces the change and dispatches uniform:map-overlay. Both adapters draw layers; an adapter without setOverlays still gets the legend, with a stated note that its map cannot draw them.
+- Area filter (opt in: data-u-draw or options.draw): an Area tools toggle opens Draw an area and Set a radius (press and drag on the map), Search this area (the keyboard alternative: it filters to the current view) and Clear area. The tools are map-draw.js, fetched on first use. The cards and markers follow, composed with the kind filter; the polite list count reads "N properties in this area". uniform:map-area carries { cleared, shape, geometry, ids, count }. It needs an adapter with geo() (MapLibre and Leaflet have it); otherwise the panel says so and its buttons are disabled.
 
-Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
+Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js, map-draw.js.
 
 Customization: Application-owned records, Renderer and tile service.
 
@@ -3368,10 +3377,12 @@ Integration:
   "global": "UniformMapList.connect",
   "options": {
     "maplibre": "import * as maplibre from the packaged vendor/maplibre/maplibre-gl.mjs module",
-    "records": "Array<{id:string,title:string,label:string,location:[latitude,longitude]|null}>",
+    "records": "Array<{id:string,title:string,label:string,price?:number,currency?:string,status?:string,statusLabel?:string,location:[latitude,longitude]|null}>",
     "provider": "Optional {style: URL|StyleSpecification} or {lightStyle,darkStyle}; optional transformRequest for browser-safe request configuration. Default: OpenFreeMap.",
     "renderer": "Optional adapter implementing mount(root, options); default UniformMapLibre. Use UniformMap explicitly for the separately loaded Leaflet adapter.",
-    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping; false shows individual markers."
+    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping with price-range or count markers; false shows individual markers.",
+    "overlays": "Optional Array<{id:string,label:string,data:GeoJSON,visible?:boolean,series?:number}>. Drawn by both adapters in the chart roles; listed in a legend with a toggle each.",
+    "draw": "Optional boolean (data-u-draw on the element). Adds the area tools; map-draw.js loads on first use. Needs an adapter with geo()."
   },
   "initialization": "maplibre.setWorkerUrl(new URL(\"./vendor/maplibre/maplibre-gl-worker.mjs\", import.meta.url).href); const connection = UniformMapList.connect(root, {maplibre, records});",
   "lifecycle": "connection.reload(); connection.destroy();",
@@ -3382,8 +3393,10 @@ Integration:
     "Use unique HTML ids when composing multiple roots.",
     "Provider styles are trusted application configuration. Custom providers may require public API keys, attribution and additional CSP origins.",
     "Map libraries remain optional assets, separate from core design.css.",
-    "Call UniformContextMenu.mount(root) for optional card actions. Gallery controls preserve selection and filters; settings change columns and card density."
-  ]
+    "Call UniformContextMenu.mount(root) for optional card actions. Gallery controls preserve selection and filters; settings change columns and card density.",
+    "Area filter: set data-u-draw on <u-map-list> (or options.draw with UniformMapList.connect and options.loadDraw, or load map-draw.js yourself). map-draw.js is not requested until the area toggle is first used."
+  ],
+  "element": "<u-map-list data-u-renderer=\"maplibre\">…static markup…</u-map-list>; document.querySelector(\"u-map-list\").setData(items)"
 }
 ```
 
@@ -3934,6 +3947,7 @@ Maturity: preview. States: ready, loading, error.
 
 - Provide data-lat and data-lng attributes on the canvas.
 - Initialize with UniformMapLibre or Leaflet adapter.
+- Load map-list.js before maplibre.js or map.js: the adapters draw their markers through its marker grammar.
 
 Dependencies: design.css, map.css.
 

@@ -254,7 +254,11 @@ test("nearby properties expand into individual markers and regroup when zoomed o
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto(base + "map.html");
-  const cluster = page.getByRole("button", { name: "2 properties. Expand group", exact: true });
+  // A group names its count and its members' price range, then the action.
+  const cluster = page.getByRole("button", {
+    name: "2 properties, $285,000\u2013$425,000. Expand group",
+    exact: true,
+  });
   await cluster.focus();
   await page.keyboard.press("Enter");
   const flat = page.getByRole("button", { name: "Select Courtyard flat, $285,000", exact: true });

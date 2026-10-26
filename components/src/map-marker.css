@@ -1,10 +1,18 @@
+/* The marker grammar. Every marker is at least a 44px target: a price, a price range, a count or a status
+   glyph with its text. Selection is aria-pressed, preview is data-u-preview, and a status role adds its
+   glyph (the shared .u-status shape) so the role never rests on color alone. */
 .u-map-marker {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u-space-1);
   box-sizing: border-box;
   /* Wide enough for a price at the marker's own size, so it follows the reader's text size. */
   inline-size: 7.4em;
   min-inline-size: 44px;
+  min-block-size: 44px;
   height: 44px;
+  padding-inline: var(--u-space-2);
   border: 2px solid var(--u-color-link);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
@@ -43,6 +51,22 @@
   }
 }
 
+/* The status glyph sits on a surface chip, so it keeps its contrast on a selected (inverted) marker. */
+.u-map-marker__status {
+  order: -1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 2px;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-surface);
+  font-size: var(--u-font-size-label);
+}
+
+.u-map-marker__status .u-status {
+  vertical-align: baseline;
+}
+
 .u-map-marker--cluster {
   inline-size: 3em;
   height: 48px;
@@ -50,6 +74,14 @@
   outline: var(--u-halo-width) solid
     color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
   font-size: var(--u-font-size-body);
+}
+
+/* A group of priced records says its price range, so it is as wide as the range and no narrower than a price. */
+.u-map-marker--range {
+  inline-size: auto;
+  min-inline-size: 7.4em;
+  padding-inline: var(--u-space-3);
+  white-space: nowrap;
 }
 
 /* States. The renderer positions a marker with its own transform, so hover and press change its look and

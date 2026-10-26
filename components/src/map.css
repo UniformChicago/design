@@ -1,4 +1,9 @@
 /* Provider-independent map/list preview. */
+/* The custom element wraps the static markup and adds no box of its own. */
+u-map-list {
+  display: block;
+}
+
 .u-map__toolbar {
   margin-block: 0 var(--u-space-4);
 }
@@ -74,6 +79,7 @@
 }
 
 .u-map__canvas {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: block;
@@ -577,4 +583,9 @@
   padding: 0;
   background: none;
   pointer-events: none;
+}
+
+/* The list stands alone when no map source works: its message sits above the results. */
+.u-map__list-only {
+  margin-block-end: var(--u-space-4);
 }
