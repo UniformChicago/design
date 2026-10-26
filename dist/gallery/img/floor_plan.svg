@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520">
+  <rect width="800" height="520" fill="#ffffff"/>
+  <g fill="none" stroke="#222222" stroke-width="10" stroke-linejoin="square">
+    <path d="M40 40H760V480H40Z"/>
+    <path d="M440 40V200M440 270V480"/>
+    <path d="M440 260H600M660 260H760"/>
+    <path d="M40 300H150M230 300H300"/>
+    <path d="M300 300V480"/>
+  </g>
+  <g fill="none" stroke="#555555" stroke-width="3">
+    <path d="M440 200A70 70 0 0 1 510 270" stroke-dasharray="6 6"/>
+    <path d="M600 260A60 60 0 0 1 660 200" stroke-dasharray="6 6"/>
+    <path d="M150 300A80 80 0 0 0 230 380" stroke-dasharray="6 6"/>
+    <path d="M330 480A60 60 0 0 1 390 420" stroke-dasharray="6 6"/>
+  </g>
+  <g fill="#ffffff" stroke="#555555" stroke-width="3">
+    <rect x="460" y="56" width="280" height="40"/>
+    <rect x="620" y="110" width="90" height="70" rx="6"/>
+    <rect x="80" y="90" width="220" height="90" rx="10"/>
+    <rect x="500" y="320" width="200" height="130" rx="8"/>
+    <rect x="60" y="390" width="70" height="70" rx="35"/>
+    <rect x="200" y="410" width="80" height="50" rx="4"/>
+  </g>
+  <g stroke="#555555" stroke-width="4">
+    <path d="M330 40H410M40 120V220M760 320V420M500 480H640"/>
+  </g>
+</svg>

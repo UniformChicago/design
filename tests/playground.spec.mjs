@@ -294,7 +294,7 @@ for (const width of [320, 390, 430, 700]) {
     const photos = live.locator(".u-gallery__photos");
     await expect(photos).toBeVisible();
     await expect.poll(async () => (await photos.boundingBox()).y).toBeGreaterThanOrEqual(0);
-    await expect.poll(async () => (await photos.boundingBox()).y).toBeLessThan(32);
+    await expect.poll(async () => (await photos.boundingBox()).y).toBeLessThan(96); // under the 56px handle bar and the overview padding
     const snap = await photos.evaluate((el) => {
       const second = el.children[1];
       const target = second.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;

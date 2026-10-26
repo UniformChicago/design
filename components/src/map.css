@@ -274,14 +274,21 @@
   .u-map__sheet > * {
     flex-shrink: 0;
   }
-  /* The grab handle: a visible signifier that the sheet can be dragged down to dismiss it. */
+  /* The grab handle: a visible signifier that the sheet can be dragged down to dismiss it. It is centered
+     in a bar at the sheet's top, at least the coarse target tall, with the same space above it (to the
+     sheet's edge) as below it (to the photos); the dismiss control sits at the bar's end, never on a photo
+     at rest. The handle has no bottom margin: the dismiss control after it reaches up into the bar and
+     its bottom margin finishes the bar. */
+  .u-map__sheet {
+    --u-map-bar: calc(var(--u-target-coarse) + var(--u-space-3));
+  }
   .u-map__sheet::before {
     content: "";
     display: block;
     flex: none;
     width: 40px;
     height: 5px;
-    margin: max(var(--u-space-2), env(safe-area-inset-top)) auto;
+    margin: calc((var(--u-map-bar) - 5px) / 2) auto 0;
     border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
   }
@@ -312,15 +319,20 @@
   .u-map__selection:focus-visible {
     outline-offset: var(--u-state-focus-inset);
   }
-  /* The dismiss control stays visible while the details scroll: it sticks to the top of the sheet, takes
-     no space of its own and travels with the sheet while it is dragged. */
+  /* The dismiss control sits centered in the bar at its end, and stays visible while the details scroll:
+     it sticks to the top of the sheet and travels with the sheet while it is dragged. From the handle's
+     bottom edge its margins reach up into the bar and down to the bar's bottom edge, so it adds nothing to
+     the bar's height. */
   .u-map__dismiss {
     position: sticky;
-    top: calc(var(--u-space-3) + env(safe-area-inset-top));
+    top: calc((var(--u-map-bar) - var(--u-target-coarse)) / 2 + env(safe-area-inset-top));
     inset-inline-end: auto;
     display: grid;
-    margin-block: var(--u-space-3) calc(-44px - var(--u-space-3));
-    margin-inline: auto var(--u-space-3);
+    inline-size: var(--u-target-coarse);
+    block-size: var(--u-target-coarse);
+    margin-block: calc((var(--u-target-coarse) + 5px) / -2)
+      calc((var(--u-map-bar) - var(--u-target-coarse)) / 2);
+    margin-inline: auto var(--u-space-2);
     box-shadow: 0 0 0 1px var(--u-color-border);
   }
 }

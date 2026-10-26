@@ -1,4 +1,17 @@
+/* Carousel: photos side by side on horizontal scroll snap, one at a time, in a box that has its ratio before
+   any image arrives. The plain form is the photo strip of a listing card (images directly inside
+   .u-carousel). The full form adds a track of slides, previous and next buttons and a count ("2 of 5"):
+     <section class="u-carousel" data-u-carousel aria-label="Photos of 12 Example Street">
+       <div class="u-carousel__track" tabindex="0">
+         <figure class="u-carousel__slide"><a class="u-carousel__open" href="large.jpg"><img … /></a><figcaption>…</figcaption></figure>
+       </div>
+       <button type="button" class="u-carousel__nav u-carousel__nav--prev" aria-label="Previous photo" hidden>…</button>
+       <button type="button" class="u-carousel__nav u-carousel__nav--next" aria-label="Next photo" hidden>…</button>
+       <p class="u-carousel__count" hidden></p>
+     </section>
+   Without script the track still swipes and scrolls with the arrow keys; the buttons and count stay hidden. */
 .u-carousel {
+  --u-carousel-ratio: 4 / 3;
   position: relative;
   margin: 0;
   overflow: hidden;
@@ -22,12 +35,7 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  position: relative;
-  margin: 0;
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
-  background: var(--u-color-surface-raised);
-  aspect-ratio: 4 / 3;
+  aspect-ratio: var(--u-carousel-ratio);
   margin-bottom: var(--u-space-3);
 }
 
@@ -46,13 +54,178 @@
   inset: auto;
   inset-block-end: var(--u-space-2);
   inset-inline-start: var(--u-space-2);
+  max-inline-size: calc(100% - 2 * var(--u-space-2));
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
-  color: var(--u-color-on-surface-muted);
+  color: var(--u-color-on-surface);
   font-size: var(--u-font-size-label);
+  overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
 .u-carousel img {
   cursor: zoom-in;
+}
+
+/* The full form: the box holds the track and the controls; only the track scrolls. */
+.u-carousel:has(> .u-carousel__track) {
+  display: block;
+  inline-size: 100%;
+  overflow: hidden;
+}
+
+.u-carousel__track {
+  position: relative;
+  display: flex;
+  block-size: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.u-carousel__track::-webkit-scrollbar {
+  display: none;
+}
+
+.u-root .u-carousel__track:focus-visible {
+  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+}
+
+.u-carousel__slide {
+  position: relative;
+  flex: 0 0 100%;
+  margin: 0;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.u-carousel__open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u-root .u-carousel__open:focus-visible {
+  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+}
+
+/* A photo that failed to load keeps its slide; the script adds the gallery.error words in its place. */
+.u-carousel__slide[data-u-state="error"] img {
+  opacity: 0;
+}
+
+/* Previous and next: solid circles over the photo, at least the coarse target, mirrored in right to left. */
+.u-carousel__nav {
+  position: absolute;
+  inset-block-start: 50%;
+  z-index: var(--u-z-raised);
+  display: grid;
+  place-items: center;
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
+  padding: 0;
+  border: 0;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-elevation-1);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition-property: transform, opacity;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-carousel__nav[hidden] {
+  display: none;
+}
+
+.u-carousel__nav svg {
+  position: static;
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.u-carousel__nav:dir(rtl) svg {
+  /* lint-allow physical: mirrors the chevron under :dir(rtl) */
+  transform: scaleX(-1);
+}
+
+.u-carousel__nav--prev {
+  inset-inline-start: var(--u-space-2);
+}
+
+.u-carousel__nav--next {
+  inset-inline-end: var(--u-space-2);
+}
+
+/* At either end the button that would go nowhere fades but keeps its place and its focus. */
+.u-carousel__nav[aria-disabled="true"] {
+  opacity: 0;
+  cursor: default;
+}
+
+.u-carousel__nav[aria-disabled="true"]:focus-visible {
+  opacity: 0.6;
+}
+
+@media (any-hover: hover) {
+  .u-carousel__nav:hover {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
+.u-carousel__nav:active:not([aria-disabled="true"]) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: translateY(-50%) scale(var(--u-state-pressed-scale));
+}
+
+/* "2 of 5": primary text on a solid chip at the top end corner, away from the caption. */
+.u-carousel__count {
+  position: absolute;
+  inset-block-start: var(--u-space-2);
+  inset-inline-end: var(--u-space-2);
+  z-index: var(--u-z-raised);
+  margin: 0;
+  padding: var(--u-space-1) var(--u-space-2);
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.u-carousel__count[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-carousel__nav {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-carousel__nav,
+  .u-carousel__count,
+  .u-carousel figcaption {
+    border: 1px solid CanvasText;
+  }
+  .u-carousel__nav[aria-disabled="true"] {
+    opacity: 1;
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .u-carousel,
+  .u-carousel__nav {
+    border: 1px solid var(--u-color-border-strong);
+  }
 }

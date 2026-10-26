@@ -1,0 +1,184 @@
+/* Tour embed: a 3D tour or walkthrough from another site, behind a poster. Nothing from that site loads
+   until the person asks: the poster is your own image and the control is a link to the tour, so without
+   script it opens the tour's own page. With the script the same link swaps itself for the tour's iframe in
+   the same box, which keeps its ratio (--u-tour-ratio) before, during and after.
+     <figure class="u-tour">
+       <div class="u-tour__frame">
+         <img class="u-tour__poster" src="poster.jpg" alt="" width="800" height="450" />
+         <a class="u-tour__load" href="https://tours.example.com/t/123" data-u-tour="https://tours.example.com/embed/123" data-u-tour-title="3D tour of 12 Example Street">
+           <span class="u-tour__play" aria-hidden="true">…</span><span class="u-tour__label">Start the 3D tour</span>
+         </a>
+       </div>
+       <figcaption class="u-tour__note">Loads content from tours.example.com.</figcaption>
+     </figure> */
+.u-tour {
+  --u-tour-ratio: 16 / 9;
+  inline-size: 100%;
+  display: grid;
+  gap: var(--u-space-2);
+  margin: 0;
+}
+
+.u-tour__frame {
+  position: relative;
+  aspect-ratio: var(--u-tour-ratio);
+  overflow: hidden;
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+}
+
+.u-tour__poster,
+.u-tour__frame > iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+}
+
+.u-tour__poster {
+  object-fit: cover;
+}
+
+/* The whole poster is the control; its visible part is a solid pill in the middle. */
+.u-tour__load {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--u-space-3);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u-tour__load[hidden] {
+  display: none;
+}
+
+.u-root .u-tour__load:focus-visible {
+  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+}
+
+.u-tour__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-block-size: var(--u-target-coarse);
+  max-inline-size: 100%;
+  padding: var(--u-space-2) var(--u-space-4);
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-elevation-2);
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-tour__play {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
+}
+
+.u-tour__play svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.u-tour__play svg:dir(rtl) {
+  /* lint-allow physical: the play triangle points along the reading direction */
+  transform: scaleX(-1);
+}
+
+@media (any-hover: hover) {
+  .u-tour__load:hover .u-tour__label {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
+.u-tour__load:active .u-tour__label {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: scale(var(--u-state-pressed-scale));
+}
+
+/* Loading: the pill stays, says so and stops taking presses until the tour's frame has loaded. */
+.u-tour[data-u-state="loading"] .u-tour__load {
+  pointer-events: none;
+}
+
+.u-tour[data-u-state="loading"] .u-tour__play {
+  animation: u-tour-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+@keyframes u-tour-pulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Once loaded the frame sits over the poster; the poster stays beneath it as the frame paints. */
+.u-tour__frame > iframe {
+  z-index: var(--u-z-raised);
+  background: var(--u-color-surface-raised);
+  transition-property: opacity;
+  transition-duration: var(--u-motion-duration-base);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-tour[data-u-state] .u-tour__frame > iframe {
+  opacity: 0;
+}
+
+/* The note under the frame names where the tour comes from and holds the plain link to it. */
+.u-tour__note {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  overflow-wrap: anywhere;
+}
+
+/* Offline or failed: the message replaces the label's words; the link to the tour stays in the note. */
+.u-tour__status {
+  margin: 0;
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-small);
+}
+
+.u-tour__status:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-tour__label {
+    transition: none;
+  }
+  .u-tour[data-u-state="loading"] .u-tour__play {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-tour__label {
+    border: 1px solid ButtonText;
+  }
+  .u-tour__frame {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .u-tour__frame {
+    border-color: var(--u-color-border-strong);
+  }
+}

@@ -35,10 +35,12 @@
       "uniform:combobox-search": "A combobox needs suggestions. detail: { query, signal, respond(promise or list) }; call respond() during the event, with strings or { value, label, detail }.",
       "uniform:combobox-select": "A combobox suggestion was picked. detail: { value, label }.",
       "uniform:tab-change": "A tab was selected. detail: { index, id } of its panel.",
-      "uniform:sheet-close": "A sheet or drawer closed. Fired on the sheet."
+      "uniform:sheet-close": "A sheet or drawer closed. Fired on the sheet.",
+      "uniform:viewer-change": "The photo viewer showed another photo. detail: { index, total }; index counts from 0.",
+      "uniform:tour-load": "A tour embed's frame loaded after the person asked for it. detail: { src }."
     },
     "globals": {
-      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu) on a document or element, and offers toast(), loading(), sheet(), place() and setProgress().",
+      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener }).",
       "UniformContextMenu": "Mounts context menus and returns a disposer.",
       "UniformStrings": "The string catalog: add or replace the text the kit scripts show, per language.",
       "UniformFormat": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.",
@@ -55,7 +57,7 @@
     },
     "attributes": {
       "data-u-state": {
-        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card."
+        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card; loading and error on the photo viewer's content and on a gallery or carousel photo, dragging on the viewer's photo while a finger moves it, start on the photo the phone sheet opened at, and loading or offline on a tour embed."
       },
       "data-u-series": {
         "description": "Series number (1 to 3) that picks a chart or legend color."
@@ -369,6 +371,27 @@
       },
       "data-u-loading": {
         "description": "The loading indicator inside a region, shown by UniformInteractions.loading() after its delay."
+      },
+      "data-u-viewer": {
+        "description": "On a gallery or carousel: the id of the u-viewer dialog its photo links open in."
+      },
+      "data-u-carousel": {
+        "description": "Marks a carousel whose buttons, count and keys the script adds."
+      },
+      "data-u-hotspots": {
+        "description": "Marks an image hotspots figure whose points the script places as markers."
+      },
+      "data-u-x": {
+        "description": "On an image hotspot: its horizontal position in percent of the image's width."
+      },
+      "data-u-y": {
+        "description": "On an image hotspot: its vertical position in percent of the image's height."
+      },
+      "data-u-tour": {
+        "description": "On a tour embed's load link: the embed URL its iframe loads when the person asks."
+      },
+      "data-u-tour-title": {
+        "description": "On a tour embed's load link: the title of the iframe."
       }
     }
   },

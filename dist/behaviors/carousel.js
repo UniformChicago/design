@@ -1,0 +1,79 @@
+// Uniform behavior "carousel": load it after behaviors/core.js.
+(function (root) {
+  const part = root.UniformInteractions?.[Symbol.for("uniform.part")];
+  if (!part) {
+    const error = new Error("behaviors/carousel.js needs behaviors/core.js, loaded before it; nothing was set up");
+    (root.UniformErrors ??= []).push({ component: "carousel", error });
+    return console.error("Uniform: carousel failed: " + error.message);
+  }
+  part((guard, translate, register, strings, api) => {
+    strings({ "carousel.slide": "{index} of {total}" });
+    register("carousel", "[data-u-carousel]", (carousel, { options, listen, cleanups }) => {
+      const track = carousel.querySelector(".u-carousel__track");
+      const slides = track ? [...track.children] : [];
+      if (!slides.length) return;
+      const t = translate(carousel, options);
+      const prev = carousel.querySelector(".u-carousel__nav--prev");
+      const next = carousel.querySelector(".u-carousel__nav--next");
+      const count = carousel.querySelector(".u-carousel__count");
+      const shown = [prev, next, count].filter(Boolean);
+      const total = slides.length;
+      let index = 0;
+      let pending = null;
+      let frame;
+      let settle;
+      const label = (at) => t("carousel.slide", { index: at + 1, total });
+      const update = (at) => {
+        index = at;
+        if (count) count.textContent = label(at);
+        if (prev) prev.setAttribute("aria-disabled", String(at === 0));
+        if (next) next.setAttribute("aria-disabled", String(at === total - 1));
+      };
+      const go = (at) => {
+        if (at < 0 || at >= total) return;
+        const reduce = root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        pending = at;
+        clearTimeout(settle);
+        settle = setTimeout(() => (pending = null), 1000);
+        track.scrollTo({ left: slides[at].offsetLeft, behavior: reduce ? "auto" : "smooth" });
+      };
+      const from = () => pending ?? index;
+      listen(track, "scroll", () => {
+        root.cancelAnimationFrame(frame);
+        frame = root.requestAnimationFrame(
+          guard("carousel", () => {
+            const at = Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1));
+            update(Math.max(0, Math.min(total - 1, at)));
+            if (index === pending) pending = null;
+          }),
+        );
+      });
+      slides.forEach((slide, at) => slide.setAttribute("aria-label", label(at)));
+      if (prev) listen(prev, "click", () => go(from() - 1));
+      if (next) listen(next, "click", () => go(from() + 1));
+      listen(track, "keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.target !== track) return;
+        const rtl = root.getComputedStyle(track).direction === "rtl";
+        const to = {
+          [rtl ? "ArrowLeft" : "ArrowRight"]: from() + 1,
+          [rtl ? "ArrowRight" : "ArrowLeft"]: from() - 1,
+          Home: 0,
+          End: total - 1,
+        }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        go(Math.max(0, Math.min(total - 1, to)));
+      });
+      if (count) count.setAttribute("aria-live", "polite");
+      update(0);
+      for (const element of shown) element.hidden = total < 2;
+      cleanups.push(() => {
+        root.cancelAnimationFrame(frame);
+        clearTimeout(settle);
+        for (const element of shown) element.hidden = true;
+        for (const slide of slides) slide.removeAttribute("aria-label");
+      });
+      carousel.dataset.uReady = "";
+    });
+  });
+})(globalThis);

@@ -44,6 +44,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`breadcrumbs`](references/components/breadcrumbs.md): Show where a page sits as links up its path, compact to one back link on a narrow screen.
 - [`button`](references/components/button.md): Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
 - [`card`](references/components/card.md): Group one record on a surface, and show a property listing with its photo, price, facts and status.
+- [`carousel`](references/components/carousel.md): Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.
 - [`charts`](references/components/charts.md): Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
 - [`choice`](references/components/choice.md): Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.
 - [`combobox`](references/components/combobox.md): Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
@@ -55,6 +56,8 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`feedback`](references/components/feedback.md): Explain an outcome or recovery action in a static message whose status never rests on color alone.
 - [`field`](references/components/field.md): Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
 - [`file`](references/components/file.md): Inspect a locally selected document before application upload.
+- [`gallery`](references/components/gallery.md): Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.
+- [`hotspots`](references/components/hotspots.md): Mark numbered points on a floor or site plan, each opening a labelled detail, with the list of points as the plan's legend.
 - [`icon`](references/components/icon.md): Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 - [`identity`](references/components/identity.md): Summarize a person or organization and their relationship.
 - [`matrix`](references/components/matrix.md): Compare two to four records across rows of attributes, with every row drawn on one shared scale and the best value named in words.
@@ -78,7 +81,8 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`tabs`](references/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
 - [`toast`](references/components/toast.md): Confirm an action in a short polite notice near where it happened, with a real Undo button.
 - [`tooltip`](references/components/tooltip.md): Describe a control in a few words on hover and keyboard focus, without ever holding information a person needs.
-- [`viewer`](references/components/viewer.md): Full-screen photo viewer in a native modal dialog.
+- [`tour`](references/components/tour.md): Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
+- [`viewer`](references/components/viewer.md): Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.
 
 ## Patterns
 

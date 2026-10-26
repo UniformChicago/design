@@ -51,10 +51,12 @@
       "uniform:combobox-search": "A combobox needs suggestions. detail: { query, signal, respond(promise or list) }; call respond() during the event, with strings or { value, label, detail }.",
       "uniform:combobox-select": "A combobox suggestion was picked. detail: { value, label }.",
       "uniform:tab-change": "A tab was selected. detail: { index, id } of its panel.",
-      "uniform:sheet-close": "A sheet or drawer closed. Fired on the sheet."
+      "uniform:sheet-close": "A sheet or drawer closed. Fired on the sheet.",
+      "uniform:viewer-change": "The photo viewer showed another photo. detail: { index, total }; index counts from 0.",
+      "uniform:tour-load": "A tour embed's frame loaded after the person asked for it. detail: { src }."
     },
     "globals": {
-      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu) on a document or element, and offers toast(), loading(), sheet(), place() and setProgress().",
+      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener }).",
       "UniformContextMenu": "Mounts context menus and returns a disposer.",
       "UniformStrings": "The string catalog: add or replace the text the kit scripts show, per language.",
       "UniformFormat": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.",
@@ -71,7 +73,7 @@
     },
     "attributes": {
       "data-u-state": {
-        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card."
+        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card; loading and error on the photo viewer's content and on a gallery or carousel photo, dragging on the viewer's photo while a finger moves it, start on the photo the phone sheet opened at, and loading or offline on a tour embed."
       },
       "data-u-series": {
         "description": "Series number (1 to 3) that picks a chart or legend color."
@@ -385,6 +387,27 @@
       },
       "data-u-loading": {
         "description": "The loading indicator inside a region, shown by UniformInteractions.loading() after its delay."
+      },
+      "data-u-viewer": {
+        "description": "On a gallery or carousel: the id of the u-viewer dialog its photo links open in."
+      },
+      "data-u-carousel": {
+        "description": "Marks a carousel whose buttons, count and keys the script adds."
+      },
+      "data-u-hotspots": {
+        "description": "Marks an image hotspots figure whose points the script places as markers."
+      },
+      "data-u-x": {
+        "description": "On an image hotspot: its horizontal position in percent of the image's width."
+      },
+      "data-u-y": {
+        "description": "On an image hotspot: its vertical position in percent of the image's height."
+      },
+      "data-u-tour": {
+        "description": "On a tour embed's load link: the embed URL its iframe loads when the person asks."
+      },
+      "data-u-tour-title": {
+        "description": "On a tour embed's load link: the title of the iframe."
       }
     }
   },
@@ -851,6 +874,76 @@
         "u-icon",
         "u-icon--16",
         "u-card__selected"
+      ]
+    },
+    {
+      "id": "carousel",
+      "title": "Carousel",
+      "purpose": "Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.",
+      "maturity": "preview",
+      "source": "catalog/examples/carousel.html",
+      "states": [
+        "first",
+        "middle",
+        "last",
+        "single photo",
+        "failed photo",
+        "right to left"
+      ],
+      "requirements": [
+        "The plain form is a figure.u-carousel with the images directly inside it, for a listing card.",
+        "The full form is a section.u-carousel marked data-u-carousel with an aria-label, a focusable u-carousel__track (tabindex=0) of u-carousel__slide figures, previous and next buttons with aria-labels and hidden, and an empty hidden u-carousel__count. Without script the track swipes and scrolls with the arrow keys and the buttons stay hidden.",
+        "The script shows the buttons and the count (\"2 of 5\", a polite live region), names each slide figure by its place, mirrors the arrow keys in right-to-left text and adds Home and End. A button at either end is aria-disabled and keeps focus.",
+        "Add data-u-viewer=\"<dialog id>\" and wrap each img in a link (u-carousel__open) to open the photos full screen."
+      ],
+      "customization": [
+        "--u-carousel-ratio",
+        "Strings: carousel.slide, gallery.error"
+      ],
+      "dependencies": [
+        "design.css",
+        "widgets.css (for the viewer)",
+        "behaviors/core.js",
+        "behaviors/carousel.js",
+        "behaviors/gallery.js (for failed photos)",
+        "behaviors/viewer.js (to open photos full screen)",
+        "UniformInteractions.mount(document)"
+      ],
+      "limitations": [
+        "It never advances by itself.",
+        "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+      ],
+      "verification": [
+        "npm run test:contracts",
+        "npm run test:a11y",
+        "npx playwright test tests/components/carousel.spec.mjs",
+        "npx playwright test tests/no-js/media.spec.mjs"
+      ],
+      "introduced": "1.0.0",
+      "module": "site",
+      "css": [
+        "carousel.css"
+      ],
+      "blocks": [
+        "u-carousel"
+      ],
+      "strings": [
+        "carousel.slide"
+      ],
+      "weight": {
+        "css": 1245,
+        "js": 4526
+      },
+      "markup": "<section\n  class=\"u-carousel\"\n  data-u-carousel\n  data-u-viewer=\"photo-viewer\"\n  aria-label=\"Photos of the sample house\"\n>\n  <div class=\"u-carousel__track\" tabindex=\"0\">\n    <figure class=\"u-carousel__slide\">\n      <a class=\"u-carousel__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n        ><img\n          src=\"/design/gallery/img/house_exterior.jpg\"\n          alt=\"Front of a modern house at dusk\"\n          width=\"800\"\n          height=\"446\"\n      /></a>\n      <figcaption>Exterior</figcaption>\n    </figure>\n    <figure class=\"u-carousel__slide\">\n      <a class=\"u-carousel__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n        ><img\n          src=\"/design/gallery/img/modern_interior.jpg\"\n          alt=\"Living room with tall windows\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Living room</figcaption>\n    </figure>\n    <figure class=\"u-carousel__slide\">\n      <a class=\"u-carousel__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n        ><img\n          src=\"/design/gallery/img/outdoor_space.jpg\"\n          alt=\"Covered patio beside a lawn\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Outdoor space</figcaption>\n    </figure>\n  </div>\n  <button type=\"button\" class=\"u-carousel__nav u-carousel__nav--prev\" aria-label=\"Previous photo\" hidden>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n      <path d=\"M15 18l-6-6 6-6\" />\n    </svg>\n  </button>\n  <button type=\"button\" class=\"u-carousel__nav u-carousel__nav--next\" aria-label=\"Next photo\" hidden>\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n      <path d=\"M9 18l6-6-6-6\" />\n    </svg>\n  </button>\n  <p class=\"u-carousel__count\" hidden></p>\n</section>\n",
+      "classes": [
+        "u-carousel",
+        "u-carousel__track",
+        "u-carousel__slide",
+        "u-carousel__open",
+        "u-carousel__nav",
+        "u-carousel__nav--prev",
+        "u-carousel__nav--next",
+        "u-carousel__count"
       ]
     },
     {
@@ -1579,6 +1672,154 @@
       ]
     },
     {
+      "id": "gallery",
+      "title": "Gallery",
+      "purpose": "Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.",
+      "maturity": "preview",
+      "source": "catalog/examples/gallery.html",
+      "states": [
+        "hero",
+        "strip (narrow container)",
+        "room groups",
+        "loading",
+        "failed photo",
+        "long captions",
+        "right to left"
+      ],
+      "requirements": [
+        "Put each photo in a figure inside u-gallery__photos: a link (u-gallery__open) to the full-size file around an img with alt text, width and height, and an optional figcaption. Without script the link opens the file.",
+        "Give each img width and height (or the box's --u-gallery-ratio) so nothing moves when it loads. Mark the lead photo of a page fetchpriority=\"high\" and leave it eager; give the others loading=\"lazy\". Add srcset and sizes to the thumbnails (sizes=\"(min-width: 48rem) 66vw, 100vw\" for the hero's lead photo); the link points at the large file the viewer shows.",
+        "Room groups: u-gallery--rooms holds one u-gallery__group per room, a div with role=group and aria-labelledby naming the room, so each room is announced as a group. An optional nav of jump links (u-gallery__rooms) leads to each group.",
+        "Add data-u-viewer=\"<dialog id>\" to open the photos in a u-viewer dialog on the same page, in order, with each room's name in the count."
+      ],
+      "customization": [
+        "--u-gallery-ratio",
+        "u-gallery--rooms",
+        "u-gallery__all (a link to every photo)",
+        "Strings: gallery.error"
+      ],
+      "dependencies": [
+        "design.css",
+        "widgets.css (for the viewer)",
+        "behaviors/core.js (for failed photos; to open photos full screen)",
+        "behaviors/gallery.js (for failed photos)",
+        "behaviors/viewer.js (to open photos full screen)",
+        "UniformInteractions.mount(document)"
+      ],
+      "limitations": [
+        "The hero layout is drawn for three photos; more take further rows. Use room groups for a full set.",
+        "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+      ],
+      "verification": [
+        "npm run test:contracts",
+        "npm run test:a11y",
+        "npx playwright test tests/components/gallery.spec.mjs",
+        "npx playwright test tests/no-js/media.spec.mjs"
+      ],
+      "introduced": "1.0.0",
+      "module": "site",
+      "css": [
+        "gallery.css"
+      ],
+      "blocks": [
+        "u-gallery"
+      ],
+      "strings": [
+        "gallery.error"
+      ],
+      "weight": {
+        "css": 1585,
+        "js": 3905
+      },
+      "markup": "<div class=\"u-gallery\" data-u-viewer=\"photo-viewer\" role=\"group\" aria-label=\"Photos of the sample house\">\n  <div class=\"u-gallery__photos\">\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n        ><img\n          src=\"/design/gallery/img/house_exterior.jpg\"\n          alt=\"Front of a modern house at dusk\"\n          width=\"800\"\n          height=\"446\"\n          fetchpriority=\"high\"\n      /></a>\n      <figcaption>Exterior</figcaption>\n    </figure>\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n        ><img\n          src=\"/design/gallery/img/modern_interior.jpg\"\n          alt=\"Living room with tall windows\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Living room</figcaption>\n    </figure>\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n        ><img\n          src=\"/design/gallery/img/outdoor_space.jpg\"\n          alt=\"Covered patio beside a lawn\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Outdoor space</figcaption>\n    </figure>\n  </div>\n  <a class=\"u-button u-button--quiet u-gallery__all\" href=\"#gallery-rooms\">All 4 photos</a>\n</div>\n<div class=\"u-gallery u-gallery--rooms\" id=\"gallery-rooms\" data-u-viewer=\"photo-viewer\">\n  <nav aria-label=\"Rooms\">\n    <ul class=\"u-gallery__rooms\">\n      <li>\n        <a href=\"#room-exterior\">Exterior <span class=\"u-gallery__count\">2</span></a>\n      </li>\n      <li>\n        <a href=\"#room-living\">Living room <span class=\"u-gallery__count\">1</span></a>\n      </li>\n      <li>\n        <a href=\"#room-outdoor\">Outdoor space <span class=\"u-gallery__count\">1</span></a>\n      </li>\n    </ul>\n  </nav>\n  <div class=\"u-gallery__group\" id=\"room-exterior\" role=\"group\" aria-labelledby=\"room-exterior-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-exterior-name\">Exterior</span> <span class=\"u-gallery__count\">2 photos</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n          ><img\n            src=\"/design/gallery/img/house_exterior.jpg\"\n            alt=\"Front of a modern house at dusk\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Front</figcaption>\n      </figure>\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/apartment_exterior.jpg\"\n          ><img\n            src=\"/design/gallery/img/apartment_exterior.jpg\"\n            alt=\"Side of the house with balconies\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Side</figcaption>\n      </figure>\n    </div>\n  </div>\n  <div class=\"u-gallery__group\" id=\"room-living\" role=\"group\" aria-labelledby=\"room-living-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-living-name\">Living room</span> <span class=\"u-gallery__count\">1 photo</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n          ><img\n            src=\"/design/gallery/img/modern_interior.jpg\"\n            alt=\"Living room with tall windows\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Toward the garden</figcaption>\n      </figure>\n    </div>\n  </div>\n  <div class=\"u-gallery__group\" id=\"room-outdoor\" role=\"group\" aria-labelledby=\"room-outdoor-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-outdoor-name\">Outdoor space</span> <span class=\"u-gallery__count\">1 photo</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n          ><img\n            src=\"/design/gallery/img/outdoor_space.jpg\"\n            alt=\"Covered patio beside a lawn\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Patio</figcaption>\n      </figure>\n    </div>\n  </div>\n</div>\n<p class=\"u-hint\">AI-generated sample photos of a fictional property.</p>\n<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button type=\"button\" data-u-dialog-close class=\"u-viewer__close\" aria-label=\"Close photos\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button type=\"button\" class=\"u-viewer__nav u-viewer__nav--prev\" aria-label=\"Previous photo\" hidden>\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with tall windows\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <button type=\"button\" class=\"u-viewer__nav u-viewer__nav--next\" aria-label=\"Next photo\" hidden>\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
+      "classes": [
+        "u-gallery",
+        "u-gallery__photos",
+        "u-gallery__open",
+        "u-button",
+        "u-button--quiet",
+        "u-gallery__all",
+        "u-gallery--rooms",
+        "u-gallery__rooms",
+        "u-gallery__count",
+        "u-gallery__group",
+        "u-gallery__heading",
+        "u-hint",
+        "u-viewer",
+        "u-viewer__content",
+        "u-viewer__close",
+        "u-viewer__nav",
+        "u-viewer__nav--prev",
+        "u-viewer__nav--next",
+        "u-viewer__caption"
+      ]
+    },
+    {
+      "id": "hotspots",
+      "title": "Image hotspots",
+      "purpose": "Mark numbered points on a floor or site plan, each opening a labelled detail, with the list of points as the plan's legend.",
+      "maturity": "preview",
+      "source": "catalog/examples/hotspots.html",
+      "states": [
+        "closed",
+        "point open",
+        "near an edge",
+        "long labels",
+        "no script (list only)",
+        "right to left"
+      ],
+      "requirements": [
+        "A figure.u-hotspots marked data-u-hotspots holds the plan in u-hotspots__media (an img with alt text, width and height) and an ol.u-hotspots__list of u-hotspots__item points, each with a u-hotspots__label and an optional u-hotspots__detail.",
+        "Each point sets data-u-x and data-u-y: its position in percent of the image's width and height (0 to 100). Positions are physical and do not mirror in right-to-left text, because the image does not.",
+        "Without script the list beneath the image is the content. The script adds a numbered marker button per point (named \"<label>, point <n>\") that opens the point's detail beside it; Escape or the close button returns focus to the marker. The list stays as the legend and marks the open point."
+      ],
+      "customization": [
+        "Strings: hotspots.marker, hotspots.close"
+      ],
+      "dependencies": [
+        "design.css",
+        "behaviors/core.js",
+        "behaviors/hotspots.js",
+        "UniformInteractions.mount(document)"
+      ],
+      "limitations": [
+        "Markers do not avoid each other; points closer than the marker size overlap.",
+        "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+      ],
+      "verification": [
+        "npm run test:contracts",
+        "npm run test:a11y",
+        "npx playwright test tests/components/hotspots.spec.mjs",
+        "npx playwright test tests/no-js/media.spec.mjs"
+      ],
+      "introduced": "1.0.0",
+      "module": "site",
+      "css": [
+        "hotspots.css"
+      ],
+      "blocks": [
+        "u-hotspots"
+      ],
+      "strings": [
+        "hotspots.marker",
+        "hotspots.close"
+      ],
+      "weight": {
+        "css": 1278,
+        "js": 1625
+      },
+      "markup": "<figure class=\"u-hotspots\" data-u-hotspots aria-labelledby=\"plan-caption\">\n  <div class=\"u-hotspots__media\">\n    <img\n      src=\"/design/gallery/img/floor_plan.svg\"\n      alt=\"Floor plan of a one-bedroom unit: living room and entry on the left, kitchen and bedroom on the right\"\n      width=\"800\"\n      height=\"520\"\n    />\n  </div>\n  <ol class=\"u-hotspots__list\">\n    <li class=\"u-hotspots__item\" data-u-x=\"30\" data-u-y=\"33\">\n      <span class=\"u-hotspots__label\">Living room</span>\n      <span class=\"u-hotspots__detail\">5.2 × 4.1 m, two windows facing south</span>\n    </li>\n    <li class=\"u-hotspots__item\" data-u-x=\"70\" data-u-y=\"40\">\n      <span class=\"u-hotspots__label\">Kitchen</span>\n      <span class=\"u-hotspots__detail\">Island with seating for three; gas range</span>\n    </li>\n    <li class=\"u-hotspots__item\" data-u-x=\"22\" data-u-y=\"76\">\n      <span class=\"u-hotspots__label\">Bathroom</span>\n      <span class=\"u-hotspots__detail\">Tub and a single vanity</span>\n    </li>\n    <li class=\"u-hotspots__item\" data-u-x=\"46\" data-u-y=\"78\">\n      <span class=\"u-hotspots__label\">Entry</span>\n      <span class=\"u-hotspots__detail\">Coat closet beside the front door</span>\n    </li>\n    <li class=\"u-hotspots__item\" data-u-x=\"75\" data-u-y=\"74\">\n      <span class=\"u-hotspots__label\">Bedroom</span>\n      <span class=\"u-hotspots__detail\">4.0 × 3.6 m with a built-in wardrobe</span>\n    </li>\n  </ol>\n  <figcaption id=\"plan-caption\" class=\"u-hint\">\n    Sample floor plan, not to scale. The numbers on the plan open each point.\n  </figcaption>\n</figure>\n",
+      "classes": [
+        "u-hotspots",
+        "u-hotspots__media",
+        "u-hotspots__list",
+        "u-hotspots__item",
+        "u-hotspots__label",
+        "u-hotspots__detail",
+        "u-hint"
+      ]
+    },
+    {
       "id": "icon",
       "title": "Icon",
       "purpose": "Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.",
@@ -2131,17 +2372,13 @@
       "introduced": "1.0.0",
       "module": "site",
       "css": [
-        "property.css",
-        "gallery.css",
-        "carousel.css"
+        "property.css"
       ],
       "blocks": [
-        "u-carousel",
-        "u-gallery",
         "u-property"
       ],
       "weight": {
-        "css": 1215,
+        "css": 623,
         "js": 0
       },
       "markup": "<article class=\"u-map-card\">\n  <figure class=\"u-carousel\">\n    <img\n      src=\"/design/gallery/img/house_exterior.jpg\"\n      alt=\"Illustrative house exterior\"\n      loading=\"lazy\"\n      width=\"640\"\n      height=\"400\"\n    />\n    <figcaption>AI-generated sample photo</figcaption>\n  </figure>\n  <div class=\"u-stack\">\n    <h3 class=\"u-section-heading\">Courtyard house</h3>\n    <strong>$425,000</strong>\n    <p>3 beds · 2 baths · 1,800 sq ft</p>\n    <p class=\"u-hint\">Fictional property · Sample location</p>\n  </div>\n</article>\n",
@@ -2951,22 +3188,99 @@
       ]
     },
     {
+      "id": "tour",
+      "title": "Tour embed",
+      "purpose": "Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.",
+      "maturity": "preview",
+      "source": "catalog/examples/tour.html",
+      "states": [
+        "poster",
+        "loading",
+        "loaded",
+        "slow",
+        "offline",
+        "no script (link)"
+      ],
+      "requirements": [
+        "A figure.u-tour holds a u-tour__frame with your own poster image (u-tour__poster, alt=\"\" when the link names it) and a link, u-tour__load, to the tour's own page, marked data-u-tour=\"<embed URL>\" and data-u-tour-title naming the frame. Without script the link opens the tour's page.",
+        "With the script a plain click swaps in the iframe in the same box and moves focus into it; only http and https embed URLs load. A figcaption (u-tour__note) says where the tour comes from and keeps a plain link to it.",
+        "Allow the tour's origin in your Content Security Policy: frame-src https://<tour host>. Nothing else is needed: the poster is your own, and the kit adds no script, style or connection of its own."
+      ],
+      "customization": [
+        "--u-tour-ratio",
+        "Strings: tour.loading, tour.offline, tour.slow, tour.title"
+      ],
+      "dependencies": [
+        "design.css",
+        "behaviors/core.js",
+        "behaviors/tour.js",
+        "UniformInteractions.mount(document)"
+      ],
+      "limitations": [
+        "A frame's load errors are not visible to the page, so a tour that fails shows tour.slow after 20 seconds instead of an error.",
+        "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+      ],
+      "verification": [
+        "npm run test:contracts",
+        "npm run test:a11y",
+        "npx playwright test tests/components/tour.spec.mjs",
+        "npx playwright test tests/no-js/media.spec.mjs"
+      ],
+      "introduced": "1.0.0",
+      "module": "site",
+      "css": [
+        "tour.css"
+      ],
+      "blocks": [
+        "u-tour"
+      ],
+      "strings": [
+        "tour.loading",
+        "tour.offline",
+        "tour.slow",
+        "tour.title"
+      ],
+      "weight": {
+        "css": 1038,
+        "js": 1027
+      },
+      "markup": "<figure class=\"u-tour\">\n  <div class=\"u-tour__frame\">\n    <img\n      class=\"u-tour__poster\"\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <a\n      class=\"u-tour__load\"\n      href=\"/design/gallery/img/sample_tour.html\"\n      data-u-tour=\"/design/gallery/img/sample_tour.html\"\n      data-u-tour-title=\"Sample walkthrough of the house\"\n    >\n      <span class=\"u-tour__label\"\n        ><span class=\"u-tour__play\" aria-hidden=\"true\"\n          ><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">\n            <path d=\"M7 4l13 8-13 8z\" /></svg></span\n        >Start the walkthrough</span\n      >\n    </a>\n  </div>\n  <figcaption class=\"u-tour__note\">\n    The walkthrough loads only when you start it.\n    <a href=\"/design/gallery/img/sample_tour.html\">Open it on its own page</a>.\n  </figcaption>\n</figure>\n",
+      "classes": [
+        "u-tour",
+        "u-tour__frame",
+        "u-tour__poster",
+        "u-tour__load",
+        "u-tour__label",
+        "u-tour__play",
+        "u-tour__note"
+      ]
+    },
+    {
       "id": "viewer",
       "title": "Photo viewer",
-      "purpose": "Full-screen photo viewer in a native modal dialog.",
+      "purpose": "Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.",
       "source": "catalog/examples/viewer.html",
       "states": [
         "closed",
-        "open"
+        "open",
+        "first",
+        "last",
+        "loading",
+        "failed photo",
+        "phone sheet",
+        "dismissing",
+        "right to left"
       ],
       "requirements": [
-        "Use a native dialog opened with data-u-dialog-open.",
-        "Keep a visible close control and a caption for each photo.",
-        "On phones the viewer is a sheet on CSS scroll snap with a visible grab handle and close control: the browser's own scroll physics drag, reverse and spring it back, and the script only opens, closes and places it. Photos keep the system long-press save and share menu."
+        "Use a native dialog.u-viewer with an aria-label, a u-viewer__content holding a close button (u-viewer__close), the photo img, previous and next buttons (u-viewer__nav--prev and --next, with aria-labels, hidden) and a u-viewer__caption.",
+        "Open it from a gallery or carousel marked data-u-viewer=\"<dialog id>\", whose photos are links to their full-size files, or call UniformInteractions.openViewer(dialog, photos, { index, opener }) with photos as { src, alt, caption, group, width, height }. A plain dialog can still be opened with data-u-dialog-open.",
+        "Wider screens: previous and next, the arrow keys (mirrored in right-to-left text), Home and End, Escape, and a sideways finger drag that the photo follows (transform only). The count (\"3 of 12\", or \"Kitchen, 3 of 12\") is a status line in primary text on the frosted glass. Opened by a tap or click, focus goes to the dialog, so no ring shows on the close control; from the keyboard it goes to the close control. Closing returns focus to the photo that opened it.",
+        "On phones the viewer is a sheet on CSS scroll snap with a grab handle centered in a bar at its top and the close control at the bar's end; the bar sticks while the photos scroll under it, so neither control ever sits on a photo. The browser's own scroll physics drag, reverse and spring it back, and the script only opens, places and closes it: it opens with the chosen photo just under the bar (under its room's heading when it is the room's first), adding room after the last photo when needed. Each room is a labelled group. Photos keep the system long-press save and share menu."
       ],
       "customization": [
         "Photos",
-        "Captions"
+        "Captions",
+        "Strings: viewer.count, viewer.countGroup, viewer.caption, viewer.error"
       ],
       "dependencies": [
         "design.css",
@@ -2976,12 +3290,15 @@
         "UniformInteractions.mount(document)"
       ],
       "limitations": [
-        "Dismissing past the snap threshold closes the dialog with a short exit animation; real-device feel (momentum, rubber-banding) is verified by hand."
+        "Dismissing past the snap threshold closes the dialog with a short exit animation; real-device feel (momentum, rubber-banding) is verified by hand.",
+        "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
       ],
       "maturity": "preview",
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npm run test:a11y",
+        "npx playwright test tests/components/viewer.spec.mjs",
+        "npx playwright test tests/mobile-photo-overlay.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "widgets",
@@ -2991,16 +3308,24 @@
       "blocks": [
         "u-viewer"
       ],
+      "strings": [
+        "viewer.count",
+        "viewer.countGroup",
+        "viewer.caption",
+        "viewer.error"
+      ],
       "weight": {
-        "css": 1623,
-        "js": 559
+        "css": 2194,
+        "js": 3596
       },
-      "markup": "<button type=\"button\" class=\"u-button\" data-u-dialog-open=\"photo-viewer\" hidden>Open photos</button>\n<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button type=\"button\" data-u-dialog-close class=\"u-viewer__close\" aria-label=\"Close\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with large windows\"\n      width=\"640\"\n      height=\"400\"\n    />\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
+      "markup": "<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button type=\"button\" data-u-dialog-close class=\"u-viewer__close\" aria-label=\"Close photos\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button type=\"button\" class=\"u-viewer__nav u-viewer__nav--prev\" aria-label=\"Previous photo\" hidden>\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with tall windows\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <button type=\"button\" class=\"u-viewer__nav u-viewer__nav--next\" aria-label=\"Next photo\" hidden>\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
       "classes": [
-        "u-button",
         "u-viewer",
         "u-viewer__content",
         "u-viewer__close",
+        "u-viewer__nav",
+        "u-viewer__nav--prev",
+        "u-viewer__nav--next",
         "u-viewer__caption"
       ]
     }
@@ -3433,7 +3758,7 @@
         "map.zoomOut"
       ],
       "weight": {
-        "css": 4279,
+        "css": 4321,
         "js": 7511
       },
       "markup": "<div class=\"u-page-header\">\n  <div>\n    <span class=\"u-tag\">Pattern · property explorer</span>\n    <h1 class=\"u-page-title\">Map and list<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n    <p class=\"u-lede\">Explore properties with linked map, results and details.</p>\n  </div>\n</div>\n<section data-u-map-list aria-label=\"Sample property explorer\">\n  <div class=\"u-toolbar u-map__toolbar\">\n    <div class=\"u-field\">\n      <label for=\"property-kind\">Property type</label\n      ><span class=\"u-select\"\n        ><select id=\"property-kind\" data-u-map-filter>\n          <option value=\"all\">All properties</option>\n          <option>House</option>\n          <option>Apartment</option>\n          <option>Land</option>\n        </select></span\n      >\n    </div>\n    <button type=\"button\" class=\"u-button u-button--quiet\" data-u-map-clear>Clear filter</button>\n    <div class=\"u-map__views\" role=\"group\" aria-label=\"View\">\n      <button type=\"button\" class=\"u-button u-button--quiet\" data-u-map-view=\"both\" aria-pressed=\"true\">\n        Map and list\n      </button>\n      <button type=\"button\" class=\"u-button u-button--quiet\" data-u-map-view=\"list\" aria-pressed=\"false\">\n        List only\n      </button>\n      <button type=\"button\" class=\"u-button u-button--quiet\" data-u-map-view=\"map\" aria-pressed=\"false\">\n        Map only\n      </button>\n      <button type=\"button\" class=\"u-button u-button--quiet\" data-u-map-view=\"gallery\" aria-pressed=\"false\">\n        Gallery\n      </button>\n    </div>\n    <p class=\"u-hint\" data-u-map-count role=\"status\">5 properties · 4 on map</p>\n  </div>\n  <p class=\"u-sr\" data-u-map-announcement role=\"status\"></p>\n  <details data-u-map-gallery-controls hidden>\n    <summary>Gallery settings</summary>\n    <div class=\"u-toolbar\">\n      <div class=\"u-field\">\n        <label for=\"gallery-columns\">Columns</label\n        ><span class=\"u-select\"\n          ><select id=\"gallery-columns\" data-u-map-columns>\n            <option value=\"auto\">Automatic</option>\n            <option value=\"2\">Two</option>\n            <option value=\"3\">Three</option>\n          </select></span\n        >\n      </div>\n      <div class=\"u-field\">\n        <label for=\"gallery-density\">Card style</label\n        ><span class=\"u-select\"\n          ><select id=\"gallery-density\" data-u-map-card-size>\n            <option value=\"roomy\">Photo cards</option>\n            <option value=\"compact\">Compact cards</option>\n          </select></span\n        >\n      </div>\n    </div>\n  </details>\n  <div class=\"u-map__layout\" data-u-view=\"both\">\n    <div class=\"u-map__results\" aria-label=\"Property results\" data-u-columns=\"auto\" data-u-card-size=\"roomy\">\n      <article\n        class=\"u-map-card\"\n        data-u-record=\"courtyard\"\n        data-area=\"1,840 sq ft\"\n        data-description=\"Private courtyard, a flexible main-floor workspace and a detached two-car garage.\"\n        data-review=\"Confirm roof age, garage condition and recent maintenance.\"\n        data-lat=\"41.94\"\n        data-lng=\"-87.67\"\n        data-kind=\"House\"\n      >\n        <figure class=\"u-carousel\">\n          <img src=\"/design/gallery/img/house_exterior.jpg\" alt=\"\" loading=\"lazy\" />\n          <figcaption>Exterior · AI-generated sample</figcaption>\n        </figure>\n        <span class=\"u-eyebrow\">House</span>\n        <h2 class=\"u-section-heading\">Courtyard house</h2>\n        <p>3 beds · 2 baths</p>\n        <strong>$425,000</strong>\n        <p class=\"u-hint\">Sample location</p>\n        <button\n          type=\"button\"\n          class=\"u-map-card__select\"\n          data-u-select=\"courtyard\"\n          data-u-context-menu=\"property-context\"\n          aria-pressed=\"false\"\n        >\n          <span class=\"u-sr\">Select Courtyard house</span>\n        </button>\n        <button\n          type=\"button\"\n          class=\"u-context-trigger\"\n          data-u-context-menu=\"property-context\"\n          data-u-context-open\n          aria-label=\"Actions for Courtyard house\"\n        >\n          <span aria-hidden=\"true\">⋯</span>\n        </button>\n      </article>\n      <article\n        class=\"u-map-card\"\n        data-u-record=\"terrace\"\n        data-area=\"1,260 sq ft\"\n        data-description=\"A corner apartment with an open living area, a covered terrace and dedicated parking.\"\n        data-review=\"Review association documents, monthly dues and rental restrictions.\"\n        data-lat=\"41.9\"\n        data-lng=\"-87.64\"\n        data-kind=\"Apartment\"\n      >\n        <figure class=\"u-carousel\">\n          <img src=\"/design/gallery/img/apartment_exterior.jpg\" alt=\"\" loading=\"lazy\" />\n          <figcaption>Exterior · AI-generated sample</figcaption>\n        </figure>\n        <span class=\"u-eyebrow\">Apartment</span>\n        <h2 class=\"u-section-heading\">Terrace apartment</h2>\n        <p>2 beds · 2 baths</p>\n        <strong>$310,000</strong>\n        <p class=\"u-hint\">Sample location</p>\n        <button\n          type=\"button\"\n          class=\"u-map-card__select\"\n          data-u-select=\"terrace\"\n          data-u-context-menu=\"property-context\"\n          aria-pressed=\"false\"\n        >\n          <span class=\"u-sr\">Select Terrace apartment</span>\n        </button>\n        <button\n          type=\"button\"\n          class=\"u-context-trigger\"\n          data-u-context-menu=\"property-context\"\n          data-u-context-open\n          aria-label=\"Actions for Terrace apartment\"\n        >\n          <span aria-hidden=\"true\">⋯</span>\n        </button>\n      </article>\n      <article\n        class=\"u-map-card\"\n        data-u-record=\"garden\"\n        data-area=\"2,420 sq ft\"\n        data-description=\"Four bedrooms, a generous backyard and a separate lower-level living area.\"\n        data-review=\"Confirm lower-level permits, drainage and mechanical service history.\"\n        data-lat=\"41.86\"\n        data-lng=\"-87.68\"\n        data-kind=\"House\"\n      >\n        <figure class=\"u-carousel\">\n          <img src=\"/design/gallery/img/house_exterior.jpg\" alt=\"\" loading=\"lazy\" />\n          <figcaption>Exterior · AI-generated sample</figcaption>\n        </figure>\n        <span class=\"u-eyebrow\">House</span>\n        <h2 class=\"u-section-heading\">Garden house</h2>\n        <p>4 beds · 3 baths</p>\n        <strong>$560,000</strong>\n        <p class=\"u-hint\">Sample location</p>\n        <button\n          type=\"button\"\n          class=\"u-map-card__select\"\n          data-u-select=\"garden\"\n          data-u-context-menu=\"property-context\"\n          aria-pressed=\"false\"\n        >\n          <span class=\"u-sr\">Select Garden house</span>\n        </button>\n        <button\n          type=\"button\"\n          class=\"u-context-trigger\"\n          data-u-context-menu=\"property-context\"\n          data-u-context-open\n          aria-label=\"Actions for Garden house\"\n        >\n          <span aria-hidden=\"true\">⋯</span>\n        </button>\n      </article>\n      <article\n        class=\"u-map-card\"\n        data-u-record=\"courtyard-flat\"\n        data-area=\"980 sq ft\"\n        data-description=\"A compact two-bedroom layout near the courtyard house, with shared outdoor space.\"\n        data-review=\"Review reserves, shared-space rules and recent building improvements.\"\n        data-lat=\"41.9412\"\n        data-lng=\"-87.6685\"\n        data-kind=\"Apartment\"\n      >\n        <figure class=\"u-carousel\">\n          <img src=\"/design/gallery/img/apartment_exterior.jpg\" alt=\"\" loading=\"lazy\" />\n          <figcaption>Exterior · AI-generated sample</figcaption>\n        </figure>\n        <span class=\"u-eyebrow\">Apartment</span>\n        <h2 class=\"u-section-heading\">Courtyard flat</h2>\n        <p>2 beds · 1 bath</p>\n        <strong>$285,000</strong>\n        <p class=\"u-hint\">Nearby sample location · About 180 m from Courtyard house</p>\n        <button\n          type=\"button\"\n          class=\"u-map-card__select\"\n          data-u-select=\"courtyard-flat\"\n          data-u-context-menu=\"property-context\"\n          aria-pressed=\"false\"\n        >\n          <span class=\"u-sr\">Select Courtyard flat</span>\n        </button>\n        <button\n          type=\"button\"\n          class=\"u-context-trigger\"\n          data-u-context-menu=\"property-context\"\n          data-u-context-open\n          aria-label=\"Actions for Courtyard flat\"\n        >\n          <span aria-hidden=\"true\">⋯</span>\n        </button>\n      </article>\n      <article\n        class=\"u-map-card\"\n        data-u-record=\"studio\"\n        data-area=\"540 sq ft\"\n        data-description=\"An efficient studio with an independent kitchen and built-in storage.\"\n        data-review=\"Request the location before planning a visit; review building documents.\"\n        data-kind=\"Apartment\"\n      >\n        <figure class=\"u-carousel\">\n          <img src=\"/design/gallery/img/apartment_exterior.jpg\" alt=\"\" loading=\"lazy\" />\n          <figcaption>Exterior · AI-generated sample</figcaption>\n        </figure>\n        <span class=\"u-eyebrow\">Apartment</span>\n        <h2 class=\"u-section-heading\">Corner studio</h2>\n        <p>Studio · 1 bath</p>\n        <strong>$195,000</strong>\n        <p class=\"u-hint\" id=\"studio-location\"><span class=\"u-tag u-tag--warn\">Location unknown</span></p>\n        <button\n          type=\"button\"\n          class=\"u-map-card__select\"\n          data-u-select=\"studio\"\n          aria-pressed=\"false\"\n          aria-describedby=\"studio-location\"\n        >\n          <span class=\"u-sr\">Select Corner studio</span>\n        </button>\n        <button\n          type=\"button\"\n          class=\"u-context-trigger\"\n          data-u-context-menu=\"property-context\"\n          data-u-context-open\n          aria-label=\"Actions for Corner studio\"\n        >\n          <span aria-hidden=\"true\">⋯</span>\n        </button>\n      </article>\n      <div class=\"u-empty\" data-u-map-empty hidden>\n        <h2 class=\"u-section-heading\">No matching properties</h2>\n        <p>Choose another property type or clear the filter.</p>\n      </div>\n    </div>\n    <div class=\"u-map__surface\" aria-busy=\"false\">\n      <div class=\"u-map-state\" data-u-map-notice hidden>\n        <div class=\"u-map-state__art\" aria-hidden=\"true\">\n          <svg viewBox=\"0 0 640 520\" preserveAspectRatio=\"xMidYMid slice\">\n            <path\n              class=\"u-map-state__block\"\n              d=\"M40 35h130v115H40zM200 35h150v115H200zM40 180h130v130H40zM200 180h150v130H200zM380 35h90v275h-90zM40 340h310v140H40z\"\n            />\n            <path class=\"u-map-state__river\" d=\"M570-20Q450 150 560 280T570 550\" />\n            <g class=\"u-map-state__markers\">\n              <rect x=\"120\" y=\"120\" width=\"90\" height=\"34\" rx=\"17\" />\n              <rect x=\"320\" y=\"220\" width=\"90\" height=\"34\" rx=\"17\" />\n              <rect x=\"200\" y=\"360\" width=\"90\" height=\"34\" rx=\"17\" />\n            </g>\n          </svg>\n        </div>\n        <div class=\"u-map-state__card\">\n          <span class=\"u-map-state__icon\" aria-hidden=\"true\"\n            ><svg\n              viewBox=\"0 0 24 24\"\n              width=\"24\"\n              height=\"24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"1.5\"\n            >\n              <path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15\" /></svg\n          ></span>\n          <div class=\"u-map-state__message\">\n            <span class=\"u-eyebrow\" data-u-map-notice-label>Map view</span>\n            <h3 class=\"u-section-heading\" data-u-map-notice-title></h3>\n            <p data-u-map-notice-copy></p>\n          </div>\n          <div class=\"u-map-state__actions\">\n            <button type=\"button\" class=\"u-button\" data-u-map-retry hidden>\n              <svg\n                aria-hidden=\"true\"\n                width=\"16\"\n                height=\"16\"\n                viewBox=\"0 0 24 24\"\n                fill=\"none\"\n                stroke=\"currentColor\"\n                stroke-width=\"1.75\"\n              >\n                <path d=\"M20 7v5h-5M20 12a8 8 0 1 0-2 5\" /></svg\n              >Retry map</button\n            ><button type=\"button\" class=\"u-button u-button--quiet\" data-u-map-show-list>\n              View results <span class=\"u-map__arrow\" aria-hidden=\"true\">→</span>\n            </button>\n          </div>\n          <span class=\"u-map-state__track\" aria-hidden=\"true\"></span>\n        </div>\n      </div>\n      <div\n        class=\"u-map-state\"\n        data-u-map-location-status\n        role=\"region\"\n        aria-labelledby=\"unknown-location-title\"\n        hidden\n      >\n        <div class=\"u-map-state__card\">\n          <span class=\"u-map-state__icon\" aria-hidden=\"true\"\n            ><svg\n              width=\"24\"\n              height=\"24\"\n              viewBox=\"0 0 24 24\"\n              fill=\"none\"\n              stroke=\"currentColor\"\n              stroke-width=\"1.5\"\n            >\n              <path d=\"M9 3a7 7 0 0 1 10 6c0 5-7 12-7 12l-4-5M5 6a7 7 0 0 0 0 7 M3 3l18 18\" /></svg\n          ></span>\n          <div class=\"u-map-state__message\">\n            <span class=\"u-eyebrow\" data-u-map-location-name></span>\n            <h3 class=\"u-section-heading\" id=\"unknown-location-title\">Location unknown</h3>\n            <p>This property has no address or coordinates yet. There is no map pin to show.</p>\n          </div>\n          <div class=\"u-map-state__actions\">\n            <a class=\"u-button\" href=\"#map-selection\">View property details</a>\n          </div>\n        </div>\n      </div>\n      <div\n        class=\"u-map__canvas u-geo-map\"\n        tabindex=\"0\"\n        role=\"region\"\n        aria-label=\"Property map. Use arrow keys to pan, plus and minus to zoom.\"\n      ></div>\n    </div>\n  </div>\n  <section\n    class=\"u-map__selection\"\n    id=\"map-selection\"\n    tabindex=\"-1\"\n    aria-label=\"Selected property details\"\n    data-u-scroll-lock\n  >\n    <div class=\"u-map__sheet\">\n      <button\n        type=\"button\"\n        class=\"u-button u-button--quiet u-button--icon u-map__dismiss\"\n        data-u-map-dismiss\n        aria-label=\"Clear selection\"\n        title=\"Clear selection\"\n        hidden\n      >\n        <svg\n          width=\"20\"\n          height=\"20\"\n          viewBox=\"0 0 24 24\"\n          fill=\"none\"\n          stroke=\"currentColor\"\n          stroke-width=\"1.75\"\n          aria-hidden=\"true\"\n        >\n          <path d=\"M6 6L18 18M18 6L6 18\" />\n        </svg>\n      </button>\n      <p class=\"u-sr\" data-u-map-selection role=\"status\">Select a marker or result to inspect it.</p>\n      <p class=\"u-hint\" data-u-selection-empty>\n        Select a property to explore its photos, features and review notes.\n      </p>\n      <div data-u-selection-facts hidden>\n        <div class=\"u-gallery\" aria-label=\"Sample property photo placeholders\">\n          <div\n            class=\"u-gallery__photos\"\n            tabindex=\"0\"\n            role=\"group\"\n            aria-label=\"Property photos. Swipe or use arrow keys to browse three images.\"\n          >\n            <figure>\n              <img data-u-selection-photo src=\"/design/gallery/img/house_exterior.jpg\" alt=\"\" loading=\"lazy\" />\n              <figcaption>Exterior · 1 of 3</figcaption>\n            </figure>\n            <figure>\n              <img src=\"/design/gallery/img/modern_interior.jpg\" alt=\"\" loading=\"lazy\" />\n              <figcaption>Living space · 2 of 3</figcaption>\n            </figure>\n            <figure>\n              <img src=\"/design/gallery/img/outdoor_space.jpg\" alt=\"\" loading=\"lazy\" />\n              <figcaption>Outdoor space · 3 of 3</figcaption>\n            </figure>\n          </div>\n        </div>\n        <div class=\"u-property\">\n          <div>\n            <h2 class=\"u-section-heading\" data-u-selection-title>Property details</h2>\n            <span class=\"u-tag\" data-u-selection-kind></span>\n            <p class=\"u-property__price\" data-u-selection-price></p>\n            <dl class=\"u-property__facts\">\n              <div>\n                <dt>Layout</dt>\n                <dd data-u-selection-layout></dd>\n              </div>\n              <div>\n                <dt>Interior</dt>\n                <dd data-u-selection-area></dd>\n              </div>\n              <div>\n                <dt>Location</dt>\n                <dd data-u-selection-location></dd>\n              </div>\n            </dl>\n          </div>\n          <div class=\"u-property__overview\">\n            <h3 class=\"u-section-heading\">Property snapshot</h3>\n            <p data-u-selection-description></p>\n            <div class=\"u-callout\" data-u-selection-location-notice hidden>\n              <strong>Address not provided</strong>\n              <p class=\"u-hint\">\n                Request a confirmed location before planning a visit. Photos and property details are still\n                available.\n              </p>\n            </div>\n            <h3 class=\"u-section-heading\">Before a tour</h3>\n            <p class=\"u-hint\" data-u-selection-review></p>\n            <div class=\"u-actions\">\n              <button type=\"button\" class=\"u-button\" data-u-selection-save aria-pressed=\"false\">\n                Save property\n              </button>\n              <span class=\"u-hint\">Sample shortlist · this page only.</span>\n            </div>\n          </div>\n        </div>\n      </div>\n    </div>\n  </section>\n  <div\n    id=\"property-context\"\n    class=\"u-context-menu\"\n    popover=\"manual\"\n    role=\"menu\"\n    aria-label=\"Property actions\"\n  >\n    <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-u-context-action=\"view\">View details</button>\n    <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-u-context-action=\"save\">Save property</button>\n    <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-u-context-action=\"share\">Share property</button>\n  </div>\n  <p class=\"u-hint\">Fictional listings with illustrative state-of-the-art AI-generated placeholder images.</p>\n  <details class=\"u-panel u-map__guide\">\n    <summary id=\"map-contract-title\">Pattern reference</summary>\n    <div class=\"u-columns\">\n      <section aria-labelledby=\"map-behavior-title\">\n        <h2 class=\"u-section-heading\" id=\"map-behavior-title\">Interaction behavior</h2>\n        <dl class=\"u-facts\">\n          <dt>Preview</dt>\n          <dd>Hover or focus to highlight the matching card or marker.</dd>\n          <dt>Select</dt>\n          <dd>Activate a card or marker to open its details. Selection carries between views.</dd>\n          <dt>Dismiss</dt>\n          <dd>Clear selection or press Escape to return focus to the initiating control.</dd>\n          <dt>Filter</dt>\n          <dd>Update the list and map together. Clear selection only if its result is excluded.</dd>\n          <dt>Unknown location</dt>\n          <dd>\n            Keep the listing and its details available. Show an explicit location state instead of a map pin.\n          </dd>\n        </dl>\n      </section>\n      <section class=\"u-map__review\" aria-labelledby=\"map-review-title\">\n        <h2 class=\"u-section-heading\" id=\"map-review-title\">State previews</h2>\n        <div class=\"u-field\">\n          <label for=\"map-state\">Simulated renderer state</label>\n          <span class=\"u-select\"\n            ><select id=\"map-state\" data-u-map-state>\n              <option value=\"ready\">Ready</option>\n              <option value=\"loading\">Loading</option>\n              <option value=\"error\">Unavailable</option>\n            </select></span\n          >\n        </div>\n        <p class=\"u-hint\">Inspect loading and failure states while keeping filters and selection.</p>\n        <h3 class=\"u-section-heading\">Integration notes</h3>\n        <p class=\"u-hint\">\n          OpenFreeMap is the default provider. Keep its attribution visible when using a live map.\n        </p>\n        <ul class=\"u-hint\">\n          <li>Retry reconnects to the configured provider.</li>\n          <li>Viewport searches require an explicit action.</li>\n          <li>Clusters expose counts and keyboard access.</li>\n        </ul>\n      </section>\n    </div>\n  </details>\n</section>\n\n<dialog id=\"gallery-modal\" class=\"u-viewer\" aria-label=\"Property photo gallery\">\n  <div class=\"u-viewer__content\">\n    <button type=\"button\" class=\"u-viewer__close\" aria-label=\"Close gallery\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button type=\"button\" class=\"u-viewer__nav u-viewer__nav--prev\" aria-label=\"Previous image\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img id=\"gallery-image\" src=\"\" alt=\"\" />\n    <button type=\"button\" class=\"u-viewer__nav u-viewer__nav--next\" aria-label=\"Next image\">\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div id=\"gallery-caption\" class=\"u-viewer__caption\"></div>\n  </div>\n</dialog>\n",
@@ -4334,6 +4659,7 @@
   "customProperties": [
     "--u-callout-role",
     "--u-card-ratio",
+    "--u-carousel-ratio",
     "--u-center-gutter",
     "--u-center-max",
     "--u-chart-width",
@@ -4393,6 +4719,7 @@
     "--u-font-size-lede",
     "--u-font-size-section",
     "--u-font-size-small",
+    "--u-gallery-ratio",
     "--u-glass-blur",
     "--u-glass-saturation",
     "--u-glass-tint",
@@ -4414,6 +4741,7 @@
     "--u-line-height-relaxed",
     "--u-line-height-snug",
     "--u-line-height-tight",
+    "--u-map-bar",
     "--u-motion-duration-base",
     "--u-motion-duration-fast",
     "--u-motion-duration-instant",
@@ -4464,6 +4792,8 @@
     "--u-table-surface",
     "--u-target-coarse",
     "--u-target-fine",
+    "--u-tour-ratio",
+    "--u-viewer-bar",
     "--u-z-base",
     "--u-z-behind",
     "--u-z-float",
@@ -4523,6 +4853,13 @@
     "u-card__status",
     "u-card__title",
     "u-carousel",
+    "u-carousel__count",
+    "u-carousel__nav",
+    "u-carousel__nav--next",
+    "u-carousel__nav--prev",
+    "u-carousel__open",
+    "u-carousel__slide",
+    "u-carousel__track",
     "u-center",
     "u-chart__data",
     "u-check",
@@ -4565,7 +4902,15 @@
     "u-form-footer",
     "u-form-grid",
     "u-gallery",
+    "u-gallery--rooms",
+    "u-gallery__all",
+    "u-gallery__count",
+    "u-gallery__error",
+    "u-gallery__group",
+    "u-gallery__heading",
+    "u-gallery__open",
     "u-gallery__photos",
+    "u-gallery__rooms",
     "u-geo-map",
     "u-geo-map__boundary",
     "u-geo-map__zoom",
@@ -4573,6 +4918,15 @@
     "u-grid",
     "u-heading",
     "u-hint",
+    "u-hotspots",
+    "u-hotspots__card",
+    "u-hotspots__close",
+    "u-hotspots__detail",
+    "u-hotspots__item",
+    "u-hotspots__label",
+    "u-hotspots__list",
+    "u-hotspots__marker",
+    "u-hotspots__media",
     "u-icon",
     "u-icon--16",
     "u-icon--20",
@@ -4712,10 +5066,22 @@
     "u-toaster",
     "u-toolbar",
     "u-tooltip",
+    "u-tour",
+    "u-tour__frame",
+    "u-tour__label",
+    "u-tour__load",
+    "u-tour__note",
+    "u-tour__play",
+    "u-tour__poster",
+    "u-tour__status",
     "u-viewer",
     "u-viewer__caption",
     "u-viewer__close",
     "u-viewer__content",
+    "u-viewer__count",
+    "u-viewer__error",
+    "u-viewer__group",
+    "u-viewer__heading",
     "u-viewer__nav",
     "u-viewer__nav--next",
     "u-viewer__nav--prev",

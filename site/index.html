@@ -77,6 +77,9 @@
         <ul class="u-nav">
           <li><a href="#maps">Maps</a></li>
           <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#carousel">Carousel</a></li>
+          <li><a href="#hotspots">Plan hotspots</a></li>
+          <li><a href="#tour">Tour embed</a></li>
         </ul>
         <p class="s-group"><a href="#releases">Project</a></p>
         <ul class="u-nav">
@@ -433,8 +436,40 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
 
         <section id="gallery" aria-labelledby="gallery-h">
           <h2 id="gallery-h" class="s-h2">Gallery</h2>
-          <p>Full-screen modal viewers for property photos and assets.</p>
+          <p>
+            Listing photos as a hero, a swipeable strip in narrow containers, or every photo grouped by room.
+            Each photo is a link to its full-size file; with <code class="u-code">data-u-viewer</code> it
+            opens in the photo viewer: one photo at a time with a count on wide screens, a sheet of every
+            photo on phones. Use the arrow keys, Home and End in the viewer; Escape returns you to the photo.
+          </p>
           <!--example:gallery-->
+        </section>
+
+        <section id="carousel" aria-labelledby="carousel-h">
+          <h2 id="carousel-h" class="s-h2">Carousel</h2>
+          <p>
+            One photo at a time on scroll snap, with previous and next buttons and a count once the script
+            runs. It opens the same viewer.
+          </p>
+          <!--example:carousel-->
+        </section>
+
+        <section id="hotspots" aria-labelledby="hotspots-h">
+          <h2 id="hotspots-h" class="s-h2">Plan hotspots</h2>
+          <p>
+            Numbered points on a floor or site plan, each opening its detail. Without JavaScript the list
+            beneath the plan is the content.
+          </p>
+          <!--example:hotspots-->
+        </section>
+
+        <section id="tour" aria-labelledby="tour-h">
+          <h2 id="tour-h" class="s-h2">Tour embed</h2>
+          <p>
+            A 3D tour or walkthrough behind your own poster: nothing from the tour's site loads until it is
+            started. Allow the tour's origin in <code class="u-code">frame-src</code>.
+          </p>
+          <!--example:tour-->
         </section>
 
         <section id="charts" aria-labelledby="charts-h">

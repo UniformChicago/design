@@ -408,6 +408,43 @@ test("a fragment's interactions.js line becomes the exact core and part files, w
     expand({ id: "y", dependencies: ["interactions.js (ghost part)"] }).problems[0],
     /names ghost, which is not a part/,
   );
+  // Several parts, one per ";" clause, each keep their own reason; the core carries every reason it serves,
+  // and none when one part is always needed.
+  assert.deepEqual(
+    expand({
+      id: "g",
+      behavior: ["interactions/parts/gallery.js"],
+      dependencies: [
+        "interactions.js (gallery part, for failed photos; viewer part, to open photos full screen)",
+      ],
+    }).dependencies,
+    [
+      "behaviors/core.js (for failed photos; to open photos full screen)",
+      "behaviors/gallery.js (for failed photos)",
+      "behaviors/viewer.js (to open photos full screen)",
+    ],
+  );
+  assert.deepEqual(
+    expand({
+      id: "c",
+      behavior: ["interactions/parts/carousel.js"],
+      dependencies: ["interactions.js (carousel part; viewer part, to open photos full screen)"],
+    }).dependencies,
+    ["behaviors/core.js", "behaviors/carousel.js", "behaviors/viewer.js (to open photos full screen)"],
+  );
+  // A condition that still names a part after resolving is a problem, not a garbled line in the catalog.
+  assert.match(
+    expand({
+      id: "z",
+      behavior: ["interactions/parts/gallery.js"],
+      dependencies: ["interactions.js (for failed photos, viewer part to open photos)"],
+    }).problems[0],
+    /names viewer part, which was not resolved to a file/,
+  );
+  assert.match(
+    expand({ id: "w", dependencies: ["interactions.js (viewer part; viewer part, again)"] }).problems[0],
+    /names viewer part twice/,
+  );
   // The shipped catalog names no interactions.js: every entry points at the exact files.
   const catalog = JSON.parse(readFileSync(join(ROOT, "dist/catalog.json"), "utf8"));
   for (const item of [...catalog.components, ...catalog.patterns])

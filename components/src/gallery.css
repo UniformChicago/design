@@ -1,25 +1,33 @@
-/* Listing photos */
+/* Listing photos. A hero gallery shows the first photo large beside the next two once its container is
+   45rem wide, and a swipeable strip of full-width photos below that; a gallery that opens the viewer
+   (data-u-viewer) shows a peek of the next photo in its strip. Every photo box has its ratio before the image
+   arrives, so nothing moves when it loads or fails. Each photo is a link to the full-size file, so it opens
+   without script; with the viewer part, data-u-viewer="<dialog id>" opens it full screen.
+     <div class="u-gallery" data-u-viewer="photos">
+       <div class="u-gallery__photos">
+         <figure><a class="u-gallery__open" href="large.jpg"><img src="…" alt="…" width="800" height="600" fetchpriority="high" /></a><figcaption>Exterior</figcaption></figure>
+       </div>
+     </div>
+   Room groups (u-gallery--rooms) list every photo under its room's heading, each room a labelled group, with
+   an optional row of jump links (u-gallery__rooms). */
 .u-gallery {
+  --u-gallery-ratio: 4 / 3;
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  height: clamp(220px, 28vw, 320px);
-  gap: var(--u-space-3);
+  container: u-gallery / inline-size;
+  /* A size container has no width from its content, so the gallery takes its container's full width. */
+  inline-size: 100%;
   margin-top: 0;
 }
 
 .u-gallery figure {
   position: relative;
+  min-width: 0;
+  min-height: 0;
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface-raised);
-}
-
-.u-gallery figure:first-of-type {
-  grid-row: span 2;
 }
 
 .u-gallery svg,
@@ -32,9 +40,22 @@
   height: 100%;
 }
 
-.u-gallery figure {
-  min-width: 0;
-  min-height: 0;
+/* A photo that failed to load keeps its box; the script adds the gallery.error words in place of it. The
+   image stays in the accessibility tree, so the link keeps its name from the alt text. */
+.u-gallery figure[data-u-state="error"] img {
+  opacity: 0;
+}
+
+.u-gallery__error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  text-align: center;
+  pointer-events: none;
 }
 
 .u-gallery figcaption {
@@ -42,70 +63,256 @@
   inset: auto;
   inset-block-end: var(--u-space-2);
   inset-inline-start: var(--u-space-2);
+  max-inline-size: calc(100% - 2 * var(--u-space-2));
   padding: var(--u-space-1) var(--u-space-2);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
-  color: var(--u-color-on-surface-muted);
+  color: var(--u-color-on-surface);
   font-size: var(--u-font-size-label);
+  overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
-@media (max-width: 43.75em) {
-  .u-gallery {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: auto;
-    height: auto;
-  }
-  .u-gallery figure {
-    aspect-ratio: 4 / 3;
-  }
-  .u-gallery figure:first-of-type {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    aspect-ratio: 4 / 3;
-  }
-  .u-gallery {
-    border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
-    overflow: hidden;
-    margin-bottom: var(--u-space-4);
-  }
-  .u-gallery figure {
-    border-radius: 0;
-    border: none;
-    border-bottom: 1px solid var(--u-color-border);
-  }
+/* The link covers its photo; its focus ring is drawn inside the photo's box, so the box's clip keeps it. */
+.u-gallery__open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  cursor: zoom-in;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.u-root .u-gallery__open:focus-visible {
+  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+}
+
+.u-gallery__open:active img {
+  opacity: 0.85;
 }
 
 .u-gallery__photos img {
   cursor: zoom-in;
 }
 
+/* Narrow containers: a strip of photos on scroll snap. A swipe always settles on one photo. */
 .u-gallery__photos {
-  display: contents;
+  display: flex;
+  gap: var(--u-space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: var(--u-radius-md);
 }
 
-@media (max-width: 43.75em) {
-  .u-gallery {
-    display: block;
+.u-gallery__photos::-webkit-scrollbar {
+  display: none;
+}
+
+.u-gallery__photos > figure {
+  flex: 0 0 100%;
+  aspect-ratio: var(--u-gallery-ratio);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* A listing's hero strip, whose photos open the viewer, leaves a peek of the next photo at its end, so a
+   swipe is discoverable. A strip that is the whole photo experience (a property sheet) keeps full-width
+   photos. */
+.u-gallery[data-u-viewer] .u-gallery__photos > figure:not(:only-child) {
+  flex-basis: calc(100% - var(--u-space-7));
+}
+
+.u-gallery__photos figcaption {
+  inset-inline-start: auto;
+  inset-inline-end: var(--u-space-2);
+}
+
+/* A wider strip (a tablet, a side panel) takes a wider ratio, so a photo never fills the screen's height. */
+@container u-gallery (min-width: 30rem) {
+  .u-gallery__photos > figure {
+    aspect-ratio: 16 / 9;
   }
+}
+
+@container u-gallery (min-width: 45rem) {
+  /* Two rows that together keep the hero between 220px and 320px tall; a fourth photo and more take
+     further rows of the same height. */
   .u-gallery__photos {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-rows: repeat(2, calc((clamp(220px, 40cqi, 320px) - var(--u-space-3)) / 2));
+    grid-auto-rows: calc((clamp(220px, 40cqi, 320px) - var(--u-space-3)) / 2);
     gap: var(--u-space-3);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-    border-radius: var(--u-radius-md);
+    overflow: visible;
+    border-radius: 0;
   }
-  .u-gallery__photos::-webkit-scrollbar {
-    display: none;
+  .u-gallery__photos > figure {
+    aspect-ratio: auto;
   }
-  .u-gallery__photos figure {
-    flex: 0 0 100%;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
+  .u-gallery__photos > figure:first-child {
+    grid-row: span 2;
   }
   .u-gallery__photos figcaption {
-    inset-inline-start: auto;
-    inset-inline-end: var(--u-space-2);
+    inset-inline-start: var(--u-space-2);
+    inset-inline-end: auto;
+  }
+  .u-gallery__all {
+    inset-block: auto var(--u-space-3);
+  }
+}
+
+/* "Show all photos": a link to the room groups (or a page of every photo) at an end corner of the hero:
+   the top one over the strip, whose captions sit at the bottom end, and the bottom one beside the grid. */
+.u-gallery__all {
+  position: absolute;
+  inset-block: var(--u-space-3) auto;
+  inset-inline-end: var(--u-space-3);
+  z-index: var(--u-z-raised);
+}
+
+/* It sits over a photo of any lightness, so it is a solid chip like the captions: primary text on the
+   surface with an edge, whatever button style the markup gives it. Its hover and pressed layers are drawn
+   over that surface, never in place of it. */
+.u-root .u-gallery .u-gallery__all {
+  background-color: var(--u-color-surface);
+  background-image: none;
+  border-color: var(--u-color-border);
+  color: var(--u-color-on-surface);
+}
+
+@media (any-hover: hover) {
+  .u-root .u-gallery .u-gallery__all:hover {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
+.u-root .u-gallery .u-gallery__all:active {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+}
+
+/* Room groups. */
+.u-gallery--rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-5);
+}
+
+.u-gallery--rooms .u-gallery__photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9rem), 1fr));
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+  gap: var(--u-space-2);
+  overflow: visible;
+  border-radius: 0;
+}
+
+.u-gallery--rooms .u-gallery__photos > figure,
+.u-gallery--rooms .u-gallery__photos > figure:first-child {
+  grid-row: auto;
+  aspect-ratio: var(--u-gallery-ratio);
+}
+
+@container u-gallery (min-width: 40rem) {
+  .u-gallery--rooms .u-gallery__photos {
+    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+    gap: var(--u-space-3);
+  }
+}
+
+.u-gallery__group {
+  display: grid;
+  gap: var(--u-space-3);
+  scroll-margin-block-start: var(--u-space-5);
+}
+
+.u-gallery__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-1) var(--u-space-3);
+  margin: 0;
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.u-gallery__count {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Jump links to each room: one row that scrolls sideways on a narrow container. */
+.u-gallery__rooms {
+  display: flex;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.u-gallery__rooms::-webkit-scrollbar {
+  display: none;
+}
+
+.u-gallery__rooms a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-block-size: var(--u-target-fine);
+  padding: var(--u-space-1) var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-full);
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-small);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.u-gallery__rooms .u-gallery__count {
+  font-size: var(--u-font-size-label);
+}
+
+@media (pointer: coarse) {
+  .u-gallery__rooms a {
+    min-block-size: var(--u-target-coarse);
+  }
+}
+
+@media (any-hover: hover) {
+  .u-gallery__rooms a:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-gallery__rooms a:active {
+  background: var(--u-state-pressed-layer);
+}
+
+/* Phones keep the map list's sheet look: the strip runs edge to edge with square inner corners. */
+@media (max-width: 43.75em) {
+  .u-gallery:not(.u-gallery--rooms) {
+    margin-bottom: var(--u-space-4);
+  }
+}
+
+@media (forced-colors: active) {
+  .u-gallery figcaption,
+  .u-gallery__rooms a {
+    border: 1px solid CanvasText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .u-gallery figure,
+  .u-gallery__rooms a {
+    border-color: var(--u-color-border-strong);
   }
 }

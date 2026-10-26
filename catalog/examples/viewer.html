@@ -1,17 +1,26 @@
-<button type="button" class="u-button" data-u-dialog-open="photo-viewer" hidden>Open photos</button>
 <dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
   <div class="u-viewer__content">
-    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close">
+    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close photos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
+    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
     <img
-      src="../gallery/img/modern_interior.jpg"
-      alt="Living room with large windows"
-      width="640"
-      height="400"
+      src="/design/gallery/img/modern_interior.jpg"
+      alt="Living room with tall windows"
+      width="800"
+      height="446"
     />
+    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
     <div class="u-viewer__caption">Living room · AI-generated sample photo</div>
   </div>
 </dialog>

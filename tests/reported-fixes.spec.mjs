@@ -84,8 +84,8 @@ test("docs slider fill updates and map demo has working price markers", async ({
   await expect(map.locator(".u-map-marker")).toHaveCount(3);
   await map.getByRole("button", { name: /Select Courtyard/ }).click();
   await expect(page.locator("[data-doc-map-status]")).toHaveText(/Selected Courtyard/);
-  await page.getByRole("button", { name: "Open Gallery", exact: true }).click();
-  await expect(page.locator("#demo-modal")).toBeVisible();
+  await page.locator("#gallery .u-gallery__open").first().click();
+  await expect(page.locator("#photo-viewer")).toBeVisible();
   await page.keyboard.press("Escape");
 });
 

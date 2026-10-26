@@ -118,7 +118,8 @@ test("debug mode reports seeded setup problems and never logs data", async ({ pa
   expect(lines.stylesheet).toContain(".u-button");
   expect(lines.markup).toContain("[data-u-stepper]");
   expect(lines.fields).toContain("data-type");
-  expect(lines.strings).toContain("stepper.counter");
+  // The missing keys are listed in catalog order, the first twelve by name.
+  expect(lines.strings).toMatch(/lacks \d+ keys: \w+\.\w+/);
   expect(lines.strings).toContain("stepper.typo");
   expect(lines.ids).toContain('"again"');
   expect(lines.error).toBe("interactions: Error");

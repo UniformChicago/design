@@ -20,6 +20,7 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Breadcrumbs](https://design.uniformrealestate.com/dist/llms/components/breadcrumbs.md): Show where a page sits as links up its path, compact to one back link on a narrow screen.
 - [Actions](https://design.uniformrealestate.com/dist/llms/components/button.md): Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
 - [Card and listing card](https://design.uniformrealestate.com/dist/llms/components/card.md): Group one record on a surface, and show a property listing with its photo, price, facts and status.
+- [Carousel](https://design.uniformrealestate.com/dist/llms/components/carousel.md): Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.
 - [Charts](https://design.uniformrealestate.com/dist/llms/components/charts.md): Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
 - [Checkbox and radio](https://design.uniformrealestate.com/dist/llms/components/choice.md): Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.
 - [Combobox](https://design.uniformrealestate.com/dist/llms/components/combobox.md): Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
@@ -31,6 +32,8 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Feedback](https://design.uniformrealestate.com/dist/llms/components/feedback.md): Explain an outcome or recovery action in a static message whose status never rests on color alone.
 - [Fields](https://design.uniformrealestate.com/dist/llms/components/field.md): Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
 - [Document selection](https://design.uniformrealestate.com/dist/llms/components/file.md): Inspect a locally selected document before application upload.
+- [Gallery](https://design.uniformrealestate.com/dist/llms/components/gallery.md): Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.
+- [Image hotspots](https://design.uniformrealestate.com/dist/llms/components/hotspots.md): Mark numbered points on a floor or site plan, each opening a labelled detail, with the list of points as the plan's legend.
 - [Icon](https://design.uniformrealestate.com/dist/llms/components/icon.md): Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 - [Person or firm](https://design.uniformrealestate.com/dist/llms/components/identity.md): Summarize a person or organization and their relationship.
 - [Comparison matrix](https://design.uniformrealestate.com/dist/llms/components/matrix.md): Compare two to four records across rows of attributes, with every row drawn on one shared scale and the best value named in words.
@@ -54,7 +57,8 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Tabs](https://design.uniformrealestate.com/dist/llms/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
 - [Toast](https://design.uniformrealestate.com/dist/llms/components/toast.md): Confirm an action in a short polite notice near where it happened, with a real Undo button.
 - [Tooltip](https://design.uniformrealestate.com/dist/llms/components/tooltip.md): Describe a control in a few words on hover and keyboard focus, without ever holding information a person needs.
-- [Photo viewer](https://design.uniformrealestate.com/dist/llms/components/viewer.md): Full-screen photo viewer in a native modal dialog.
+- [Tour embed](https://design.uniformrealestate.com/dist/llms/components/tour.md): Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
+- [Photo viewer](https://design.uniformrealestate.com/dist/llms/components/viewer.md): Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.
 
 ## Patterns
 

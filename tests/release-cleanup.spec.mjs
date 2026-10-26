@@ -13,8 +13,8 @@ test.describe("gallery swipe", () => {
     await page.goto(SITE + "/");
     await expect(page.locator(".s-code--single code").first()).toHaveCSS("font-size", /^14\.5\d*px$/);
     await expect(page.locator(".u-activity").first()).toHaveCSS("border-left-width", "0px");
-    await page.getByRole("button", { name: "Open Gallery", exact: true }).click();
-    const modal = page.locator("#demo-modal");
+    await page.locator("#gallery .u-gallery__open").first().click();
+    const modal = page.locator("#photo-viewer");
     await expect(modal).toBeVisible();
     await expect(page.locator("html")).toHaveCSS("overflow-y", "hidden");
     // Mobile WebKit has no wheel input; there the lock is checked on a real device.

@@ -1,0 +1,50 @@
+{
+  "id": "gallery",
+  "title": "Gallery",
+  "purpose": "Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.",
+  "maturity": "preview",
+  "source": "catalog/examples/gallery.html",
+  "states": [
+    "hero",
+    "strip (narrow container)",
+    "room groups",
+    "loading",
+    "failed photo",
+    "long captions",
+    "right to left"
+  ],
+  "requirements": [
+    "Put each photo in a figure inside u-gallery__photos: a link (u-gallery__open) to the full-size file around an img with alt text, width and height, and an optional figcaption. Without script the link opens the file.",
+    "Give each img width and height (or the box's --u-gallery-ratio) so nothing moves when it loads. Mark the lead photo of a page fetchpriority=\"high\" and leave it eager; give the others loading=\"lazy\". Add srcset and sizes to the thumbnails (sizes=\"(min-width: 48rem) 66vw, 100vw\" for the hero's lead photo); the link points at the large file the viewer shows.",
+    "Room groups: u-gallery--rooms holds one u-gallery__group per room, a div with role=group and aria-labelledby naming the room, so each room is announced as a group. An optional nav of jump links (u-gallery__rooms) leads to each group.",
+    "Add data-u-viewer=\"<dialog id>\" to open the photos in a u-viewer dialog on the same page, in order, with each room's name in the count."
+  ],
+  "customization": [
+    "--u-gallery-ratio",
+    "u-gallery--rooms",
+    "u-gallery__all (a link to every photo)",
+    "Strings: gallery.error"
+  ],
+  "dependencies": [
+    "design.css",
+    "widgets.css (for the viewer)",
+    "interactions.js (gallery part, for failed photos; viewer part, to open photos full screen)",
+    "UniformInteractions.mount(document)"
+  ],
+  "limitations": [
+    "The hero layout is drawn for three photos; more take further rows. Use room groups for a full set.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npm run test:a11y",
+    "npx playwright test tests/components/gallery.spec.mjs",
+    "npx playwright test tests/no-js/media.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "site",
+  "css": ["gallery.css"],
+  "blocks": ["u-gallery"],
+  "strings": ["gallery.error"],
+  "behavior": ["interactions/parts/gallery.js"]
+}

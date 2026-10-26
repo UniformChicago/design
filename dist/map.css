@@ -767,13 +767,16 @@
     flex-shrink: 0;
   }
 
+  .u-map__sheet {
+    --u-map-bar: calc(var(--u-target-coarse) + var(--u-space-3));
+  }
   .u-map__sheet::before {
     content: "";
     display: block;
     flex: none;
     width: 40px;
     height: 5px;
-    margin: max(var(--u-space-2), env(safe-area-inset-top)) auto;
+    margin: calc((var(--u-map-bar) - 5px) / 2) auto 0;
     border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
   }
@@ -807,11 +810,14 @@
 
   .u-map__dismiss {
     position: sticky;
-    top: calc(var(--u-space-3) + env(safe-area-inset-top));
+    top: calc((var(--u-map-bar) - var(--u-target-coarse)) / 2 + env(safe-area-inset-top));
     inset-inline-end: auto;
     display: grid;
-    margin-block: var(--u-space-3) calc(-44px - var(--u-space-3));
-    margin-inline: auto var(--u-space-3);
+    inline-size: var(--u-target-coarse);
+    block-size: var(--u-target-coarse);
+    margin-block: calc((var(--u-target-coarse) + 5px) / -2)
+      calc((var(--u-map-bar) - var(--u-target-coarse)) / 2);
+    margin-inline: auto var(--u-space-2);
     box-shadow: 0 0 0 1px var(--u-color-border);
   }
 }
