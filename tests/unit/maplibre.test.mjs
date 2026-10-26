@@ -226,6 +226,55 @@ test("default provider needs no key; theme/retry retain camera, filter and selec
   assert.ok(h.maps.every((map) => map.removed));
   assert.ok(h.observers[0].disconnected);
 });
+test("lost tiles are counted, and the shared rule fails the provider before or after the map is ready", () => {
+  const tile = { state: "loaded" };
+  const lost = (map, n) => {
+    for (let i = 0; i < n; i++)
+      map.fire("error", { error: Error("tile 500"), sourceId: "openmaptiles", tile: {} });
+  };
+  const arrive = (map, n) => {
+    for (let i = 0; i < n; i++) map.fire("sourcedata", { tile });
+  };
+  const mount = () => {
+    const h = harness();
+    const states = [];
+    const api = h.adapter.mount(h.root, {
+      maplibre: h.M,
+      records,
+      onState: (state, error) => states.push([state, error?.message]),
+    });
+    return { h, api, states, map: h.maps[0] };
+  };
+  // After ready: a few lost tiles among many loaded are ignored ...
+  let t = mount();
+  arrive(t.map, 12);
+  t.map.fire("idle");
+  assert.equal(t.states.at(-1)[0], "ready");
+  lost(t.map, 2);
+  assert.equal(t.states.at(-1)[0], "ready", "single source errors below the threshold are ignored");
+  // ... and tile loss past the count (6 failures) fails it, with the error the map reported.
+  lost(t.map, 4);
+  assert.deepEqual(t.states.at(-1), ["error", "tile 500"]);
+  t.api.destroy();
+  // Before ready: one lost tile among loaded ones is ignored and the map still becomes ready ...
+  t = mount();
+  lost(t.map, 1);
+  arrive(t.map, 5);
+  t.map.fire("idle");
+  assert.equal(t.states.at(-1)[0], "ready");
+  t.api.destroy();
+  // ... a view that settles with nothing loaded fails ...
+  t = mount();
+  lost(t.map, 1);
+  t.map.fire("idle");
+  assert.deepEqual(t.states.at(-1), ["error", "tile 500"]);
+  t.api.destroy();
+  // ... and an error that is not a lost tile (the style itself) is fatal before ready.
+  t = mount();
+  t.map.fire("error", { error: Error("style 404") });
+  assert.deepEqual(t.states.at(-1), ["error", "style 404"]);
+  t.api.destroy();
+});
 test("custom provider style and authentication hook are passed through without fallback requests", () => {
   const h = harness(),
     transformRequest = (url) => ({ url });

@@ -17,8 +17,8 @@ test("the spin and pulse keyframes are defined once, in base.css", () => {
   assert.deepEqual(found.sort(), ["base.css:u-busy-pulse", "base.css:u-busy-spin"]);
 });
 
-// map-state.css pulses its own loading skeleton; another task owns it and moves it onto u-busy-pulse.
-// skeleton.css sweeps a highlight and progress.css travels a bar: different shapes from a spinner or a pulse.
+// skeleton.css sweeps a highlight, progress.css and map-state.css travel a bar: different shapes from a spinner
+// or a pulse. (map-state.css's loading markers do use the shared pulse, named in base.css.)
 const pending = new Set(["map-state.css", "progress.css", "skeleton.css"]);
 
 test("no component runs an infinite animation of its own", () => {

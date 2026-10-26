@@ -13,6 +13,13 @@ test("marker prices truncate to three significant digits and never overstate", (
   assert.equal(F.markerPrice(1999999).text, "$1.99M");
   assert.equal(F.markerPrice(425000).text, "$425K");
   assert.equal(F.markerPrice(950).text, "$950");
+  // The high end of a range rounds up, so a range never understates what its members cost.
+  assert.equal(F.markerPrice(560999, { round: "up" }).text, "$561K");
+  assert.equal(F.markerPrice(560999, { round: "up" }).label, "$560,999");
+  assert.equal(F.markerPrice(1295000, { round: "up" }).text, "$1.3M");
+  assert.equal(F.markerPrice(1290000, { round: "up" }).text, "$1.29M");
+  assert.equal(F.markerPrice(310000, { round: "up" }).text, "$310K");
+  assert.equal(F.markerPrice(999999, { round: "up" }).text, "$1M");
   const unit = { K: 1e3, M: 1e6, B: 1e9 };
   for (let value = 100; value < 5e9; value = Math.floor(value * 1.0371) + 7) {
     const { text } = F.markerPrice(value);

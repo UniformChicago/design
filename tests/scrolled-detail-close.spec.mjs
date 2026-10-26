@@ -13,11 +13,13 @@ test("scrolled mobile details close without moving the preview or leaving header
   const scroll = await page.evaluate(() => scrollY);
   await card.click();
   await expect(preview).toHaveClass(/g-preview-fullscreen/);
-  const details = live.locator(".u-map__selection");
+  const details = live.locator(".u-sheet__dialog");
+  const sheet = live.locator(".u-map__sheet");
+  await expect(sheet).toHaveAttribute("data-u-state", "peek");
   await page.waitForTimeout(350);
   await details.evaluate((e) => (e.scrollTop = e.scrollHeight));
   expect(await details.evaluate((e) => e.scrollTop)).toBeGreaterThan(0);
-  await details.focus();
+  await live.locator("#map-sheet-title").focus();
   await page.keyboard.press("Escape");
   await expect(preview).not.toHaveClass(/g-preview-fullscreen/);
   await page.waitForTimeout(400);
@@ -28,11 +30,9 @@ test("scrolled mobile details close without moving the preview or leaving header
   await expect(details).toBeHidden();
   await card.click();
   // Reopening places the sheet at its peek snap position: the top part of the sheet shows, with the
-  // backdrop above it.
-  await expect(details).toHaveAttribute("data-u-state", "peek");
-  await expect
-    .poll(() => details.locator(".u-map__sheet").evaluate((e) => e.getBoundingClientRect().top))
-    .toBeGreaterThan(150);
+  // page above it.
+  await expect(sheet).toHaveAttribute("data-u-state", "peek");
+  await expect.poll(() => sheet.evaluate((e) => e.getBoundingClientRect().top)).toBeGreaterThan(150);
 });
 
 test("a tap leaves no sticky hover and no flag, and keyboard focus is visible afterwards", async ({

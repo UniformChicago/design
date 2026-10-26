@@ -8,6 +8,7 @@ function harness({ supported = true } = {}) {
   class Element extends EventTarget {
     attrs = {};
     dataset = {};
+    style = { removeProperty() {} };
     hidden = false;
     isConnected = true;
     setAttribute(key, value) {
@@ -53,14 +54,8 @@ function harness({ supported = true } = {}) {
     item.closest = () => item;
   });
   menu.querySelectorAll = () => items;
-  class CSSStyleSheet {
-    cssRules = [];
-    insertRule() {
-      this.cssRules.push({ style: {} });
-      return this.cssRules.length - 1;
-    }
-  }
-  doc.adoptedStyleSheets = [];
+  // The popover part places the menu; the harness records what it was asked to place and where.
+  const placements = [];
   doc.querySelectorAll = () => [trigger];
   doc.querySelector = () => menu;
   const win = new EventTarget();
@@ -76,7 +71,9 @@ function harness({ supported = true } = {}) {
     clearTimeout,
     CustomEvent,
     CSS: { escape: (value) => value },
-    CSSStyleSheet,
+    UniformInteractions: {
+      place: (...args) => placements.push(args),
+    },
   };
   vm.runInNewContext(behaviorSource("context-menu"), scope);
   const dispatch = (target, type, values = {}) => {
@@ -91,9 +88,7 @@ function harness({ supported = true } = {}) {
     menu,
     trigger,
     items,
-    get sheet() {
-      return doc.adoptedStyleSheets[0];
-    },
+    placements,
     dispatch,
     api: scope.UniformContextMenu,
   };
@@ -106,10 +101,14 @@ test("context menu flips away from the viewport edge, skips disabled actions and
   const event = h.dispatch(h.trigger, "contextmenu", { clientX: 310, clientY: 235 });
   assert.equal(event.defaultPrevented, true);
   assert.equal(h.menu.open, true);
-  // No room below or right of the pointer, so the menu opens above and to its left, ending at it (then
-  // kept 8px inside the viewport).
-  assert.equal(h.sheet.cssRules[0].style.left, "90px");
-  assert.equal(h.sheet.cssRules[0].style.top, "92px");
+  // The popover part decides where it goes (below and beside the pointer, flipped near an edge): the menu
+  // hands it the pointer, a measured placement, and no position of its own.
+  assert.equal(h.placements.length, 1);
+  assert.equal(h.placements[0][0], h.menu);
+  assert.equal(
+    JSON.stringify(h.placements[0].slice(1)),
+    JSON.stringify([{ x: 310, y: 235, gap: 0 }, false, { measured: true }]),
+  );
   assert.equal(h.doc.activeElement, h.items[0]);
   h.dispatch(h.menu, "keydown", { key: "ArrowDown" });
   assert.equal(h.doc.activeElement, h.items[2]);
@@ -118,7 +117,6 @@ test("context menu flips away from the viewport edge, skips disabled actions and
   assert.equal(h.doc.activeElement, h.trigger);
   assert.equal(h.trigger.attrs.style, undefined);
   dispose();
-  assert.equal(h.doc.adoptedStyleSheets.length, 0, "dispose removes the position sheet");
   assert.equal(h.trigger.hidden, true);
   assert.equal(h.dispatch(h.trigger, "contextmenu").defaultPrevented, false);
 });
@@ -147,7 +145,7 @@ test("a right-click opens the menu while the button is still held", () => {
   const event = h.dispatch(h.trigger, "contextmenu", { clientX: 40, clientY: 50, buttons: 2 });
   assert.equal(event.defaultPrevented, true);
   assert.equal(h.menu.open, true, "opens on press, not on release");
-  assert.equal(h.sheet.cssRules[0].style.left, "40px");
+  assert.equal(h.placements[0][1].x, 40);
   assert.equal(h.doc.activeElement, h.items[0]);
   dispose();
 });
@@ -163,8 +161,11 @@ test("a touch held past the long-press delay opens the menu while the finger is 
   await wait(620);
   assert.equal(h.menu.open, true, "open while still held");
   assert.equal(h.doc.activeElement, h.items[0]);
-  assert.equal(h.sheet.cssRules[0].style.left, "40px");
-  assert.equal(h.sheet.cssRules[0].style.top, "66px", "kept clear of the finger");
+  assert.equal(
+    JSON.stringify(h.placements[0][1]),
+    JSON.stringify({ x: 40, y: 50, gap: 16 }),
+    "kept clear of the finger",
+  );
   h.dispatch(h.trigger, "pointerup", touch);
   assert.equal(h.menu.open, true, "lifting the finger leaves it open");
   // The click that lifting would produce is swallowed so it cannot select the control under the menu.

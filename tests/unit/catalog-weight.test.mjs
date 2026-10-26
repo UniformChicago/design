@@ -16,8 +16,13 @@ const part = (name) => {
 };
 
 test("an entry with its own script weighs that script as shipped", () => {
-  for (const id of ["charts", "context-menu", "calculator", "matrix", "map-list"])
+  for (const id of ["charts", "context-menu", "calculator", "matrix"])
     assert.equal(entry(id).weight.js, gzip(readFileSync(new URL(`dist/${id}.js`, ROOT), "utf8")), id);
+  // The map and list also name the sheet part, which draws its phone details sheet.
+  assert.equal(
+    entry("map-list").weight.js,
+    gzip(readFileSync(new URL("dist/map-list.js", ROOT), "utf8")) + part("sheet"),
+  );
 });
 
 test("an entry with behavior parts weighs those parts; one without script weighs 0", () => {
