@@ -170,6 +170,41 @@
         },
       },
     });
+    // GeoJSON layers over the map, in the chart colors of their legend swatches, restyled with the theme.
+    let overlays = [];
+    const drawn = new Map();
+    const styleOf = (overlay) => {
+      const color = kit.seriesColor(root, overlay.series);
+      return {
+        color,
+        fillColor: color,
+        weight: 2,
+        fillOpacity: 0.25,
+        dashArray: kit.dashOf(overlay.series)?.join(" "),
+      };
+    };
+    function drawOverlays() {
+      for (const layer of drawn.values()) map.removeLayer(layer);
+      drawn.clear();
+      for (const overlay of overlays) {
+        const style = styleOf(overlay);
+        const layer = L.geoJSON(overlay.data, {
+          interactive: false,
+          style: () => style,
+          pointToLayer: (_, latlng) =>
+            L.circleMarker(latlng, { ...style, radius: 6, fillOpacity: 0.85, dashArray: undefined }),
+        });
+        drawn.set(overlay.id, layer);
+        if (overlay.visible) layer.addTo(map);
+      }
+    }
+    const theme = new MutationObserver(() => {
+      for (const overlay of overlays) drawn.get(overlay.id)?.setStyle(styleOf(overlay));
+    });
+    theme.observe(root.closest?.("[data-u-theme]") || document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-u-theme"],
+    });
     const regroup = () => {
       if (!disposed) layer.sync();
     };
@@ -250,6 +285,19 @@
       reload,
       preview: layer.preview,
       select: layer.select,
+      // GeoJSON layers: [{ id, label, data, series, visible }].
+      setOverlays(next) {
+        overlays = next;
+        drawOverlays();
+      },
+      setOverlayVisible(id, visible) {
+        const known = overlays.find((overlay) => overlay.id === id);
+        if (known) known.visible = visible;
+        const layer = drawn.get(id);
+        if (!layer) return;
+        if (visible) layer.addTo(map);
+        else map.removeLayer(layer);
+      },
       // The cards changed: draw the new records. The view stays where the person left it.
       setRecords(next) {
         check(next);
@@ -267,6 +315,7 @@
         request?.abort();
         abort.abort();
         resize.disconnect();
+        theme.disconnect();
         layer.clear(false);
         map.remove();
         mounts.delete(root);

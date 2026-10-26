@@ -207,6 +207,49 @@
       disposed = false,
       generation = 0,
       currentStyle;
+    // GeoJSON layers over the map, drawn in the chart colors of their legend swatches (read at draw time,
+    // so a theme change redraws them) and kept in the style that was loaded when they were added.
+    let overlays = [];
+    let styleReady = false;
+    const overlayLayers = new Map();
+    function drawOverlays() {
+      if (!map || !styleReady) return;
+      for (const [id, ids] of overlayLayers) {
+        ids.forEach((layer) => map.getLayer(layer) && map.removeLayer(layer));
+        if (map.getSource(`u-overlay-${id}`)) map.removeSource(`u-overlay-${id}`);
+      }
+      overlayLayers.clear();
+      // Under the map's labels, over its fills.
+      const before = map.getStyle()?.layers?.find((layer) => layer.type === "symbol")?.id;
+      for (const overlay of overlays) {
+        const source = `u-overlay-${overlay.id}`;
+        const color = kit.seriesColor(root, overlay.series);
+        const dash = kit.dashOf(overlay.series);
+        const layout = { visibility: overlay.visible ? "visible" : "none" };
+        map.addSource(source, { type: "geojson", data: overlay.data });
+        const ids = [];
+        const add = (kind, spec) => {
+          ids.push(`${source}-${kind}`);
+          map.addLayer({ id: `${source}-${kind}`, source, layout, ...spec }, before);
+        };
+        add("fill", {
+          type: "fill",
+          filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "fill-color": color, "fill-opacity": 0.25 },
+        });
+        add("line", {
+          type: "line",
+          filter: ["in", ["geometry-type"], ["literal", ["Polygon", "LineString"]]],
+          paint: { "line-color": color, "line-width": 2, ...(dash ? { "line-dasharray": dash } : {}) },
+        });
+        add("point", {
+          type: "circle",
+          filter: ["==", ["geometry-type"], "Point"],
+          paint: { "circle-color": color, "circle-radius": 6, "circle-opacity": 0.85 },
+        });
+        overlayLayers.set(overlay.id, ids);
+      }
+    }
     const themeRoot = root.closest("[data-u-theme]") || document.documentElement;
     const style = () =>
       provider.style || (themeRoot.dataset.uTheme === "light" ? provider.lightStyle : provider.darkStyle);
@@ -259,6 +302,8 @@
       listeners?.abort();
       map?.remove();
       map = null;
+      styleReady = false;
+      overlayLayers.clear();
       layer.clear(false);
       listeners = new AbortController();
       onState("loading");
@@ -347,6 +392,10 @@
         const sync = () => {
           if (!disposed && epoch === generation) layer.sync();
         };
+        on("load", () => {
+          styleReady = true;
+          drawOverlays();
+        });
         on("moveend", sync);
         on("resize", sync);
         on("error", (event) => fail(event.error));
@@ -390,6 +439,17 @@
         }
       },
       preview: layer.preview,
+      // GeoJSON layers: [{ id, label, data, series, visible }], drawn under the labels and kept across reloads.
+      setOverlays(next) {
+        overlays = next;
+        drawOverlays();
+      },
+      setOverlayVisible(id, visible) {
+        const known = overlays.find((overlay) => overlay.id === id);
+        if (known) known.visible = visible;
+        for (const name of overlayLayers.get(id) ?? [])
+          map?.setLayoutProperty(name, "visibility", visible ? "visible" : "none");
+      },
       // The cards changed: draw the new records. The camera stays where the person left it.
       setRecords(next) {
         check(next);

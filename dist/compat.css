@@ -1447,6 +1447,20 @@ a.u-shell-icon svg,
   [data-state="loading"] [data-map-notice] .u-map-loading-track {
   inset: 0 0 auto;
   }
+  .u-map-tools .u-shell-icon:is([aria-pressed="true"], [aria-expanded="true"]),
+.u-map-legend .u-shell-icon[aria-pressed="true"] {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  border-color: var(--u-color-link);
+  }
+  .u-map-legend__swatch.u-legend-color--pi {
+  background: var(--u-color-chart-1);
+  }
+  .u-map-legend__swatch.u-legend-color--taxes {
+  background: var(--u-color-chart-2);
+  }
+  .u-map-legend__swatch.u-legend-color--hoa {
+  background: var(--u-color-chart-3);
+  }
   .u-map-toolbar {
   margin-block: 0 var(--u-space-4);
   }

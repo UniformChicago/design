@@ -14,6 +14,7 @@ function harness() {
     append(...nodes) {
       this.children.push(...nodes);
     }
+    remove() {}
     // Kit scripts must never use markup strings: any assignment fails the test.
     set innerHTML(value) {
       throw new Error(`innerHTML assigned: ${value}`);
@@ -77,11 +78,16 @@ function harness() {
       setZIndexOffset() {},
       setLatLng() {},
     }),
-    geoJSON: (data) => ({
+    circleMarker: () => ({}),
+    geoJSON: (data, options) => ({
       data,
+      options,
       addTo() {
         state.layers.add(this);
         return this;
+      },
+      setStyle(style) {
+        this.restyled = style;
       },
       bringToBack() {},
       getBounds() {
@@ -94,8 +100,13 @@ function harness() {
     AbortController,
     setTimeout,
     clearTimeout,
-    document: { createElement: () => new Element() },
+    getComputedStyle: (element) => ({ backgroundColor: `chart-${element.dataset.uSeries}` }),
+    document: { createElement: () => new Element(), documentElement: {} },
     matchMedia: () => ({ matches: true }),
+    MutationObserver: class {
+      observe() {}
+      disconnect() {}
+    },
     ResizeObserver: class {
       observe() {}
       disconnect() {
@@ -275,4 +286,35 @@ test("Leaflet sits behind the adapter interface and loads a raster tile provider
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(states.at(-1), ["ready"]);
   again.destroy();
+});
+
+test("Leaflet draws overlays in the chart roles and toggles them", () => {
+  const h = harness();
+  const api = h.mount(h.root, { leaflet: h.L, records, source: async () => data });
+  const layers = [
+    { id: "parks", label: "Parks", series: 1, visible: true, data },
+    { id: "transit", label: "Transit", series: 2, visible: false, data },
+  ];
+  h.root.append = () => {};
+  api.setOverlays(layers);
+  const drawn = [...h.state.layers].filter((layer) => layer.options?.style);
+  assert.equal(drawn.length, 1, "only the visible layer is on the map");
+  const style = drawn[0].options.style();
+  assert.equal(style.color, "chart-1");
+  assert.equal(style.fillColor, "chart-1");
+  api.setOverlayVisible("transit", true);
+  assert.equal([...h.state.layers].filter((layer) => layer.options?.style).length, 2);
+  api.setOverlayVisible("parks", false);
+  assert.equal([...h.state.layers].filter((layer) => layer.options?.style).length, 1);
+  api.destroy();
+});
+
+test("map scripts hold no color values: layers are painted in the system's chart roles", () => {
+  for (const name of ["map", "maplibre", "map-list"]) {
+    const source = behaviorSource(name)
+      .replace(/\/\/.*$/gm, "")
+      .replace(/\/\*[\s\S]*?\*\//g, "");
+    assert.doesNotMatch(source, /#[0-9a-fA-F]{3,8}\b/, `${name} writes a hex color`);
+    assert.doesNotMatch(source, /\b(?:rgb|hsl|oklch)a?\(/, `${name} writes a color function`);
+  }
 });

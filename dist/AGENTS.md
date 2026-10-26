@@ -3316,7 +3316,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 
 Keep property selection and filtering consistent between an accessible list and a map.
 
-Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery, price-range-cluster, count-cluster, status-markers, placeholder, provider-fallback.
+Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery, price-range-cluster, count-cluster, status-markers, placeholder, provider-fallback, layers, layers-hidden.
 
 - Keep records without coordinates in the list.
 - The optional sample shortlist is held only for the mounted page lifetime. Expose its toggle with aria-pressed and announce changes; never imply saved server data.
@@ -3344,6 +3344,7 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - Give providers as an ordered list (options.providers): each entry names its renderer ("maplibre", "leaflet" or an adapter object) and carries that renderer's settings (a style for MapLibre; tiles, subdomains, maxZoom and attribution for Leaflet). A style, tile or library failure moves to the next entry, keeping the filter, the selection and the records. When every entry has failed the map is replaced by a list-only state: the results take the full width, a message from the string catalog says so (mapList.listOnlyTitle, mapList.listOnlyCopy), the map views are disabled and Try the map again starts the chain over. uniform:map-state reports loading, ready, error or list-only.
 - A static placeholder, an SVG drawn from the records' own locations, fills the map canvas until the renderer is ready, so nothing shifts when the map arrives. It is decorative (aria-hidden) and is removed at ready or list-only.
 - Renderers sit behind one adapter interface: an object with mount(root, options) whose result has select(id), preview(id), filter(ids), setRecords(records), reload(), resize() and destroy(), reporting onState(state, error), onPreview(id) and onSelect(id, keyboard, origin). UniformMapList.adapterMethods lists them and connect() refuses an adapter that lacks one.
+- Layers are GeoJSON: list.options = { overlays: [{ id, label, data, visible? }] } or list.setOverlays(layers) (connection.setOverlays on a bare connect). Each layer is drawn in a system chart role (the first five in chart-1 to chart-5, later ones in chart-other, read from the legend swatch that wears the role, never a brand or hex value) with a line pattern per layer (solid, dashed, dotted), under the map's labels and over its fills. The layers button (an overlay icon button) opens a legend listing every layer with its swatch and an icon-button toggle (aria-pressed, named for the layer); toggling announces the change and dispatches uniform:map-overlay. Both adapters draw layers; an adapter without setOverlays still gets the legend, with a stated note that its map cannot draw them.
 
 Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
 
@@ -3378,7 +3379,8 @@ Integration:
     "records": "Array<{id:string,title:string,label:string,price?:number,currency?:string,status?:string,statusLabel?:string,location:[latitude,longitude]|null}>",
     "provider": "Optional {style: URL|StyleSpecification} or {lightStyle,darkStyle}; optional transformRequest for browser-safe request configuration. Default: OpenFreeMap.",
     "renderer": "Optional adapter implementing mount(root, options); default UniformMapLibre. Use UniformMap explicitly for the separately loaded Leaflet adapter.",
-    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping with price-range or count markers; false shows individual markers."
+    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping with price-range or count markers; false shows individual markers.",
+    "overlays": "Optional Array<{id:string,label:string,data:GeoJSON,visible?:boolean,series?:number}>. Drawn by both adapters in the chart roles; listed in a legend with a toggle each."
   },
   "initialization": "maplibre.setWorkerUrl(new URL(\"./vendor/maplibre/maplibre-gl-worker.mjs\", import.meta.url).href); const connection = UniformMapList.connect(root, {maplibre, records});",
   "lifecycle": "connection.reload(); connection.destroy();",

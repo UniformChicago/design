@@ -31,6 +31,11 @@
     "mapList.announceLoading": "Map loading. Results remain available.",
     "mapList.announceError": "Map unavailable. Results remain available.",
     "mapList.selectRecord": "Select {title}",
+    "mapList.layers": "Layers",
+    "mapList.layersLabel": "Map layers",
+    "mapList.layerShown": "{layer} shown on the map.",
+    "mapList.layerHidden": "{layer} hidden.",
+    "mapList.overlaysUnsupported": "This map can\u2019t draw layers; they are listed here for reference.",
     "mapList.listOnlyTitle": "Showing the list only",
     "mapList.listOnlyCopy": "The map couldn\u2019t load from any source. Every result is still here.",
     "mapList.listOnlyRetry": "Try the map again",
@@ -445,12 +450,62 @@
       destroy: () => clear(),
     };
   }
+  // The colour a layer is drawn in. Layer n takes chart role n (the sixth and later take "other"), read from
+  // the legend swatch that wears the same role, so a canvas renderer paints in the system's chart colors and
+  // follows the theme; no colour value is written here.
+  const seriesName = (series) => (series >= 1 && series <= 5 ? String(Math.floor(series)) : "other");
+  function seriesColor(root, series) {
+    const probe = document.createElement("span");
+    probe.className = "u-legend__swatch u-map-legend__swatch";
+    probe.hidden = true;
+    probe.dataset.uSeries = seriesName(series);
+    root.append(probe);
+    const color = getComputedStyle(probe).backgroundColor;
+    probe.remove();
+    return color;
+  }
+  // A line pattern per layer, so two layers differ by more than hue: solid, dashed, dotted.
+  const DASHES = [null, [4, 3], [1, 3]];
+  const dashOf = (series) => DASHES[(Math.max(1, series) - 1) % DASHES.length];
+  const GEOJSON = new Set([
+    "FeatureCollection",
+    "Feature",
+    "GeometryCollection",
+    "Point",
+    "MultiPoint",
+    "LineString",
+    "MultiLineString",
+    "Polygon",
+    "MultiPolygon",
+  ]);
+  // Layers as the renderers take them: { id, label, data, series, visible }. Bad layers throw before anything
+  // is drawn.
+  function normalizeOverlays(layers = []) {
+    if (!Array.isArray(layers)) throw new TypeError("Overlays must be an array of layers");
+    const ids = new Set();
+    return layers.map((layer, index) => {
+      if (typeof layer?.id !== "string" || !layer.id || ids.has(layer.id))
+        throw new TypeError("Overlay ids must be unique nonempty strings");
+      ids.add(layer.id);
+      if (!GEOJSON.has(layer.data?.type)) throw new TypeError(`Overlay ${layer.id} needs GeoJSON data`);
+      return {
+        id: layer.id,
+        label: String(layer.label ?? layer.id),
+        data: layer.data,
+        series: Number.isFinite(layer.series) ? layer.series : index + 1,
+        visible: layer.visible !== false,
+      };
+    });
+  }
   const grammar = Object.freeze({
     clusterPoints,
     summarize,
     fillMarker,
     markerLayer,
     roleOf,
+    seriesColor,
+    dashOf,
+    normalizeOverlays,
     translate,
     width: MARKER_WIDTH,
     height: MARKER_HEIGHT,
@@ -794,6 +849,132 @@
       }
       if (listOnlyNote) listOnlyNote.hidden = !on;
     }
+    // The map's tools (layers, and the search-this-area tools a part adds) sit in one column over the map. They
+    // show while the map is ready.
+    let tools = null;
+    function toolsColumn() {
+      if (!tools) {
+        tools = document.createElement("div");
+        tools.className = "u-map-tools";
+        tools.hidden = true;
+        root.querySelector(".u-map__surface").append(tools);
+      }
+      return tools;
+    }
+    const iconNode = (paths) => {
+      const ns = "http://www.w3.org/2000/svg";
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("aria-hidden", "true");
+      for (const d of paths) {
+        const path = document.createElementNS(ns, "path");
+        path.setAttribute("d", d);
+        svg.append(path);
+      }
+      return svg;
+    };
+    const ICONS = {
+      layers: ["M12 2 2 7l10 5 10-5-10-5Z", "M2 17l10 5 10-5", "M2 12l10 5 10-5"],
+      shown: ["M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"],
+      hidden: [
+        "M10.7 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2",
+        "M6.6 6.6C3.6 8.4 2 12 2 12s3.5 7 10 7a9.700 9.700 0 0 0 5.400-1.600",
+        "M2 2l20 20",
+      ],
+    };
+    // The layer legend: a toggle that opens a list of the layers, each with its swatch (the chart role it is
+    // drawn in) and a show/hide toggle. Rebuilt from the layers each time; open or closed is kept.
+    let legend = null;
+    let legendOpen = false;
+    function showLegend(layers, supported = true) {
+      legend?.abort.abort();
+      legend?.nodes.forEach((node) => node.remove());
+      legend = null;
+      if (!layers.length) {
+        if (tools) tools.hidden = !tools.children.length || surfaceState() !== "ready";
+        return;
+      }
+      const abort = new AbortController();
+      const on = (target, name, handler) =>
+        target.addEventListener(name, guard("map-list", handler), { signal: abort.signal });
+      const column = toolsColumn();
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "u-icon-button u-icon-button--overlay u-map-tools__layers";
+      toggle.setAttribute("aria-label", t("mapList.layers"));
+      toggle.setAttribute("aria-expanded", String(legendOpen));
+      toggle.append(iconNode(ICONS.layers));
+      const panel = document.createElement("section");
+      panel.className = "u-map-legend";
+      panel.id = `u-map-legend-${++legendCount}`;
+      panel.setAttribute("aria-label", t("mapList.layersLabel"));
+      panel.hidden = !legendOpen;
+      toggle.setAttribute("aria-controls", panel.id);
+      const list = document.createElement("ul");
+      list.className = "u-legend u-map-legend__list";
+      for (const layer of layers) {
+        const item = document.createElement("li");
+        item.className = "u-map-legend__item";
+        const swatch = document.createElement("span");
+        swatch.className = "u-legend__swatch u-map-legend__swatch";
+        swatch.dataset.uSeries = seriesName(layer.series);
+        swatch.setAttribute("aria-hidden", "true");
+        const label = document.createElement("span");
+        label.className = "u-map-legend__label";
+        label.textContent = layer.label;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "u-icon-button u-icon-button--overlay";
+        button.setAttribute("aria-label", layer.label);
+        const paint = () => {
+          button.setAttribute("aria-pressed", String(layer.visible));
+          button.replaceChildren(iconNode(layer.visible ? ICONS.shown : ICONS.hidden));
+        };
+        paint();
+        on(button, "click", () => {
+          layer.visible = !layer.visible;
+          paint();
+          root.querySelector("[data-u-map-announcement]").textContent = t(
+            layer.visible ? "mapList.layerShown" : "mapList.layerHidden",
+            { layer: layer.label },
+          );
+          root.dispatchEvent(
+            new CustomEvent("uniform:map-overlay", {
+              detail: { id: layer.id, visible: layer.visible },
+              bubbles: true,
+            }),
+          );
+        });
+        item.append(swatch, label, button);
+        list.append(item);
+      }
+      panel.append(list);
+      if (!supported) {
+        const note = document.createElement("p");
+        note.className = "u-hint u-map-legend__note";
+        note.textContent = t("mapList.overlaysUnsupported");
+        panel.append(note);
+      }
+      on(toggle, "click", () => {
+        legendOpen = !legendOpen;
+        toggle.setAttribute("aria-expanded", String(legendOpen));
+        panel.hidden = !legendOpen;
+      });
+      on(panel, "keydown", (event) => {
+        if (event.key !== "Escape" || !legendOpen) return;
+        event.stopPropagation();
+        legendOpen = false;
+        toggle.setAttribute("aria-expanded", "false");
+        panel.hidden = true;
+        toggle.focus();
+      });
+      column.prepend(toggle);
+      column.append(panel);
+      legend = { abort, nodes: [toggle, panel] };
+      column.hidden = surfaceState() !== "ready";
+    }
+    let legendCount = 0;
+    const surfaceState = () => root.querySelector(".u-map__surface")?.dataset.uState;
     // A light drawing of where the results are, in the map's place until the renderer is ready. It is made of
     // the records' own locations, fills the canvas without changing its size, and goes when the map is ready.
     let placeholderState = "idle";
@@ -872,6 +1053,7 @@
       if (stateControl && [...stateControl.options].some((option) => option.value === state))
         stateControl.value = state;
       showListOnly(state === "list-only");
+      if (tools) tools.hidden = state !== "ready" || !tools.children.length;
       if (state === "ready" || state === "list-only") clearPlaceholder();
       syncLocationView();
       root.dispatchEvent(new CustomEvent("uniform:map-state", { detail: { state }, bubbles: true }));
@@ -1019,6 +1201,8 @@
         update();
       },
       placeholder,
+      showLegend,
+      tools: toolsColumn,
       visibleIds: () => cards.filter((card) => !card.hidden).map((card) => card.dataset.uRecord),
       selectedId: () => selected,
       revealDetails,
@@ -1035,6 +1219,7 @@
       destroy() {
         abort.abort();
         cardAbort?.abort();
+        legend?.abort.abort();
         selected = null;
         trapSheet();
         clearTimeout(settle);
@@ -1103,6 +1288,14 @@
     let renderer = null;
     let index = 0;
     let epoch = 0;
+    // Layers drawn over the map, with the legend that lists them. A renderer that cannot draw them says so in
+    // the legend rather than hiding them.
+    let overlays = normalizeOverlays(options.overlays);
+    const applyOverlays = () => {
+      const supported = !renderer || typeof renderer.setOverlays === "function";
+      controller.showLegend(overlays, supported);
+      renderer?.setOverlays?.(overlays);
+    };
     // A map failure is reported once; the list, filters and details keep working.
     const failed = guard("map", (error) => {
       throw error;
@@ -1173,6 +1366,7 @@
           return advance();
         }
         // The new renderer takes up what the person has done.
+        applyOverlays();
         renderer.filter(controller.visibleIds());
         const chosen = controller.selectedId();
         if (chosen) renderer.select(chosen);
@@ -1216,9 +1410,14 @@
       ["uniform:map-preview", (event) => renderer?.preview(event.detail.id)],
       ["uniform:map-filter", (event) => renderer?.filter(event.detail.ids)],
       ["uniform:map-retry", () => (chain ? restart() : renderer.reload())],
+      [
+        "uniform:map-overlay",
+        (event) => renderer?.setOverlayVisible?.(event.detail.id, event.detail.visible),
+      ],
     ])
       root.addEventListener(event, guard("map-list", callback), { signal: abort.signal });
     controller.refresh();
+    if (!chain) applyOverlays();
     const initial = root.querySelector('[data-u-select][aria-pressed="true"]');
     if (initial) renderer?.select(initial.dataset.uSelect);
     const connection = {
@@ -1229,6 +1428,11 @@
       // The cards changed: hand the renderer the records they now describe.
       setRecords(records = readRecords(root, options)) {
         renderer?.setRecords(records);
+      },
+      // Replaces the layers drawn over the map (GeoJSON, each with a label), and the legend.
+      setOverlays(layers) {
+        overlays = normalizeOverlays(layers);
+        applyOverlays();
       },
       destroy() {
         abort.abort();
@@ -1569,6 +1773,14 @@
           this.#connection?.setRecords();
           this.#controller.setCards();
           this.#controller.placeholder(readRecords(root, { fields: this.#options.attributeFields }));
+        }
+        // Replaces the layers drawn over the map: [{ id, label, data: GeoJSON, visible? }]. The legend lists
+        // them with a swatch in a chart color and a toggle each.
+        setOverlays(layers) {
+          const normalized = normalizeOverlays(layers);
+          this.#options = { ...this.#options, overlays: layers };
+          if (this.#connection) this.#connection.setOverlays(layers);
+          else this.#controller?.showLegend(normalized);
         }
         select(id) {
           this.#controller?.select(id);

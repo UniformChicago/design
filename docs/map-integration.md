@@ -108,6 +108,23 @@ Until the renderer is ready the canvas shows a **static placeholder**: a light S
 
 MapLibre and Leaflet sit behind one interface, and so can any other renderer. An adapter is `{ id, mount(root, options) }`. `options` carries `records`, `provider`, `clustering`, `strings`, `locale`, the renderer's own library (`maplibre` or `leaflet`) and three callbacks: `onState(state, error)`, `onPreview(id | null)` and `onSelect(id, keyboard, originElement)`. What `mount` returns has `select(id)`, `preview(id)`, `filter(ids)`, `setRecords(records)`, `reload()`, `resize()` and `destroy()` (`UniformMapList.adapterMethods`); `connect()` throws a `TypeError` naming any that are missing. An adapter draws markers by building a host for `UniformMapList.grammar.markerLayer` (`project`, `unproject`, `add`, `atMaxZoom`, `expand`), so grouping, price ranges, status and member choices are the same for every renderer.
 
+## Layers and the legend
+
+GeoJSON layers draw over the basemap, in both adapters:
+
+```js
+list.setOverlays([
+  { id: "parks", label: "Parks", data: parksGeoJson },
+  { id: "transit", label: "Transit lines", data: linesGeoJson, visible: false },
+]);
+```
+
+(`options.overlays` takes the same list before the map loads; on a bare `connect()` use `connection.setOverlays(layers)`.) A layer is `{ id, label, data, visible?, series? }`; `data` is any GeoJSON object, and ids must be unique. Polygons are filled and outlined, lines are stroked and points are dots; MapLibre draws them under the style's labels.
+
+The colors are the system's chart roles and nothing else: layer 1 takes `--u-color-chart-1`, up to layer 5, and the sixth and later take `--u-color-chart-other`. The renderer reads each color from the legend swatch that wears the role, so a theme change redraws them, and no hex value or brand color is involved. Lines also differ by pattern (solid, dashed, dotted) so layers are not told apart by hue alone.
+
+A layers button (an overlay icon button) sits in the tools column at the start edge of the map. It opens the **legend**: one row per layer, with a swatch in its chart role, its label and an icon-button toggle named for the layer (`aria-pressed` while it shows). Toggling shows or hides the layer without redrawing the others, announces the change through the list's status line and dispatches `uniform:map-overlay` with `{ id, visible }`. Escape closes the legend. The tools show while the map is ready. An adapter without `setOverlays` (the optional half of the adapter interface, with `setOverlayVisible`) still gets the legend, with a stated note that its map cannot draw the layers.
+
 ## Renderer alternatives
 
 `renderer` accepts an adapter with `mount(root, options)` returning `select(id)`, `preview(id)`, `filter(ids)`, `reload()`, `resize()` and `destroy()`. The adapter calls `onState("loading"|"ready"|"error")`, `onPreview(id|null)` and `onSelect(id, keyboard, originatingElement)`.

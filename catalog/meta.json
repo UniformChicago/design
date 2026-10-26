@@ -31,6 +31,7 @@
       "uniform:map-preview": "A listing was previewed by hover or focus in the map list. detail: { id }.",
       "uniform:map-filter": "The visible listings changed. detail: { ids }.",
       "uniform:map-retry": "The user asked to reload the map after a failure.",
+      "uniform:map-overlay": "A layer was shown or hidden from the map legend. detail: { id, visible }.",
       "uniform:map-state": "The map renderer changed state. detail: { state } is loading, ready, error or list-only.",
       "uniform:submit": "A form marked data-u-validate was submitted and is valid. detail: { key, wait(promise) }; wait() keeps the submit button busy until the promise settles and stops the browser's own submission.",
       "uniform:submit-error": "The promise passed to detail.wait() of uniform:submit rejected. detail: { error }. The form's status element shows the validation.failed string.",
@@ -74,7 +75,7 @@
         "description": "On a u-provenance label: who produced the value, such as agent or you."
       },
       "data-u-series": {
-        "description": "Series number (1 to 3) that picks a chart or legend color."
+        "description": "Series number (1 to 3; 4, 5 and other on a map legend) that picks a chart or legend color."
       },
       "data-u-value": {
         "description": "The number a chart mark draws, or the initial value of a calculator input, or the value a table cell sorts by."

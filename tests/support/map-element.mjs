@@ -5,7 +5,7 @@ import { pattern } from "./kit-page.mjs";
 // no WebGL and no network: its stub source answers locally. The page is a real document (custom elements are
 // not upgraded in one written with setContent), served by a route so scripts load from /dist as on a site.
 export const markup = pattern("map-list").replaceAll("../gallery/img/", "/dist/gallery/img/");
-const stylesheets = ["design.css", "map.css", "vendor/leaflet.css"];
+const stylesheets = ["design.css", "widgets.css", "map.css", "vendor/leaflet.css"];
 const scripts = ["strings.js", "format.js", "map-list.js"];
 
 // The element sits far below the fold, so it stays unloaded until a test loads it (or scrolls to it).

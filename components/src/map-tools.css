@@ -1,0 +1,92 @@
+/* Tools over the map: a column at the start edge holding the layers toggle (and the search-this-area tools).
+   Each tool is a .u-icon-button.u-icon-button--overlay; this file only places them and styles the legend
+   panel that opens beside the toggle. The tools show while the map is ready. */
+.u-map-tools {
+  position: absolute;
+  inset-block-start: var(--u-space-3);
+  inset-inline-start: var(--u-space-3);
+  z-index: var(--u-z-raised);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--u-space-2);
+  max-inline-size: calc(100% - 2 * var(--u-space-3));
+}
+
+.u-map-tools[hidden] {
+  display: none;
+}
+
+/* A tool that is on (the open legend, a visible layer) takes the pressed layer and the link-colored rim, the
+   same marks the view switch uses. */
+.u-map-tools .u-icon-button:is([aria-pressed="true"], [aria-expanded="true"]),
+.u-map-legend .u-icon-button[aria-pressed="true"] {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  border-color: var(--u-color-link);
+}
+
+.u-map-legend {
+  box-sizing: border-box;
+  inline-size: min(18rem, 100%);
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface);
+  box-shadow: var(--u-elevation-2);
+}
+
+.u-map-legend[hidden] {
+  display: none;
+}
+
+.u-map-legend__list {
+  gap: var(--u-space-2);
+}
+
+.u-map-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+}
+
+.u-map-legend__label {
+  flex: 1;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--u-font-size-small);
+}
+
+.u-map-legend__swatch {
+  flex: none;
+  margin-inline-end: 0;
+}
+
+/* Layer n is drawn in chart role n (the sixth and later in "other"). The swatch names the role itself, so a
+   probe outside the legend list reads the same color the legend shows. */
+.u-map-legend__swatch[data-u-series="1"] {
+  background: var(--u-color-chart-1);
+}
+
+.u-map-legend__swatch[data-u-series="2"] {
+  background: var(--u-color-chart-2);
+}
+
+.u-map-legend__swatch[data-u-series="3"] {
+  background: var(--u-color-chart-3);
+}
+
+.u-map-legend__swatch[data-u-series="4"] {
+  background: var(--u-color-chart-4);
+}
+
+.u-map-legend__swatch[data-u-series="5"] {
+  background: var(--u-color-chart-5);
+}
+
+.u-map-legend__swatch[data-u-series="other"] {
+  background: var(--u-color-chart-other);
+}
+
+.u-map-legend__note {
+  margin-block: var(--u-space-2) 0;
+}
