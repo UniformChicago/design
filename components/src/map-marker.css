@@ -34,11 +34,12 @@
   outline-offset: var(--u-state-focus-inset);
 }
 
-/* Preview: the marker of the record being looked at in the list. It takes the pressed treatment (an
-   on-surface border and ring over the pressed layer, raised one elevation step) and never an outline, so it
-   cannot be mistaken for keyboard focus. In forced colors the border is drawn in Highlight. */
+/* Preview: the marker of the record being looked at in the list. It takes the pressed treatment (a link-color
+   border, an on-surface ring over the pressed layer, raised one elevation step) and never an outline, so it
+   cannot be mistaken for keyboard focus. The link color differs from the brand border in every brand,
+   including one whose primary is the on-surface color. In forced colors the border is drawn in Highlight. */
 .u-map-marker[data-u-preview="true"]:not([aria-pressed="true"]) {
-  border-color: var(--u-color-on-surface);
+  border-color: var(--u-color-link);
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   box-shadow:
     inset 0 0 0 2px var(--u-color-on-surface),

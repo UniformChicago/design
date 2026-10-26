@@ -234,7 +234,7 @@
 }
 
 .u-map-marker[data-u-preview="true"]:not([aria-pressed="true"]) {
-  border-color: var(--u-color-on-surface);
+  border-color: var(--u-color-link);
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   box-shadow:
     inset 0 0 0 2px var(--u-color-on-surface),
