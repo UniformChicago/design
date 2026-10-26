@@ -2373,7 +2373,17 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 @container (max-width: 40rem) {
-  .u-table--stack thead {
+
+  .u-table--stack thead:has([aria-sort]) th:not([aria-sort]) {
+    display: none;
+  }
+
+  .u-table--stack thead:has([aria-sort]) tr {
+    padding-block: 0;
+    border: 0;
+  }
+
+  .u-table--stack thead:not(:has([aria-sort])) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -2452,7 +2462,7 @@ table[data-u-sortable] th[data-u-sort] {
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   color: var(--u-color-on-surface-muted);
 
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   word-break: normal;
   hyphens: manual;
   vertical-align: middle;
@@ -2462,6 +2472,13 @@ table[data-u-sortable] th[data-u-sort] {
   display: inline-flex;
   align-items: center;
   gap: var(--u-space-1);
+  overflow: clip;
+}
+
+@supports (overflow-clip-margin: 1px) {
+  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+    overflow-clip-margin: padding-box;
+  }
 }
 
 .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {

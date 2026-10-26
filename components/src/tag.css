@@ -16,8 +16,9 @@
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
   color: var(--u-color-on-surface-muted);
   /* A tag stays on one line where it fits; one wider than its container wraps between words, never inside a
-     word. */
-  overflow-wrap: normal;
+     word. A single word wider than the container cannot wrap and a flex row will not shrink below it, so the tag
+     clips at its own edge, as a last resort, rather than push the page wider (see the status tags below). */
+  overflow-wrap: break-word;
   word-break: normal;
   hyphens: manual;
   vertical-align: middle;
@@ -27,6 +28,14 @@
   display: inline-flex;
   align-items: center;
   gap: var(--u-space-1);
+  overflow: clip;
+}
+
+/* A word slightly too wide for the tag still shows in full over the tag's own padding. */
+@supports (overflow-clip-margin: 1px) {
+  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+    overflow-clip-margin: padding-box;
+  }
 }
 
 .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before {
