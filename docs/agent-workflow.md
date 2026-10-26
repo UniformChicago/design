@@ -3,7 +3,7 @@
 1. Read `dist/catalog.json` (the docs site also serves the same file at `/catalog/catalog.json`) or run `npm run design -- list "collection"`.
 2. Retrieve `npm run design -- pattern searchable-collection` and each referenced component.
 3. Use the returned markup and declared dependencies. Replace example content and IDs; preserve semantic relationships, state attributes and documented hooks. Patterns are compositions, not application policy.
-4. If needed, load `dist/interactions.js` and call `UniformInteractions.mount(document)` from an external application script. Keep its disposer for unmount. Listen for `uniform:step-change`, `uniform:complete` and `uniform:dialog-close` when the pattern needs application actions. The CSS-only parts do not require this script.
+4. If needed, load `dist/interactions.js` and call `UniformInteractions.mount(document)` from an external application script. Keep its disposer for unmount. Listen for `uniform:step-change`, `uniform:submit` and `uniform:dialog-close` when the pattern needs application actions. The CSS-only parts do not require this script.
 5. Run `npm run lint:design -- path/to/page.html path/to/styles.css`. Fix errors using the returned rule, line and guidance. Run application browser checks separately.
 6. Review the resulting screen at desktop/mobile widths and both themes, including empty, invalid and failure states.
 
