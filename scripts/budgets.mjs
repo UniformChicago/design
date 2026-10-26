@@ -40,6 +40,7 @@ export const budgets = {
   "behaviors/gallery.js": 900,
   "behaviors/hotspots.js": 1950,
   "behaviors/progress.js": 1200,
+  "behaviors/review.js": 1350,
   "behaviors/search.js": 750,
   "behaviors/sheet.js": 2200,
   "behaviors/slider.js": 600,

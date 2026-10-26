@@ -1,0 +1,33 @@
+/* Provenance label: who or what produced a value, small enough to sit beside a field or in a row. "Drafted by
+   agent", "Edited by you", a source, a time. It is words, so the origin never rests on color; the time is a
+   <time datetime> the script formats with Intl (the markup's own text shows without it). */
+.u-provenance {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 var(--u-space-2);
+  font: var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-sans);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-provenance__who {
+  font-weight: 600;
+}
+
+.u-provenance__source::before,
+.u-provenance__time::before {
+  content: "\00b7";
+  margin-inline-end: var(--u-space-2);
+}
+
+@supports (content: "x" / "y") {
+  .u-provenance__source::before,
+  .u-provenance__time::before {
+    content: "\00b7" / "";
+  }
+}
+
+/* An agent-made value reads apart from a person's: its label is set in the mono face. */
+.u-provenance[data-u-source="agent"] .u-provenance__who {
+  font-family: var(--u-font-mono);
+}

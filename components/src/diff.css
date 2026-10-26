@@ -1,0 +1,131 @@
+/* Diff: what changed, before and after. An insertion is an <ins> with a plus, an underline and a success wash; a
+   deletion is a <del> with a minus, a strike-through and a danger wash, so a change never rests on color alone,
+   and each carries a screen-reader label (.u-sr "Added:" / "Removed:") in the markup. Inline shows both in one
+   run of text; .u-diff--split puts Before and After side by side; both stack when the container is narrow (a
+   phone). A field change is one .u-diff__field per field. */
+.u-diff {
+  container-type: inline-size;
+  box-sizing: border-box;
+  inline-size: 100%;
+  display: grid;
+  gap: var(--u-space-3);
+  margin: 0;
+  font: var(--u-font-size-body) / var(--u-line-height-normal) var(--u-font-sans);
+  color: var(--u-color-on-surface);
+}
+
+.u-diff__text {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-diff__ins,
+.u-diff__del {
+  padding-inline: var(--u-space-1);
+  border-radius: var(--u-radius-xs);
+  text-decoration-thickness: 1px;
+}
+
+/* A change that wraps keeps its wash and padding on every line. */
+@supports (box-decoration-break: clone) {
+  .u-diff__ins,
+  .u-diff__del {
+    box-decoration-break: clone;
+  }
+}
+
+.u-diff__ins {
+  background: var(--u-color-success-container);
+  color: var(--u-color-success);
+  text-decoration-line: underline;
+}
+
+.u-diff__del {
+  background: var(--u-color-danger-container);
+  color: var(--u-color-danger);
+  text-decoration-line: line-through;
+}
+
+.u-diff__ins::before,
+.u-diff__del::before {
+  display: inline-block;
+  margin-inline-end: var(--u-space-1);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.u-diff__ins::before {
+  content: "+";
+}
+
+.u-diff__del::before {
+  content: "\2212";
+}
+
+/* The glyph is a mark, not text: where the browser supports alternative text it is read as nothing, and the
+   label in the markup is read instead. */
+@supports (content: "x" / "y") {
+  .u-diff__ins::before {
+    content: "+" / "";
+  }
+
+  .u-diff__del::before {
+    content: "\2212" / "";
+  }
+}
+
+.u-diff--split {
+  /* Two columns while each can be 18rem wide, one when the container is narrower (a phone). */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
+.u-diff__side {
+  display: grid;
+  align-content: start;
+  gap: var(--u-space-1);
+  min-inline-size: 0;
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+}
+
+.u-diff__label {
+  margin: 0;
+  font: 600 var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-mono);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-diff__field {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 2fr 2fr;
+  gap: var(--u-space-1) var(--u-space-3);
+  align-items: baseline;
+  margin: 0;
+  padding-block: var(--u-space-2);
+  border-block-end: 1px solid var(--u-color-border);
+}
+
+.u-diff__name {
+  margin: 0;
+  font-weight: 600;
+}
+
+.u-diff__before,
+.u-diff__after {
+  margin: 0;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+@container (max-inline-size: 36rem) {
+  .u-diff__field {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-diff__ins,
+  .u-diff__del {
+    border: 1px solid CanvasText;
+  }
+}

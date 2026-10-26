@@ -20,6 +20,7 @@
   "api": {
     "$comment": "Every event, global and data-u-* attribute the kit's scripts and stylesheets use, except the theme attributes above. npm run lint:api fails when a source uses a name that is not listed here and when a listed name is not used (entries marked dynamic are assembled at run time).",
     "events": {
+      "uniform:review": "A review bar button was used. Cancelable. detail: { decision: approve|edit|reject|undo, key } where key is an idempotency key for the attempt.",
       "uniform:context-open": "A context menu opened. detail: { menu, trigger }.",
       "uniform:context-action": "A context menu item was chosen. detail: { action, trigger }.",
       "uniform:dialog-close": "A dialog closed. detail: { value } is the dialog's return value.",
@@ -58,6 +59,18 @@
     "attributes": {
       "data-u-state": {
         "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card; loading and error on the photo viewer's content and on a gallery or carousel photo, dragging on the viewer's photo while a finger moves it, start on the photo the phone sheet opened at, and loading or offline on a tour embed."
+      },
+      "data-u-review": {
+        "description": "On a button in a u-review bar: the decision it makes, approve, edit or reject."
+      },
+      "data-u-undo": {
+        "description": "On a u-review bar: how many milliseconds Undo stays available after Approve (default 10000)."
+      },
+      "data-u-applied": {
+        "description": "On a u-review bar: the sentence shown after Approve applies the change."
+      },
+      "data-u-source": {
+        "description": "On a u-provenance label: who produced the value, such as agent or you."
       },
       "data-u-series": {
         "description": "Series number (1 to 3) that picks a chart or legend color."

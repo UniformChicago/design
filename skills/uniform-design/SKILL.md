@@ -68,6 +68,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`popover`](references/components/popover.md): Open a small non-modal panel from a button with the native popover attribute, placed next to its button.
 - [`progress`](references/components/progress.md): Show task completion without relying on color.
 - [`property`](references/components/property.md): Present property information without assuming listing or map services.
+- [`review`](references/components/review.md): Review work an AI agent did on someone's behalf: approve, edit or reject with the effect stated first, see what changed, see who produced it, and undo an approval.
 - [`search`](references/components/search.md): A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
 - [`segmented`](references/components/segmented.md): Pick one of two to five views or modes from a single track of segments, built from native radio buttons.
 - [`select`](references/components/select.md): Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.
