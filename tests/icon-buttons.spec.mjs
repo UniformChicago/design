@@ -72,15 +72,18 @@ test.describe("icon buttons share one shape", () => {
 
   test("the media examples: viewer close, previous and next, carousel previous and next", async ({
     page,
-  }) => {
+  }, info) => {
+    const touch = Boolean(info.project.use.hasTouch); // previous and next are hidden on a coarse pointer
     const body = `${example("gallery")}${example("carousel")}${example("viewer")}${example("hotspots")}`;
     await openMedia(page, body);
     await page.locator(".u-hotspots__marker").first().click();
-    const buttons = await audit(page, "media", 5);
+    const buttons = await audit(page, "media", touch ? 2 : 5);
     const names = buttons.map((b) => b.className);
     expect(names.some((n) => n.includes("u-viewer__close"))).toBe(true);
-    expect(names.some((n) => n.includes("u-viewer__nav"))).toBe(true);
-    expect(names.some((n) => n.includes("u-carousel__nav"))).toBe(true);
+    if (!touch) {
+      expect(names.some((n) => n.includes("u-viewer__nav"))).toBe(true);
+      expect(names.some((n) => n.includes("u-carousel__nav"))).toBe(true);
+    }
     expect(names.some((n) => n.includes("u-hotspots__close"))).toBe(true);
   });
 
