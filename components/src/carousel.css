@@ -59,7 +59,6 @@
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-label);
   overflow-wrap: anywhere;
   pointer-events: none;
 }
@@ -90,7 +89,7 @@
 }
 
 .u-root .u-carousel__track:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
 }
 
 .u-carousel__slide {
@@ -109,7 +108,12 @@
 }
 
 .u-root .u-carousel__open:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
+}
+
+/* Pressed: the photo dims a little, as in the gallery. */
+.u-carousel__open:active img {
+  opacity: 0.85;
 }
 
 /* A photo that failed to load keeps its slide; the script adds the gallery.error words in its place. */

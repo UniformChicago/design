@@ -13,10 +13,10 @@ const strip = (css) =>
     .trim();
 const catalog = JSON.parse(readFileSync(`${root}/dist/catalog.json`, "utf8"));
 
-test("glass has its own budget line: the stylesheet stays under 600 gzip bytes", () => {
+test("glass has its own budget line: the stylesheet stays under 650 gzip bytes", () => {
   const bytes = gzipSync(strip(source), { level: 9 }).length;
   console.log(`glass.css: ${bytes} gzip bytes on its own`);
-  assert.ok(bytes <= 600, `${bytes} gzip bytes`);
+  assert.ok(bytes <= 650, `${bytes} gzip bytes`);
 });
 
 test("translucency sits behind @supports and falls back to solid for every opt-out", () => {

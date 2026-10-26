@@ -97,7 +97,7 @@
                   ["rect", { class: "u-matrix__track", width: 100, height: 6 }],
                   ["rect", { class: "u-matrix__fill", width: f((100 * v) / top), height: 6 }],
                 ],
-                ...(mark && v == pick ? [span("u-matrix__best", s("best"))] : []),
+                ...(mark && v == pick ? [span("u-tag u-tag--ok", s("best"))] : []),
               ],
         ),
       ];

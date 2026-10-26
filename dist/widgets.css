@@ -451,14 +451,8 @@
   border-inline-start: 3px solid var(--u-color-on-surface);
 }
 
-.u-matrix__best {
-  display: inline-block;
+.u-matrix td[data-u-best] .u-tag {
   margin-block-start: var(--u-space-2);
-  padding: 0 var(--u-space-2);
-  border: 1px solid currentcolor;
-  border-radius: var(--u-radius-sm);
-  color: var(--u-color-on-surface);
-  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
 @media (forced-colors: active) {
@@ -773,32 +767,6 @@
   opacity: 1;
 }
 
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  @media screen and (min-width: 43.8125em) {
-    .u-viewer {
-      background: color-mix(
-        in srgb,
-        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
-        transparent
-      );
-      background-image: linear-gradient(
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
-      );
-      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-    }
-    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
-      .u-viewer {
-        background: var(--u-color-surface);
-        background-image: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-    }
-  }
-}
-
 .u-viewer::backdrop {
   background: transparent;
 }
@@ -903,8 +871,6 @@
   width: 100%;
   max-inline-size: none;
   text-align: center;
-  font-size: var(--u-font-size-lede);
-  font-weight: 500;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 3px
     color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
@@ -1045,15 +1011,12 @@
   }
   .u-viewer__stack figcaption {
     padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
-    font-size: var(--u-font-size-small);
     overflow-wrap: anywhere;
   }
 
   .u-viewer__heading {
     margin: 0;
     padding: var(--u-space-4) var(--u-space-4) var(--u-space-3);
-    font-size: var(--u-font-size-body);
-    font-weight: 600;
     overflow-wrap: anywhere;
   }
   .u-viewer__group:first-child > .u-viewer__heading {

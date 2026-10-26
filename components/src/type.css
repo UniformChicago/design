@@ -30,6 +30,28 @@
   margin: 0 0 var(--u-space-5);
 }
 
+/* Two roles shared by components. The component title (a card's title, a room heading, a tab panel's
+   heading) is the heading size at 600 and a snug line. The caption (a figcaption on a photo, in the strip, the
+   carousel and the viewer) is the small size at 400. A component places them and sets no font of its own for
+   either. */
+.u-card__title,
+.u-gallery__heading,
+.u-viewer__heading,
+.u-tabs__heading,
+.u-review__title {
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+}
+
+.u-gallery figcaption,
+.u-carousel figcaption,
+.u-viewer__caption,
+.u-viewer__stack figcaption {
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+}
+
 .u-lede {
   margin: 0;
   max-width: 60ch;

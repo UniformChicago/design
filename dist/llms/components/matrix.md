@@ -54,7 +54,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 - `u-matrix__bar`
 - `u-matrix__track`
 - `u-matrix__fill`
-- `u-matrix__best`
+- `u-tag`
+- `u-tag--ok`
 - `u-hint`
 
 ## Markup
@@ -110,7 +111,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="75.98" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
           <td>
             <span class="u-matrix__value" data-u-states="512000">$512,000</span
@@ -171,7 +172,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="100" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
         </tr>
         <tr>
@@ -249,7 +250,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="29.27" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
           <td data-u-state="unknown">Unknown</td>
         </tr>
@@ -283,7 +284,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="56.16" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
           <td>
             <span class="u-matrix__value" data-u-states="7300">$7,300</span

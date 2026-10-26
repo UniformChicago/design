@@ -19,7 +19,6 @@
 
 .u-review__title {
   margin: 0;
-  font: 600 var(--u-font-size-body) / var(--u-line-height-normal) var(--u-font-sans);
 }
 
 .u-review__actions {

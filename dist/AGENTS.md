@@ -857,7 +857,7 @@ Limitations: Shows at most ten datalist suggestions; an asynchronous source deci
       autocomplete="off"
       aria-describedby="combobox-area-hint"
     />
-    <button class="u-search__clear" type="button" aria-label="Clear area" disabled>
+    <button class="u-icon-button u-search__clear" type="button" aria-label="Clear area" disabled>
       <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
     </button>
     <button class="u-button" type="submit">Search</button>
@@ -1544,7 +1544,7 @@ Limitations: At most four records and no negative values; a bar is not drawn for
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="75.98" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
           <td>
             <span class="u-matrix__value" data-u-states="512000">$512,000</span
@@ -1605,7 +1605,7 @@ Limitations: At most four records and no negative values; a bar is not drawn for
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="100" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
         </tr>
         <tr>
@@ -1683,7 +1683,7 @@ Limitations: At most four records and no negative values; a bar is not drawn for
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="29.27" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
           <td data-u-state="unknown">Unknown</td>
         </tr>
@@ -1717,7 +1717,7 @@ Limitations: At most four records and no negative values; a bar is not drawn for
             >
               <rect class="u-matrix__track" width="100" height="6"></rect>
               <rect class="u-matrix__fill" width="56.16" height="6"></rect></svg
-            ><span class="u-matrix__best">Best</span>
+            ><span class="u-tag u-tag--ok">Best</span>
           </td>
           <td>
             <span class="u-matrix__value" data-u-states="7300">$7,300</span
@@ -2119,7 +2119,7 @@ Limitations: Without the script the browser's own clear control shows where the 
     placeholder="City, ZIP or address"
     autocomplete="off"
   />
-  <button class="u-search__clear" type="button" aria-label="Clear search" disabled>
+  <button class="u-icon-button u-search__clear" type="button" aria-label="Clear search" disabled>
     <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
   </button>
   <button class="u-button" type="submit">Search</button>

@@ -68,7 +68,6 @@
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-label);
   overflow-wrap: anywhere;
   pointer-events: none;
 }
@@ -83,7 +82,7 @@
 }
 
 .u-root .u-gallery__open:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
 }
 
 .u-gallery__open:active img {
@@ -181,7 +180,7 @@
   color: var(--u-color-on-surface);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-gallery .u-gallery__all:hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
@@ -233,9 +232,6 @@
   align-items: baseline;
   gap: var(--u-space-1) var(--u-space-3);
   margin: 0;
-  font-size: var(--u-font-size-heading);
-  font-weight: 600;
-  line-height: var(--u-line-height-snug);
   overflow-wrap: anywhere;
 }
 
@@ -286,7 +282,7 @@
   }
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-gallery__rooms a:hover {
     background: var(--u-state-hover-layer);
   }

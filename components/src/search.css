@@ -6,7 +6,7 @@
        <label class="u-sr" for="q">Search listings</label>
        <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="icons.svg#u-icon-search" /></svg>
        <input class="u-search__input" id="q" name="q" type="search" />
-       <button class="u-search__clear" type="button" aria-label="Clear search" disabled>…</button>
+       <button class="u-icon-button u-search__clear" type="button" aria-label="Clear search" disabled>…</button>
        <button class="u-button" type="submit">Search</button>
      </form> */
 .u-search {
@@ -34,7 +34,7 @@
   min-block-size: var(--u-density-control);
   margin: 0;
   padding-block: 0;
-  padding-inline: var(--u-space-4) calc(var(--u-density-control) - 8px + var(--u-space-2));
+  padding-inline: var(--u-space-4) calc(var(--u-target-coarse) + var(--u-space-2));
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
@@ -54,46 +54,17 @@
   opacity: 1;
 }
 
+/* The clear button is a .u-icon-button; the field only places it inside the end edge. */
 .u-search__clear {
   position: relative;
   z-index: var(--u-z-raised);
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-  /* A little inside the input; the touch size on a coarse pointer (below). */
-  inline-size: calc(var(--u-density-control) - 8px);
-  block-size: calc(var(--u-density-control) - 8px);
-  margin: 0;
-  margin-inline-start: calc(8px - var(--u-density-control) - var(--u-space-1));
-  margin-inline-end: var(--u-space-1);
-  padding: 0;
-  border: 0;
-  border-radius: var(--u-radius-full);
-  background: transparent;
-  color: var(--u-color-on-surface-muted);
-  cursor: pointer;
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
+  margin-inline: calc(-1 * var(--u-target-coarse) - var(--u-space-1)) var(--u-space-1);
 }
 
 /* The clear button needs the script; until it has mounted, or while the field is empty, it is not shown. */
 .u-search:not([data-u-ready]) .u-search__clear,
 .u-search__clear[hidden] {
   display: none;
-}
-
-@media (any-hover: hover) {
-  .u-search__clear:hover {
-    background: var(--u-state-hover-layer);
-    color: var(--u-color-on-surface);
-  }
-}
-
-.u-search__clear:active {
-  background: var(--u-state-pressed-layer);
-  color: var(--u-color-on-surface);
-  transform: scale(var(--u-state-pressed-scale));
 }
 
 /* A submit button follows the field. */
@@ -114,12 +85,6 @@
 @media (any-pointer: coarse) {
   .u-search__input {
     min-block-size: max(var(--u-target-coarse), var(--u-density-control));
-    padding-inline-end: calc(var(--u-target-coarse) + var(--u-space-2));
-  }
-  .u-search__clear {
-    inline-size: var(--u-target-coarse);
-    block-size: var(--u-target-coarse);
-    margin-inline-start: calc(-1 * var(--u-target-coarse) - var(--u-space-1));
   }
 }
 
@@ -130,14 +95,12 @@
 }
 
 .u-glass .u-search__input::placeholder,
-.u-glass .u-search__icon,
-.u-glass .u-search__clear {
+.u-glass .u-search__icon {
   color: var(--u-color-on-surface);
 }
 
 @media (forced-colors: active) {
-  .u-search__icon,
-  .u-search__clear {
+  .u-search__icon {
     color: CanvasText;
   }
 }

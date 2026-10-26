@@ -37,14 +37,13 @@
   min-block-size: var(--u-target-coarse);
   padding-block: var(--u-space-2);
   padding-inline: var(--u-space-4) var(--u-space-2);
-  /* It floats: a visible edge, a raised surface (lifted a step by the hover layer, so it also reads apart
-     from a raised panel in dark mode, where a shadow barely shows) and the largest elevation. */
+  /* It floats: a visible edge (so it reads apart from a raised panel in dark mode, where a shadow barely
+     shows), the raised surface and the largest elevation. */
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer))
-    var(--u-color-surface-raised);
+  background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-3), var(--u-elevation-1);
+  box-shadow: var(--u-elevation-3);
   pointer-events: auto;
   animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
 }
@@ -56,31 +55,14 @@
   overflow-wrap: anywhere;
 }
 
-.u-toast__action {
+/* The action is a quiet .u-button; the toast only keeps it from shrinking. */
+.u-toast > .u-button {
   flex: none;
-  min-block-size: var(--u-target-coarse);
-  padding: 0 var(--u-space-3);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
-  background: transparent;
-  color: var(--u-color-on-surface);
-  font: 600 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
-  cursor: pointer;
 }
 
 /* The close control is a .u-icon-button; the toast only trims its end margin so the row stays tight. */
 .u-toast__close {
   margin-inline-end: calc(var(--u-space-1) * -1);
-}
-
-@media (any-hover: hover) {
-  .u-toast__action:hover {
-    background: var(--u-state-hover-layer);
-  }
-}
-
-.u-toast__action:active {
-  background: var(--u-state-pressed-layer);
 }
 
 /* A long message puts the buttons on their own line. */

@@ -49,34 +49,8 @@
   opacity: 1;
 }
 
-/* The full-screen viewer is the frosted glass material (solved tint under the fill sheen, so the
-   caption, primary text, keeps its contrast over any photo). Solid is the base: forced colors, reduced transparency and a browser without
-   backdrop-filter keep the opaque surface. */
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  @media screen and (min-width: 43.8125em) {
-    .u-viewer {
-      background: color-mix(
-        in srgb,
-        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
-        transparent
-      );
-      background-image: linear-gradient(
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
-      );
-      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-    }
-    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
-      .u-viewer {
-        background: var(--u-color-surface);
-        background-image: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-    }
-  }
-}
+/* Beside the phone sheet the viewer is the frosted glass material, defined once in glass.css (primary text only,
+   so the caption keeps its contrast over any photo). */
 
 .u-viewer::backdrop {
   background: transparent;
@@ -187,8 +161,6 @@
   width: 100%;
   max-inline-size: none;
   text-align: center;
-  font-size: var(--u-font-size-lede);
-  font-weight: 500;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 3px
     color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
@@ -340,15 +312,12 @@
   }
   .u-viewer__stack figcaption {
     padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
-    font-size: var(--u-font-size-small);
     overflow-wrap: anywhere;
   }
   /* A room in the sheet: its name heads its photos, and the group carries that name for assistive tech. */
   .u-viewer__heading {
     margin: 0;
     padding: var(--u-space-4) var(--u-space-4) var(--u-space-3);
-    font-size: var(--u-font-size-body);
-    font-weight: 600;
     overflow-wrap: anywhere;
   }
   .u-viewer__group:first-child > .u-viewer__heading {

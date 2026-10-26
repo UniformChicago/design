@@ -12,36 +12,7 @@
   background-color: var(--u-color-surface);
 }
 
-/* The header is the frosted glass material: the solved frosted tint (primary text keeps its contrast
-   over any backdrop, at every brand, mode and contrast level) under the sheen layer, blurred by
-   --u-glass-blur. It is the opaque surface where backdrop blur is missing, in forced colors, under reduced
-   transparency and in print. Muted and accent-colored text never sit on it, as on any glass. */
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  @media screen {
-    .u-shell-header {
-      background-color: color-mix(
-        in srgb,
-        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
-        transparent
-      );
-      background-image: linear-gradient(
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
-      );
-      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-    }
-
-    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
-      .u-shell-header {
-        background-color: var(--u-color-surface);
-        background-image: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-    }
-  }
-}
+/* The header is the frosted glass material, defined once in glass.css (solid where blur is missing). */
 
 .u-shell-header__actions {
   display: flex;

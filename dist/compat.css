@@ -21,6 +21,19 @@
   html:has(dialog.u-dialog:modal, dialog.u-gallery-modal:modal, dialog[data-u-scroll-lock]:modal) {
   overflow: hidden;
   }
+  .u-combobox[data-state="loading"] .u-combobox__message::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+  }
+  .u-tour[data-state="loading"] .u-tour__play {
+  animation: u-busy-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
+  }
 }
 @layer u.blocks {
   .u-shell-icon {
@@ -62,7 +75,7 @@ a.u-shell-icon svg,
   stroke-linecap: round;
   stroke-linejoin: round;
   }
-  @media (any-hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .u-shell-icon:not(.u-icon-button--overlay):hover {
     background: var(--u-state-hover-layer);
     }
@@ -141,10 +154,30 @@ a.u-shell-icon svg,
   color: var(--u-color-on-surface);
   border-inline-start: 3px solid var(--u-color-border-strong);
   }
+  .u-property-gallery figcaption,
+.u-property-thumbnail figcaption,
+.u-gallery-modal-caption,
+.u-gallery-mobile figcaption {
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+  }
 }
 @layer u.utilities {
   @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
     @media screen {
+      .u-gallery-modal {
+      background-color: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
+        transparent
+      );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
+      );
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      }
       .u-glass[data-state="expanded"],
 .u-glass[data-state="dragging"] {
       background-color: var(--u-color-surface);
@@ -152,6 +185,21 @@ a.u-shell-icon svg,
       box-shadow: inset 0 0 0 1px var(--u-color-border);
       -webkit-backdrop-filter: none;
       backdrop-filter: none;
+      }
+      @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+        .u-gallery-modal {
+        background-color: var(--u-color-surface);
+        background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        }
+      }
+      @media (max-width: 43.75em) {
+        .u-gallery-modal {
+        background: var(--u-color-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        }
       }
     }
   }
@@ -359,23 +407,8 @@ a.u-shell-icon svg,
     border: 3px solid Highlight;
     }
   }
-  .u-combobox[data-state="loading"] .u-combobox__message::before {
-  content: "";
-  flex: none;
-  box-sizing: border-box;
-  width: 1em;
-  height: 1em;
-  border: 2px dotted currentColor;
-  border-radius: var(--u-radius-full);
-  animation: u-combobox-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-  }
   .u-combobox[data-state="error"] .u-combobox__message {
   color: var(--u-color-on-surface);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .u-combobox[data-state="loading"] .u-combobox__message::before {
-    animation: none;
-    }
   }
   .u-date-range__fields > :is(.u-hint, .u-field-error) {
   grid-column: 1 / -1;
@@ -465,7 +498,6 @@ a.u-shell-icon svg,
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-label);
   overflow-wrap: anywhere;
   pointer-events: none;
   }
@@ -530,7 +562,6 @@ a.u-shell-icon svg,
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-label);
   overflow-wrap: anywhere;
   pointer-events: none;
   }
@@ -594,7 +625,7 @@ a.u-shell-icon svg,
   border-color: var(--u-color-border);
   color: var(--u-color-on-surface);
   }
-  @media (any-hover: hover) {
+  @media (hover: hover) and (pointer: fine) {
     .u-root .u-property-gallery .u-gallery__all:hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
     }
@@ -748,9 +779,6 @@ a.u-shell-icon svg,
   .u-tour[data-state="loading"] .u-tour__load {
   pointer-events: none;
   }
-  .u-tour[data-state="loading"] .u-tour__play {
-  animation: u-tour-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-  }
   .u-tour[data-state] .u-tour__frame > iframe {
   opacity: 0;
   }
@@ -901,31 +929,6 @@ a.u-shell-icon svg,
   display: flex;
   opacity: 1;
   }
-  @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-    @media screen and (min-width: 43.8125em) {
-      .u-gallery-modal {
-      background: color-mix(
-        in srgb,
-        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
-        transparent
-      );
-      background-image: linear-gradient(
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
-      );
-      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      }
-      @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
-        .u-gallery-modal {
-        background: var(--u-color-surface);
-        background-image: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-        }
-      }
-    }
-  }
   .u-gallery-modal::backdrop {
   background: transparent;
   }
@@ -1002,8 +1005,6 @@ a.u-shell-icon svg,
   width: 100%;
   max-inline-size: none;
   text-align: center;
-  font-size: var(--u-font-size-lede);
-  font-weight: 500;
   overflow-wrap: anywhere;
   text-shadow: 0 1px 3px
     color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
@@ -1114,7 +1115,6 @@ a.u-shell-icon svg,
     }
     .u-gallery-mobile figcaption {
     padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
-    font-size: var(--u-font-size-small);
     overflow-wrap: anywhere;
     }
     .u-gallery-modal-close {

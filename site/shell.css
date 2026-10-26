@@ -348,7 +348,7 @@ html {
   cursor: pointer;
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .s-side-search:hover {
     background: var(--u-state-hover-layer);
   }

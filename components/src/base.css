@@ -122,8 +122,48 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   overflow: hidden;
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root a:hover {
     color: var(--u-color-on-surface);
+  }
+}
+
+/* Busy: one spinner and one pulse for the whole kit. A component that waits names its element here and
+   styles only where it sits; it never carries a second ring or a second keyframe. The spinner is a dotted
+   ring in currentColor (a forced-colors palette keeps it); the pulse fades between 0.4 and full opacity.
+   Reduced motion is handled once, by the reset in reset.css, which cuts every animation to one instant
+   iteration: the ring and the dot stay as a still frame. */
+.u-button[aria-busy="true"]::before,
+.u-combobox[data-u-state="loading"] .u-combobox__message::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+.u-card[aria-busy="true"] .u-card__media,
+.u-table__skeleton,
+.u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after,
+.u-tour[data-u-state="loading"] .u-tour__play {
+  animation: u-busy-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
+}
+
+@keyframes u-busy-spin {
+  to {
+    /* lint-allow physical: a full turn is symmetric in both writing directions */
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes u-busy-pulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
   }
 }

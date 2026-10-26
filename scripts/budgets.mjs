@@ -7,7 +7,7 @@ import { entryProblems } from "./budget-entries.mjs";
 // runtime latency.
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
-  "core.css": 12250,
+  "core.css": 12300,
   "app.css": 8000,
   "site.css": 10000,
   "design.css": 30000,

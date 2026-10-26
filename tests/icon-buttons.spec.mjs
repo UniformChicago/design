@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { readdirSync, readFileSync } from "node:fs";
 import { example, openMedia } from "./support/media.mjs";
 import { openMapElement, mapReady } from "./support/map-element.mjs";
 
@@ -34,11 +35,18 @@ function collect() {
     textRadius,
     buttons: buttons.map((el) => {
       const style = getComputedStyle(el);
+      const box = el.getBoundingClientRect();
+      const px = parseFloat(style.borderTopLeftRadius);
+      const circle =
+        style.borderTopLeftRadius.includes("%") ||
+        (px > 0 && px >= Math.min(box.width, box.height) / 2 - 0.5) ||
+        px >= 9999;
       const svg = getComputedStyle(el.querySelector("svg"));
       return {
         name: el.getAttribute("aria-label") || el.className,
         className: el.className,
         radius: style.borderTopLeftRadius,
+        circle,
         inline: style.inlineSize,
         block: style.blockSize,
         svgInline: svg.inlineSize,
@@ -65,6 +73,99 @@ async function audit(page, label, minimum = 1) {
   }
   return buttons;
 }
+
+// Runs in the page. Reveals what a page keeps out of sight until it is used, so a control in a hidden state
+// is measured too: dialogs open, hidden icon buttons show, search fields get text (which shows their clear
+// button), menus and popovers open, and a toast with an action and its close appears.
+async function reveal(page) {
+  await page.evaluate(() => {
+    for (const input of document.querySelectorAll('input[type="search"], .u-search__input')) {
+      if (input.value || input.disabled) continue;
+      input.value = "a";
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    for (const details of document.querySelectorAll("details:not([open])")) details.open = true;
+    for (const el of document.querySelectorAll("[popover]")) {
+      try {
+        el.showPopover();
+      } catch {
+        /* already open, or not showable here */
+      }
+    }
+    for (const el of document.querySelectorAll('[aria-haspopup="menu"], [aria-haspopup="true"]'))
+      try {
+        el.click();
+      } catch {
+        /* a menu that needs more than a click */
+      }
+    if (window.UniformInteractions?.toast) window.UniformInteractions.toast("Saved.", { undo() {} });
+  });
+  await page.waitForTimeout(50);
+}
+
+const root = new URL("..", import.meta.url);
+const exampleNames = [
+  ...new Set(
+    ["catalog/examples", "site/examples"].flatMap((dir) =>
+      readdirSync(new URL(`${dir}/`, root)).map((f) => `${dir}/${f}`),
+    ),
+  ),
+].filter((f) => f.endsWith(".html"));
+const docPages = [
+  "/gallery/index.html",
+  ...readdirSync(new URL("patterns/", root)).map((f) => `/patterns/${f}`),
+  ...readdirSync(new URL("workflows/", root))
+    .filter((f) => f.endsWith(".html"))
+    .map((f) => `/workflows/${f}`),
+];
+
+test.describe("no icon-only control is a circle, anywhere", () => {
+  test.beforeEach(async ({ page }) => {
+    await page.setViewportSize(wide);
+  });
+
+  for (const file of exampleNames) {
+    test(`example ${file}`, async ({ page }) => {
+      const body = readFileSync(new URL(file, root), "utf8").replaceAll(
+        "/design/gallery/img/",
+        "/gallery/img/",
+      );
+      await openMedia(page, body, {
+        head: '<link rel="stylesheet" href="/dist/map.css" /><link rel="stylesheet" href="/dist/app.css" />',
+      });
+      await reveal(page);
+      const { buttons } = await page.evaluate(collect);
+      for (const button of buttons)
+        expect(button.circle, `${file}: ${button.name} (${button.className}) is a circle`).toBe(false);
+    });
+  }
+
+  for (const path of docPages) {
+    test(`page ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await page.waitForLoadState("load");
+      await reveal(page);
+      const { buttons } = await page.evaluate(collect);
+      for (const button of buttons)
+        expect(button.circle, `${path}: ${button.name} (${button.className}) is a circle`).toBe(false);
+    });
+  }
+
+  test("a search field with text shows its clear button as an icon button", async ({ page }) => {
+    await openMedia(page, readFileSync(new URL("site/examples/search.html", root), "utf8"));
+    await reveal(page);
+    const buttons = await audit(page, "search", 1);
+    expect(buttons.some((b) => b.className.includes("u-search__clear"))).toBe(true);
+  });
+
+  test("a toast's action is a text button and its close is an icon button", async ({ page }) => {
+    await openMedia(page, "<p>Page</p>");
+    await page.evaluate(() => UniformInteractions.toast("Saved.", { undo() {} }));
+    await expect(page.locator(".u-toast .u-button")).toHaveCount(1);
+    await expect(page.locator(".u-toast .u-toast__action")).toHaveCount(0);
+    await audit(page, "toast");
+  });
+});
 
 test.describe("icon buttons share one shape", () => {
   test.beforeEach(async ({ page }) => {

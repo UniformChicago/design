@@ -59,7 +59,7 @@
 }
 
 .u-root .u-tour__load:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
 }
 
 .u-tour__label {
@@ -102,7 +102,7 @@
   transform: scaleX(-1);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-tour__load:hover .u-tour__label {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
@@ -116,16 +116,6 @@
 /* Loading: the pill stays, says so and stops taking presses until the tour's frame has loaded. */
 .u-tour[data-u-state="loading"] .u-tour__load {
   pointer-events: none;
-}
-
-.u-tour[data-u-state="loading"] .u-tour__play {
-  animation: u-tour-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-}
-
-@keyframes u-tour-pulse {
-  50% {
-    opacity: 0.4;
-  }
 }
 
 /* Once loaded the frame sits over the poster; the poster stays beneath it as the frame paints. */
