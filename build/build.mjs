@@ -341,6 +341,8 @@ for (const name of [
   "apartment_exterior.jpg",
   "modern_interior.jpg",
   "outdoor_space.jpg",
+  "floor_plan.svg",
+  "sample_tour.html",
 ])
   put(`gallery/img/${name}`, readFileSync(join(ROOT, "gallery/img", name)));
 put("vendor/leaflet.js", readFileSync(join(ROOT, "node_modules/leaflet/dist/leaflet.js")));

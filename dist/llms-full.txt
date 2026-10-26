@@ -40,7 +40,7 @@
 
 ## Globals
 
-- `UniformInteractions`: Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu) on a document or element, and offers toast(), loading(), sheet(), place() and setProgress().
+- `UniformInteractions`: Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener }).
 - `UniformContextMenu`: Mounts context menus and returns a disposer.
 - `UniformStrings`: The string catalog: add or replace the text the kit scripts show, per language.
 - `UniformFormat`: Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.
@@ -75,6 +75,8 @@
 - `uniform:combobox-select`: A combobox suggestion was picked. detail: { value, label }.
 - `uniform:tab-change`: A tab was selected. detail: { index, id } of its panel.
 - `uniform:sheet-close`: A sheet or drawer closed. Fired on the sheet.
+- `uniform:viewer-change`: The photo viewer showed another photo. detail: { index, total }; index counts from 0.
+- `uniform:tour-load`: A tour embed's frame loaded after the person asked for it. detail: { src }.
 
 ---
 
@@ -426,6 +428,118 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
     </article>
   </div>
 </div>
+```
+
+---
+
+## Carousel (carousel)
+
+> Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: site.
+
+### States
+
+- first
+- middle
+- last
+- single photo
+- failed photo
+- right to left
+
+### Requirements
+
+- The plain form is a figure.u-carousel with the images directly inside it, for a listing card.
+- The full form is a section.u-carousel marked data-u-carousel with an aria-label, a focusable u-carousel__track (tabindex=0) of u-carousel__slide figures, previous and next buttons with aria-labels and hidden, and an empty hidden u-carousel__count. Without script the track swipes and scrolls with the arrow keys and the buttons stay hidden.
+- The script shows the buttons and the count ("2 of 5", a polite live region), names each slide figure by its place, mirrors the arrow keys in right-to-left text and adds Home and End. A button at either end is aria-disabled and keeps focus.
+- Add data-u-viewer="<dialog id>" and wrap each img in a link (u-carousel__open) to open the photos full screen.
+
+### Customization
+
+- --u-carousel-ratio
+- Strings: carousel.slide, gallery.error
+
+### Dependencies
+
+- design.css
+- widgets.css (for the viewer)
+- behaviors/core.js
+- behaviors/carousel.js
+- behaviors/gallery.js (for failed photos)
+- behaviors/viewer.js (to open photos full screen)
+- UniformInteractions.mount(document)
+
+### Limitations
+
+- It never advances by itself.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+### Classes
+
+- `u-carousel`
+- `u-carousel__track`
+- `u-carousel__slide`
+- `u-carousel__open`
+- `u-carousel__nav`
+- `u-carousel__nav--prev`
+- `u-carousel__nav--next`
+- `u-carousel__count`
+
+### Markup
+
+```html
+<section
+  class="u-carousel"
+  data-u-carousel
+  data-u-viewer="photo-viewer"
+  aria-label="Photos of the sample house"
+>
+  <div class="u-carousel__track" tabindex="0">
+    <figure class="u-carousel__slide">
+      <a class="u-carousel__open" href="/design/gallery/img/house_exterior.jpg"
+        ><img
+          src="/design/gallery/img/house_exterior.jpg"
+          alt="Front of a modern house at dusk"
+          width="800"
+          height="446"
+      /></a>
+      <figcaption>Exterior</figcaption>
+    </figure>
+    <figure class="u-carousel__slide">
+      <a class="u-carousel__open" href="/design/gallery/img/modern_interior.jpg"
+        ><img
+          src="/design/gallery/img/modern_interior.jpg"
+          alt="Living room with tall windows"
+          width="800"
+          height="446"
+          loading="lazy"
+      /></a>
+      <figcaption>Living room</figcaption>
+    </figure>
+    <figure class="u-carousel__slide">
+      <a class="u-carousel__open" href="/design/gallery/img/outdoor_space.jpg"
+        ><img
+          src="/design/gallery/img/outdoor_space.jpg"
+          alt="Covered patio beside a lawn"
+          width="800"
+          height="446"
+          loading="lazy"
+      /></a>
+      <figcaption>Outdoor space</figcaption>
+    </figure>
+  </div>
+  <button type="button" class="u-carousel__nav u-carousel__nav--prev" aria-label="Previous photo" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M15 18l-6-6 6-6" />
+    </svg>
+  </button>
+  <button type="button" class="u-carousel__nav u-carousel__nav--next" aria-label="Next photo" hidden>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M9 18l6-6-6-6" />
+    </svg>
+  </button>
+  <p class="u-carousel__count" hidden></p>
+</section>
 ```
 
 ---
@@ -1713,6 +1827,313 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   />
   <span id="example-file-status" role="status" class="u-hint">No file selected.</span>
 </div>
+```
+
+---
+
+## Gallery (gallery)
+
+> Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: site.
+
+### States
+
+- hero
+- strip (narrow container)
+- room groups
+- loading
+- failed photo
+- long captions
+- right to left
+
+### Requirements
+
+- Put each photo in a figure inside u-gallery__photos: a link (u-gallery__open) to the full-size file around an img with alt text, width and height, and an optional figcaption. Without script the link opens the file.
+- Give each img width and height (or the box's --u-gallery-ratio) so nothing moves when it loads. Mark the lead photo of a page fetchpriority="high" and leave it eager; give the others loading="lazy". Add srcset and sizes to the thumbnails (sizes="(min-width: 48rem) 66vw, 100vw" for the hero's lead photo); the link points at the large file the viewer shows.
+- Room groups: u-gallery--rooms holds one u-gallery__group per room, a div with role=group and aria-labelledby naming the room, so each room is announced as a group. An optional nav of jump links (u-gallery__rooms) leads to each group.
+- Add data-u-viewer="<dialog id>" to open the photos in a u-viewer dialog on the same page, in order, with each room's name in the count.
+
+### Customization
+
+- --u-gallery-ratio
+- u-gallery--rooms
+- u-gallery__all (a link to every photo)
+- Strings: gallery.error
+
+### Dependencies
+
+- design.css
+- widgets.css (for the viewer)
+- behaviors/core.js (for failed photos; to open photos full screen)
+- behaviors/gallery.js (for failed photos)
+- behaviors/viewer.js (to open photos full screen)
+- UniformInteractions.mount(document)
+
+### Limitations
+
+- The hero layout is drawn for three photos; more take further rows. Use room groups for a full set.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+### Classes
+
+- `u-gallery`
+- `u-gallery__photos`
+- `u-gallery__open`
+- `u-button`
+- `u-button--quiet`
+- `u-gallery__all`
+- `u-gallery--rooms`
+- `u-gallery__rooms`
+- `u-gallery__count`
+- `u-gallery__group`
+- `u-gallery__heading`
+- `u-hint`
+- `u-viewer`
+- `u-viewer__content`
+- `u-viewer__close`
+- `u-viewer__nav`
+- `u-viewer__nav--prev`
+- `u-viewer__nav--next`
+- `u-viewer__caption`
+
+### Markup
+
+```html
+<div class="u-gallery" data-u-viewer="photo-viewer" role="group" aria-label="Photos of the sample house">
+  <div class="u-gallery__photos">
+    <figure>
+      <a class="u-gallery__open" href="/design/gallery/img/house_exterior.jpg"
+        ><img
+          src="/design/gallery/img/house_exterior.jpg"
+          alt="Front of a modern house at dusk"
+          width="800"
+          height="446"
+          fetchpriority="high"
+      /></a>
+      <figcaption>Exterior</figcaption>
+    </figure>
+    <figure>
+      <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
+        ><img
+          src="/design/gallery/img/modern_interior.jpg"
+          alt="Living room with tall windows"
+          width="800"
+          height="446"
+          loading="lazy"
+      /></a>
+      <figcaption>Living room</figcaption>
+    </figure>
+    <figure>
+      <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
+        ><img
+          src="/design/gallery/img/outdoor_space.jpg"
+          alt="Covered patio beside a lawn"
+          width="800"
+          height="446"
+          loading="lazy"
+      /></a>
+      <figcaption>Outdoor space</figcaption>
+    </figure>
+  </div>
+  <a class="u-button u-button--quiet u-gallery__all" href="#gallery-rooms">All 4 photos</a>
+</div>
+<div class="u-gallery u-gallery--rooms" id="gallery-rooms" data-u-viewer="photo-viewer">
+  <nav aria-label="Rooms">
+    <ul class="u-gallery__rooms">
+      <li>
+        <a href="#room-exterior">Exterior <span class="u-gallery__count">2</span></a>
+      </li>
+      <li>
+        <a href="#room-living">Living room <span class="u-gallery__count">1</span></a>
+      </li>
+      <li>
+        <a href="#room-outdoor">Outdoor space <span class="u-gallery__count">1</span></a>
+      </li>
+    </ul>
+  </nav>
+  <div class="u-gallery__group" id="room-exterior" role="group" aria-labelledby="room-exterior-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-exterior-name">Exterior</span> <span class="u-gallery__count">2 photos</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/house_exterior.jpg"
+          ><img
+            src="/design/gallery/img/house_exterior.jpg"
+            alt="Front of a modern house at dusk"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Front</figcaption>
+      </figure>
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/apartment_exterior.jpg"
+          ><img
+            src="/design/gallery/img/apartment_exterior.jpg"
+            alt="Side of the house with balconies"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Side</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="u-gallery__group" id="room-living" role="group" aria-labelledby="room-living-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-living-name">Living room</span> <span class="u-gallery__count">1 photo</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
+          ><img
+            src="/design/gallery/img/modern_interior.jpg"
+            alt="Living room with tall windows"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Toward the garden</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="u-gallery__group" id="room-outdoor" role="group" aria-labelledby="room-outdoor-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-outdoor-name">Outdoor space</span> <span class="u-gallery__count">1 photo</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
+          ><img
+            src="/design/gallery/img/outdoor_space.jpg"
+            alt="Covered patio beside a lawn"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Patio</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+<p class="u-hint">AI-generated sample photos of a fictional property.</p>
+<dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
+  <div class="u-viewer__content">
+    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close photos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <img
+      src="/design/gallery/img/modern_interior.jpg"
+      alt="Living room with tall windows"
+      width="800"
+      height="446"
+    />
+    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+    <div class="u-viewer__caption">Living room · AI-generated sample photo</div>
+  </div>
+</dialog>
+```
+
+---
+
+## Image hotspots (hotspots)
+
+> Mark numbered points on a floor or site plan, each opening a labelled detail, with the list of points as the plan's legend.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: site.
+
+### States
+
+- closed
+- point open
+- near an edge
+- long labels
+- no script (list only)
+- right to left
+
+### Requirements
+
+- A figure.u-hotspots marked data-u-hotspots holds the plan in u-hotspots__media (an img with alt text, width and height) and an ol.u-hotspots__list of u-hotspots__item points, each with a u-hotspots__label and an optional u-hotspots__detail.
+- Each point sets data-u-x and data-u-y: its position in percent of the image's width and height (0 to 100). Positions are physical and do not mirror in right-to-left text, because the image does not.
+- Without script the list beneath the image is the content. The script adds a numbered marker button per point (named "<label>, point <n>") that opens the point's detail beside it; Escape or the close button returns focus to the marker. The list stays as the legend and marks the open point.
+
+### Customization
+
+- Strings: hotspots.marker, hotspots.close
+
+### Dependencies
+
+- design.css
+- behaviors/core.js
+- behaviors/hotspots.js
+- UniformInteractions.mount(document)
+
+### Limitations
+
+- Markers do not avoid each other; points closer than the marker size overlap.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+### Classes
+
+- `u-hotspots`
+- `u-hotspots__media`
+- `u-hotspots__list`
+- `u-hotspots__item`
+- `u-hotspots__label`
+- `u-hotspots__detail`
+- `u-hint`
+
+### Markup
+
+```html
+<figure class="u-hotspots" data-u-hotspots aria-labelledby="plan-caption">
+  <div class="u-hotspots__media">
+    <img
+      src="/design/gallery/img/floor_plan.svg"
+      alt="Floor plan of a one-bedroom unit: living room and entry on the left, kitchen and bedroom on the right"
+      width="800"
+      height="520"
+    />
+  </div>
+  <ol class="u-hotspots__list">
+    <li class="u-hotspots__item" data-u-x="30" data-u-y="33">
+      <span class="u-hotspots__label">Living room</span>
+      <span class="u-hotspots__detail">5.2 × 4.1 m, two windows facing south</span>
+    </li>
+    <li class="u-hotspots__item" data-u-x="70" data-u-y="40">
+      <span class="u-hotspots__label">Kitchen</span>
+      <span class="u-hotspots__detail">Island with seating for three; gas range</span>
+    </li>
+    <li class="u-hotspots__item" data-u-x="22" data-u-y="76">
+      <span class="u-hotspots__label">Bathroom</span>
+      <span class="u-hotspots__detail">Tub and a single vanity</span>
+    </li>
+    <li class="u-hotspots__item" data-u-x="46" data-u-y="78">
+      <span class="u-hotspots__label">Entry</span>
+      <span class="u-hotspots__detail">Coat closet beside the front door</span>
+    </li>
+    <li class="u-hotspots__item" data-u-x="75" data-u-y="74">
+      <span class="u-hotspots__label">Bedroom</span>
+      <span class="u-hotspots__detail">4.0 × 3.6 m with a built-in wardrobe</span>
+    </li>
+  </ol>
+  <figcaption id="plan-caption" class="u-hint">
+    Sample floor plan, not to scale. The numbers on the plan open each point.
+  </figcaption>
+</figure>
 ```
 
 ---
@@ -3639,9 +4060,92 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ---
 
+## Tour embed (tour)
+
+> Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
+
+Component. Maturity: preview. Introduced: 1.0.0. Module: site.
+
+### States
+
+- poster
+- loading
+- loaded
+- slow
+- offline
+- no script (link)
+
+### Requirements
+
+- A figure.u-tour holds a u-tour__frame with your own poster image (u-tour__poster, alt="" when the link names it) and a link, u-tour__load, to the tour's own page, marked data-u-tour="<embed URL>" and data-u-tour-title naming the frame. Without script the link opens the tour's page.
+- With the script a plain click swaps in the iframe in the same box and moves focus into it; only http and https embed URLs load. A figcaption (u-tour__note) says where the tour comes from and keeps a plain link to it.
+- Allow the tour's origin in your Content Security Policy: frame-src https://<tour host>. Nothing else is needed: the poster is your own, and the kit adds no script, style or connection of its own.
+
+### Customization
+
+- --u-tour-ratio
+- Strings: tour.loading, tour.offline, tour.slow, tour.title
+
+### Dependencies
+
+- design.css
+- behaviors/core.js
+- behaviors/tour.js
+- UniformInteractions.mount(document)
+
+### Limitations
+
+- A frame's load errors are not visible to the page, so a tour that fails shows tour.slow after 20 seconds instead of an error.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+
+### Classes
+
+- `u-tour`
+- `u-tour__frame`
+- `u-tour__poster`
+- `u-tour__load`
+- `u-tour__label`
+- `u-tour__play`
+- `u-tour__note`
+
+### Markup
+
+```html
+<figure class="u-tour">
+  <div class="u-tour__frame">
+    <img
+      class="u-tour__poster"
+      src="/design/gallery/img/modern_interior.jpg"
+      alt=""
+      width="800"
+      height="446"
+    />
+    <a
+      class="u-tour__load"
+      href="/design/gallery/img/sample_tour.html"
+      data-u-tour="/design/gallery/img/sample_tour.html"
+      data-u-tour-title="Sample walkthrough of the house"
+    >
+      <span class="u-tour__label"
+        ><span class="u-tour__play" aria-hidden="true"
+          ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M7 4l13 8-13 8z" /></svg></span
+        >Start the walkthrough</span
+      >
+    </a>
+  </div>
+  <figcaption class="u-tour__note">
+    The walkthrough loads only when you start it.
+    <a href="/design/gallery/img/sample_tour.html">Open it on its own page</a>.
+  </figcaption>
+</figure>
+```
+
+---
+
 ## Photo viewer (viewer)
 
-> Full-screen photo viewer in a native modal dialog.
+> Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
@@ -3649,17 +4153,26 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - closed
 - open
+- first
+- last
+- loading
+- failed photo
+- phone sheet
+- dismissing
+- right to left
 
 ### Requirements
 
-- Use a native dialog opened with data-u-dialog-open.
-- Keep a visible close control and a caption for each photo.
-- On phones the viewer is a sheet on CSS scroll snap with a visible grab handle and close control: the browser's own scroll physics drag, reverse and spring it back, and the script only opens, closes and places it. Photos keep the system long-press save and share menu.
+- Use a native dialog.u-viewer with an aria-label, a u-viewer__content holding a close button (u-viewer__close), the photo img, previous and next buttons (u-viewer__nav--prev and --next, with aria-labels, hidden) and a u-viewer__caption.
+- Open it from a gallery or carousel marked data-u-viewer="<dialog id>", whose photos are links to their full-size files, or call UniformInteractions.openViewer(dialog, photos, { index, opener }) with photos as { src, alt, caption, group, width, height }. A plain dialog can still be opened with data-u-dialog-open.
+- Wider screens: previous and next, the arrow keys (mirrored in right-to-left text), Home and End, Escape, and a sideways finger drag that the photo follows (transform only). The count ("3 of 12", or "Kitchen, 3 of 12") is a status line in primary text on the frosted glass. Opened by a tap or click, focus goes to the dialog, so no ring shows on the close control; from the keyboard it goes to the close control. Closing returns focus to the photo that opened it.
+- On phones the viewer is a sheet on CSS scroll snap with a grab handle centered in a bar at its top and the close control at the bar's end; the bar sticks while the photos scroll under it, so neither control ever sits on a photo. The browser's own scroll physics drag, reverse and spring it back, and the script only opens, places and closes it: it opens with the chosen photo just under the bar (under its room's heading when it is the room's first), adding room after the last photo when needed. Each room is a labelled group. Photos keep the system long-press save and share menu.
 
 ### Customization
 
 - Photos
 - Captions
+- Strings: viewer.count, viewer.countGroup, viewer.caption, viewer.error
 
 ### Dependencies
 
@@ -3672,32 +4185,44 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 ### Limitations
 
 - Dismissing past the snap threshold closes the dialog with a short exit animation; real-device feel (momentum, rubber-banding) is verified by hand.
+- No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ### Classes
 
-- `u-button`
 - `u-viewer`
 - `u-viewer__content`
 - `u-viewer__close`
+- `u-viewer__nav`
+- `u-viewer__nav--prev`
+- `u-viewer__nav--next`
 - `u-viewer__caption`
 
 ### Markup
 
 ```html
-<button type="button" class="u-button" data-u-dialog-open="photo-viewer" hidden>Open photos</button>
 <dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
   <div class="u-viewer__content">
-    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close">
+    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close photos">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
+    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
     <img
       src="/design/gallery/img/modern_interior.jpg"
-      alt="Living room with large windows"
-      width="640"
-      height="400"
+      alt="Living room with tall windows"
+      width="800"
+      height="446"
     />
+    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
     <div class="u-viewer__caption">Living room · AI-generated sample photo</div>
   </div>
 </dialog>

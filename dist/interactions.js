@@ -141,20 +141,174 @@
     });
   }
   {
-    register("viewer", "dialog.u-viewer", (dialog, { listen, cleanups }) => {
+    strings({
+      "viewer.count": "{index} of {total}",
+      "viewer.countGroup": "{group}, {index} of {total}",
+      "viewer.caption": "{caption} \u00b7 {count}",
+      "viewer.error": "This photo could not be loaded.",
+    });
+    const viewers = new WeakMap();
+    const PHONE = "(max-width: 43.75em)";
+    const matches = (query) => root.matchMedia(query).matches;
+    register("viewer", "dialog.u-viewer", (dialog, { options, listen, cleanups }) => {
       const panel = dialog.querySelector(".u-viewer__content");
       if (!panel || !root.MutationObserver) return;
+      const t = translate(dialog, options);
+      const doc = dialog.ownerDocument;
+      const make = (tag, className) => {
+        const element = doc.createElement(tag);
+        if (className) element.className = className;
+        return element;
+      };
+      const image = panel.querySelector(":scope > img");
+      const caption = panel.querySelector(".u-viewer__caption");
+      const prev = panel.querySelector(".u-viewer__nav--prev");
+      const next = panel.querySelector(".u-viewer__nav--next");
+      const close = panel.querySelector(".u-viewer__close");
+      const authored = [prev?.hidden, next?.hidden];
+      let photos = [];
+      let index = 0;
+      let opener = null;
+      let stack = null;
+      let count = null;
+      let error = null;
       let armed = false;
       let timer;
+      const added = [];
+      const rtl = () => root.getComputedStyle(dialog).direction === "rtl";
+      const counted = (photo, at) =>
+        t(photo.group ? "viewer.countGroup" : "viewer.count", {
+          group: photo.group,
+          index: at + 1,
+          total: photos.length,
+        });
+      const show = (at, from = 0) => {
+        if (!photos.length || !image) return;
+        index = Math.max(0, Math.min(photos.length - 1, at));
+        const photo = photos[index];
+        panel.dataset.uState = "loading";
+        error.hidden = true;
+        image.removeAttribute("srcset");
+        image.alt = photo.alt || "";
+        image.src = photo.src;
+        if (image.complete && image.naturalWidth) delete panel.dataset.uState;
+        if (caption) caption.textContent = photo.caption || "";
+        count.textContent = photos.length > 1 ? counted(photo, index) : "";
+        for (const [button, end] of [
+          [prev, 0],
+          [next, photos.length - 1],
+        ])
+          if (button) {
+            button.hidden = photos.length < 2;
+            if (index === end && doc.activeElement === button) (button === next ? prev : next)?.focus();
+            button.disabled = index === end;
+          }
+        if (from && !matches("(prefers-reduced-motion: reduce)")) {
+          image.dataset.uState = "dragging";
+          image.style.transform = `translateX(${from * (rtl() ? -24 : 24)}%)`;
+          image.style.opacity = "0";
+          image.getBoundingClientRect();
+          delete image.dataset.uState;
+          image.style.transform = "";
+          image.style.opacity = "";
+        }
+        for (const near of [index - 1, index + 1]) if (photos[near]) new root.Image().src = photos[near].src;
+        dialog.dispatchEvent(
+          new CustomEvent("uniform:viewer-change", {
+            bubbles: true,
+            detail: { index, total: photos.length },
+          }),
+        );
+      };
+      const step = (by) => {
+        if (photos[index + by]) show(index + by, by);
+      };
+      const build = () => {
+        stack?.remove();
+        stack = make("div", "u-viewer__stack");
+        let group = stack;
+        let name = "";
+        photos.forEach((photo, at) => {
+          if ((photo.group || "") !== name) {
+            name = photo.group || "";
+            group = stack;
+            if (name) {
+              group = make("section", "u-viewer__group");
+              const heading = make("h2", "u-viewer__heading");
+              heading.id = `${dialog.id || "u-viewer"}-group-${at}`;
+              heading.textContent = name;
+              group.setAttribute("aria-labelledby", heading.id);
+              group.append(heading);
+              stack.append(group);
+            }
+          }
+          const figure = make("figure");
+          const img = make("img");
+          img.src = photo.src;
+          img.alt = photo.alt || "";
+          img.draggable = false;
+          img.decoding = "async";
+          if (Math.abs(at - index) > 1) img.loading = "lazy";
+          if (photo.width && photo.height) {
+            img.width = photo.width;
+            img.height = photo.height;
+          }
+          const text = make("figcaption");
+          const of = t("viewer.count", { index: at + 1, total: photos.length });
+          text.textContent = photo.caption ? t("viewer.caption", { caption: photo.caption, count: of }) : of;
+          figure.append(img, text);
+          group.append(figure);
+        });
+        panel.append(stack);
+      };
+      const open = (list, at = 0, from = null) => {
+        photos = list.filter((photo) => photo && photo.src);
+        if (!photos.length) return false;
+        opener = from;
+        index = Math.max(0, Math.min(photos.length - 1, at));
+        build();
+        show(index);
+        if (dialog.open) place();
+        else dialog.showModal();
+        return true;
+      };
+      let pointer = false;
+      let focusable = false;
+      listen(doc, "pointerdown", () => (pointer = true));
+      listen(doc, "keydown", () => (pointer = false));
+      const opened = () => {
+        if (!dialog.open) return;
+        if (pointer) {
+          if (!dialog.hasAttribute("tabindex")) {
+            dialog.tabIndex = -1;
+            focusable = true;
+          }
+          dialog.focus({ preventScroll: true, focusVisible: false });
+        }
+        place();
+      };
       const place = () => {
-        if (!dialog.open || !root.matchMedia("(max-width: 43.75em)").matches) return;
-        dialog.scrollTop = panel.offsetTop;
+        if (!dialog.open || !matches(PHONE)) return;
+        let target = stack?.querySelectorAll("figure")[index];
+        if (target?.previousElementSibling?.matches(".u-viewer__heading")) target = target.previousElementSibling;
+        if (target && index) target.dataset.uState = "start";
+        if (stack && target && index) {
+          stack.style.paddingBlockEnd = "";
+          const box = stack.getBoundingClientRect();
+          const bar = box.top - panel.getBoundingClientRect().top;
+          const room = Math.ceil(dialog.clientHeight - bar - (box.bottom - target.getBoundingClientRect().top));
+          if (room > 0) stack.style.paddingBlockEnd = `${room}px`;
+        }
+        const inset = target?.matches(".u-viewer__heading")
+          ? parseFloat(root.getComputedStyle(target).paddingTop)
+          : 0;
+        dialog.scrollTop = panel.offsetTop + (target && index ? target.offsetTop - stack.offsetTop + inset : 0);
         armed = true;
       };
       const settle = () => {
         if (!armed || !dialog.open || dialog.scrollTop > 1) return;
         armed = false;
-        if (root.matchMedia("(prefers-reduced-motion: reduce)").matches) return dialog.close();
+        if (matches("(prefers-reduced-motion: reduce)")) return dialog.close();
         const finish = () => {
           clearTimeout(fallback);
           dialog.removeEventListener("animationend", finish);
@@ -165,7 +319,19 @@
         const fallback = setTimeout(finish, 400);
         dialog.dataset.uState = "dismissing";
       };
-      const observer = new root.MutationObserver(guard("viewer", place));
+      count = panel.querySelector(".u-viewer__count");
+      if (!count) {
+        count = make("div", "u-viewer__count");
+        panel.append(count);
+        added.push(count);
+      }
+      count.setAttribute("role", "status");
+      error = make("div", "u-viewer__error");
+      error.hidden = true;
+      error.textContent = t("viewer.error");
+      panel.append(error);
+      added.push(error);
+      const observer = new root.MutationObserver(guard("viewer", opened));
       observer.observe(dialog, { attributes: true, attributeFilter: ["open"] });
       listen(dialog, "scroll", () => {
         clearTimeout(timer);
@@ -174,12 +340,102 @@
       listen(dialog, "close", () => {
         armed = false;
         clearTimeout(timer);
+        stack?.querySelector('[data-u-state="start"]')?.removeAttribute("data-u-state");
+        if (opener?.isConnected) opener.focus();
+        opener = null;
       });
+      if (image) {
+        image.draggable = false;
+        listen(image, "load", () => delete panel.dataset.uState);
+        listen(image, "error", () => {
+          if (!image.getAttribute("src")) return;
+          panel.dataset.uState = "error";
+          error.hidden = false;
+        });
+      }
+      if (prev) listen(prev, "click", () => step(-1));
+      if (next) listen(next, "click", () => step(1));
+      if (close)
+        listen(close, "click", () => dialog.open && dialog.close(close.dataset.uDialogClose || "cancelled"));
+      listen(dialog, "click", (event) => {
+        if (event.target === dialog || (event.target === panel && !matches(PHONE))) dialog.close("cancelled");
+      });
+      listen(dialog, "keydown", (event) => {
+        if (photos.length < 2 || matches(PHONE) || event.altKey || event.ctrlKey || event.metaKey) return;
+        const forward = rtl() ? "ArrowLeft" : "ArrowRight";
+        const back = rtl() ? "ArrowRight" : "ArrowLeft";
+        const to = { [forward]: index + 1, [back]: index - 1, Home: 0, End: photos.length - 1 }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        if (photos[to] && to !== index) show(to, Math.sign(to - index));
+      });
+      let drag = null;
+      if (image) {
+        listen(image, "pointerdown", (event) => {
+          if (event.pointerType === "mouse" || photos.length < 2 || matches(PHONE)) return;
+          drag = { x: event.clientX, y: event.clientY, id: event.pointerId, dx: 0 };
+          image.setPointerCapture?.(event.pointerId);
+          image.dataset.uState = "dragging";
+        });
+        listen(image, "pointermove", (event) => {
+          if (!drag || event.pointerId !== drag.id) return;
+          drag.dx = event.clientX - drag.x;
+          image.style.transform = `translateX(${drag.dx}px)`;
+        });
+        const release = (event) => {
+          if (!drag || event.pointerId !== drag.id) return;
+          const { dx } = drag;
+          drag = null;
+          delete image.dataset.uState;
+          image.style.transform = "";
+          const by = (dx < 0 ? 1 : -1) * (rtl() ? -1 : 1);
+          if (Math.abs(dx) > Math.min(80, image.clientWidth / 4) && photos[index + by]) step(by);
+        };
+        listen(image, "pointerup", release);
+        listen(image, "pointercancel", release);
+      }
+      viewers.set(dialog, open);
       cleanups.push(() => {
         observer.disconnect();
         clearTimeout(timer);
+        viewers.delete(dialog);
+        stack?.remove();
+        added.forEach((element) => element.remove());
+        count.removeAttribute("role");
+        if (focusable) dialog.removeAttribute("tabindex");
+        delete panel.dataset.uState;
+        if (prev) prev.hidden = authored[0];
+        if (next) next.hidden = authored[1];
+      });
+      dialog.dataset.uReady = "";
+    });
+    const photoOf = (link) => {
+      const img = link.querySelector("img");
+      const group = link.closest(".u-gallery__group");
+      const label = group && link.ownerDocument.getElementById(group.getAttribute("aria-labelledby"));
+      return {
+        src: link.href,
+        alt: img?.alt || "",
+        caption: link.closest("figure")?.querySelector("figcaption")?.textContent.trim() || "",
+        group: (label || group?.querySelector(".u-gallery__heading"))?.textContent.trim() || "",
+        width: Number(img?.getAttribute("width")) || img?.naturalWidth,
+        height: Number(img?.getAttribute("height")) || img?.naturalHeight,
+      };
+    };
+    register("viewer", "[data-u-viewer]", (source, { listen }) => {
+      listen(source, "click", (event) => {
+        const link = event.target.closest?.("a[href]");
+        if (!link?.querySelector("img") || event.defaultPrevented || event.button) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const dialog = source.ownerDocument.getElementById(source.dataset.uViewer);
+        const open = viewers.get(dialog);
+        const links = [...source.querySelectorAll("a[href]")].filter((a) => a.querySelector("img"));
+        if (!open || !open(links.map(photoOf), links.indexOf(link), link)) return;
+        event.preventDefault();
       });
     });
+    api.openViewer = (dialog, photos, { index = 0, opener = null } = {}) =>
+      Boolean(viewers.get(dialog)?.(photos || [], index, opener));
   }
   {
     register("dialog", "[data-u-dialog-open]", (trigger, { scope, listen, cleanups }) => {
@@ -400,6 +656,76 @@
           });
         });
       update();
+    });
+  }
+  {
+    strings({ "carousel.slide": "{index} of {total}" });
+    register("carousel", "[data-u-carousel]", (carousel, { options, listen, cleanups }) => {
+      const track = carousel.querySelector(".u-carousel__track");
+      const slides = track ? [...track.children] : [];
+      if (!slides.length) return;
+      const t = translate(carousel, options);
+      const prev = carousel.querySelector(".u-carousel__nav--prev");
+      const next = carousel.querySelector(".u-carousel__nav--next");
+      const count = carousel.querySelector(".u-carousel__count");
+      const shown = [prev, next, count].filter(Boolean);
+      const total = slides.length;
+      let index = 0;
+      let pending = null;
+      let frame;
+      let settle;
+      const label = (at) => t("carousel.slide", { index: at + 1, total });
+      const update = (at) => {
+        index = at;
+        if (count) count.textContent = label(at);
+        if (prev) prev.setAttribute("aria-disabled", String(at === 0));
+        if (next) next.setAttribute("aria-disabled", String(at === total - 1));
+      };
+      const go = (at) => {
+        if (at < 0 || at >= total) return;
+        const reduce = root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        pending = at;
+        clearTimeout(settle);
+        settle = setTimeout(() => (pending = null), 1000);
+        track.scrollTo({ left: slides[at].offsetLeft, behavior: reduce ? "auto" : "smooth" });
+      };
+      const from = () => pending ?? index;
+      listen(track, "scroll", () => {
+        root.cancelAnimationFrame(frame);
+        frame = root.requestAnimationFrame(
+          guard("carousel", () => {
+            const at = Math.round(Math.abs(track.scrollLeft) / (track.clientWidth || 1));
+            update(Math.max(0, Math.min(total - 1, at)));
+            if (index === pending) pending = null;
+          }),
+        );
+      });
+      slides.forEach((slide, at) => slide.setAttribute("aria-label", label(at)));
+      if (prev) listen(prev, "click", () => go(from() - 1));
+      if (next) listen(next, "click", () => go(from() + 1));
+      listen(track, "keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey || event.target !== track) return;
+        const rtl = root.getComputedStyle(track).direction === "rtl";
+        const to = {
+          [rtl ? "ArrowLeft" : "ArrowRight"]: from() + 1,
+          [rtl ? "ArrowRight" : "ArrowLeft"]: from() - 1,
+          Home: 0,
+          End: total - 1,
+        }[event.key];
+        if (to === undefined) return;
+        event.preventDefault();
+        go(Math.max(0, Math.min(total - 1, to)));
+      });
+      if (count) count.setAttribute("aria-live", "polite");
+      update(0);
+      for (const element of shown) element.hidden = total < 2;
+      cleanups.push(() => {
+        root.cancelAnimationFrame(frame);
+        clearTimeout(settle);
+        for (const element of shown) element.hidden = true;
+        for (const slide of slides) slide.removeAttribute("aria-label");
+      });
+      carousel.dataset.uReady = "";
     });
   }
   {
@@ -695,6 +1021,144 @@
         delete range.dataset.uReady;
       },
     );
+  }
+  {
+    strings({ "gallery.error": "Photo unavailable" });
+    register("gallery", ".u-gallery, [data-u-carousel]", (gallery, { options, cleanups }) => {
+      const t = translate(gallery, options);
+      const notes = [];
+      const fail = (img) => {
+        const box = img.closest("figure");
+        if (!box || !gallery.contains(box) || box.dataset.uState === "error") return;
+        box.dataset.uState = "error";
+        const note = gallery.ownerDocument.createElement("span");
+        note.className = "u-gallery__error";
+        note.textContent = t("gallery.error");
+        box.append(note);
+        notes.push([box, note]);
+      };
+      const onError = guard("gallery", (event) => event.target.localName === "img" && fail(event.target));
+      gallery.addEventListener("error", onError, true);
+      for (const img of gallery.querySelectorAll("img"))
+        if (img.complete && !img.naturalWidth && img.getAttribute("src")) fail(img);
+      cleanups.push(() => {
+        gallery.removeEventListener("error", onError, true);
+        for (const [box, note] of notes) {
+          note.remove();
+          delete box.dataset.uState;
+        }
+      });
+      if (gallery.matches(".u-gallery")) gallery.dataset.uReady = "";
+    });
+  }
+  {
+    strings({
+      "hotspots.marker": "{label}, point {number}",
+      "hotspots.close": "Close",
+    });
+    let cards = 0;
+    register("hotspots", "[data-u-hotspots]", (figure, { options, listen, cleanups }) => {
+      const media = figure.querySelector(".u-hotspots__media");
+      const doc = figure.ownerDocument;
+      const within = (value) => value !== "" && Number(value) >= 0 && Number(value) <= 100;
+      const items = [...figure.querySelectorAll(".u-hotspots__item")].filter(
+        (item) => within(item.dataset.uX ?? "") && within(item.dataset.uY ?? ""),
+      );
+      if (!media || !items.length) return;
+      const t = translate(figure, options);
+      const card = doc.createElement("div");
+      card.className = "u-hotspots__card";
+      card.id = `u-hotspots-card-${++cards}`;
+      card.hidden = true;
+      const close = doc.createElement("button");
+      close.type = "button";
+      close.className = "u-hotspots__close";
+      close.setAttribute("aria-label", t("hotspots.close"));
+      const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", "2");
+      svg.setAttribute("aria-hidden", "true");
+      const path = doc.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", "M18 6L6 18M6 6l12 12");
+      svg.append(path);
+      close.append(svg);
+      let open = null;
+      const place = () => {
+        if (!open) return;
+        const gap = 22;
+        const edge = 8;
+        const x = open.offsetLeft;
+        const y = open.offsetTop;
+        const width = card.offsetWidth;
+        const height = card.offsetHeight;
+        const left = Math.max(edge, Math.min(x - width / 2, media.clientWidth - width - edge));
+        let top = y + gap;
+        if (top + height > media.clientHeight - edge && y - gap - height >= edge) top = y - gap - height;
+        card.style.left = `${left}px`;
+        card.style.top = `${top}px`;
+      };
+      const hide = (focus) => {
+        if (!open) return;
+        const marker = open;
+        open = null;
+        marker.setAttribute("aria-expanded", "false");
+        items[markers.indexOf(marker)].removeAttribute("aria-current");
+        card.hidden = true;
+        if (focus) marker.focus();
+      };
+      const show = (marker, item) => {
+        hide(false);
+        open = marker;
+        const copies = [...item.querySelectorAll(".u-hotspots__label, .u-hotspots__detail")].map((node) => {
+          const copy = node.cloneNode(true);
+          copy.removeAttribute("id");
+          copy.querySelectorAll("[id]").forEach((inner) => inner.removeAttribute("id"));
+          return copy;
+        });
+        card.replaceChildren(...copies, close);
+        marker.after(card);
+        card.hidden = false;
+        marker.setAttribute("aria-expanded", "true");
+        item.setAttribute("aria-current", "true");
+        place();
+      };
+      const markers = items.map((item, at) => {
+        const label = item.querySelector(".u-hotspots__label")?.textContent.trim() || "";
+        const marker = doc.createElement("button");
+        marker.type = "button";
+        marker.className = "u-hotspots__marker";
+        marker.textContent = (at + 1).toLocaleString(t.locale);
+        marker.setAttribute("aria-label", t("hotspots.marker", { label, number: at + 1 }));
+        marker.setAttribute("aria-expanded", "false");
+        marker.setAttribute("aria-controls", card.id);
+        marker.style.left = `${Number(item.dataset.uX)}%`;
+        marker.style.top = `${Number(item.dataset.uY)}%`;
+        media.append(marker);
+        listen(marker, "click", () => (open === marker ? hide(false) : show(marker, item)));
+        return marker;
+      });
+      listen(close, "click", () => hide(true));
+      listen(doc, "keydown", (event) => {
+        if (event.key !== "Escape" || !open) return;
+        event.preventDefault();
+        hide(true);
+      });
+      listen(doc, "click", (event) => {
+        if (open && !event.target.closest?.(".u-hotspots__marker, .u-hotspots__card")) hide(false);
+      });
+      const resized = root.ResizeObserver ? new root.ResizeObserver(guard("hotspots", place)) : null;
+      if (resized) resized.observe(media);
+      else listen(root, "resize", place);
+      cleanups.push(() => {
+        resized?.disconnect();
+        hide(false);
+        markers.forEach((marker) => marker.remove());
+        card.remove();
+      });
+      figure.dataset.uReady = "";
+    });
   }
   {
     strings({ "loading.busy": "Loading\u2026" });
@@ -1374,6 +1838,79 @@
     }
     api.toast = toast;
     register("toast", ".u-toaster", (region) => toaster(region.ownerDocument));
+  }
+  {
+    strings({
+      "tour.loading": "Loading the tour\u2026",
+      "tour.offline": "You are offline. Connect to load the tour, or use the link below later.",
+      "tour.slow": "The tour is taking a while. You can also open it with the link below.",
+      "tour.title": "Tour",
+    });
+    register("tour", ".u-tour", (tour, { options, listen, cleanups }) => {
+      const link = tour.querySelector("a[data-u-tour]");
+      const frame = tour.querySelector(".u-tour__frame");
+      if (!link || !frame) return;
+      let url;
+      try {
+        url = new URL(link.dataset.uTour, link.baseURI);
+      } catch {
+        return;
+      }
+      if (!/^https?:$/.test(url.protocol)) return;
+      const t = translate(tour, options);
+      const doc = tour.ownerDocument;
+      const status = doc.createElement("p");
+      status.className = "u-tour__status";
+      status.setAttribute("role", "status");
+      frame.after(status);
+      let iframe = null;
+      let slow;
+      const say = (state, key) => {
+        if (state) tour.dataset.uState = state;
+        else delete tour.dataset.uState;
+        status.textContent = key ? t(key) : "";
+      };
+      listen(link, "click", (event) => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        if (iframe) return;
+        if (root.navigator.onLine === false) return say("offline", "tour.offline");
+        say("loading", "tour.loading");
+        iframe = doc.createElement("iframe");
+        iframe.title = link.dataset.uTourTitle || t("tour.title");
+        iframe.allow = "fullscreen; xr-spatial-tracking; accelerometer; gyroscope";
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        iframe.addEventListener(
+          "load",
+          guard("tour", () => {
+            clearTimeout(slow);
+            say("", "");
+            link.hidden = true;
+            tour.dispatchEvent(
+              new CustomEvent("uniform:tour-load", { bubbles: true, detail: { src: url.href } }),
+            );
+          }),
+          { once: true },
+        );
+        iframe.src = url.href;
+        frame.append(iframe);
+        iframe.focus();
+        slow = setTimeout(
+          guard("tour", () => tour.dataset.uState === "loading" && say("loading", "tour.slow")),
+          20000,
+        );
+      });
+      listen(root, "online", () => tour.dataset.uState === "offline" && say("", ""));
+      cleanups.push(() => {
+        clearTimeout(slow);
+        iframe?.remove();
+        status.remove();
+        link.hidden = false;
+        delete tour.dataset.uState;
+      });
+      tour.dataset.uReady = "";
+    });
   }
   {
     strings({

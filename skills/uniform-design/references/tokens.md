@@ -10,6 +10,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-card-ratio`
 
+## carousel
+
+`--u-carousel-ratio`
+
 ## center
 
 `--u-center-gutter`, `--u-center-max`
@@ -46,6 +50,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-font-mono`, `--u-font-sans`, `--u-font-size-body`, `--u-font-size-display-1`, `--u-font-size-display-2`, `--u-font-size-display-3`, `--u-font-size-display-4`, `--u-font-size-heading`, `--u-font-size-label`, `--u-font-size-lede`, `--u-font-size-section`, `--u-font-size-small`
 
+## gallery
+
+`--u-gallery-ratio`
+
 ## glass
 
 `--u-glass-blur`, `--u-glass-saturation`, `--u-glass-tint`, `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`, `--u-glass-tint-sheen`, `--u-glass-tint-sheen-fill`
@@ -69,6 +77,10 @@ Every value comes from one of these custom properties. Read their values for eac
 ## line
 
 `--u-line-height-none`, `--u-line-height-normal`, `--u-line-height-relaxed`, `--u-line-height-snug`, `--u-line-height-tight`
+
+## map
+
+`--u-map-bar`
 
 ## motion
 
@@ -129,6 +141,14 @@ Every value comes from one of these custom properties. Read their values for eac
 ## target
 
 `--u-target-coarse`, `--u-target-fine`
+
+## tour
+
+`--u-tour-ratio`
+
+## viewer
+
+`--u-viewer-bar`
 
 ## z
 

@@ -229,10 +229,15 @@ const withNeeds = (root, part, seen = new Set()) => {
 };
 
 // A catalog entry's dependencies with its behavior made exact. The fragment writes "interactions.js",
-// optionally with a condition, and may name a part it uses but does not own ("interactions.js (popover part,
-// for placement)"). That line becomes behaviors/core.js and one behaviors/<part>.js per part the entry owns
-// or names, plus the parts and scripts those require, each with the line's condition. An entry that owns a
-// part but lists no interactions.js gets the files as optional. Returns { dependencies, problems }.
+// optionally with a condition, and may name parts it uses but does not own, one per ";"-separated clause,
+// each with an optional reason after a comma: "interactions.js (popover part, for placement)" or
+// "interactions.js (carousel part; gallery part, for failed photos; viewer part, to open photos full
+// screen)". A clause that names no part is the condition of the parts the entry owns and does not name. That
+// line becomes behaviors/core.js and one behaviors/<part>.js per part the entry owns or names, each with its
+// own clause's reason, then the parts and scripts those require with the condition of the part that needs
+// them. The core carries the reasons of every part it serves, or none when one part is always needed. An entry
+// that owns a part but lists no interactions.js gets the files as optional. A condition left on any file
+// that still names a part ("viewer part") was not resolved, and is a problem. Returns { dependencies, problems }.
 export function behaviorDependencies(root, item) {
   const problems = [];
   const where = `${item.id}`;
@@ -242,27 +247,56 @@ export function behaviorDependencies(root, item) {
   if (lines.filter((line) => /^interactions\.js\b/.test(line)).length > 1)
     problems.push(`${where}: lists interactions.js more than once`);
   if (at < 0 && !owned.length) return { dependencies: lines, problems };
-  let condition = at < 0 ? "optional" : (/^interactions\.js \((.+)\)$/.exec(lines[at])?.[1] ?? null);
-  const named = /^([a-z][a-z0-9-]*) part(?:, (.+))?$/.exec(condition || "");
-  if (named) condition = named[2] ?? null;
+  const text = at < 0 ? "optional" : (/^interactions\.js \((.+)\)$/.exec(lines[at])?.[1] ?? null);
+  const named = new Map();
+  let general = null;
+  for (const clause of text ? text.split(/ *; */) : []) {
+    const part = /^([a-z][a-z0-9-]*) part(?:, (.+))?$/.exec(clause);
+    if (part) {
+      if (named.has(part[1])) problems.push(`${where}: interactions.js names ${part[1]} part twice`);
+      named.set(part[1], part[2] ?? null);
+    } else if (general !== null) problems.push(`${where}: interactions.js has two conditions without a part`);
+    else general = clause;
+  }
   const all = behaviorParts(root);
-  const wanted = [...owned, ...(named ? [named[1]] : [])];
+  const wanted = [...owned.filter((part) => !named.has(part)), ...named.keys()];
   for (const part of wanted)
     if (!all.includes(part)) problems.push(`${where}: interactions.js names ${part}, which is not a part`);
   if (!wanted.length) problems.push(`${where}: lists interactions.js but owns no behavior and names no part`);
   if (problems.length) return { dependencies: lines, problems };
-  const seen = new Set();
-  const parts = wanted.flatMap((part) => withNeeds(root, part, seen));
-  const scripts = parts.flatMap((part) => partRequirements(root, part).filter((need) => need.file));
-  const tail = condition ? ` (${condition})` : "";
-  const files = ["behaviors/core.js", ...parts.map((part) => `behaviors/${part}.js`)].map((f) => f + tail);
+  // Each part with its condition (null: always), its requirements after it with the same condition; a part
+  // reached twice keeps the first place and is always needed if either way says so.
+  const conditions = new Map();
+  const add = (part, condition) => {
+    for (const need of withNeeds(root, part)) {
+      if (!conditions.has(need)) conditions.set(need, condition);
+      else if (conditions.get(need) !== condition && conditions.get(need) !== null)
+        conditions.set(need, condition === null ? null : `${conditions.get(need)}; ${condition}`);
+    }
+  };
+  for (const part of wanted) add(part, named.has(part) ? (named.get(part) ?? general) : general);
+  const reasons = [...new Set(conditions.values())];
+  const core = reasons.includes(null) ? null : reasons.join("; ");
+  const tail = (condition) => (condition ? ` (${condition})` : "");
+  const files = [
+    `behaviors/core.js${tail(core)}`,
+    ...[...conditions].map(([part, condition]) => `behaviors/${part}.js${tail(condition)}`),
+  ];
+  const scripts = [...conditions.keys()].flatMap((part) =>
+    partRequirements(root, part).filter((need) => need.file),
+  );
   const rest = at < 0 ? lines : lines.filter((_, i) => i !== at);
   const listed = (file) => rest.some((line) => line.split(" ")[0] === file);
   const extra = scripts
     .filter((need, i) => !listed(need.file) && scripts.findIndex((n) => n.file === need.file) === i)
-    .map((need) => need.file + (need.condition ? ` (${need.condition})` : ""));
+    .map((need) => need.file + tail(need.condition));
   const insert = at < 0 ? rest.length : at;
-  return { dependencies: [...rest.slice(0, insert), ...files, ...extra, ...rest.slice(insert)], problems };
+  const dependencies = [...rest.slice(0, insert), ...files, ...extra, ...rest.slice(insert)];
+  for (const line of dependencies) {
+    const left = /^\S+\.js \((.+)\)$/.exec(line)?.[1].match(/\b[a-z][a-z0-9-]* part\b/);
+    if (left) problems.push(`${where}: "${line}" names ${left[0]}, which was not resolved to a file`);
+  }
+  return { dependencies, problems };
 }
 
 // Problems with catalog ownership of behavior parts: every interactions/parts/*.js file is listed by

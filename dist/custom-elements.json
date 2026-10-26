@@ -192,7 +192,7 @@
         {
           "kind": "variable",
           "name": "UniformInteractions",
-          "description": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu) on a document or element, and offers toast(), loading(), sheet(), place() and setProgress()."
+          "description": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener })."
         }
       ],
       "exports": [

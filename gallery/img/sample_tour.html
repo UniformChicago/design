@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sample walkthrough</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #222222;
+        color: #ffffff;
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        display: flex;
+        height: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+      figure {
+        position: relative;
+        flex: 0 0 100%;
+        margin: 0;
+        scroll-snap-align: center;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      figcaption {
+        position: absolute;
+        inset: auto auto 12px 12px;
+        max-width: calc(100% - 24px);
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: #222222;
+      }
+    </style>
+  </head>
+  <body>
+    <main aria-label="Sample walkthrough. Scroll sideways to move through the rooms.">
+      <figure>
+        <img src="house_exterior.jpg" alt="Front of a modern house" width="800" height="446" />
+        <figcaption>Sample walkthrough · Exterior · AI-generated photo</figcaption>
+      </figure>
+      <figure>
+        <img src="modern_interior.jpg" alt="Living room with tall windows" width="800" height="446" />
+        <figcaption>Living room · AI-generated photo</figcaption>
+      </figure>
+      <figure>
+        <img src="outdoor_space.jpg" alt="Covered patio by a lawn" width="800" height="446" />
+        <figcaption>Outdoor space · AI-generated photo</figcaption>
+      </figure>
+    </main>
+  </body>
+</html>

@@ -31,8 +31,10 @@ test.describe("phone overlays", () => {
     const images = modal.locator(".u-viewer__stack img");
     await expect(images).toHaveCount(3);
     await expect(live.locator("#gallery-image")).toBeHidden();
-    // The first photo sits right under the grab handle at the top of the sheet.
-    expect((await images.first().boundingBox()).y).toBeLessThan(32);
+    // The first photo sits under the bar that holds the grab handle (centered in it) and the close control.
+    const photoTop = (await images.first().boundingBox()).y;
+    expect(photoTop).toBeGreaterThanOrEqual(44);
+    expect(photoTop).toBeLessThan(72);
     await expect(images.first()).toHaveCSS("user-select", "none");
     await expect(images.first()).toHaveAttribute("draggable", "false");
     await images.last().scrollIntoViewIfNeeded();
