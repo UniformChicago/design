@@ -497,6 +497,10 @@
 [data-u-state="loading"] [data-u-map-notice] .u-map-state__track {
   inset: 0 0 auto;
 }
+u-map-list {
+  display: block;
+}
+
 .u-map__toolbar {
   margin-block: 0 var(--u-space-4);
 }

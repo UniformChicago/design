@@ -175,8 +175,8 @@
     "catalog.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js",
-      "integrity": "sha384-Guaud7XjNMi5/QwumPYmnB722SgJ77KHlYHHAoRIyU+bXvaUswmBfWFBd6mqBs8y",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-Guaud7XjNMi5/QwumPYmnB722SgJ77KHlYHHAoRIyU+bXvaUswmBfWFBd6mqBs8y\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-sdA66tvkfCR+5XklDeAs6iIJVpZz84/n35+Y1LSdvwb7sD7R8XF+Kuvg2l/tGpiK",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-sdA66tvkfCR+5XklDeAs6iIJVpZz84/n35+Y1LSdvwb7sD7R8XF+Kuvg2l/tGpiK\" crossorigin=\"anonymous\"></script>"
     },
     "charts.js": {
       "type": "script",
@@ -247,20 +247,20 @@
     "map-list.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map-list.js",
-      "integrity": "sha384-3Gdk/dcfzyiWCB0biTS4emUO8j60bHZTgRBZOLocLObMINnbiCy1rp0Uk0MTSzzn",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map-list.js\" integrity=\"sha384-3Gdk/dcfzyiWCB0biTS4emUO8j60bHZTgRBZOLocLObMINnbiCy1rp0Uk0MTSzzn\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-YIGS1MsoNBx6zmRNH7fyvK+aNSjqwqP2iaeWEeuENG77czTiFVT0yIzqKO6PsKnW",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map-list.js\" integrity=\"sha384-YIGS1MsoNBx6zmRNH7fyvK+aNSjqwqP2iaeWEeuENG77czTiFVT0yIzqKO6PsKnW\" crossorigin=\"anonymous\"></script>"
     },
     "map.css": {
       "type": "stylesheet",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map.css",
-      "integrity": "sha384-7L6ht9HpFSuBTVgbjIXl9TDE2vn4RhPzR5wog+x1Xz4sin2FhqboGYOZNTCEFKuA",
-      "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map.css\" integrity=\"sha384-7L6ht9HpFSuBTVgbjIXl9TDE2vn4RhPzR5wog+x1Xz4sin2FhqboGYOZNTCEFKuA\" crossorigin=\"anonymous\" />"
+      "integrity": "sha384-JhCxk4ouW75CbdFzadrtfppV3mPSuRK+SiZOUvDIDQH8mH4iDh5r4cDbhmhBsNmm",
+      "html": "<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map.css\" integrity=\"sha384-JhCxk4ouW75CbdFzadrtfppV3mPSuRK+SiZOUvDIDQH8mH4iDh5r4cDbhmhBsNmm\" crossorigin=\"anonymous\" />"
     },
     "map.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map.js",
-      "integrity": "sha384-rFYyGXu0aPocKzKHiu2/ZVU27Wux2BjyqyPBAYSAdPADB8//E6B5QlHrGe+49X8F",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map.js\" integrity=\"sha384-rFYyGXu0aPocKzKHiu2/ZVU27Wux2BjyqyPBAYSAdPADB8//E6B5QlHrGe+49X8F\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-Jo08gwYSh+4g6Dz4BTZZB7FnRE1sCEiXCxMevVbosNoAQehENXrftPmO9xy4sqih",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/map.js\" integrity=\"sha384-Jo08gwYSh+4g6Dz4BTZZB7FnRE1sCEiXCxMevVbosNoAQehENXrftPmO9xy4sqih\" crossorigin=\"anonymous\"></script>"
     },
     "maplibre-gl.css": {
       "type": "stylesheet",
@@ -271,8 +271,8 @@
     "maplibre.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/maplibre.js",
-      "integrity": "sha384-wjRa/P5LelP0pw+/Mg7yH9gjNdFYf+IiyeEAD+pSVAjtvee+UPu4eBmbFvNo+JYK",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/maplibre.js\" integrity=\"sha384-wjRa/P5LelP0pw+/Mg7yH9gjNdFYf+IiyeEAD+pSVAjtvee+UPu4eBmbFvNo+JYK\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-6IEI5Zvx6KV9P9mD56EuszrRCS0g+gENIIJqDk3nDuFtpZ9h79k+5I3Z1fg9NkLe",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/maplibre.js\" integrity=\"sha384-6IEI5Zvx6KV9P9mD56EuszrRCS0g+gENIIJqDk3nDuFtpZ9h79k+5I3Z1fg9NkLe\" crossorigin=\"anonymous\"></script>"
     },
     "matrix.js": {
       "type": "script",

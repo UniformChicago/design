@@ -230,7 +230,7 @@
     root,
     {
       maplibre: M,
-      records,
+      records: given,
       provider = openFreeMap,
       clustering = true,
       strings,
@@ -241,7 +241,8 @@
     },
   ) {
     if (mounts.has(root)) return mounts.get(root);
-    if (!M?.Map || !Array.isArray(records)) throw new TypeError("Supply MapLibre and records");
+    if (!M?.Map || !Array.isArray(given)) throw new TypeError("Supply MapLibre and records");
+    let records = given;
     const t = translate(root, { strings, locale });
     // A record with a numeric price shows a compact marker that never overstates ($999,999 reads $999K)
     // and keeps the full value in its accessible label; otherwise its label is used as given.
@@ -253,21 +254,25 @@
     };
     if (!provider.style && (!provider.lightStyle || !provider.darkStyle))
       throw new TypeError("Provider needs style or both lightStyle and darkStyle");
-    const ids = new Set();
-    for (const record of records) {
-      if (typeof record.id !== "string" || !record.id || ids.has(record.id))
-        throw new TypeError("Record ids must be unique nonempty strings");
-      ids.add(record.id);
-      if (
-        record.location &&
-        (!Array.isArray(record.location) ||
-          record.location.length !== 2 ||
-          !record.location.every(Number.isFinite) ||
-          Math.abs(record.location[0]) > 90 ||
-          Math.abs(record.location[1]) > 180)
-      )
-        throw new TypeError("Locations must be [latitude, longitude] or null");
-    }
+    // Throws before anything is drawn when a record id is missing or repeated or a location is not a pair.
+    const check = (list) => {
+      const ids = new Set();
+      for (const record of list) {
+        if (typeof record.id !== "string" || !record.id || ids.has(record.id))
+          throw new TypeError("Record ids must be unique nonempty strings");
+        ids.add(record.id);
+        if (
+          record.location &&
+          (!Array.isArray(record.location) ||
+            record.location.length !== 2 ||
+            !record.location.every(Number.isFinite) ||
+            Math.abs(record.location[0]) > 90 ||
+            Math.abs(record.location[1]) > 180)
+        )
+          throw new TypeError("Locations must be [latitude, longitude] or null");
+      }
+    };
+    check(records);
     let map,
       timer,
       listeners,
@@ -592,6 +597,20 @@
       preview(id) {
         for (const { button, members } of markers.values())
           button.dataset.uPreview = String(members.some((record) => record.id === id));
+      },
+      // The cards changed: draw the new records. The camera stays where the person left it.
+      setRecords(next) {
+        check(next);
+        closeMembers();
+        records = next;
+        visible = new Set(next.map((record) => record.id));
+        if (!visible.has(selected)) selected = null;
+        for (const entry of markers.values()) {
+          entry.markerListeners.abort();
+          entry.marker.remove();
+        }
+        markers.clear();
+        if (map) syncMarkers();
       },
       filter(visibleIds) {
         closeMembers();

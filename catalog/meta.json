@@ -31,6 +31,7 @@
       "uniform:map-preview": "A listing was previewed by hover or focus in the map list. detail: { id }.",
       "uniform:map-filter": "The visible listings changed. detail: { ids }.",
       "uniform:map-retry": "The user asked to reload the map after a failure.",
+      "uniform:map-state": "The map renderer changed state. detail: { state } is loading, ready, error or list-only.",
       "uniform:submit": "A form marked data-u-validate was submitted and is valid. detail: { key, wait(promise) }; wait() keeps the submit button busy until the promise settles and stops the browser's own submission.",
       "uniform:submit-error": "The promise passed to detail.wait() of uniform:submit rejected. detail: { error }. The form's status element shows the validation.failed string.",
       "uniform:combobox-search": "A combobox needs suggestions. detail: { query, signal, respond(promise or list) }; call respond() during the event, with strings or { value, label, detail }.",
@@ -245,6 +246,15 @@
       },
       "data-u-card-size": {
         "description": "Result card size in the gallery view."
+      },
+      "data-u-renderer": {
+        "description": "On a u-map-list element: the map renderer it loads when it nears the viewport, maplibre (the default) or leaflet."
+      },
+      "data-u-base": {
+        "description": "On a u-map-list element: the folder the lazy map files load from (default: the folder map-list.js was served from)."
+      },
+      "data-u-margin": {
+        "description": "On a u-map-list element: how far outside the viewport it starts loading the map, as a CSS margin (default 200px)."
       },
       "data-u-map-list": {
         "description": "Marks a map list and picks how results preview."

@@ -56,6 +56,7 @@
     "mapList.announceReady": "Map ready.",
     "mapList.announceLoading": "Map loading. Results remain available.",
     "mapList.announceError": "Map unavailable. Results remain available.",
+    "mapList.selectRecord": "Select {title}",
   };
   globalThis.UniformStrings?.define(EN);
   // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
@@ -89,6 +90,10 @@
     review: "review",
     lat: "lat",
     lng: "lng",
+    price: "price",
+    currency: "currency",
+    status: "status",
+    statusLabel: "status-label",
   });
   function fieldConfig(fields = {}) {
     const config = { ...FIELDS };
@@ -111,8 +116,8 @@
     const listen = (target, name, handler) =>
       target?.addEventListener(name, guard("map-list", handler), { signal: abort.signal });
     const filter = root.querySelector("[data-u-map-filter]");
-    const cards = [...root.querySelectorAll("[data-u-record]")];
-    const pins = [...root.querySelectorAll("[data-u-pin]")];
+    let cards = [...root.querySelectorAll("[data-u-record]")];
+    let pins = [...root.querySelectorAll("[data-u-pin]")];
     const saved = new Set();
     const saveButton = root.querySelector("[data-u-selection-save]");
     let selected = null;
@@ -258,11 +263,11 @@
       if (card) {
         const photo = root.querySelector("[data-u-selection-photo]");
         if (photo) {
+          // The record's own photo; a record without one shows no photo rather than the previous record's.
+          const own = card.querySelector("img");
           if (photo.tagName === "IMG") {
-            photo.src = photo.src.replace(
-              /[^/]+\.jpg$/,
-              field(card, "kind") === "Apartment" ? "apartment_exterior.jpg" : "house_exterior.jpg",
-            );
+            if (own) photo.src = own.src;
+            (photo.closest("figure") || photo).hidden = !own;
           } else {
             photo.setAttribute(
               "href",
@@ -386,16 +391,6 @@
       update();
       filter.focus();
     });
-    root.querySelectorAll("[data-u-select], [data-u-pin]").forEach((control) =>
-      listen(control, "click", (event) => {
-        event.preventDefault();
-        trigger = control;
-        const id = control.dataset.uSelect || control.dataset.uPin;
-        select(id);
-        revealResult(cards.find((card) => card.dataset.uRecord === id));
-        revealDetails(event.detail === 0);
-      }),
-    );
     root.querySelectorAll("[data-u-map-view]").forEach((button) =>
       listen(button, "click", () => {
         root.querySelector(".u-map__layout").dataset.uView = button.dataset.uMapView;
@@ -439,6 +434,7 @@
       );
       if (stateControl) stateControl.value = state;
       syncLocationView();
+      root.dispatchEvent(new CustomEvent("uniform:map-state", { detail: { state }, bubbles: true }));
     }
     listen(stateControl, "change", () => setMapState(stateControl.value));
     listen(root.querySelector("[data-u-map-retry]"), "click", () => {
@@ -537,24 +533,51 @@
         item.dataset.uPreview = String((item.dataset.uRecord || item.dataset.uPin) === id);
       });
     }
+    // Cards and pins come and go with live data: their listeners live apart from the root's, so a new set
+    // is wired without disturbing the rest.
+    let cardAbort;
+    const cardListen = (target, name, handler) =>
+      target?.addEventListener(name, guard("map-list", handler), { signal: cardAbort.signal });
+    function bindCards() {
+      cardAbort?.abort();
+      cardAbort = new AbortController();
+      cards = [...root.querySelectorAll("[data-u-record]")];
+      pins = [...root.querySelectorAll("[data-u-pin]")];
+      root.querySelectorAll("[data-u-select], [data-u-pin]").forEach((control) =>
+        cardListen(control, "click", (event) => {
+          event.preventDefault();
+          trigger = control;
+          const id = control.dataset.uSelect || control.dataset.uPin;
+          select(id);
+          revealResult(cards.find((card) => card.dataset.uRecord === id));
+          revealDetails(event.detail === 0);
+        }),
+      );
+      [...cards, ...pins].forEach((item) => {
+        const id = item.dataset.uRecord || item.dataset.uPin;
+        cardListen(item, "pointerenter", (event) => {
+          if (event.pointerType !== "touch") preview(id);
+        });
+        cardListen(item, "pointerleave", () => preview(null));
+        // A tap focuses what it touches; only keyboard and pointer focus previews the counterpart.
+        cardListen(item, "focusin", () => preview(pointerType === "touch" ? null : id));
+        cardListen(item, "focusout", () => preview(null));
+      });
+    }
     listen(root, "pointerdown", (event) => {
       pointerType = event.pointerType;
     });
     listen(root, "keydown", () => {
       pointerType = "";
     });
-    [...cards, ...pins].forEach((item) => {
-      const id = item.dataset.uRecord || item.dataset.uPin;
-      listen(item, "pointerenter", (event) => {
-        if (event.pointerType !== "touch") preview(id);
-      });
-      listen(item, "pointerleave", () => preview(null));
-      // A tap focuses what it touches; only keyboard and pointer focus previews the counterpart.
-      listen(item, "focusin", () => preview(pointerType === "touch" ? null : id));
-      listen(item, "focusout", () => preview(null));
-    });
+    bindCards();
     const api = {
       preview,
+      // Live data replaced the cards: wire the new ones, drop a selection that went, and tell the map.
+      setCards() {
+        bindCards();
+        update();
+      },
       revealDetails,
       select(id, origin) {
         if (origin) trigger = origin;
@@ -568,6 +591,7 @@
       refresh: update,
       destroy() {
         abort.abort();
+        cardAbort?.abort();
         selected = null;
         trapSheet();
         clearTimeout(settle);
@@ -593,8 +617,30 @@
     openShared();
     return api;
   }
+  // The records a renderer draws, read from the cards in the page: id, title, label, location and, when the
+  // card carries them, a numeric price, its currency and a status (all through the field configuration).
+  function readRecords(root, options = {}) {
+    const fields = fieldConfig(options.fields);
+    return [...root.querySelectorAll("[data-u-record]")].map((card) => {
+      const get = (key) => card.getAttribute(`data-${fields[key]}`);
+      const number = (key) =>
+        (get(key) ?? "").trim() !== "" && Number.isFinite(Number(get(key))) ? Number(get(key)) : null;
+      const [lat, lng] = [number("lat"), number("lng")];
+      return {
+        id: card.dataset.uRecord,
+        title: card.querySelector("h2")?.textContent ?? "",
+        label: card.querySelector("strong")?.textContent ?? "",
+        price: number("price") ?? undefined,
+        currency: get("currency") || undefined,
+        status: get("status") || undefined,
+        statusLabel: get("statusLabel") || undefined,
+        location:
+          lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? [lat, lng] : null,
+      };
+    });
+  }
   const connections = new WeakMap();
-  function connect(root, options) {
+  function connect(root, options = {}) {
     if (connections.has(root)) return connections.get(root);
     const controller = mount(root, options);
     const abort = new AbortController();
@@ -608,6 +654,7 @@
         root.querySelector(".u-map__canvas"),
         {
           ...options,
+          records: options.records ?? readRecords(root, options),
           onState: guard("map-list", (state, error) => {
             if (error) failed(error);
             controller.setState(state);
@@ -637,6 +684,10 @@
     if (initial) renderer.select(initial.dataset.uSelect);
     const connection = {
       reload: renderer.reload,
+      // The cards changed: hand the renderer the records they now describe.
+      setRecords(records = readRecords(root, options)) {
+        renderer.setRecords?.(records);
+      },
       destroy() {
         abort.abort();
         renderer.destroy();
@@ -647,5 +698,336 @@
     connections.set(root, connection);
     return connection;
   }
-  globalThis.UniformMapList = { mount, connect, fields: FIELDS };
+
+  // ---- <u-map-list>: the list and map wiring as a custom element over the static markup ------------------
+  // The element is light DOM: the cards, filters and details are the page's own markup and work without
+  // script. It wires them when connected and loads the map renderer only once it is near the viewport.
+  // Paths into a record: "price.amount", or a function of the record.
+  const pick = (item, spec) =>
+    typeof spec === "function"
+      ? spec(item)
+      : String(spec)
+          .split(".")
+          .reduce((value, key) => value?.[key], item);
+  // The record fields setData reads, each mapped by a path or a function (see the element's options.fields).
+  const DATA_FIELDS = Object.freeze({
+    id: "id",
+    title: "title",
+    kind: "kind",
+    layout: "layout",
+    label: "label",
+    price: "price",
+    currency: "currency",
+    place: "place",
+    area: "area",
+    description: "description",
+    review: "review",
+    lat: "lat",
+    lng: "lng",
+    status: "status",
+    statusLabel: "statusLabel",
+    image: "image",
+  });
+  function dataFieldConfig(fields = {}) {
+    const config = { ...DATA_FIELDS };
+    for (const [key, spec] of Object.entries(fields)) {
+      if (!(key in DATA_FIELDS)) throw new TypeError(`Unknown map-list data field: ${key}`);
+      if (typeof spec !== "function" && !/^[\w$]+(\.[\w$]+)*$/.test(String(spec)))
+        throw new TypeError(`Field ${key} must be a path such as "price.amount" or a function`);
+      config[key] = spec;
+    }
+    return config;
+  }
+  // Items of any shape become uniform records. Everything is checked before anything in the page changes.
+  function normalizeItems(items, fields) {
+    if (!Array.isArray(items)) throw new TypeError("setData needs an array of items");
+    const ids = new Set();
+    return items.map((item) => {
+      const text = (key) => {
+        const value = pick(item, fields[key]);
+        return value === undefined || value === null ? "" : String(value);
+      };
+      const id = text("id");
+      if (!id || ids.has(id)) throw new TypeError("Item ids must be unique nonempty values");
+      ids.add(id);
+      const number = (key) => {
+        const value = pick(item, fields[key]);
+        return value === undefined || value === null || String(value).trim() === ""
+          ? null
+          : Number.isFinite(Number(value))
+            ? Number(value)
+            : null;
+      };
+      const [lat, lng] = [number("lat"), number("lng")];
+      return {
+        id,
+        title: text("title"),
+        kind: text("kind"),
+        layout: text("layout"),
+        label: text("label"),
+        price: number("price"),
+        currency: text("currency"),
+        place: text("place"),
+        area: text("area"),
+        description: text("description"),
+        review: text("review"),
+        status: text("status"),
+        statusLabel: text("statusLabel"),
+        image: text("image"),
+        lat: lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? lat : null,
+        lng: lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? lng : null,
+      };
+    });
+  }
+  // A result card from one record, built as DOM nodes, in the markup the static pattern uses.
+  function buildCard(item, attributes, t) {
+    const make = (name, className, text) => {
+      const node = document.createElement(name);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    };
+    const card = make("article", "u-map-card");
+    card.dataset.uRecord = item.id;
+    const written = {
+      kind: item.kind,
+      area: item.area,
+      description: item.description,
+      review: item.review,
+      lat: item.lat,
+      lng: item.lng,
+      price: item.price,
+      currency: item.currency,
+      status: item.status,
+      statusLabel: item.statusLabel,
+    };
+    for (const [key, value] of Object.entries(written))
+      if (value !== null && value !== "") card.setAttribute(`data-${attributes[key]}`, String(value));
+    if (item.image) {
+      const figure = make("figure", "u-carousel");
+      const image = make("img");
+      image.src = item.image;
+      image.alt = "";
+      image.loading = "lazy";
+      figure.append(image);
+      card.append(figure);
+    }
+    let shown = item.label;
+    if (!shown && item.price !== null) {
+      try {
+        shown = new Intl.NumberFormat(t.locale, {
+          style: "currency",
+          currency: item.currency || "USD",
+          maximumFractionDigits: 0,
+        }).format(item.price);
+      } catch {
+        shown = String(item.price);
+      }
+    }
+    const button = make("button", "u-map-card__select");
+    button.type = "button";
+    button.dataset.uSelect = item.id;
+    button.setAttribute("aria-pressed", "false");
+    button.append(make("span", "u-sr", t("mapList.selectRecord", { title: item.title })));
+    card.append(
+      make("span", "u-eyebrow", item.kind),
+      make("h2", "u-section-heading", item.title),
+      make("p", "", item.layout),
+      make("strong", "", shown),
+      make("p", "u-hint", item.place),
+      button,
+    );
+    return card;
+  }
+
+  // The directory the kit's files sit in, taken from this script's own address; lazy files load from it.
+  const SELF = globalThis.document?.currentScript?.src;
+  const imported = new Map();
+  // A script or module the page has not loaded yet. import() runs a classic script in its own scope, which
+  // these files allow (they write only their Uniform* global), and needs no script element, so a strict CSP
+  // and Trusted Types see nothing beyond a same-origin URL.
+  function importOnce(url) {
+    if (!imported.has(url))
+      imported.set(
+        url,
+        import(url).catch((error) => {
+          imported.delete(url);
+          throw error;
+        }),
+      );
+    return imported.get(url);
+  }
+  const RENDERERS = {
+    maplibre: async (base) => {
+      const [library] = await Promise.all([
+        globalThis.UniformMapLibre ? null : importOnce(new URL("vendor/maplibre/maplibre-gl.mjs", base).href),
+        globalThis.UniformMapLibre ? null : importOnce(new URL("maplibre.js", base).href),
+      ]);
+      if (library) library.setWorkerUrl?.(new URL("vendor/maplibre/maplibre-gl-worker.mjs", base).href);
+      return { adapter: globalThis.UniformMapLibre, libraries: library ? { maplibre: library } : {} };
+    },
+    leaflet: async (base) => {
+      await Promise.all([
+        globalThis.L ? null : importOnce(new URL("vendor/leaflet.js", base).href),
+        globalThis.UniformMap ? null : importOnce(new URL("map.js", base).href),
+      ]);
+      return { adapter: globalThis.UniformMap, libraries: { leaflet: globalThis.L } };
+    },
+  };
+  if (globalThis.customElements && globalThis.HTMLElement && !customElements.get("u-map-list")) {
+    customElements.define(
+      "u-map-list",
+      class MapListElement extends HTMLElement {
+        #generation = 0;
+        #root = null;
+        #controller = null;
+        #connection = null;
+        #observer = null;
+        #loading = null;
+        #pending = null;
+        #stop = null;
+        #options = {};
+        // Options for the next load: fields (setData paths or functions), attributeFields (the data
+        // attributes of the page's own cards), renderer, provider, clustering, strings, locale.
+        get options() {
+          return this.#options;
+        }
+        set options(value) {
+          this.#options = { ...value };
+        }
+        get connection() {
+          return this.#connection;
+        }
+        connectedCallback() {
+          const generation = ++this.#generation;
+          const start = () => {
+            if (this.isConnected && generation === this.#generation) guard("map-list", () => this.#start())();
+          };
+          // Children are parsed after the start tag: wait for them when the script ran before the body.
+          if (document.readyState === "loading")
+            document.addEventListener("DOMContentLoaded", start, { once: true });
+          else start();
+        }
+        disconnectedCallback() {
+          this.#generation++;
+          this.#stop?.();
+          this.#stop = null;
+          this.#observer?.disconnect();
+          this.#observer = null;
+          this.#loading = null;
+          // Clear the connection before the controller: destroying the map stops its events first.
+          const [connection, controller] = [this.#connection, this.#controller];
+          this.#connection = this.#controller = this.#root = null;
+          connection?.destroy();
+          controller?.destroy();
+        }
+        #start() {
+          if (this.#controller) return;
+          const root = this.querySelector("[data-u-map-list]") || this;
+          this.#root = root;
+          const abort = new AbortController();
+          this.#stop = () => abort.abort();
+          this.#controller = mount(root, {
+            ...this.#options,
+            fields: this.#options.attributeFields,
+          });
+          // A renderer that never loaded offers the same retry as one that failed.
+          root.addEventListener("uniform:map-retry", () => !this.#connection && this.load(), {
+            signal: abort.signal,
+          });
+          if (this.#pending) this.setData(this.#pending.items);
+          this.#pending = null;
+          if (!("IntersectionObserver" in globalThis)) return void this.load();
+          this.#observer = new IntersectionObserver(
+            (entries) => {
+              if (!entries.some((entry) => entry.isIntersecting)) return;
+              this.#observer.disconnect();
+              this.load();
+            },
+            { rootMargin: this.getAttribute("data-u-margin") || "200px" },
+          );
+          this.#observer.observe(this);
+        }
+        // Loads the renderer now, without waiting for the element to near the viewport.
+        load() {
+          if (!this.#controller) return Promise.resolve(null);
+          if (this.#connection) return Promise.resolve(this.#connection);
+          if (this.#loading) return this.#loading;
+          const generation = this.#generation;
+          const [root, controller] = [this.#root, this.#controller];
+          const options = this.#options;
+          const failed = guard("map", (error) => {
+            throw error;
+          });
+          this.#observer?.disconnect();
+          const loading = (async () => {
+            try {
+              controller.setState("loading");
+              const key = this.getAttribute("data-u-renderer") || "maplibre";
+              let loaded = { adapter: options.renderer, libraries: {} };
+              if (!options.renderer) {
+                if (!RENDERERS[key]) throw new TypeError(`Unknown map renderer: ${key}`);
+                const base = this.getAttribute("data-u-base") || new URL(".", SELF || document.baseURI).href;
+                loaded = await RENDERERS[key](base);
+              }
+              if (generation !== this.#generation) return null;
+              this.#connection = connect(root, {
+                ...options,
+                ...loaded.libraries,
+                renderer: loaded.adapter,
+                fields: options.attributeFields,
+              });
+              return this.#connection;
+            } catch (error) {
+              if (generation !== this.#generation) return null;
+              failed(error);
+              controller.setState("error");
+              return null;
+            } finally {
+              if (this.#loading === loading) this.#loading = null;
+            }
+          })();
+          this.#loading = loading;
+          return loading;
+        }
+        // Replaces the results with items of any shape, mapped through options.fields. Bad data throws
+        // before the page changes. The map follows the list.
+        setData(items) {
+          if (!this.#controller) {
+            // Before the element has wired its markup (still parsing): applied at once when it does.
+            this.#pending = { items };
+            return;
+          }
+          const root = this.#root;
+          const pane = root.querySelector(".u-map__results");
+          if (!pane) throw new TypeError("u-map-list needs an element with the class u-map__results");
+          const attributes = fieldConfig(this.#options.attributeFields);
+          const normalized = normalizeItems(items, dataFieldConfig(this.#options.fields));
+          const t = translate(root, this.#options);
+          // Only the cards are replaced: the empty-state notice beside them stays.
+          pane.querySelectorAll("[data-u-record]").forEach((card) => card.remove());
+          pane.prepend(...normalized.map((item) => buildCard(item, attributes, t)));
+          // The kind filter offers the kinds the data has.
+          const filter = root.querySelector("[data-u-map-filter]");
+          if (filter) {
+            const kept = filter.value;
+            const first =
+              filter.options[0] || Object.assign(document.createElement("option"), { value: "all" });
+            const kinds = [...new Set(normalized.map((item) => item.kind).filter(Boolean))];
+            filter.replaceChildren(
+              first,
+              ...kinds.map((kind) => Object.assign(document.createElement("option"), { textContent: kind })),
+            );
+            filter.value = kinds.includes(kept) ? kept : first.value;
+          }
+          this.#connection?.setRecords();
+          this.#controller.setCards();
+        }
+        select(id) {
+          this.#controller?.select(id);
+        }
+      },
+    );
+  }
+  globalThis.UniformMapList = { mount, connect, fields: FIELDS, dataFields: DATA_FIELDS, readRecords };
 })();

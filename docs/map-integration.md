@@ -26,6 +26,37 @@ Styles, in order: `design.css`, `maplibre-gl.css` (MapLibre styles in the lowest
 
 Record locations use `[latitude, longitude]`, converted internally for MapLibre. IDs must match the `data-u-record` cards. Records without locations stay in the list. Replace the example cards and data together. Records are fixed for a mount; destroy/remount to replace the dataset. Use unique HTML IDs across instances. The optional state controls inside “Pattern reference” can be omitted.
 
+## The `<u-map-list>` element
+
+One line around the static markup gives the page a self-wiring map list that loads its renderer lazily:
+
+```html
+<u-map-list data-u-renderer="maplibre">…the pattern's <section data-u-map-list> markup…</u-map-list>
+```
+
+The element is light DOM, so the cards, filter and details are the page's own markup and work with scripts off. When it is connected it wires the list (selection, filters, details, shortlist). It loads no map code until it is within `data-u-margin` of the viewport (default `200px`): then it imports `maplibre.js` and `vendor/maplibre/maplibre-gl.mjs` (or `vendor/leaflet.js` and `map.js` for `data-u-renderer="leaflet"`) from `data-u-base`, which defaults to the folder `map-list.js` was served from. Load `map-list.js` with a classic script; keep `maplibre-gl.css` and `map.css` as ordinary stylesheets. `element.load()` loads the renderer at once.
+
+Live data goes in with `setData(items)`. Items can have any shape: `options.fields` maps each record field to a path (`"price.amount"`) or a function of the item. Adopter fields are never `data-u-*` attributes.
+
+```js
+const list = document.querySelector("u-map-list");
+list.options = {
+  fields: {
+    id: "listing.key",
+    title: "listing.name",
+    price: "ask",
+    currency: "cur",
+    lat: "geo.lat",
+    lng: (item) => item.geo.lon,
+  },
+};
+list.setData(items); // throws a TypeError before touching the page if ids repeat or are missing
+```
+
+The fields are `id`, `title`, `kind`, `layout`, `label`, `price`, `currency`, `place`, `area`, `description`, `review`, `lat`, `lng`, `status`, `statusLabel` and `image` (`UniformMapList.dataFields`). `setData` replaces the result cards (not the empty-state notice beside them), offers the kinds in the data in the filter, hands the map the new records and keeps the camera where the person left it. A selected record that is gone is cleared. Records without a valid location stay in the list. `options.attributeFields` renames the data attributes the cards carry (`UniformMapList.fields`: `kind`, `area`, `description`, `review`, `lat`, `lng`, `price`, `currency`, `status`, `statusLabel`). The map reads `price`, `currency` and `status` from the cards, so static markup and generated cards behave the same.
+
+Disconnecting the element destroys its map, listeners, observers and timers and stops any load in flight; connecting it again wires it anew. A renderer that fails to load puts the map in its error state with Retry, and the list keeps working. The element dispatches the list's events (`uniform:map-select`, `uniform:map-filter`, `uniform:map-preview`) and `uniform:map-state` with `detail.state`.
+
 ## Choose a different provider
 
 Supply a MapLibre-compatible style URL or style object. A single style stays the same across theme changes:

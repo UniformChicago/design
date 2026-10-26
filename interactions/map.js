@@ -23,7 +23,7 @@
     root,
     {
       leaflet: L,
-      records,
+      records: given,
       source,
       attribution = "",
       strings,
@@ -34,7 +34,7 @@
     },
   ) {
     if (mounts.has(root)) return mounts.get(root);
-    if (!L || !Array.isArray(records) || typeof source !== "function")
+    if (!L || !Array.isArray(given) || typeof source !== "function")
       throw new TypeError("Supply Leaflet, records and an abortable GeoJSON source function");
     const t = translate(root, { strings, locale });
     // A numeric price shows a compact marker that never overstates; its full value stays in the label.
@@ -44,21 +44,26 @@
         : null;
       return { text: price?.text ?? record.label, label: price?.label ?? record.label };
     };
-    const ids = new Set();
-    for (const record of records) {
-      if (typeof record.id !== "string" || ids.has(record.id))
-        throw new TypeError("Record ids must be unique strings");
-      ids.add(record.id);
-      if (
-        record.location &&
-        (!Array.isArray(record.location) ||
-          record.location.length !== 2 ||
-          !record.location.every(Number.isFinite) ||
-          Math.abs(record.location[0]) > 90 ||
-          Math.abs(record.location[1]) > 180)
-      )
-        throw new TypeError("Locations must be [latitude, longitude] or null");
-    }
+    // Throws before anything is drawn when a record id is missing or repeated or a location is not a pair.
+    const check = (list) => {
+      const ids = new Set();
+      for (const record of list) {
+        if (typeof record.id !== "string" || ids.has(record.id))
+          throw new TypeError("Record ids must be unique strings");
+        ids.add(record.id);
+        if (
+          record.location &&
+          (!Array.isArray(record.location) ||
+            record.location.length !== 2 ||
+            !record.location.every(Number.isFinite) ||
+            Math.abs(record.location[0]) > 90 ||
+            Math.abs(record.location[1]) > 180)
+        )
+          throw new TypeError("Locations must be [latitude, longitude] or null");
+      }
+    };
+    check(given);
+    let records = given;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const map = L.map(root, {
       attributionControl: false,
@@ -101,54 +106,60 @@
       });
       new Attribution({ position: "bottomright" }).addTo(map);
     }
-    for (const record of records) {
-      if (!record.location) continue;
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "u-map-marker";
-      button.textContent = shown(record).text;
-      button.setAttribute("aria-label", t("map.select", { title: record.title, label: shown(record).label }));
-      button.setAttribute("aria-pressed", "false");
-      button.addEventListener(
-        "click",
-        guard("map", (event) => {
-          event.stopPropagation();
-          onSelect(record.id, event.detail === 0, button);
-        }),
-        { signal: abort.signal },
-      );
-      for (const name of ["pointerenter", "focus"])
+    function addMarkers() {
+      for (const record of records) {
+        if (!record.location) continue;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "u-map-marker";
+        button.textContent = shown(record).text;
+        button.setAttribute(
+          "aria-label",
+          t("map.select", { title: record.title, label: shown(record).label }),
+        );
+        button.setAttribute("aria-pressed", "false");
         button.addEventListener(
-          name,
-          guard("map", () => onPreview(record.id)),
+          "click",
+          guard("map", (event) => {
+            event.stopPropagation();
+            onSelect(record.id, event.detail === 0, button);
+          }),
           { signal: abort.signal },
         );
-      for (const name of ["pointerleave", "blur"])
-        button.addEventListener(
-          name,
-          guard("map", () => onPreview(null)),
-          { signal: abort.signal },
-        );
-      const marker = L.marker(record.location, {
-        icon: L.divIcon({
-          html: button,
-          className: "u-geo-map__marker",
-          iconSize: [108, 44],
-          iconAnchor: [54, 22],
-        }),
-        keyboard: false,
-      }).addTo(points);
-      // The marker's size is the stylesheet's (it may be em-based); once it is in the page, size the icon
-      // to what rendered. The fixed size above is only the fallback.
-      const box = button.getBoundingClientRect?.();
-      if (box?.width && box.height) {
-        const icon = marker.getIcon();
-        icon.options.iconSize = [box.width, box.height];
-        icon.options.iconAnchor = [box.width / 2, box.height / 2];
-        marker.setIcon(icon);
+        for (const name of ["pointerenter", "focus"])
+          button.addEventListener(
+            name,
+            guard("map", () => onPreview(record.id)),
+            { signal: abort.signal },
+          );
+        for (const name of ["pointerleave", "blur"])
+          button.addEventListener(
+            name,
+            guard("map", () => onPreview(null)),
+            { signal: abort.signal },
+          );
+        const marker = L.marker(record.location, {
+          icon: L.divIcon({
+            html: button,
+            className: "u-geo-map__marker",
+            iconSize: [108, 44],
+            iconAnchor: [54, 22],
+          }),
+          keyboard: false,
+        }).addTo(points);
+        // The marker's size is the stylesheet's (it may be em-based); once it is in the page, size the icon
+        // to what rendered. The fixed size above is only the fallback.
+        const box = button.getBoundingClientRect?.();
+        if (box?.width && box.height) {
+          const icon = marker.getIcon();
+          icon.options.iconSize = [box.width, box.height];
+          icon.options.iconAnchor = [box.width / 2, box.height / 2];
+          marker.setIcon(icon);
+        }
+        markers.set(record.id, { marker, button });
       }
-      markers.set(record.id, { marker, button });
     }
+    addMarkers();
     const resize = new ResizeObserver(() => {
       if (root.clientWidth && root.clientHeight) map.invalidateSize({ pan: false });
     });
@@ -199,6 +210,16 @@
           button.setAttribute("aria-pressed", String(key === id));
           marker.setZIndexOffset(key === id ? 1000 : 0);
         }
+      },
+      // The cards changed: draw the new records. The view stays where the person left it.
+      setRecords(next) {
+        check(next);
+        records = next;
+        points.clearLayers();
+        markers.clear();
+        if (!next.some((record) => record.id === selected)) selected = null;
+        addMarkers();
+        if (selected) api.select(selected);
       },
       filter(visibleIds) {
         const visible = new Set(visibleIds);

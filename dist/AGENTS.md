@@ -3337,6 +3337,8 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - The phone sheet opens at a peek position and expands when dragged up; the script reports the position as data-u-state="peek" or "expanded" on .u-map__selection. Tapping the dimmed backdrop above the sheet, dragging it down, Escape or Clear selection dismisses it.
 - While the phone sheet is open, everything outside it and its ancestors is made inert so Tab and taps stay in the sheet; elements that were already inert, and dialogs such as the photo viewer, are left as they were, and the page is restored exactly when the sheet closes. Put any live region that must keep announcing inside the sheet.
 - Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
+- One line: <u-map-list data-u-renderer="maplibre"> around the static markup, then list.setData(items) for live data. Set list.options = { fields: { id: "listing.id", title: "name", lat: "geo.lat", lng: "geo.lng", price: "price.amount" } } before setData; every field is a path or a function, and adopter fields are never data-u-* attributes. Bad data throws before the page changes.
+- The element loads no map code until it is within data-u-margin of the viewport (list.load() loads at once). Disconnecting it destroys the map and the wiring; connecting it again wires it anew.
 
 Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
 
@@ -3383,7 +3385,8 @@ Integration:
     "Provider styles are trusted application configuration. Custom providers may require public API keys, attribution and additional CSP origins.",
     "Map libraries remain optional assets, separate from core design.css.",
     "Call UniformContextMenu.mount(root) for optional card actions. Gallery controls preserve selection and filters; settings change columns and card density."
-  ]
+  ],
+  "element": "<u-map-list data-u-renderer=\"maplibre\">…static markup…</u-map-list>; document.querySelector(\"u-map-list\").setData(items)"
 }
 ```
 

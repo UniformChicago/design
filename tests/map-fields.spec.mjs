@@ -35,6 +35,10 @@ test("map-list filters and describes records through a field configuration", asy
     "review",
     "lat",
     "lng",
+    "price",
+    "currency",
+    "status",
+    "statusLabel",
   ]);
 });
 
@@ -44,7 +48,7 @@ test("an unknown or malformed field is rejected before anything mounts", async (
     `<!doctype html><html><head><script src="/dist/map-list.js"></script></head><body>${fragment}</body></html>`,
     { waitUntil: "load" },
   );
-  for (const fields of [{ price: "price" }, { kind: "Type" }])
+  for (const fields of [{ cost: "price" }, { kind: "Type" }])
     expect(
       await page.locator("[data-u-map-list]").evaluate((element, fields) => {
         try {

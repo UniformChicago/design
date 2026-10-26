@@ -152,7 +152,11 @@ test("a custom element declared in a catalog fragment appears in the manifest", 
       },
     ],
   };
-  const files = new Map([["fake.js", Buffer.from("export class UniformFake extends HTMLElement {}\n")]]);
+  // The real catalog declares <u-map-list> in map-list.js, which must be a shipped script too.
+  const files = new Map([
+    ["fake.js", Buffer.from("export class UniformFake extends HTMLElement {}\n")],
+    ["map-list.js", Buffer.from("globalThis.UniformMapList = {};\n")],
+  ]);
   const manifest = customElementsManifest({ catalog: fake, files });
   checkManifest(manifest);
   const mod = manifest.modules.find((m) => m.path === "dist/fake.js");
@@ -167,7 +171,7 @@ test("generation is deterministic", () => {
   const args = {
     catalog,
     plain: tokens,
-    files: new Map(),
+    files: new Map([["map-list.js", Buffer.from("globalThis.UniformMapList = {};\n")]]),
     header: "/* h */\n",
     order: "",
     defaultBrand: "neutral",
