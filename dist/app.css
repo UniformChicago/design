@@ -483,8 +483,6 @@
 
 .u-card__title {
   margin: 0;
-  font-size: var(--u-font-size-body);
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -572,7 +570,7 @@
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-card__link:hover {
     text-decoration: underline;
   }
@@ -612,21 +610,8 @@
   opacity: 0.55;
 }
 
-.u-card[aria-busy="true"] .u-card__media {
-  animation: u-card-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
-
 .u-card[aria-busy="true"] .u-card__title {
   color: var(--u-color-on-surface-muted);
-}
-
-@keyframes u-card-pulse {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .u-card--horizontal {
@@ -713,7 +698,7 @@
   background: var(--u-state-pressed-layer);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-combobox__option:hover {
     background: var(--u-state-hover-layer);
   }
@@ -746,32 +731,8 @@
   display: none;
 }
 
-.u-combobox[data-u-state="loading"] .u-combobox__message::before {
-  content: "";
-  flex: none;
-  box-sizing: border-box;
-  width: 1em;
-  height: 1em;
-  border: 2px dotted currentColor;
-  border-radius: var(--u-radius-full);
-  animation: u-combobox-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-}
-
 .u-combobox[data-u-state="error"] .u-combobox__message {
   color: var(--u-color-on-surface);
-}
-
-@keyframes u-combobox-spin {
-  to {
-
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-combobox[data-u-state="loading"] .u-combobox__message::before {
-    animation: none;
-  }
 }
 
 @media (any-pointer: coarse) {
@@ -1261,7 +1222,6 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 
 .u-review__title {
   margin: 0;
-  font: 600 var(--u-font-size-body) / var(--u-line-height-normal) var(--u-font-sans);
 }
 
 .u-review__actions {
@@ -1668,16 +1628,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   block-size: 0.5em;
   border-radius: var(--u-radius-full);
   background: currentcolor;
-  animation: u-stat-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
-
-@keyframes u-stat-pulse {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 @media (forced-colors: active) {
@@ -1831,7 +1781,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   transition-timing-function: var(--u-motion-easing-standard);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-tabs__tab:hover {
     background: var(--u-state-hover-layer);
     color: var(--u-color-on-surface);
@@ -1849,7 +1799,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 .u-tabs__tab[aria-selected="true"] {
   border-block-end-color: var(--u-color-brand);
   color: var(--u-color-on-surface);
-  font-weight: 600;
 }
 
 .u-tabs__panel {
@@ -1967,10 +1916,9 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer))
-    var(--u-color-surface-raised);
+  background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-3), var(--u-elevation-1);
+  box-shadow: var(--u-elevation-3);
   pointer-events: auto;
   animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
 }
@@ -1982,30 +1930,12 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   overflow-wrap: anywhere;
 }
 
-.u-toast__action {
+.u-toast > .u-button {
   flex: none;
-  min-block-size: var(--u-target-coarse);
-  padding: 0 var(--u-space-3);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
-  background: transparent;
-  color: var(--u-color-on-surface);
-  font: 600 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
-  cursor: pointer;
 }
 
 .u-toast__close {
   margin-inline-end: calc(var(--u-space-1) * -1);
-}
-
-@media (any-hover: hover) {
-  .u-toast__action:hover {
-    background: var(--u-state-hover-layer);
-  }
-}
-
-.u-toast__action:active {
-  background: var(--u-state-pressed-layer);
 }
 
 @container (max-width: 20rem) {

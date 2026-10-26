@@ -67,7 +67,7 @@
   background: var(--u-state-pressed-layer);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-combobox__option:hover {
     background: var(--u-state-hover-layer);
   }
@@ -101,32 +101,8 @@
   display: none;
 }
 
-.u-combobox[data-u-state="loading"] .u-combobox__message::before {
-  content: "";
-  flex: none;
-  box-sizing: border-box;
-  width: 1em;
-  height: 1em;
-  border: 2px dotted currentColor;
-  border-radius: var(--u-radius-full);
-  animation: u-combobox-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-}
-
 .u-combobox[data-u-state="error"] .u-combobox__message {
   color: var(--u-color-on-surface);
-}
-
-@keyframes u-combobox-spin {
-  to {
-    /* lint-allow physical: a full turn is symmetric in both writing directions */
-    transform: rotate(360deg);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .u-combobox[data-u-state="loading"] .u-combobox__message::before {
-    animation: none;
-  }
 }
 
 @media (any-pointer: coarse) {

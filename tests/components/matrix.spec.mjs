@@ -70,7 +70,7 @@ test("the best value is named in words with the direction that wins, and only th
       label: tr.cells[0].firstChild.textContent,
       note: tr.cells[0].querySelector(".u-matrix__note")?.textContent ?? null,
       best: [...tr.cells].map((c, i) => (c.hasAttribute("data-u-best") ? i : null)).filter((i) => i !== null),
-      words: [...tr.querySelectorAll(".u-matrix__best")].map((e) => e.textContent),
+      words: [...tr.querySelectorAll(".u-matrix .u-tag--ok")].map((e) => e.textContent),
     })),
   );
   // Price: lower is better, 389,000 is the second record.
@@ -326,7 +326,7 @@ test("forced colors: the fill and the track stay apart, and Best is still writte
       return { track: `${track.fill}|${track.stroke}`, fill: fill.fill };
     });
   expect(paint.track).not.toContain(paint.fill);
-  await expect(page.locator(".u-matrix__best").first()).toHaveText("Best");
+  await expect(page.locator(".u-matrix .u-tag--ok").first()).toHaveText("Best");
 });
 
 test("rendered without JavaScript the matrix is the same table", async ({ browser }) => {

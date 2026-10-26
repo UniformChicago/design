@@ -508,9 +508,40 @@ html:has(dialog.u-dialog, dialog.u-viewer, dialog[data-u-scroll-lock]) {
 html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock]:modal) {
   overflow: hidden;
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root a:hover {
     color: var(--u-color-on-surface);
+  }
+}
+.u-root .u-button[aria-busy="true"]::before,
+.u-root .u-combobox[data-u-state="loading"] .u-combobox__message::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+.u-root .u-card[aria-busy="true"] .u-card__media,
+.u-root .u-table__skeleton,
+.u-root .u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after,
+.u-root .u-tour[data-u-state="loading"] .u-tour__play {
+  animation: u-busy-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
+}
+@keyframes u-busy-spin {
+  to {
+
+    transform: rotate(360deg);
+  }
+}
+@keyframes u-busy-pulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
   }
 }
 .u-root .u-stack {
@@ -679,27 +710,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-button[aria-busy="true"] {
   cursor: progress;
 }
-.u-root .u-button[aria-busy="true"]::before {
-  content: "";
-  flex: none;
-  box-sizing: border-box;
-  width: 1em;
-  height: 1em;
-  border: 2px dotted currentColor;
-  border-radius: var(--u-radius-full);
-  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-}
-@keyframes u-busy-spin {
-  to {
-
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .u-root .u-button[aria-busy="true"]::before {
-    animation: none;
-  }
-}
 @media (forced-colors: active) {
   .u-root .u-button[aria-busy="true"] {
     border-style: dashed;
@@ -723,7 +733,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     border-color: var(--u-color-border-strong);
   }
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root a.u-button--quiet:hover {
     color: var(--u-color-on-surface);
   }
@@ -1543,7 +1553,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   min-block-size: var(--u-density-control);
   margin: 0;
   padding-block: 0;
-  padding-inline: var(--u-space-4) calc(var(--u-density-control) - 8px + var(--u-space-2));
+  padding-inline: var(--u-space-4) calc(var(--u-target-coarse) + var(--u-space-2));
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
@@ -1563,39 +1573,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-search__clear {
   position: relative;
   z-index: var(--u-z-raised);
-  display: inline-grid;
-  flex: none;
-  place-items: center;
-
-  inline-size: calc(var(--u-density-control) - 8px);
-  block-size: calc(var(--u-density-control) - 8px);
-  margin: 0;
-  margin-inline-start: calc(8px - var(--u-density-control) - var(--u-space-1));
-  margin-inline-end: var(--u-space-1);
-  padding: 0;
-  border: 0;
-  border-radius: var(--u-radius-full);
-  background: transparent;
-  color: var(--u-color-on-surface-muted);
-  cursor: pointer;
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
+  margin-inline: calc(-1 * var(--u-target-coarse) - var(--u-space-1)) var(--u-space-1);
 }
 .u-root .u-search:not([data-u-ready]) .u-search__clear,
 .u-root .u-search__clear[hidden] {
   display: none;
-}
-@media (any-hover: hover) {
-  .u-root .u-search__clear:hover {
-    background: var(--u-state-hover-layer);
-    color: var(--u-color-on-surface);
-  }
-}
-.u-root .u-search__clear:active {
-  background: var(--u-state-pressed-layer);
-  color: var(--u-color-on-surface);
-  transform: scale(var(--u-state-pressed-scale));
 }
 .u-root .u-search > .u-button {
   flex: none;
@@ -1611,25 +1593,17 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 @media (any-pointer: coarse) {
   .u-root .u-search__input {
     min-block-size: max(var(--u-target-coarse), var(--u-density-control));
-    padding-inline-end: calc(var(--u-target-coarse) + var(--u-space-2));
-  }
-  .u-root .u-search__clear {
-    inline-size: var(--u-target-coarse);
-    block-size: var(--u-target-coarse);
-    margin-inline-start: calc(-1 * var(--u-target-coarse) - var(--u-space-1));
   }
 }
 .u-root .u-glass .u-search__input {
   background: transparent;
 }
 .u-root .u-glass .u-search__input::placeholder,
-.u-root .u-glass .u-search__icon,
-.u-root .u-glass .u-search__clear {
+.u-root .u-glass .u-search__icon {
   color: var(--u-color-on-surface);
 }
 @media (forced-colors: active) {
-  .u-root .u-search__icon,
-.u-root .u-search__clear {
+  .u-root .u-search__icon {
     color: CanvasText;
   }
 }
@@ -2124,7 +2098,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   opacity: 1;
   clip-path: polygon(50% 88%, 100% 30%, 0 30%);
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-sort:hover {
     background: var(--u-state-hover-layer);
   }
@@ -2164,15 +2138,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   margin-inline: auto;
   border-radius: var(--u-radius-full);
   background: var(--u-color-border);
-  animation: u-table-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
-@keyframes u-table-pulse {
-  from {
-    opacity: 0.4;
-  }
-  to {
-    opacity: 1;
-  }
 }
 .u-root .u-table--stack {
   container-type: inline-size;
@@ -2414,6 +2379,22 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   letter-spacing: var(--u-letter-spacing-normal);
   margin: 0 0 var(--u-space-5);
 }
+.u-root .u-card__title,
+.u-root .u-gallery__heading,
+.u-root .u-viewer__heading,
+.u-root .u-tabs__heading,
+.u-root .u-review__title {
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+}
+.u-root .u-gallery figcaption,
+.u-root .u-carousel figcaption,
+.u-root .u-viewer__caption,
+.u-root .u-viewer__stack figcaption {
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+}
 .u-root .u-lede {
   margin: 0;
   max-width: 60ch;
@@ -2462,7 +2443,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 @supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
   @media screen {
-    .u-root .u-glass {
+    .u-root .u-glass,
+.u-root .u-shell-header,
+.u-root .u-viewer {
       background-color: color-mix(
         in srgb,
         var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
@@ -2472,11 +2455,13 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
         rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
         rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
       );
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+    }
+    .u-root .u-glass {
       box-shadow:
         inset 0 0 0 1px var(--u-color-border),
         inset 0 1px 0 rgb(255 255 255 / var(--u-glass-tint-sheen));
-      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
     }
     .u-root .u-glass[data-u-material="glass"] {
       background-color: color-mix(
@@ -2498,9 +2483,18 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     }
     @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
       .u-root .u-glass,
-.u-root .u-glass[data-u-material] {
+.u-root .u-glass[data-u-material],
+.u-root .u-shell-header,
+.u-root .u-viewer {
         background-color: var(--u-color-surface);
         background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+    @media (max-width: 43.75em) {
+      .u-root .u-viewer {
+        background: var(--u-color-surface);
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
       }
@@ -2951,8 +2945,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-card__title {
   margin: 0;
-  font-size: var(--u-font-size-body);
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 .u-root .u-card__meta {
@@ -3026,7 +3018,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-card:has(.u-card__link:active) {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-card__link:hover {
     text-decoration: underline;
   }
@@ -3058,19 +3050,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-card[data-u-state="unavailable"] .u-card__media > img {
   opacity: 0.55;
 }
-.u-root .u-card[aria-busy="true"] .u-card__media {
-  animation: u-card-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
 .u-root .u-card[aria-busy="true"] .u-card__title {
   color: var(--u-color-on-surface-muted);
-}
-@keyframes u-card-pulse {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
 }
 .u-root .u-card--horizontal {
   display: grid;
@@ -3144,7 +3125,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   border-inline-start-color: var(--u-color-on-surface);
   background: var(--u-state-pressed-layer);
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-combobox__option:hover {
     background: var(--u-state-hover-layer);
   }
@@ -3171,29 +3152,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-combobox__message:empty {
   display: none;
 }
-.u-root .u-combobox[data-u-state="loading"] .u-combobox__message::before {
-  content: "";
-  flex: none;
-  box-sizing: border-box;
-  width: 1em;
-  height: 1em;
-  border: 2px dotted currentColor;
-  border-radius: var(--u-radius-full);
-  animation: u-combobox-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-}
 .u-root .u-combobox[data-u-state="error"] .u-combobox__message {
   color: var(--u-color-on-surface);
-}
-@keyframes u-combobox-spin {
-  to {
-
-    transform: rotate(360deg);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .u-root .u-combobox[data-u-state="loading"] .u-combobox__message::before {
-    animation: none;
-  }
 }
 @media (any-pointer: coarse) {
   .u-root .u-combobox__option {
@@ -3617,7 +3577,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-review__title {
   margin: 0;
-  font: 600 var(--u-font-size-body) / var(--u-line-height-normal) var(--u-font-sans);
 }
 .u-root .u-review__actions {
   display: grid;
@@ -3964,15 +3923,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   block-size: 0.5em;
   border-radius: var(--u-radius-full);
   background: currentcolor;
-  animation: u-stat-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
-@keyframes u-stat-pulse {
-  from {
-    opacity: 0.3;
-  }
-  to {
-    opacity: 1;
-  }
 }
 @media (forced-colors: active) {
   .u-root .u-stat dt,
@@ -4106,7 +4056,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-tabs__tab:hover {
     background: var(--u-state-hover-layer);
     color: var(--u-color-on-surface);
@@ -4121,7 +4071,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 .u-root .u-tabs__tab[aria-selected="true"] {
   border-block-end-color: var(--u-color-brand);
   color: var(--u-color-on-surface);
-  font-weight: 600;
 }
 .u-root .u-tabs__panel {
   min-inline-size: 0;
@@ -4225,10 +4174,9 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer))
-    var(--u-color-surface-raised);
+  background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-3), var(--u-elevation-1);
+  box-shadow: var(--u-elevation-3);
   pointer-events: auto;
   animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
 }
@@ -4238,27 +4186,11 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   margin: 0;
   overflow-wrap: anywhere;
 }
-.u-root .u-toast__action {
+.u-root .u-toast > .u-button {
   flex: none;
-  min-block-size: var(--u-target-coarse);
-  padding: 0 var(--u-space-3);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
-  background: transparent;
-  color: var(--u-color-on-surface);
-  font: 600 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
-  cursor: pointer;
 }
 .u-root .u-toast__close {
   margin-inline-end: calc(var(--u-space-1) * -1);
-}
-@media (any-hover: hover) {
-  .u-root .u-toast__action:hover {
-    background: var(--u-state-hover-layer);
-  }
-}
-.u-root .u-toast__action:active {
-  background: var(--u-state-pressed-layer);
 }
 @container (max-width: 20rem) {
   .u-root .u-toast {
@@ -4439,7 +4371,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-label);
   overflow-wrap: anywhere;
   pointer-events: none;
 }
@@ -4464,7 +4395,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   display: none;
 }
 .u-root .u-carousel__track:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
 }
 .u-root .u-carousel__slide {
   position: relative;
@@ -4480,7 +4411,10 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   -webkit-tap-highlight-color: transparent;
 }
 .u-root .u-carousel__open:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
+}
+.u-root .u-carousel__open:active img {
+  opacity: 0.85;
 }
 .u-root .u-carousel__slide[data-u-state="error"] img {
   opacity: 0;
@@ -4597,7 +4531,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-label);
   overflow-wrap: anywhere;
   pointer-events: none;
 }
@@ -4609,7 +4542,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   -webkit-tap-highlight-color: transparent;
 }
 .u-root .u-gallery__open:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
 }
 .u-root .u-gallery__open:active img {
   opacity: 0.85;
@@ -4683,7 +4616,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   border-color: var(--u-color-border);
   color: var(--u-color-on-surface);
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-gallery .u-gallery__all:hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
@@ -4727,9 +4660,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   align-items: baseline;
   gap: var(--u-space-1) var(--u-space-3);
   margin: 0;
-  font-size: var(--u-font-size-heading);
-  font-weight: 600;
-  line-height: var(--u-line-height-snug);
   overflow-wrap: anywhere;
 }
 .u-root .u-gallery__count {
@@ -4772,7 +4702,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
     min-block-size: var(--u-target-coarse);
   }
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-gallery__rooms a:hover {
     background: var(--u-state-hover-layer);
   }
@@ -5197,31 +5127,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   border-bottom: 1px solid var(--u-color-border);
   background-color: var(--u-color-surface);
 }
-@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
-  @media screen {
-    .u-root .u-shell-header {
-      background-color: color-mix(
-        in srgb,
-        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
-        transparent
-      );
-      background-image: linear-gradient(
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
-        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
-      );
-      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
-    }
-    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
-      .u-root .u-shell-header {
-        background-color: var(--u-color-surface);
-        background-image: none;
-        -webkit-backdrop-filter: none;
-        backdrop-filter: none;
-      }
-    }
-  }
-}
 .u-root .u-shell-header__actions {
   display: flex;
   align-items: center;
@@ -5298,7 +5203,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   display: none;
 }
 .u-root .u-tour__load:focus-visible {
-  outline-offset: calc(-1 * var(--u-state-focus-width) - 2px);
+  outline-offset: var(--u-state-focus-inset);
 }
 .u-root .u-tour__label {
   display: inline-flex;
@@ -5336,7 +5241,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 
   transform: scaleX(-1);
 }
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-root .u-tour__load:hover .u-tour__label {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
@@ -5347,14 +5252,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 .u-root .u-tour[data-u-state="loading"] .u-tour__load {
   pointer-events: none;
-}
-.u-root .u-tour[data-u-state="loading"] .u-tour__play {
-  animation: u-tour-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
-}
-@keyframes u-tour-pulse {
-  50% {
-    opacity: 0.4;
-  }
 }
 .u-root .u-tour__frame > iframe {
   z-index: var(--u-z-raised);

@@ -31,7 +31,7 @@
 }
 
 /* On glass every tab is in the primary text color (muted text never sits on glass); the selected one keeps
-   its underline and weight. */
+   its underline (selection never changes the weight, so tabs keep their width). */
 .u-tabs__list.u-glass .u-tabs__tab {
   color: var(--u-color-on-surface);
 }
@@ -61,7 +61,7 @@
   transition-timing-function: var(--u-motion-easing-standard);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-tabs__tab:hover {
     background: var(--u-state-hover-layer);
     color: var(--u-color-on-surface);
@@ -79,7 +79,6 @@
 .u-tabs__tab[aria-selected="true"] {
   border-block-end-color: var(--u-color-brand);
   color: var(--u-color-on-surface);
-  font-weight: 600;
 }
 
 .u-tabs__panel {

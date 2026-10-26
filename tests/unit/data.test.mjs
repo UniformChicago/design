@@ -252,7 +252,7 @@ test("best is marked only where a direction is given and the values differ; unkn
     ],
   });
   assert.equal((html.match(/data-u-best/g) || []).length, 1);
-  assert.equal((html.match(/u-matrix__best"/g) || []).length, 1);
+  assert.equal((html.match(/u-tag u-tag--ok"/g) || []).length, 1);
   assert.match(html, /lower is better/);
   // The direction is stated for every row that has one, whether or not it marks a best cell.
   assert.match(html, /higher is better/);

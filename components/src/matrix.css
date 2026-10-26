@@ -68,14 +68,9 @@
   border-inline-start: 3px solid var(--u-color-on-surface);
 }
 
-.u-matrix__best {
-  display: inline-block;
+/* The word is a status tag (u-tag u-tag--ok); the cell only spaces it from the bar. */
+.u-matrix td[data-u-best] .u-tag {
   margin-block-start: var(--u-space-2);
-  padding: 0 var(--u-space-2);
-  border: 1px solid currentcolor;
-  border-radius: var(--u-radius-sm);
-  color: var(--u-color-on-surface);
-  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
 }
 
 @media (forced-colors: active) {

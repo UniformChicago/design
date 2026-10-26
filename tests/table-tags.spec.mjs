@@ -99,13 +99,13 @@ test("a toast floats: raised fill, visible edge, elevation shadow and an enter a
     return {
       shadow: c.boxShadow,
       edge: c.borderTopColor,
-      image: c.backgroundImage,
+      fill: c.backgroundColor,
       animation: c.animationName,
     };
   });
   expect(s.shadow).not.toBe("none");
   expect(s.edge).not.toBe("rgba(0, 0, 0, 0)");
-  expect(s.image).not.toBe("none");
+  expect(s.fill).not.toBe("rgba(0, 0, 0, 0)");
   expect(s.animation).toContain("u-toast-in");
 });
 

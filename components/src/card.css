@@ -53,8 +53,6 @@
 
 .u-card__title {
   margin: 0;
-  font-size: var(--u-font-size-body);
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -146,7 +144,7 @@
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-card__link:hover {
     text-decoration: underline;
   }
@@ -190,22 +188,9 @@
   opacity: 0.55;
 }
 
-/* Loading: the photo box pulses and the title says Loading, so the words are never hidden. */
-.u-card[aria-busy="true"] .u-card__media {
-  animation: u-card-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
-
+/* Loading: the photo box pulses (the shared busy pulse) and the title says Loading, so the words are never hidden. */
 .u-card[aria-busy="true"] .u-card__title {
   color: var(--u-color-on-surface-muted);
-}
-
-@keyframes u-card-pulse {
-  from {
-    opacity: 0.5;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 /* Room for the photo beside the text: two columns when the card is wide enough for both, one when it is not. */

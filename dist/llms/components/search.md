@@ -44,6 +44,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - `u-icon--20`
 - `u-search__icon`
 - `u-search__input`
+- `u-icon-button`
 - `u-search__clear`
 - `u-button`
 
@@ -61,7 +62,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
     placeholder="City, ZIP or address"
     autocomplete="off"
   />
-  <button class="u-search__clear" type="button" aria-label="Clear search" disabled>
+  <button class="u-icon-button u-search__clear" type="button" aria-label="Clear search" disabled>
     <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
   </button>
   <button class="u-button" type="submit">Search</button>

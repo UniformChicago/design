@@ -1948,8 +1948,9 @@
         item.append(element);
       };
       const run = options.undo || options.action?.run;
-      if (options.undo) button(t("toast.undo"), "u-toast__action", options.undo);
-      else if (options.action) button(String(options.action.label), "u-toast__action", options.action.run);
+      if (options.undo) button(t("toast.undo"), "u-button u-button--quiet", options.undo);
+      else if (options.action)
+        button(String(options.action.label), "u-button u-button--quiet", options.action.run);
       button(t("toast.close"), "u-toast__close");
       const wait = options.timeout ?? (run ? 0 : 6000);
       let timer = 0;
