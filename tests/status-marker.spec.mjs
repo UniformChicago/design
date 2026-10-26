@@ -15,16 +15,16 @@ const ROLES = ["success", "warning", "danger", "info"];
 const TAG = { success: "ok", warning: "warn", danger: "danger", info: "info" };
 const CALLOUT = { success: "--success", warning: "--warning", danger: "--danger", info: "" };
 // Where each marker's ink centroid should sit, as a fraction of its box. The triangle's centroid sits
-// two thirds down its height, so it is drawn 1.2 units (of 20) up and ends 1 unit below the center
-// (0.55) instead of 2.2 (0.61); the other three are symmetric about the center.
-const OPTICAL = { success: [0.5, 0.5], warning: [0.5, 0.548], danger: [0.5, 0.5], info: [0.5, 0.5] };
+// two thirds down its height, so it is drawn 1.6 units (of 20) up and ends 0.6 units below the center
+// (0.53) instead of 2.2 (0.61); the other three are symmetric about the center.
+const OPTICAL = { success: [0.5, 0.5], warning: [0.5, 0.528], danger: [0.5, 0.5], info: [0.5, 0.5] };
 // Half a pixel, or 3% of the marker where that is larger: a straight edge on the box boundary is snapped to the
 // device pixel grid by the browser, which moves the measured centroid by a fraction of a pixel (0.6px at 24px).
 const tolerance = (size) => Math.max(0.5, size * 0.03);
 
 const hosts = `
   ${ROLES.map((r) => `<p><span id="status-${r}" class="u-status" data-u-status="${r}" aria-hidden="true"></span></p>`).join("")}
-  <p>${ROLES.map((r) => `<span id="tag-${r}" class="u-tag u-tag--${TAG[r]}">${r}</span>`).join(" ")}</p>
+  ${ROLES.map((r) => `<p><span id="tag-${r}" class="u-tag u-tag--${TAG[r]}">${r}</span></p>`).join("")}
   ${ROLES.map((r) => `<p id="callout-${r}" class="u-callout${CALLOUT[r] ? ` u-callout${CALLOUT[r]}` : ""}"><strong>${r}</strong></p>`).join("")}
   <div class="u-empty u-empty--failure"><h2 class="u-heading">Failed</h2></div>`;
 
@@ -79,7 +79,7 @@ function centroid(png, margin, scale, fill) {
 
 for (const theme of ["light", "dark"])
   test(`each marker's ink is centered on its optical center (${theme})`, async ({ page }, info) => {
-    await page.setViewportSize({ width: 600, height: 700 });
+    await page.setViewportSize({ width: 600, height: 1800 });
     await openData(page, hosts, { theme });
     // Room around the first marker so its screenshot margin stays on the page.
     await page.evaluate(() => {
@@ -90,18 +90,16 @@ for (const theme of ["light", "dark"])
     for (const host of ["status", "tag", "callout"])
       for (const role of ROLES) {
         const box = await page.evaluate(markerBox, `${host}-${role}`);
-        const margin = 2;
-        const shot = await page.screenshot({
-          clip: {
-            x: box.x - margin,
-            y: box.y - margin,
-            width: box.size + 2 * margin,
-            height: box.size + 2 * margin,
-          },
-        });
+        // A whole-pixel clip around the box: WebKit and Firefox round a fractional clip, so the marker's
+        // place in the shot is its offset from the clip origin, not a fixed margin.
+        const x0 = Math.floor(box.x) - 3;
+        const y0 = Math.floor(box.y) - 3;
+        const width = Math.ceil(box.x + box.size) + 3 - x0;
+        const height = Math.ceil(box.y + box.size) + 3 - y0;
+        const shot = await page.screenshot({ clip: { x: x0, y: y0, width, height } });
         const png = readPng(shot);
-        const scale = png.width / (box.size + 2 * margin);
-        const c = centroid(png, margin, scale, box.fill);
+        const raw = centroid(png, 0, png.width / width, box.fill);
+        const c = { ...raw, x: raw.x - (box.x - x0), y: raw.y - (box.y - y0) };
         const want = OPTICAL[role].map((f) => f * box.size);
         const dx = c.x - want[0];
         const dy = c.y - want[1];

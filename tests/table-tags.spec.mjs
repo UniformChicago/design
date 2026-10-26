@@ -131,11 +131,12 @@ test("the playground searchable collection stacks on a phone", async ({ page }) 
     .locator(".u-table td .u-tag")
     .first()
     .evaluate((el) => getComputedStyle(el).borderTopColor);
-  expect(border).toBe("rgba(0, 0, 0, 0)");
+  // The hairline of a ledger tag, not a transparent border.
+  expect(border).not.toBe("rgba(0, 0, 0, 0)");
 });
 
-// A system-color border replaces the fill while all four semantic glyphs stay visible.
-test("forced colors preserve tag borders and contrasting status glyphs", async ({ page }) => {
+// A system-color border and edge replace the fills while all four status markers stay visible.
+test("forced colors preserve tag borders and contrasting status markers", async ({ page }) => {
   await page.emulateMedia({ forcedColors: "active" });
   await page.goto("/workflows/workspace.html");
   const tags = await page.evaluate(() => {
@@ -149,9 +150,10 @@ test("forced colors preserve tag borders and contrasting status glyphs", async (
       const marker = getComputedStyle(el, "::before");
       return {
         border: tag.borderTopColor,
-        content: marker.content,
+        shape: marker.clipPath,
         fill: marker.backgroundColor,
-        ink: marker.color,
+        page: getComputedStyle(document.body).backgroundColor,
+        edge: tag.borderInlineStartColor,
       };
     });
     host.remove();
@@ -159,7 +161,8 @@ test("forced colors preserve tag borders and contrasting status glyphs", async (
   });
   for (const tag of tags) {
     expect(tag.border).not.toBe("rgba(0, 0, 0, 0)");
-    expect(tag.content).not.toBe("none");
-    expect(tag.fill).not.toBe(tag.ink);
+    expect(tag.shape).toMatch(/^polygon\(/);
+    expect(tag.fill).not.toBe(tag.page);
+    expect(tag.edge).not.toBe(tag.page);
   }
 });

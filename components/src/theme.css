@@ -13,8 +13,8 @@
    markup beyond the host; the polygon uses the even-odd fill rule so the ring is hollow and the glyph sits
    inside it, with doubled zero-width seams joining the pieces into one contour. There are no text characters,
    whose ink is not centered in its box. Each glyph is placed so the ink's centroid is the marker's centre (the
-   check mark included, whose box centre is not its optical centre); the triangle sits 1.2 units up so its
-   centroid, two thirds down its height, lands 1 unit below the centre instead of 2.2.
+   check mark included, whose box centre is not its optical centre); the triangle sits 1.6 units up so its
+   centroid, two thirds down its height, lands 0.9 units below the centre instead of 2.1.
    The marker is the ::before of the status element, the status tag, the callout and the failed-request heading,
    and nowhere else: a host sets --u-status-color and --u-status-shape (below) and --u-status-size, and only
    positions the marker. Markup contract: the marker is decorative and the words beside it carry the meaning.
@@ -131,31 +131,31 @@
   --u-status-color: var(--u-color-warning);
   --u-status-shape: polygon(
     evenodd,
-    8% 85%,
-    16.6% 75%,
-    50% 17%,
-    45% 31%,
-    45% 51%,
-    55% 51%,
-    55% 31%,
-    45% 31%,
-    50% 17%,
-    83.4% 75%,
-    54.3% 67.5%,
-    50% 70%,
-    45.7% 67.5%,
-    45.7% 62.5%,
-    50% 60%,
-    54.3% 62.5%,
-    54.3% 67.5%,
-    83.4% 75%,
-    16.6% 75%,
-    8% 85%,
-    3.7% 77.5%,
-    45.7% 4.5%,
-    54.3% 4.5%,
-    96.3% 77.5%,
-    92% 85%
+    8% 83%,
+    16.6% 73%,
+    50% 15%,
+    45% 29%,
+    45% 49%,
+    55% 49%,
+    55% 29%,
+    45% 29%,
+    50% 15%,
+    83.4% 73%,
+    54.3% 65.5%,
+    50% 68%,
+    45.7% 65.5%,
+    45.7% 60.5%,
+    50% 58%,
+    54.3% 60.5%,
+    54.3% 65.5%,
+    83.4% 73%,
+    16.6% 73%,
+    8% 83%,
+    3.7% 75.5%,
+    45.7% 2.5%,
+    54.3% 2.5%,
+    96.3% 75.5%,
+    92% 83%
   );
 }
 
