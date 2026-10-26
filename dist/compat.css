@@ -317,6 +317,16 @@
   inset: auto;
   margin: 0;
   }
+  .u-review:is([data-state="approved"], [data-state="rejected"]) .u-review__actions {
+  display: none;
+  }
+  [data-state="needs-review"]:not(tr) {
+  border-inline-start: 3px solid var(--u-color-warning);
+  padding-inline-start: var(--u-space-3);
+  }
+  tr[data-state="needs-review"] > :first-child {
+  border-inline-start: 3px solid var(--u-color-warning);
+  }
   html:has(.u-sheet[data-u-scroll-lock][data-state="expanded"]) {
   overflow: hidden;
   }
