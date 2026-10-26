@@ -23,11 +23,12 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
 - Replace fixture copy and persistence with application-owned data and policy.
-- Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:complete to submit through application code.
+- Use data-u-stepper, data-u-step, data-u-next, data-u-back and data-u-step-count hooks. Listen to uniform:step-change to render a review and uniform:submit to send through application code.
 - Mount one stepper per root; keep its data-u-step-list in that root. Application owns draft persistence and completion side effects.
 - Without JavaScript the form shows every step on one page and submits normally with native validation; the stepper hides inactive steps, adds novalidate and sets data-u-ready only once mounted. Server-side validation is the documented no-JavaScript path: validate again on the server and re-render with errors.
 - Never put hidden or novalidate in the markup. Controls and steps that need the script (Back, Save draft, the review step) carry data-u-needs-js (on any element: a button, a step, a route item), and buttons are also disabled: the stylesheet keeps them out of the page until the stepper has mounted, which then enables them. Put the final action label in the submit button markup so the page without scripts names what it does.
-- uniform:complete carries detail.wait(promise). Call it to keep the submit button busy (aria-busy and aria-disabled, focus kept, repeat submits ignored) until the promise settles, and set data-u-busy on the button to the status text shown in the form's role=status element. If the promise rejects the button leaves the busy state, the status line shows the stepper.error text and the form dispatches uniform:complete-error with detail.error.
+- Advancing a step is validated by the validation part, which checks only the shown step: a failed step shows the error summary, puts the Error: prefix on the page title and moves focus to the summary, exactly like a one-page form. Fields carry aria-invalid only while invalid and aria-describedby only while their error shows. The last step fires uniform:submit with detail.wait(promise), which keeps the submit button busy until the promise settles (set data-u-busy on the button for the status text); a rejection fires uniform:submit-error. Without wait() the browser submits the form.
+- Give the form method="post": lead data must never land in a URL or a log. Without JavaScript the same POST is the path.
 
 ## Customization
 
@@ -39,7 +40,9 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - design.css
 - behaviors/core.js
+- behaviors/validation.js
 - behaviors/stepper.js
+- format.js (fields marked data-u-number)
 - UniformInteractions.mount(document)
 
 ## Limitations
@@ -83,7 +86,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 </div>
 <div class="u-columns">
   <section class="u-panel">
-    <form id="onboarding" data-u-stepper action="dashboard.html" method="get">
+    <form id="onboarding" data-u-stepper action="dashboard.html" method="post">
       <p class="u-meta" id="step-count" data-u-step-count>Two parts, shown on one page</p>
       <div data-u-step="0">
         <h2 class="u-section-heading" tabindex="-1">Your starting point</h2>

@@ -260,14 +260,6 @@ eachBundle(["validation"], () => {
     expect(await page.title()).toBe("Problem – Offer");
   });
 
-  test("a multi-step form keeps its own validation", async ({ page }) => {
-    await openControls(page, {
-      body: '<form data-u-validate data-u-stepper><div data-u-step><input id="a" required /></div></form>',
-    });
-    await expect(page.locator("form")).not.toHaveAttribute("data-u-ready", /./);
-    await expect(page.locator(".u-error-summary")).toHaveCount(0);
-  });
-
   test("the error summary and invalid fields have no axe violations in both themes", async ({ page }) => {
     const { default: AxeBuilder } = await import("@axe-core/playwright");
     for (const theme of ["light", "dark"]) {
@@ -318,5 +310,154 @@ eachBundle(["validation"], () => {
     await page.waitForFunction(() => globalThis.UniformDebug);
     const found = await page.evaluate(() => UniformDebug.scan());
     expect(JSON.stringify(found)).toContain("data-u-number fields need format.js");
+  });
+});
+
+// The multi-step form is held to the same assertions as the one-page form, through the same part: the stepper
+// validates the shown step by calling it, so a failed step looks and behaves exactly like a failed page.
+eachBundle(["validation", "stepper"], () => {
+  const body = `<main><form id="intake" data-u-stepper action="/intake-post" method="post">
+    <p data-u-step-count></p>
+    <div data-u-step><h2 tabindex="-1">One</h2>
+      <div class="u-field"><label for="s-name">Name</label><input id="s-name" name="name" required aria-describedby="s-name-error" />
+      <span class="u-field__error" id="s-name-error" hidden>Enter your name.</span></div>
+      <div class="u-field"><label for="s-note">Note</label><input id="s-note" name="note" /></div></div>
+    <div data-u-step><h2 tabindex="-1">Two</h2>
+      <div class="u-field"><label for="s-mail">Email</label><input id="s-mail" name="mail" type="email" required />
+      </div></div>
+    <div class="u-form-footer"><button type="button" data-u-back data-u-needs-js disabled>Back</button>
+    <button type="submit" id="s-next" data-u-next data-u-final-label="Send" data-u-busy="Sending now">Send</button></div>
+    <p role="status"></p>
+    <ol data-u-step-list><li>One</li><li>Two</li></ol>
+  </form></main>`;
+  const open = async (page) => {
+    await openControls(page, { body });
+    await page.evaluate(() => (document.title = "Intake"));
+  };
+  const summary = (page) => page.locator(".u-error-summary");
+  const next = (page) => page.locator("#s-next");
+
+  test("a failed step shows and focuses the summary, prefixes the title and marks only that step", async ({
+    page,
+  }) => {
+    await open(page);
+    await next(page).click();
+    await expect(summary(page)).toBeVisible();
+    await expect(summary(page)).toBeFocused();
+    expect(await page.title()).toBe("Error: Intake");
+    await expect(summary(page).getByRole("heading")).toHaveText("There is a problem");
+    await expect(summary(page).getByRole("link")).toHaveText(["Enter your name."]);
+    await expect(page.locator("#s-name")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#s-name")).toHaveAttribute("aria-describedby", /\bs-name-error\b/);
+    await expect(page.locator("#s-name-error")).toHaveText("Error: Enter your name.");
+    // A field that was not checked, or is valid, carries no aria-invalid and does not point at a hidden error.
+    await expect(page.locator("#s-note")).not.toHaveAttribute("aria-invalid", /./);
+    await expect(page.locator("#s-mail")).not.toHaveAttribute("aria-invalid", /./);
+    await expect(page.locator("#s-name-error")).toBeVisible();
+    for (const el of await page.locator(".u-error-summary, .u-field__error").all())
+      expect(await el.getAttribute("aria-live")).toBeNull();
+    // The summary link moves focus to the field; typing clears the error live.
+    await summary(page).getByRole("link").click();
+    await expect(page.locator("#s-name")).toBeFocused();
+    await page.keyboard.type("A");
+    await expect(page.locator("#s-name")).not.toHaveAttribute("aria-invalid", /./);
+    await expect(page.locator("#s-name")).not.toHaveAttribute("aria-describedby", /./);
+    await expect(summary(page)).toBeHidden();
+    expect(await page.title()).toBe("Intake");
+  });
+
+  test("a valid step advances, clears the summary, and Back and the progress list keep working", async ({
+    page,
+  }) => {
+    await open(page);
+    await next(page).click();
+    await expect(summary(page)).toBeVisible();
+    await page.locator("#s-name").fill("Ada");
+    await next(page).click();
+    await expect(summary(page)).toBeHidden();
+    expect(await page.title()).toBe("Intake");
+    await expect(page.locator("#s-mail")).toBeVisible();
+    await expect(page.locator("#s-name")).toBeHidden();
+    await expect(page.locator("[data-u-step-count]")).toHaveText("Step 2 of 2");
+    await expect(page.locator("[data-u-step-list] li").nth(1)).toHaveAttribute("aria-current", "step");
+    await expect(page.locator("[data-u-step-list] li").first()).toHaveAttribute("data-u-complete", "true");
+    await expect(page.locator("#s-mail")).not.toHaveAttribute("aria-invalid", /./);
+    // An error on step two goes when Back is pressed, and the earlier value is kept.
+    await next(page).click();
+    await expect(summary(page)).toBeVisible();
+    expect(await page.title()).toBe("Error: Intake");
+    await page.locator("[data-u-back]").click();
+    await expect(summary(page)).toBeHidden();
+    expect(await page.title()).toBe("Intake");
+    await expect(page.locator("#s-name")).toHaveValue("Ada");
+    await expect(page.locator("[data-u-step-count]")).toHaveText("Step 1 of 2");
+  });
+
+  test("the last step fires uniform:submit with wait(), busy like a one-page form, and rotates nothing else", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.evaluate(() => {
+      window.__events = [];
+      document.addEventListener("uniform:submit", (event) => {
+        window.__events.push(Object.keys(event.detail).sort().join());
+        event.detail.wait(new Promise((resolve) => (window.__finish = resolve)));
+      });
+    });
+    await page.locator("#s-name").fill("Ada");
+    await next(page).click();
+    expect(await page.evaluate(() => window.__events.length)).toBe(0); // advancing is not a submit
+    await page.locator("#s-mail").fill("ada@example.com");
+    await next(page).click();
+    expect(await page.evaluate(() => window.__events)).toEqual(["key,wait"]);
+    await expect(next(page)).toHaveAttribute("aria-busy", "true");
+    await expect(next(page)).toHaveAttribute("aria-disabled", "true");
+    await expect(page.locator("[role=status]")).toHaveText("Sending now");
+    await next(page).click({ force: true });
+    expect(await page.evaluate(() => window.__events.length)).toBe(1);
+    await page.evaluate(() => window.__finish());
+    await expect(next(page)).not.toHaveAttribute("aria-busy", /./);
+    await expect(page.locator("[role=status]")).toHaveText("");
+  });
+
+  test("a rejected wait dispatches uniform:submit-error and shows the failed string", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+      window.__errors = [];
+      document.addEventListener("uniform:submit-error", (e) => window.__errors.push(String(e.detail.error)));
+      document.addEventListener("uniform:submit", (e) => e.detail.wait(Promise.reject(new Error("offline"))));
+    });
+    await page.locator("#s-name").fill("Ada");
+    await next(page).click();
+    await page.locator("#s-mail").fill("ada@example.com");
+    await next(page).click();
+    await expect(page.locator("[role=status]")).toHaveText("Something went wrong. Try again.");
+    expect(await page.evaluate(() => window.__errors)).toEqual(["Error: offline"]);
+  });
+
+  test("without wait() the browser submits with POST and no data lands in the URL", async ({ page }) => {
+    const requests = [];
+    await page.route("**/intake-post*", async (route) => {
+      requests.push({ method: route.request().method(), url: route.request().url() });
+      await route.fulfill({ contentType: "text/html", body: "<p>done</p>" });
+    });
+    await open(page);
+    await page.locator("#s-name").fill("Ada");
+    await next(page).click();
+    await page.locator("#s-mail").fill("ada@example.com");
+    await next(page).click();
+    await expect.poll(() => requests.length).toBe(1);
+    expect(requests[0].method).toBe("POST");
+    expect(requests[0].url).not.toMatch(/[?]|Ada|example\.com/);
+  });
+
+  test("dispose restores the form: no summary, no title prefix, no aria-invalid", async ({ page }) => {
+    await open(page);
+    await next(page).click();
+    await expect(summary(page)).toBeVisible();
+    await page.evaluate(() => window.__dispose());
+    await expect(summary(page)).toHaveCount(0);
+    expect(await page.title()).toBe("Intake");
+    await expect(page.locator("#s-name")).not.toHaveAttribute("aria-invalid", /./);
   });
 });

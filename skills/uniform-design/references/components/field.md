@@ -42,7 +42,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Limitations
 
 - Validation reads the browser's constraint validation and the number parser; rules beyond those (cross-field checks, server lookups) are application code that calls setCustomValidity.
-- A multi-step form (data-u-stepper) validates each step itself and does not show an error summary.
+- A multi-step form (data-u-stepper) validates one step at a time through the validation part: the same error summary, title prefix and focus move as a one-page form.
 - No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes

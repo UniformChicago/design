@@ -155,10 +155,10 @@ test("the changelog's unreleased section has an upgrade block that covers what a
     "1rem",
     "1.1",
     "UniformCalculator",
-    "stepper.error",
+    "validation.failed",
     "format.notApplicable",
     "format.unknown",
-    "uniform:complete-error",
+    "uniform:submit-error",
     "read-only",
   ])
     assert.ok(block.includes(needle), `upgrade block mentions ${needle}`);

@@ -100,12 +100,15 @@ if (form) {
       review.append(dt, dd);
     }
   });
-  form.addEventListener("uniform:complete", () => {
-    if (!persist()) {
-      status.textContent = t("example.planFailed");
-      return;
-    }
-    location.href = "dashboard.html";
+  form.addEventListener("uniform:submit", (event) => {
+    // The sample keeps its plan in this browser and opens the dashboard itself: no request is sent.
+    event.detail.wait(
+      new Promise((resolve, reject) => {
+        if (!persist()) return reject(new Error(t("example.planFailed")));
+        location.href = "dashboard.html";
+        resolve();
+      }),
+    );
   });
 }
 for (const name of ["stage", "goal", "checkin"]) {

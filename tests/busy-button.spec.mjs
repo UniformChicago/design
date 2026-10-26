@@ -25,7 +25,7 @@ test("the stepper submit stays focused, ignores repeats and clears when done", a
   await page.evaluate(() => {
     window.__completions = 0;
     document.addEventListener(
-      "uniform:complete",
+      "uniform:submit",
       (event) => {
         event.stopPropagation();
         window.__completions++;
@@ -46,8 +46,8 @@ test("the stepper submit stays focused, ignores repeats and clears when done", a
   await next.dispatchEvent("click");
   expect(await page.evaluate(() => window.__completions)).toBe(1);
   await page.evaluate(() => window.__finish());
-  await expect(next).toHaveAttribute("aria-busy", "false");
-  await expect(next).toHaveAttribute("aria-disabled", "false");
+  await expect(next).not.toHaveAttribute("aria-busy", /./);
+  await expect(next).not.toHaveAttribute("aria-disabled", /./);
   await expect(page.locator("#form-status")).toHaveText("");
   await next.click();
   expect(await page.evaluate(() => window.__completions)).toBe(2);

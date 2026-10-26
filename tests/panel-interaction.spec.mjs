@@ -184,7 +184,7 @@ test.describe("context menu dismissal", () => {
 });
 
 test.describe("stepper completion", () => {
-  test("a rejected wait shows the error, leaves the busy state and dispatches uniform:complete-error", async ({
+  test("a rejected wait shows the error, leaves the busy state and dispatches uniform:submit-error", async ({
     page,
   }) => {
     await page.goto(SITE + "/workflows/");
@@ -194,11 +194,11 @@ test.describe("stepper completion", () => {
     await next.click();
     await page.evaluate(() => {
       window.__errors = [];
-      document.addEventListener("uniform:complete-error", (event) =>
+      document.addEventListener("uniform:submit-error", (event) =>
         window.__errors.push(String(event.detail.error)),
       );
       document.addEventListener(
-        "uniform:complete",
+        "uniform:submit",
         (event) => {
           event.stopPropagation();
           event.detail.wait(Promise.reject(new Error("offline")));
@@ -208,8 +208,8 @@ test.describe("stepper completion", () => {
     });
     await next.click();
     await expect(page.locator("#form-status")).toHaveText(/Something went wrong/);
-    await expect(next).toHaveAttribute("aria-busy", "false");
-    await expect(next).toHaveAttribute("aria-disabled", "false");
+    await expect(next).not.toHaveAttribute("aria-busy", /./);
+    await expect(next).not.toHaveAttribute("aria-disabled", /./);
     expect(await page.evaluate(() => window.__errors)).toEqual(["Error: offline"]);
     // The next attempt starts clean.
     await next.click();
