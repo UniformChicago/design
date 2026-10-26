@@ -33,8 +33,12 @@ test("onboarding validates, saves, resumes and opens a matching dashboard", asyn
   await page.goto(base);
   await expect(page.locator("#onboarding")).toHaveAttribute("data-u-ready", "");
   await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.getByLabel("Where are you in your journey?")).toBeFocused();
+  // Same as a one-page form: the error summary takes focus and links to the field.
+  await expect(page.locator(".u-error-summary")).toBeFocused();
+  expect(await page.title()).toMatch(/^Error: /);
   await expect(page.locator("#stage-error")).toBeVisible();
+  await page.locator(".u-error-summary a").click();
+  await expect(page.getByLabel("Where are you in your journey?")).toBeFocused();
   await page.getByLabel("Where are you in your journey?").selectOption("Preparing an application");
   await page.getByRole("button", { name: "Save draft" }).click();
   await page.reload();

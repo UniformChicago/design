@@ -226,6 +226,15 @@ register(
     listen(form, "change", recheck);
     listen(form, "focusout", recheck);
     const submit = (event, last = true) => {
+      // A check that throws must never let the browser submit unchecked data.
+      try {
+        return run(event, last);
+      } catch (error) {
+        event.preventDefault();
+        throw error;
+      }
+    };
+    const run = (event, last) => {
       if (busy) return (event.preventDefault(), "invalid");
       submitted = true;
       for (const el of fields()) mark(el, check(el));
@@ -309,7 +318,10 @@ register(
       form.noValidate = false;
       delete form.dataset.uReady;
     });
-    form.noValidate = true;
-    form.dataset.uReady = "";
+    // A stepper owns its own novalidate and ready, set once it has mounted: a failed stepper stays a plain form.
+    if (!stepped) {
+      form.noValidate = true;
+      form.dataset.uReady = "";
+    }
   },
 );

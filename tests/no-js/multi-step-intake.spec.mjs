@@ -43,11 +43,16 @@ test("the form submits natively with every step's values", async ({ page }) => {
   await page.goto(url);
   await page.locator("#stage").selectOption("Preparing an application");
   await page.locator("#notes").fill("Gather records");
-  await Promise.all([
-    page.waitForURL(/dashboard\.html\?/),
-    page.getByRole("button", { name: "Open dashboard" }).click(),
-  ]);
-  const params = new URL(page.url()).searchParams;
-  expect(params.get("stage")).toBe("Preparing an application");
-  expect(params.get("notes")).toBe("Gather records");
+  // Without script the browser POSTs every step's values in the body; nothing lands in the URL.
+  let request;
+  await page.route("**/dashboard.html*", async (route) => {
+    request = route.request();
+    await route.fulfill({ contentType: "text/html", body: "<p>received</p>" });
+  });
+  await page.getByRole("button", { name: "Open dashboard" }).click();
+  await expect.poll(() => request?.method()).toBe("POST");
+  expect(new URL(request.url()).search).toBe("");
+  const body = new URLSearchParams(request.postData());
+  expect(body.get("stage")).toBe("Preparing an application");
+  expect(body.get("notes")).toBe("Gather records");
 });

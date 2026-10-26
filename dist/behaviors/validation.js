@@ -209,6 +209,14 @@
         listen(form, "change", recheck);
         listen(form, "focusout", recheck);
         const submit = (event, last = true) => {
+          try {
+            return run(event, last);
+          } catch (error) {
+            event.preventDefault();
+            throw error;
+          }
+        };
+        const run = (event, last) => {
           if (busy) return (event.preventDefault(), "invalid");
           submitted = true;
           for (const el of fields()) mark(el, check(el));
@@ -285,8 +293,10 @@
           form.noValidate = false;
           delete form.dataset.uReady;
         });
-        form.noValidate = true;
-        form.dataset.uReady = "";
+        if (!stepped) {
+          form.noValidate = true;
+          form.dataset.uReady = "";
+        }
       },
     );
   });
