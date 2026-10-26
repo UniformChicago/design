@@ -49,7 +49,7 @@
     "u-map-surface": "u-map__surface",
     "u-map-canvas": "u-map__canvas",
     "u-map-selection": "u-map__selection",
-    "u-map-views": "u-map__views",
+    "u-map-views": "u-segmented",
     "u-map-toolbar": "u-map__toolbar",
     "u-map-guide": "u-map__guide",
     "u-map-review-controls": "u-map__review",

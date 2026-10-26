@@ -112,20 +112,48 @@
       >
     </div>
     <button type="button" class="u-button u-button--quiet" data-u-map-clear>Clear filter</button>
-    <div class="u-map__views" role="group" aria-label="View">
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="both" aria-pressed="true">
-        Map and list
-      </button>
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="list" aria-pressed="false">
-        List only
-      </button>
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="map" aria-pressed="false">
-        Map only
-      </button>
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="gallery" aria-pressed="false">
-        Gallery
-      </button>
-    </div>
+    <fieldset class="u-segmented">
+      <legend>View</legend>
+      <div class="u-segmented__track">
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="both"
+            data-u-map-view="both"
+            checked
+          /><span class="u-segmented__label">Map and list</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="list"
+            data-u-map-view="list"
+          /><span class="u-segmented__label">List only</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="map"
+            data-u-map-view="map"
+          /><span class="u-segmented__label">Map only</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="gallery"
+            data-u-map-view="gallery"
+          /><span class="u-segmented__label">Gallery</span></label
+        >
+      </div>
+    </fieldset>
     <p class="u-hint" data-u-map-count role="status">5 properties · 4 on map</p>
   </div>
   <p class="u-sr" data-u-map-announcement role="status"></p>
@@ -170,7 +198,7 @@
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
-        <h2 class="u-section-heading">Courtyard house</h2>
+        <h2 class="u-card__title">Courtyard house</h2>
         <p>3 beds · 2 baths</p>
         <strong>$425,000</strong>
         <p class="u-hint">Sample location</p>
@@ -185,12 +213,16 @@
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Courtyard house"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -208,7 +240,7 @@
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-section-heading">Terrace apartment</h2>
+        <h2 class="u-card__title">Terrace apartment</h2>
         <p>2 beds · 2 baths</p>
         <strong>$310,000</strong>
         <p class="u-hint">Sample location</p>
@@ -223,12 +255,16 @@
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Terrace apartment"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -246,7 +282,7 @@
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
-        <h2 class="u-section-heading">Garden house</h2>
+        <h2 class="u-card__title">Garden house</h2>
         <p>4 beds · 3 baths</p>
         <strong>$560,000</strong>
         <p class="u-hint">Sample location</p>
@@ -261,12 +297,16 @@
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Garden house"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -284,7 +324,7 @@
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-section-heading">Courtyard flat</h2>
+        <h2 class="u-card__title">Courtyard flat</h2>
         <p>2 beds · 1 bath</p>
         <strong>$285,000</strong>
         <p class="u-hint">Nearby sample location · About 180 m from Courtyard house</p>
@@ -299,12 +339,16 @@
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Courtyard flat"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -320,7 +364,7 @@
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-section-heading">Corner studio</h2>
+        <h2 class="u-card__title">Corner studio</h2>
         <p>Studio · 1 bath</p>
         <strong>$195,000</strong>
         <p class="u-hint" id="studio-location"><span class="u-tag u-tag--warn">Location unknown</span></p>
@@ -335,12 +379,16 @@
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Corner studio"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <div class="u-empty" data-u-map-empty hidden>
@@ -438,17 +486,17 @@
       ></div>
     </div>
   </div>
-  <section
-    class="u-map__selection"
-    id="map-selection"
-    tabindex="-1"
-    aria-label="Selected property details"
-    data-u-scroll-lock
-  >
-    <div class="u-map__sheet">
+  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
+    <div
+      class="u-sheet u-sheet--inline u-map__sheet"
+      id="map-sheet"
+      aria-labelledby="map-sheet-title"
+      data-u-scroll-lock
+    >
       <button
         type="button"
-        class="u-icon-button u-icon-button--overlay u-map__dismiss"
+        class="u-icon-button u-icon-button--overlay u-sheet__close u-map__dismiss"
+        data-u-sheet-close
         data-u-map-dismiss
         aria-label="Clear selection"
         title="Clear selection"
@@ -494,7 +542,7 @@
         </div>
         <div class="u-property">
           <div>
-            <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+            <h2 class="u-section-heading" id="map-sheet-title" data-u-selection-title>Property details</h2>
             <span class="u-tag" data-u-selection-kind></span>
             <p class="u-property__price" data-u-selection-price></p>
             <dl class="u-property__facts">

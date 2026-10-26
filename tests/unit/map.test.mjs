@@ -267,10 +267,13 @@ test("Leaflet sits behind the adapter interface and loads a raster tile provider
   assert.equal(h.state.tiles.url, "https://tiles.example/{z}/{x}/{y}.png");
   assert.equal(h.state.tiles.options.maxZoom, 16);
   assert.equal(h.state.controls[0].element.children[0], "Example tiles", "the provider's own attribution");
-  // Three failed tiles with none loaded fail the provider; one loaded tile makes it ready.
+  // A view that settles with no tile loaded and some failed fails the provider; one loaded tile makes it ready.
   events.tileerror();
   events.tileerror();
   events.tileerror();
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(states.at(-1), ["loading", undefined], "three lost tiles alone are not yet a failure");
+  events.load();
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(states.at(-1), ["error", "Map tiles failed to load"]);
   api.destroy();
@@ -286,6 +289,42 @@ test("Leaflet sits behind the adapter interface and loads a raster tile provider
   await new Promise((resolve) => setImmediate(resolve));
   assert.deepEqual(states.at(-1), ["ready"]);
   again.destroy();
+});
+
+test("Leaflet fails its provider on tile loss after it was ready, by the shared rule", async () => {
+  const lose = async (losses, loads = 0) => {
+    const h = harness();
+    const events = {};
+    h.L.tileLayer = () => ({
+      on: (name, fn) => (events[name] = fn),
+      addTo() {
+        return this;
+      },
+      remove() {},
+    });
+    const states = [];
+    const api = h.mount(h.root, {
+      leaflet: h.L,
+      records,
+      provider: { tiles: "https://tiles.example/{z}/{x}/{y}.png" },
+      onState: (state, error) => states.push([state, error?.message]),
+    });
+    events.tileload();
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.deepEqual(states.at(-1), ["ready", undefined]);
+    for (let i = 0; i < loads; i++) events.tileload();
+    for (let i = 0; i < losses; i++) events.tileerror();
+    await new Promise((resolve) => setImmediate(resolve));
+    api.destroy();
+    return states.at(-1);
+  };
+  // One or a few lost tiles are a flaky network: the map stays ready.
+  assert.deepEqual(await lose(1), ["ready", undefined]);
+  assert.deepEqual(await lose(2, 10), ["ready", undefined]);
+  // Many lost tiles in the window fail it: by count (6) ...
+  assert.deepEqual(await lose(6, 20), ["error", "Map tiles failed to load"]);
+  // ... or by share (more than half of at least four requests).
+  assert.deepEqual(await lose(4), ["error", "Map tiles failed to load"]);
 });
 
 test("Leaflet draws overlays in the chart roles and toggles them", () => {

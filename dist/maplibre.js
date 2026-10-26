@@ -338,12 +338,16 @@
       let failed = false;
       let ready = false;
       const fail = (error) => {
-        if (!disposed && epoch === generation) {
+        if (!disposed && epoch === generation && !failed) {
           failed = true;
           clearTimeout(timer);
           onState("error", error);
         }
       };
+      // One failure rule for every renderer (map-list.js): a few lost tiles are counted, a lot of them, before
+      // or after the map was ready, fail the provider.
+      let lastError;
+      const health = kit.tileHealth(() => fail(lastError ?? new Error("Map tiles failed to load")));
       try {
         map = new M.Map({
           container: root,
@@ -426,8 +430,16 @@
         on("moveend", sync);
         on("move", () => moves.forEach((callback) => callback()));
         on("resize", sync);
-        on("error", (event) => fail(event.error));
+        on("sourcedata", (event) => event?.tile?.state === "loaded" && health.loaded());
+        on("error", (event) => {
+          lastError = event.error;
+          // A tile or source error is one lost request. Anything else (the style, a sprite, a glyph) before the
+          // map is ready is fatal; after it, it is one more failed request.
+          if (event.tile || event.sourceId !== undefined || ready) health.failed();
+          else fail(event.error);
+        });
         on("idle", () => {
+          if (!ready) health.settled();
           if (!disposed && epoch === generation && !failed && !ready) {
             ready = true;
             clearTimeout(timer);

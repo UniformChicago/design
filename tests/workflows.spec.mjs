@@ -2,9 +2,13 @@ import { test, expect } from "@playwright/test";
 import { SITE } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
 const base = SITE + "/workflows/";
+// Where focus lands when details open: the sheet's heading on a phone (the sheet script's start point), the
+// details region on a wider screen.
+const details = (page) =>
+  page.locator(page.viewportSize().width <= 700 ? "#map-sheet-title" : "#map-selection");
 const dismissSelection = async (page) => {
   if (page.viewportSize().width <= 700) {
-    await page.locator("#map-selection").focus();
+    await page.locator("#map-sheet-title").focus();
     await page.keyboard.press("Escape");
   } else await page.getByRole("button", { name: "Clear selection", exact: true }).click();
 };
@@ -29,6 +33,13 @@ test.beforeEach(async ({ page }) => {
     route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) }),
   );
 });
+// A view is chosen the way a person does: by pressing its segment (the radio under it is transparent).
+async function chooseView(page, name) {
+  const radio = page.getByRole("radio", { name, exact: true });
+  await page.locator(".u-segmented__option").filter({ has: radio }).click();
+  await expect(radio).toBeChecked();
+}
+
 test("onboarding validates, saves, resumes and opens a matching dashboard", async ({ page }) => {
   await page.goto(base);
   await expect(page.locator("#onboarding")).toHaveAttribute("data-u-ready", "");
@@ -162,18 +173,18 @@ test("map filtering retains unlocated records and clears hidden selection", asyn
   await page.getByRole("button", { name: "Clear filter", exact: true }).click();
   await expect(page.locator("[data-u-map-count]")).toHaveText("5 properties · 4 on map");
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.getByRole("button", { name: "Map only", exact: true }).click();
+  await chooseView(page, "Map only");
   await expect(page.locator(".u-map__results")).toBeHidden();
   // Selecting Courtyard house zoomed in to it; bring every result back into view first.
   await page.getByRole("button", { name: "Fit all results" }).click();
   await page.getByRole("button", { name: "Select Terrace apartment, $310,000" }).click();
   // Mobile pointer selection reveals and focuses details, just like keyboard selection.
-  await expect(page.locator("#map-selection")).toBeFocused();
+  await expect(details(page)).toBeFocused();
   await dismissSelection(page);
   await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
   await page.getByRole("button", { name: "Select Terrace apartment, $310,000" }).focus();
   await page.keyboard.press("Enter");
-  await expect(page.locator("#map-selection")).toBeFocused();
+  await expect(details(page)).toBeFocused();
   await expect(page.locator("[data-u-map-selection]")).toContainText("Terrace apartment");
 });
 
@@ -217,13 +228,13 @@ test("map failure and retry preserve filters and selection", async ({ page }) =>
   await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
   await page.setViewportSize({ width: 390, height: 844 });
   await dismissSelection(page);
-  await page.getByRole("button", { name: "Map only", exact: true }).click();
+  await chooseView(page, "Map only");
   await expect(page.locator(".u-map__canvas")).toBeHidden();
   await page.getByRole("button", { name: "Retry map" }).click();
   await expect(page.locator(".u-map__canvas")).toBeVisible();
   await expect(page.getByLabel("Property type")).toHaveValue("House");
   await expect(page.getByLabel("Simulated renderer state")).toBeFocused();
-  await page.getByRole("button", { name: "Map and list", exact: true }).click();
+  await chooseView(page, "Map and list");
   await page.locator('[data-u-select="courtyard"]').click();
   await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
 });
@@ -283,16 +294,31 @@ for (const width of [390, 1280]) {
         .locator(".u-toolbar")
         .first()
         .evaluate((toolbar) =>
-          [...toolbar.querySelectorAll("input, select, button")].map((control) => {
+          // A segmented switcher is one control: its track is measured, not the radios inside it.
+          [
+            ...toolbar.querySelectorAll(
+              "input:not(.u-segmented__input), select, button, .u-segmented__track",
+            ),
+          ].map((control) => {
             const { top, bottom, height } = control.getBoundingClientRect();
-            return { top, bottom, height };
+            return { top, bottom, height, track: control.matches(".u-segmented__track") };
           }),
         );
-      for (const box of boxes) expect(box.height).toBeCloseTo(48, 0);
+      // A track holds the shared control height plus its own 2px padding and 1px border at the touch size
+      // (coarse pointers keep every segment at 44px), and it wraps into more rows on a narrow screen; it is
+      // never shorter than a control.
+      for (const box of boxes) {
+        if (box.track) expect(box.height).toBeGreaterThanOrEqual(47.5);
+        else expect(box.height).toBeCloseTo(48, 0);
+      }
       if (width === 1280) {
         for (const box of boxes) {
-          expect(box.top).toBeCloseTo(boxes[0].top, 0);
-          expect(box.bottom).toBeCloseTo(boxes[0].bottom, 0);
+          if (box.track)
+            expect(box.bottom).toBeCloseTo(boxes[0].bottom, 0); // taller on a coarse pointer, same baseline
+          else {
+            expect(box.top).toBeCloseTo(boxes[0].top, 0);
+            expect(box.bottom).toBeCloseTo(boxes[0].bottom, 0);
+          }
         }
       }
     }
@@ -383,14 +409,14 @@ for (const width of [390, 1280]) {
         expect(
           await page.locator("#map-selection").evaluate((el) => el.scrollHeight <= el.clientHeight),
         ).toBe(true);
-      else expect((await page.locator("#map-selection").boundingBox()).height).toBeCloseTo(900, 2);
+      else expect((await page.locator(".u-sheet__dialog").boundingBox()).height).toBeCloseTo(900, 2);
       await page.locator("[data-u-selection-review]").scrollIntoViewIfNeeded();
       await expect(page.locator("[data-u-selection-review]")).toBeInViewport();
       if (width > 700)
         expect(
           await page.locator("#map-selection").evaluate((el) => el.scrollHeight <= el.clientHeight),
         ).toBe(true);
-      else expect((await page.locator("#map-selection").boundingBox()).height).toBeCloseTo(900, 2);
+      else expect((await page.locator(".u-sheet__dialog").boundingBox()).height).toBeCloseTo(900, 2);
       await leaveMobileDetails(page);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -416,6 +442,7 @@ test("desktop listing gallery aligns its edges and keeps a compact height", asyn
 test("property cards select from their photo or text and support keyboard activation", async ({ page }) => {
   await page.goto(base + "map.html");
   const card = page.locator('[data-u-record="courtyard"]');
+  await card.scrollIntoViewIfNeeded(); // the segmented view switcher may wrap to two rows on a phone
   const box = await card.boundingBox();
   await page.mouse.click(box.x + box.width / 2, box.y + 30);
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Courtyard house");
@@ -515,9 +542,7 @@ test("property context actions support right-click, keyboard navigation and touc
   await page.keyboard.press("ArrowDown");
   await page.keyboard.press("Enter");
   // Saving from the menu changes the shortlist and leaves the details closed.
-  await expect(page.locator('[data-u-record="courtyard"] .u-map-card__note')).toHaveText(
-    "Saved to shortlist.",
-  );
+  await expect(page.locator(".u-toast__message")).toHaveText("Saved to shortlist.");
   await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
   await trigger.focus();
   await page.keyboard.press("Shift+F10");
@@ -527,14 +552,15 @@ test("property context actions support right-click, keyboard navigation and touc
   await expect(trigger).toHaveAttribute("aria-pressed", "false");
   await page.locator('[data-u-record="courtyard"] .u-context-trigger').click();
   await menu.getByRole("menuitem", { name: "View details" }).click();
-  await expect(page.locator("#map-selection")).toBeFocused();
-  expect(await page.locator("#property-context").getAttribute("style")).toBeNull();
+  await expect(details(page)).toBeFocused();
+  // The closed menu keeps no position behind (the popover's toggle event clears it, a task later).
+  await expect(page.locator("#property-context")).not.toHaveAttribute("style", /\S/);
 });
 test("gallery hides the map, keeps selection and applies column and card preferences", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "map.html");
   await page.locator('[data-u-select="courtyard"]').click();
-  await page.getByRole("button", { name: "Gallery", exact: true }).click();
+  await chooseView(page, "Gallery");
   await expect(page.locator(".u-map__surface")).toBeHidden();
   await expect(page.locator(".u-map-card:visible")).toHaveCount(5);
   await page.getByText("Gallery settings", { exact: true }).click();
@@ -545,7 +571,7 @@ test("gallery hides the map, keeps selection and applies column and card prefere
   const first = await page.locator(".u-map-card").first().boundingBox();
   const second = await page.locator(".u-map-card").nth(1).boundingBox();
   expect(first.y).toBeCloseTo(second.y, 0);
-  await page.getByRole("button", { name: "Map and list", exact: true }).click();
+  await chooseView(page, "Map and list");
   await expect(page.locator(".u-map__surface")).toBeVisible();
   await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
 });
@@ -573,13 +599,13 @@ test("desktop map, list and combined views retain selection and filters", async 
   await expect(page.locator(".u-map__layout")).toHaveAttribute("data-u-view", "both");
   await page.locator('[data-u-select="courtyard"]').click();
   await page.getByLabel("Property type").selectOption("House");
-  await page.getByRole("button", { name: "List only", exact: true }).click();
+  await chooseView(page, "List only");
   await expect(page.locator(".u-map__surface")).toBeHidden();
   await expect(page.locator(".u-map__results")).toBeVisible();
-  await page.getByRole("button", { name: "Map only", exact: true }).click();
+  await chooseView(page, "Map only");
   await expect(page.locator(".u-map__results")).toBeHidden();
   await expect(page.locator(".u-map__surface")).toBeVisible();
-  await page.getByRole("button", { name: "Map and list", exact: true }).click();
+  await chooseView(page, "Map and list");
   await expect(page.locator(".u-map__results")).toBeVisible();
   await expect(page.locator(".u-map__surface")).toBeVisible();
   await expect(page.getByLabel("Property type")).toHaveValue("House");
@@ -635,10 +661,11 @@ test("first mobile selection in map and list reveals details and can reopen afte
   for (const id of ["courtyard", "studio"]) {
     await page.locator(`[data-u-select="${id}"]`).click();
     await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
-    await expect(page.locator("#map-selection")).toBeFocused();
-    const panel = await page.locator("#map-selection").boundingBox();
+    await expect(details(page)).toBeFocused();
+    const panel = await page.locator(".u-map__sheet").boundingBox();
     expect(panel.y).toBeGreaterThanOrEqual(0);
-    expect(panel.y).toBeLessThan(120);
+    // The sheet opens at its peek: its top is within the upper 60% of the screen, so the details show.
+    expect(panel.y).toBeLessThan(844 * 0.6);
     await dismissSelection(page);
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
   }

@@ -152,13 +152,12 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
     const width = await page.evaluate(() => innerWidth);
     const handle = await page.evaluate(() => {
       const sheet = document.querySelector(".u-map__sheet");
-      if (!sheet) return null;
-      const style = getComputedStyle(sheet, "::before");
-      return {
-        start: parseFloat(style.marginLeft),
-        end: parseFloat(style.marginRight),
-        width: parseFloat(style.width),
-      };
+      const handle = sheet?.querySelector(".u-sheet__handle");
+      if (!handle) return null;
+      // The handle is a button across the sheet's bar, with its pill centered in it whichever way it faces.
+      const box = handle.getBoundingClientRect();
+      const from = sheet.getBoundingClientRect();
+      return { start: box.left - from.left, end: from.right - box.right, width: box.width };
     });
     await context.close();
     return { boxes, width, handle };

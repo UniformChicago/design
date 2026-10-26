@@ -70,7 +70,7 @@ test("className and class object values, classList calls, getElementsByClassName
   ].join("\n");
   const after = [
     `el.className = "u-map__canvas";`,
-    `const props = { className: "u-map__guide", class: 'u-map__views' };`,
+    `const props = { className: "u-map__guide", class: 'u-segmented' };`,
     `el.classList.add("u-map__selection", "u-panel");`,
     `el.classList.toggle('u-map__surface', on);`,
     `el.classList.replace("u-map__results", "u-map__layout");`,

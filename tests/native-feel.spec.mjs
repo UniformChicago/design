@@ -37,8 +37,8 @@ test.describe("finger-tracking sheets", () => {
     const sheet = page.locator(".u-map__sheet");
     const top = () => sheet.evaluate((element) => Math.round(element.getBoundingClientRect().top) + 0);
     // It opens at its peek position; expand it, then drag.
-    await expect(page.locator(".u-map__selection")).toHaveAttribute("data-u-state", "peek");
-    await page.locator(".u-map__selection").evaluate((element) => {
+    await expect(sheet).toHaveAttribute("data-u-state", "peek");
+    await page.locator(".u-sheet__dialog").evaluate((element) => {
       element.scrollTo({ top: element.querySelector(".u-map__sheet").offsetTop, behavior: "instant" });
     });
     await expect.poll(top).toBe(0);
@@ -64,12 +64,15 @@ test.describe("finger-tracking sheets", () => {
     await touch.moveTo(200, 560, 12);
     await page.waitForTimeout(250);
     await touch.up();
-    await expect(page.locator(".u-map__selection")).toHaveAttribute("data-u-state", "peek");
+    await expect(sheet).toHaveAttribute("data-u-state", "peek");
     await expect.poll(top).toBeGreaterThan(phone.height * 0.3);
-    // A drag from the peek down past the threshold dismisses it.
+    // A drag from the peek down past the threshold dismisses it. It starts on the sheet: the page above a
+    // peeking sheet stays usable, so a touch there is the page's.
     touch = await finger(page);
-    await touch.down(200, 400);
-    await touch.moveTo(200, 800, 12);
+    await expect.poll(top).toBeCloseTo(page.viewportSize().height * 0.55, -1); // settled at the peek (55dvh)
+    const grab = (await top()) + 20; // on the handle bar, inside the screen whatever its height
+    await touch.down(200, grab);
+    await touch.moveTo(200, page.viewportSize().height - 4, 12);
     await page.waitForTimeout(250);
     await touch.up();
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
@@ -115,10 +118,10 @@ test.describe("finger-tracking sheets", () => {
     await page.setViewportSize(phone);
     await page.goto(map);
     await page.locator('[data-u-select="courtyard"]').click();
-    const details = page.locator(".u-map__selection");
+    const details = page.locator(".u-sheet__dialog");
     await expect(details).toHaveCSS("scroll-snap-type", "y mandatory");
     await expect(details).toHaveCSS("overscroll-behavior-y", "contain");
-    const handle = await page.locator(".u-map__sheet").evaluate((element) => ({
+    const handle = await page.locator(".u-map__sheet .u-sheet__handle").evaluate((element) => ({
       width: getComputedStyle(element, "::before").width,
       height: getComputedStyle(element, "::before").height,
     }));
@@ -140,7 +143,29 @@ test.describe("finger-tracking sheets", () => {
     await expect(viewer).toBeHidden();
   });
 
-  test("the map sheet's grab handle sits inside the sheet with equal space above and below, for every listing", async ({
+  // The sheet has risen and its scroll has settled at the peek: neither the rise nor a snap is still moving.
+  // Measuring before that reads the sheet mid-flight, which is what made the handle test flaky on WebKit.
+  const atRest = async (page) => {
+    await expect(page.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
+    await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
+    await page.evaluate(
+      () =>
+        new Promise((resolve) => {
+          const shell = document.querySelector(".u-sheet__dialog[open]");
+          let last = -1;
+          let still = 0;
+          const frame = () => {
+            still = shell.scrollTop === last ? still + 1 : 0;
+            last = shell.scrollTop;
+            if (still >= 3) resolve();
+            else requestAnimationFrame(frame);
+          };
+          frame();
+        }),
+    );
+  };
+
+  test("the map sheet's grab handle is a button across the bar, centered, for every listing", async ({
     page,
   }) => {
     await page.setViewportSize(phone);
@@ -151,32 +176,111 @@ test.describe("finger-tracking sheets", () => {
     expect(ids.length).toBeGreaterThan(1);
     for (const id of ids) {
       await page.locator(`[data-u-select="${id}"]`).first().click();
-      const details = page.locator(".u-map__selection");
-      await expect.poll(() => details.evaluate((element) => element.scrollTop)).toBeGreaterThan(100);
+      await atRest(page);
       const m = await page.locator(".u-map__sheet").evaluate((sheet) => {
-        const handle = getComputedStyle(sheet, "::before");
         const top = sheet.getBoundingClientRect().top;
-        const above = parseFloat(handle.marginTop);
-        // The content starts right after the dismiss control; the handle is centered between that and the edge.
-        const control = sheet.querySelector(".u-map__dismiss");
-        const next = [...sheet.children]
-          .slice([...sheet.children].indexOf(control) + 1)
-          .find((c) => getComputedStyle(c).position !== "absolute" && c.getBoundingClientRect().height > 0);
-        const below = next.getBoundingClientRect().top - top - above - parseFloat(handle.height);
-        const dismiss = control.getBoundingClientRect();
+        const handle = sheet.querySelector(".u-sheet__handle").getBoundingClientRect();
+        const pill = getComputedStyle(sheet.querySelector(".u-sheet__handle"), "::before");
+        const close = sheet.querySelector(".u-map__dismiss").getBoundingClientRect();
+        // The bar ends where the content starts: the first visible block after the close button.
+        const next = [...sheet.children].find(
+          (c) =>
+            !c.matches(".u-sheet__handle, .u-map__dismiss, .u-sr") &&
+            c.getBoundingClientRect().height > 0 &&
+            getComputedStyle(c).display !== "none",
+        );
         return {
-          above,
-          below,
-          dismissBottom: dismiss.bottom - top,
-          bar: above + parseFloat(handle.height) + below,
+          bar: handle.height,
+          width: handle.width,
+          sheet: sheet.clientWidth,
+          pill: [pill.width, pill.height],
+          closeTop: close.top - top,
+          closeBottom: close.bottom - top,
+          contentTop: next.getBoundingClientRect().top - top,
         };
       });
-      expect(Math.abs(m.above - m.below), `${id}: ${JSON.stringify(m)}`).toBeLessThan(1);
-      expect(m.above).toBeGreaterThanOrEqual(8);
-      expect(m.dismissBottom).toBeLessThanOrEqual(m.bar + 0.5);
-      await details.evaluate(scrollToDismissed);
+      expect(m.bar, id).toBeGreaterThanOrEqual(44);
+      expect(Math.abs(m.width - m.sheet), `${id} spans the sheet`).toBeLessThan(2);
+      expect(m.pill).toEqual(["40px", "5px"]);
+      // The close control sits inside the bar, and the bar is all that precedes the content.
+      expect(m.closeBottom, id).toBeLessThanOrEqual(m.bar + 1.5);
+      expect(m.closeTop, id).toBeGreaterThanOrEqual(0);
+      expect(m.contentTop, id).toBeGreaterThanOrEqual(m.bar - 1);
+      await page.locator(".u-sheet__dialog").evaluate(scrollToDismissed);
       await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
     }
+  });
+
+  test("one grab handle: the map's sheet and a plain u-sheet draw the same handle", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.goto(map);
+    // A plain sheet, mounted next to the map by the same script.
+    await page.evaluate(() => {
+      const scope = document.createElement("div");
+      const sheet = document.createElement("section");
+      sheet.className = "u-sheet";
+      sheet.id = "drift";
+      sheet.setAttribute("aria-labelledby", "drift-title");
+      const title = document.createElement("h2");
+      title.id = "drift-title";
+      title.textContent = "Drift";
+      sheet.append(title);
+      scope.append(sheet);
+      document.body.append(scope);
+      globalThis.UniformInteractions.mount(scope);
+    });
+    await page.locator('[data-u-select="courtyard"]').click();
+    await atRest(page);
+    await page.evaluate(() => globalThis.UniformInteractions.sheet(document.getElementById("drift"), true));
+    await expect(page.locator("#drift")).toHaveAttribute("data-u-state", "peek");
+    await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
+    const read = (selector) =>
+      page.locator(selector).evaluate((sheet) => {
+        const handle = sheet.querySelector(".u-sheet__handle");
+        const box = handle.getBoundingClientRect();
+        const style = getComputedStyle(handle);
+        const pill = getComputedStyle(handle, "::before");
+        return {
+          tag: handle.tagName,
+          type: handle.type,
+          label: handle.getAttribute("aria-label"),
+          expanded: handle.getAttribute("aria-expanded"),
+          height: box.height,
+          // The full width of the sheet, whatever its border.
+          spans: Math.abs(box.width - sheet.clientWidth) < 2,
+          cursor: style.cursor,
+          background: style.backgroundColor,
+          pill: [pill.width, pill.height, pill.borderTopLeftRadius, pill.backgroundColor],
+          before: getComputedStyle(sheet, "::before").content,
+        };
+      });
+    const mapped = await read(".u-map__sheet");
+    const plain = await read("#drift");
+    expect(mapped).toEqual(plain);
+    expect(mapped.tag).toBe("BUTTON");
+    expect(mapped.type).toBe("button");
+    expect(mapped.spans).toBe(true);
+    expect(mapped.height).toBeGreaterThanOrEqual(44);
+    expect(mapped.label).toBeTruthy();
+    // Neither sheet draws the old handle as a pseudo-element of the sheet itself.
+    expect(mapped.before).toMatch(/^(none|normal)$/);
+  });
+
+  test("tapping the grab handle toggles peek and expanded", async ({ page }) => {
+    await page.setViewportSize(phone);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(map);
+    await page.locator('[data-u-select="courtyard"]').click();
+    const sheet = page.locator(".u-map__sheet");
+    const handle = sheet.getByRole("button", { name: "Expand sheet" });
+    await expect(sheet).toHaveAttribute("data-u-state", "peek");
+    await expect(handle).toHaveAttribute("aria-expanded", "false");
+    await handle.click();
+    await expect(sheet).toHaveAttribute("data-u-state", "expanded");
+    await expect(handle).toHaveAttribute("aria-expanded", "true");
+    await handle.click();
+    await expect(sheet).toHaveAttribute("data-u-state", "peek");
+    await expect(handle).toHaveAttribute("aria-expanded", "false");
   });
 
   test("the grab handle and close controls are visible on phones", async ({ page }) => {
@@ -215,6 +319,7 @@ test.describe("long-press context menus", () => {
   }) => {
     await page.goto(map);
     const card = page.locator('[data-u-select="courtyard"]');
+    await card.scrollIntoViewIfNeeded(); // a phone's toolbar can push the first card below the fold
     const menu = page.getByRole("menu", { name: "Property actions" });
     // A touch pointer stream, so the check is the same in every engine.
     const send = (type, init = {}) =>
@@ -277,6 +382,7 @@ test.describe("long-press context menus", () => {
   }) => {
     await page.goto(map);
     const card = page.locator('[data-u-select="courtyard"]');
+    await card.scrollIntoViewIfNeeded(); // a phone's toolbar can push the first card below the fold
     const menu = page.getByRole("menu", { name: "Property actions" });
     // Chromium raises contextmenu on press on macOS and Linux; the other engines in this harness do not
     // report press timing the same way, so they are checked with the click form.
@@ -332,11 +438,32 @@ test.describe("pressed states", () => {
 
   test("buttons, icon buttons, view chips, cards, nav items and menu items respond to a press", async ({
     page,
+    browserName,
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(map);
     await pressedDiffers(page, page.getByRole("button", { name: "Clear filter", exact: true }));
-    await pressedDiffers(page, page.getByRole("button", { name: "List only", exact: true }));
+    const listOnly = page.getByRole("radio", { name: "List only", exact: true });
+    if (browserName !== "chromium") {
+      // WebKit and Firefox never set :active on a radio (or its label) for a mouse press, so the pressed state of a
+      // segment cannot be observed there; the shared rule must still exist in the style sheets.
+      const rule = await page.evaluate(() =>
+        [...document.styleSheets].some((sheet) => {
+          const walk = (rules) =>
+            [...rules].some(
+              (r) =>
+                (r.selectorText?.includes(".u-segmented__input") && r.selectorText.includes(":active")) ||
+                (r.cssRules && walk(r.cssRules)),
+            );
+          try {
+            return walk(sheet.cssRules);
+          } catch {
+            return false;
+          }
+        }),
+      );
+      expect(rule).toBe(true);
+    } else await pressedDiffers(page, listOnly, listOnly.locator("xpath=following-sibling::span"));
     await pressedDiffers(page, page.locator('[data-u-record="courtyard"] .u-context-trigger'));
     const select = page.locator('[data-u-select="courtyard"]');
     await pressedDiffers(page, select, page.locator('[data-u-record="courtyard"]'));
@@ -424,7 +551,7 @@ test.describe("focus", () => {
     const card = page.locator('[data-u-select="courtyard"]');
     await card.focus();
     await page.keyboard.press("Enter");
-    const details = page.locator("#map-selection");
+    const details = page.locator("#map-sheet-title");
     await expect(details).toBeFocused();
     await expect(details).not.toHaveCSS("outline-style", "none");
     await page.keyboard.press(tabKey(browserName));
@@ -487,6 +614,11 @@ test.describe("scroll lock", () => {
     await page.keyboard.press("Escape");
     await page.locator('[data-u-select="courtyard"]').click();
     await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
+    // At peek the page behind stays usable and scrolls; expanded, it is locked.
+    await expect(page.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
+    expect(await locked(page)).toBe(false);
+    await page.locator(".u-map__sheet .u-sheet__handle").click();
+    await expect(page.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "expanded");
     expect(await locked(page)).toBe(true);
     await page.locator(".u-map__dismiss").click();
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
@@ -509,6 +641,50 @@ test.describe("scroll lock", () => {
       return { plain: make(false), optedIn: make(true) };
     });
     expect(results).toEqual({ plain: false, optedIn: true });
+  });
+});
+
+test.describe("context menu placement", () => {
+  test("UniformInteractions.place puts the menu beside the pointer and flips it at a corner", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 700 });
+    await page.goto(map);
+    const menu = page.getByRole("menu", { name: "Property actions" });
+    const open = (x, y) =>
+      page.evaluate(
+        ([x, y]) =>
+          document
+            .querySelector('[data-u-record="courtyard"] [data-u-select]')
+            .dispatchEvent(
+              new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: x, clientY: y }),
+            ),
+        [x, y],
+      );
+    // Room below and to the right: the menu's corner is at the pointer.
+    await open(200, 200);
+    await expect(menu).toBeVisible();
+    await expect(menu).toHaveAttribute("data-u-state", "placed");
+    let box = await menu.boundingBox();
+    expect(Math.round(box.x)).toBe(200);
+    expect(Math.round(box.y)).toBe(200);
+    await page.keyboard.press("Escape");
+    await expect(menu).toBeHidden();
+    // No room below or right: it opens above and to the left, ending at the pointer, inside the viewport.
+    await open(1274, 694);
+    await expect(menu).toBeVisible();
+    box = await menu.boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual(1274 + 0.5);
+    expect(box.y + box.height).toBeLessThanOrEqual(694 + 0.5);
+    expect(box.x).toBeGreaterThanOrEqual(8);
+    expect(box.y).toBeGreaterThanOrEqual(8);
+    await page.keyboard.press("Escape");
+    // From the visible opener the menu sits below it and never covers it.
+    await page.locator('[data-u-record="courtyard"] .u-context-trigger').click();
+    await expect(menu).toBeVisible();
+    box = await menu.boundingBox();
+    const trigger = await rect(page.locator('[data-u-record="courtyard"] .u-context-trigger'));
+    expect(box.y >= trigger.bottom - 0.5 || box.y + box.height <= trigger.top + 0.5).toBe(true);
   });
 });
 
@@ -574,20 +750,21 @@ test.describe("feedback appears where the user acted", () => {
     await card.scrollIntoViewIfNeeded();
     await card.locator(".u-context-trigger").click();
     await page.getByRole("menuitem", { name: "Share property" }).click();
-    const note = card.locator(".u-map-card__note");
+    // The answer is a toast placed beside the card the user acted on (below it, or above where it would not fit).
+    const note = page.locator(".u-toast__message");
     await expect(note).toBeVisible();
     await expect(note).toHaveText("Property link copied.");
-    const noteBox = await rect(note);
+    const noteBox = await rect(page.locator(".u-toast"));
     const cardBox = await rect(card);
-    expect(noteBox.top).toBeGreaterThanOrEqual(cardBox.top);
-    expect(noteBox.bottom).toBeLessThanOrEqual(cardBox.bottom);
-    expect(noteBox.left).toBeGreaterThanOrEqual(cardBox.left);
-    expect(noteBox.right).toBeLessThanOrEqual(cardBox.right);
+    const gap = Math.min(Math.abs(noteBox.top - cardBox.bottom), Math.abs(cardBox.top - noteBox.bottom));
+    expect(gap).toBeLessThanOrEqual(16);
+    expect(noteBox.left).toBeGreaterThanOrEqual(cardBox.left - 1);
+    expect(noteBox.left).toBeLessThanOrEqual(cardBox.right);
     await expect(page.locator("[data-u-map-selection]")).toHaveText("Property link copied."); // for screen readers
     // The note does not announce a second time.
     await expect(note).toHaveAttribute("aria-hidden", "true");
     // It clears on its own.
-    await expect(note).toBeHidden({ timeout: 6000 });
+    await expect(note).toBeHidden({ timeout: 9000 });
   });
 
   test("saving from a card's menu answers on that card; the save button itself changes in place", async ({
@@ -598,7 +775,7 @@ test.describe("feedback appears where the user acted", () => {
     const card = page.locator('[data-u-record="courtyard"]');
     await card.locator(".u-context-trigger").click();
     await page.getByRole("menuitem", { name: "Save property" }).click();
-    await expect(card.locator(".u-map-card__note")).toHaveText("Saved to shortlist.");
+    await expect(page.locator(".u-toast__message")).toHaveText("Saved to shortlist.");
     await expect(page.locator("[data-u-map-selection]")).toContainText("Saved Courtyard house to shortlist");
     // Saving from the menu does not open the details.
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();

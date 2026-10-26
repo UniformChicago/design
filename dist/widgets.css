@@ -218,6 +218,10 @@
 .u-calculator__breakdown [data-u-state="excluded"] > :is(th, td) {
   color: var(--u-color-on-surface-muted);
 }
+.u-context-trigger {
+  touch-action: manipulation;
+}
+
 .u-context-menu {
   display: none;
   position: fixed;
@@ -262,19 +266,6 @@
   cursor: not-allowed;
 }
 
-.u-context-trigger {
-  display: inline-grid;
-  place-items: center;
-  width: var(--u-target-coarse);
-  height: var(--u-target-coarse);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
-  color: var(--u-color-on-surface);
-  font: 600 var(--u-font-size-section)/var(--u-line-height-none) var(--u-font-sans);
-  cursor: pointer;
-}
-
 .u-context-menu:popover-open {
   display: block;
 }
@@ -287,23 +278,6 @@
 
 .u-context-menu [role="menuitem"]:active:not(:disabled) {
   background: var(--u-state-pressed-layer);
-}
-
-.u-context-trigger {
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
-}
-
-@media (any-hover: hover) {
-  .u-context-trigger:hover {
-    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
-  }
-}
-
-.u-context-trigger:active {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  transform: scale(var(--u-state-pressed-scale));
 }
 
 @media (pointer: coarse) {

@@ -46,7 +46,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 ## Requirements
 
 - Keep records without coordinates in the list.
-- The optional sample shortlist is held only for the mounted page lifetime. Expose its toggle with aria-pressed and announce changes; never imply saved server data.
+- The optional sample shortlist lasts only for the mounted page. Expose its toggle with aria-pressed and announce changes; never imply saved server data.
 - Clear selection when a filter removes the selected result.
 - Provide keyboard access and a list alternative to map markers.
 - Label fictional data and preserve provider attribution in any live integration.
@@ -60,10 +60,10 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - Keep source attribution visible. Allow the chosen provider origins in CSP; never put secret server credentials in frontend configuration.
 - Group overlapping markers by default; counts include only visible located records. Activation zooms into a group; identical coordinates or maximum zoom open keyboard-accessible member choices.
 - Cluster selection indicators include a selected member; filtering recomputes groups and dismisses stale member choices.
-- On phones the selection details are a sheet on CSS scroll snap with a visible grab handle and a visible Clear selection control. The browser's own scroll physics drag, reverse and spring it back; the script only places it and clears the selection once it settles dismissed. Mark the details data-u-scroll-lock so the expanded sheet locks page scroll.
-- The phone sheet opens at a peek position and expands when dragged up; the script reports the position as data-u-state="peek" or "expanded" on .u-map__selection. Tapping the dimmed backdrop above the sheet, dragging it down, Escape or Clear selection dismisses it.
-- While the phone sheet is open, everything outside it and its ancestors is made inert so Tab and taps stay in the sheet; elements that were already inert, and dialogs such as the photo viewer, are left as they were, and the page is restored exactly when the sheet closes. Put any live region that must keep announcing inside the sheet.
-- Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
+- On phones the details are the kit's sheet: .u-map__sheet is a .u-sheet.u-sheet--inline, wrapped in its dialog below 48em and a side panel from 48em. Load the sheet part and call UniformInteractions.mount(); it brings the handle, snap, close control and inert page. Mark the sheet data-u-scroll-lock.
+- The sheet opens at a peek, expands on a drag up or a handle tap, and reports data-u-state on .u-map__sheet. A drag down, Escape or Clear selection dismisses it; at peek the map and list stay usable.
+- Expanded, the page outside the sheet is inert and restored on close; keep any live region that must announce inside it.
+- Share and shortlist results appear in a toast beside the card used and are announced once, through the status line.
 - One line: <u-map-list data-u-renderer="maplibre"> around the static markup, then list.setData(items) for live data. Set list.options = { fields: { id: "listing.id", title: "name", lat: "geo.lat", lng: "geo.lng", price: "price.amount" } } before setData; every field is a path or a function, and adopter fields are never data-u-* attributes. Bad data throws before the page changes.
 - The element loads no map code until it is within data-u-margin of the viewport (list.load() loads at once). Disconnecting it destroys the map and the wiring; connecting it again wires it anew.
 - Markers follow one grammar in every renderer: a record with a numeric price shows a compact price that never rounds up ($999,999 reads $999K) with the full value in its accessible name; a group shows its members' price range ($310K–$560K) or, when any member has no price or the currencies differ, its count. A status (success, warning, danger or info; ok, warn and error also work) adds the shared u-status glyph on a surface chip and its words to the accessible name; color is never the only signal. Selection is aria-pressed and preview is data-u-preview. Every marker is at least 44px.
@@ -91,6 +91,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - widgets.css
 - context-menu.js
 - map-draw.js
+- behaviors/core.js
+- behaviors/sheet.js
 
 ## Limitations
 
@@ -113,7 +115,11 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-select`
 - `u-button`
 - `u-button--quiet`
-- `u-map__views`
+- `u-segmented`
+- `u-segmented__track`
+- `u-segmented__option`
+- `u-segmented__input`
+- `u-segmented__label`
 - `u-hint`
 - `u-sr`
 - `u-map__layout`
@@ -121,11 +127,14 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-map-card`
 - `u-carousel`
 - `u-eyebrow`
-- `u-section-heading`
+- `u-card__title`
 - `u-map-card__select`
+- `u-icon-button`
+- `u-icon-button--overlay`
 - `u-context-trigger`
 - `u-tag--warn`
 - `u-empty`
+- `u-section-heading`
 - `u-map__surface`
 - `u-map-state`
 - `u-map-state__art`
@@ -141,9 +150,10 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-map__canvas`
 - `u-geo-map`
 - `u-map__selection`
+- `u-sheet`
+- `u-sheet--inline`
 - `u-map__sheet`
-- `u-icon-button`
-- `u-icon-button--overlay`
+- `u-sheet__close`
 - `u-map__dismiss`
 - `u-gallery`
 - `u-gallery__photos`
@@ -238,20 +248,48 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       >
     </div>
     <button type="button" class="u-button u-button--quiet" data-u-map-clear>Clear filter</button>
-    <div class="u-map__views" role="group" aria-label="View">
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="both" aria-pressed="true">
-        Map and list
-      </button>
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="list" aria-pressed="false">
-        List only
-      </button>
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="map" aria-pressed="false">
-        Map only
-      </button>
-      <button type="button" class="u-button u-button--quiet" data-u-map-view="gallery" aria-pressed="false">
-        Gallery
-      </button>
-    </div>
+    <fieldset class="u-segmented">
+      <legend>View</legend>
+      <div class="u-segmented__track">
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="both"
+            data-u-map-view="both"
+            checked
+          /><span class="u-segmented__label">Map and list</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="list"
+            data-u-map-view="list"
+          /><span class="u-segmented__label">List only</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="map"
+            data-u-map-view="map"
+          /><span class="u-segmented__label">Map only</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="gallery"
+            data-u-map-view="gallery"
+          /><span class="u-segmented__label">Gallery</span></label
+        >
+      </div>
+    </fieldset>
     <p class="u-hint" data-u-map-count role="status">5 properties · 4 on map</p>
   </div>
   <p class="u-sr" data-u-map-announcement role="status"></p>
@@ -296,7 +334,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
-        <h2 class="u-section-heading">Courtyard house</h2>
+        <h2 class="u-card__title">Courtyard house</h2>
         <p>3 beds · 2 baths</p>
         <strong>$425,000</strong>
         <p class="u-hint">Sample location</p>
@@ -311,12 +349,16 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Courtyard house"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -334,7 +376,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-section-heading">Terrace apartment</h2>
+        <h2 class="u-card__title">Terrace apartment</h2>
         <p>2 beds · 2 baths</p>
         <strong>$310,000</strong>
         <p class="u-hint">Sample location</p>
@@ -349,12 +391,16 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Terrace apartment"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -372,7 +418,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
-        <h2 class="u-section-heading">Garden house</h2>
+        <h2 class="u-card__title">Garden house</h2>
         <p>4 beds · 3 baths</p>
         <strong>$560,000</strong>
         <p class="u-hint">Sample location</p>
@@ -387,12 +433,16 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Garden house"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -410,7 +460,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-section-heading">Courtyard flat</h2>
+        <h2 class="u-card__title">Courtyard flat</h2>
         <p>2 beds · 1 bath</p>
         <strong>$285,000</strong>
         <p class="u-hint">Nearby sample location · About 180 m from Courtyard house</p>
@@ -425,12 +475,16 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Courtyard flat"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <article
@@ -446,7 +500,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
           <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-section-heading">Corner studio</h2>
+        <h2 class="u-card__title">Corner studio</h2>
         <p>Studio · 1 bath</p>
         <strong>$195,000</strong>
         <p class="u-hint" id="studio-location"><span class="u-tag u-tag--warn">Location unknown</span></p>
@@ -461,12 +515,16 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </button>
         <button
           type="button"
-          class="u-context-trigger"
+          class="u-icon-button u-icon-button--overlay u-context-trigger"
           data-u-context-menu="property-context"
           data-u-context-open
           aria-label="Actions for Corner studio"
         >
-          <span aria-hidden="true">⋯</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="1" />
+            <circle cx="19" cy="12" r="1" />
+            <circle cx="5" cy="12" r="1" />
+          </svg>
         </button>
       </article>
       <div class="u-empty" data-u-map-empty hidden>
@@ -564,17 +622,17 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       ></div>
     </div>
   </div>
-  <section
-    class="u-map__selection"
-    id="map-selection"
-    tabindex="-1"
-    aria-label="Selected property details"
-    data-u-scroll-lock
-  >
-    <div class="u-map__sheet">
+  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
+    <div
+      class="u-sheet u-sheet--inline u-map__sheet"
+      id="map-sheet"
+      aria-labelledby="map-sheet-title"
+      data-u-scroll-lock
+    >
       <button
         type="button"
-        class="u-icon-button u-icon-button--overlay u-map__dismiss"
+        class="u-icon-button u-icon-button--overlay u-sheet__close u-map__dismiss"
+        data-u-sheet-close
         data-u-map-dismiss
         aria-label="Clear selection"
         title="Clear selection"
@@ -620,7 +678,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
         <div class="u-property">
           <div>
-            <h2 class="u-section-heading" data-u-selection-title>Property details</h2>
+            <h2 class="u-section-heading" id="map-sheet-title" data-u-selection-title>Property details</h2>
             <span class="u-tag" data-u-selection-kind></span>
             <p class="u-property__price" data-u-selection-price></p>
             <dl class="u-property__facts">

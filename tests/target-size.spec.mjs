@@ -217,17 +217,36 @@ test("compact density tightens components, and a coarse pointer keeps the touch 
   expect(outside).toBe(comfortable.button);
 });
 
-test("a sheet handle is the sheet itself: a 44px zone around the bar drags the sheet", async ({ page }) => {
+test("a sheet handle is a button across the bar: at least 44px tall and the sheet's full width", async ({
+  page,
+}) => {
   await open(
     page,
-    `<section class="u-map__selection"><div class="u-map__sheet" id="sheet"><p>Details</p></div></section>` +
+    `<dialog class="u-sheet__dialog" id="shell" open><section class="u-sheet" id="sheet"><button type="button" class="u-sheet__handle" aria-label="Expand sheet"></button><p>Details</p></section></dialog>` +
       `<dialog class="u-viewer" id="viewer"><div class="u-viewer__content" id="content"><p>Photos</p></div></dialog>`,
   );
   await page.setViewportSize({ width: 390, height: 844 });
+  // The dialog rises when it opens; measure where it settles, not mid-flight.
+  await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
+  const grab = await page.evaluate(() => {
+    const sheet = document.getElementById("sheet").getBoundingClientRect();
+    const handle = document.querySelector(".u-sheet__handle").getBoundingClientRect();
+    const y = handle.top + handle.height / 2;
+    return {
+      height: handle.height,
+      spans: Math.abs(handle.width - (sheet.width - 2)) < 1,
+      // The whole width is the hit area: both ends and the middle land on the handle.
+      ids: [handle.left + 3, handle.left + handle.width / 2, handle.right - 3].map((x) =>
+        document.elementFromPoint(x, y)?.classList.contains("u-sheet__handle"),
+      ),
+    };
+  });
+  expect(grab.height).toBeGreaterThanOrEqual(44);
+  expect(grab.spans).toBe(true);
+  expect(grab.ids).toEqual([true, true, true]);
   await page.evaluate(() => document.getElementById("viewer").showModal());
-  // The handle bar is a pseudo-element, so it has no hit area of its own; a finger anywhere in the 44px under
-  // the top edge lands on the sheet, which is the drag surface. (The map sheet is off screen until a selection
-  // opens it, so the hit test runs on the open viewer sheet.)
+  // The photo viewer's handle bar is a pseudo-element, so it has no hit area of its own; a finger anywhere in
+  // the 44px under the top edge lands on the sheet, which is the drag surface.
   const hits = await page.evaluate(() => {
     const el = document.getElementById("content");
     const r = el.getBoundingClientRect();
@@ -241,10 +260,6 @@ test("a sheet handle is the sheet itself: a 44px zone around the bar drags the s
   expect(hits.ids).toEqual(["content", "content", "content"]);
   expect(hits.width).toBeGreaterThanOrEqual(44);
   expect(hits.bar).toBe("5px");
-  const sheet = await page.evaluate(
-    () => getComputedStyle(document.getElementById("sheet"), "::before").height,
-  );
-  expect(sheet).toBe("5px");
 });
 
 test("range inputs have a 44px hit area on a coarse pointer and keep a 24px thumb", async ({ page }) => {

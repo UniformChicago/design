@@ -56,22 +56,25 @@
   const compact = (value, options) =>
     number(value, { notation: "compact", maximumFractionDigits: 1, ...options });
 
-  // Keep three significant digits by dropping the rest, whatever the engine does with roundingMode.
-  const truncate = (value, digits) => {
+  // Keep three significant digits by dropping the rest (or, for the high end of a range, by rounding up so it
+  // never understates), whatever the engine does with roundingMode.
+  const truncate = (value, digits, up) => {
     if (!value) return 0;
     let exponent = Math.floor(Math.log10(Math.abs(value)));
     if (10 ** (exponent + 1) <= Math.abs(value)) exponent++;
     if (10 ** exponent > Math.abs(value)) exponent--;
     const step = 10 ** (exponent - digits + 1);
-    return Math.trunc(value / step) * step;
+    return Math[up ? "ceil" : "trunc"](value / step) * step;
   };
   // A marker price never overstates: $999,999 reads $999K. `label` is the full value for assistive technology.
-  function markerPrice(value, { currency: code = "USD", ...options } = {}) {
+  // The high end of a price range passes round: "up", so $560,999 reads $561K and the range never understates
+  // what its members cost; a single price and the low end always round down.
+  function markerPrice(value, { currency: code = "USD", round = "down", ...options } = {}) {
     finite(value);
     const whole = Number.isInteger(value) ? 0 : undefined;
     // Caller options come first: the notation, digits and rounding that keep a price honest are not theirs.
     return {
-      text: currency(truncate(value, 3), {
+      text: currency(truncate(value, 3, round === "up"), {
         ...options,
         currency: code,
         notation: "compact",

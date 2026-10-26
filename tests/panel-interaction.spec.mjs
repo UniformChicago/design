@@ -22,12 +22,17 @@ test.describe("the phone results sheet", () => {
     await page.goto(map);
     await page.locator('[data-u-select="courtyard"]').click();
     await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
-    // Everything beside the sheet's ancestors is inert, so the toolbar and the list cannot be reached.
+    // At peek the page beside the sheet stays usable; expanded, everything beside the sheet's ancestors is
+    // inert, so the toolbar and the list cannot be reached.
+    await expect(page.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
+    expect(await page.evaluate(() => document.querySelectorAll("[inert]").length)).toBe(0);
+    await page.locator(".u-map__sheet .u-sheet__handle").click();
+    await expect(page.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "expanded");
     expect(
       await page.evaluate(() => ({
         toolbar: Boolean(document.querySelector(".u-map__toolbar").closest("[inert]")),
         results: Boolean(document.querySelector(".u-map__results").closest("[inert]")),
-        sheet: Boolean(document.querySelector(".u-map__selection").closest("[inert]")),
+        sheet: Boolean(document.querySelector(".u-map__sheet").closest("[inert]")),
       })),
     ).toEqual({ toolbar: true, results: true, sheet: false });
     const outside = [];
@@ -44,41 +49,42 @@ test.describe("the phone results sheet", () => {
     }
     expect(outside.filter(Boolean)).toEqual([]);
     // Closing the sheet gives the page back.
-    await page.locator("#map-selection").focus();
+    await page.locator("#map-sheet-title").focus();
     await page.keyboard.press("Escape");
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
     expect(await page.evaluate(() => document.querySelectorAll("[inert]").length)).toBe(0);
   });
 
-  test("opens at a peek, expands on drag, and a tap on the backdrop dismisses it", async ({ page }) => {
+  test("opens at a peek, expands on drag, and the page above a peeking sheet stays usable", async ({
+    page,
+  }) => {
     await page.setViewportSize(phone);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(map);
     await page.locator('[data-u-select="courtyard"]').click();
-    const details = page.locator(".u-map__selection");
-    const top = () =>
-      page.locator(".u-map__sheet").evaluate((e) => Math.round(e.getBoundingClientRect().top));
-    await expect(details).toHaveAttribute("data-u-state", "peek");
+    const sheet = page.locator(".u-map__sheet");
+    const dialog = page.locator(".u-sheet__dialog");
+    const top = () => sheet.evaluate((e) => Math.round(e.getBoundingClientRect().top));
+    await expect(sheet).toHaveAttribute("data-u-state", "peek");
     // The peek shows the top of the sheet only: the sheet starts well below the top and above the bottom.
     await expect.poll(top).toBeGreaterThan(phone.height * 0.3);
     expect(await top()).toBeLessThan(phone.height * 0.7);
-    await details.evaluate((e) =>
+    await dialog.evaluate((e) =>
       e.scrollTo({ top: e.querySelector(".u-map__sheet").offsetTop, behavior: "instant" }),
     );
     await expect.poll(top).toBe(0);
-    await expect(details).toHaveAttribute("data-u-state", "expanded");
-    // Back at the peek, a tap on the dimmed backdrop above the sheet dismisses it.
-    await details.evaluate((e) => e.scrollTo({ top: 0, behavior: "instant" }));
-    await expect(details).toBeHidden();
-    await page.locator('[data-u-select="courtyard"]').click();
-    await expect(details).toHaveAttribute("data-u-state", "peek");
+    await expect(sheet).toHaveAttribute("data-u-state", "expanded");
+    // Back at the peek, a press on the page above the sheet is the page's own: the sheet stays open.
+    await dialog.evaluate((e) =>
+      e.scrollTo({ top: e.querySelector(".u-map__sheet").offsetTop * 0.35, behavior: "instant" }),
+    );
+    await expect(sheet).toHaveAttribute("data-u-state", "peek");
     await page.mouse.click(phone.width / 2, 60);
+    await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
+    // Dragged down to the end it dismisses, and the card is no longer selected.
+    await dialog.evaluate((e) => e.scrollTo({ top: 0, behavior: "instant" }));
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
     await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "false");
-    // A tap on the sheet itself does not.
-    await page.locator('[data-u-select="courtyard"]').click();
-    await page.mouse.click(phone.width / 2, phone.height - 40);
-    await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
   });
 
   test("clears the safe areas on the home indicator, the notch and the side cut-outs", async ({ page }) => {
@@ -106,7 +112,7 @@ test.describe("the phone results sheet", () => {
       return found;
     });
     const sheetRule = (side) =>
-      (insets[side] || []).filter((selector) => /u-map__(sheet|dismiss)/.test(selector));
+      (insets[side] || []).filter((selector) => /u-(map__(sheet|dismiss)|sheet__close)/.test(selector));
     for (const side of ["top", "bottom", "left", "right"]) expect(sheetRule(side), side).not.toEqual([]);
   });
 
@@ -118,11 +124,9 @@ test.describe("the phone results sheet", () => {
     await expect(page.getByRole("menuitem", { name: "View details" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await page.keyboard.press("Enter");
-    await expect(page.locator('[data-u-record="courtyard"] .u-map-card__note')).toHaveText(
-      "Saved to shortlist.",
-    );
+    await expect(page.locator(".u-toast__message")).toHaveText("Saved to shortlist.");
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
-    await expect(page.locator(".u-map__selection")).not.toHaveAttribute("data-u-state", /.*/);
+    await expect(page.locator(".u-map__sheet")).not.toHaveAttribute("data-u-state", /.*/);
     expect(await page.evaluate(() => document.querySelectorAll("[inert]").length)).toBe(0);
   });
 });

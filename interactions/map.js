@@ -191,27 +191,34 @@
     });
     resize.observe(root);
     let tiles;
+    let lost = 0; // the request whose tiles failed after the first one loaded
     // Resolves with the first tile that loads; rejects when the visible tiles all fail or the request is aborted.
-    function loadTiles(signal) {
+    // After that first tile the layer keeps reporting: the shared failure rule (map-list.js) fails the provider
+    // on lost tiles later too, through onState("error").
+    function loadTiles(signal, mine) {
       tiles?.remove();
       return new Promise((resolve, reject) => {
-        let loaded = 0;
-        let errors = 0;
+        let loaded = false;
+        const health = kit.tileHealth(() => {
+          const error = new Error("Map tiles failed to load");
+          if (!loaded) reject(error);
+          else if (!disposed && mine === generation) {
+            lost = mine;
+            onState("error", error);
+          }
+        });
         tiles = L.tileLayer(provider.tiles, {
           subdomains: provider.subdomains ?? "abc",
           maxZoom: provider.maxZoom ?? 18,
         });
-        const fail = () => reject(new Error("Map tiles failed to load"));
         tiles.on("tileload", () => {
-          loaded++;
+          health.loaded();
+          loaded = true;
           resolve();
         });
-        tiles.on("tileerror", () => {
-          errors++;
-          if (!loaded && errors >= 3) fail();
-        });
+        tiles.on("tileerror", () => health.failed());
         tiles.on("load", () => {
-          if (!loaded) fail();
+          if (!loaded) health.settled();
         });
         signal.addEventListener("abort", () => reject(signal.reason), { once: true });
         tiles.addTo(map);
@@ -228,9 +235,9 @@
       try {
         const [data] = await Promise.all([
           source ? source({ signal: current.signal }) : null,
-          provider?.tiles ? loadTiles(current.signal) : null,
+          provider?.tiles ? loadTiles(current.signal, epoch) : null,
         ]);
-        if (disposed || epoch !== generation) return;
+        if (disposed || epoch !== generation || lost === epoch) return;
         current.signal.throwIfAborted();
         if (source) {
           if (!data || !["FeatureCollection", "Feature"].includes(data.type))

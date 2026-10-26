@@ -218,7 +218,7 @@ test("live and markup use matching page, control and map geometry", async ({ pag
       return [
         ".u-page-header",
         ".u-map__toolbar",
-        ".u-map__views",
+        ".u-map__toolbar .u-segmented",
         ".u-map__layout",
         ".u-map__results",
         ".u-map__surface",
@@ -287,14 +287,28 @@ for (const width of [320, 390, 430, 700]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath("phone-preview.png") });
     await live.locator('[data-u-select="courtyard"]').click();
-    // The sheet opens at its peek position; expand it to its top snap position.
-    await live.locator(".u-map__selection").evaluate((element) => {
-      element.scrollTo({ top: element.querySelector(".u-map__sheet").offsetTop, behavior: "instant" });
-    });
+    // The sheet opens at its peek position; expand it to its top snap position once it has risen and settled.
+    await expect(live.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
+    const expand = () =>
+      live.locator(".u-sheet__dialog").evaluate(async (element) => {
+        await Promise.all(element.ownerDocument.getAnimations().map((a) => a.finished.catch(() => {})));
+        element.scrollTo({ top: element.querySelector(".u-map__sheet").offsetTop, behavior: "instant" });
+      });
     const photos = live.locator(".u-gallery__photos");
     await expect(photos).toBeVisible();
-    await expect.poll(async () => (await photos.boundingBox()).y).toBeGreaterThanOrEqual(0);
-    await expect.poll(async () => (await photos.boundingBox()).y).toBeLessThan(96); // under the 56px handle bar and the overview padding
+    // The photos load into the sheet and move its snap position; expand again until it has settled there.
+    await expect
+      .poll(async () => {
+        await expand();
+        return (await photos.boundingBox()).y;
+      })
+      .toBeGreaterThanOrEqual(0);
+    await expect
+      .poll(async () => {
+        await expand();
+        return (await photos.boundingBox()).y;
+      })
+      .toBeLessThan(96); // under the 56px handle bar and the overview padding
     const snap = await photos.evaluate((el) => {
       const second = el.children[1];
       const target = second.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
@@ -339,7 +353,7 @@ for (const width of [320, 390, 430, 700]) {
     }
     const secondPhoto = await photos.locator("figure").nth(1).boundingBox();
     expect(secondPhoto.width).toBeGreaterThanOrEqual(availableWidth - 34);
-    await live.locator("#map-selection").focus();
+    await live.locator("#map-sheet-title").focus();
     await page.keyboard.press("Escape");
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
@@ -348,7 +362,7 @@ for (const width of [320, 390, 430, 700]) {
       await expect(live.locator("html")).toHaveAttribute("data-u-theme", theme);
       await photos.scrollIntoViewIfNeeded();
       await page.screenshot({ path: info.outputPath(`phone-photos-${theme}.png`) });
-      await live.locator("#map-selection").focus();
+      await live.locator("#map-sheet-title").focus();
       await page.keyboard.press("Escape");
       await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     }

@@ -1,6 +1,8 @@
-// Optional context actions using native popovers and a constructed stylesheet for CSP-safe positioning.
+// Optional context actions using native popovers, placed by UniformInteractions.place (the popover part).
 (() => {
   // guard:inject
+  // The popover part places the menu: load interactions.js (or behaviors/popover.js) with this file.
+  // requires: popover
   const HOLD_MS = 500;
   const SLOP = 10;
   const SETTLE_MS = 600;
@@ -64,18 +66,7 @@
           if (!menu || typeof menu.showPopover !== "function") return;
           let state = menus.get(menu);
           if (!state) {
-            // Positions live in a constructed stylesheet: CSP-safe (no inline styles) and it never mutates a
-            // linked stylesheet, which browsers may share between documents.
-            let sheet, rule;
-            try {
-              sheet = new CSSStyleSheet();
-              rule = sheet.cssRules[sheet.insertRule(`#${CSS.escape(menu.id)} {}`)];
-              document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
-            } catch {
-              /* Without constructed stylesheets the browser menu stays available. */
-            }
-            if (!rule) return;
-            state = { trigger: null, rule, menu };
+            state = { trigger: null, menu };
             menus.set(menu, state);
             // The kit dismisses the menu itself rather than relying on the browser's light dismiss, whose
             // timing differs by engine: WebKit on iOS closes the popover on touch before the tap reaches the
@@ -85,8 +76,16 @@
               [...menu.querySelectorAll('[role="menuitem"]')].filter(
                 (item) => !item.disabled && !item.hidden,
               );
+            // A closed menu keeps no position behind, however it closed (an item may hide it itself).
+            const unplace = () => {
+              delete menu.dataset.uState;
+              for (const name of ["top", "left", "position-anchor"]) menu.style.removeProperty(name);
+              if (!menu.style.cssText) menu.removeAttribute("style");
+            };
+            listen(menu, "toggle", (event) => event.newState === "closed" && unplace());
             const close = (restore = false) => {
               if (menu.matches(":popover-open")) menu.hidePopover();
+              unplace();
               state.trigger?.setAttribute("aria-expanded", "false");
               if (restore && state.trigger?.isConnected) state.trigger.focus({ preventScroll: true });
             };
@@ -145,7 +144,8 @@
             listen(window, "resize", () => close());
             cleanups.push(() => {
               close();
-              document.adoptedStyleSheets = document.adoptedStyleSheets.filter((item) => item !== sheet);
+              delete menu.dataset.uState;
+              for (const name of ["top", "left"]) menu.style.removeProperty(name);
             });
           }
           trigger.setAttribute("aria-haspopup", "menu");
@@ -160,25 +160,14 @@
             trigger.dispatchEvent(
               new CustomEvent("uniform:context-open", { bubbles: true, detail: { menu, trigger } }),
             );
-            state.rule.style.left = "0px";
-            state.rule.style.top = "0px";
             menu.showPopover();
-            const box = menu.getBoundingClientRect();
-            const anchor = trigger.getBoundingClientRect();
-            state.anchor = anchor;
-            // Open below and to the right of the anchor (or pointer); flip to the other side when there is
-            // no room, so the menu never covers the trigger that toggles it. A held finger keeps a gap so the
-            // menu does not open under it.
-            const place = (start, end, size, limit) =>
-              start + size + 8 <= limit || end - size < 8 ? start : end - size;
-            const left = keyboard
-              ? place(anchor.left, anchor.right, box.width, innerWidth)
-              : place(x, x, box.width, innerWidth);
-            const top = keyboard
-              ? place(anchor.bottom, anchor.top, box.height, innerHeight)
-              : place(y + gap, y - gap, box.height, innerHeight);
-            state.rule.style.left = `${Math.max(8, Math.min(left, innerWidth - box.width - 8))}px`;
-            state.rule.style.top = `${Math.max(8, Math.min(top, innerHeight - box.height - 8))}px`;
+            state.anchor = trigger.getBoundingClientRect();
+            // Below and beside the trigger (or the pointer), flipped to the other side when
+            // there is no room, so the menu never covers the trigger that toggles it. A held finger keeps a
+            // gap so the menu does not open under it.
+            globalThis.UniformInteractions?.place(menu, keyboard ? trigger : { x, y, gap }, false, {
+              measured: true,
+            });
             trigger.setAttribute("aria-expanded", "true");
             if (focus)
               [...menu.querySelectorAll('[role="menuitem"]')]

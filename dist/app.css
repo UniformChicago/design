@@ -1316,8 +1316,31 @@ tr[data-u-needs-review] > :first-child {
   box-shadow: var(--u-elevation-3);
 }
 
-.u-sheet__dialog > .u-sheet > :first-child {
+.u-sheet__dialog > .u-sheet > :first-child,
+.u-sheet__dialog > .u-sheet > .u-sheet__close + * {
   margin-block-start: 0;
+}
+
+.u-sheet__dialog > .u-sheet {
+  --u-sheet-bar: calc(var(--u-target-coarse) + var(--u-space-3));
+
+  --u-sheet-inset-start: var(--u-space-5);
+  --u-sheet-inset-end: var(--u-space-5);
+}
+
+.u-sheet__handle {
+  display: none;
+}
+
+.u-sheet--inline {
+  position: relative;
+}
+
+.u-sheet__dialog > .u-sheet > .u-sheet__close {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: var(--u-z-sticky);
+  margin-inline-start: auto;
 }
 
 @media (max-width: 47.99em) {
@@ -1363,14 +1386,37 @@ tr[data-u-needs-review] > :first-child {
     animation: u-sheet-rise var(--u-motion-duration-slow) var(--u-motion-easing-enter);
   }
 
-  .u-sheet__dialog > .u-sheet::before {
-    content: "";
+  .u-sheet__handle {
+    position: relative;
     display: block;
+    box-sizing: border-box;
+
+    inline-size: calc(100% + var(--u-sheet-inset-start) + var(--u-sheet-inset-end));
+    block-size: var(--u-sheet-bar);
+    margin: 0;
+    margin-inline: calc(var(--u-sheet-inset-start) * -1) calc(var(--u-sheet-inset-end) * -1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .u-sheet__handle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     inline-size: 40px;
     block-size: 5px;
-    margin: var(--u-space-2) auto var(--u-space-3);
+    margin: auto;
     border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
+  }
+
+  .u-sheet__dialog > .u-sheet > .u-sheet__close {
+    top: calc((var(--u-sheet-bar) - var(--u-target-coarse)) / 2 + env(safe-area-inset-top));
+    margin-block: calc((var(--u-sheet-bar) + var(--u-target-coarse)) / -2)
+      calc((var(--u-sheet-bar) - var(--u-target-coarse)) / 2);
+    margin-inline-end: var(--u-space-2);
   }
 }
 
@@ -1395,6 +1441,10 @@ tr[data-u-needs-review] > :first-child {
 
   .u-sheet__dialog > .u-sheet:dir(rtl) {
     animation-name: u-sheet-slide-rtl;
+  }
+
+  .u-sheet__dialog > .u-sheet > .u-sheet__close {
+    margin-block-end: var(--u-space-2);
   }
 }
 

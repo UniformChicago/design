@@ -7,7 +7,7 @@ import { entryProblems } from "./budget-entries.mjs";
 // runtime latency.
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
-  "core.css": 12300,
+  "core.css": 12320, // +20: base.css names the map placeholder's loading markers on the one busy pulse (one selector)
   "app.css": 8000,
   "site.css": 10000,
   "design.css": 30000,
@@ -42,7 +42,7 @@ export const budgets = {
   "behaviors/progress.js": 1200,
   "behaviors/review.js": 2250,
   "behaviors/search.js": 750,
-  "behaviors/sheet.js": 2200,
+  "behaviors/sheet.js": 3000, // measured 2730: the part now draws the real handle button, the close button and the inline sheet
   "behaviors/slider.js": 600,
   "behaviors/stepper.js": 1600,
   "behaviors/table.js": 1250,
@@ -55,7 +55,7 @@ export const budgets = {
   "charts.js": 4500,
   "matrix.js": 2300,
   "strings.js": 2100,
-  "format.js": 5200,
+  "format.js": 5230, // measured 5211: markerPrice can round the high end of a range up
   "calculator.js": 4850,
   "agent-api.mjs": 3500,
   "theme.js": 36500,

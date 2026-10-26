@@ -548,7 +548,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-card[aria-busy="true"] .u-card__media,
 .u-table__skeleton,
 .u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after,
-.u-tour[data-u-state="loading"] .u-tour__play {
+.u-tour[data-u-state="loading"] .u-tour__play,
+[data-u-state="loading"] .u-map-state__markers {
   animation: u-busy-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
 }
 

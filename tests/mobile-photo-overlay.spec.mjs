@@ -48,7 +48,7 @@ test.describe("phone overlays", () => {
     expect((await modal.boundingBox()).y).toBe(0);
     await expect(modal).toBeHidden();
     await expect(frame).toHaveClass(/g-preview-fullscreen/);
-    const details = live.locator(".u-map__selection");
+    const details = live.locator(".u-map__sheet");
     const closingFrames = details.evaluate(
       (element) =>
         new Promise((resolve) => {
@@ -56,14 +56,14 @@ test.describe("phone overlays", () => {
           const started = performance.now();
           const record = () => {
             const closed = !element.querySelector("[data-u-selection-empty]").hidden;
-            frames.push({ closed, visible: getComputedStyle(element).visibility !== "hidden" });
+            frames.push({ closed, visible: element.getClientRects().length > 0 });
             if (performance.now() - started < 650) requestAnimationFrame(record);
             else resolve(frames);
           };
           record();
         }),
     );
-    await dismissBySnap(details);
+    await dismissBySnap(live.locator(".u-sheet__dialog"));
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     const frames = await closingFrames;
     expect(frames.some((frame) => frame.closed)).toBe(true);
@@ -72,7 +72,7 @@ test.describe("phone overlays", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await live.locator('[data-u-select="courtyard"]').click();
     await expect(frame).toHaveClass(/g-preview-fullscreen/);
-    await dismissBySnap(live.locator(".u-map__selection"));
+    await dismissBySnap(live.locator(".u-sheet__dialog"));
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
       await page.goto("/gallery/index.html");
