@@ -9,7 +9,10 @@ const stylesheets = ["design.css", "map.css", "vendor/leaflet.css"];
 const scripts = ["strings.js", "format.js", "map-list.js"];
 
 // The element sits far below the fold, so it stays unloaded until a test loads it (or scrolls to it).
-export async function openMapElement(page, { attributes = 'data-u-renderer="leaflet"', extra = {} } = {}) {
+export async function openMapElement(
+  page,
+  { attributes = 'data-u-renderer="leaflet"', options = {}, source = true } = {},
+) {
   await page.route("**/map-element-fixture.html", (route) =>
     route.fulfill({
       contentType: "text/html",
@@ -21,12 +24,15 @@ export async function openMapElement(page, { attributes = 'data-u-renderer="leaf
     }),
   );
   await page.goto("/map-element-fixture.html");
-  await page.evaluate((extra) => {
-    document.querySelector("u-map-list").options = {
-      source: async () => ({ type: "FeatureCollection", features: [] }),
-      ...extra,
-    };
-  }, extra);
+  await page.evaluate(
+    ([options, source]) => {
+      document.querySelector("u-map-list").options = {
+        ...(source ? { source: async () => ({ type: "FeatureCollection", features: [] }) } : {}),
+        ...options,
+      };
+    },
+    [options, source],
+  );
 }
 
 export const mapReady = (page) =>

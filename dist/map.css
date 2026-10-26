@@ -331,6 +331,43 @@
 .u-map-members__list [aria-pressed="true"] {
   border-color: var(--u-color-link);
 }
+.u-map-placeholder {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--u-state-hover-layer);
+}
+
+.u-map-placeholder svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.u-map-placeholder__grid {
+  fill: none;
+  stroke: var(--u-color-border);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.u-map-placeholder__dot {
+  fill: var(--u-color-surface);
+  stroke: var(--u-color-link);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (forced-colors: active) {
+  .u-map-placeholder__grid {
+    stroke: GrayText;
+  }
+  .u-map-placeholder__dot {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}
 .u-map-state {
   flex: 1;
   min-height: 0;
@@ -603,6 +640,7 @@ u-map-list {
 }
 
 .u-map__canvas {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: block;
@@ -1084,5 +1122,9 @@ u-map-list {
   padding: 0;
   background: none;
   pointer-events: none;
+}
+
+.u-map__list-only {
+  margin-block-end: var(--u-space-4);
 }
 }

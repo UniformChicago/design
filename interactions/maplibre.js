@@ -417,5 +417,5 @@
     reload();
     return api;
   }
-  globalThis.UniformMapLibre = { mount, creditsFromHtml, providers: { openFreeMap } };
+  globalThis.UniformMapLibre = { id: "maplibre", mount, creditsFromHtml, providers: { openFreeMap } };
 })();

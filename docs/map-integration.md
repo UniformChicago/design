@@ -87,6 +87,27 @@ Or provide `lightStyle` and `darkStyle` URLs/objects. Custom configuration fully
 
 Provider keys, usage limits, browser-origin restrictions, attribution and CSP origins belong to the consuming application. Use only browser-safe public credentials. Style definitions are trusted application configuration. A Mapbox/Google-specific SDK is not interchangeable with a MapLibre style; it needs its own renderer adapter.
 
+## Provider fallback chain, list-only state and placeholder
+
+`options.providers` is an ordered list. Each entry names its renderer (`"maplibre"`, `"leaflet"` or an adapter object) and carries that renderer's settings: a `style` (or `lightStyle` and `darkStyle`, `transformRequest`, `attribution`) for MapLibre; `tiles` (a `{z}/{x}/{y}` URL template), `subdomains`, `maxZoom` and `attribution` for Leaflet. The first entry is tried first.
+
+```js
+list.options = {
+  providers: [
+    { renderer: "maplibre", style: "https://tiles.example/style.json" },
+    { renderer: "leaflet", tiles: "https://backup.example/{z}/{x}/{y}.png", attribution: "Backup tiles" },
+  ],
+};
+```
+
+A style, tile or library failure (including a timeout, or a renderer file that does not load) moves to the next entry. The new renderer takes up the records, the filter and the selection the person already has. A renderer is loaded only when its turn comes, so a healthy first provider never downloads the fallback's library. When every entry has failed, the map is replaced by a **list-only state**: the results take the full width, a callout says "Showing the list only" (`mapList.listOnlyTitle` and `mapList.listOnlyCopy`, in the string catalog like every other word), the map and split views are disabled and a "Try the map again" button starts the chain over from the first entry. `uniform:map-state` reports `loading`, `ready`, `error` and `list-only`. Without `providers`, one provider that fails keeps the earlier error state with Retry.
+
+Until the renderer is ready the canvas shows a **static placeholder**: a light SVG, drawn from the records' own locations, that fills the canvas without changing its size, so nothing shifts when the map arrives. It is decorative (`aria-hidden`) and is removed at `ready` or `list-only`.
+
+### The adapter interface
+
+MapLibre and Leaflet sit behind one interface, and so can any other renderer. An adapter is `{ id, mount(root, options) }`. `options` carries `records`, `provider`, `clustering`, `strings`, `locale`, the renderer's own library (`maplibre` or `leaflet`) and three callbacks: `onState(state, error)`, `onPreview(id | null)` and `onSelect(id, keyboard, originElement)`. What `mount` returns has `select(id)`, `preview(id)`, `filter(ids)`, `setRecords(records)`, `reload()`, `resize()` and `destroy()` (`UniformMapList.adapterMethods`); `connect()` throws a `TypeError` naming any that are missing. An adapter draws markers by building a host for `UniformMapList.grammar.markerLayer` (`project`, `unproject`, `add`, `atMaxZoom`, `expand`), so grouping, price ranges, status and member choices are the same for every renderer.
+
 ## Renderer alternatives
 
 `renderer` accepts an adapter with `mount(root, options)` returning `select(id)`, `preview(id)`, `filter(ids)`, `reload()`, `resize()` and `destroy()`. The adapter calls `onState("loading"|"ready"|"error")`, `onPreview(id|null)` and `onSelect(id, keyboard, originatingElement)`.

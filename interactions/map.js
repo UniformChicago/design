@@ -9,6 +9,7 @@
       leaflet: L,
       records: given,
       source,
+      provider,
       attribution = "",
       clustering = true,
       grammar,
@@ -20,8 +21,10 @@
     },
   ) {
     if (mounts.has(root)) return mounts.get(root);
-    if (!L || !Array.isArray(given) || typeof source !== "function")
-      throw new TypeError("Supply Leaflet, records and an abortable GeoJSON source function");
+    if (!L || !Array.isArray(given) || (typeof source !== "function" && !provider?.tiles))
+      throw new TypeError(
+        "Supply Leaflet, records and an abortable GeoJSON source function or a tile provider",
+      );
     const kit = grammar ?? globalThis.UniformMapList?.grammar;
     if (!kit) throw new TypeError("Load map-list.js before map.js: it supplies the marker grammar");
     // Throws before anything is drawn when a record id is missing or repeated or a location is not a pair.
@@ -61,10 +64,13 @@
       geography,
       fitted = false;
     const points = L.layerGroup().addTo(map);
-    if (attribution) {
+    // A raster tile provider ({ tiles: "https://…/{z}/{x}/{y}.png", subdomains, maxZoom, attribution }) is
+    // optional; without one the map draws only the GeoJSON source.
+    const credits = provider?.attribution ?? attribution;
+    if (credits) {
       // Attribution is text, or a list of {text, href} entries, supplied by the caller and built as
       // DOM nodes by the kit's own control; Leaflet's markup-string attribution API is never used.
-      const entries = typeof attribution === "string" ? [{ text: attribution }] : attribution;
+      const entries = typeof credits === "string" ? [{ text: credits }] : credits;
       const Attribution = L.Control.extend({
         onAdd() {
           const element = document.createElement("div");
@@ -147,6 +153,33 @@
       if (root.clientWidth && root.clientHeight) map.invalidateSize({ pan: false });
     });
     resize.observe(root);
+    let tiles;
+    // Resolves with the first tile that loads; rejects when the visible tiles all fail or the request is aborted.
+    function loadTiles(signal) {
+      tiles?.remove();
+      return new Promise((resolve, reject) => {
+        let loaded = 0;
+        let errors = 0;
+        tiles = L.tileLayer(provider.tiles, {
+          subdomains: provider.subdomains ?? "abc",
+          maxZoom: provider.maxZoom ?? 18,
+        });
+        const fail = () => reject(new Error("Map tiles failed to load"));
+        tiles.on("tileload", () => {
+          loaded++;
+          resolve();
+        });
+        tiles.on("tileerror", () => {
+          errors++;
+          if (!loaded && errors >= 3) fail();
+        });
+        tiles.on("load", () => {
+          if (!loaded) fail();
+        });
+        signal.addEventListener("abort", () => reject(signal.reason), { once: true });
+        tiles.addTo(map);
+      });
+    }
     async function reload() {
       if (disposed) return;
       const epoch = ++generation;
@@ -156,24 +189,29 @@
       const timer = setTimeout(() => current.abort(new Error("Map source timed out")), 15000);
       onState("loading");
       try {
-        const data = await source({ signal: current.signal });
+        const [data] = await Promise.all([
+          source ? source({ signal: current.signal }) : null,
+          provider?.tiles ? loadTiles(current.signal) : null,
+        ]);
         if (disposed || epoch !== generation) return;
         current.signal.throwIfAborted();
-        if (!data || !["FeatureCollection", "Feature"].includes(data.type))
-          throw new TypeError("Source must return GeoJSON");
-        const next = L.geoJSON(data, {
-          interactive: false,
-          style: () => ({ className: "u-geo-map__boundary", weight: 1, fillOpacity: 0.45 }),
-        });
-        if (geography) map.removeLayer(geography);
-        geography = next.addTo(map);
-        geography.bringToBack();
+        if (source) {
+          if (!data || !["FeatureCollection", "Feature"].includes(data.type))
+            throw new TypeError("Source must return GeoJSON");
+          const next = L.geoJSON(data, {
+            interactive: false,
+            style: () => ({ className: "u-geo-map__boundary", weight: 1, fillOpacity: 0.45 }),
+          });
+          if (geography) map.removeLayer(geography);
+          geography = next.addTo(map);
+          geography.bringToBack();
+        }
         onState("ready");
         map.invalidateSize({ pan: false });
         if (!fitted) {
           const locations = records.filter((record) => record.location).map((record) => record.location);
-          const bounds = locations.length ? L.latLngBounds(locations) : geography.getBounds();
-          if (bounds.isValid()) map.fitBounds(bounds, { padding: [45, 45], maxZoom: 13, animate: false });
+          const bounds = locations.length ? L.latLngBounds(locations) : geography?.getBounds();
+          if (bounds?.isValid()) map.fitBounds(bounds, { padding: [45, 45], maxZoom: 13, animate: false });
           fitted = true;
         }
       } catch (error) {
@@ -212,5 +250,5 @@
     reload();
     return api;
   }
-  globalThis.UniformMap = { mount };
+  globalThis.UniformMap = { id: "leaflet", mount };
 })();

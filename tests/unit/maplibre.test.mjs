@@ -150,6 +150,7 @@ function harness() {
   vm.runInNewContext(behaviorSource("maplibre"), scope);
   return {
     adapter: scope.UniformMapLibre,
+    methods: scope.UniformMapList.adapterMethods,
     grammar: scope.UniformMapList.grammar,
     root: { closest: () => themeRoot, focus() {}, parentElement: new Element() },
     M,
@@ -444,4 +445,18 @@ test("credits parse from style HTML without a parser: text, safe links, everythi
     ["", []],
   ];
   for (const [input, expected] of hostile) assert.deepEqual(plain(creditsFromHtml(input)), expected, input);
+});
+
+test("MapLibre sits behind the adapter interface", () => {
+  const h = harness();
+  const api = h.adapter.mount(h.root, { maplibre: h.M, records });
+  try {
+    assert.equal(h.adapter.id, "maplibre");
+    assert.deepEqual(
+      Array.from(h.methods).filter((name) => typeof api[name] !== "function"),
+      [],
+    );
+  } finally {
+    api.destroy();
+  }
 });

@@ -79,6 +79,7 @@ u-map-list {
 }
 
 .u-map__canvas {
+  position: relative;
   flex: 1;
   min-height: 0;
   display: block;
@@ -582,4 +583,9 @@ u-map-list {
   padding: 0;
   background: none;
   pointer-events: none;
+}
+
+/* The list stands alone when no map source works: its message sits above the results. */
+.u-map__list-only {
+  margin-block-end: var(--u-space-4);
 }

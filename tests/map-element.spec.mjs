@@ -123,8 +123,8 @@ test("disconnecting destroys the map and the wiring; connecting wires it again",
 test("a renderer that fails to load leaves the list working and offers a retry", async ({ page }) => {
   await open(page, { attributes: 'data-u-renderer="leaflet" data-u-base="/missing/"' });
   await page.evaluate(() => document.querySelector("u-map-list").load());
-  await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "error");
-  await expect(page.locator("[data-u-map-retry]")).toBeVisible();
+  await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "list-only");
+  await expect(page.getByRole("button", { name: "Try the map again" })).toBeVisible();
   await page.locator('[data-u-select="terrace"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Terrace apartment");
 });

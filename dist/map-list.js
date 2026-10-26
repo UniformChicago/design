@@ -57,6 +57,10 @@
     "mapList.announceLoading": "Map loading. Results remain available.",
     "mapList.announceError": "Map unavailable. Results remain available.",
     "mapList.selectRecord": "Select {title}",
+    "mapList.listOnlyTitle": "Showing the list only",
+    "mapList.listOnlyCopy": "The map couldn\u2019t load from any source. Every result is still here.",
+    "mapList.listOnlyRetry": "Try the map again",
+    "mapList.announceListOnly": "Map unavailable. Showing the list only.",
     "map.select": "Select {title}, {label}",
     "map.cluster": { one: "{count} property. Expand group", other: "{count} properties. Expand group" },
     "map.clusterRange": {
@@ -763,22 +767,107 @@
       update();
       filter.focus();
     });
-    root.querySelectorAll("[data-u-map-view]").forEach((button) =>
-      listen(button, "click", () => {
-        root.querySelector(".u-map__layout").dataset.uView = button.dataset.uMapView;
-        const settings = root.querySelector("[data-u-map-gallery-controls]");
-        if (settings) settings.hidden = button.dataset.uMapView !== "gallery";
-        root
-          .querySelectorAll("[data-u-map-view]")
-          .forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      }),
-    );
+    function setView(view) {
+      root.querySelector(".u-map__layout").dataset.uView = view;
+      const settings = root.querySelector("[data-u-map-gallery-controls]");
+      if (settings) settings.hidden = view !== "gallery";
+      root
+        .querySelectorAll("[data-u-map-view]")
+        .forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.uMapView === view)));
+    }
+    root
+      .querySelectorAll("[data-u-map-view]")
+      .forEach((button) => listen(button, "click", () => setView(button.dataset.uMapView)));
     listen(root.querySelector("[data-u-map-columns]"), "change", (event) => {
       root.querySelector(".u-map__results").dataset.uColumns = event.target.value;
     });
     listen(root.querySelector("[data-u-map-card-size]"), "change", (event) => {
       root.querySelector(".u-map__results").dataset.uCardSize = event.target.value;
     });
+    // List-only: when no map source works, the results take the whole width and a message says why. The view
+    // the person had comes back when the map does.
+    let listOnlyNote = null;
+    let viewBefore = null;
+    function showListOnly(on) {
+      const layout = root.querySelector(".u-map__layout");
+      if (on && viewBefore === null && layout.dataset.uView !== "gallery") {
+        viewBefore = layout.dataset.uView;
+        setView("list");
+      } else if (!on && viewBefore !== null) {
+        setView(viewBefore);
+        viewBefore = null;
+      }
+      root
+        .querySelectorAll('[data-u-map-view="both"], [data-u-map-view="map"]')
+        .forEach((button) => (button.disabled = on));
+      if (on && !listOnlyNote) {
+        listOnlyNote = document.createElement("div");
+        listOnlyNote.className = "u-callout u-callout--warning u-map__list-only";
+        listOnlyNote.setAttribute("role", "status");
+        const title = document.createElement("strong");
+        title.textContent = t("mapList.listOnlyTitle");
+        const copy = document.createElement("p");
+        copy.textContent = t("mapList.listOnlyCopy");
+        const retry = document.createElement("button");
+        retry.type = "button";
+        retry.className = "u-button u-button--quiet";
+        retry.textContent = t("mapList.listOnlyRetry");
+        listen(retry, "click", () => {
+          root.dispatchEvent(new CustomEvent("uniform:map-retry", { bubbles: true }));
+        });
+        listOnlyNote.append(title, copy, retry);
+        layout.before(listOnlyNote);
+      }
+      if (listOnlyNote) listOnlyNote.hidden = !on;
+    }
+    // A light drawing of where the results are, in the map's place until the renderer is ready. It is made of
+    // the records' own locations, fills the canvas without changing its size, and goes when the map is ready.
+    let placeholderState = "idle";
+    function placeholder(records) {
+      const canvas = root.querySelector(".u-map__canvas");
+      if (!canvas || placeholderState === "cleared") return;
+      canvas.querySelector(".u-map-placeholder")?.remove();
+      const located = records.filter((record) => record.location);
+      const ns = "http://www.w3.org/2000/svg";
+      const figure = document.createElement("div");
+      figure.className = "u-map-placeholder";
+      figure.setAttribute("aria-hidden", "true");
+      const svg = document.createElementNS(ns, "svg");
+      svg.setAttribute("viewBox", "0 0 100 60");
+      svg.setAttribute("preserveAspectRatio", "xMidYMid slice");
+      const grid = document.createElementNS(ns, "path");
+      grid.setAttribute("class", "u-map-placeholder__grid");
+      grid.setAttribute("d", "M0 14H100M0 31H100M0 48H100M18 0V60M46 0V60M74 0V60M0 60L100 0");
+      svg.append(grid);
+      const lats = located.map((record) => record.location[0]);
+      const lngs = located.map((record) => record.location[1]);
+      const span = (values) => Math.max(Math.max(...values) - Math.min(...values), 1e-6);
+      for (const record of located) {
+        const dot = document.createElementNS(ns, "circle");
+        dot.setAttribute("class", "u-map-placeholder__dot");
+        dot.setAttribute("r", "1.8");
+        dot.setAttribute(
+          "cx",
+          String(
+            located.length === 1 ? 50 : 12 + ((record.location[1] - Math.min(...lngs)) / span(lngs)) * 76,
+          ),
+        );
+        dot.setAttribute(
+          "cy",
+          String(
+            located.length === 1 ? 30 : 8 + (1 - (record.location[0] - Math.min(...lats)) / span(lats)) * 44,
+          ),
+        );
+        svg.append(dot);
+      }
+      figure.append(svg);
+      canvas.prepend(figure);
+      placeholderState = "shown";
+    }
+    function clearPlaceholder() {
+      root.querySelector(".u-map-placeholder")?.remove();
+      placeholderState = "cleared";
+    }
     const stateControl = root.querySelector("[data-u-map-state]");
     function setMapState(state) {
       const surface = root.querySelector(".u-map__surface");
@@ -786,9 +875,9 @@
       surface.dataset.uState = state;
       // While loading the map stays in view (CSS reduces the notice to a progress track); only an
       // error covers it. Copy changes only for a visible notice, so hiding it never shows error text.
-      root.querySelector("[data-u-map-notice]").hidden = state === "ready";
+      root.querySelector("[data-u-map-notice]").hidden = state === "ready" || state === "list-only";
       root.querySelector("[data-u-map-retry]").hidden = state !== "error";
-      if (state !== "ready") {
+      if (state === "loading" || state === "error") {
         const loading = state === "loading";
         root.querySelector("[data-u-map-notice-title]").textContent = t(
           loading ? "mapList.loadingTitle" : "mapList.errorTitle",
@@ -802,9 +891,14 @@
           ? "mapList.announceReady"
           : state === "loading"
             ? "mapList.announceLoading"
-            : "mapList.announceError",
+            : state === "list-only"
+              ? "mapList.announceListOnly"
+              : "mapList.announceError",
       );
-      if (stateControl) stateControl.value = state;
+      if (stateControl && [...stateControl.options].some((option) => option.value === state))
+        stateControl.value = state;
+      showListOnly(state === "list-only");
+      if (state === "ready" || state === "list-only") clearPlaceholder();
       syncLocationView();
       root.dispatchEvent(new CustomEvent("uniform:map-state", { detail: { state }, bubbles: true }));
     }
@@ -950,6 +1044,9 @@
         bindCards();
         update();
       },
+      placeholder,
+      visibleIds: () => cards.filter((card) => !card.hidden).map((card) => card.dataset.uRecord),
+      selectedId: () => selected,
       revealDetails,
       select(id, origin) {
         if (origin) trigger = origin;
@@ -1012,57 +1109,158 @@
     });
   }
   const connections = new WeakMap();
+  // The adapter interface. A renderer is an object with mount(root, options); what mount returns has these
+  // methods, so MapLibre, Leaflet or any other renderer can sit behind the same list. options carries
+  // records, provider, onState(state, error), onPreview(id), onSelect(id, keyboard, origin) and the
+  // renderer's own library (maplibre or leaflet).
+  const ADAPTER_METHODS = ["select", "preview", "filter", "setRecords", "reload", "resize", "destroy"];
+  const adapterProblems = (instance) =>
+    ADAPTER_METHODS.filter((name) => typeof instance?.[name] !== "function").map((name) => `${name}()`);
+  // The renderers the kit ships, by the name a provider uses for them.
+  const KNOWN_ADAPTERS = { maplibre: () => globalThis.UniformMapLibre, leaflet: () => globalThis.UniformMap };
   function connect(root, options = {}) {
     if (connections.has(root)) return connections.get(root);
     const controller = mount(root, options);
     const abort = new AbortController();
-    let renderer;
+    const canvas = root.querySelector(".u-map__canvas");
+    // An ordered list of providers: when one fails (its style, its tiles, its library) the next takes over, and
+    // when all have failed the list stands alone. Without it, one provider and the earlier error state.
+    const chain = options.providers?.length ? options.providers : null;
+    let renderer = null;
+    let index = 0;
+    let epoch = 0;
     // A map failure is reported once; the list, filters and details keep working.
     const failed = guard("map", (error) => {
       throw error;
     });
-    try {
-      renderer = (options.renderer || globalThis.UniformMapLibre).mount(
-        root.querySelector(".u-map__canvas"),
-        {
-          ...options,
-          records: options.records ?? readRecords(root, options),
-          onState: guard("map-list", (state, error) => {
-            if (error) failed(error);
-            controller.setState(state);
-          }),
-          onPreview: controller.preview,
-          onSelect(id, keyboard, origin) {
-            controller.select(id, origin);
-            if (keyboard) controller.revealDetails(true);
-          },
+    const adapterFor = (provider) => {
+      const key = provider?.renderer;
+      if (key && typeof key === "object") return key;
+      if (key) {
+        const found = options.adapters?.[key] ?? KNOWN_ADAPTERS[key]?.();
+        if (!found) throw new TypeError(`Unknown map renderer: ${key}`);
+        return found;
+      }
+      return options.renderer || globalThis.UniformMapLibre;
+    };
+    function mountAdapter(provider) {
+      const mine = epoch;
+      // What the adapter is given as its provider: the entry without the name of the renderer it picks.
+      const { renderer: _name, ...settings } = provider || {};
+      const instance = adapterFor(provider).mount(canvas, {
+        ...options,
+        ...options.libraries,
+        ...(chain ? { provider: Object.keys(settings).length ? settings : undefined } : {}),
+        records: options.records ?? readRecords(root, options),
+        onState: guard("map-list", (state, error) => {
+          if (mine !== epoch) return;
+          if (error) failed(error);
+          if (state === "error" && chain) return advance();
+          controller.setState(state);
+        }),
+        onPreview: controller.preview,
+        onSelect(id, keyboard, origin) {
+          controller.select(id, origin);
+          if (keyboard) controller.revealDetails(true);
         },
-      );
-    } catch (error) {
-      // The list, filters and details keep working without a map; connect() can be called again to retry.
-      failed(error);
-      controller.setState("error");
-      throw error;
+      });
+      const problems = adapterProblems(instance);
+      if (problems.length) {
+        instance?.destroy?.();
+        throw new TypeError(`The map adapter is missing ${problems.join(", ")}`);
+      }
+      return instance;
+    }
+    // The current provider failed: after the adapter has finished with its own error, drop it and start the
+    // next, or settle on the list.
+    function advance() {
+      const mine = epoch;
+      queueMicrotask(() => {
+        if (mine !== epoch || abort.signal.aborted) return;
+        epoch++;
+        const old = renderer;
+        renderer = null;
+        old?.destroy();
+        if (index + 1 < chain.length) start(index + 1);
+        else controller.setState("list-only");
+      });
+    }
+    function start(at) {
+      index = at;
+      const mine = ++epoch;
+      const provider = chain[at];
+      const go = () => {
+        if (mine !== epoch || abort.signal.aborted) return;
+        try {
+          renderer = mountAdapter(provider);
+        } catch (error) {
+          failed(error);
+          renderer = null;
+          return advance();
+        }
+        // The new renderer takes up what the person has done.
+        renderer.filter(controller.visibleIds());
+        const chosen = controller.selectedId();
+        if (chosen) renderer.select(chosen);
+      };
+      controller.setState("loading");
+      let ready;
+      try {
+        ready = options.prepare?.(provider);
+      } catch (error) {
+        failed(error);
+        return advance();
+      }
+      if (ready?.then)
+        ready.then(go, (error) => {
+          if (mine !== epoch) return;
+          failed(error);
+          advance();
+        });
+      else go();
+    }
+    function restart() {
+      epoch++;
+      const old = renderer;
+      renderer = null;
+      old?.destroy();
+      start(0);
+    }
+    if (chain) start(0);
+    else {
+      try {
+        renderer = mountAdapter();
+      } catch (error) {
+        // The list, filters and details keep working without a map; connect() can be called again to retry.
+        failed(error);
+        controller.setState("error");
+        throw error;
+      }
     }
     for (const [event, callback] of [
-      ["uniform:map-select", (event) => renderer.select(event.detail.id)],
-      ["uniform:map-preview", (event) => renderer.preview(event.detail.id)],
-      ["uniform:map-filter", (event) => renderer.filter(event.detail.ids)],
-      ["uniform:map-retry", () => renderer.reload()],
+      ["uniform:map-select", (event) => renderer?.select(event.detail.id)],
+      ["uniform:map-preview", (event) => renderer?.preview(event.detail.id)],
+      ["uniform:map-filter", (event) => renderer?.filter(event.detail.ids)],
+      ["uniform:map-retry", () => (chain ? restart() : renderer.reload())],
     ])
       root.addEventListener(event, guard("map-list", callback), { signal: abort.signal });
     controller.refresh();
     const initial = root.querySelector('[data-u-select][aria-pressed="true"]');
-    if (initial) renderer.select(initial.dataset.uSelect);
+    if (initial) renderer?.select(initial.dataset.uSelect);
     const connection = {
-      reload: renderer.reload,
+      reload: () => (chain ? restart() : renderer.reload()),
+      get renderer() {
+        return renderer;
+      },
       // The cards changed: hand the renderer the records they now describe.
       setRecords(records = readRecords(root, options)) {
-        renderer.setRecords?.(records);
+        renderer?.setRecords(records);
       },
       destroy() {
         abort.abort();
-        renderer.destroy();
+        epoch++;
+        renderer?.destroy();
+        renderer = null;
         controller.destroy();
         connections.delete(root);
       },
@@ -1255,7 +1453,6 @@
         #controller = null;
         #connection = null;
         #observer = null;
-        #loading = null;
         #pending = null;
         #stop = null;
         #options = {};
@@ -1286,7 +1483,6 @@
           this.#stop = null;
           this.#observer?.disconnect();
           this.#observer = null;
-          this.#loading = null;
           // Clear the connection before the controller: destroying the map stops its events first.
           const [connection, controller] = [this.#connection, this.#controller];
           this.#connection = this.#controller = this.#root = null;
@@ -1309,6 +1505,7 @@
           });
           if (this.#pending) this.setData(this.#pending.items);
           this.#pending = null;
+          this.#controller.placeholder(readRecords(root, { fields: this.#options.attributeFields }));
           if (!("IntersectionObserver" in globalThis)) return void this.load();
           this.#observer = new IntersectionObserver(
             (entries) => {
@@ -1324,43 +1521,46 @@
         load() {
           if (!this.#controller) return Promise.resolve(null);
           if (this.#connection) return Promise.resolve(this.#connection);
-          if (this.#loading) return this.#loading;
+          const [root, controller, options] = [this.#root, this.#controller, this.#options];
           const generation = this.#generation;
-          const [root, controller] = [this.#root, this.#controller];
-          const options = this.#options;
           const failed = guard("map", (error) => {
             throw error;
           });
           this.#observer?.disconnect();
-          const loading = (async () => {
-            try {
-              controller.setState("loading");
-              const key = this.getAttribute("data-u-renderer") || "maplibre";
-              let loaded = { adapter: options.renderer, libraries: {} };
-              if (!options.renderer) {
-                if (!RENDERERS[key]) throw new TypeError(`Unknown map renderer: ${key}`);
-                const base = this.getAttribute("data-u-base") || new URL(".", SELF || document.baseURI).href;
-                loaded = await RENDERERS[key](base);
-              }
-              if (generation !== this.#generation) return null;
-              this.#connection = connect(root, {
-                ...options,
-                ...loaded.libraries,
-                renderer: loaded.adapter,
-                fields: options.attributeFields,
-              });
-              return this.#connection;
-            } catch (error) {
-              if (generation !== this.#generation) return null;
-              failed(error);
-              controller.setState("error");
-              return null;
-            } finally {
-              if (this.#loading === loading) this.#loading = null;
-            }
-          })();
-          this.#loading = loading;
-          return loading;
+          try {
+            const key = this.getAttribute("data-u-renderer") || "maplibre";
+            const base = this.getAttribute("data-u-base") || new URL(".", SELF || document.baseURI).href;
+            const libraries = {};
+            const adapters = {};
+            // One provider by default; options.providers is the ordered fallback chain, each entry naming
+            // its renderer ("maplibre", "leaflet" or an adapter object).
+            const providers = (
+              options.providers?.length
+                ? options.providers
+                : [{ ...options.provider, renderer: options.renderer || key }]
+            ).map((provider) => ({ renderer: key, ...provider }));
+            this.#connection = connect(root, {
+              ...options,
+              providers,
+              libraries,
+              adapters,
+              fields: options.attributeFields,
+              // A renderer's files load when its turn in the chain comes, not before.
+              prepare: async (provider) => {
+                const name = provider.renderer;
+                if (typeof name === "object") return;
+                if (!RENDERERS[name]) throw new TypeError(`Unknown map renderer: ${name}`);
+                const loaded = await RENDERERS[name](base);
+                if (generation !== this.#generation) return;
+                Object.assign(libraries, loaded.libraries);
+                adapters[name] = loaded.adapter;
+              },
+            });
+          } catch (error) {
+            failed(error);
+            controller.setState("error");
+          }
+          return Promise.resolve(this.#connection);
         }
         // Replaces the results with items of any shape, mapped through options.fields. Bad data throws
         // before the page changes. The map follows the list.
@@ -1394,6 +1594,7 @@
           }
           this.#connection?.setRecords();
           this.#controller.setCards();
+          this.#controller.placeholder(readRecords(root, { fields: this.#options.attributeFields }));
         }
         select(id) {
           this.#controller?.select(id);
@@ -1406,6 +1607,7 @@
     connect,
     fields: FIELDS,
     dataFields: DATA_FIELDS,
+    adapterMethods: ADAPTER_METHODS,
     readRecords,
     grammar,
   };
