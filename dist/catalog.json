@@ -2084,7 +2084,7 @@
         "u-navbar"
       ],
       "weight": {
-        "css": 1039,
+        "css": 1040,
         "js": 518
       },
       "markup": "<header class=\"u-shell-header\">\n  <strong>Example site</strong>\n  <nav class=\"u-navbar\" aria-label=\"Main\">\n    <button type=\"button\" class=\"u-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"navbar-list\" hidden>\n      Menu\n    </button>\n    <ul class=\"u-navbar__list\" id=\"navbar-list\">\n      <li><a href=\"#buy\" aria-current=\"page\">Buy</a></li>\n      <li><a href=\"#rent\">Rent</a></li>\n      <li><a href=\"#sell\">Sell</a></li>\n      <li><a href=\"#about\">About</a></li>\n    </ul>\n  </nav>\n</header>\n",

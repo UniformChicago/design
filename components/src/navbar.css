@@ -18,7 +18,9 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex: 1 1 auto;
+  /* A zero basis takes only the room the header's other items leave, so the site name beside it keeps its
+     own width and never wraps; the list gives way to the menu button instead. */
+  flex: 1 1 0%;
   min-inline-size: 0;
 }
 

@@ -34,6 +34,18 @@ eachBundle(["navbar"], () => {
       await expect(list(page)).toBeVisible();
     });
 
+    test("the site name beside the navbar never wraps; the list gives way instead", async ({ page }) => {
+      for (const width of [1280, 700, 390, 320]) {
+        await page.setViewportSize({ width, height: 800 });
+        await openKit(page, navbar);
+        const name = page.locator(".u-shell-header > strong");
+        const lines = await name.evaluate(
+          (el) => el.getBoundingClientRect().height / parseFloat(getComputedStyle(el).lineHeight),
+        );
+        expect(Math.round(lines), `${width}px`).toBe(1);
+      }
+    });
+
     test("narrow: a disclosure that opens below the header and closes on Escape, a link, a press outside", async ({
       page,
     }) => {
