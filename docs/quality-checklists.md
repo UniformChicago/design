@@ -20,6 +20,13 @@ Every component is held to these before it is called stable. Each item is a test
 - [ ] Feedback appears where the user acted.
 - [ ] A real-device pass on an iPhone and an Android phone.
 
+## Consistency: one source per pattern
+
+- [ ] Reuses the kit's shared piece wherever one exists; a component styles only its own position and layout, never a second version of a shared shape.
+- [ ] Icon-only controls (close, dismiss, previous, next, toolbar) are `.u-icon-button`: a 44px rounded square with the text-button radius and a 20px icon at a 2px stroke, with `u-icon-button--overlay` over photos and maps. Never a circle: circles are for the brand dot, avatars and status markers. `tests/icon-buttons.spec.mjs` fails on drift.
+- [ ] Status color always carries a glyph; status tags use the soft tinted fill; phone sheets centre their grab handle in a bar inside the sheet.
+- [ ] A new shared rule lands with its drift test and a line here.
+
 ## Accessibility
 
 - [ ] axe clean in both themes, forced colors and increased contrast.
