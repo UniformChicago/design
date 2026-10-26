@@ -61,9 +61,9 @@ export const budgets = {
   "theme.js": 36500,
   // catalog.json is held per entry (below) with this total as a backstop.
   "catalog.json": 80000,
-  "map.js": 4050,
-  "maplibre.js": 8350,
-  "map-list.js": 12900,
+  "map.js": 3600,
+  "maplibre.js": 6200,
+  "map-list.js": 17500,
   // Loaded only with data-u-debug or ?u-debug, so outside the core path; carries the pre-1.0 names inline.
   "debug.js": 6800,
   "vendor/maplibre/maplibre-gl.mjs": 350000,

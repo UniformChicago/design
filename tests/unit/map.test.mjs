@@ -27,6 +27,11 @@ function harness() {
       state.layers.delete(layer);
     },
     invalidateSize() {},
+    on() {},
+    latLngToContainerPoint: ([lat, lng]) => ({ x: lng * 100, y: lat * 100 }),
+    containerPointToLatLng: ([x, y]) => ({ lat: y / 100, lng: x / 100 }),
+    getZoom: () => 5,
+    getMaxZoom: () => 18,
     fitBounds() {},
     remove() {
       state.removed++;
@@ -70,6 +75,7 @@ function harness() {
         return this;
       },
       setZIndexOffset() {},
+      setLatLng() {},
     }),
     geoJSON: (data) => ({
       data,
@@ -82,7 +88,7 @@ function harness() {
         return { isValid: () => true };
       },
     }),
-    latLngBounds: () => ({ isValid: () => true }),
+    latLngBounds: () => ({ isValid: () => true, getCenter: () => [0, 0] }),
   };
   const scope = {
     AbortController,
@@ -97,6 +103,8 @@ function harness() {
       }
     },
   };
+  // The marker grammar comes with map-list.js, which the adapter needs loaded before it.
+  vm.runInNewContext(behaviorSource("map-list"), scope);
   vm.runInNewContext(behaviorSource("map"), scope);
   return { mount: scope.UniformMap.mount, L, state, root: {} };
 }

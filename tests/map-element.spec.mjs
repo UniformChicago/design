@@ -1,33 +1,9 @@
 import { test, expect } from "@playwright/test";
-import { pattern, recordConsole } from "./support/kit-page.mjs";
+import { recordConsole } from "./support/kit-page.mjs";
+import { openMapElement as open, mapReady as ready } from "./support/map-element.mjs";
 
 // <u-map-list>: the static markup wrapped in a custom element. These specs use the Leaflet renderer, which
 // needs no WebGL and no network (the stub source answers locally), so they run on every engine.
-const markup = pattern("map-list").replaceAll("../gallery/img/", "/dist/gallery/img/");
-const stylesheets = ["design.css", "map.css", "vendor/leaflet.css"];
-const scripts = ["strings.js", "format.js", "map-list.js"];
-
-// The element sits far below the fold, so it stays unloaded until a test loads it (or scrolls to it).
-const open = async (page, { attributes = 'data-u-renderer="leaflet"' } = {}) => {
-  // A real document: custom elements are not upgraded in a page written with setContent.
-  await page.route("**/map-element-fixture.html", (route) =>
-    route.fulfill({
-      contentType: "text/html",
-      body:
-        `<!doctype html><html lang="en"><head><meta charset="utf-8" />` +
-        stylesheets.map((name) => `<link rel="stylesheet" href="/dist/${name}" />`).join("") +
-        scripts.map((name) => `<script src="/dist/${name}"></script>`).join("") +
-        `</head><body class="u-root"><main><div style="block-size: 5000px"></div><u-map-list ${attributes}>${markup}</u-map-list></main></body></html>`,
-    }),
-  );
-  await page.goto("/map-element-fixture.html");
-  await page.evaluate(() => {
-    document.querySelector("u-map-list").options = {
-      source: async () => ({ type: "FeatureCollection", features: [] }),
-    };
-  });
-};
-const ready = (page) => expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "ready");
 
 const live = [
   {
@@ -61,7 +37,7 @@ test("the renderer loads only when the element nears the viewport", async ({ pag
   await ready(page);
   expect(requested.some((path) => path.endsWith("/vendor/leaflet.js"))).toBe(true);
   expect(requested.some((path) => path.endsWith("/dist/map.js"))).toBe(true);
-  await expect(page.locator(".u-map-marker")).toHaveCount(4);
+  await expect(page.locator(".u-map-marker").first()).toBeVisible();
 });
 
 test("setData maps data of any shape through the field configuration", async ({ page }) => {
@@ -137,7 +113,7 @@ test("disconnecting destroys the map and the wiring; connecting wires it again",
   await page.evaluate(() => document.body.append(parked));
   await page.evaluate(() => parked.load());
   await ready(page);
-  await expect(page.locator(".u-map-marker")).toHaveCount(4);
+  await expect(page.locator(".u-map-marker").first()).toBeVisible();
   await page.locator('[data-u-select="courtyard"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Courtyard house");
   expect(messages.filter((message) => message.type === "error")).toEqual([]);

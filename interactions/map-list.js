@@ -31,6 +31,23 @@
     "mapList.announceLoading": "Map loading. Results remain available.",
     "mapList.announceError": "Map unavailable. Results remain available.",
     "mapList.selectRecord": "Select {title}",
+    "map.select": "Select {title}, {label}",
+    "map.cluster": { one: "{count} property. Expand group", other: "{count} properties. Expand group" },
+    "map.clusterRange": {
+      one: "{count} property, {range}. Expand group",
+      other: "{count} properties, {range}. Expand group",
+    },
+    "map.range": "{from}\u2013{to}",
+    "map.withStatus": "{label}. {status}",
+    "map.statusSuccess": "Status: good",
+    "map.statusWarning": "Status: needs attention",
+    "map.statusDanger": "Status: problem",
+    "map.statusInfo": "Status: for your information",
+    "map.membersLabel": { one: "{count} property in this group", other: "{count} properties in this group" },
+    "map.membersHeading": { one: "{count} property here", other: "{count} properties here" },
+    "map.membersHint": "Choose a property to see its details.",
+    "map.member": "{title} \u00b7 {label}",
+    "map.membersClose": "Close properties",
   };
   globalThis.UniformStrings?.define(EN);
   // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
@@ -79,6 +96,361 @@
     }
     return config;
   }
+  // ---- Marker grammar: one set of rules for every renderer ------------------------------------------------
+  // A marker is a 44px button. A single record shows its compact price (never rounded up; the full value is in
+  // the accessible name). A group of records shows the price range of its members, or their count when any
+  // member has no price (or the currencies differ). Status is a role with a glyph, selection is aria-pressed
+  // and preview is data-u-preview. Grouping works in screen space from pixel positions alone, so it is the
+  // same whichever tile provider or renderer draws the map; a renderer supplies only the host below.
+  // A price marker's hit area in pixels; markers closer than this are grouped.
+  const MARKER_WIDTH = 116;
+  const MARKER_HEIGHT = 52;
+  // Group intersecting marker hit areas in screen space, independent of tile provider.
+  function clusterPoints(points, width = MARKER_WIDTH, height = MARKER_HEIGHT) {
+    const parents = points.map((_, index) => index);
+    const find = (index) => {
+      while (parents[index] !== index) {
+        parents[index] = parents[parents[index]];
+        index = parents[index];
+      }
+      return index;
+    };
+    const cells = new Map();
+    points.forEach((point, index) => {
+      const x = Math.floor(point.x / width),
+        y = Math.floor(point.y / height);
+      for (let dx = -1; dx <= 1; dx++)
+        for (let dy = -1; dy <= 1; dy++) {
+          for (const other of cells.get(`${x + dx}:${y + dy}`) || []) {
+            if (Math.abs(point.x - points[other].x) < width && Math.abs(point.y - points[other].y) < height)
+              parents[find(index)] = find(other);
+          }
+        }
+      const key = `${x}:${y}`;
+      if (!cells.has(key)) cells.set(key, []);
+      cells.get(key).push(index);
+    });
+    const groups = new Map();
+    points.forEach((point, index) => {
+      const key = find(index);
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(point);
+    });
+    return [...groups.values()];
+  }
+  // Status words an adopter may use, folded onto the four meaning roles (each draws its own glyph).
+  const ROLES = {
+    success: "success",
+    ok: "success",
+    warning: "warning",
+    warn: "warning",
+    danger: "danger",
+    error: "danger",
+    info: "info",
+  };
+  const STATUS_WORDS = {
+    success: "map.statusSuccess",
+    warning: "map.statusWarning",
+    danger: "map.statusDanger",
+    info: "map.statusInfo",
+  };
+  const roleOf = (status) => ROLES[String(status ?? "").toLowerCase()] ?? null;
+  // A number as a compact price and as its full value, through Intl.
+  function priceOf(value, currency, locale) {
+    if (globalThis.UniformFormat?.markerPrice)
+      return globalThis.UniformFormat.markerPrice(value, { currency, locale });
+    const whole = Number.isInteger(value) ? 0 : undefined;
+    const money = { style: "currency", currency: currency || "USD", roundingMode: "trunc" };
+    return {
+      text: new Intl.NumberFormat(locale, {
+        ...money,
+        notation: "compact",
+        maximumSignificantDigits: 3,
+      }).format(value),
+      label: new Intl.NumberFormat(locale, {
+        ...money,
+        minimumFractionDigits: whole,
+        maximumFractionDigits: whole,
+      }).format(value),
+    };
+  }
+  // What a marker says for its members: { text, label, range } where label is the full-value wording for the
+  // accessible name (null for a plain count).
+  function summarize(members, t) {
+    const money = (record) => {
+      if (!Number.isFinite(record.price)) return null;
+      try {
+        return priceOf(record.price, record.currency, t.locale);
+      } catch {
+        return null;
+      }
+    };
+    if (members.length === 1) {
+      const price = money(members[0]);
+      return { text: price?.text ?? members[0].label, label: price?.label ?? members[0].label, range: false };
+    }
+    const prices = members.map(money);
+    if (!prices.every(Boolean) || new Set(members.map((member) => member.currency || "")).size > 1)
+      return { text: new Intl.NumberFormat(t.locale).format(members.length), label: null, range: false };
+    const ranked = members.map((member, index) => [member.price, prices[index]]).sort((a, b) => a[0] - b[0]);
+    const [low, high] = [ranked[0], ranked.at(-1)];
+    return low[0] === high[0]
+      ? { text: low[1].text, label: low[1].label, range: true }
+      : {
+          text: t("map.range", { from: low[1].text, to: high[1].text }),
+          label: t("map.range", { from: low[1].label, to: high[1].label }),
+          range: true,
+        };
+  }
+  // The status wording every member agrees on, if any.
+  const sharedLabel = (members) => {
+    const labels = new Set(members.map((member) => member.statusLabel || ""));
+    return labels.size === 1 ? [...labels][0] : "";
+  };
+  // Writes a marker button for its members: class, text, status glyph and accessible name.
+  function fillMarker(button, members, t) {
+    const clustered = members.length > 1;
+    const summary = summarize(members, t);
+    const roles = new Set(members.map((member) => roleOf(member.status)));
+    const role = roles.size === 1 ? [...roles][0] : null;
+    button.className = clustered
+      ? summary.range
+        ? "u-map-marker u-map-marker--cluster u-map-marker--range"
+        : "u-map-marker u-map-marker--cluster"
+      : "u-map-marker";
+    button.textContent = summary.text;
+    let name = clustered
+      ? summary.label
+        ? t("map.clusterRange", { count: members.length, range: summary.label })
+        : t("map.cluster", { count: members.length })
+      : t("map.select", { title: members[0].title, label: summary.label });
+    if (role) {
+      const chip = document.createElement("span");
+      const mark = document.createElement("span");
+      chip.className = "u-map-marker__status";
+      chip.setAttribute("aria-hidden", "true");
+      mark.className = "u-status";
+      mark.setAttribute("data-u-status", role);
+      chip.append(mark);
+      button.append(chip);
+      name = t("map.withStatus", {
+        label: name,
+        status: sharedLabel(members) || t(STATUS_WORDS[role]),
+      });
+    }
+    button.setAttribute("aria-label", name);
+    return summary;
+  }
+  // The marker layer a renderer drives. host: project(location) -> { x, y } in pixels; unproject({ x, y }) ->
+  // [latitude, longitude]; add(element) -> { move(location), remove() }; atMaxZoom(); expand(locations, factor)
+  // zooms in by that factor around the locations. Returns { sync, select, preview, filter, setRecords, clear,
+  // destroy }; sync() re-groups after the view moved.
+  function markerLayer({ root, host, records, clustering = true, strings, locale, onSelect, onPreview }) {
+    const t = translate(root, { strings, locale });
+    let list = records;
+    let visible = new Set(list.map((record) => record.id));
+    let selected = null;
+    let dialog = null;
+    const markers = new Map();
+    const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function closeMembers(restoreFocus = true) {
+      if (!dialog) return;
+      dialog.restoreFocus = restoreFocus;
+      dialog.close();
+      dialog.remove();
+      dialog = null;
+    }
+    function showMembers(members, origin) {
+      closeMembers();
+      const memberListeners = new AbortController();
+      const next = document.createElement("dialog");
+      dialog = next;
+      next.className = "u-dialog u-map-members";
+      next.setAttribute("aria-label", t("map.membersLabel", { count: members.length }));
+      const heading = document.createElement("h2");
+      heading.className = "u-section-heading";
+      heading.textContent = t("map.membersHeading", { count: members.length });
+      const hint = document.createElement("p");
+      hint.className = "u-hint";
+      hint.textContent = t("map.membersHint");
+      const choices = document.createElement("div");
+      choices.className = "u-map-members__list";
+      for (const record of members) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "u-button u-button--quiet";
+        button.textContent = t("map.member", { title: record.title, label: summarize([record], t).label });
+        button.setAttribute("aria-pressed", String(record.id === selected));
+        button.addEventListener(
+          "click",
+          guard("map", (event) => {
+            closeMembers(false);
+            onSelect(record.id, event.detail === 0, origin);
+          }),
+          { signal: memberListeners.signal },
+        );
+        choices.append(button);
+      }
+      const close = document.createElement("button");
+      close.type = "button";
+      close.className = "u-button u-button--quiet";
+      close.textContent = t("map.membersClose");
+      close.addEventListener("click", guard("map", closeMembers), { signal: memberListeners.signal });
+      next.addEventListener(
+        "close",
+        guard("map", () => {
+          memberListeners.abort();
+          next.remove();
+          if (dialog === next) dialog = null;
+          if (next.restoreFocus === false) return;
+          if (origin.isConnected) origin.focus({ preventScroll: true });
+          else root.focus({ preventScroll: true });
+        }),
+        { once: true },
+      );
+      next.append(heading, hint, choices, close);
+      root.parentElement.append(next);
+      next.showModal();
+    }
+    function setSelection() {
+      for (const { button, members, handle } of markers.values()) {
+        const on = members.some((record) => record.id === selected);
+        button.setAttribute("aria-pressed", String(on));
+        handle.raise?.(on);
+      }
+    }
+    function expand(members) {
+      // Zoom just far enough that no two members overlap; distances double per zoom level.
+      const projected = members.map((record) => host.project(record.location));
+      let factor = 1;
+      for (let i = 0; i < projected.length; i++)
+        for (let j = i + 1; j < projected.length; j++) {
+          const dx = Math.abs(projected[i].x - projected[j].x);
+          const dy = Math.abs(projected[i].y - projected[j].y);
+          factor = Math.max(
+            factor,
+            Math.min(dx ? MARKER_WIDTH / dx : Infinity, dy ? MARKER_HEIGHT / dy : Infinity),
+          );
+        }
+      host.expand(
+        members.map((record) => record.location),
+        factor,
+        reduced(),
+      );
+    }
+    function create(key, members) {
+      const listeners = new AbortController();
+      const button = document.createElement("button");
+      button.type = "button";
+      fillMarker(button, members, t);
+      const clustered = members.length > 1;
+      button.addEventListener(
+        "click",
+        guard("map", (event) => {
+          event.stopPropagation();
+          if (!clustered) return onSelect(members[0].id, event.detail === 0, button);
+          const [first] = members;
+          const sameLocation = members.every(
+            (record) => record.location[0] === first.location[0] && record.location[1] === first.location[1],
+          );
+          if (sameLocation || host.atMaxZoom()) return showMembers(members, button);
+          expand(members);
+          if (event.detail === 0) root.focus({ preventScroll: true });
+        }),
+        { signal: listeners.signal },
+      );
+      for (const name of ["pointerenter", "focus"])
+        button.addEventListener(
+          name,
+          guard("map", () => onPreview(clustered ? null : members[0].id)),
+          { signal: listeners.signal },
+        );
+      for (const name of ["pointerleave", "blur"])
+        button.addEventListener(
+          name,
+          guard("map", () => onPreview(null)),
+          { signal: listeners.signal },
+        );
+      markers.set(key, { handle: host.add(button), button, members, listeners });
+    }
+    function sync() {
+      if (host.ready && !host.ready()) return;
+      const points = list
+        .filter((record) => visible.has(record.id) && record.location)
+        .map((record) => ({ record, ...host.project(record.location) }));
+      const groups = clustering ? clusterPoints(points) : points.map((point) => [point]);
+      const keep = new Set();
+      for (const group of groups) {
+        const members = group.map((point) => point.record);
+        const key = JSON.stringify(members.map((record) => record.id).sort());
+        keep.add(key);
+        if (!markers.has(key)) create(key, members);
+        markers.get(key).handle.move(
+          group.length === 1
+            ? members[0].location
+            : host.unproject({
+                x: group.reduce((sum, point) => sum + point.x, 0) / group.length,
+                y: group.reduce((sum, point) => sum + point.y, 0) / group.length,
+              }),
+        );
+      }
+      for (const [key, entry] of markers)
+        if (!keep.has(key)) {
+          if (document.activeElement === entry.button) root.focus({ preventScroll: true });
+          entry.listeners.abort();
+          entry.handle.remove();
+          markers.delete(key);
+        }
+      setSelection();
+    }
+    // Forgets every marker; remove: false when the map that held them is already gone.
+    function clear(remove = true) {
+      closeMembers();
+      for (const entry of markers.values()) {
+        entry.listeners.abort();
+        if (remove) entry.handle.remove();
+      }
+      markers.clear();
+    }
+    return {
+      sync,
+      clear,
+      located: () => list.filter((record) => visible.has(record.id) && record.location),
+      select(id) {
+        selected = id;
+        setSelection();
+      },
+      preview(id) {
+        for (const { button, members } of markers.values())
+          button.dataset.uPreview = String(members.some((record) => record.id === id));
+      },
+      filter(ids) {
+        closeMembers();
+        visible = new Set(ids);
+        if (!visible.has(selected)) selected = null;
+        setSelection();
+        sync();
+      },
+      setRecords(next) {
+        clear();
+        list = next;
+        visible = new Set(next.map((record) => record.id));
+        if (!visible.has(selected)) selected = null;
+        sync();
+      },
+      destroy: () => clear(),
+    };
+  }
+  const grammar = Object.freeze({
+    clusterPoints,
+    summarize,
+    fillMarker,
+    markerLayer,
+    roleOf,
+    translate,
+    width: MARKER_WIDTH,
+    height: MARKER_HEIGHT,
+  });
   function mount(root, options = {}) {
     if (!root) throw new TypeError("A map-list root is required");
     if (mounts.has(root)) return mounts.get(root);
@@ -1003,5 +1375,12 @@
       },
     );
   }
-  globalThis.UniformMapList = { mount, connect, fields: FIELDS, dataFields: DATA_FIELDS, readRecords };
+  globalThis.UniformMapList = {
+    mount,
+    connect,
+    fields: FIELDS,
+    dataFields: DATA_FIELDS,
+    readRecords,
+    grammar,
+  };
 })();

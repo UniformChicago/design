@@ -145,9 +145,12 @@ function harness() {
       }
     },
   };
+  // The marker grammar comes with map-list.js, which the adapter needs loaded before it.
+  vm.runInNewContext(behaviorSource("map-list"), scope);
   vm.runInNewContext(behaviorSource("maplibre"), scope);
   return {
     adapter: scope.UniformMapLibre,
+    grammar: scope.UniformMapList.grammar,
     root: { closest: () => themeRoot, focus() {}, parentElement: new Element() },
     M,
     maps,
@@ -236,7 +239,7 @@ test("clustering joins overlapping marker areas, splits separated points and is 
     { id: "d", x: 700, y: 0 },
   ];
   const memberships = (input) =>
-    Array.from(h.adapter.clusterPoints(input), (group) =>
+    Array.from(h.grammar.clusterPoints(input), (group) =>
       Array.from(group, (point) => point.id)
         .sort()
         .join(","),
@@ -244,7 +247,7 @@ test("clustering joins overlapping marker areas, splits separated points and is 
   assert.deepEqual(memberships(points), ["a,b,c", "d"]);
   assert.deepEqual(memberships([...points].reverse()), memberships(points));
   assert.equal(
-    h.adapter.clusterPoints([
+    h.grammar.clusterPoints([
       { x: 0, y: 0 },
       { x: 0, y: 60 },
     ]).length,

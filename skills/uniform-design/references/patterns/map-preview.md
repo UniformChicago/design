@@ -16,6 +16,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
 - Provide data-lat and data-lng attributes on the canvas.
 - Initialize with UniformMapLibre or Leaflet adapter.
+- Load map-list.js before maplibre.js or map.js: the adapters draw their markers through its marker grammar.
 
 ## Customization
 

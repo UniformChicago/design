@@ -4,13 +4,6 @@
   // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
   // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
   const EN = {
-    "map.select": "Select {title}, {label}",
-    "map.cluster": { one: "{count} property. Expand group", other: "{count} properties. Expand group" },
-    "map.membersLabel": { one: "{count} property in this group", other: "{count} properties in this group" },
-    "map.membersHeading": { one: "{count} property here", other: "{count} properties here" },
-    "map.membersHint": "Choose a property to see its details.",
-    "map.member": "{title} · {label}",
-    "map.membersClose": "Close properties",
     "map.fit": "Fit all results",
     "map.zoomIn": "Zoom in",
     "map.zoomOut": "Zoom out",
@@ -164,42 +157,6 @@
       onRemove: () => element.remove(),
     };
   }
-  // A price marker's hit area in pixels; markers closer than this are grouped.
-  const MARKER_WIDTH = 116;
-  const MARKER_HEIGHT = 52;
-  // Group intersecting marker hit areas in screen space, independent of tile provider.
-  function clusterPoints(points, width = MARKER_WIDTH, height = MARKER_HEIGHT) {
-    const parents = points.map((_, index) => index);
-    const find = (index) => {
-      while (parents[index] !== index) {
-        parents[index] = parents[parents[index]];
-        index = parents[index];
-      }
-      return index;
-    };
-    const cells = new Map();
-    points.forEach((point, index) => {
-      const x = Math.floor(point.x / width),
-        y = Math.floor(point.y / height);
-      for (let dx = -1; dx <= 1; dx++)
-        for (let dy = -1; dy <= 1; dy++) {
-          for (const other of cells.get(`${x + dx}:${y + dy}`) || []) {
-            if (Math.abs(point.x - points[other].x) < width && Math.abs(point.y - points[other].y) < height)
-              parents[find(index)] = find(other);
-          }
-        }
-      const key = `${x}:${y}`;
-      if (!cells.has(key)) cells.set(key, []);
-      cells.get(key).push(index);
-    });
-    const groups = new Map();
-    points.forEach((point, index) => {
-      const key = find(index);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(point);
-    });
-    return [...groups.values()];
-  }
   function mount(
     root,
     {
@@ -207,6 +164,7 @@
       records: given,
       provider = openFreeMap,
       clustering = true,
+      grammar,
       strings,
       locale,
       onState = () => {},
@@ -218,14 +176,10 @@
     if (!M?.Map || !Array.isArray(given)) throw new TypeError("Supply MapLibre and records");
     let records = given;
     const t = translate(root, { strings, locale });
-    // A record with a numeric price shows a compact marker that never overstates ($999,999 reads $999K)
-    // and keeps the full value in its accessible label; otherwise its label is used as given.
-    const shown = (record) => {
-      const price = Number.isFinite(record.price)
-        ? globalThis.UniformFormat?.markerPrice(record.price, { currency: record.currency, locale: t.locale })
-        : null;
-      return { text: price?.text ?? record.label, label: price?.label ?? record.label };
-    };
+    // Markers (price or range, status, grouping, member choices) are the shared grammar's, drawn through the
+    // host below, so this adapter holds only what MapLibre does.
+    const kit = grammar ?? globalThis.UniformMapList?.grammar;
+    if (!kit) throw new TypeError("Load map-list.js before maplibre.js: it supplies the marker grammar");
     if (!provider.style && (!provider.lightStyle || !provider.darkStyle))
       throw new TypeError("Provider needs style or both lightStyle and darkStyle");
     // Throws before anything is drawn when a record id is missing or repeated or a location is not a pair.
@@ -252,196 +206,60 @@
       listeners,
       disposed = false,
       generation = 0,
-      selected = null,
       currentStyle;
-    let visible = new Set(records.map((record) => record.id));
-    const markers = new Map();
     const themeRoot = root.closest("[data-u-theme]") || document.documentElement;
     const style = () =>
       provider.style || (themeRoot.dataset.uTheme === "light" ? provider.lightStyle : provider.darkStyle);
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const extent = (list) => {
+    const extent = (locations) => {
       const bounds = new M.LngLatBounds();
-      for (const record of list) bounds.extend([record.location[1], record.location[0]]);
+      for (const location of locations) bounds.extend([location[1], location[0]]);
       return bounds;
     };
-    let memberDialog;
-    function closeMembers(restoreFocus = true) {
-      if (memberDialog) {
-        memberDialog.restoreFocus = restoreFocus;
-        memberDialog.close();
-        memberDialog.remove();
-        memberDialog = null;
-      }
-    }
-    function showMembers(members, origin) {
-      closeMembers();
-      const memberListeners = new AbortController();
-      const dialog = document.createElement("dialog");
-      memberDialog = dialog;
-      dialog.className = "u-dialog u-map-members";
-      dialog.setAttribute("aria-label", t("map.membersLabel", { count: members.length }));
-      const heading = document.createElement("h2");
-      heading.className = "u-section-heading";
-      heading.textContent = t("map.membersHeading", { count: members.length });
-      const hint = document.createElement("p");
-      hint.className = "u-hint";
-      hint.textContent = t("map.membersHint");
-      const list = document.createElement("div");
-      list.className = "u-map-members__list";
-      for (const record of members) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "u-button u-button--quiet";
-        button.textContent = t("map.member", { title: record.title, label: shown(record).label });
-        button.setAttribute("aria-pressed", String(record.id === selected));
-        button.addEventListener(
-          "click",
-          guard("map", (event) => {
-            closeMembers(false);
-            onSelect(record.id, event.detail === 0, origin);
-          }),
-          { signal: memberListeners.signal },
-        );
-        list.append(button);
-      }
-      const close = document.createElement("button");
-      close.type = "button";
-      close.className = "u-button u-button--quiet";
-      close.textContent = t("map.membersClose");
-      close.addEventListener("click", guard("map", closeMembers), { signal: memberListeners.signal });
-      dialog.addEventListener(
-        "close",
-        guard("map", () => {
-          memberListeners.abort();
-          dialog.remove();
-          if (memberDialog === dialog) memberDialog = null;
-          if (dialog.restoreFocus === false) return;
-          if (origin.isConnected) origin.focus({ preventScroll: true });
-          else root.focus({ preventScroll: true });
-        }),
-        { once: true },
-      );
-      dialog.append(heading, hint, list, close);
-      root.parentElement.append(dialog);
-      dialog.showModal();
-    }
-    function setSelection() {
-      for (const { button, members } of markers.values())
-        button.setAttribute("aria-pressed", String(members.some((record) => record.id === selected)));
-    }
-    function syncMarkers() {
-      if (!map) return;
-      const points = records
-        .filter((record) => visible.has(record.id) && record.location)
-        .map((record) => ({ record, ...map.project([record.location[1], record.location[0]]) }));
-      const groups = clustering ? clusterPoints(points) : points.map((point) => [point]);
-      const keep = new Set();
-      for (const group of groups) {
-        const members = group.map((point) => point.record);
-        const key = JSON.stringify(members.map((record) => record.id).sort());
-        keep.add(key);
-        if (!markers.has(key)) {
-          const markerListeners = new AbortController();
-          const button = document.createElement("button");
-          button.type = "button";
-          const clustered = members.length > 1;
-          button.className = clustered ? "u-map-marker u-map-marker--cluster" : "u-map-marker";
-          button.textContent = clustered
-            ? new Intl.NumberFormat(t.locale).format(members.length)
-            : shown(members[0]).text;
-          button.setAttribute(
-            "aria-label",
-            clustered
-              ? t("map.cluster", { count: members.length })
-              : t("map.select", { title: members[0].title, label: shown(members[0]).label }),
-          );
-          button.addEventListener(
-            "click",
-            guard("map", (event) => {
-              event.stopPropagation();
-              if (!clustered) {
-                onSelect(members[0].id, event.detail === 0, button);
-                return;
-              }
-              const sameLocation = members.every(
-                (record) =>
-                  record.location[0] === members[0].location[0] &&
-                  record.location[1] === members[0].location[1],
-              );
-              if (sameLocation || map.getZoom() >= map.getMaxZoom() - 0.1) {
-                showMembers(members, button);
-                return;
-              }
-              // Zoom just far enough that no two members overlap; distances double per zoom level.
-              const projected = members.map((record) =>
-                map.project([record.location[1], record.location[0]]),
-              );
-              let factor = 1;
-              for (let i = 0; i < projected.length; i++)
-                for (let j = i + 1; j < projected.length; j++) {
-                  const dx = Math.abs(projected[i].x - projected[j].x);
-                  const dy = Math.abs(projected[i].y - projected[j].y);
-                  factor = Math.max(
-                    factor,
-                    Math.min(dx ? MARKER_WIDTH / dx : Infinity, dy ? MARKER_HEIGHT / dy : Infinity),
-                  );
-                }
-              map.easeTo({
-                center: extent(members).getCenter(),
-                zoom: Math.min(map.getMaxZoom(), map.getZoom() + Math.log2(factor) + 0.1),
-                duration: reduced() ? 0 : 300,
-              });
-              if (event.detail === 0) root.focus({ preventScroll: true });
-            }),
-            { signal: markerListeners.signal },
-          );
-          for (const name of ["pointerenter", "focus"])
-            button.addEventListener(
-              name,
-              guard("map", () => onPreview(clustered ? null : members[0].id)),
-              { signal: markerListeners.signal },
-            );
-          for (const name of ["pointerleave", "blur"])
-            button.addEventListener(
-              name,
-              guard("map", () => onPreview(null)),
-              { signal: markerListeners.signal },
-            );
-          const marker = new M.Marker({ element: button, anchor: "center" });
-          markers.set(key, { marker, button, members, markerListeners });
-        }
-        const position =
-          group.length === 1
-            ? [members[0].location[1], members[0].location[0]]
-            : map.unproject([
-                group.reduce((sum, point) => sum + point.x, 0) / group.length,
-                group.reduce((sum, point) => sum + point.y, 0) / group.length,
-              ]);
-        markers.get(key).marker.setLngLat(position).addTo(map);
-      }
-      for (const [key, entry] of markers)
-        if (!keep.has(key)) {
-          if (document.activeElement === entry.button) root.focus({ preventScroll: true });
-          entry.markerListeners.abort();
-          entry.marker.remove();
-          markers.delete(key);
-        }
-      setSelection();
-    }
+    // MapLibre positions are [longitude, latitude]; the kit's are [latitude, longitude].
+    const layer = kit.markerLayer({
+      root,
+      records,
+      clustering,
+      strings,
+      locale,
+      onPreview,
+      onSelect,
+      host: {
+        ready: () => Boolean(map),
+        project: (location) => map.project([location[1], location[0]]),
+        unproject: ({ x, y }) => {
+          const point = map.unproject([x, y]);
+          return Array.isArray(point) ? [point[1], point[0]] : [point.lat, point.lng];
+        },
+        add(element) {
+          const marker = new M.Marker({ element, anchor: "center" });
+          return {
+            move: (location) => marker.setLngLat([location[1], location[0]]).addTo(map),
+            remove: () => marker.remove(),
+          };
+        },
+        atMaxZoom: () => map.getZoom() >= map.getMaxZoom() - 0.1,
+        expand(locations, factor, instant) {
+          map.easeTo({
+            center: extent(locations).getCenter(),
+            zoom: Math.min(map.getMaxZoom(), map.getZoom() + Math.log2(factor) + 0.1),
+            duration: instant ? 0 : 300,
+          });
+        },
+      },
+    });
     function reload() {
       if (disposed) return;
       const epoch = ++generation;
       const camera = map
         ? { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }
         : null;
-      closeMembers();
       clearTimeout(timer);
       listeners?.abort();
       map?.remove();
       map = null;
-      for (const entry of markers.values()) entry.markerListeners.abort();
-      markers.clear();
+      layer.clear(false);
       listeners = new AbortController();
       onState("loading");
       currentStyle = style();
@@ -482,9 +300,9 @@
                 t("map.fit"),
                 fitIcon,
                 () => {
-                  const located = records.filter((record) => visible.has(record.id) && record.location);
+                  const located = layer.located();
                   if (located.length) {
-                    instance.fitBounds(extent(located), {
+                    instance.fitBounds(extent(located.map((record) => record.location)), {
                       padding: 50,
                       maxZoom: 14,
                       duration: reduced() ? 0 : 300,
@@ -518,12 +336,16 @@
         if (!camera) {
           const located = records.filter((record) => record.location);
           if (located.length) {
-            map.fitBounds(extent(located), { padding: 50, maxZoom: 14, duration: 0 });
+            map.fitBounds(extent(located.map((record) => record.location)), {
+              padding: 50,
+              maxZoom: 14,
+              duration: 0,
+            });
           }
         }
-        syncMarkers();
+        layer.sync();
         const sync = () => {
-          if (!disposed && epoch === generation) syncMarkers();
+          if (!disposed && epoch === generation) layer.sync();
         };
         on("moveend", sync);
         on("resize", sync);
@@ -555,8 +377,7 @@
     const api = {
       reload,
       select(id) {
-        selected = id;
-        setSelection();
+        layer.select(id);
         if (id && map) {
           const record = records.find((r) => r.id === id);
           if (record && record.location) {
@@ -568,43 +389,26 @@
           }
         }
       },
-      preview(id) {
-        for (const { button, members } of markers.values())
-          button.dataset.uPreview = String(members.some((record) => record.id === id));
-      },
+      preview: layer.preview,
       // The cards changed: draw the new records. The camera stays where the person left it.
       setRecords(next) {
         check(next);
-        closeMembers();
         records = next;
-        visible = new Set(next.map((record) => record.id));
-        if (!visible.has(selected)) selected = null;
-        for (const entry of markers.values()) {
-          entry.markerListeners.abort();
-          entry.marker.remove();
-        }
-        markers.clear();
-        if (map) syncMarkers();
+        layer.setRecords(next);
       },
-      filter(visibleIds) {
-        closeMembers();
-        visible = new Set(visibleIds);
-        if (!visible.has(selected)) selected = null;
-        if (map) syncMarkers();
-      },
+      filter: layer.filter,
       resize() {
         map?.resize();
       },
       destroy() {
         if (disposed) return;
-        closeMembers();
+        layer.clear(false);
         disposed = true;
         generation++;
         clearTimeout(timer);
         listeners?.abort();
         resize.disconnect();
         theme.disconnect();
-        for (const entry of markers.values()) entry.markerListeners.abort();
         map?.remove();
         mounts.delete(root);
       },
@@ -613,5 +417,5 @@
     reload();
     return api;
   }
-  globalThis.UniformMapLibre = { mount, clusterPoints, creditsFromHtml, providers: { openFreeMap } };
+  globalThis.UniformMapLibre = { mount, creditsFromHtml, providers: { openFreeMap } };
 })();

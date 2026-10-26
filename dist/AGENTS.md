@@ -3316,7 +3316,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 
 Keep property selection and filtering consistent between an accessible list and a map.
 
-Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery.
+Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery, price-range-cluster, count-cluster, status-markers.
 
 - Keep records without coordinates in the list.
 - The optional sample shortlist is held only for the mounted page lifetime. Expose its toggle with aria-pressed and announce changes; never imply saved server data.
@@ -3339,6 +3339,8 @@ Maturity: preview. States: populated, selected, filtered, empty, location-unavai
 - Share and shortlist results appear beside the card the user acted on and are also announced through the status line.
 - One line: <u-map-list data-u-renderer="maplibre"> around the static markup, then list.setData(items) for live data. Set list.options = { fields: { id: "listing.id", title: "name", lat: "geo.lat", lng: "geo.lng", price: "price.amount" } } before setData; every field is a path or a function, and adopter fields are never data-u-* attributes. Bad data throws before the page changes.
 - The element loads no map code until it is within data-u-margin of the viewport (list.load() loads at once). Disconnecting it destroys the map and the wiring; connecting it again wires it anew.
+- Markers follow one grammar in every renderer: a record with a numeric price shows a compact price that never rounds up ($999,999 reads $999K) with the full value in its accessible name; a group shows its members' price range ($310K–$560K) or, when any member has no price or the currencies differ, its count. A status (success, warning, danger or info; ok, warn and error also work) adds the shared u-status glyph on a surface chip and its words to the accessible name; color is never the only signal. Selection is aria-pressed and preview is data-u-preview. Every marker is at least 44px.
+- Grouping works in screen space from pixel positions alone, so it is the same for every tile provider and renderer. The MapLibre and Leaflet adapters both draw markers through UniformMapList.grammar: load map-list.js before maplibre.js or map.js.
 
 Dependencies: design.css, maplibre-gl.css, map.css, maplibre.js, map-list.js, vendor/maplibre/maplibre-gl.mjs, vendor/maplibre/maplibre-gl-worker.mjs, widgets.css, context-menu.js.
 
@@ -3370,10 +3372,10 @@ Integration:
   "global": "UniformMapList.connect",
   "options": {
     "maplibre": "import * as maplibre from the packaged vendor/maplibre/maplibre-gl.mjs module",
-    "records": "Array<{id:string,title:string,label:string,location:[latitude,longitude]|null}>",
+    "records": "Array<{id:string,title:string,label:string,price?:number,currency?:string,status?:string,statusLabel?:string,location:[latitude,longitude]|null}>",
     "provider": "Optional {style: URL|StyleSpecification} or {lightStyle,darkStyle}; optional transformRequest for browser-safe request configuration. Default: OpenFreeMap.",
     "renderer": "Optional adapter implementing mount(root, options); default UniformMapLibre. Use UniformMap explicitly for the separately loaded Leaflet adapter.",
-    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping; false shows individual markers."
+    "clustering": "Optional boolean, defaults to true. Screen-space overlap grouping with price-range or count markers; false shows individual markers."
   },
   "initialization": "maplibre.setWorkerUrl(new URL(\"./vendor/maplibre/maplibre-gl-worker.mjs\", import.meta.url).href); const connection = UniformMapList.connect(root, {maplibre, records});",
   "lifecycle": "connection.reload(); connection.destroy();",
@@ -3937,6 +3939,7 @@ Maturity: preview. States: ready, loading, error.
 
 - Provide data-lat and data-lng attributes on the canvas.
 - Initialize with UniformMapLibre or Leaflet adapter.
+- Load map-list.js before maplibre.js or map.js: the adapters draw their markers through its marker grammar.
 
 Dependencies: design.css, map.css.
 

@@ -1237,12 +1237,17 @@ a.u-shell-icon svg,
   transform: scale(var(--u-state-pressed-scale-surface));
   }
   .u-map-price {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u-space-1);
   box-sizing: border-box;
 
   inline-size: 7.4em;
   min-inline-size: 44px;
+  min-block-size: 44px;
   height: 44px;
+  padding-inline: var(--u-space-2);
   border: 2px solid var(--u-color-link);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);

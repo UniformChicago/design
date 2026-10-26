@@ -1,23 +1,7 @@
 // Optional Leaflet adapter. No provider or network request is enabled implicitly.
 (() => {
   // guard:inject
-  // The one user-visible string this adapter writes (see interactions/strings.js).
-  const EN = { "map.select": "Select {title}, {label}" };
-  globalThis.UniformStrings?.define(EN);
-  const translate = (element, options = {}) => {
-    if (globalThis.UniformStrings)
-      return globalThis.UniformStrings.translator(element, { ...options, defaults: EN });
-    let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
-    try {
-      lang = Intl.getCanonicalLocales(lang)[0];
-    } catch {
-      lang = "en";
-    }
-    const t = (key, values = {}) =>
-      (options.strings?.[key] ?? EN[key]).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
-    t.locale = lang;
-    return t;
-  };
+  // This adapter writes no words of its own: marker text and names come from the grammar in map-list.js.
   const mounts = new WeakMap();
   function mount(
     root,
@@ -26,6 +10,8 @@
       records: given,
       source,
       attribution = "",
+      clustering = true,
+      grammar,
       strings,
       locale,
       onState = () => {},
@@ -36,14 +22,8 @@
     if (mounts.has(root)) return mounts.get(root);
     if (!L || !Array.isArray(given) || typeof source !== "function")
       throw new TypeError("Supply Leaflet, records and an abortable GeoJSON source function");
-    const t = translate(root, { strings, locale });
-    // A numeric price shows a compact marker that never overstates; its full value stays in the label.
-    const shown = (record) => {
-      const price = Number.isFinite(record.price)
-        ? globalThis.UniformFormat?.markerPrice(record.price, { currency: record.currency, locale: t.locale })
-        : null;
-      return { text: price?.text ?? record.label, label: price?.label ?? record.label };
-    };
+    const kit = grammar ?? globalThis.UniformMapList?.grammar;
+    if (!kit) throw new TypeError("Load map-list.js before map.js: it supplies the marker grammar");
     // Throws before anything is drawn when a record id is missing or repeated or a location is not a pair.
     const check = (list) => {
       const ids = new Set();
@@ -68,6 +48,7 @@
     const map = L.map(root, {
       attributionControl: false,
       scrollWheelZoom: false,
+      maxZoom: 18,
       zoomAnimation: !reduced.matches,
       fadeAnimation: !reduced.matches,
       markerZoomAnimation: !reduced.matches,
@@ -78,9 +59,7 @@
       generation = 0,
       disposed = false,
       geography,
-      selected = null,
       fitted = false;
-    const markers = new Map();
     const points = L.layerGroup().addTo(map);
     if (attribution) {
       // Attribution is text, or a list of {text, href} entries, supplied by the caller and built as
@@ -106,60 +85,64 @@
       });
       new Attribution({ position: "bottomright" }).addTo(map);
     }
-    function addMarkers() {
-      for (const record of records) {
-        if (!record.location) continue;
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "u-map-marker";
-        button.textContent = shown(record).text;
-        button.setAttribute(
-          "aria-label",
-          t("map.select", { title: record.title, label: shown(record).label }),
-        );
-        button.setAttribute("aria-pressed", "false");
-        button.addEventListener(
-          "click",
-          guard("map", (event) => {
-            event.stopPropagation();
-            onSelect(record.id, event.detail === 0, button);
-          }),
-          { signal: abort.signal },
-        );
-        for (const name of ["pointerenter", "focus"])
-          button.addEventListener(
-            name,
-            guard("map", () => onPreview(record.id)),
-            { signal: abort.signal },
+    // Leaflet positions are [latitude, longitude], as the kit's are.
+    const layer = kit.markerLayer({
+      root,
+      records,
+      clustering,
+      strings,
+      locale,
+      onPreview,
+      onSelect,
+      host: {
+        project: (location) => map.latLngToContainerPoint(location),
+        unproject: ({ x, y }) => {
+          const point = map.containerPointToLatLng([x, y]);
+          return [point.lat, point.lng];
+        },
+        add(element) {
+          let marker;
+          return {
+            move(location) {
+              if (marker) return marker.setLatLng(location);
+              marker = L.marker(location, {
+                icon: L.divIcon({
+                  html: element,
+                  className: "u-geo-map__marker",
+                  iconSize: [108, 44],
+                  iconAnchor: [54, 22],
+                }),
+                keyboard: false,
+              }).addTo(points);
+              // The marker's size is the stylesheet's (it may be em-based); once it is in the page, size the
+              // icon to what rendered. The fixed size above is only the fallback.
+              const box = element.getBoundingClientRect?.();
+              if (box?.width && box.height) {
+                const icon = marker.getIcon();
+                icon.options.iconSize = [box.width, box.height];
+                icon.options.iconAnchor = [box.width / 2, box.height / 2];
+                marker.setIcon(icon);
+              }
+            },
+            raise: (on) => marker?.setZIndexOffset(on ? 1000 : 0),
+            remove: () => marker && points.removeLayer(marker),
+          };
+        },
+        atMaxZoom: () => map.getZoom() >= map.getMaxZoom(),
+        expand(locations, factor, instant) {
+          map.setView(
+            L.latLngBounds(locations).getCenter(),
+            Math.min(map.getMaxZoom(), map.getZoom() + Math.log2(factor) + 0.1),
+            { animate: !instant },
           );
-        for (const name of ["pointerleave", "blur"])
-          button.addEventListener(
-            name,
-            guard("map", () => onPreview(null)),
-            { signal: abort.signal },
-          );
-        const marker = L.marker(record.location, {
-          icon: L.divIcon({
-            html: button,
-            className: "u-geo-map__marker",
-            iconSize: [108, 44],
-            iconAnchor: [54, 22],
-          }),
-          keyboard: false,
-        }).addTo(points);
-        // The marker's size is the stylesheet's (it may be em-based); once it is in the page, size the icon
-        // to what rendered. The fixed size above is only the fallback.
-        const box = button.getBoundingClientRect?.();
-        if (box?.width && box.height) {
-          const icon = marker.getIcon();
-          icon.options.iconSize = [box.width, box.height];
-          icon.options.iconAnchor = [box.width / 2, box.height / 2];
-          marker.setIcon(icon);
-        }
-        markers.set(record.id, { marker, button });
-      }
-    }
-    addMarkers();
+        },
+      },
+    });
+    const regroup = () => {
+      if (!disposed) layer.sync();
+    };
+    map.on("moveend zoomend resize", regroup);
+    layer.sync();
     const resize = new ResizeObserver(() => {
       if (root.clientWidth && root.clientHeight) map.invalidateSize({ pan: false });
     });
@@ -201,34 +184,15 @@
     }
     const api = {
       reload,
-      preview(id) {
-        for (const [key, { button }] of markers) button.dataset.uPreview = String(key === id);
-      },
-      select(id) {
-        selected = id;
-        for (const [key, { marker, button }] of markers) {
-          button.setAttribute("aria-pressed", String(key === id));
-          marker.setZIndexOffset(key === id ? 1000 : 0);
-        }
-      },
+      preview: layer.preview,
+      select: layer.select,
       // The cards changed: draw the new records. The view stays where the person left it.
       setRecords(next) {
         check(next);
         records = next;
-        points.clearLayers();
-        markers.clear();
-        if (!next.some((record) => record.id === selected)) selected = null;
-        addMarkers();
-        if (selected) api.select(selected);
+        layer.setRecords(next);
       },
-      filter(visibleIds) {
-        const visible = new Set(visibleIds);
-        for (const [id, { marker }] of markers) {
-          if (visible.has(id)) points.addLayer(marker);
-          else points.removeLayer(marker);
-        }
-        if (!visible.has(selected)) api.select(null);
-      },
+      filter: layer.filter,
       resize() {
         map.invalidateSize({ pan: false });
       },
@@ -239,6 +203,7 @@
         request?.abort();
         abort.abort();
         resize.disconnect();
+        layer.clear(false);
         map.remove();
         mounts.delete(root);
       },

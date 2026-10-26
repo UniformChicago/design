@@ -57,6 +57,17 @@ The fields are `id`, `title`, `kind`, `layout`, `label`, `price`, `currency`, `p
 
 Disconnecting the element destroys its map, listeners, observers and timers and stops any load in flight; connecting it again wires it anew. A renderer that fails to load puts the map in its error state with Retry, and the list keeps working. The element dispatches the list's events (`uniform:map-select`, `uniform:map-filter`, `uniform:map-preview`) and `uniform:map-state` with `detail.state`.
 
+## Marker grammar
+
+Both adapters draw markers through one grammar, `UniformMapList.grammar`, in `map-list.js` (load it before `maplibre.js` or `map.js`). The renderer supplies only where a point sits on screen and how to add, move and remove an element; what a marker says does not depend on the renderer or the tile provider.
+
+- **Price.** A record with a numeric `price` shows it as compact currency through `Intl` (`$310K`), truncated rather than rounded, so `$999,999` never reads `$1M`. The full value (`$310,000`) is in the accessible name. A record without a price shows its `label`.
+- **Price-range clusters.** Markers whose hit areas overlap join one group in screen space. A group of priced records shows the range of its members, `$310K\u2013$560K` (equal prices show one price). When any member has no price, or the currencies differ, it shows the count. The accessible name always says both the count and the range: "2 properties, $310,000\u2013$560,000. Expand group". Activating a group zooms just far enough to split it; members at one location, or at the maximum zoom, open a dialog of choices.
+- **Status.** A record's `status` is `success`, `warning`, `danger` or `info` (`ok`, `warn` and `error` also work). The marker adds the shared `u-status` glyph (circle \u2713, triangle !, octagon \u00d7, square i) on a surface chip, and the status words join the accessible name: the record's `statusLabel`, or the catalog's `map.statusSuccess` and its siblings. A group shows a status only when its members share one.
+- **Selection and preview.** Selection is `aria-pressed="true"` (inverted marker); preview, from hovering or focusing the matching card, is `data-u-preview="true"` (a ring, never an outline).
+- **Targets.** Every marker is at least 44px by 44px; a range marker is as wide as its text needs.
+- **Words.** The joiner is the catalog string `map.range` (`{from}\u2013{to}`), so any language can change it; the prices follow the page language.
+
 ## Choose a different provider
 
 Supply a MapLibre-compatible style URL or style object. A single style stays the same across theme changes:
