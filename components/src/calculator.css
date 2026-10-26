@@ -40,6 +40,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.u-calculator__total[data-u-state="unknown"] {
+  color: var(--u-color-on-surface-muted);
+}
+
 .u-calculator__amount {
   text-align: end;
   white-space: nowrap;

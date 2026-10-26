@@ -849,6 +849,9 @@ a.u-shell-icon svg,
   color: var(--u-color-on-surface);
   font-variant-numeric: tabular-nums;
   }
+  .u-calc-total-strong[data-state="unknown"] {
+  color: var(--u-color-on-surface-muted);
+  }
   .u-calculator-breakdown .u-table tbody th {
   font-weight: 600;
   }

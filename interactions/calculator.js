@@ -159,16 +159,23 @@
     }
 
     // An amount, or its empty state: a part that does not apply says so, one that cannot be worked out yet is
-    // unknown (a dash with the word "Unknown" for assistive technology), never a bare dash or a made-up $0.
+    // unknown (the word "Unknown", visible and muted), never a bare dash or a made-up $0.
+    const mark = (target, shown) => {
+      if (shown.kind === "value" || shown.kind === "zero") delete target.dataset.uState;
+      else target.dataset.uState = shown.kind;
+    };
     const putAmount = (target, amount) =>
-      UniformFormat.put(target, amount, { as: "currency", currency, digits: 0, locale });
+      mark(target, UniformFormat.put(target, amount, { as: "currency", currency, digits: 0, locale }));
     const show = (part, amount, assumption) => {
       const row = rows[part];
       if (!row) return;
       putAmount(row.querySelector('[data-u-cell="amount"]'), amount);
       const cell = row.querySelector('[data-u-cell="assumption"]');
-      if (assumption === null) UniformFormat.put(cell, null, { locale });
-      else cell.textContent = assumption;
+      if (assumption === null) mark(cell, UniformFormat.put(cell, null, { locale }));
+      else {
+        cell.textContent = assumption;
+        delete cell.dataset.uState;
+      }
     };
     const NOT_APPLICABLE = { state: "not-applicable" };
 
