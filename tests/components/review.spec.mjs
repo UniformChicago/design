@@ -61,9 +61,15 @@ test("needs-review is its own attribute with a glyph and words, scoped to blocks
   await openKit(page, markup, { mount: false });
   const row = page.locator("[data-u-needs-review]").first();
   await expect(row.locator(".u-review-mark")).toHaveText("Needs review");
-  expect(
-    await row.locator(".u-review-mark").evaluate((el) => getComputedStyle(el, "::before").content),
-  ).toContain("!");
+  // The glyph is the shared status marker: a drawn line icon (a clip-path shape filled in the status color),
+  // never a typed character.
+  const marker = await row.locator(".u-review-mark").evaluate((el) => {
+    const s = getComputedStyle(el, "::before");
+    return { clip: s.clipPath, width: parseFloat(s.width), fill: s.backgroundColor };
+  });
+  expect(marker.clip).toContain("polygon");
+  expect(marker.width).toBeGreaterThan(0);
+  expect(marker.fill).not.toBe("rgba(0, 0, 0, 0)");
   expect(await row.evaluate((el) => getComputedStyle(el).borderInlineStartWidth)).toBe("3px");
   // No state class and no data-u-state: card and field states are not touched by it.
   expect(await page.locator('[data-u-state="needs-review"]').count()).toBe(0);
