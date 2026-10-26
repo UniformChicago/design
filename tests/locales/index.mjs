@@ -69,17 +69,24 @@ export async function speak(page, name) {
       // Everything written once the parser has finished: text, and the attributes a person hears or sees.
       const written = new Set();
       globalThis.__written = written;
+      // Text the parser wrote is the page's own markup, not script output: a script that only moves it (a sheet
+      // wrapping its panel in a dialog) has written nothing. Text a script sets makes new nodes or changes these
+      // ones, and both are still collected.
+      const parsed = new WeakSet();
       const collect = (node) => {
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
         for (let n = node; n; n = walker.nextNode()) {
-          if (n.nodeType === 3) written.add(n.data);
-          else
+          if (n.nodeType === 3) {
+            if (!parsed.has(n)) written.add(n.data);
+          } else
             for (const a of ["aria-label", "title", "alt", "placeholder"])
               if (n.hasAttribute?.(a)) written.add(n.getAttribute(a));
         }
       };
       document.addEventListener("readystatechange", () => {
         if (document.readyState !== "interactive") return;
+        const texts = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
+        for (let n = texts.nextNode(); n; n = texts.nextNode()) parsed.add(n);
         new MutationObserver((records) => {
           for (const r of records) {
             if (r.type === "characterData") written.add(r.target.data);

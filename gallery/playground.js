@@ -88,6 +88,9 @@ liveFrame.addEventListener("load", syncPreview);
 const phone = matchMedia("(max-width: 43.75em)");
 const previewObservers = new Map();
 const overlayPositions = new WeakMap();
+// The page's place when a person last acted in a preview: opening an overlay can scroll the page before
+// anything here sees it.
+const before = new WeakMap();
 function syncMobileOverlay() {
   let open = false;
   let locked = false;
@@ -96,15 +99,16 @@ function syncMobileOverlay() {
     const expanded =
       phone.matches &&
       !target.hidden &&
-      Boolean(
-        doc?.querySelector(".u-viewer[open], .u-map__selection [data-u-selection-facts]:not([hidden])"),
-      );
+      Boolean(doc?.querySelector(".u-viewer[open], .u-sheet__dialog[open]"));
     locked ||= !target.hidden && Boolean(doc?.querySelector("dialog:modal"));
+    let page = null;
     if (expanded && !target.classList.contains("g-preview-fullscreen")) {
       overlayPositions.set(target, {
         height: target.height,
         x: target.contentWindow.scrollX,
         y: target.contentWindow.scrollY,
+        pageX: (before.get(target) ?? { x: scrollX }).x,
+        pageY: (before.get(target) ?? { y: scrollY }).y,
       });
       const spacer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
       spacer.setAttribute("height", String(target.getBoundingClientRect().height));
@@ -115,15 +119,24 @@ function syncMobileOverlay() {
     } else if (!expanded && target.classList.contains("g-preview-fullscreen")) {
       // Restore the embedded viewport before returning the frame to document flow.
       const position = overlayPositions.get(target);
-      doc.querySelector(".u-map__selection")?.scrollTo({ top: 0, behavior: "instant" });
+      doc.querySelector(".u-sheet__dialog")?.scrollTo({ top: 0, behavior: "instant" });
       if (position) {
         target.height = position.height;
         target.contentWindow.scrollTo({ left: position.x, top: position.y, behavior: "instant" });
         overlayPositions.delete(target);
       }
       target.previousElementSibling?.matches(".g-overlay-spacer") && target.previousElementSibling.remove();
+      page = position;
     }
     target.classList.toggle("g-preview-fullscreen", expanded);
+    // Some engines anchor the page to a frame that moves out of or into flow and scroll it: keep the reader's
+    // place, now and once the engine has settled.
+    page ||= expanded ? overlayPositions.get(target) : null;
+    if (page) {
+      const keep = () => scrollTo({ left: page.pageX, top: page.pageY, behavior: "instant" });
+      keep();
+      requestAnimationFrame(keep);
+    }
     open ||= expanded;
   }
   document.body.classList.toggle("g-preview-open", open || locked);
@@ -153,6 +166,8 @@ function watchPreview(target) {
     },
   });
   doc.addEventListener("toggle", syncMobileOverlay, true);
+  for (const type of ["pointerdown", "click", "keydown"])
+    doc.addEventListener(type, () => before.set(target, { x: scrollX, y: scrollY }), true);
   syncMobileOverlay();
   sizePreview(target);
 }

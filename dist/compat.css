@@ -849,6 +849,9 @@ a.u-shell-icon svg,
   color: var(--u-color-on-surface);
   font-variant-numeric: tabular-nums;
   }
+  .u-calc-total-strong[data-state="unknown"] {
+  color: var(--u-color-on-surface-muted);
+  }
   .u-calculator-breakdown .u-table tbody th {
   font-weight: 600;
   }
@@ -1271,7 +1274,7 @@ a.u-shell-icon svg,
   outline-offset: var(--u-state-focus-inset);
   }
   .u-map-price[data-preview="true"]:not([aria-pressed="true"]) {
-  border-color: var(--u-color-on-surface);
+  border-color: var(--u-color-link);
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   box-shadow:
     inset 0 0 0 2px var(--u-color-on-surface),

@@ -10,6 +10,7 @@
   const EN = {
     "mapList.title": "Property details",
     "mapList.prompt": "Select a marker or result to inspect it.",
+    "mapList.empty": "Select a property to explore its photos, features and review notes.",
     "mapList.selected": "Selected {title}.",
     "mapList.selectedNoLocation": "Selected {title}. Location unknown.",
     "mapList.areaNone": "Not provided",
@@ -708,6 +709,13 @@
       showSheet(Boolean(card));
       root.dispatchEvent(new CustomEvent("uniform:map-select", { detail: { id }, bubbles: true }));
     }
+    // The resting texts come from the string catalog, so a page in another language never keeps the English
+    // markup until the first selection.
+    root.querySelector("[data-u-selection-title]").textContent = t("mapList.title");
+    summary.textContent = t("mapList.prompt");
+    const restingHint = root.querySelector("[data-u-selection-empty]");
+    if (restingHint) restingHint.textContent = t("mapList.empty");
+    if (saveButton) saveButton.textContent = t("mapList.save");
     // The area filter (see map-draw.js): a test of [latitude, longitude]. A record without a location is
     // outside any area.
     let areaTest = null;

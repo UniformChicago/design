@@ -99,7 +99,7 @@ test.describe("details swipe", () => {
     expect(
       Math.abs((await page.evaluate(() => document.documentElement.scrollHeight)) - documentHeight),
     ).toBeLessThan(2);
-    await swipe(live.locator(".u-map__selection"));
+    await swipe(live.locator(".u-sheet__dialog"));
     await expect(preview).not.toHaveClass(/g-preview-fullscreen/);
     await page.waitForTimeout(350);
     expect(Math.abs((await page.evaluate(() => scrollY)) - position)).toBeLessThan(2);

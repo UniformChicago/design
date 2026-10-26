@@ -407,9 +407,11 @@
         on("sourcedata", (event) => event?.tile?.state === "loaded" && health.loaded());
         on("error", (event) => {
           lastError = event.error;
-          // A tile or source error is one lost request. Anything else (the style, a sprite, a glyph) before the
-          // map is ready is fatal; after it, it is one more failed request.
-          if (event.tile || event.sourceId !== undefined || ready) health.failed();
+          // A tile error, or a request that got a bad answer (a status: a source, a sprite, a glyph), is one lost
+          // request for the shared rule; a sprite or glyph before the map is ready is fatal. Anything that is not
+          // a request failure (the renderer, its worker, the style) is fatal, ready or not.
+          const answered = typeof event.error?.status === "number";
+          if (event.tile || (answered && (ready || event.sourceId !== undefined))) health.failed();
           else fail(event.error);
         });
         on("idle", () => {

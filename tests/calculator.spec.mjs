@@ -136,25 +136,26 @@ test.describe("numeric input", () => {
       ).toBe(0);
       await input.blur();
       await expect(input).toHaveValue(text);
-      // The total cannot be worked out: a dash for the eye and the word Unknown for assistive technology.
-      await expect(page.locator("#calc-payment")).toHaveText("—Unknown");
-      await expect(page.locator("#calc-payment [aria-hidden=true]")).toHaveText("—");
-      await expect(page.locator("#calc-payment .u-sr")).toHaveText("Unknown");
+      // The total cannot be worked out: it says Unknown in words anyone can see, muted, with no stray dash.
+      await expect(page.locator("#calc-payment")).toHaveText("Unknown");
+      await expect(page.locator("#calc-payment")).toHaveAttribute("data-u-state", "unknown");
+      await expect(page.locator("#calc-payment .u-sr, #calc-payment [aria-hidden=true]")).toHaveCount(0);
       // Fixing the value clears the error and the results return.
       await input.fill(id === "calc-rate" ? "6.5" : "1000");
       await input.blur();
       await expect(input).not.toHaveAttribute("aria-invalid", "true");
       await expect(message).toBeHidden();
       await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
+      await expect(page.locator("#calc-payment")).not.toHaveAttribute("data-u-state", /./);
     });
 
   test("one invalid field blanks only the parts that depend on it, and says so", async ({ page }) => {
     await page.goto(PAGE);
     await page.locator("#calc-tax-rate").fill("abc");
     // Property tax depends on the bad rate; the total depends on property tax.
-    await expect(cell(page, "tax", "amount")).toHaveText("—Unknown");
-    await expect(cell(page, "tax", "amount").locator(".u-sr")).toHaveText("Unknown");
-    await expect(page.locator("#calc-payment")).toHaveText("—Unknown");
+    await expect(cell(page, "tax", "amount")).toHaveText("Unknown");
+    await expect(cell(page, "tax", "amount")).toHaveAttribute("data-u-state", "unknown");
+    await expect(page.locator("#calc-payment")).toHaveText("Unknown");
     // Everything that does not depend on it keeps its figure and its assumption.
     const expected = breakdown(DEFAULTS);
     for (const part of ["pi", "insurance", "hoa"])
@@ -166,14 +167,14 @@ test.describe("numeric input", () => {
     // A bad price blanks what is computed from the price, not the HOA fee or the insurance premium.
     await page.locator("#calc-tax-rate").fill("1.2");
     await page.locator("#calc-price").fill("abc");
-    await expect(cell(page, "pi", "amount")).toHaveText("—Unknown");
-    await expect(cell(page, "tax", "amount")).toHaveText("—Unknown");
+    await expect(cell(page, "pi", "amount")).toHaveText("Unknown");
+    await expect(cell(page, "tax", "amount")).toHaveText("Unknown");
     await expect(cell(page, "tax", "assumption")).toHaveText("1.2% of the home price per year");
     await expect(cell(page, "hoa", "amount")).toHaveText(money(250));
     await expect(cell(page, "insurance", "amount")).toHaveText(money(83));
-    // No cell is left as a bare dash: every dash is paired with its spoken word.
+    // No cell is left as a bare dash: an unknown figure is the word, never a dash.
     for (const text of await page.locator("[data-u-calculator] [data-u-cell], #calc-payment").allInnerTexts())
-      if (text.includes("—")) expect(text).toContain("Unknown");
+      expect(text).not.toContain("—");
   });
 
   test("valid input is formatted for the page locale only after it is committed", async ({ page }) => {
@@ -293,7 +294,7 @@ test.describe("breakdown", () => {
     await page.addScriptTag({ url: "/dist/calculator.js" });
     await page.locator("#calc-price").fill("abc");
     await expect(page.locator("#calc-price")).toHaveAttribute("aria-invalid", "true");
-    await expect(page.locator("#calc-payment .u-sr")).toHaveText("Unknown");
+    await expect(page.locator("#calc-payment")).toHaveText("Unknown");
     await page.locator("#calc-price").fill("500000");
     await expect(page.locator("#calc-payment")).toHaveText(
       money(breakdown({ ...DEFAULTS, price: 500000 }).total),
