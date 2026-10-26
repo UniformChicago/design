@@ -16,14 +16,19 @@ const unplace = (floating) => {
   for (const name of ["top", "left", "position-anchor"]) floating.style.removeProperty(name);
 };
 // Below the anchor (above for a tooltip), flipped when it would leave the viewport, kept 8px inside it.
-// UniformInteractions.place(floating, anchor, tooltip, options) is shared with the combobox and the image
-// hotspots. options: within (a positioned element the floating box is absolute in: coordinates are its own, and
+// UniformInteractions.place(floating, anchor, tooltip, options) is shared with the combobox, the image hotspots
+// and the context menu. The anchor is an element, or a point { x, y, gap } (a pointer position, gap clear of a
+// finger held down): the box then opens below and beside the point and flips to the other side where there is
+// no room. options: measured (skip CSS anchor positioning for an element that has no anchored rule of its own,
+// such as a context menu), within (a positioned element the floating box is absolute in: coordinates are its own, and
 // CSS anchor positioning is not used), contain (keep it inside `within` instead of the viewport), gap and
 // edge (px), center (line up on the anchor's middle), across: false (leave the inline axis to the stylesheet)
 // and fit (cap the block size to the room on the side chosen, above when that has more room).
 function place(floating, anchor, tooltip, options = {}) {
-  const { within, contain, gap = 4, edge = 8, center = tooltip, across = true, fit } = options;
-  if (anchored && !within) {
+  const { within, contain, edge = 8, center = tooltip, across = true, fit, measured } = options;
+  const point = typeof anchor.getBoundingClientRect !== "function";
+  const gap = point ? 0 : (options.gap ?? 4);
+  if (anchored && !within && !point && !measured) {
     const name = anchor.style.getPropertyValue("anchor-name") || `--u-anchor-${++anchors}`;
     anchor.style.setProperty("anchor-name", name);
     floating.style.setProperty("position-anchor", name);
@@ -33,13 +38,21 @@ function place(floating, anchor, tooltip, options = {}) {
     floating.dataset.uState = "placed";
     // Measured at the start edge, where it has the whole width: its size must not depend on where it was.
     floating.style.left = "0px";
+    if (point || measured) floating.style.top = "0px";
   }
   if (fit) floating.style.maxBlockSize = "";
-  const a = anchor.getBoundingClientRect();
+  const a = point
+    ? {
+        left: anchor.x,
+        right: anchor.x,
+        top: anchor.y - (anchor.gap || 0),
+        bottom: anchor.y + (anchor.gap || 0),
+      }
+    : anchor.getBoundingClientRect();
   const f = floating.getBoundingClientRect();
   const origin = within?.getBoundingClientRect();
   const view = fit && root.visualViewport;
-  const page = anchor.ownerDocument.documentElement;
+  const page = floating.ownerDocument.documentElement;
   const [dx, dy] = origin ? [origin.left + within.clientLeft, origin.top + within.clientTop] : [0, 0];
   const [x0, y0, x1, y1] =
     contain && origin
@@ -67,8 +80,10 @@ function place(floating, anchor, tooltip, options = {}) {
     const fitsAbove = above >= y0 + edge;
     top = tooltip ? (fitsAbove || !fitsBelow ? above : below) : fitsBelow || !fitsAbove ? below : above;
   }
-  const rtl = root.getComputedStyle(anchor).direction === "rtl";
-  const left = center ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
+  const rtl = !point && root.getComputedStyle(anchor).direction === "rtl";
+  // A point opens beside it, flipped to its other side when the box would run past the edge.
+  const beside = a.left + f.width + edge <= x1 || a.left - f.width < edge ? a.left : a.left - f.width;
+  const left = point ? beside : center ? a.left + (a.width - f.width) / 2 : rtl ? a.right - f.width : a.left;
   floating.style.top = `${clamp(top, height, y0, y1) - dy}px`;
   if (across) floating.style.left = `${clamp(left, f.width, x0, x1) - dx}px`;
 }

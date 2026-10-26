@@ -22,7 +22,7 @@
 .u-map-tools .u-icon-button:is([aria-pressed="true"], [aria-expanded="true"]),
 .u-map-legend .u-icon-button[aria-pressed="true"] {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  border-color: var(--u-color-link);
+  border-color: var(--u-color-primary);
 }
 
 .u-map-legend {
@@ -121,7 +121,7 @@
 
 .u-map-draw .u-icon-button[aria-pressed="true"] {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  border-color: var(--u-color-link);
+  border-color: var(--u-color-primary);
 }
 
 .u-map-draw__status:empty {
@@ -145,8 +145,8 @@
 
 .u-map-draw__shape,
 .u-map-draw__sketch {
-  fill: color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
-  stroke: var(--u-color-link);
+  fill: color-mix(in srgb, var(--u-color-primary) calc(var(--u-halo-opacity) * 100%), transparent);
+  stroke: var(--u-color-primary);
   stroke-width: 2;
 }
 

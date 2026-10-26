@@ -8,7 +8,7 @@
   background: var(--u-color-surface);
 }
 
-/* Photo-first result cards (approved proportion pass): full-width media, compact details.
+/* Photo-first result cards: full-width media, compact details.
    Keep these defaults when extending map/media behavior; list and compact layouts override the inset. */
 .u-map-card > .u-carousel {
   inline-size: calc(100% + var(--u-space-4) * 2);
@@ -28,23 +28,16 @@
   margin-block-start: var(--u-space-2);
 }
 
-.u-map-card > h2 {
-  font-size: var(--u-font-size-heading);
-  line-height: var(--u-line-height-snug);
-}
-
 .u-map-card > strong {
   display: block;
 }
 
 .u-map-card .u-carousel figcaption {
   max-inline-size: calc(100% - var(--u-space-2) * 2);
-  font-size: var(--u-font-size-label);
-  line-height: var(--u-line-height-snug);
 }
 
 .u-map-card[data-u-selected="true"] {
-  border-color: var(--u-color-link);
+  border-color: var(--u-color-primary);
 }
 
 /* The selected stripe is a logical pseudo-element, so it sits at the start edge in either direction
@@ -60,7 +53,7 @@
   pointer-events: none;
   border-start-start-radius: inherit;
   border-end-start-radius: inherit;
-  background: var(--u-color-link);
+  background: var(--u-color-primary);
 }
 
 @media (forced-colors: active) {
@@ -75,7 +68,7 @@
 }
 
 .u-map-card[data-u-preview="true"] {
-  border-color: var(--u-color-link);
+  border-color: var(--u-color-primary);
 }
 
 .u-map-card__select {
@@ -94,7 +87,7 @@
   outline-offset: var(--u-state-focus-inset);
 }
 
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-map-card:hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
@@ -116,19 +109,4 @@
 .u-map-card:has(.u-map-card__select:active) {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   transform: scale(var(--u-state-pressed-scale-surface));
-}
-
-/* A short result shown beside the control the user used. The status line announces it. */
-.u-map-card__note {
-  position: absolute;
-  top: var(--u-space-3);
-  inset-inline-end: calc(44px + var(--u-space-3) * 2);
-  z-index: var(--u-z-float);
-  max-width: calc(100% - 44px - var(--u-space-3) * 3);
-  padding: var(--u-space-1) var(--u-space-3);
-  border-radius: var(--u-radius-md);
-  background: var(--u-color-on-surface);
-  color: var(--u-color-surface);
-  font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
-  pointer-events: none;
 }

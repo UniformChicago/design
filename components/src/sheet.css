@@ -11,6 +11,9 @@
    browser's own scroll physics drag it between peek (its top 45%), expanded (the whole screen) and
    dismissed. At peek the page above stays usable; expanded, the rest of the page is inert and focus stays
    in the sheet. A wider screen shows it as a drawer at the inline end over a scrim, always expanded.
+   The script adds a grab handle (a button: a tap toggles peek and expanded) and a close icon button in the
+   sheet's header bar, unless the section carries its own .u-sheet__close as its first child. A section with
+   u-sheet--inline stays a panel of the page from 48em and is a sheet below it.
    data-u-state on the sheet is peek, expanded or dragging. A sheet may be glass (class u-glass): frosted at
    peek, solid once expanded or dragged. data-u-scroll-lock on the sheet locks the page while it is
    expanded, and the page keeps its scrollbar gutter so locking never shifts the layout. */
@@ -48,8 +51,34 @@
   box-shadow: var(--u-elevation-3);
 }
 
-.u-sheet__dialog > .u-sheet > :first-child {
+.u-sheet__dialog > .u-sheet > :first-child,
+.u-sheet__dialog > .u-sheet > .u-sheet__close + * {
   margin-block-start: 0;
+}
+
+/* The header bar: the grab handle (a phone only) and the close button, which sits at the bar's end and stays
+   visible while the content scrolls. --u-sheet-bar is the bar's height: the coarse target and a little air. */
+.u-sheet__dialog > .u-sheet {
+  --u-sheet-bar: calc(var(--u-target-coarse) + var(--u-space-3));
+  /* The sheet's inline padding, which the handle bar reaches across. */
+  --u-sheet-inset-start: var(--u-space-5);
+  --u-sheet-inset-end: var(--u-space-5);
+}
+
+.u-sheet__handle {
+  display: none;
+}
+
+/* An inline sheet is a panel of the page from 48em, so it is the containing block of what sits in it. */
+.u-sheet--inline {
+  position: relative;
+}
+
+.u-sheet__dialog > .u-sheet > .u-sheet__close {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: var(--u-z-sticky);
+  margin-inline-start: auto;
 }
 
 @media (max-width: 47.99em) {
@@ -98,15 +127,42 @@
     animation: u-sheet-rise var(--u-motion-duration-slow) var(--u-motion-easing-enter);
   }
 
-  /* The grab handle: a visible sign that the sheet can be dragged. */
-  .u-sheet__dialog > .u-sheet::before {
-    content: "";
+  /* The grab handle: a button across the whole bar (so the hit area is the bar's full width and height, at
+     least the coarse target tall) with the visible 40 x 5 pill centered in it. A tap toggles peek and
+     expanded; a drag anywhere on it drags the sheet. */
+  .u-sheet__handle {
+    position: relative;
     display: block;
+    box-sizing: border-box;
+    /* The bar runs across the sheet's padding to its edges. */
+    inline-size: calc(100% + var(--u-sheet-inset-start) + var(--u-sheet-inset-end));
+    block-size: var(--u-sheet-bar);
+    margin: 0;
+    margin-inline: calc(var(--u-sheet-inset-start) * -1) calc(var(--u-sheet-inset-end) * -1);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .u-sheet__handle::before {
+    content: "";
+    position: absolute;
+    inset: 0;
     inline-size: 40px;
     block-size: 5px;
-    margin: var(--u-space-2) auto var(--u-space-3);
+    margin: auto;
     border-radius: var(--u-radius-full);
     background: var(--u-color-on-surface-muted);
+  }
+
+  /* The close button reaches up into the bar, centered in it, and its end margin finishes the bar, so it
+     adds nothing to the bar's height. */
+  .u-sheet__dialog > .u-sheet > .u-sheet__close {
+    top: calc((var(--u-sheet-bar) - var(--u-target-coarse)) / 2 + env(safe-area-inset-top));
+    margin-block: calc((var(--u-sheet-bar) + var(--u-target-coarse)) / -2)
+      calc((var(--u-sheet-bar) - var(--u-target-coarse)) / 2);
+    margin-inline-end: var(--u-space-2);
   }
 }
 
@@ -131,6 +187,11 @@
 
   .u-sheet__dialog > .u-sheet:dir(rtl) {
     animation-name: u-sheet-slide-rtl;
+  }
+
+  /* The drawer's close button is its own header row at the inline end. */
+  .u-sheet__dialog > .u-sheet > .u-sheet__close {
+    margin-block-end: var(--u-space-2);
   }
 }
 

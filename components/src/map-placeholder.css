@@ -23,7 +23,7 @@
 
 .u-map-placeholder__dot {
   fill: var(--u-color-surface);
-  stroke: var(--u-color-link);
+  stroke: var(--u-color-primary);
   stroke-width: 2px;
   vector-effect: non-scaling-stroke;
 }

@@ -148,8 +148,21 @@
           : "",
       );
     }
+    // While a tool is on, Escape cancels it wherever focus is: WebKit does not focus a button on click, so
+    // focus can sit on the body, outside the panel's own handler.
+    let modeKeys = null;
     function setMode(next) {
       mode = next;
+      modeKeys?.abort();
+      modeKeys = null;
+      if (next) {
+        modeKeys = new AbortController();
+        root.ownerDocument.addEventListener(
+          "keydown",
+          guard("map-draw", (event) => event.key === "Escape" && !event.defaultPrevented && setMode(null)),
+          { signal: AbortSignal.any([abort.signal, modeKeys.signal]) },
+        );
+      }
       points = [];
       sketch.setAttribute("d", "");
       surface.dataset.uState = next ? "drawing" : "idle";
@@ -284,14 +297,25 @@
       clear();
       viewButton.focus();
     });
+    const closePanel = (focus) => {
+      setMode(null);
+      panel.hidden = true;
+      trigger?.setAttribute("aria-expanded", "false");
+      if (focus) trigger?.focus();
+    };
     listen(panel, "keydown", (event) => {
       if (event.key !== "Escape") return;
       event.stopPropagation();
       if (mode) return setMode(null);
-      panel.hidden = true;
-      trigger?.setAttribute("aria-expanded", "false");
-      trigger?.focus();
+      closePanel(true);
     });
+    // Focus stays on the toggle after it opens the panel: Escape there closes it too.
+    if (trigger)
+      listen(trigger, "keydown", (event) => {
+        if (event.key !== "Escape" || panel.hidden) return;
+        event.stopPropagation();
+        closePanel(false);
+      });
     setMode(null);
     return {
       // Opens or closes the panel; returns whether it is open.
@@ -303,6 +327,7 @@
       },
       destroy() {
         abort.abort();
+        modeKeys?.abort();
         off?.();
         surface.remove();
         panel.remove();

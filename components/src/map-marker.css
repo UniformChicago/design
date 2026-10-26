@@ -9,11 +9,11 @@
   box-sizing: border-box;
   /* Wide enough for a price at the marker's own size, so it follows the reader's text size. */
   inline-size: 7.4em;
-  min-inline-size: 44px;
-  min-block-size: 44px;
-  height: 44px;
+  min-inline-size: var(--u-target-coarse);
+  min-block-size: var(--u-target-coarse);
+  height: var(--u-target-coarse);
   padding-inline: var(--u-space-2);
-  border: 2px solid var(--u-color-link);
+  border: 2px solid var(--u-color-primary);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
@@ -31,7 +31,7 @@
 
 .u-map-marker:focus-visible {
   outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-offset);
+  outline-offset: var(--u-state-focus-inset);
 }
 
 /* Preview: the marker of the record being looked at in the list. It takes the pressed treatment (an
@@ -72,7 +72,7 @@
   height: 48px;
   border-radius: var(--u-radius-full);
   outline: var(--u-halo-width) solid
-    color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
+    color-mix(in srgb, var(--u-color-primary) calc(var(--u-halo-opacity) * 100%), transparent);
   font-size: var(--u-font-size-body);
 }
 
@@ -86,7 +86,7 @@
 
 /* States. The renderer positions a marker with its own transform, so hover and press change its look and
    never its geometry. A marker is opaque over a map, so its layers are gradients over its surface. */
-@media (any-hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .u-map-marker:hover:not([aria-pressed="true"]) {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }

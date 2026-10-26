@@ -119,9 +119,7 @@
   animation-name: u-map-loading-rtl;
 }
 
-[data-u-state="loading"] .u-map-state__markers {
-  animation: u-map-placeholder var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
-}
+/* The loading markers pulse with the kit's one busy pulse (base.css, which names this element). */
 
 [data-u-state="error"] .u-map-state__art {
   opacity: 0.45;
@@ -148,15 +146,6 @@
   to {
     /* lint-allow physical: right-to-left sweep. */
     transform: translateX(-290%);
-  }
-}
-
-@keyframes u-map-placeholder {
-  from {
-    opacity: 0.35;
-  }
-  to {
-    opacity: 0.85;
   }
 }
 
