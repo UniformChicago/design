@@ -84,7 +84,14 @@
     "Screen-space clustering is intended for modest frontend collections; server-scale indexing and viewport queries are outside scope.",
     "Browser/CSP and actual provider rendering verification remain pending."
   ],
-  "verification": ["npm run test:a11y"],
+  "verification": [
+    "npx playwright test tests/map-providers.spec.mjs",
+    "npx playwright test tests/map-element.spec.mjs",
+    "npx playwright test tests/map-draw.spec.mjs",
+    "npx playwright test tests/map-overlays.spec.mjs",
+    "npx playwright test tests/map-markers.spec.mjs",
+    "npx playwright test tests/map-fields.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "integration": {
     "styles": ["design.css", "maplibre-gl.css", "map.css", "widgets.css"],

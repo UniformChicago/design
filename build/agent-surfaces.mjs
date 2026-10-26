@@ -4,6 +4,7 @@
 //   agent-tools.json       the WebMCP tool definitions (name, title, description, JSON Schema)
 //   llms.txt, llms-full.txt, llms/**   plain-text docs for language models (llmstxt.org format)
 // agentSurfaces() is pure and deterministic: same inputs, same bytes. build/build.mjs adds the result to dist/.
+import { readFileSync } from "node:fs";
 import { designTools } from "../agent/api.mjs";
 
 export const SITE_URL = "https://design.uniformrealestate.com";
@@ -147,6 +148,32 @@ function scriptModule(path, source, globalsDoc) {
 //   [{ tag, className, module, description, attributes: [{name, description, type}], events: [{name,
 //   description, type}], slots: [{name, description}], cssProperties: [{name, description}], cssParts: [...] }]
 // and appear in the manifest without further wiring. module is the dist path of the script that defines it.
+// Members and events a fragment does not list yet (see the file's $comment).
+const EXTRAS = JSON.parse(readFileSync(new URL("./custom-element-extras.json", import.meta.url), "utf8"));
+
+// A class member in the Custom Elements Manifest shape: fields and methods with their types.
+function member(tag, m) {
+  if (!["field", "method"].includes(m.kind) || !m.name)
+    throw new Error(`${tag}: a member needs kind "field" or "method" and a name`);
+  const type = (t) => (t ? { text: t } : undefined);
+  const out = { kind: m.kind, name: m.name, description: m.description };
+  if (m.kind === "field") {
+    if (m.type) out.type = type(m.type);
+    if (m.readonly) out.readonly = true;
+  } else {
+    out.parameters = (m.parameters ?? []).map((p) => {
+      if (!p.name) throw new Error(`${tag}: ${m.name} has a parameter without a name`);
+      return Object.fromEntries(
+        Object.entries({ name: p.name, type: type(p.type), description: p.description }).filter(
+          ([, v]) => v !== undefined,
+        ),
+      );
+    });
+    if (m.return) out.return = { type: type(m.return.type), description: m.return.description };
+  }
+  return Object.fromEntries(Object.entries(out).filter(([, v]) => v !== undefined));
+}
+
 export function customElementsManifest({ catalog, files }) {
   const globalsDoc = catalog.api?.globals ?? {};
   const modules = new Map();
@@ -170,6 +197,9 @@ export function customElementsManifest({ catalog, files }) {
           ),
         );
       const mod = modules.get(path);
+      const extras = EXTRAS[el.tag] ?? {};
+      const events = [...(el.events ?? [])];
+      for (const e of extras.events ?? []) if (!events.some((x) => x.name === e.name)) events.push(e);
       mod.declarations.push({
         kind: "class",
         name: el.className,
@@ -177,11 +207,11 @@ export function customElementsManifest({ catalog, files }) {
         customElement: true,
         description: el.description,
         attributes: clean(el.attributes, ["name", "description", "type"]),
-        events: clean(el.events, ["name", "description", "type"]),
+        events: clean(events, ["name", "description", "type"]),
         slots: clean(el.slots, ["name", "description"]),
         cssProperties: clean(el.cssProperties, ["name", "description"]),
         cssParts: clean(el.cssParts, ["name", "description"]),
-        members: [],
+        members: (el.members ?? extras.members ?? []).map((m) => member(el.tag, m)),
       });
       mod.exports.push(
         { kind: "js", name: el.className, declaration: { name: el.className, module: path } },

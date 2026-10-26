@@ -1,0 +1,74 @@
+{
+  "$comment": "Members and events of a custom element that its catalog fragment (customElements in catalog/patterns/<id>.json) does not list yet. build/agent-surfaces.mjs merges them into dist/custom-elements.json: a fragment's own members replace these, and an event the fragment lists wins over one here. Types follow docs/map-integration.md.",
+  "u-map-list": {
+    "members": [
+      {
+        "kind": "field",
+        "name": "options",
+        "type": "UniformMapListOptions",
+        "description": "Options for the next load: fields (setData paths or functions), attributeFields, renderer, provider, providers, clustering, overlays, draw, strings and locale. Assigning replaces the object; set it before the element loads its renderer."
+      },
+      {
+        "kind": "field",
+        "name": "connection",
+        "type": "UniformMapConnection | null",
+        "readonly": true,
+        "description": "The live map connection once the renderer has loaded (reload(), setRecords(), setOverlays(layers), destroy()), otherwise null."
+      },
+      {
+        "kind": "method",
+        "name": "setData",
+        "description": "Replaces the results with items of any shape, mapped through options.fields. Throws a TypeError before the page changes if ids repeat or are missing. Before the element is wired the items are held and applied when it is.",
+        "parameters": [{ "name": "items", "type": "object[]", "description": "The records, in any shape." }],
+        "return": { "type": "void" }
+      },
+      {
+        "kind": "method",
+        "name": "setOverlays",
+        "description": "Replaces the GeoJSON layers drawn over the map and listed in the legend. Layer ids must be unique.",
+        "parameters": [
+          {
+            "name": "layers",
+            "type": "{ id: string, label: string, data: object, visible?: boolean, series?: number | \"other\" }[]",
+            "description": "GeoJSON layers; each takes a chart color."
+          }
+        ],
+        "return": { "type": "void" }
+      },
+      {
+        "kind": "method",
+        "name": "load",
+        "description": "Loads the map renderer now, without waiting for the element to near the viewport.",
+        "parameters": [],
+        "return": {
+          "type": "Promise<UniformMapConnection | null>",
+          "description": "The connection, or null before the element is wired."
+        }
+      },
+      {
+        "kind": "method",
+        "name": "select",
+        "description": "Selects a record by id, or clears the selection.",
+        "parameters": [{ "name": "id", "type": "string | null" }],
+        "return": { "type": "void" }
+      }
+    ],
+    "events": [
+      {
+        "name": "uniform:map-preview",
+        "description": "A result was previewed by hover or focus. detail: { id }; id is null when the preview ends.",
+        "type": "CustomEvent<{ id: string | null }>"
+      },
+      {
+        "name": "uniform:map-retry",
+        "description": "The person asked to reload the map after a failure or before it loaded.",
+        "type": "CustomEvent<null>"
+      },
+      {
+        "name": "uniform:map-overlay",
+        "description": "A layer was shown or hidden in the legend. detail: { id, visible }.",
+        "type": "CustomEvent<{ id: string, visible: boolean }>"
+      }
+    ]
+  }
+}

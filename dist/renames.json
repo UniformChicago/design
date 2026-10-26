@@ -30,8 +30,8 @@
     "u-calc-total-strong": "u-calculator__total",
     "u-gallery-modal": "u-viewer",
     "u-gallery-modal-content": "u-viewer__content",
-    "u-gallery-modal-close": "u-viewer__close",
-    "u-gallery-modal-nav": "u-viewer__nav",
+    "u-gallery-modal-close": "u-icon-button u-icon-button--overlay u-viewer__close",
+    "u-gallery-modal-nav": "u-icon-button u-icon-button--overlay u-viewer__nav",
     "u-gallery-modal-prev": "u-viewer__nav--prev",
     "u-gallery-modal-next": "u-viewer__nav--next",
     "u-gallery-modal-caption": "u-viewer__caption",
@@ -43,7 +43,7 @@
     "u-property-gallery": "u-gallery",
     "u-property-photos": "u-gallery__photos",
     "u-property-thumbnail": "u-carousel",
-    "u-property-dismiss": "u-map__dismiss",
+    "u-property-dismiss": "u-icon-button u-icon-button--overlay u-map__dismiss",
     "u-map-layout": "u-map__layout",
     "u-map-results": "u-map__results",
     "u-map-surface": "u-map__surface",
@@ -116,6 +116,17 @@
     "u-donut-chart-label",
     "u-donut-chart"
   ],
+  "removedEvents": {
+    "uniform:complete": "uniform:submit",
+    "uniform:complete-error": "uniform:submit-error"
+  },
+  "movedGlobals": {
+    "UniformMapLibre.clusterPoints": "UniformMapList.grammar.clusterPoints"
+  },
+  "removedStrings": {
+    "stepper.busy": "the busy submit button needs no string",
+    "stepper.error": "a failed step or submit shows validation.failed"
+  },
   "attributes": {
     "data-theme": "data-u-theme",
     "data-calculator": "data-u-calculator",

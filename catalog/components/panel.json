@@ -15,7 +15,11 @@
     "A static surface: it does not collapse, drag or resize.",
     "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/embed.spec.mjs",
+    "npx playwright test tests/playground.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["panel.css"],

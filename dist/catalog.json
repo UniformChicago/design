@@ -58,7 +58,7 @@
       "uniform:tour-load": "A tour embed's frame loaded after the person asked for it. detail: { src }."
     },
     "globals": {
-      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener }).",
+      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress(), openViewer(dialog, photos, { index, opener }), validateStep(form, event) and resetStep(form). validateStep checks the shown step of a data-u-stepper form on its submit event and returns \"invalid\" (errors shown, submit prevented), \"next\" (valid, more steps follow, submit prevented) or \"sent\" (valid last step, uniform:submit dispatched), or undefined when the form is not a mounted stepper. resetStep clears the errors, summary and title prefix of the step being left and returns nothing. See docs/validation.md.",
       "UniformContextMenu": "Mounts context menus and returns a disposer.",
       "UniformStrings": "The string catalog: add or replace the text the kit scripts show, per language.",
       "UniformFormat": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.",
@@ -681,7 +681,8 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/docs-polish.spec.mjs",
+        "npx playwright test tests/release-cleanup.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -739,7 +740,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/navigation.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -797,9 +798,9 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/actions.spec.mjs",
-        "npx playwright test tests/busy-button.spec.mjs"
+        "npx playwright test tests/busy-button.spec.mjs",
+        "npx playwright test tests/icon-buttons.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -866,7 +867,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/card.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -942,7 +943,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/carousel.spec.mjs",
         "npx playwright test tests/no-js/media.spec.mjs"
       ],
@@ -1024,7 +1024,8 @@
       "maturity": "preview",
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/charts.spec.mjs",
+        "npx playwright test tests/components/charts.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "widgets",
@@ -1111,7 +1112,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/choices.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -1175,7 +1175,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/combobox.spec.mjs",
         "npx playwright test tests/no-js/controls.spec.mjs"
       ],
@@ -1246,7 +1245,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/native-feel.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "widgets",
@@ -1305,7 +1304,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/fields.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -1367,7 +1365,8 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/popover.spec.mjs",
+        "npx playwright test tests/token-opacities.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -1425,7 +1424,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/empty-failure.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -1485,7 +1484,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/facts.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -1540,7 +1539,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/feedback.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -1606,7 +1605,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/validation.spec.mjs",
         "npx playwright test tests/components/fields.spec.mjs",
         "npx playwright test tests/no-js/controls.spec.mjs"
@@ -1678,7 +1676,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/fields.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -1741,7 +1738,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/gallery.spec.mjs",
         "npx playwright test tests/no-js/media.spec.mjs"
       ],
@@ -1819,7 +1815,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/hotspots.spec.mjs",
         "npx playwright test tests/no-js/media.spec.mjs"
       ],
@@ -1882,7 +1877,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/icon.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -1995,7 +1990,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/matrix.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "widgets",
@@ -2068,7 +2063,8 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/feedback.spec.mjs",
+        "npx playwright test tests/components/navigation.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "site",
@@ -2122,7 +2118,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/navigation.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -2176,7 +2172,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/navigation.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -2228,7 +2224,8 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/embed.spec.mjs",
+        "npx playwright test tests/playground.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -2282,7 +2279,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/popover.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -2341,7 +2338,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/target-size.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -2398,7 +2395,8 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/type-details.spec.mjs",
+        "npx playwright test tests/mobile-photo-overlay.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "site",
@@ -2465,7 +2463,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/review.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -2556,7 +2554,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/search.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -2619,7 +2616,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/actions.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -2678,7 +2674,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/fields.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -2738,7 +2733,8 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/sheet.spec.mjs",
+        "npx playwright test tests/components/feedback.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -2797,7 +2793,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/skeleton.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -2861,7 +2857,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/fields.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -2922,7 +2917,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/stats.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -2981,7 +2976,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/table-tags.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -3037,7 +3032,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/choices.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -3110,7 +3104,9 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/table.spec.mjs",
+        "npx playwright test tests/table-tags.spec.mjs",
+        "npx playwright test tests/docs-polish.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "core",
@@ -3179,7 +3175,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/tabs.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -3239,7 +3235,9 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/toast.spec.mjs",
+        "npx playwright test tests/icon-buttons.spec.mjs",
+        "npx playwright test tests/components/review.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -3297,7 +3295,7 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/components/popover.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -3353,7 +3351,6 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/tour.spec.mjs",
         "npx playwright test tests/no-js/media.spec.mjs"
       ],
@@ -3427,7 +3424,6 @@
       "maturity": "preview",
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y",
         "npx playwright test tests/components/viewer.spec.mjs",
         "npx playwright test tests/mobile-photo-overlay.spec.mjs"
       ],
@@ -3492,7 +3488,7 @@
         "Theme toggle requires client-side JavaScript (e.g. theme.js) for logic."
       ],
       "verification": [
-        "npm run test:a11y"
+        "npx playwright test tests/brand-logo.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",
@@ -3578,7 +3574,9 @@
       ],
       "verification": [
         "npm run test:contracts",
-        "npm run test:a11y"
+        "npx playwright test tests/calculator.spec.mjs",
+        "npx playwright test tests/docs-polish.spec.mjs",
+        "npx playwright test tests/locales.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "widgets",
@@ -3815,7 +3813,12 @@
         "Browser/CSP and actual provider rendering verification remain pending."
       ],
       "verification": [
-        "npm run test:a11y"
+        "npx playwright test tests/map-providers.spec.mjs",
+        "npx playwright test tests/map-element.spec.mjs",
+        "npx playwright test tests/map-draw.spec.mjs",
+        "npx playwright test tests/map-overlays.spec.mjs",
+        "npx playwright test tests/map-markers.spec.mjs",
+        "npx playwright test tests/map-fields.spec.mjs"
       ],
       "introduced": "1.0.0",
       "integration": {
@@ -4171,7 +4174,6 @@
         "Back, Save draft and the review step are unavailable, and not shown, without JavaScript."
       ],
       "verification": [
-        "npm run test:a11y",
         "npx playwright test tests/no-js/multi-step-intake.spec.mjs"
       ],
       "introduced": "1.0.0",
@@ -4261,7 +4263,7 @@
         "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
       ],
       "verification": [
-        "npm run test:a11y"
+        "npx playwright test tests/workflows.spec.mjs"
       ],
       "introduced": "1.0.0",
       "module": "app",

@@ -1,43 +1,53 @@
-# Photo-first map/list cards
+# Photo-first map and list cards
 
-## Handoff for the next map or media pass
+Layout rules for result cards in the map-and-list pattern and the gallery. The photo gets the room, the
+details stay compact, and no listing information or control is removed or made smaller. The markup and the
+public API do not change with these rules; they are plain CSS in the component sources.
 
-This is an approved layout adjustment, independent of the remaining map/media feature work.
-Preserve these proportions when changing card markup or adding gallery interactions.
+## Gallery cards
 
-- `components/src/map-card.css`: full-width 4:3 media, `space-4` detail inset, compact text spacing,
-  bounded photo captions and equal gallery card heights within each row. The existing markup and public API are unchanged.
-- `components/src/map.css`: list photos use 32% of the content width, bounded at 180–320px,
-  with a 16:10 landscape crop. Metadata rows stay tightly grouped; only the final row absorbs
-  spare image height. At 30em and below, the photo sits above the details at full width.
-- Gallery's explicit **Compact cards** option remains a thumbnail layout; its spacing is tightened.
-- Selection buttons, context menus, focus behavior and existing media scripts are unchanged.
-- `dist/` is rebuilt from these sources; do not edit generated styles directly.
+Source: `components/src/map-card.css`.
 
-The approved direction is more image area and less decorative whitespace, without removing listing
-information or shrinking controls. The initial prototype used the Courtyard house gallery card.
-This change does not implement swipe galleries. A future media pass can add reusable multi-photo
-behavior without reverting this layout; preserve vertical page scrolling, keyboard access and card
-selection when doing so.
+- **Photo.** Full-width, 4:3.
+- **Details.** Inset by `space-4`, with compact text spacing.
+- **Captions.** Photo captions are bounded in height.
+- **Equal height.** Cards in a row stretch to the tallest content in the row, so full location copy is never
+  truncated. A shorter card keeps some space below its details, so the bottoms of a row stay aligned.
+- **Compact cards.** The explicit **Compact cards** option stays a thumbnail layout, with tightened spacing.
 
-Gallery cards stretch to the tallest content in their row, preserving full location copy without
-truncation. Short cards retain some space below their details so row bottoms stay aligned.
+## List cards
 
-The mobile photo viewer grab handle also uses equal `space-2` margins above and below,
-centering the pill in its strip (`components/src/viewer.css`).
+Source: `components/src/map.css`.
 
-The map details sheet uses a flex column to prevent the sticky dismiss control’s margins from
-collapsing with the grab handle and consuming its bottom gap. Dashboard task labels use flex
-alignment on all pointer types, with native checkbox margins reset. Task rows also center the
-label against their trailing tag, which can be taller and otherwise create excess space below it.
+- **Photo width.** 32% of the content width, bounded to 180px at least and 320px at most.
+- **Crop.** 16:10 landscape.
+- **Metadata rows.** Tightly grouped; only the final row absorbs spare height from the photo.
+- **Narrow containers.** At 30em and below the photo sits above the details at full width.
 
-## Validation
+## Photo viewer handle
 
-The build and `npm run check` passed, including 371 contract/unit tests, token contrast, CSS/API
-lints, documentation checks and asset budgets. `npm run gate` then stopped before browser tests:
-the sandbox denied the test server's listen on `127.0.0.1:4600` (`EPERM`); a direct Chromium launch
-was also denied. Browser and visual verification are pending, not passed.
+Source: `components/src/viewer.css`.
 
-Browser verification must cover gallery, list and compact modes at desktop and phone widths, long
-location text, both themes, selection and context actions. Run `npm run gate` on a host that permits
-the browser and server, and inspect `gallery/index.html` in both themes before promotion.
+On a phone the viewer's grab handle is a pill centered in its strip, with equal `space-2` margins above and
+below.
+
+## Details sheet and task rows
+
+- The map details sheet is a flex column, so the margins of the sticky dismiss control do not collapse into
+  the handle bar and consume its bottom gap.
+- Dashboard task labels use flex alignment on every pointer type, with native checkbox margins reset. A task
+  row centers its label against the trailing tag, which can be taller and would otherwise leave extra space
+  below the label.
+
+## Unchanged
+
+Selection buttons, context menus, focus behavior and the media scripts are not affected by these rules. Cards
+do not implement swipe galleries; a multi-photo behavior added later should keep vertical page scrolling,
+keyboard access and card selection working.
+
+`dist/` is generated from the sources above; change the sources, not the built files.
+
+## Checking a change
+
+Check gallery, list and compact modes at desktop and phone widths, with long location text, in both themes,
+with selection and context actions. `gallery/index.html` shows the cards.

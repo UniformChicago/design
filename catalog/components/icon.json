@@ -21,7 +21,7 @@
     "The sprite is fetched as a same-origin file; an svg <use> cannot reference a cross-origin sprite, so a CDN page copies icons.svg next to its own pages.",
     "An icon never proves anything: a check mark or the status-approved pictogram records a state someone set, not a verification or an authorization."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/icon.spec.mjs"],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["icon.css"],

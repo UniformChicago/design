@@ -42,7 +42,12 @@
     "The stack breakpoint is 40rem of the table's own width and is not configurable without overriding the container query.",
     "Edge shadows are not drawn in forced-colors mode; the scroll region keeps its focus ring and its scrollbar there."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/components/table.spec.mjs",
+    "npx playwright test tests/table-tags.spec.mjs",
+    "npx playwright test tests/docs-polish.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "core",
   "css": ["table.css"],

@@ -33,7 +33,7 @@
     "The kit does not save, select or load anything: the state attributes are set by your code, and a saved or selected card needs your own persistence.",
     "A card holds one primary link; a second destination belongs in a button or in the page the card opens."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/card.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["card.css"],

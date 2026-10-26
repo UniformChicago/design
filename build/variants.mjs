@@ -57,8 +57,9 @@ export function embedCss(css, header) {
 export function compatCss(css, renames, header) {
   const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   const swaps = [];
+  // A rename to several classes is aliased by its last class, the one that names the old element.
   for (const [old, now] of Object.entries(renames.classes))
-    swaps.push([new RegExp(`\\.${esc(now)}(?![\\w-])`, "g"), `.${old}`]);
+    swaps.push([new RegExp(`\\.${esc(now.split(/\s+/).at(-1))}(?![\\w-])`, "g"), `.${old}`]);
   for (const [old, [attribute, value]] of Object.entries(renames.classToAttribute))
     swaps.push([new RegExp(`\\[${esc(attribute)}=["']?${esc(value)}["']?\\]`, "g"), `.${old}`]);
   for (const [old, now] of Object.entries(renames.attributes)) {

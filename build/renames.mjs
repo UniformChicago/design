@@ -4,16 +4,19 @@
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 // css: every shipped stylesheet's text. files: paths the build writes. attributes: every registered
-// data-u-* attribute (catalog "api" plus the theme and material attributes).
-export function renameProblems(renames, { css, files, attributes }) {
+// data-u-* attribute (catalog "api" plus the theme and material attributes). events and globals: the
+// registered names, when given.
+export function renameProblems(renames, { css, files, attributes, events = null, globals = null }) {
   const problems = [];
   const hasClass = (name) => new RegExp(`\\.${esc(name)}(?![\\w-])`).test(css);
   const hasProperty = (name) => new RegExp(`${esc(name)}\\s*:`).test(css);
   const known = new Set(attributes);
   const hasAttribute = (name) =>
     name.endsWith("*") ? [...known].some((a) => a.startsWith(name.slice(0, -1))) : known.has(name);
+  // A class rename may name several classes, space-separated; every one must be shipped.
   for (const [old, now] of Object.entries(renames.classes || {}))
-    if (!hasClass(now)) problems.push(`classes: ${old} -> .${now}, but no stylesheet defines .${now}`);
+    for (const name of now.split(/\s+/))
+      if (!hasClass(name)) problems.push(`classes: ${old} -> .${name}, but no stylesheet defines .${name}`);
   for (const [old, [attribute, value]] of Object.entries(renames.classToAttribute || {})) {
     if (!hasAttribute(attribute))
       problems.push(`classToAttribute: ${old} -> ${attribute} is not a registered attribute`);
@@ -31,5 +34,15 @@ export function renameProblems(renames, { css, files, attributes }) {
     if (hasClass(name)) problems.push(`removedClasses: .${name} is still defined by a stylesheet`);
   for (const old of Object.keys(renames.classes || {}))
     if (hasClass(old)) problems.push(`classes: the old name .${old} is still defined by a stylesheet`);
+  // Removed events point at a registered event; a moved global's new home is a registered global.
+  if (events)
+    for (const [old, now] of Object.entries(renames.removedEvents || {})) {
+      if (events.includes(old)) problems.push(`removedEvents: ${old} is still a registered event`);
+      if (!events.includes(now)) problems.push(`removedEvents: ${old} -> ${now} is not a registered event`);
+    }
+  if (globals)
+    for (const [old, now] of Object.entries(renames.movedGlobals || {}))
+      if (!globals.includes(now.split(".")[0]))
+        problems.push(`movedGlobals: ${old} -> ${now}, but ${now.split(".")[0]} is not a registered global`);
   return problems;
 }

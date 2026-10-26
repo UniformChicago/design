@@ -24,7 +24,7 @@
     "Panels are in the page from the start; loading a panel's content on demand is application code.",
     "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/tabs.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["tabs.css"],

@@ -17,7 +17,7 @@
     "The kit does not compute which pages to show; the server writes the list.",
     "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
   ],
-  "verification": ["npm run test:contracts", "npm run test:a11y"],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/navigation.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["pagination.css"],

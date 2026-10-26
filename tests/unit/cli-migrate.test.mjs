@@ -412,3 +412,123 @@ test("doctor and migrate exit 2 for a path that does not exist", async () => {
     assert.match(result.err, /nope: no such file or folder/);
   }
 });
+
+test("a rename to several classes keeps the styling: spaces in class lists, a compound in selectors", () => {
+  const overlay = "u-icon-button u-icon-button--overlay";
+  assert.equal(renames.classes["u-gallery-modal-close"], `${overlay} u-viewer__close`);
+  assert.equal(
+    apply(`<button class="u-gallery-modal-close" data-u-dialog-close></button>\n`, "a.html").text,
+    `<button class="${overlay} u-viewer__close" data-u-dialog-close></button>\n`,
+  );
+  // 0.3.x put nav and prev/next on one button: nav brings the icon button, prev only the position.
+  assert.equal(
+    apply(`<button class="u-gallery-modal-nav u-gallery-modal-prev"></button>\n`, "a.html").text,
+    `<button class="${overlay} u-viewer__nav u-viewer__nav--prev"></button>\n`,
+  );
+  assert.equal(
+    apply(`<button class="u-property-dismiss"></button>\n`, "a.html").text,
+    `<button class="${overlay} u-map__dismiss"></button>\n`,
+  );
+  // A class the element already has is not repeated.
+  assert.equal(
+    apply(`<button class="u-icon-button u-gallery-modal-close"></button>\n`, "a.html").text,
+    `<button class="u-icon-button u-icon-button--overlay u-viewer__close"></button>\n`,
+  );
+  assert.equal(
+    apply(`<A className="u-gallery-modal-close x" />\n`, "a.jsx").text,
+    `<A className="${overlay} u-viewer__close x" />\n`,
+  );
+  assert.equal(
+    apply(`.u-gallery-modal-close:hover, nav .u-property-dismiss { top: 0; }\n`, "a.css").text,
+    `.u-icon-button.u-icon-button--overlay.u-viewer__close:hover, nav .u-icon-button.u-icon-button--overlay.u-map__dismiss { top: 0; }\n`,
+  );
+  assert.equal(
+    apply(`document.querySelector(".u-gallery-modal-close");\n`, "a.js").text,
+    `document.querySelector(".u-icon-button.u-icon-button--overlay.u-viewer__close");\n`,
+  );
+  // classList takes one class per argument, so it is reported, not rewritten.
+  const call = apply(`el.classList.add("u-gallery-modal-close");\n`, "a.js");
+  assert.equal(call.text, `el.classList.add("u-gallery-modal-close");\n`);
+  assert.match(call.notes[0].message, /one class at a time/);
+  // Idempotent.
+  const once = apply(`<button class="u-gallery-modal-close"></button>\n`, "a.html").text;
+  assert.equal(apply(once, "a.html").text, once);
+});
+
+test("every name a rename points at is shipped, including each class of a multi-class rename", async () => {
+  const { renameProblems } = await import("../../build/renames.mjs");
+  const api = JSON.parse(readFileSync(join(ROOT, "dist/catalog.json"), "utf8")).api;
+  const css = ["design.css", "map.css", "widgets.css"]
+    .map((f) => readFileSync(join(ROOT, "dist", f), "utf8"))
+    .join("\n");
+  const problems = renameProblems(renames, {
+    css,
+    files: new Set(Object.values(renames.files)),
+    attributes: Object.keys(api.attributes),
+    events: Object.keys(api.events),
+    globals: Object.keys(api.globals),
+  });
+  assert.deepEqual(
+    problems.filter((p) => /^(removedEvents|movedGlobals)|u-icon-button|u-viewer__|u-map__dismiss/.test(p)),
+    [],
+  );
+  // The check does catch a missing class.
+  const bad = { classes: { "u-old": "u-icon-button u-not-shipped" } };
+  assert.match(renameProblems(bad, { css, files: new Set(), attributes: [] })[0], /u-not-shipped/);
+});
+
+test("removed events, moved globals and removed strings are reported with file and line, never rewritten", async () => {
+  const source = [
+    `form.addEventListener("uniform:complete", save);`,
+    `form.addEventListener("uniform:complete-error", fail);`,
+    `form.addEventListener("uniform:submit", ok);`,
+    `const pts = UniformMapLibre.clusterPoints(items);`,
+    `UniformStrings.add("fr", { "stepper.busy": "Patientez", "stepper.error": "Erreur", "stepper.continue": "Suite" });`,
+    "",
+  ].join("\n");
+  const result = apply(source, "app.js");
+  assert.equal(result.text, source, "nothing is rewritten");
+  const byName = Object.fromEntries(result.notes.map((n) => [n.name, n]));
+  assert.deepEqual(Object.keys(byName).sort(), [
+    "UniformMapLibre.clusterPoints",
+    "stepper.busy",
+    "stepper.error",
+    "uniform:complete",
+    "uniform:complete-error",
+  ]);
+  assert.equal(byName["uniform:complete"].line, 1);
+  assert.match(byName["uniform:complete"].message, /uniform:submit\b/);
+  assert.equal(byName["uniform:complete-error"].line, 2);
+  assert.match(byName["uniform:complete-error"].message, /uniform:submit-error/);
+  assert.equal(byName["UniformMapLibre.clusterPoints"].line, 4);
+  assert.match(byName["UniformMapLibre.clusterPoints"].message, /UniformMapList\.grammar\.clusterPoints/);
+  assert.equal(byName["stepper.busy"].line, 5);
+  // Markup with an inline handler is covered too; a stylesheet is not scanned.
+  assert.equal(apply(`<script>addEventListener("uniform:complete", f)</script>\n`, "a.html").notes.length, 1);
+  assert.equal(apply(`/* uniform:complete */ a { color: red; }\n`, "a.css").notes.length, 0);
+
+  const cwd = temp();
+  files(cwd, { "app.js": source });
+  const doctor = JSON.parse((await run(["doctor", "--json"], cwd)).out);
+  const hits = doctor.findings.filter((f) => f.file === "app.js" && f.kind.endsWith("-api"));
+  assert.deepEqual(hits.map((f) => f.line).sort(), [1, 2, 4, 5, 5]);
+  assert.ok(hits.some((f) => f.severity === "error" && /uniform:submit-error/.test(f.message)));
+  const migrate = await run(["migrate"], cwd);
+  assert.match(migrate.err, /app\.js:1 {2}\[removed-api\] the uniform:complete event/);
+});
+
+test("the removed events and strings are really gone, and the new homes exist", () => {
+  const sources = (dir) =>
+    readdirSync(join(ROOT, dir))
+      .filter((f) => f.endsWith(".js"))
+      .map((f) => readFileSync(join(ROOT, dir, f), "utf8"))
+      .join("\n");
+  const code = sources("interactions") + sources("interactions/parts");
+  for (const name of Object.keys(renames.removedEvents))
+    assert.ok(!code.includes(`"${name}"`), `${name} is still dispatched`);
+  for (const name of Object.keys(renames.removedStrings))
+    assert.ok(!code.includes(`"${name}"`), `${name} is still defined`);
+  const api = JSON.parse(readFileSync(join(ROOT, "dist/catalog.json"), "utf8")).api;
+  for (const now of Object.values(renames.removedEvents)) assert.ok(now in api.events, now);
+  for (const now of Object.values(renames.movedGlobals)) assert.ok(now.split(".")[0] in api.globals, now);
+});

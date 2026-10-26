@@ -40,7 +40,7 @@
 
 ## Globals
 
-- `UniformInteractions`: Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress() and openViewer(dialog, photos, { index, opener }).
+- `UniformInteractions`: Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress(), openViewer(dialog, photos, { index, opener }), validateStep(form, event) and resetStep(form). validateStep checks the shown step of a data-u-stepper form on its submit event and returns "invalid" (errors shown, submit prevented), "next" (valid, more steps follow, submit prevented) or "sent" (valid last step, uniform:submit dispatched), or undefined when the form is not a mounted stepper. resetStep clears the errors, summary and title prefix of the step being left and returns nothing. See docs/validation.md.
 - `UniformContextMenu`: Mounts context menus and returns a disposer.
 - `UniformStrings`: The string catalog: add or replace the text the kit scripts show, per language.
 - `UniformFormat`: Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.

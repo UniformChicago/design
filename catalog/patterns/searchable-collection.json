@@ -16,7 +16,7 @@
   "limitations": [
     "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
   ],
-  "verification": ["npm run test:a11y"],
+  "verification": ["npx playwright test tests/workflows.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["toolbar.css"],

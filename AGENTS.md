@@ -32,8 +32,7 @@ Agents: `component-builder`, `gatekeeper`, and the reviewers `panel-typography`,
 
 Every commit made for a planned task ends with a `Task-Id: stage-N-of-8/<name>` trailer in its final paragraph.
 
-## Current map/media handoff
+## Map and list card layout
 
-Before changing map/list card layout, read [the photo-first card handoff](docs/photo-first-cards.md).
-It records the approved photo proportions and compact spacing to preserve during the remaining
-map/media work. Source comments and the Unreleased changelog also identify this adjustment.
+The layout rules for map and list cards (photo ratio and bounds, spacing, the handle bar, equal row heights)
+are in [docs/photo-first-cards.md](docs/photo-first-cards.md). Read them before changing the card layout.

@@ -18,11 +18,7 @@
     "Safari on iOS shows today's date in an empty date input; that is the native control, and the value stays empty.",
     "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
-  "verification": [
-    "npm run test:contracts",
-    "npm run test:a11y",
-    "npx playwright test tests/components/fields.spec.mjs"
-  ],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/fields.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["date.css"],
