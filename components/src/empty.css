@@ -54,30 +54,8 @@
   color: var(--u-color-danger);
 }
 
+/* The marker is the one shared status marker (components/src/theme.css); the heading only spaces it. */
 .u-empty--failure :is(.u-heading, .u-section-heading)::before {
-  content: "\00d7";
-  display: inline-grid;
-  place-items: center;
   margin-inline-end: var(--u-space-2);
-  vertical-align: -0.15em;
-  box-sizing: border-box;
-  inline-size: 1.25em;
-  block-size: 1.25em;
-  background: var(--u-color-danger);
-  color: var(--u-color-surface);
-  font: 700 var(--u-font-size-small) / var(--u-line-height-none) var(--u-font-sans);
-  clip-path: polygon(30% 0, 70% 0, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0 70%, 0 30%);
-}
-
-@supports (content: "x" / "") {
-  .u-empty--failure :is(.u-heading, .u-section-heading)::before {
-    content: "\00d7" / "";
-  }
-}
-
-@media (forced-colors: active) {
-  .u-empty--failure :is(.u-heading, .u-section-heading)::before {
-    background: CanvasText;
-    color: Canvas;
-  }
+  vertical-align: -0.2em;
 }

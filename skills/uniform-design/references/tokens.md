@@ -2,10 +2,6 @@
 
 Every value comes from one of these custom properties. Read their values for each brand and mode with `get_tokens`, `dist/tokens.js` or `dist/tokens/`. Do not copy a resolved value into your code.
 
-## callout
-
-`--u-callout-role`
-
 ## card
 
 `--u-card-ratio`
@@ -129,6 +125,10 @@ Every value comes from one of these custom properties. Read their values for eac
 ## state
 
 `--u-state-focus-inset`, `--u-state-focus-offset`, `--u-state-focus-width`, `--u-state-hover-layer`, `--u-state-hover-opacity`, `--u-state-pressed-layer`, `--u-state-pressed-opacity`, `--u-state-pressed-scale`, `--u-state-pressed-scale-surface`
+
+## status
+
+`--u-status-color`, `--u-status-shape`, `--u-status-size`
 
 ## switcher
 

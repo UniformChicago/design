@@ -37,7 +37,7 @@ Breadcrumbs, pagination, the rail, the skip link, callouts, tags, progress, skel
 
 ## Status never rests on color alone
 
-A status tag (`u-tag--ok`, `--warn`, `--danger`, `--info`), every callout variant and the failed empty state draw their role's status marker: the same shape and glyph as `.u-status` (circle ✓, triangle !, octagon ×, square i, from `tokens/registry.json`). A plain `u-tag` stays neutral. The design lint's `status-glyph` rule flags any other element colored by a status role that has no `.u-status` marker, status icon or trend shape beside its words, and a stat change's `data-u-tone` without its `data-u-trend`.
+A status tag (`u-tag--ok`, `--warn`, `--danger`, `--info`), every callout variant and the failed empty state draw their role's status marker: the one line icon `.u-status` draws (circle with a check, triangle with !, octagon with a cross, rounded square with i, from `tokens/registry.json`), in the status color. A status tag is a ledger tag: a neutral surface, a hairline border and a 2px edge in the status color on the inline start. A plain `u-tag` has the hairline only. The design lint's `status-glyph` rule flags any other element colored by a status role that has no `.u-status` marker, status icon or trend shape beside its words, and a stat change's `data-u-tone` without its `data-u-trend`.
 
 ## Overlays and layering
 

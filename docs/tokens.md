@@ -81,14 +81,15 @@ stylesheet.
 
 ### Status markers
 
-Status never depends on hue alone. Each status role has a shape and a glyph, drawn by `.u-status`:
+Status never depends on hue alone. Each status role has a shape and a line icon, drawn by `.u-status` and
+by the status tag, the callout and the failed-request heading from the same rule:
 
-| `data-u-status` | Shape    | Glyph |
-| --------------- | -------- | ----- |
-| `success`       | circle   | ✓     |
-| `warning`       | triangle | !     |
-| `danger`        | octagon  | ×     |
-| `info`          | square   | i     |
+| `data-u-status` | Shape          | Line icon |
+| --------------- | -------------- | --------- |
+| `success`       | circle         | check     |
+| `warning`       | triangle       | `!`       |
+| `danger`        | octagon        | cross     |
+| `info`          | rounded square | `i`       |
 
 The marker is decorative; the words next to it carry the meaning:
 
@@ -96,9 +97,11 @@ The marker is decorative; the words next to it carry the meaning:
 <p><span class="u-status" data-u-status="danger" aria-hidden="true"></span> Payment failed</p>
 ```
 
-The glyph is CSS generated content (no SVG, no `data:` URI), so it works under a strict CSP. In forced
-colors each marker is filled with the system text color and its glyph is drawn in the page color, so all
-four shapes and the glyphs stay visible.
+The icon is one CSS `clip-path` polygon on a 20-unit grid at a 2-unit stroke (a 2px line at 20px, in
+proportion at any size), filled with the role's color: no text character, SVG, image, `data:` URI or script,
+so it works under a strict CSP. Its ink is centered on its optical center, which a text glyph's is not
+(`tests/status-marker.spec.mjs` measures it from pixels). In forced colors each marker is filled with the
+system text color, so all four shapes stay visible.
 
 ## Motion
 

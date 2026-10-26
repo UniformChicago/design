@@ -78,9 +78,9 @@ test("when every provider fails the page shows the list only, with a message and
   // The results still work.
   await page.locator('[data-u-select="terrace"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Terrace apartment");
-  // The warning callout carries its own glyph.
-  const glyph = await message.evaluate((node) => getComputedStyle(node, "::before").content);
-  expect(glyph).toContain("!");
+  // The warning callout carries the shared warning marker.
+  const glyph = await message.evaluate((node) => getComputedStyle(node, "::before").clipPath);
+  expect(glyph).toMatch(/^polygon\(/);
   // Trying again starts the chain over, and the view comes back with the map.
   state.tiles = true;
   await message.getByRole("button", { name: "Try the map again" }).click();
