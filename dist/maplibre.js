@@ -75,15 +75,16 @@
   });
   const SVG = "http://www.w3.org/2000/svg";
   // DOM nodes only; no markup strings.
-  function fitIcon() {
+  const icon = (d) => () => {
     const svg = document.createElementNS(SVG, "svg");
     const path = document.createElementNS(SVG, "path");
-    path.setAttribute("d", "M4 14v6h6M20 14v6h-6M4 10V4h6M20 10V4h-6");
+    path.setAttribute("d", d);
     svg.setAttribute("viewBox", "0 0 24 24");
     svg.setAttribute("aria-hidden", "true");
     svg.append(path);
     return svg;
-  }
+  };
+  const fitIcon = icon("M4 14v6h6M20 14v6h-6M4 10V4h6M20 10V4h-6");
   const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', copy: "\u00a9" };
   const decode = (text) =>
     text.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (match, dec, hex, name) => {
@@ -512,13 +513,17 @@
                   }
                 },
               ],
-              [t("map.zoomIn"), "+", () => instance.zoomIn({ duration: reduced() ? 0 : 200 })],
-              [t("map.zoomOut"), "−", () => instance.zoomOut({ duration: reduced() ? 0 : 200 })],
+              [
+                t("map.zoomIn"),
+                icon("M12 5v14M5 12h14"),
+                () => instance.zoomIn({ duration: reduced() ? 0 : 200 }),
+              ],
+              [t("map.zoomOut"), icon("M5 12h14"), () => instance.zoomOut({ duration: reduced() ? 0 : 200 })],
             ]) {
               const button = document.createElement("button");
               button.type = "button";
-              if (typeof text === "function") button.append(text());
-              else button.textContent = text;
+              button.className = "u-icon-button";
+              button.append(text());
               button.setAttribute("aria-label", label);
               button.addEventListener("click", guard("map", action), { signal: listeners.signal });
               group.append(button);

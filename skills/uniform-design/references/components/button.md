@@ -20,14 +20,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - Use a button for actions and an anchor for navigation.
 - Set type=button outside submission actions.
-- Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon.
+- Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon. It is a 44px rounded square with a 20px icon; over a photo or map add u-icon-button--overlay for a solid fill and rim. Every close, previous, next and zoom button is this one component.
 - Explain a disabled action next to it, or prefer aria-disabled with an explanation so the button stays focusable.
 - Busy: keep the button focusable with aria-busy="true" and aria-disabled="true" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element.
 - Use u-button--danger for destructive actions and say what is destroyed in the label.
 
 ## Customization
 
-- Variants: u-button--quiet, u-button--danger, u-icon-button
+- Variants: u-button--quiet, u-button--danger, u-icon-button, u-icon-button--overlay
 - Density: data-u-density="compact" on any container
 - Labels and icons (u-icon)
 
@@ -58,7 +58,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <a class="u-button" href="#buttons">Primary action</a>
   <button class="u-button u-button--quiet" type="button">Quiet action</button>
   <button class="u-button u-button--danger" type="button">Delete draft</button>
-  <button class="u-button u-button--quiet u-icon-button" type="button" aria-label="Save to favorites">
+  <button class="u-icon-button" type="button" aria-label="Save to favorites">
     <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>
   </button>
 </div>

@@ -372,16 +372,8 @@ test.describe("pressed states", () => {
     await page.goto(map);
     const rules = await page.evaluate(pressedRules);
     expect(rules.behindHover).toEqual([]);
-    // Buttons, icon buttons, chips, cards, nav items, menu items, markers and the viewer controls.
-    for (const part of [
-      ".u-button",
-      ".u-icon-button",
-      ".u-map-card",
-      ".u-nav",
-      "menuitem",
-      ".u-map-marker",
-      ".u-viewer__close",
-    ])
+    // Buttons, icon buttons, chips, cards, nav items, menu items, markers; the viewer, carousel and map controls are icon buttons.
+    for (const part of [".u-button", ".u-icon-button", ".u-map-card", ".u-nav", "menuitem", ".u-map-marker"])
       expect(
         rules.selectors.some((selector) => selector.includes(part)),
         part,

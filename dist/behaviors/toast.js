@@ -87,7 +87,7 @@
       const button = (label, className, run) => {
         const element = doc.createElement("button");
         element.type = "button";
-        element.className = className;
+        element.className = className === "u-toast__close" ? "u-icon-button u-toast__close" : className;
         element.addEventListener(
           "click",
           guard("toast", () => {
@@ -95,8 +95,17 @@
             run?.();
           }),
         );
-        if (className === "u-toast__close") element.setAttribute("aria-label", label);
-        else element.textContent = label;
+        if (className === "u-toast__close") {
+          element.setAttribute("aria-label", label);
+          const SVG = "http://www.w3.org/2000/svg";
+          const icon = doc.createElementNS(SVG, "svg");
+          const path = doc.createElementNS(SVG, "path");
+          icon.setAttribute("viewBox", "0 0 24 24");
+          icon.setAttribute("aria-hidden", "true");
+          path.setAttribute("d", "M18 6L6 18M6 6l12 12");
+          icon.append(path);
+          element.append(icon);
+        } else element.textContent = label;
         item.append(element);
       };
       const run = options.undo || options.action?.run;

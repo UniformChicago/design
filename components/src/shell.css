@@ -50,18 +50,6 @@
   margin-inline-start: auto;
 }
 
-.u-button--icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--u-target-coarse);
-  height: var(--u-target-coarse);
-  min-height: var(--u-target-coarse);
-  flex: none;
-  padding: 0;
-  font-size: 0;
-}
-
 .u-shell-header__actions .u-button {
   margin: 0;
 }

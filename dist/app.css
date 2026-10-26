@@ -1995,45 +1995,16 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 
 .u-toast__close {
-  position: relative;
-  flex: none;
-  inline-size: var(--u-target-coarse);
-  block-size: var(--u-target-coarse);
-  padding: 0;
-  border: 0;
-  border-radius: var(--u-radius-sm);
-  background: transparent;
-  color: var(--u-color-on-surface-muted);
-  cursor: pointer;
-}
-
-.u-toast__close::before,
-.u-toast__close::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 14px;
-  block-size: 2px;
-  margin-block-start: -1px;
-  margin-inline-start: -7px;
-  background: currentColor;
-
-  transform: rotate(45deg);
-}
-
-.u-toast__close::after {
-
-  transform: rotate(-45deg);
+  margin-inline-end: calc(var(--u-space-1) * -1);
 }
 
 @media (any-hover: hover) {
-  :is(.u-toast__action, .u-toast__close):hover {
+  .u-toast__action:hover {
     background: var(--u-state-hover-layer);
   }
 }
 
-:is(.u-toast__action, .u-toast__close):active {
+.u-toast__action:active {
   background: var(--u-state-pressed-layer);
 }
 

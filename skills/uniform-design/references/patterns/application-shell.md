@@ -44,8 +44,6 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-sr`
 - `u-app__utility`
 - `u-app__utility-label`
-- `u-button`
-- `u-button--quiet`
 - `u-icon-button`
 - `u-workspace`
 - `u-page-header`
@@ -100,7 +98,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
     </details>
     <div class="u-app__utility">
       <span class="u-app__utility-label">Appearance</span>
-      <button type="button" class="u-button u-button--quiet u-icon-button" aria-label="Switch theme">
+      <button type="button" class="u-icon-button" aria-label="Switch theme">
         <svg
           viewBox="0 0 24 24"
           width="20"

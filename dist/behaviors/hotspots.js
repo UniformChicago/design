@@ -33,7 +33,7 @@
       card.hidden = true;
       const close = doc.createElement("button");
       close.type = "button";
-      close.className = "u-hotspots__close";
+      close.className = "u-icon-button u-hotspots__close";
       close.setAttribute("aria-label", t("hotspots.close"));
       const svg = doc.createElementNS("http://www.w3.org/2000/svg", "svg");
       svg.setAttribute("viewBox", "0 0 24 24");

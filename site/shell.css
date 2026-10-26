@@ -284,15 +284,6 @@ html {
   margin-block: 0;
 }
 
-/* Header icons polish */
-.u-shell-header__actions .u-button.u-button--icon {
-  background: transparent;
-  border-color: transparent;
-  padding: var(--u-space-2);
-  min-width: 0;
-  color: var(--u-color-on-surface-muted);
-}
-
 /* Command Palette */
 .s-palette-backdrop {
   position: fixed;
@@ -358,10 +349,6 @@ html {
 }
 
 @media (any-hover: hover) {
-  .u-shell-header__actions .u-button.u-button--icon:hover {
-    color: var(--u-color-on-surface);
-    background: var(--u-state-hover-layer);
-  }
   .s-side-search:hover {
     background: var(--u-state-hover-layer);
   }

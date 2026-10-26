@@ -60,7 +60,8 @@ test("hover styles sit behind a hover query and pressed states do not", async ({
   await openMedia(page, all());
   expect(await page.evaluate(stickyHoverRules)).toEqual([]);
   const { selectors, behindHover } = await page.evaluate(pressedRules);
-  for (const block of ["u-gallery", "u-carousel", "u-hotspots", "u-tour", "u-viewer"])
+  // The carousel and viewer buttons are .u-icon-button, whose pressed rule is the one source.
+  for (const block of ["u-gallery", "u-icon-button", "u-hotspots", "u-tour"])
     expect(
       selectors.some((s) => s.includes(block)),
       block,

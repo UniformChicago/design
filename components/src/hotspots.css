@@ -124,35 +124,11 @@
   font-size: var(--u-font-size-small);
 }
 
+/* The close control is a .u-icon-button; the card only places it in its corner. */
 .u-hotspots__close {
   position: absolute;
   inset-block-start: 0;
   inset-inline-end: 0;
-  display: grid;
-  place-items: center;
-  inline-size: var(--u-target-coarse);
-  block-size: var(--u-target-coarse);
-  padding: 0;
-  border: 0;
-  border-radius: var(--u-radius-md);
-  background: none;
-  color: var(--u-color-on-surface);
-  cursor: pointer;
-}
-
-.u-hotspots__close svg {
-  inline-size: 18px;
-  block-size: 18px;
-}
-
-@media (any-hover: hover) {
-  .u-hotspots__close:hover {
-    background: var(--u-state-hover-layer);
-  }
-}
-
-.u-hotspots__close:active {
-  background: var(--u-state-pressed-layer);
 }
 
 /* The list of points: the legend with script, the whole content without it. Each number is drawn like its

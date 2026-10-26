@@ -665,13 +665,52 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-icon-button {
+  box-sizing: border-box;
   display: inline-grid;
+  flex: none;
   place-items: center;
-  width: var(--u-target-coarse);
-  height: var(--u-target-coarse);
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
   padding: 0;
-  border-color: transparent;
-  border-radius: var(--u-radius-full);
+  border: 1px solid transparent;
+  border-radius: var(--u-radius-md);
+  background: transparent;
+  color: var(--u-color-on-surface);
+  font-size: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-icon-button[hidden] {
+  display: none;
+}
+
+.u-root a.u-icon-button {
+  color: var(--u-color-on-surface);
+}
+
+button.u-icon-button svg,
+a.u-icon-button svg,
+.u-icon-button .u-icon {
+  position: static;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.u-icon-button--overlay {
+  background-color: var(--u-color-surface);
+  border-color: var(--u-color-border-strong);
+  box-shadow: var(--u-elevation-1);
 }
 
 .u-button--danger {
@@ -747,8 +786,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     color: var(--u-color-on-surface);
     border-color: var(--u-color-on-surface-muted);
   }
-  .u-icon-button:hover {
+  .u-icon-button:not(.u-icon-button--overlay):hover {
     background: var(--u-state-hover-layer);
+  }
+  .u-icon-button--overlay:hover {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
   .u-button--danger:hover {
     background: var(--u-state-hover-layer);
@@ -773,7 +815,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 
 .u-button--quiet:active:not(:disabled, [aria-disabled="true"]),
-.u-icon-button:active:not(:disabled),
 .u-button--danger:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--u-state-pressed-layer);
   color: var(--u-color-on-surface);
@@ -781,6 +822,41 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 
 .u-root a.u-button--quiet:active:not([aria-disabled="true"]) {
   color: var(--u-color-on-surface);
+}
+
+.u-icon-button:not(.u-icon-button--overlay):active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-icon-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--u-state-pressed-scale));
+}
+
+.u-icon-button--overlay:active:not(:disabled, [aria-disabled="true"]) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+}
+
+.u-icon-button:disabled,
+.u-icon-button[aria-disabled="true"] {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-icon-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-icon-button {
+    border-color: ButtonText;
+  }
+  .u-icon-button:disabled,
+  .u-icon-button[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
 }
 .u-callout {
   --u-callout-role: var(--u-color-info);

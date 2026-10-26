@@ -23,6 +23,76 @@
   }
 }
 @layer u.blocks {
+  .u-shell-icon {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--u-radius-md);
+  background: transparent;
+  color: var(--u-color-on-surface);
+  font-size: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+  }
+  .u-shell-icon[hidden] {
+  display: none;
+  }
+  .u-root a.u-shell-icon {
+  color: var(--u-color-on-surface);
+  }
+  button.u-shell-icon svg,
+a.u-shell-icon svg,
+.u-shell-icon .u-icon {
+  position: static;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  }
+  @media (any-hover: hover) {
+    .u-shell-icon:not(.u-icon-button--overlay):hover {
+    background: var(--u-state-hover-layer);
+    }
+  }
+  .u-shell-icon:not(.u-icon-button--overlay):active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--u-state-pressed-layer);
+  }
+  .u-shell-icon:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--u-state-pressed-scale));
+  }
+  .u-shell-icon:disabled,
+.u-shell-icon[aria-disabled="true"] {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .u-shell-icon {
+    transition: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .u-shell-icon {
+    border-color: ButtonText;
+    }
+    .u-shell-icon:disabled,
+.u-shell-icon[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+    }
+  }
   .u-check.u-check--done .u-check__status {
   border-color: var(--u-color-success);
   background: var(--u-color-success);
@@ -674,17 +744,6 @@
   gap: var(--u-space-2);
   margin-inline-start: auto;
   }
-  .u-shell-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--u-target-coarse);
-  height: var(--u-target-coarse);
-  min-height: var(--u-target-coarse);
-  flex: none;
-  padding: 0;
-  font-size: 0;
-  }
   .u-shell-header-actions .u-button {
   margin: 0;
   }
@@ -915,56 +974,16 @@
   position: absolute;
   top: var(--u-space-5);
   inset-inline-end: var(--u-space-5);
-  background: var(--u-color-surface);
-  border: 0;
-  box-shadow:
-    0 0 0 1px var(--u-color-border-strong),
-    var(--u-elevation-1);
-  color: var(--u-color-on-surface);
-  width: 48px;
-  height: 48px;
-  border-radius: var(--u-radius-full);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   z-index: var(--u-z-sticky);
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
-  }
-  .u-gallery-modal-close svg {
-  width: 24px;
-  height: 24px;
   }
   .u-gallery-modal-nav {
   position: absolute;
   top: 50%;
-  transform: translateY(-50%);
-  background: var(--u-color-surface);
-  border: 0;
-  box-shadow:
-    0 0 0 1px var(--u-color-border-strong),
-    var(--u-elevation-1);
-  color: var(--u-color-on-surface);
-  width: 56px;
-  height: 56px;
-  border-radius: var(--u-radius-full);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  margin-block-start: calc(var(--u-target-coarse) / -2);
   z-index: var(--u-z-sticky);
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
   }
   .u-gallery-modal-nav[hidden] {
   display: none;
-  }
-  .u-gallery-modal-nav svg {
-  width: 24px;
-  height: 24px;
   }
   .u-gallery-modal-nav:dir(rtl) svg {
 
@@ -1110,8 +1129,6 @@
     top: calc((var(--u-viewer-bar) - var(--u-target-coarse)) / 2);
     align-self: flex-end;
     flex: none;
-    width: var(--u-target-coarse);
-    height: var(--u-target-coarse);
     margin: calc((var(--u-viewer-bar) + var(--u-target-coarse)) / -2) var(--u-space-2)
       calc((var(--u-viewer-bar) - var(--u-target-coarse)) / 2);
     }
@@ -1120,33 +1137,9 @@
     -webkit-user-select: none;
     }
   }
-  @media (any-hover: hover) {
-    .u-gallery-modal-close:hover,
-.u-gallery-modal-nav:hover {
-    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
-    }
-  }
-  .u-gallery-modal-close:active {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  transform: scale(var(--u-state-pressed-scale));
-  }
-  .u-gallery-modal-nav:active:not([disabled]) {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  transform: translateY(-50%) scale(var(--u-state-pressed-scale));
-  }
   @media (forced-colors: active) {
-    .u-gallery-modal-close,
-.u-gallery-modal-nav {
-    border: 1px solid ButtonText;
-    }
     .u-gallery-modal-content::before {
     background: CanvasText;
-    }
-  }
-  @media (prefers-contrast: more) {
-    .u-gallery-modal-close,
-.u-gallery-modal-nav {
-    box-shadow: 0 0 0 2px var(--u-color-border-strong);
     }
   }
 }
@@ -1158,41 +1151,34 @@
   .u-map-zoom {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--u-color-border);
+  border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
+  box-shadow: var(--u-elevation-1);
+  background: var(--u-color-surface);
   overflow: hidden;
   }
-  .u-map-zoom button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--u-target-coarse);
-  height: var(--u-target-coarse);
-  border: 0;
-  background: var(--u-color-surface);
-  color: var(--u-color-on-surface);
-  font: var(--u-font-size-section) var(--u-font-sans);
-  cursor: pointer;
+  .u-map-zoom .u-shell-icon {
+  position: relative;
+  background-color: var(--u-color-surface);
+  border-color: transparent;
+  box-shadow: none;
   }
-  .u-map-zoom svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  }
-  .u-map-zoom button + button {
-  border-top: 1px solid var(--u-color-border);
+  .u-map-zoom .u-shell-icon + .u-shell-icon::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline: 0;
+  border-block-start: 1px solid var(--u-color-border-strong);
   }
   .u-geo-map .u-map-price[aria-pressed="true"] {
   z-index: var(--u-z-raised);
   }
   @media (any-hover: hover) {
-    .u-map-zoom button:hover {
+    .u-map-zoom .u-shell-icon:hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
     }
   }
-  .u-map-zoom button:active {
+  .u-map-zoom .u-shell-icon:active {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   }
   .u-map-card > .u-property-thumbnail {
@@ -1598,19 +1584,12 @@
   max-width: 320px;
   }
   .u-property-dismiss {
-  position: absolute;
-  top: var(--u-space-2);
-  inset-inline-end: var(--u-space-2);
-  z-index: var(--u-z-raised);
-  background: var(--u-color-surface);
+  display: grid;
+  margin-inline-start: auto;
+  margin-block-end: var(--u-space-2);
   }
   .u-map__sheet > [data-selection-empty] {
   margin: 0;
-  }
-  .u-property-dismiss svg {
-  position: static;
-  width: 20px;
-  height: 20px;
   }
   @media (max-width: 43.75em) {
     .u-map-selection {
@@ -1688,29 +1667,19 @@
     position: sticky;
     top: calc((var(--u-map-bar) - var(--u-target-coarse)) / 2 + env(safe-area-inset-top));
     inset-inline-end: auto;
-    display: grid;
-    inline-size: var(--u-target-coarse);
-    block-size: var(--u-target-coarse);
     margin-block: calc((var(--u-target-coarse) + 5px) / -2)
       calc((var(--u-map-bar) - var(--u-target-coarse)) / 2);
     margin-inline: auto var(--u-space-2);
-    box-shadow: 0 0 0 1px var(--u-color-border);
     }
   }
   @media (any-hover: hover) {
     .u-map-canvas a:hover rect {
     stroke-width: 5;
     }
-    .u-property-dismiss:hover {
-    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
-    }
   }
   .u-map-canvas a:active rect {
   stroke-width: 5;
   fill: var(--u-state-pressed-layer);
-  }
-  .u-property-dismiss:active {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   }
   .u-map-layout[data-view="list"] .u-map-card {
   align-content: start;

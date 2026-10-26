@@ -68,47 +68,18 @@
   cursor: pointer;
 }
 
+/* The close control is a .u-icon-button; the toast only trims its end margin so the row stays tight. */
 .u-toast__close {
-  position: relative;
-  flex: none;
-  inline-size: var(--u-target-coarse);
-  block-size: var(--u-target-coarse);
-  padding: 0;
-  border: 0;
-  border-radius: var(--u-radius-sm);
-  background: transparent;
-  color: var(--u-color-on-surface-muted);
-  cursor: pointer;
-}
-
-/* The cross, drawn from two bars so it needs no glyph or image. */
-.u-toast__close::before,
-.u-toast__close::after {
-  content: "";
-  position: absolute;
-  inset-block-start: 50%;
-  inset-inline-start: 50%;
-  inline-size: 14px;
-  block-size: 2px;
-  margin-block-start: -1px;
-  margin-inline-start: -7px;
-  background: currentColor;
-  /* lint-allow physical: a symmetric cross, the same in either direction. */
-  transform: rotate(45deg);
-}
-
-.u-toast__close::after {
-  /* lint-allow physical: the other bar of the symmetric cross. */
-  transform: rotate(-45deg);
+  margin-inline-end: calc(var(--u-space-1) * -1);
 }
 
 @media (any-hover: hover) {
-  :is(.u-toast__action, .u-toast__close):hover {
+  .u-toast__action:hover {
     background: var(--u-state-hover-layer);
   }
 }
 
-:is(.u-toast__action, .u-toast__close):active {
+.u-toast__action:active {
   background: var(--u-state-pressed-layer);
 }
 

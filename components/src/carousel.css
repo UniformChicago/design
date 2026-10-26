@@ -5,8 +5,8 @@
        <div class="u-carousel__track" tabindex="0">
          <figure class="u-carousel__slide"><a class="u-carousel__open" href="large.jpg"><img … /></a><figcaption>…</figcaption></figure>
        </div>
-       <button type="button" class="u-carousel__nav u-carousel__nav--prev" aria-label="Previous photo" hidden>…</button>
-       <button type="button" class="u-carousel__nav u-carousel__nav--next" aria-label="Next photo" hidden>…</button>
+       <button type="button" class="u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--prev" aria-label="Previous photo" hidden>…</button>
+       <button type="button" class="u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--next" aria-label="Next photo" hidden>…</button>
        <p class="u-carousel__count" hidden></p>
      </section>
    Without script the track still swipes and scrolls with the arrow keys; the buttons and count stay hidden. */
@@ -117,36 +117,18 @@
   opacity: 0;
 }
 
-/* Previous and next: solid circles over the photo, at least the coarse target, mirrored in right to left. */
+/* Previous and next are .u-icon-button.u-icon-button--overlay; this file only places them, vertically
+   centered and mirrored in right to left. */
 .u-carousel__nav {
   position: absolute;
   inset-block-start: 50%;
   z-index: var(--u-z-raised);
-  display: grid;
-  place-items: center;
-  inline-size: var(--u-target-coarse);
-  block-size: var(--u-target-coarse);
-  padding: 0;
-  border: 0;
-  border-radius: var(--u-radius-full);
-  background: var(--u-color-surface);
-  color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-1);
-  cursor: pointer;
-  transform: translateY(-50%);
+  margin-block-start: calc(var(--u-target-coarse) / -2);
   transition-property: transform, opacity;
-  transition-duration: var(--u-motion-duration-fast);
-  transition-timing-function: var(--u-motion-easing-standard);
 }
 
 .u-carousel__nav[hidden] {
   display: none;
-}
-
-.u-carousel__nav svg {
-  position: static;
-  inline-size: 20px;
-  block-size: 20px;
 }
 
 .u-carousel__nav:dir(rtl) svg {
@@ -172,17 +154,6 @@
   opacity: 0.6;
 }
 
-@media (any-hover: hover) {
-  .u-carousel__nav:hover {
-    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
-  }
-}
-
-.u-carousel__nav:active:not([aria-disabled="true"]) {
-  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
-  transform: translateY(-50%) scale(var(--u-state-pressed-scale));
-}
-
 /* "2 of 5": primary text on a solid chip at the top end corner, away from the caption. */
 .u-carousel__count {
   position: absolute;
@@ -204,14 +175,7 @@
   display: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .u-carousel__nav {
-    transition: none;
-  }
-}
-
 @media (forced-colors: active) {
-  .u-carousel__nav,
   .u-carousel__count,
   .u-carousel figcaption {
     border: 1px solid CanvasText;
@@ -224,8 +188,7 @@
 }
 
 @media (prefers-contrast: more) {
-  .u-carousel,
-  .u-carousel__nav {
+  .u-carousel {
     border: 1px solid var(--u-color-border-strong);
   }
 }

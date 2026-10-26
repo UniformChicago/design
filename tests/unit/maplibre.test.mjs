@@ -334,7 +334,9 @@ test("controls are DOM nodes: svg icon in the fit button, attribution as real li
     const fit = zoom.element.children[0];
     assert.equal(fit.children[0].ns, "http://www.w3.org/2000/svg");
     assert.equal(fit.children[0].children[0].attrs.d.startsWith("M4 14"), true);
-    assert.equal(zoom.element.children[1].textContent, "+");
+    // Zoom in and out are icons too, so every control in the stack is one icon-only button.
+    assert.equal(zoom.element.children[1].children[0].children[0].attrs.d, "M12 5v14M5 12h14");
+    assert.equal(zoom.element.children[1].className, "u-icon-button");
   } finally {
     api.destroy();
   }

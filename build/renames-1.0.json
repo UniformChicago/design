@@ -19,7 +19,7 @@
     "u-desktop-nav": "u-app__desktop-nav",
     "u-mobile-nav": "u-app__mobile-nav",
     "u-shell-header-actions": "u-shell-header__actions",
-    "u-shell-icon": "u-button--icon",
+    "u-shell-icon": "u-icon-button",
     "u-legend-color": "u-legend__swatch",
     "u-calculator-breakdown": "u-calculator__breakdown",
     "u-calc-input-wrapper": "u-calculator__input",

@@ -162,7 +162,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
             <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-icon-button u-table__detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-0"
                 title="
                 File information"
@@ -190,7 +190,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
             <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-icon-button u-table__detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-1"
                 title="
                 Review items"
@@ -217,7 +217,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
             <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-icon-button u-table__detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-2"
                 title="
                 Request information"

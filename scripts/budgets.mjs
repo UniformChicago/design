@@ -7,7 +7,7 @@ import { entryProblems } from "./budget-entries.mjs";
 // runtime latency.
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
-  "core.css": 12000,
+  "core.css": 12250,
   "app.css": 8000,
   "site.css": 10000,
   "design.css": 30000,
@@ -47,7 +47,7 @@ export const budgets = {
   "behaviors/stepper.js": 1600,
   "behaviors/table.js": 1250,
   "behaviors/tabs.js": 1800,
-  "behaviors/toast.js": 2100,
+  "behaviors/toast.js": 2250,
   "behaviors/tour.js": 1450,
   "behaviors/validation.js": 3600,
   "behaviors/viewer.js": 3950,
@@ -62,7 +62,7 @@ export const budgets = {
   // catalog.json is held per entry (below) with this total as a backstop.
   "catalog.json": 80000,
   "map.js": 3450,
-  "maplibre.js": 7400,
+  "maplibre.js": 7450,
   "map-list.js": 7550,
   // Loaded only with data-u-debug or ?u-debug, so outside the core path; carries the pre-1.0 names inline.
   "debug.js": 6800,

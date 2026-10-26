@@ -46,6 +46,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 - `u-carousel__track`
 - `u-carousel__slide`
 - `u-carousel__open`
+- `u-icon-button`
+- `u-icon-button--overlay`
 - `u-carousel__nav`
 - `u-carousel__nav--prev`
 - `u-carousel__nav--next`
@@ -94,12 +96,22 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
       <figcaption>Outdoor space</figcaption>
     </figure>
   </div>
-  <button type="button" class="u-carousel__nav u-carousel__nav--prev" aria-label="Previous photo" hidden>
+  <button
+    type="button"
+    class="u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--prev"
+    aria-label="Previous photo"
+    hidden
+  >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M15 18l-6-6 6-6" />
     </svg>
   </button>
-  <button type="button" class="u-carousel__nav u-carousel__nav--next" aria-label="Next photo" hidden>
+  <button
+    type="button"
+    class="u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--next"
+    aria-label="Next photo"
+    hidden
+  >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M9 18l6-6-6-6" />
     </svg>

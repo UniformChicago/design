@@ -95,14 +95,14 @@ Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabl
 
 - Use a button for actions and an anchor for navigation.
 - Set type=button outside submission actions.
-- Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon.
+- Keep a visible label or accessible name; an icon button (u-icon-button) takes aria-label and an aria-hidden icon. It is a 44px rounded square with a 20px icon; over a photo or map add u-icon-button--overlay for a solid fill and rim. Every close, previous, next and zoom button is this one component.
 - Explain a disabled action next to it, or prefer aria-disabled with an explanation so the button stays focusable.
 - Busy: keep the button focusable with aria-busy="true" and aria-disabled="true" (not the disabled attribute), ignore repeat activations while busy, and explain the state in a nearby role=status element.
 - Use u-button--danger for destructive actions and say what is destroyed in the label.
 
 Dependencies: design.css.
 
-Customization: Variants: u-button--quiet, u-button--danger, u-icon-button, Density: data-u-density="compact" on any container, Labels and icons (u-icon).
+Customization: Variants: u-button--quiet, u-button--danger, u-icon-button, u-icon-button--overlay, Density: data-u-density="compact" on any container, Labels and icons (u-icon).
 
 Limitations: CSS styles the busy state but cannot stop repeat activations; ignore them in script, as UniformInteractions does for forms marked data-u-validate and for multi-step forms. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
@@ -111,7 +111,7 @@ Limitations: CSS styles the busy state but cannot stop repeat activations; ignor
   <a class="u-button" href="#buttons">Primary action</a>
   <button class="u-button u-button--quiet" type="button">Quiet action</button>
   <button class="u-button u-button--danger" type="button">Delete draft</button>
-  <button class="u-button u-button--quiet u-icon-button" type="button" aria-label="Save to favorites">
+  <button class="u-icon-button" type="button" aria-label="Save to favorites">
     <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>
   </button>
 </div>
@@ -263,12 +263,22 @@ Limitations: It never advances by itself. No screen-reader (VoiceOver, NVDA) or 
       <figcaption>Outdoor space</figcaption>
     </figure>
   </div>
-  <button type="button" class="u-carousel__nav u-carousel__nav--prev" aria-label="Previous photo" hidden>
+  <button
+    type="button"
+    class="u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--prev"
+    aria-label="Previous photo"
+    hidden
+  >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M15 18l-6-6 6-6" />
     </svg>
   </button>
-  <button type="button" class="u-carousel__nav u-carousel__nav--next" aria-label="Next photo" hidden>
+  <button
+    type="button"
+    class="u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--next"
+    aria-label="Next photo"
+    hidden
+  >
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
       <path d="M9 18l6-6-6-6" />
     </svg>
@@ -1301,12 +1311,22 @@ Limitations: The hero layout is drawn for three photos; more take further rows. 
 <p class="u-hint">AI-generated sample photos of a fictional property.</p>
 <dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
   <div class="u-viewer__content">
-    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close photos">
+    <button
+      type="button"
+      data-u-dialog-close
+      class="u-icon-button u-icon-button--overlay u-viewer__close"
+      aria-label="Close photos"
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
-    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev"
+      aria-label="Previous photo"
+      hidden
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M15 18l-6-6 6-6" />
       </svg>
@@ -1317,7 +1337,12 @@ Limitations: The hero layout is drawn for three photos; more take further rows. 
       width="800"
       height="446"
     />
-    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next"
+      aria-label="Next photo"
+      hidden
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M9 18l6-6-6-6" />
       </svg>
@@ -2703,7 +2728,7 @@ Full-screen photo viewer in a native modal dialog: one photo at a time with a co
 
 Maturity: preview. States: closed, open, first, last, loading, failed photo, phone sheet, dismissing, right to left.
 
-- Use a native dialog.u-viewer with an aria-label, a u-viewer__content holding a close button (u-viewer__close), the photo img, previous and next buttons (u-viewer__nav--prev and --next, with aria-labels, hidden) and a u-viewer__caption.
+- Use a native dialog.u-viewer with an aria-label, a u-viewer__content holding a close button (u-icon-button u-icon-button--overlay u-viewer__close), the photo img, previous and next buttons (u-icon-button u-icon-button--overlay u-viewer__nav--prev and --next, with aria-labels, hidden) and a u-viewer__caption.
 - Open it from a gallery or carousel marked data-u-viewer="<dialog id>", whose photos are links to their full-size files, or call UniformInteractions.openViewer(dialog, photos, { index, opener }) with photos as { src, alt, caption, group, width, height }. A plain dialog can still be opened with data-u-dialog-open.
 - Wider screens: previous and next, the arrow keys (mirrored in right-to-left text), Home and End, Escape, and a sideways finger drag that the photo follows (transform only). The count ("3 of 12", or "Kitchen, 3 of 12") is a status line in primary text on the frosted glass. Opened by a tap or click, focus goes to the dialog, so no ring shows on the close control; from the keyboard it goes to the close control. Closing returns focus to the photo that opened it.
 - On phones the viewer is a sheet on CSS scroll snap with a grab handle centered in a bar at its top and the close control at the bar's end; the bar sticks while the photos scroll under it, so neither control ever sits on a photo. The browser's own scroll physics drag, reverse and spring it back, and the script only opens, places and closes it: it opens with the chosen photo just under the bar (under its room's heading when it is the room's first), adding room after the last photo when needed. Each room is a labelled group. Photos keep the system long-press save and share menu.
@@ -2717,12 +2742,22 @@ Limitations: Dismissing past the snap threshold closes the dialog with a short e
 ```html
 <dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
   <div class="u-viewer__content">
-    <button type="button" data-u-dialog-close class="u-viewer__close" aria-label="Close photos">
+    <button
+      type="button"
+      data-u-dialog-close
+      class="u-icon-button u-icon-button--overlay u-viewer__close"
+      aria-label="Close photos"
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
-    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev"
+      aria-label="Previous photo"
+      hidden
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M15 18l-6-6 6-6" />
       </svg>
@@ -2733,7 +2768,12 @@ Limitations: Dismissing past the snap threshold closes the dialog with a short e
       width="800"
       height="446"
     />
-    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next"
+      aria-label="Next photo"
+      hidden
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
         <path d="M9 18l6-6-6-6" />
       </svg>
@@ -2804,7 +2844,7 @@ Limitations: Theme toggle requires client-side JavaScript (e.g. theme.js) for lo
     </details>
     <div class="u-app__utility">
       <span class="u-app__utility-label">Appearance</span>
-      <button type="button" class="u-button u-button--quiet u-icon-button" aria-label="Switch theme">
+      <button type="button" class="u-icon-button" aria-label="Switch theme">
         <svg
           viewBox="0 0 24 24"
           width="20"
@@ -3705,7 +3745,7 @@ Integration:
     <div class="u-map__sheet">
       <button
         type="button"
-        class="u-button u-button--quiet u-button--icon u-map__dismiss"
+        class="u-icon-button u-icon-button--overlay u-map__dismiss"
         data-u-map-dismiss
         aria-label="Clear selection"
         title="Clear selection"
@@ -3853,18 +3893,30 @@ Integration:
 
 <dialog id="gallery-modal" class="u-viewer" aria-label="Property photo gallery">
   <div class="u-viewer__content">
-    <button type="button" class="u-viewer__close" aria-label="Close gallery">
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__close"
+      aria-label="Close gallery"
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M18 6L6 18M6 6l12 12" />
       </svg>
     </button>
-    <button type="button" class="u-viewer__nav u-viewer__nav--prev" aria-label="Previous image">
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev"
+      aria-label="Previous image"
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M15 18l-6-6 6-6" />
       </svg>
     </button>
     <img id="gallery-image" src="" alt="" />
-    <button type="button" class="u-viewer__nav u-viewer__nav--next" aria-label="Next image">
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next"
+      aria-label="Next image"
+    >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M9 18l6-6-6-6" />
       </svg>
@@ -4128,7 +4180,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-icon-button u-table__detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-0"
                 title="
                 File information"
@@ -4156,7 +4208,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-icon-button u-table__detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-1"
                 title="
                 Review items"
@@ -4183,7 +4235,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
             <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-icon-button u-table__detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-2"
                 title="
                 Request information"
