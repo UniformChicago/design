@@ -64,6 +64,7 @@ export const budgets = {
   "map.js": 4650,
   "maplibre.js": 7100,
   "map-list.js": 22900,
+  "map-draw.js": 4850,
   // Loaded only with data-u-debug or ?u-debug, so outside the core path; carries the pre-1.0 names inline.
   "debug.js": 6800,
   "vendor/maplibre/maplibre-gl.mjs": 350000,

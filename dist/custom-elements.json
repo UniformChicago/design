@@ -228,6 +228,27 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/map-draw.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapDraw",
+          "description": "The area tools of a map list (draw, radius, search this area, clear); map-draw.js, loaded when they are first used."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapDraw",
+          "declaration": {
+            "name": "UniformMapDraw",
+            "module": "dist/map-draw.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/map-list.js",
       "declarations": [
         {
@@ -262,6 +283,13 @@
               "type": {
                 "text": "string"
               }
+            },
+            {
+              "name": "data-u-draw",
+              "description": "Adds the area tools (draw an area, set a radius, search this area, clear). Their script, map-draw.js, loads when the tools are first used.",
+              "type": {
+                "text": "boolean"
+              }
             }
           ],
           "events": [
@@ -284,6 +312,13 @@
               "description": "The renderer changed state. detail: { state }.",
               "type": {
                 "text": "CustomEvent<{ state: string }>"
+              }
+            },
+            {
+              "name": "uniform:map-area",
+              "description": "The area filter changed. detail: { cleared, shape, geometry, ids, count }; geometry is a GeoJSON Polygon, or null once cleared.",
+              "type": {
+                "text": "CustomEvent<{ cleared: boolean, shape: \"polygon\" | \"radius\" | \"view\" | null, geometry: object | null, center?: [number, number], radius?: number, ids: string[], count: number }>"
               }
             }
           ],

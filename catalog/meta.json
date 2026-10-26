@@ -31,6 +31,7 @@
       "uniform:map-preview": "A listing was previewed by hover or focus in the map list. detail: { id }.",
       "uniform:map-filter": "The visible listings changed. detail: { ids }.",
       "uniform:map-retry": "The user asked to reload the map after a failure.",
+      "uniform:map-area": "The area filter of a map list changed (drawn, a radius, or the current view; or cleared). detail: { cleared, shape, geometry, ids, count }; geometry is a GeoJSON Polygon, null once cleared.",
       "uniform:map-overlay": "A layer was shown or hidden from the map legend. detail: { id, visible }.",
       "uniform:map-state": "The map renderer changed state. detail: { state } is loading, ready, error or list-only.",
       "uniform:submit": "A form marked data-u-validate was submitted and is valid. detail: { key, wait(promise) }; wait() keeps the submit button busy until the promise settles and stops the browser's own submission.",
@@ -52,6 +53,7 @@
       "UniformCharts": "Draws honest SVG charts from data.",
       "UniformMatrix": "Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM.",
       "UniformMapList": "Connects a map list: result cards, selection, filters and the details panel.",
+      "UniformMapDraw": "The area tools of a map list (draw, radius, search this area, clear); map-draw.js, loaded when they are first used.",
       "UniformMap": "The map renderer adapter for Leaflet.",
       "UniformMapLibre": "The map renderer adapter for MapLibre GL.",
       "UniformDebug": "Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs.",
@@ -253,6 +255,9 @@
       },
       "data-u-base": {
         "description": "On a u-map-list element: the folder the lazy map files load from (default: the folder map-list.js was served from)."
+      },
+      "data-u-draw": {
+        "description": "On a u-map-list element: adds the area tools (draw an area, set a radius, search this area, clear); their script loads when they are first used."
       },
       "data-u-margin": {
         "description": "On a u-map-list element: how far outside the viewport it starts loading the map, as a CSS margin (default 200px)."

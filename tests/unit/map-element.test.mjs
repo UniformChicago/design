@@ -13,7 +13,7 @@ test("the Custom Elements Manifest lists <u-map-list> in the script that defines
   assert.ok(element?.customElement);
   assert.deepEqual(
     element.attributes.map((attribute) => attribute.name),
-    ["data-u-renderer", "data-u-base", "data-u-margin"],
+    ["data-u-renderer", "data-u-base", "data-u-margin", "data-u-draw"],
   );
   assert.ok(element.events.some((event) => event.name === "uniform:map-state"));
   assert.ok(

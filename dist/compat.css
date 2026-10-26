@@ -1461,6 +1461,18 @@ a.u-shell-icon svg,
   .u-map-legend__swatch.u-legend-color--hoa {
   background: var(--u-color-chart-3);
   }
+  .u-map-draw :is(.u-shell-icon, .u-button)[hidden] {
+  display: none;
+  }
+  .u-map-draw .u-shell-icon[aria-pressed="true"] {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  border-color: var(--u-color-link);
+  }
+  .u-map-draw__surface[data-state="drawing"] {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+  }
   .u-map-toolbar {
   margin-block: 0 var(--u-space-4);
   }

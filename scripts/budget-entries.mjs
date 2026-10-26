@@ -3,7 +3,7 @@ import { gzipSync } from "node:zlib";
 // Each catalog entry, as serialized in catalog.json, has its own gzip ceiling, so one entry cannot take the
 // room of the rest and a failure names the entry. The two largest entries carry their own, documented limits.
 export const ENTRY_CEILING = 3100;
-export const ENTRY_LIMITS = { "patterns/map-list": 10400, "components/charts": 5000 };
+export const ENTRY_LIMITS = { "patterns/map-list": 10600, "components/charts": 5000 };
 export function entryWeights(catalog) {
   return ["foundations", "components", "patterns"].flatMap((kind) =>
     (catalog[kind] || []).map((entry) => ({

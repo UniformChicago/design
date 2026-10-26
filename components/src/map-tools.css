@@ -27,7 +27,8 @@
 
 .u-map-legend {
   box-sizing: border-box;
-  inline-size: min(18rem, 100%);
+  inline-size: 18rem;
+  max-inline-size: 100%;
   padding: var(--u-space-3);
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
@@ -89,4 +90,74 @@
 
 .u-map-legend__note {
   margin-block: var(--u-space-2) 0;
+}
+
+/* The area tools (map-draw.js): the panel is the legend's panel, so it shares its rule below; its row holds the
+   draw, radius and clear icon buttons, and Search this area sits under them as a text button. The drawing
+   surface covers the map and takes the pointer only while a tool is on; the area and the stroke being drawn
+   use the link color, dashed for the stroke so they differ without color. */
+.u-map-draw {
+  box-sizing: border-box;
+  inline-size: 18rem;
+  max-inline-size: 100%;
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface);
+  box-shadow: var(--u-elevation-2);
+  display: grid;
+  gap: var(--u-space-2);
+}
+
+.u-map-draw[hidden],
+.u-map-draw :is(.u-icon-button, .u-button)[hidden] {
+  display: none;
+}
+
+.u-map-draw__row {
+  display: flex;
+  gap: var(--u-space-2);
+}
+
+.u-map-draw .u-icon-button[aria-pressed="true"] {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  border-color: var(--u-color-link);
+}
+
+.u-map-draw__status:empty {
+  display: none;
+}
+
+.u-map-draw__surface {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: var(--u-z-raised);
+  pointer-events: none;
+}
+
+.u-map-draw__surface[data-u-state="drawing"] {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.u-map-draw__shape,
+.u-map-draw__sketch {
+  fill: color-mix(in srgb, var(--u-color-link) calc(var(--u-halo-opacity) * 100%), transparent);
+  stroke: var(--u-color-link);
+  stroke-width: 2;
+}
+
+.u-map-draw__sketch {
+  stroke-dasharray: 6 4;
+}
+
+@media (forced-colors: active) {
+  .u-map-draw__shape,
+  .u-map-draw__sketch {
+    fill: none;
+    stroke: Highlight;
+  }
 }

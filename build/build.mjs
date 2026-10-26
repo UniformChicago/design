@@ -323,6 +323,7 @@ for (const part of behaviorParts(ROOT))
   put(`behaviors/${part}.js`, behaviorScript(ROOT, `behaviors/${part}`));
 put("map-list.js", behaviorScript(ROOT, "map-list"));
 put("maplibre.js", behaviorScript(ROOT, "maplibre"));
+put("map-draw.js", behaviorScript(ROOT, "map-draw"));
 for (const name of [
   "maplibre-gl.mjs",
   "maplibre-gl-shared.mjs",

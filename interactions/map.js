@@ -57,6 +57,8 @@
       markerZoomAnimation: !reduced.matches,
       inertia: !reduced.matches,
     }).setView([0, 0], 2);
+    // The zoom bar sits at the end edge, as MapLibre's does: the map's tools (layers, areas) use the start edge.
+    map.zoomControl?.setPosition("topright");
     const abort = new AbortController();
     let request,
       generation = 0,
@@ -279,6 +281,22 @@
         layer.setRecords(next);
       },
       filter: layer.filter,
+      // What the area tools (map-draw.js) need: the view, and positions in pixels and as [latitude, longitude].
+      geo: () => ({
+        bounds() {
+          const b = map.getBounds();
+          return { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() };
+        },
+        project: ([lat, lng]) => map.latLngToContainerPoint([lat, lng]),
+        unproject({ x, y }) {
+          const p = map.containerPointToLatLng([x, y]);
+          return [p.lat, p.lng];
+        },
+        onMove(callback) {
+          map.on("move zoom resize", callback);
+          return () => map.off("move zoom resize", callback);
+        },
+      }),
       resize() {
         map.invalidateSize({ pan: false });
       },

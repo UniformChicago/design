@@ -211,6 +211,7 @@
     // so a theme change redraws them) and kept in the style that was loaded when they were added.
     let overlays = [];
     let styleReady = false;
+    const moves = new Set();
     const overlayLayers = new Map();
     function drawOverlays() {
       if (!map || !styleReady) return;
@@ -397,6 +398,7 @@
           drawOverlays();
         });
         on("moveend", sync);
+        on("move", () => moves.forEach((callback) => callback()));
         on("resize", sync);
         on("error", (event) => fail(event.error));
         on("idle", () => {
@@ -457,6 +459,22 @@
         layer.setRecords(next);
       },
       filter: layer.filter,
+      // What the area tools (map-draw.js) need: the view, and positions in pixels and as [latitude, longitude].
+      geo: () => ({
+        bounds() {
+          const b = map.getBounds();
+          return { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() };
+        },
+        project: ([lat, lng]) => map.project([lng, lat]),
+        unproject({ x, y }) {
+          const p = map.unproject([x, y]);
+          return [p.lat, p.lng];
+        },
+        onMove(callback) {
+          moves.add(callback);
+          return () => moves.delete(callback);
+        },
+      }),
       resize() {
         map?.resize();
       },

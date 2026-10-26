@@ -220,3 +220,9 @@ The sheet opens at a peek position and expands when dragged up. The script repor
 While the sheet is open, everything outside the sheet and its ancestors is made `inert`, so Tab, taps and assistive technology stay inside it. Elements that were already inert stay inert, dialogs (such as the photo viewer) stay reachable, and the page is restored exactly as it was when the sheet closes, the viewport widens or the map list is destroyed. A live region outside the sheet does not announce while it is open; put announcements that must be heard inside the sheet.
 
 Add `data-u-scroll-lock` to the selection to lock page scrolling while the sheet is expanded; menus and tooltips never lock.
+
+## Area filter: draw, radius, search this area
+
+Add `data-u-draw` to `<u-map-list>` (or `draw: true` to `UniformMapList.connect` with `loadDraw`) and the map gets an Area tools toggle under the layers toggle. Its panel offers Draw an area and Set a radius (press and drag on the map), Search this area and Clear area. Search this area is the keyboard alternative: it filters to what the map shows now. The tools are `map-draw.js`, which is not requested until the toggle is first used. The filter limits the cards and the markers together and composes with the kind filter; the list count, a polite status, reads "N properties in this area". Records without a location are outside any area.
+
+`uniform:map-area` carries `{ cleared, shape, geometry, ids, count }`: `shape` is `polygon`, `radius` or `view`, `geometry` is a GeoJSON Polygon (a radius also gives `center` as `[latitude, longitude]` and `radius` in meters), and clearing sends `cleared: true` with `geometry: null`. Both shipped adapters have `geo()` (the view's bounds, `project`, `unproject` and `onMove`), which the tools need. An adapter without `geo()` gets the panel with its buttons disabled and a stated message.

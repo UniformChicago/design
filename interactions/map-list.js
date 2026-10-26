@@ -36,6 +36,12 @@
     "mapList.layerShown": "{layer} shown on the map.",
     "mapList.layerHidden": "{layer} hidden.",
     "mapList.overlaysUnsupported": "This map can\u2019t draw layers; they are listed here for reference.",
+    "mapList.draw": "Filter by area",
+    "mapList.drawFailed": "The area tools couldn\u2019t load. The list still works.",
+    "mapList.areaCount": {
+      one: "{count} property in this area",
+      other: "{count} properties in this area",
+    },
     "mapList.listOnlyTitle": "Showing the list only",
     "mapList.listOnlyCopy": "The map couldn\u2019t load from any source. Every result is still here.",
     "mapList.listOnlyRetry": "Try the map again",
@@ -61,8 +67,9 @@
   globalThis.UniformStrings?.define(EN);
   // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
   const translate = (element, options = {}) => {
+    const table = options.defaults ? { ...EN, ...options.defaults } : EN;
     if (globalThis.UniformStrings)
-      return globalThis.UniformStrings.translator(element, { ...options, defaults: EN });
+      return globalThis.UniformStrings.translator(element, { ...options, defaults: table });
     let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
     try {
       lang = Intl.getCanonicalLocales(lang)[0];
@@ -70,7 +77,7 @@
       lang = "en";
     }
     const t = (key, values = {}) => {
-      let text = options.strings?.[key] ?? EN[key];
+      let text = options.strings?.[key] ?? table[key];
       if (typeof text === "object")
         text = text[new Intl.PluralRules(lang).select(values.count)] ?? text.other;
       return text.replace(/\{(\w+)\}/g, (_, name) =>
@@ -702,9 +709,14 @@
       if (opening && card) placeSheet();
       root.dispatchEvent(new CustomEvent("uniform:map-select", { detail: { id }, bubbles: true }));
     }
+    // The area filter (see map-draw.js): a test of [latitude, longitude]. A record without a location is
+    // outside any area.
+    let areaTest = null;
     function update() {
       cards.forEach((card) => {
-        card.hidden = filter.value !== "all" && field(card, "kind") !== filter.value;
+        card.hidden =
+          (filter.value !== "all" && field(card, "kind") !== filter.value) ||
+          Boolean(areaTest && !(located(card) && areaTest([+field(card, "lat"), +field(card, "lng")])));
       });
       pins.forEach((pin) => {
         pin.toggleAttribute("hidden", cards.find((card) => card.dataset.uRecord === pin.dataset.uPin).hidden);
@@ -718,10 +730,9 @@
         }),
       );
       root.querySelector("[data-u-map-empty]").hidden = visible.length > 0;
-      root.querySelector("[data-u-map-count]").textContent = t("mapList.count", {
-        count: visible.length,
-        located: visible.filter(located).length,
-      });
+      root.querySelector("[data-u-map-count]").textContent = areaTest
+        ? t("mapList.areaCount", { count: visible.length })
+        : t("mapList.count", { count: visible.length, located: visible.filter(located).length });
     }
     listen(root, "uniform:context-open", (event) => {
       const card = event.detail.trigger.closest("[data-u-record]");
@@ -875,6 +886,7 @@
     };
     const ICONS = {
       layers: ["M12 2 2 7l10 5 10-5-10-5Z", "M2 17l10 5 10-5", "M2 12l10 5 10-5"],
+      draw: ["M12 3 21 9.500 17.500 20h-11L3 9.500 12 3Z"],
       shown: ["M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z", "M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"],
       hidden: [
         "M10.7 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.2 3.2",
@@ -974,6 +986,43 @@
       column.hidden = surfaceState() !== "ready";
     }
     let legendCount = 0;
+    // The area tool: its toggle is here and costs a button; the tools it opens (draw, radius, search this
+    // area, clear) are map-draw.js, fetched by load() the first time the toggle is used.
+    let draw = null;
+    function drawTool(load) {
+      if (draw) return;
+      const abort = new AbortController();
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "u-icon-button u-icon-button--overlay u-map-tools__draw";
+      button.setAttribute("aria-label", t("mapList.draw"));
+      button.setAttribute("aria-expanded", "false");
+      button.append(iconNode(ICONS.draw));
+      let handle = null;
+      button.addEventListener(
+        "click",
+        guard("map-list", async () => {
+          if (!handle) {
+            if (button.hasAttribute("aria-busy")) return;
+            button.setAttribute("aria-busy", "true");
+            try {
+              handle = await load(button);
+            } catch (error) {
+              root.querySelector("[data-u-map-announcement]").textContent = t("mapList.drawFailed");
+              throw error;
+            } finally {
+              button.removeAttribute("aria-busy");
+            }
+          }
+          button.setAttribute("aria-expanded", String(handle.toggle()));
+        }),
+        { signal: abort.signal },
+      );
+      const column = toolsColumn();
+      column.append(button);
+      column.hidden = surfaceState() !== "ready";
+      draw = { button, destroy: () => (abort.abort(), button.remove(), handle?.destroy()) };
+    }
     const surfaceState = () => root.querySelector(".u-map__surface")?.dataset.uState;
     // A light drawing of where the results are, in the map's place until the renderer is ready. It is made of
     // the records' own locations, fills the canvas without changing its size, and goes when the map is ready.
@@ -1203,6 +1252,12 @@
       placeholder,
       showLegend,
       tools: toolsColumn,
+      drawTool,
+      // Limits the results to an area: test([latitude, longitude]) tells whether a place is in it; null lifts it.
+      setArea(test) {
+        areaTest = test;
+        update();
+      },
       visibleIds: () => cards.filter((card) => !card.hidden).map((card) => card.dataset.uRecord),
       selectedId: () => selected,
       revealDetails,
@@ -1220,6 +1275,8 @@
         abort.abort();
         cardAbort?.abort();
         legend?.abort.abort();
+        draw?.destroy();
+        draw = null;
         selected = null;
         trapSheet();
         clearTimeout(settle);
@@ -1418,6 +1475,21 @@
       root.addEventListener(event, guard("map-list", callback), { signal: abort.signal });
     controller.refresh();
     if (!chain) applyOverlays();
+    // The area tool (opt in): map-draw.js loads when its toggle is first used.
+    if (options.draw)
+      controller.drawTool(async (trigger) => {
+        if (!globalThis.UniformMapDraw) await options.loadDraw?.();
+        if (!globalThis.UniformMapDraw) throw new Error("Load map-draw.js to use the area tools");
+        return globalThis.UniformMapDraw.attach({
+          root,
+          controller,
+          trigger,
+          geo: () => renderer?.geo?.() ?? null,
+          fields: options.fields,
+          strings: options.strings,
+          locale: options.locale,
+        });
+      });
     const initial = root.querySelector('[data-u-select][aria-pressed="true"]');
     if (initial) renderer?.select(initial.dataset.uSelect);
     const connection = {
@@ -1723,6 +1795,8 @@
               libraries,
               adapters,
               fields: options.attributeFields,
+              draw: options.draw ?? this.hasAttribute("data-u-draw"),
+              loadDraw: () => importOnce(new URL("map-draw.js", base).href),
               // A renderer's files load when its turn in the chain comes, not before.
               prepare: async (provider) => {
                 const name = provider.renderer;
@@ -1796,5 +1870,6 @@
     adapterMethods: ADAPTER_METHODS,
     readRecords,
     grammar,
+    translate,
   };
 })();
