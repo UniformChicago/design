@@ -28,6 +28,20 @@ Every component is held to these before it is called stable. Each item is a test
 - [ ] Waiting is the kit's one busy spinner and one busy pulse (`base.css`: `u-busy-spin`, `u-busy-pulse`, one opacity range, reduced motion handled once); a component names its element there and never declares its own loop. `tests/unit/busy.test.mjs` fails on a copy.
 - [ ] A new shared rule lands with its drift test and a line here.
 
+## Presentation: every block earns its place
+
+- [ ] Each block speaks its audience's language: no token names, numeric deltas, pair counts, file paths, build notes or internal labels ("fixture", "pattern", "preview") in a page meant for buyers, sellers, agents or brand owners.
+- [ ] A result comes first as one plain sentence; the evidence (tables, counts, technical detail) sits behind a closed disclosure, shown open only when something needs attention.
+- [ ] Screen space follows value: a demo outweighs its code (code is a closed "Show HTML" disclosure with a visible copy control), and no panel restates what the page already shows.
+- [ ] One honesty note per page ("Example data", "AI-generated sample"), never repeated on every row.
+
+## Pages: no page is secondary
+
+- [ ] Its purpose and first action are clear within five seconds, and its main task completes end to end with feedback where the person acted.
+- [ ] Empty, loading, error and success states exist; it works without JavaScript, follows the device's light or dark setting, and holds at 320, 390, 1280 and 1600 px.
+- [ ] It sits in the site's shell with a way back, and its demo content uses the shared example dataset.
+- [ ] A product review covers it, page by page, at the end of every build stage.
+
 ## Accessibility
 
 - [ ] axe clean in both themes, forced colors and increased contrast.
