@@ -14,6 +14,15 @@
 [data-u-theme="light"] .s-logo--light {
   display: block;
 }
+/* Without a script the page follows the device: show the light logo there too, unless dark is chosen. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-u-theme="dark"]) .s-logo--dark {
+    display: none;
+  }
+  :root:not([data-u-theme="dark"]) .s-logo--light {
+    display: block;
+  }
+}
 .s-theme[hidden] {
   display: none;
 }
@@ -217,10 +226,13 @@ html {
   margin-top: var(--u-space-5);
 }
 
-/* Expansion grows rows without rebalancing document columns. */
-.u-table[data-u-results] table {
-  table-layout: fixed;
-  min-width: 640px;
+/* Expansion grows rows without rebalancing document columns. Only where the columns fit: below that the kit
+   stacks the table into cards, and the docs never fight it. */
+@media (min-width: 48em) {
+  .u-table[data-u-results] table {
+    table-layout: fixed;
+    min-width: 640px;
+  }
 }
 .u-table[data-u-results] thead th:first-child {
   width: 28%;
