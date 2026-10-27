@@ -73,7 +73,7 @@ test("group bands open Foundations, Components, Visualizations and Project with 
   expect(bands.every((b) => b.purpose && b.count > 0)).toBe(true);
 });
 
-test("the docs home is at least 25% shorter than before the template (52621px at 1280px)", async ({
+test("the docs home is at least 25% shorter than before the template (52621px at 1280px; now far shorter)", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });

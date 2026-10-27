@@ -520,16 +520,122 @@ for (const [id, s] of Object.entries(SECTIONS))
     if (!s[field]?.trim()) throw new Error(`site section "${id}" needs a ${field}`);
 const sectionCount = (group) => Object.values(SECTIONS).filter((s) => s.group === group).length;
 
+// --- Findability: keywords per section (what a person types), the Components sub-groups, and the
+// navigation built from them. The sidebar and the phone Contents sheet are the same list.
+const KEYWORDS = {
+  install: "npm, git, download, setup, add to project, pin version",
+  usage: "first page, hello world, quick start, u-root, html, example page",
+  "start-theme": "brand, theme builder, light, dark, colors, own brand",
+  color: "palette, colors, text color, background, border, contrast, status colors, chart colors",
+  theme: "hover, pressed, focus ring, state layer, glass, variables",
+  type: "fonts, font, Public Sans, IBM Plex Mono, text size, weights",
+  spacing: "space, gap, padding, margin, radius, rounded corners, scale",
+  assets: "logo, brand mark, svg, download, wordmark, favicon, icon",
+  typography: "title, heading, lede, eyebrow, price, tabular figures, text styles, listing header, brand dot",
+  buttons: "button, action, call to action, primary, save, submit, link button, icon button, delete",
+  tags: "status, badge, listing status, ledger, label, active, pending, sold, chip",
+  panels: "panel, box, surface, group content, section, container",
+  callouts: "callout, alert, notice, warning, banner, message, note",
+  facts: "facts, details, description list, key value, bedrooms, baths, square feet, specs",
+  tables: "table, grid, rows, columns, records, compare, deals, data",
+  forms: "form, input, field, validation, error, offer, contact request, text field, textarea, submit",
+  choices: "checkbox, radio, switch, toggle, segmented, option, filter, preference",
+  search: "search, find, autocomplete, address, neighborhood, area, combobox, lookup",
+  dates: "date, calendar, closing date, range, open house, day picker",
+  sliders: "slider, range, price range, amount, down payment",
+  navigation: "side nav, menu, links, sidebar, current page, wayfinding",
+  "header-nav": "header, navbar, top menu, hamburger, main menu, mobile menu",
+  tabs: "tabs, tabbed, views, overview, switch view, panels",
+  breadcrumbs: "breadcrumb, path, back link, trail, hierarchy, parent",
+  pagination: "pagination, pages, next, previous, page numbers, paging",
+  sheet: "sheet, drawer, bottom sheet, side panel, filters, slide over, mobile panel",
+  popover: "popover, tooltip, hint, help text, hover, info bubble",
+  toast: "toast, snackbar, undo, confirmation, saved message, notification",
+  skeleton: "skeleton, loading, placeholder, spinner, waiting, shimmer",
+  empty: "empty state, no results, nothing yet, error state, failed to load, retry",
+  progress: "progress, meter, steps, checklist, done, percent, stepper",
+  select: "select, dropdown, picker, choose one, list of options",
+  file: "file, upload, attach, document, pdf, photo upload",
+  dialog: "dialog, modal, confirm, delete, are you sure, decision, popup",
+  "context-menu": "context menu, right click, long press, more actions, menu of actions",
+  charts: "chart, graph, bars, sparkline, trend, prices, activity, analytics, data visualization",
+  identity: "avatar, person, agent, contact, name, user, company, profile",
+  property: "listing card, property card, home, house, price, photo, listing, search result",
+  activity: "timeline, activity, history, tasks, to do, events, checklist, log",
+  maps: "map, location, pins, markers, results beside map, geography, neighborhood",
+  gallery: "photos, gallery, images, viewer, rooms, listing photos, lightbox",
+  carousel: "carousel, slider of photos, swipe, slideshow, photo strip",
+  hotspots: "floor plan, plan, hotspots, site plan, rooms, numbered points",
+  tour: "3D tour, walkthrough, virtual tour, video, embed, matterport",
+  releases: "release, version, changelog, verify download, checksum, upgrade, attestation",
+  licensing: "license, apache, fonts license, brand use, legal, open source",
+};
+const SUBGROUPS = {
+  Actions: ["buttons", "context-menu", "navigation", "header-nav", "tabs", "breadcrumbs", "pagination"],
+  Display: [
+    "typography",
+    "tags",
+    "panels",
+    "callouts",
+    "facts",
+    "tables",
+    "empty",
+    "skeleton",
+    "progress",
+    "activity",
+  ],
+  Forms: ["forms", "choices", "search", "dates", "sliders", "select", "file"],
+  Overlays: ["sheet", "popover", "toast", "dialog"],
+  Media: ["identity", "property", "charts"],
+};
+const subOf = (id) => Object.entries(SUBGROUPS).find(([, ids]) => ids.includes(id))?.[0];
+for (const id of Object.keys(SECTIONS)) {
+  if (!KEYWORDS[id]) throw new Error(`site section "${id}" needs keywords`);
+  if (SECTIONS[id].group === "components" && !subOf(id))
+    throw new Error(`site section "${id}" needs a sub-group`);
+}
+const NAV_GROUPS = [
+  ["start", "Start"],
+  ["foundations", "Foundations"],
+  ["components", "Components"],
+  ["visualizations", "Visualizations"],
+  ["project", "Project"],
+];
+// The navigation, from the sections in page order. Each item carries its search words.
+const buildNav = (order) => {
+  const item = ({ id, title }) =>
+    `<li data-s-keys="${esc(`${title} ${KEYWORDS[id]}`.toLowerCase())}"><a href="#${id}">${title}</a></li>`;
+  const groups = NAV_GROUPS.map(([key, label]) => {
+    const own = order.filter((o) => SECTIONS[o.id].group === key);
+    if (!own.length) return "";
+    let body;
+    if (key === "components") {
+      body = Object.keys(SUBGROUPS)
+        .map((sub) => {
+          const inSub = own.filter((o) => subOf(o.id) === sub);
+          return `<div class="s-navsub"><p class="s-subgroup">${sub}</p><ul class="u-nav">${inSub.map(item).join("")}</ul></div>`;
+        })
+        .join("");
+    } else body = `<ul class="u-nav">${own.map(item).join("")}</ul>`;
+    return `<div class="s-navgroup"><p class="s-group"><a href="#${own[0].id}">${label}</a></p>${body}</div>`;
+  });
+  return groups.join("");
+};
+const filterForm = (id, name) =>
+  `<form class="u-search s-filter" role="search" aria-label="${name}" data-s-filter hidden><label class="u-sr" for="${id}">Find a component</label><svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-search" /></svg><input class="u-search__input" id="${id}" type="search" placeholder="Find a component" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" data-s-filter-input /><button class="u-icon-button u-search__clear" type="button" aria-label="Clear filter" disabled><svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg></button></form><p class="u-hint s-nomatch" data-s-nomatch hidden>Nothing matches. Try another word, such as status or photo.</p>`;
+
 // The section template, applied to every <section> of site/index.html.
 const renderSections = (source) => {
   const seen = new Set();
   const seenGroups = new Set();
+  const order = [];
   const out = source.replace(
     /<section id="([\w-]+)" aria-labelledby="[\w-]+">\s*<h2 id="([\w-]+)" class="s-h2">([^<]*)<\/h2>([\s\S]*?)<\/section>/g,
     (_, id, hid, title, body) => {
       const s = SECTIONS[id];
       if (!s) throw new Error(`site/index.html: section "${id}" has no entry in the section data`);
       seen.add(id);
+      order.push({ id, title });
       let band = "";
       const group = GROUPS[s.group];
       if (group && !seenGroups.has(s.group)) {
@@ -546,7 +652,10 @@ const renderSections = (source) => {
   );
   const missing = Object.keys(SECTIONS).filter((id) => !seen.has(id));
   if (missing.length) throw new Error(`section data without a section in site/index.html: ${missing}`);
-  return out;
+  return out
+    .replaceAll("<!--nav-->", buildNav(order))
+    .replace("<!--filter:side-->", filterForm("s-filter", "Find in the sidebar"))
+    .replace("<!--filter:sheet-->", filterForm("s-filter-sheet", "Find in contents"));
 };
 
 // --- Page

@@ -26,70 +26,21 @@
 
     <div class="s-layout u-shell-layout">
       <nav class="s-side" aria-label="Documentation">
-        <p class="s-group"><a href="#install">Start</a></p>
-        <ul class="u-nav">
-          <li><a href="#install">Install</a></li>
-          <li><a href="#usage">Your first component</a></li>
-          <li><a href="#start-theme">Theme it</a></li>
-        </ul>
-        <p class="s-group"><a href="#color">Foundations</a></p>
-        <ul class="u-nav">
-          <li><a href="#color">Color</a></li>
-          <li><a href="#theme">Theme variables</a></li>
-          <li><a href="#type">Type</a></li>
-          <li><a href="#spacing">Spacing and radius</a></li>
-          <li><a href="#assets">Assets</a></li>
-        </ul>
-        <p class="s-group"><a href="#typography">Components</a></p>
-        <ul class="u-nav">
-          <li><a href="#typography">Typography</a></li>
-          <li><a href="#buttons">Buttons</a></li>
-          <li><a href="#tags">Tags</a></li>
-          <li><a href="#panels">Panels</a></li>
-          <li><a href="#callouts">Callouts</a></li>
-          <li><a href="#facts">Facts</a></li>
-          <li><a href="#tables">Tables</a></li>
-          <li><a href="#forms">Forms</a></li>
-          <li><a href="#choices">Choices and switches</a></li>
-          <li><a href="#search">Search and combobox</a></li>
-          <li><a href="#dates">Dates</a></li>
-          <li><a href="#sliders">Sliders</a></li>
-          <li><a href="#navigation">Navigation</a></li>
-          <li><a href="#header-nav">Header navigation</a></li>
-          <li><a href="#tabs">Tabs</a></li>
-          <li><a href="#breadcrumbs">Breadcrumbs</a></li>
-          <li><a href="#pagination">Pagination</a></li>
-          <li><a href="#sheet">Sheet and drawer</a></li>
-          <li><a href="#popover">Popovers and tooltips</a></li>
-          <li><a href="#toast">Toasts</a></li>
-          <li><a href="#skeleton">Skeletons</a></li>
-          <li><a href="#empty">Empty state</a></li>
-          <li><a href="#progress">Progress and checks</a></li>
-          <li><a href="#select">Select controls</a></li>
-          <li><a href="#file">File uploads</a></li>
-          <li><a href="#dialog">Dialogs</a></li>
-          <li><a href="#context-menu">Context menus</a></li>
-          <li><a href="#charts">Charts</a></li>
-          <li><a href="#identity">Identity</a></li>
-          <li><a href="#property">Property cards</a></li>
-          <li><a href="#activity">Activity &amp; Tasks</a></li>
-        </ul>
-        <p class="s-group"><a href="#maps">Visualizations</a></p>
-        <ul class="u-nav">
-          <li><a href="#maps">Maps</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-          <li><a href="#carousel">Carousel</a></li>
-          <li><a href="#hotspots">Plan hotspots</a></li>
-          <li><a href="#tour">Tour embed</a></li>
-        </ul>
-        <p class="s-group"><a href="#releases">Project</a></p>
-        <ul class="u-nav">
-          <li><a href="#releases">Releases</a></li>
-          <li><a href="#licensing">Licensing</a></li>
-        </ul>
+        <!--filter:side-->
+        <!--nav-->
       </nav>
 
       <main id="main" class="s-main">
+        <div class="s-contents-bar">
+          <a class="u-button u-button--quiet" href="#s-contents" data-u-sheet-open="s-contents">Contents</a>
+        </div>
+        <div class="u-sheet s-contents" id="s-contents" aria-labelledby="s-contents-h">
+          <header class="u-overlay__header">
+            <h2 id="s-contents-h" class="u-overlay__title">Contents</h2>
+          </header>
+          <!--filter:sheet-->
+          <!--nav-->
+        </div>
         <header class="s-intro s-hero">
           <h1 class="u-page-title">Uniform Design<span class="u-dot" aria-hidden="true"></span></h1>
           <p class="u-lede">
@@ -287,15 +238,59 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
           </ul>
         </section>
 
+        <section id="buttons" aria-labelledby="buttons-h">
+          <h2 id="buttons-h" class="s-h2">Buttons</h2>
+          <!--example:buttons-->
+        </section>
+
+        <section id="context-menu" aria-labelledby="context-menu-h">
+          <h2 id="context-menu-h" class="s-h2">Context menus</h2>
+          <!--example:context-menu-->
+        </section>
+
+        <section id="navigation" aria-labelledby="navigation-h">
+          <h2 id="navigation-h" class="s-h2">Navigation</h2>
+          <p>
+            Mark the current page with <code class="u-code">aria-current="page"</code>; the style follows it.
+          </p>
+          <!--example:navigation-->
+        </section>
+
+        <section id="header-nav" aria-labelledby="header-nav-h">
+          <h2 id="header-nav-h" class="s-h2">Header navigation</h2>
+          <p>
+            The list is always visible without a script. With <code class="u-code">interactions.js</code>, a
+            header narrower than 36rem shows the menu button and opens the list below it; Escape, a link or a
+            press outside closes it.
+          </p>
+          <!--example:navbar-->
+        </section>
+
+        <section id="tabs" aria-labelledby="tabs-h">
+          <h2 id="tabs-h" class="s-h2">Tabs</h2>
+          <p>
+            Write the panels with their headings; the script builds the tabs from them. Without it, every
+            panel shows under its heading. Arrow keys move between tabs, Home and End go to the ends.
+          </p>
+          <!--example:tabs-->
+        </section>
+
+        <section id="breadcrumbs" aria-labelledby="breadcrumbs-h">
+          <h2 id="breadcrumbs-h" class="s-h2">Breadcrumbs</h2>
+          <p>In a narrow container only the parent shows, as a back link.</p>
+          <!--example:breadcrumbs-->
+        </section>
+
+        <section id="pagination" aria-labelledby="pagination-h">
+          <h2 id="pagination-h" class="s-h2">Pagination</h2>
+          <p>On a phone the page numbers give way to the page status between Previous and Next.</p>
+          <!--example:pagination-->
+        </section>
+
         <section id="typography" aria-labelledby="typography-h">
           <h2 id="typography-h" class="s-h2">Typography</h2>
           <p>The brand dot is always <code class="u-code">u-dot</code>, never a typed period.</p>
           <!--example:typography-->
-        </section>
-
-        <section id="buttons" aria-labelledby="buttons-h">
-          <h2 id="buttons-h" class="s-h2">Buttons</h2>
-          <!--example:buttons-->
         </section>
 
         <section id="tags" aria-labelledby="tags-h">
@@ -326,6 +321,31 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
             it.
           </p>
           <!--example:tables-->
+        </section>
+
+        <section id="empty" aria-labelledby="empty-h">
+          <h2 id="empty-h" class="s-h2">Empty state</h2>
+          <!--example:empty-->
+        </section>
+
+        <section id="skeleton" aria-labelledby="skeleton-h">
+          <h2 id="skeleton-h" class="s-h2">Skeletons</h2>
+          <p>
+            Placeholders in the shape of the content.
+            <code class="u-code">UniformInteractions.loading()</code>
+            shows them only after 400 ms and swaps them the moment the content arrives.
+          </p>
+          <!--example:skeleton-->
+        </section>
+
+        <section id="progress" aria-labelledby="progress-h">
+          <h2 id="progress-h" class="s-h2">Progress and checks</h2>
+          <!--example:progress-->
+        </section>
+
+        <section id="activity" aria-labelledby="activity-h">
+          <h2 id="activity-h" class="s-h2">Activity</h2>
+          <!--example:activity-->
         </section>
 
         <section id="forms" aria-labelledby="forms-h">
@@ -370,43 +390,14 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
           <!--example:sliders-->
         </section>
 
-        <section id="navigation" aria-labelledby="navigation-h">
-          <h2 id="navigation-h" class="s-h2">Navigation</h2>
-          <p>
-            Mark the current page with <code class="u-code">aria-current="page"</code>; the style follows it.
-          </p>
-          <!--example:navigation-->
+        <section id="select" aria-labelledby="select-h">
+          <h2 id="select-h" class="s-h2">Select controls</h2>
+          <!--example:select-->
         </section>
 
-        <section id="header-nav" aria-labelledby="header-nav-h">
-          <h2 id="header-nav-h" class="s-h2">Header navigation</h2>
-          <p>
-            The list is always visible without a script. With <code class="u-code">interactions.js</code>, a
-            header narrower than 36rem shows the menu button and opens the list below it; Escape, a link or a
-            press outside closes it.
-          </p>
-          <!--example:navbar-->
-        </section>
-
-        <section id="tabs" aria-labelledby="tabs-h">
-          <h2 id="tabs-h" class="s-h2">Tabs</h2>
-          <p>
-            Write the panels with their headings; the script builds the tabs from them. Without it, every
-            panel shows under its heading. Arrow keys move between tabs, Home and End go to the ends.
-          </p>
-          <!--example:tabs-->
-        </section>
-
-        <section id="breadcrumbs" aria-labelledby="breadcrumbs-h">
-          <h2 id="breadcrumbs-h" class="s-h2">Breadcrumbs</h2>
-          <p>In a narrow container only the parent shows, as a back link.</p>
-          <!--example:breadcrumbs-->
-        </section>
-
-        <section id="pagination" aria-labelledby="pagination-h">
-          <h2 id="pagination-h" class="s-h2">Pagination</h2>
-          <p>On a phone the page numbers give way to the page status between Previous and Next.</p>
-          <!--example:pagination-->
+        <section id="file" aria-labelledby="file-h">
+          <h2 id="file-h" class="s-h2">File uploads</h2>
+          <!--example:file-->
         </section>
 
         <section id="sheet" aria-labelledby="sheet-h">
@@ -437,55 +428,9 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
           <!--example:toast-->
         </section>
 
-        <section id="skeleton" aria-labelledby="skeleton-h">
-          <h2 id="skeleton-h" class="s-h2">Skeletons</h2>
-          <p>
-            Placeholders in the shape of the content.
-            <code class="u-code">UniformInteractions.loading()</code>
-            shows them only after 400 ms and swaps them the moment the content arrives.
-          </p>
-          <!--example:skeleton-->
-        </section>
-
-        <section id="empty" aria-labelledby="empty-h">
-          <h2 id="empty-h" class="s-h2">Empty state</h2>
-          <!--example:empty-->
-        </section>
-
-        <section id="progress" aria-labelledby="progress-h">
-          <h2 id="progress-h" class="s-h2">Progress and checks</h2>
-          <!--example:progress-->
-        </section>
-
-        <section id="select" aria-labelledby="select-h">
-          <h2 id="select-h" class="s-h2">Select controls</h2>
-          <!--example:select-->
-        </section>
-
-        <section id="file" aria-labelledby="file-h">
-          <h2 id="file-h" class="s-h2">File uploads</h2>
-          <!--example:file-->
-        </section>
-
         <section id="dialog" aria-labelledby="dialog-h">
           <h2 id="dialog-h" class="s-h2">Dialogs</h2>
           <!--example:dialog-->
-        </section>
-
-        <section id="context-menu" aria-labelledby="context-menu-h">
-          <h2 id="context-menu-h" class="s-h2">Context menus</h2>
-          <!--example:context-menu-->
-        </section>
-
-        <section id="charts" aria-labelledby="charts-h">
-          <h2 id="charts-h" class="s-h2">Charts</h2>
-          <p>
-            SVG charts drawn from data for dashboards and reports: bars, stacked bars and sparklines. The
-            examples are generated at build time and work without JavaScript;
-            <code class="u-code">charts.js</code>
-            draws the same markup from live data, with no inline styles.
-          </p>
-          <!--example:charts-->
         </section>
 
         <section id="identity" aria-labelledby="identity-h">
@@ -498,9 +443,15 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
           <!--example:property-->
         </section>
 
-        <section id="activity" aria-labelledby="activity-h">
-          <h2 id="activity-h" class="s-h2">Activity</h2>
-          <!--example:activity-->
+        <section id="charts" aria-labelledby="charts-h">
+          <h2 id="charts-h" class="s-h2">Charts</h2>
+          <p>
+            SVG charts drawn from data for dashboards and reports: bars, stacked bars and sparklines. The
+            examples are generated at build time and work without JavaScript;
+            <code class="u-code">charts.js</code>
+            draws the same markup from live data, with no inline styles.
+          </p>
+          <!--example:charts-->
         </section>
 
         <section id="maps" aria-labelledby="maps-h">

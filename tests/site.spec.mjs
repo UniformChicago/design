@@ -140,7 +140,7 @@ test("docs show the current version and every color token", async ({ page }) => 
 });
 
 test("menus retain native scrolling with hidden scrollbars", async ({ page }) => {
-  for (const width of [320, 1280]) {
+  for (const width of [1280]) {
     await page.setViewportSize({ width, height: 600 });
     await page.goto(SITE + "/");
     const result = await page.locator(".s-side").evaluate((menu) => {
@@ -269,6 +269,68 @@ test("the docs pin the package version and make no accessibility conformance cla
   expect(text).toContain(`#v${version}`);
   expect(text).toContain(`Uniform Design v${version}`);
   expect(text).not.toMatch(/WCAG[^\n]{0,40}(compliant|conform|certified|axe-tested)/i);
+});
+
+test("the sidebar filter: / focuses it, 'status' finds Tags, a sentence lands on Tags, and its marker is the kit's", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(SITE + "/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.keyboard.press("/");
+  const filter = page.locator(".s-side [data-s-filter-input]");
+  await expect(filter).toBeFocused();
+  await filter.fill("status");
+  await expect(page.locator('.s-side li:not([hidden]) a[href="#tags"]')).toBeVisible();
+  await filter.fill("how do I show a listing status");
+  const shown = await page
+    .locator(".s-side li:not([hidden]) a")
+    .evaluateAll((as) => as.map((a) => a.textContent));
+  expect(shown).toEqual(["Tags"]);
+  await filter.fill("zzzz");
+  await expect(page.locator(".s-side [data-s-nomatch]")).toBeVisible();
+  await filter.fill("");
+  await page.locator('.s-side a[href="#tags"]').click();
+  await expect(page.locator('.s-side a[href="#tags"]')).toHaveAttribute("aria-current", "location");
+  // The current item is the kit's marker, drawn by .u-nav at the shared thickness.
+  const edge = await page
+    .locator('.s-side a[href="#tags"]')
+    .evaluate((a) => [
+      getComputedStyle(a).borderInlineStartWidth,
+      getComputedStyle(a).borderInlineStartStyle,
+    ]);
+  expect(edge).toEqual(["3px", "solid"]);
+  // Every component belongs to one of the five sub-groups.
+  await expect(page.locator(".s-side .s-subgroup")).toHaveText([
+    "Actions",
+    "Display",
+    "Forms",
+    "Overlays",
+    "Media",
+  ]);
+});
+
+test("on a phone, Contents opens a grouped sheet with the same filter and replaces the chip rail", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE + "/");
+  await expect(page.locator(".s-side")).toBeHidden();
+  const button = page.getByRole("link", { name: "Contents", exact: true });
+  await expect(button).toBeVisible();
+  await button.click();
+  const sheet = page.getByRole("dialog", { name: "Contents" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator(".u-overlay__header")).toBeVisible();
+  await expect(sheet.locator(".s-group")).toHaveCount(5);
+  const filter = sheet.locator("[data-s-filter-input]");
+  await filter.fill("status");
+  await expect(sheet.locator('li:not([hidden]) a[href="#tags"]')).toBeVisible();
+  await sheet.locator('li:not([hidden]) a[href="#tags"]').click();
+  await expect(sheet).not.toBeVisible();
+  await expect
+    .poll(() => page.locator("#tags > h2").evaluate((h) => h.getBoundingClientRect().top))
+    .toBeLessThan(200);
 });
 
 test("the first screen has a live listing strip, three entries and a numbered Start path", async ({

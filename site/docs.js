@@ -77,10 +77,11 @@ document.addEventListener("click", (event) => {
 const links = new Map(
   [...document.querySelectorAll(".s-side li a[href^='#']")].map((a) => [a.getAttribute("href").slice(1), a]),
 );
-// Mark the active section and group; keep the active group visible in the narrow scrollable row.
+// Mark the active section and its group. The sidebar's item is the kit's current marker (aria-current), and
+// it is kept in view inside the scrolling sidebar.
 const side = document.querySelector(".s-side");
 const groupOf = new Map(
-  [...links].map(([id, a]) => [id, a.closest("ul")?.previousElementSibling?.querySelector("a")]),
+  [...links].map(([id, a]) => [id, a.closest(".s-navgroup")?.querySelector(":scope > .s-group a")]),
 );
 const sections = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
 if ("IntersectionObserver" in window && sections.length) {
@@ -100,12 +101,14 @@ if ("IntersectionObserver" in window && sections.length) {
       group = next;
     }
     const activeLink = links.get(current.id);
-    if (activeLink && side.scrollWidth > side.clientWidth) {
-      const left = activeLink.offsetLeft - (side.clientWidth - activeLink.offsetWidth) / 2;
-      side.scrollTo({
-        left,
-        behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-      });
+    if (activeLink && side.offsetParent && !activeLink.closest("[hidden]")) {
+      const box = side.getBoundingClientRect();
+      const at = activeLink.getBoundingClientRect();
+      if (at.top < box.top + 48 || at.bottom > box.bottom - 8)
+        side.scrollTo({
+          top: side.scrollTop + at.top - box.top - box.height / 2,
+          behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        });
     }
   };
   const io = new IntersectionObserver(
@@ -118,6 +121,90 @@ if ("IntersectionObserver" in window && sections.length) {
   );
   sections.forEach((s) => io.observe(s));
 }
+
+// Find a component: the sidebar filter and the one in the phone Contents sheet are the same filter. It
+// matches each section's title and its keywords; filler words are ignored, and when several words match
+// the best matches stay. "/" focuses the filter, or opens Contents on a phone.
+const filters = [...document.querySelectorAll("[data-s-filter]")];
+const navItems = [...document.querySelectorAll("li[data-s-keys]")];
+const FILLER = new Set(
+  "a an and are at can do does for from get how i in is it make me my of on or show the to use want with".split(
+    " ",
+  ),
+);
+const matchWords = (query) =>
+  query
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((w) => w && !FILLER.has(w));
+const applyFilter = (query) => {
+  const words = matchWords(query);
+  const score = (item) =>
+    words.filter((w) => item.dataset.sKeys.includes(w) || item.dataset.sKeys.includes(w.replace(/s$/, "")))
+      .length;
+  const scores = new Map(navItems.map((item) => [item, words.length ? score(item) : 1]));
+  const best = Math.max(0, ...scores.values());
+  let shown = 0;
+  for (const [item, n] of scores) {
+    item.hidden = !(n > 0 && n === best);
+    if (!item.hidden) shown++;
+  }
+  for (const box of document.querySelectorAll(".s-navsub, .s-navgroup"))
+    box.hidden = !box.querySelector("li:not([hidden])");
+  for (const note of document.querySelectorAll("[data-s-nomatch]")) note.hidden = shown > 0 || !words.length;
+  if (words.length) say(shown ? `${shown} ${shown === 1 ? "match" : "matches"}` : "No matches");
+};
+const mounted = (form) => form.querySelector("[data-s-filter-input]");
+for (const form of filters) {
+  form.hidden = false;
+  const input = mounted(form);
+  input.addEventListener("input", () => {
+    for (const other of filters) if (mounted(other) !== input) mounted(other).value = input.value;
+    applyFilter(input.value);
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const first = navItems.find((item) => !item.hidden && form.parentElement.contains(item));
+    first?.querySelector("a")?.click();
+  });
+}
+const contents = document.getElementById("s-contents");
+const closeContents = () => globalThis.UniformInteractions?.sheet(contents, false);
+// A link in the Contents sheet closes it first, then goes to the section.
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("a[href^='#']");
+  if (!link || !contents?.contains(link) || !link.closest("li[data-s-keys]")) return;
+  const target = document.getElementById(link.getAttribute("href").slice(1));
+  if (!target) return;
+  event.preventDefault();
+  contents.addEventListener(
+    "uniform:sheet-close",
+    () =>
+      setTimeout(() => {
+        document.documentElement.classList.remove("s-smooth");
+        target.scrollIntoView({ block: "start" });
+        history.replaceState(null, "", "#" + target.id);
+      }, 150),
+    { once: true },
+  );
+  closeContents();
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) return;
+  const input = filters.map(mounted).find((i) => i.offsetParent);
+  event.preventDefault();
+  if (input) return input.focus();
+  globalThis.UniformInteractions?.sheet(contents, true);
+  setTimeout(
+    () =>
+      filters
+        .map(mounted)
+        .find((i) => i.offsetParent)
+        ?.focus(),
+    80,
+  );
+});
 
 if (globalThis.UniformContextMenu) globalThis.UniformContextMenu.mount(document);
 document.addEventListener("uniform:context-action", (event) => {
