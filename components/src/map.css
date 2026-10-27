@@ -349,6 +349,11 @@ u-map-list {
   .u-map__selection:has(> .u-sheet__dialog) {
     display: contents;
   }
+  /* Without the sheet script there is no dialog to open: the details stay out of the map's row instead of
+     squeezing the map beside them. */
+  .u-map__selection:not(:has(> .u-sheet__dialog)) {
+    display: none;
+  }
   .u-map__selection .u-sheet__dialog > .u-map__sheet {
     display: flex;
     flex-direction: column;
@@ -364,6 +369,8 @@ u-map-list {
     flex-shrink: 0;
   }
   .u-map__sheet .u-gallery {
+    /* A fixed 100% width would only slide left under the negative margin; auto lets the photos reach the edges. */
+    inline-size: auto;
     margin-inline: calc(var(--u-space-5) * -1);
   }
 

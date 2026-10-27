@@ -158,7 +158,7 @@ test("the initial lab is visible and keeps its geometry while JavaScript initial
   await page.goto(PLAYGROUND);
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(
-    page.frameLocator("#live-preview").getByRole("heading", { name: "Map and list", exact: true }),
+    page.frameLocator("#live-preview").getByRole("heading", { name: "Homes for sale", exact: true }),
   ).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   const geometry = () =>
@@ -211,16 +211,17 @@ test("complete workflows are editable starters with working isolated previews", 
 test("live and markup use matching page, control and map geometry", async ({ page }) => {
   await page.goto(PLAYGROUND + "#map-list");
   const live = page.frameLocator("#live-preview");
-  await expect(live.getByRole("heading", { name: "Map and list", exact: true })).toBeVisible();
+  await expect(live.getByRole("heading", { name: "Homes for sale", exact: true })).toBeVisible();
   const boxes = (frame) =>
     frame.locator("body").evaluate(async (body) => {
       // Measure a finished frame: loaded stylesheets and fonts.
       if (document.readyState !== "complete") await new Promise((done) => addEventListener("load", done));
       await document.fonts.ready;
       return [
-        ".u-page-header",
-        ".u-map__toolbar",
-        ".u-map__toolbar .u-segmented",
+        ".u-map__bar",
+        ".u-map__search",
+        ".u-map__chips",
+        ".u-map__tally",
         ".u-map__layout",
         ".u-map__results",
         ".u-map__surface",
@@ -274,7 +275,7 @@ for (const width of [320, 390, 430, 700]) {
     await page.goto(PLAYGROUND + "#map-list");
     const live = page.frameLocator("#live-preview");
     const frame = page.locator("#live-preview");
-    const photo = live.locator(".u-carousel").first();
+    const photo = live.locator(".u-card__media").first();
     await expect(photo).toBeVisible();
     await expect
       .poll(() =>
@@ -290,7 +291,7 @@ for (const width of [320, 390, 430, 700]) {
     expect(canvas.width).toBe(availableWidth);
     // The frame lays out after its resize; wait for it to settle as the frame-height check above does.
     await expect
-      .poll(async () => (await photo.boundingBox()).width)
+      .poll(async () => (await live.locator(".u-map__results").boundingBox()).width)
       .toBeGreaterThanOrEqual(availableWidth - 34);
     expect((await photo.boundingBox()).y).toBeLessThan(900);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -323,9 +324,11 @@ for (const width of [320, 390, 430, 700]) {
     await expect
       .poll(async () => {
         await expand();
-        return (await photos.boundingBox()).y;
+        // The photos follow the sheet's sticky header, which now sits under the 56px handle bar.
+        const header = await live.locator(".u-map__sheet > .u-overlay__header").boundingBox();
+        return (await photos.boundingBox()).y - (header.y + header.height);
       })
-      .toBeLessThan(96); // under the 56px handle bar and the overview padding
+      .toBeLessThan(40); // the old 96px bound less the 56px handle bar: the overview padding
     const snap = await photos.evaluate((el) => {
       const second = el.children[1];
       const target = second.getBoundingClientRect().left - el.getBoundingClientRect().left + el.scrollLeft;
@@ -383,11 +386,11 @@ for (const width of [320, 390, 430, 700]) {
       await page.keyboard.press("Escape");
       await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     }
-    const filter = live.getByLabel("Property type", { exact: true });
+    const filter = live.getByLabel("Home type", { exact: true });
     await filter.scrollIntoViewIfNeeded();
     const filterPosition = await page.evaluate(() => scrollY);
     await filter.selectOption("House");
-    await expect(live.locator("[data-u-map-count]")).toHaveText("2 properties · 2 on map");
+    await expect(live.locator("[data-u-map-count]")).toHaveText("2 homes");
     await page.evaluate(
       () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))),
     );
