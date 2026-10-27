@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { serveSiteMedia } from "./support/site-media.mjs";
 
 // The map page in Trusted Types report-only mode. Kit-authored code must report nothing; whatever the
 // vendored MapLibre runtime reports is third-party code and is listed here so the page owner knows which
@@ -64,6 +65,7 @@ test("map page renders under enforced Trusted Types with the documented default 
   await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
     route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) }),
   );
+  await serveSiteMedia(page);
   await page.route("**/workflows/map.html", async (route) => {
     const response = await route.fetch();
     await route.fulfill({
@@ -94,7 +96,7 @@ test("map page renders under enforced Trusted Types with the documented default 
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   await page.locator('[data-u-select="courtyard"]').first().click();
-  await expect(page.locator('[data-u-select="courtyard"]').first()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-u-select="courtyard"]').first()).toHaveAttribute("aria-current", "true");
   expect(await page.evaluate(() => window.__violations)).toEqual([]);
   expect(logged).toEqual([]);
 });

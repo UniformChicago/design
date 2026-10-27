@@ -104,37 +104,42 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
 ## Classes
 
-- `u-page-header`
-- `u-tag`
-- `u-page-title`
-- `u-dot`
-- `u-lede`
-- `u-toolbar`
-- `u-map__toolbar`
+- `u-sr`
+- `u-map__bar`
 - `u-field`
+- `u-map__search`
+- `u-map__chips`
+- `u-map__chip`
 - `u-select`
 - `u-button`
 - `u-button--quiet`
-- `u-segmented`
-- `u-segmented__track`
-- `u-segmented__option`
-- `u-segmented__input`
-- `u-segmented__label`
-- `u-hint`
-- `u-sr`
+- `u-map__tally`
+- `u-map__headline`
+- `u-map__shortlist`
 - `u-map__layout`
 - `u-map__results`
-- `u-map-card`
-- `u-carousel`
-- `u-eyebrow`
-- `u-card__title`
-- `u-map-card__select`
+- `u-card`
+- `u-card--horizontal`
+- `u-card__media`
+- `u-card__tools`
 - `u-icon-button`
 - `u-icon-button--overlay`
 - `u-context-trigger`
+- `u-card__body`
+- `u-card__head`
+- `u-card__price`
+- `u-tag`
+- `u-card__status`
 - `u-tag--warn`
+- `u-card__facts`
+- `u-card__title`
+- `u-card__link`
+- `u-card__meta`
+- `u-tag--info`
+- `u-tag--ok`
 - `u-empty`
 - `u-section-heading`
+- `u-map__stage`
 - `u-map__surface`
 - `u-map-state`
 - `u-map-state__art`
@@ -144,6 +149,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-map-state__card`
 - `u-map-state__icon`
 - `u-map-state__message`
+- `u-eyebrow`
 - `u-map-state__actions`
 - `u-map__arrow`
 - `u-map-state__track`
@@ -153,23 +159,24 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-sheet`
 - `u-sheet--inline`
 - `u-map__sheet`
-- `u-sheet__close`
-- `u-map__dismiss`
+- `u-overlay__header`
+- `u-overlay__title`
+- `u-hint`
+- `u-map__detail`
 - `u-gallery`
+- `u-map__photos`
 - `u-gallery__photos`
-- `u-gallery__open`
-- `u-property`
-- `u-property__price`
-- `u-property__facts`
-- `u-property__overview`
-- `u-callout`
-- `u-actions`
+- `u-map__summary`
+- `u-map__layout-line`
+- `u-overlay__footer`
+- `u-segmented`
+- `u-map__views`
+- `u-segmented__track`
+- `u-segmented__option`
+- `u-segmented__input`
+- `u-segmented__label`
 - `u-context-menu`
-- `u-panel`
-- `u-map__guide`
-- `u-columns`
-- `u-facts`
-- `u-map__review`
+- `u-map__note`
 - `u-viewer`
 - `u-viewer__content`
 - `u-viewer__close`
@@ -228,508 +235,696 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 ## Markup
 
 ```html
-<div class="u-page-header">
-  <div>
-    <span class="u-tag">Pattern · property explorer</span>
-    <h1 class="u-page-title">Map and list<span class="u-dot" aria-hidden="true"></span></h1>
-    <p class="u-lede">Explore properties with linked map, results and details.</p>
-  </div>
-</div>
-<section data-u-map-list aria-label="Sample property explorer">
-  <div class="u-toolbar u-map__toolbar">
-    <div class="u-field">
-      <label for="property-kind">Property type</label
-      ><span class="u-select"
-        ><select id="property-kind" data-u-map-filter>
-          <option value="all">All properties</option>
-          <option>House</option>
-          <option>Apartment</option>
-          <option>Land</option>
-        </select></span
-      >
+<section data-u-map-list aria-label="Homes for sale">
+  <h1 class="u-sr">Homes for sale</h1>
+  <div class="u-map__bar">
+    <div class="u-field u-map__search">
+      <label class="u-sr" for="map-search">Search by name or neighborhood</label>
+      <input
+        id="map-search"
+        type="search"
+        name="q"
+        placeholder="Neighborhood or name"
+        autocomplete="off"
+        enterkeyhint="search"
+        data-u-map-search
+      />
     </div>
-    <button type="button" class="u-button u-button--quiet" data-u-map-clear>Clear filter</button>
-    <fieldset class="u-segmented">
-      <legend>View</legend>
-      <div class="u-segmented__track">
-        <label class="u-segmented__option"
-          ><input
-            class="u-segmented__input"
-            type="radio"
-            name="map-view"
-            value="both"
-            data-u-map-view="both"
-            checked
-          /><span class="u-segmented__label">Map and list</span></label
-        >
-        <label class="u-segmented__option"
-          ><input
-            class="u-segmented__input"
-            type="radio"
-            name="map-view"
-            value="list"
-            data-u-map-view="list"
-          /><span class="u-segmented__label">List only</span></label
-        >
-        <label class="u-segmented__option"
-          ><input
-            class="u-segmented__input"
-            type="radio"
-            name="map-view"
-            value="map"
-            data-u-map-view="map"
-          /><span class="u-segmented__label">Map only</span></label
-        >
-        <label class="u-segmented__option"
-          ><input
-            class="u-segmented__input"
-            type="radio"
-            name="map-view"
-            value="gallery"
-            data-u-map-view="gallery"
-          /><span class="u-segmented__label">Gallery</span></label
+    <div class="u-map__chips" role="group" aria-label="Filters">
+      <div class="u-field u-map__chip">
+        <label class="u-sr" for="map-price">Price</label
+        ><span class="u-select"
+          ><select id="map-price" data-u-map-filter="price">
+            <option value="all">Any price</option>
+            <option value="0-600000">Under $600K</option>
+            <option value="600000-900000">$600K to $900K</option>
+            <option value="900000-">Over $900K</option>
+          </select></span
         >
       </div>
-    </fieldset>
-    <p class="u-hint" data-u-map-count role="status">5 properties · 4 on map</p>
+      <div class="u-field u-map__chip">
+        <label class="u-sr" for="map-beds">Bedrooms</label
+        ><span class="u-select"
+          ><select id="map-beds" data-u-map-filter="beds">
+            <option value="all">Any beds</option>
+            <option value="2">2+ beds</option>
+            <option value="3">3+ beds</option>
+            <option value="4">4+ beds</option>
+          </select></span
+        >
+      </div>
+      <div class="u-field u-map__chip">
+        <label class="u-sr" for="property-kind">Home type</label
+        ><span class="u-select"
+          ><select id="property-kind" data-u-map-filter>
+            <option value="all">Any type</option>
+            <option>House</option>
+            <option>Condo</option>
+            <option>Townhouse</option>
+            <option>Two-flat</option>
+          </select></span
+        >
+      </div>
+      <button type="button" class="u-button u-button--quiet" data-u-map-clear disabled>Clear</button>
+    </div>
+    <div class="u-map__tally">
+      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
+      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
+    </div>
   </div>
   <p class="u-sr" data-u-map-announcement role="status"></p>
-  <details data-u-map-gallery-controls hidden>
-    <summary>Gallery settings</summary>
-    <div class="u-toolbar">
-      <div class="u-field">
-        <label for="gallery-columns">Columns</label
-        ><span class="u-select"
-          ><select id="gallery-columns" data-u-map-columns>
-            <option value="auto">Automatic</option>
-            <option value="2">Two</option>
-            <option value="3">Three</option>
-          </select></span
-        >
-      </div>
-      <div class="u-field">
-        <label for="gallery-density">Card style</label
-        ><span class="u-select"
-          ><select id="gallery-density" data-u-map-card-size>
-            <option value="roomy">Photo cards</option>
-            <option value="compact">Compact cards</option>
-          </select></span
-        >
-      </div>
-    </div>
-  </details>
   <div class="u-map__layout" data-u-view="both">
-    <div class="u-map__results" aria-label="Property results" data-u-columns="auto" data-u-card-size="roomy">
+    <div class="u-map__results" aria-label="Homes" data-u-columns="auto" data-u-card-size="roomy">
       <article
-        class="u-map-card"
+        class="u-card u-card--horizontal"
+        data-u-record="bungalow"
+        data-kind="House"
+        data-price="645000"
+        data-beds="3"
+        data-area="1,400 sq ft"
+        data-description="Front facade blueprint with limestone trim, covered porch, and octagonal bay."
+        data-lat="41.972"
+        data-lng="-87.712"
+      >
+        <div class="u-card__media">
+          <img
+            src="/media/bungalow/exterior-front-960.jpg"
+            srcset="
+              /media/bungalow/exterior-front-480.webp 480w,
+              /media/bungalow/exterior-front-960.webp 960w
+            "
+            sizes="(min-width: 48em) 9rem, 40vw"
+            alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="u-card__tools">
+            <button
+              type="button"
+              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              data-u-context-menu="property-context"
+              data-u-context-open
+              aria-label="Actions for The Northfield Brick Bungalow"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="u-card__body">
+          <div class="u-card__head">
+            <p class="u-card__price">$645,000</p>
+            <span class="u-tag u-card__status u-tag--warn">Pending</span>
+          </div>
+          <ul class="u-card__facts">
+            <li>3 <abbr title="bedrooms">bd</abbr></li>
+            <li>2 <abbr title="bathrooms">ba</abbr></li>
+            <li>1,400 sq ft</li>
+          </ul>
+          <h2 class="u-card__title">
+            <a
+              class="u-card__link"
+              href="property-bungalow.html"
+              data-u-select="bungalow"
+              data-u-context-menu="property-context"
+              >The Northfield Brick Bungalow</a
+            >
+          </h2>
+          <p class="u-card__meta">Maple Grove Park</p>
+        </div>
+        <ul data-u-photos hidden>
+          <li>
+            <a href="/media/bungalow/exterior-front-1600.webp" data-u-room="Front exterior"
+              ><img
+                src="/media/bungalow/exterior-front-480.webp"
+                alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/bungalow/exterior-front-dusk-1600.webp" data-u-room="Front exterior at dusk"
+              ><img
+                src="/media/bungalow/exterior-front-dusk-480.webp"
+                alt="Dusk architectural blueprint of the brick bungalow showing illuminated window bays and front porch"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/bungalow/exterior-rear-yard-1600.webp" data-u-room="Rear yard"
+              ><img
+                src="/media/bungalow/exterior-rear-yard-480.webp"
+                alt="Rear yard architectural blueprint showing back steps, lawn, and detached brick garage"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/bungalow/garage-alley-1600.webp" data-u-room="Garage"
+              ><img
+                src="/media/bungalow/garage-alley-480.webp"
+                alt="Architectural blueprint detail of the detached two-car brick garage off the rear alley"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/bungalow/living-1-1600.webp" data-u-room="Living room"
+              ><img
+                src="/media/bungalow/living-1-480.webp"
+                alt="Architectural blueprint of the living room facing the street bay window with mid-century sofa and walnut table"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+        </ul>
+      </article>
+      <article
+        class="u-card u-card--horizontal"
         data-u-record="courtyard"
-        data-area="1,840 sq ft"
-        data-description="Private courtyard, a flexible main-floor workspace and a detached two-car garage."
-        data-review="Confirm roof age, garage condition and recent maintenance."
-        data-lat="41.94"
-        data-lng="-87.67"
         data-kind="House"
+        data-price="1180000"
+        data-beds="3"
+        data-area="2,350 sq ft"
+        data-description="Modern single-story courtyard house elevation."
+        data-lat="41.934"
+        data-lng="-87.645"
       >
-        <figure class="u-carousel">
-          <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
-        </figure>
-        <span class="u-eyebrow">House</span>
-        <h2 class="u-card__title">Courtyard house</h2>
-        <p>3 beds · 2 baths</p>
-        <strong>$425,000</strong>
-        <p class="u-hint">Sample location</p>
-        <button
-          type="button"
-          class="u-map-card__select"
-          data-u-select="courtyard"
-          data-u-context-menu="property-context"
-          aria-pressed="false"
-        >
-          <span class="u-sr">Select Courtyard house</span>
-        </button>
-        <button
-          type="button"
-          class="u-icon-button u-icon-button--overlay u-context-trigger"
-          data-u-context-menu="property-context"
-          data-u-context-open
-          aria-label="Actions for Courtyard house"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
+        <div class="u-card__media">
+          <img
+            src="/media/courtyard/exterior-960.jpg"
+            srcset="/media/courtyard/exterior-480.webp 480w, /media/courtyard/exterior-960.webp 960w"
+            sizes="(min-width: 48em) 9rem, 40vw"
+            alt="Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="u-card__tools">
+            <button
+              type="button"
+              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              data-u-context-menu="property-context"
+              data-u-context-open
+              aria-label="Actions for The Cedar &amp; Glass Courtyard Residence"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="u-card__body">
+          <div class="u-card__head">
+            <p class="u-card__price">$1,180,000</p>
+            <span class="u-tag u-card__status">Coming soon</span>
+          </div>
+          <ul class="u-card__facts">
+            <li>3 <abbr title="bedrooms">bd</abbr></li>
+            <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+            <li>2,350 sq ft</li>
+          </ul>
+          <h2 class="u-card__title">
+            <a
+              class="u-card__link"
+              href="property-courtyard.html"
+              data-u-select="courtyard"
+              data-u-context-menu="property-context"
+              >The Cedar &amp; Glass Courtyard Residence</a
+            >
+          </h2>
+          <p class="u-card__meta">Ravine Bluffs</p>
+        </div>
+        <ul data-u-photos hidden>
+          <li>
+            <a href="/media/courtyard/exterior-1600.webp" data-u-room="Exterior"
+              ><img
+                src="/media/courtyard/exterior-480.webp"
+                alt="Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/courtyard/living-1600.webp" data-u-room="Living room"
+              ><img
+                src="/media/courtyard/living-480.webp"
+                alt="Architectural blueprint of the courtyard house living room with floor-to-ceiling glass walls"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/courtyard/kitchen-1600.webp" data-u-room="Kitchen"
+              ><img
+                src="/media/courtyard/kitchen-480.webp"
+                alt="Architectural blueprint of the minimalist courtyard kitchen with waterfall island"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+        </ul>
       </article>
       <article
-        class="u-map-card"
-        data-u-record="terrace"
-        data-area="1,260 sq ft"
-        data-description="A corner apartment with an open living area, a covered terrace and dedicated parking."
-        data-review="Review association documents, monthly dues and rental restrictions."
-        data-lat="41.9"
-        data-lng="-87.64"
-        data-kind="Apartment"
+        class="u-card u-card--horizontal"
+        data-u-record="condo"
+        data-kind="Condo"
+        data-price="515000"
+        data-beds="2"
+        data-area="1,280 sq ft"
+        data-description="1990s mid-rise residential tower facade."
+        data-lat="41.8895"
+        data-lng="-87.6365"
       >
-        <figure class="u-carousel">
-          <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
-        </figure>
-        <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-card__title">Terrace apartment</h2>
-        <p>2 beds · 2 baths</p>
-        <strong>$310,000</strong>
-        <p class="u-hint">Sample location</p>
-        <button
-          type="button"
-          class="u-map-card__select"
-          data-u-select="terrace"
-          data-u-context-menu="property-context"
-          aria-pressed="false"
-        >
-          <span class="u-sr">Select Terrace apartment</span>
-        </button>
-        <button
-          type="button"
-          class="u-icon-button u-icon-button--overlay u-context-trigger"
-          data-u-context-menu="property-context"
-          data-u-context-open
-          aria-label="Actions for Terrace apartment"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
+        <div class="u-card__media">
+          <img
+            src="/media/condo/exterior-960.jpg"
+            srcset="/media/condo/exterior-480.webp 480w, /media/condo/exterior-960.webp 960w"
+            sizes="(min-width: 48em) 9rem, 40vw"
+            alt="Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="u-card__tools">
+            <button
+              type="button"
+              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              data-u-context-menu="property-context"
+              data-u-context-open
+              aria-label="Actions for The Lakeshore Mid-Rise Residence"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="u-card__body">
+          <div class="u-card__head">
+            <p class="u-card__price">$515,000</p>
+            <span class="u-tag u-card__status u-tag--info">Under contract</span>
+          </div>
+          <ul class="u-card__facts">
+            <li>2 <abbr title="bedrooms">bd</abbr></li>
+            <li>2 <abbr title="bathrooms">ba</abbr></li>
+            <li>1,280 sq ft</li>
+          </ul>
+          <h2 class="u-card__title">
+            <a
+              class="u-card__link"
+              href="property-condo.html"
+              data-u-select="condo"
+              data-u-context-menu="property-context"
+              >The Lakeshore Mid-Rise Residence</a
+            >
+          </h2>
+          <p class="u-card__meta">Harbor Commons</p>
+        </div>
+        <ul data-u-photos hidden>
+          <li>
+            <a href="/media/condo/exterior-1600.webp" data-u-room="Exterior"
+              ><img
+                src="/media/condo/exterior-480.webp"
+                alt="Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/condo/living-1600.webp" data-u-room="Living room"
+              ><img
+                src="/media/condo/living-480.webp"
+                alt="Architectural blueprint of the corner condo living space with full-height window mullions and light floors"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/condo/view-1600.webp" data-u-room="View"
+              ><img
+                src="/media/condo/view-480.webp"
+                alt="Architectural blueprint view through floor-to-ceiling windows toward an unbranded urban skyline"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+        </ul>
       </article>
       <article
-        class="u-map-card"
-        data-u-record="garden"
-        data-area="2,420 sq ft"
-        data-description="Four bedrooms, a generous backyard and a separate lower-level living area."
-        data-review="Confirm lower-level permits, drainage and mechanical service history."
-        data-lat="41.86"
-        data-lng="-87.68"
-        data-kind="House"
+        class="u-card u-card--horizontal"
+        data-u-record="greystone"
+        data-kind="Two-flat"
+        data-price="890000"
+        data-beds="4"
+        data-area="2,900 sq ft"
+        data-description="1890s rusticated limestone greystone facade with projecting bay."
+        data-lat="41.889"
+        data-lng="-87.668"
       >
-        <figure class="u-carousel">
-          <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
-        </figure>
-        <span class="u-eyebrow">House</span>
-        <h2 class="u-card__title">Garden house</h2>
-        <p>4 beds · 3 baths</p>
-        <strong>$560,000</strong>
-        <p class="u-hint">Sample location</p>
-        <button
-          type="button"
-          class="u-map-card__select"
-          data-u-select="garden"
-          data-u-context-menu="property-context"
-          aria-pressed="false"
-        >
-          <span class="u-sr">Select Garden house</span>
-        </button>
-        <button
-          type="button"
-          class="u-icon-button u-icon-button--overlay u-context-trigger"
-          data-u-context-menu="property-context"
-          data-u-context-open
-          aria-label="Actions for Garden house"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
+        <div class="u-card__media">
+          <img
+            src="/media/greystone/exterior-960.jpg"
+            srcset="/media/greystone/exterior-480.webp 480w, /media/greystone/exterior-960.webp 960w"
+            sizes="(min-width: 48em) 9rem, 40vw"
+            alt="Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="u-card__tools">
+            <button
+              type="button"
+              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              data-u-context-menu="property-context"
+              data-u-context-open
+              aria-label="Actions for The Limestone Two-Flat Greystone"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="u-card__body">
+          <div class="u-card__head">
+            <p class="u-card__price">$890,000</p>
+            <span class="u-tag u-card__status">Sold</span>
+          </div>
+          <ul class="u-card__facts">
+            <li>4 <abbr title="bedrooms">bd</abbr></li>
+            <li>3 <abbr title="bathrooms">ba</abbr></li>
+            <li>2,900 sq ft</li>
+          </ul>
+          <h2 class="u-card__title">
+            <a
+              class="u-card__link"
+              href="property-greystone.html"
+              data-u-select="greystone"
+              data-u-context-menu="property-context"
+              >The Limestone Two-Flat Greystone</a
+            >
+          </h2>
+          <p class="u-card__meta">Founders Square</p>
+        </div>
+        <ul data-u-photos hidden>
+          <li>
+            <a href="/media/greystone/exterior-1600.webp" data-u-room="Exterior"
+              ><img
+                src="/media/greystone/exterior-480.webp"
+                alt="Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/greystone/living-1600.webp" data-u-room="Living room"
+              ><img
+                src="/media/greystone/living-480.webp"
+                alt="Architectural blueprint of the greystone parlor with tall ceilings, front bay windows, and millwork trim"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/greystone/kitchen-1600.webp" data-u-room="Kitchen"
+              ><img
+                src="/media/greystone/kitchen-480.webp"
+                alt="Architectural blueprint of the renovated greystone kitchen with tall cabinetry and center island"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+        </ul>
       </article>
       <article
-        class="u-map-card"
-        data-u-record="courtyard-flat"
-        data-area="980 sq ft"
-        data-description="A compact two-bedroom layout near the courtyard house, with shared outdoor space."
-        data-review="Review reserves, shared-space rules and recent building improvements."
-        data-lat="41.9412"
-        data-lng="-87.6685"
-        data-kind="Apartment"
+        class="u-card u-card--horizontal"
+        data-u-record="townhouse"
+        data-kind="Townhouse"
+        data-price="765000"
+        data-beds="3"
+        data-area="2,100 sq ft"
+        data-description="Three-story brick and fiber-cement townhouse with rooftop pergola."
+        data-lat="41.888"
+        data-lng="-87.6405"
       >
-        <figure class="u-carousel">
-          <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
-        </figure>
-        <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-card__title">Courtyard flat</h2>
-        <p>2 beds · 1 bath</p>
-        <strong>$285,000</strong>
-        <p class="u-hint">Nearby sample location · About 180 m from Courtyard house</p>
-        <button
-          type="button"
-          class="u-map-card__select"
-          data-u-select="courtyard-flat"
-          data-u-context-menu="property-context"
-          aria-pressed="false"
-        >
-          <span class="u-sr">Select Courtyard flat</span>
-        </button>
-        <button
-          type="button"
-          class="u-icon-button u-icon-button--overlay u-context-trigger"
-          data-u-context-menu="property-context"
-          data-u-context-open
-          aria-label="Actions for Courtyard flat"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
-      </article>
-      <article
-        class="u-map-card"
-        data-u-record="studio"
-        data-area="540 sq ft"
-        data-description="An efficient studio with an independent kitchen and built-in storage."
-        data-review="Request the location before planning a visit; review building documents."
-        data-kind="Apartment"
-      >
-        <figure class="u-carousel">
-          <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
-        </figure>
-        <span class="u-eyebrow">Apartment</span>
-        <h2 class="u-card__title">Corner studio</h2>
-        <p>Studio · 1 bath</p>
-        <strong>$195,000</strong>
-        <p class="u-hint" id="studio-location"><span class="u-tag u-tag--warn">Location unknown</span></p>
-        <button
-          type="button"
-          class="u-map-card__select"
-          data-u-select="studio"
-          aria-pressed="false"
-          aria-describedby="studio-location"
-        >
-          <span class="u-sr">Select Corner studio</span>
-        </button>
-        <button
-          type="button"
-          class="u-icon-button u-icon-button--overlay u-context-trigger"
-          data-u-context-menu="property-context"
-          data-u-context-open
-          aria-label="Actions for Corner studio"
-        >
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="1" />
-            <circle cx="19" cy="12" r="1" />
-            <circle cx="5" cy="12" r="1" />
-          </svg>
-        </button>
+        <div class="u-card__media">
+          <img
+            src="/media/townhouse/exterior-960.jpg"
+            srcset="/media/townhouse/exterior-480.webp 480w, /media/townhouse/exterior-960.webp 960w"
+            sizes="(min-width: 48em) 9rem, 40vw"
+            alt="Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
+            width="960"
+            height="640"
+            loading="lazy"
+            decoding="async"
+          />
+          <div class="u-card__tools">
+            <button
+              type="button"
+              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              data-u-context-menu="property-context"
+              data-u-context-open
+              aria-label="Actions for The Charcoal &amp; Brick Rowhouse"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="1" />
+                <circle cx="19" cy="12" r="1" />
+                <circle cx="5" cy="12" r="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="u-card__body">
+          <div class="u-card__head">
+            <p class="u-card__price">$765,000</p>
+            <span class="u-tag u-card__status u-tag--ok">Active</span>
+          </div>
+          <ul class="u-card__facts">
+            <li>3 <abbr title="bedrooms">bd</abbr></li>
+            <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+            <li>2,100 sq ft</li>
+          </ul>
+          <h2 class="u-card__title">
+            <a
+              class="u-card__link"
+              href="property-townhouse.html"
+              data-u-select="townhouse"
+              data-u-context-menu="property-context"
+              >The Charcoal &amp; Brick Rowhouse</a
+            >
+          </h2>
+          <p class="u-card__meta">Canal District</p>
+        </div>
+        <ul data-u-photos hidden>
+          <li>
+            <a href="/media/townhouse/exterior-1600.webp" data-u-room="Exterior"
+              ><img
+                src="/media/townhouse/exterior-480.webp"
+                alt="Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/townhouse/living-1600.webp" data-u-room="Living room"
+              ><img
+                src="/media/townhouse/living-480.webp"
+                alt="Architectural blueprint of the open-concept second-floor townhouse living and dining level"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+          <li>
+            <a href="/media/townhouse/kitchen-1600.webp" data-u-room="Kitchen"
+              ><img
+                src="/media/townhouse/kitchen-480.webp"
+                alt="Architectural blueprint of the modern townhouse kitchen with quartz counters and brass fixtures"
+                width="480"
+                height="320"
+            /></a>
+          </li>
+        </ul>
       </article>
       <div class="u-empty" data-u-map-empty hidden>
-        <h2 class="u-section-heading">No matching properties</h2>
-        <p>Choose another property type or clear the filter.</p>
+        <h2 class="u-section-heading">No homes match</h2>
+        <p>Widen the price, bedrooms or type, or start over.</p>
+        <button type="button" class="u-button" data-u-map-clear>Clear filter</button>
       </div>
     </div>
-    <div class="u-map__surface" aria-busy="false">
-      <div class="u-map-state" data-u-map-notice hidden>
-        <div class="u-map-state__art" aria-hidden="true">
-          <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
-            <path
-              class="u-map-state__block"
-              d="M40 35h130v115H40zM200 35h150v115H200zM40 180h130v130H40zM200 180h150v130H200zM380 35h90v275h-90zM40 340h310v140H40z"
-            />
-            <path class="u-map-state__river" d="M570-20Q450 150 560 280T570 550" />
-            <g class="u-map-state__markers">
-              <rect x="120" y="120" width="90" height="34" rx="17" />
-              <rect x="320" y="220" width="90" height="34" rx="17" />
-              <rect x="200" y="360" width="90" height="34" rx="17" />
-            </g>
-          </svg>
-        </div>
-        <div class="u-map-state__card">
-          <span class="u-map-state__icon" aria-hidden="true"
-            ><svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
-              <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15" /></svg
-          ></span>
-          <div class="u-map-state__message">
-            <span class="u-eyebrow" data-u-map-notice-label>Map view</span>
-            <h3 class="u-section-heading" data-u-map-notice-title></h3>
-            <p data-u-map-notice-copy></p>
+    <div class="u-map__stage">
+      <div class="u-map__surface" aria-busy="false">
+        <div class="u-map-state" data-u-map-notice hidden>
+          <div class="u-map-state__art" aria-hidden="true">
+            <svg viewBox="0 0 640 520" preserveAspectRatio="xMidYMid slice">
+              <path
+                class="u-map-state__block"
+                d="M40 35h130v115H40zM200 35h150v115H200zM40 180h130v130H40zM200 180h150v130H200zM380 35h90v275h-90zM40 340h310v140H40z"
+              />
+              <path class="u-map-state__river" d="M570-20Q450 150 560 280T570 550" />
+              <g class="u-map-state__markers">
+                <rect x="120" y="120" width="90" height="34" rx="17" />
+                <rect x="320" y="220" width="90" height="34" rx="17" />
+                <rect x="200" y="360" width="90" height="34" rx="17" />
+              </g>
+            </svg>
           </div>
-          <div class="u-map-state__actions">
-            <button type="button" class="u-button" data-u-map-retry hidden>
-              <svg
-                aria-hidden="true"
-                width="16"
-                height="16"
+          <div class="u-map-state__card">
+            <span class="u-map-state__icon" aria-hidden="true"
+              ><svg
+                viewBox="0 0 24 24"
+                width="24"
+                height="24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+              >
+                <path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z M9 3v15 M15 6v15" /></svg
+            ></span>
+            <div class="u-map-state__message">
+              <span class="u-eyebrow" data-u-map-notice-label>Map view</span>
+              <h3 class="u-section-heading" data-u-map-notice-title></h3>
+              <p data-u-map-notice-copy></p>
+            </div>
+            <div class="u-map-state__actions">
+              <button type="button" class="u-button" data-u-map-retry hidden>
+                <svg
+                  aria-hidden="true"
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                >
+                  <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
+                >Retry map</button
+              ><button type="button" class="u-button u-button--quiet" data-u-map-show-list>
+                View results <span class="u-map__arrow" aria-hidden="true">→</span>
+              </button>
+            </div>
+            <span class="u-map-state__track" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div
+          class="u-map-state"
+          data-u-map-location-status
+          role="region"
+          aria-labelledby="unknown-location-title"
+          hidden
+        >
+          <div class="u-map-state__card">
+            <span class="u-map-state__icon" aria-hidden="true"
+              ><svg
+                width="24"
+                height="24"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.75"
+                stroke-width="1.5"
               >
-                <path d="M20 7v5h-5M20 12a8 8 0 1 0-2 5" /></svg
-              >Retry map</button
-            ><button type="button" class="u-button u-button--quiet" data-u-map-show-list>
-              View results <span class="u-map__arrow" aria-hidden="true">→</span>
+                <path d="M9 3a7 7 0 0 1 10 6c0 5-7 12-7 12l-4-5M5 6a7 7 0 0 0 0 7 M3 3l18 18" /></svg
+            ></span>
+            <div class="u-map-state__message">
+              <span class="u-eyebrow" data-u-map-location-name></span>
+              <h3 class="u-section-heading" id="unknown-location-title">Location unknown</h3>
+              <p>This property has no address or coordinates yet. There is no map pin to show.</p>
+            </div>
+            <div class="u-map-state__actions">
+              <a class="u-button" href="#map-selection">View property details</a>
+            </div>
+          </div>
+        </div>
+        <div
+          class="u-map__canvas u-geo-map"
+          tabindex="0"
+          role="region"
+          aria-label="Property map. Use arrow keys to pan, plus and minus to zoom."
+        ></div>
+      </div>
+      <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected home">
+        <div
+          class="u-sheet u-sheet--inline u-map__sheet"
+          id="map-sheet"
+          aria-labelledby="map-sheet-title"
+          data-u-scroll-lock
+        >
+          <header class="u-overlay__header">
+            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+          </header>
+          <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
+          <p class="u-hint" data-u-selection-empty>Select a home to explore its photos and facts.</p>
+          <div class="u-map__detail" data-u-selection-facts hidden>
+            <div class="u-gallery u-map__photos" data-u-viewer="gallery-modal">
+              <div
+                class="u-gallery__photos"
+                tabindex="0"
+                role="group"
+                aria-label="Photos. Swipe or use arrow keys to browse."
+                data-u-selection-photos
+              ></div>
+            </div>
+            <div class="u-map__summary">
+              <span class="u-eyebrow" data-u-selection-kind></span>
+              <div class="u-card__head">
+                <p class="u-card__price" data-u-selection-price></p>
+                <span class="u-tag u-card__status" data-u-selection-status></span>
+              </div>
+              <p class="u-map__layout-line" data-u-selection-layout></p>
+              <p class="u-card__meta" data-u-selection-location></p>
+              <p data-u-selection-description></p>
+              <p class="u-hint" data-u-selection-area></p>
+            </div>
+          </div>
+          <footer class="u-overlay__footer" data-u-selection-actions hidden>
+            <button type="button" class="u-button u-button--quiet" data-u-selection-save aria-pressed="false">
+              Save property
             </button>
-          </div>
-          <span class="u-map-state__track" aria-hidden="true"></span>
+            <a class="u-button" href="#" data-u-selection-open>View full details</a>
+          </footer>
         </div>
-      </div>
-      <div
-        class="u-map-state"
-        data-u-map-location-status
-        role="region"
-        aria-labelledby="unknown-location-title"
-        hidden
-      >
-        <div class="u-map-state__card">
-          <span class="u-map-state__icon" aria-hidden="true"
-            ><svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-            >
-              <path d="M9 3a7 7 0 0 1 10 6c0 5-7 12-7 12l-4-5M5 6a7 7 0 0 0 0 7 M3 3l18 18" /></svg
-          ></span>
-          <div class="u-map-state__message">
-            <span class="u-eyebrow" data-u-map-location-name></span>
-            <h3 class="u-section-heading" id="unknown-location-title">Location unknown</h3>
-            <p>This property has no address or coordinates yet. There is no map pin to show.</p>
-          </div>
-          <div class="u-map-state__actions">
-            <a class="u-button" href="#map-selection">View property details</a>
-          </div>
-        </div>
-      </div>
-      <div
-        class="u-map__canvas u-geo-map"
-        tabindex="0"
-        role="region"
-        aria-label="Property map. Use arrow keys to pan, plus and minus to zoom."
-      ></div>
+      </section>
     </div>
   </div>
-  <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected property details">
-    <div
-      class="u-sheet u-sheet--inline u-map__sheet"
-      id="map-sheet"
-      aria-labelledby="map-sheet-title"
-      data-u-scroll-lock
-    >
-      <button
-        type="button"
-        class="u-icon-button u-icon-button--overlay u-sheet__close u-map__dismiss"
-        data-u-sheet-close
-        data-u-map-dismiss
-        aria-label="Clear selection"
-        title="Clear selection"
-        hidden
+  <fieldset class="u-segmented u-map__views">
+    <legend>View</legend>
+    <div class="u-segmented__track">
+      <label class="u-segmented__option"
+        ><input
+          class="u-segmented__input"
+          type="radio"
+          name="map-view"
+          value="both"
+          data-u-map-view="both"
+          checked
+        /><span class="u-segmented__label">Map</span></label
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.75"
-          aria-hidden="true"
-        >
-          <path d="M6 6L18 18M18 6L6 18" />
-        </svg>
-      </button>
-      <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
-      <p class="u-hint" data-u-selection-empty>
-        Select a property to explore its photos, features and review notes.
-      </p>
-      <div data-u-selection-facts hidden>
-        <div class="u-gallery" data-u-viewer="gallery-modal" aria-label="Sample property photo placeholders">
-          <div
-            class="u-gallery__photos"
-            tabindex="0"
-            role="group"
-            aria-label="Property photos. Swipe or use arrow keys to browse three images."
-          >
-            <figure>
-              <a class="u-gallery__open" href="/design/gallery/img/house_exterior.jpg"
-                ><img
-                  data-u-selection-photo
-                  src="/design/gallery/img/house_exterior.jpg"
-                  alt="Exterior"
-                  loading="lazy"
-              /></a>
-              <figcaption>Exterior · AI-generated sample</figcaption>
-            </figure>
-            <figure>
-              <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
-                ><img src="/design/gallery/img/modern_interior.jpg" alt="Living space" loading="lazy"
-              /></a>
-              <figcaption>Living space · AI-generated sample</figcaption>
-            </figure>
-            <figure>
-              <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
-                ><img src="/design/gallery/img/outdoor_space.jpg" alt="Outdoor space" loading="lazy"
-              /></a>
-              <figcaption>Outdoor space · AI-generated sample</figcaption>
-            </figure>
-          </div>
-        </div>
-        <div class="u-property">
-          <div>
-            <h2 class="u-section-heading" id="map-sheet-title" data-u-selection-title>Property details</h2>
-            <span class="u-tag" data-u-selection-kind></span>
-            <p class="u-property__price" data-u-selection-price></p>
-            <dl class="u-property__facts">
-              <div>
-                <dt>Layout</dt>
-                <dd data-u-selection-layout></dd>
-              </div>
-              <div>
-                <dt>Interior</dt>
-                <dd data-u-selection-area></dd>
-              </div>
-              <div>
-                <dt>Location</dt>
-                <dd data-u-selection-location></dd>
-              </div>
-            </dl>
-          </div>
-          <div class="u-property__overview">
-            <h3 class="u-section-heading">Property snapshot</h3>
-            <p data-u-selection-description></p>
-            <div class="u-callout" data-u-selection-location-notice hidden>
-              <strong>Address not provided</strong>
-              <p class="u-hint">
-                Request a confirmed location before planning a visit. Photos and property details are still
-                available.
-              </p>
-            </div>
-            <h3 class="u-section-heading">Before a tour</h3>
-            <p class="u-hint" data-u-selection-review></p>
-            <div class="u-actions">
-              <button type="button" class="u-button" data-u-selection-save aria-pressed="false">
-                Save property
-              </button>
-              <span class="u-hint">Sample shortlist · this page only.</span>
-            </div>
-          </div>
-        </div>
-      </div>
+      <label class="u-segmented__option"
+        ><input
+          class="u-segmented__input"
+          type="radio"
+          name="map-view"
+          value="list"
+          data-u-map-view="list"
+        /><span class="u-segmented__label">List</span></label
+      >
     </div>
-  </section>
+  </fieldset>
   <div
     id="property-context"
     class="u-context-menu"
@@ -741,52 +936,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="save">Save property</button>
     <button type="button" role="menuitem" tabindex="-1" data-u-context-action="share">Share property</button>
   </div>
-  <p class="u-hint">Fictional listings with illustrative state-of-the-art AI-generated placeholder images.</p>
-  <details class="u-panel u-map__guide">
-    <summary id="map-contract-title">Pattern reference</summary>
-    <div class="u-columns">
-      <section aria-labelledby="map-behavior-title">
-        <h2 class="u-section-heading" id="map-behavior-title">Interaction behavior</h2>
-        <dl class="u-facts">
-          <dt>Preview</dt>
-          <dd>Hover or focus to highlight the matching card or marker.</dd>
-          <dt>Select</dt>
-          <dd>Activate a card or marker to open its details. Selection carries between views.</dd>
-          <dt>Dismiss</dt>
-          <dd>Clear selection or press Escape to return focus to the initiating control.</dd>
-          <dt>Filter</dt>
-          <dd>Update the list and map together. Clear selection only if its result is excluded.</dd>
-          <dt>Unknown location</dt>
-          <dd>
-            Keep the listing and its details available. Show an explicit location state instead of a map pin.
-          </dd>
-        </dl>
-      </section>
-      <section class="u-map__review" aria-labelledby="map-review-title">
-        <h2 class="u-section-heading" id="map-review-title">State previews</h2>
-        <div class="u-field">
-          <label for="map-state">Simulated renderer state</label>
-          <span class="u-select"
-            ><select id="map-state" data-u-map-state>
-              <option value="ready">Ready</option>
-              <option value="loading">Loading</option>
-              <option value="error">Unavailable</option>
-            </select></span
-          >
-        </div>
-        <p class="u-hint">Inspect loading and failure states while keeping filters and selection.</p>
-        <h3 class="u-section-heading">Integration notes</h3>
-        <p class="u-hint">
-          OpenFreeMap is the default provider. Keep its attribution visible when using a live map.
-        </p>
-        <ul class="u-hint">
-          <li>Retry reconnects to the configured provider.</li>
-          <li>Viewport searches require an explicit action.</li>
-          <li>Clusters expose counts and keyboard access.</li>
-        </ul>
-      </section>
-    </div>
-  </details>
+  <p class="u-hint u-map__note">Example data · AI-generated photos</p>
 </section>
 
 <dialog id="gallery-modal" class="u-viewer" aria-label="Property photo gallery">

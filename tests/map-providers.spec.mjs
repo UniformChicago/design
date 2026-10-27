@@ -42,7 +42,7 @@ test("a failed provider hands over to the next, keeping the selection", async ({
   const { requested } = await stubs(page);
   await open(page, { options: { providers: chain }, source: false });
   await states(page);
-  await page.locator('[data-u-select="terrace"]').click();
+  await page.locator('[data-u-select="condo"]').click();
   await page.evaluate(() => document.querySelector("u-map-list").load());
   await ready(page);
   expect(requested).toContain("style");
@@ -54,7 +54,7 @@ test("a failed provider hands over to the next, keeping the selection", async ({
   expect(await page.evaluate(() => window.seen)).not.toContain("list-only");
   // What the person had chosen carries over to the renderer that took over.
   await expect(page.locator('.u-map-marker[aria-pressed="true"]')).toHaveCount(1);
-  await expect(page.locator("[data-u-selection-title]")).toHaveText("Terrace apartment");
+  await expect(page.locator("[data-u-selection-title]")).toHaveText("The Lakeshore Mid-Rise Residence");
 });
 
 test("when every provider fails the page shows the list only, with a message and a retry", async ({
@@ -73,11 +73,11 @@ test("when every provider fails the page shows the list only, with a message and
     "Map unavailable. Showing the list only.",
   );
   await expect(page.locator(".u-map__layout")).toHaveAttribute("data-u-view", "list");
-  await expect(page.locator('[data-u-map-view="map"]')).toBeDisabled();
+  await expect(page.locator('[data-u-map-view="both"]')).toBeDisabled();
   await expect(page.locator(".u-map__surface")).toBeHidden();
   // The results still work.
-  await page.locator('[data-u-select="terrace"]').click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText("Terrace apartment");
+  await page.locator('[data-u-select="condo"]').click();
+  await expect(page.locator("[data-u-selection-title]")).toHaveText("The Lakeshore Mid-Rise Residence");
   // The warning callout carries the shared warning marker.
   const glyph = await message.evaluate((node) => getComputedStyle(node, "::before").clipPath);
   expect(glyph).toMatch(/^polygon\(/);
@@ -87,7 +87,7 @@ test("when every provider fails the page shows the list only, with a message and
   await ready(page);
   await expect(page.locator(".u-map__list-only")).toBeHidden();
   await expect(page.locator(".u-map__layout")).toHaveAttribute("data-u-view", "both");
-  await expect(page.locator('[data-u-map-view="map"]')).toBeEnabled();
+  await expect(page.locator('[data-u-map-view="both"]')).toBeEnabled();
   expect(await page.evaluate(() => window.seen)).toContain("list-only");
 });
 
@@ -99,8 +99,8 @@ test("a placeholder holds the map's place before the renderer loads, with no lay
   const canvas = page.locator(".u-map__canvas");
   const before = await canvas.boundingBox();
   const placeholder = page.locator(".u-map-placeholder");
-  // Four of the five sample results have coordinates.
-  await expect(placeholder.locator("circle")).toHaveCount(4);
+  // Every sample result has coordinates.
+  await expect(placeholder.locator("circle")).toHaveCount(5);
   expect(await placeholder.getAttribute("aria-hidden")).toBe("true");
   await expect(placeholder).toHaveCSS("position", "absolute");
   const height = await page.evaluate(() => document.documentElement.scrollHeight);

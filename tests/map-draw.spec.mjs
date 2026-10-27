@@ -59,7 +59,7 @@ test("without the attribute there is no area toggle", async ({ page }) => {
 
 test("Search this area filters to the view from the keyboard, and Clear area undoes it", async ({ page }) => {
   await opened(page);
-  await expect(count(page)).toHaveText("5 properties · 4 on map");
+  await expect(count(page)).toHaveText("5 homes");
   // Zoom in on the middle of the results so the view holds only some of them.
   for (let n = 0; n < 4; n++) await page.getByRole("button", { name: "Zoom in" }).click();
   await toggle(page).focus();
@@ -68,9 +68,9 @@ test("Search this area filters to the view from the keyboard, and Clear area und
   await search.focus();
   await page.keyboard.press("Enter");
   const shown = await page.locator("[data-u-record]:not([hidden])").count();
-  expect(shown).toBeLessThan(4);
+  expect(shown).toBeLessThan(5);
   await expect(count(page)).toHaveText(
-    shown === 1 ? "1 property in this area" : `${shown} properties in this area`,
+    shown === 1 ? "1 home in this area" : `${shown} homes in this area`,
   );
   // The count is a polite status, so the change is announced.
   expect(await count(page).getAttribute("role")).toBe("status");
@@ -82,7 +82,7 @@ test("Search this area filters to the view from the keyboard, and Clear area und
   const clear = page.getByRole("button", { name: "Clear area" });
   await clear.focus();
   await page.keyboard.press("Enter");
-  await expect(count(page)).toHaveText("5 properties · 4 on map");
+  await expect(count(page)).toHaveText("5 homes");
   const cleared = await page.evaluate(() => window.areas.at(-1));
   expect(cleared).toMatchObject({ cleared: true, shape: null, geometry: null, count: 5 });
   await expect(clear).toBeHidden();
@@ -142,7 +142,7 @@ test("a polygon dragged on the map filters the list and the event carries its ge
   expect([...detail.ids].sort()).toEqual(expected);
   expect(detail.count).toBeGreaterThan(0);
   await expect(count(page)).toHaveText(
-    detail.count === 1 ? "1 property in this area" : `${detail.count} properties in this area`,
+    detail.count === 1 ? "1 home in this area" : `${detail.count} homes in this area`,
   );
   await expect(page.locator("[data-u-map-empty]")).toBeHidden();
   await expect(page.locator(".u-map-draw__shape")).toHaveAttribute("d", /^M.*Z$/);
@@ -177,7 +177,7 @@ test("a radius dragged from a center filters by distance and reports it", async 
   expect(detail.center).toHaveLength(2);
   expect(detail.geometry.coordinates[0].length).toBeGreaterThan(32);
   await expect(count(page)).toHaveText(
-    detail.count === 1 ? "1 property in this area" : `${detail.count} properties in this area`,
+    detail.count === 1 ? "1 home in this area" : `${detail.count} homes in this area`,
   );
   // The shape stays on the map when the map moves (it is placed again, not left behind).
   const before = await page.locator(".u-map-draw__shape").getAttribute("d");
@@ -196,7 +196,7 @@ test("an area too small to be one is refused with a message", async ({ page }) =
   ]);
   await expect(page.locator(".u-map-draw__status")).toHaveText("That area was too small. Try again.");
   expect(await page.evaluate(() => window.areas.length)).toBe(0);
-  await expect(count(page)).toHaveText("5 properties · 4 on map");
+  await expect(count(page)).toHaveText("5 homes");
 });
 
 test("Escape cancels a tool, then closes the panel and returns focus to the toggle", async ({ page }) => {
@@ -218,14 +218,14 @@ test("the area composes with the kind filter", async ({ page }) => {
   await toggle(page).click();
   await page.getByRole("button", { name: "Search this area" }).click();
   const all = (await page.evaluate(() => window.areas.at(-1))).count;
-  expect(all).toBe(4);
-  const options = await page.locator("[data-u-map-filter] option").allTextContents();
-  await page.locator("[data-u-map-filter]").selectOption({ index: 1 });
+  expect(all).toBe(5);
+  const options = await page.locator("#property-kind option").allTextContents();
+  await page.locator("#property-kind").selectOption({ index: 1 });
   const narrowed = await page.locator("[data-u-record]:not([hidden])").count();
   expect(options.length).toBeGreaterThan(1);
   expect(narrowed).toBeLessThan(all);
   await expect(count(page)).toHaveText(
-    narrowed === 1 ? "1 property in this area" : `${narrowed} properties in this area`,
+    narrowed === 1 ? "1 home in this area" : `${narrowed} homes in this area`,
   );
 });
 

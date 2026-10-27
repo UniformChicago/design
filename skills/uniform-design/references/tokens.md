@@ -82,6 +82,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-line-height-none`, `--u-line-height-normal`, `--u-line-height-relaxed`, `--u-line-height-snug`, `--u-line-height-tight`
 
+## map
+
+`--u-map-height`, `--u-map-panel`
+
 ## motion
 
 `--u-motion-duration-base`, `--u-motion-duration-fast`, `--u-motion-duration-instant`, `--u-motion-duration-loop`, `--u-motion-duration-slow`, `--u-motion-easing-enter`, `--u-motion-easing-exit`, `--u-motion-easing-loop`, `--u-motion-easing-standard`

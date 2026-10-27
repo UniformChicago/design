@@ -4,7 +4,9 @@ import { pattern } from "./kit-page.mjs";
 // A page with <u-map-list> around the shipped map-list pattern, rendered by the Leaflet renderer, which needs
 // no WebGL and no network: its stub source answers locally. The page is a real document (custom elements are
 // not upgraded in one written with setContent), served by a route so scripts load from /dist as on a site.
-export const markup = pattern("map-list").replaceAll("../gallery/img/", "/dist/gallery/img/");
+export const markup = pattern("map-list")
+  .replaceAll("../gallery/img/", "/dist/gallery/img/")
+  .replaceAll("/media/", "/site/media/");
 const stylesheets = ["design.css", "widgets.css", "map.css", "vendor/leaflet.css"];
 const scripts = ["strings.js", "format.js", "map-list.js"];
 

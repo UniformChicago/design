@@ -11,6 +11,7 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { icon } from "../site/icons.js";
 import { routes } from "./patterns.mjs";
+import { propertyPages } from "./property-pages.mjs";
 import { presets } from "../gallery/presets.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -763,47 +764,38 @@ cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
 // scripts/render-share.mjs and need absolute URLs.
 const SITE_URL = "https://design.uniformrealestate.com";
 const metaDescription = (html) => html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1];
+// One detail page per record in the shared example dataset (build/property-pages.mjs fills the
+// property-detail pattern). They sit in the same chrome as the map page and share its URLs: workflows/property-<id>.html.
 const propertyShares = new Map();
 cpSync(join(SITE, "share"), join(OUT, "share"), { recursive: true });
 const mapFile = join(OUT, "workflows/map.html");
-let mapPage = readFileSync(mapFile, "utf8");
-for (const match of mapPage.matchAll(/<article\b[\s\S]*?<\/article>/g)) {
-  const card = match[0];
-  const id = card.match(/data-u-record="([^"]+)"/)?.[1];
-  if (!id) continue;
-  const title = card.match(/<h2[^>]*>([^<]+)<\/h2>/)[1];
-  const price = card.match(/<strong>([^<]+)<\/strong>/)[1];
-  const photo = card.match(/<img[^>]+src="[^"]*\/([^/]+)\.jpg"/)?.[1];
-  const image = photo && existsSync(join(SITE, "share", `${photo}.jpg`)) ? `share/${photo}.jpg` : "og.png";
-  propertyShares.set(`workflows/property-${id}.html`, {
-    image,
-    alt: `${title} · AI-generated sample photo`,
-    title,
-    price,
-    id,
+const mapPage = readFileSync(mapFile, "utf8");
+for (const page of propertyPages(ROOT, SITE_URL)) {
+  const path = `workflows/property-${page.id}.html`;
+  propertyShares.set(path, {
+    image: page.image,
+    alt: page.imageAlt,
+    title: page.title,
+    price: page.price,
+    id: page.id,
   });
-}
-for (const [path, property] of propertyShares) {
-  const link = `/${path}`;
-  for (const file of [mapFile, join(OUT, "workflows/previews/map.html")]) {
-    const source = readFileSync(file, "utf8").replace(
-      `data-u-record="${property.id}"`,
-      `data-u-record="${property.id}" data-u-share-url="${link}"`,
-    );
-    writeFileSync(file, source);
-  }
-}
-mapPage = readFileSync(mapFile, "utf8");
-for (const [path, property] of propertyShares) {
   writeFileSync(
     join(OUT, path),
     mapPage
-      .replace(/<title>[^<]*<\/title>/, `<title>${esc(property.title)} · Uniform Design</title>`)
+      .replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title)} · Uniform Design</title>`)
+      .replace("</head>", `<meta name="description" content="${esc(page.description)}"></head>`)
+      // The detail page draws no live map: no tile service, no map script, no map styles.
+      .replace('<link rel="stylesheet" href="../dist/maplibre-gl.css" />', "")
       .replace(
-        "</head>",
-        `<meta name="description" content="${esc(`${property.title} · ${property.price}. Fictional listing with an AI-generated sample photo.`)}"></head>`,
+        /<script src="\.\.\/dist\/map-list\.js"><\/script>|<script src="\.\.\/dist\/maplibre\.js"><\/script>|<script type="module" src="map-preview\.js"><\/script>/g,
+        "",
       )
-      .replace("data-u-map-list", `data-u-map-list data-u-initial-record="${property.id}"`),
+      .replace(/connect-src [^;]*;/, "connect-src 'none';")
+      .replace(/img-src [^;]*;/, "img-src 'self';")
+      .replace(
+        /(<main id="main" class="u-workspace">)[\s\S]*(<\/main>)/,
+        (_, open, close) => `${open}${page.body}${close}`,
+      ),
   );
 }
 for (const f of ["og.png", "apple-touch-icon.png"]) cpSync(join(SITE, f), join(OUT, f));

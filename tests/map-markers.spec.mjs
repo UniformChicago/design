@@ -90,7 +90,7 @@ test("a group zooms until its members separate; selection and preview mark a mar
   await markers.filter({ hasText: "$560K" }).click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Elm");
   await expect(markers.filter({ hasText: "$560K" })).toHaveAttribute("aria-pressed", "true");
-  await page.locator('[data-u-record="a"] .u-map-card__select').hover();
+  await page.locator('[data-u-record="a"] [data-u-select]').hover();
   await expect(markers.filter({ hasText: "$310K" })).toHaveAttribute("data-u-preview", "true");
 });
 

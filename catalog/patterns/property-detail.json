@@ -1,0 +1,43 @@
+{
+  "id": "property-detail",
+  "title": "Property detail",
+  "purpose": "One home on one page: photos, price and facts, the actions a buyer takes, and every section a decision needs, each reachable from an in-page navigation.",
+  "maturity": "preview",
+  "source": "patterns/property-detail.html",
+  "components": ["card", "gallery", "viewer", "facts", "table", "tour", "dialog", "field", "identity"],
+  "states": ["default", "saved", "request-confirmed", "no-floor-plan", "no-tour", "sold", "coming-soon"],
+  "requirements": [
+    "The h1 is the property's name. A link, Back to results, returns to the results with the filters the person had (the map page remembers them for the session).",
+    "Order: way back and name, the photo mosaic, the header strip (price at display size, a ledger status tag, \"3 bd · 2 ba · 1,400 sq ft\", the neighborhood), then the anchored sections. Price comes before facts in the DOM.",
+    "Every mosaic photo is a link to its full-size file inside a .u-gallery marked data-u-viewer=\"<dialog id>\", so the shared viewer opens on it and, without script, the link opens the file. One \"AI-generated sample\" tag is visible with the mosaic. With more photos than the mosaic shows, a closed details lists all of them by room (u-gallery--rooms).",
+    "Actions: Request a showing (primary, opens a dialog with the sample form), Contact agent, Save (aria-pressed) and Share (the system share sheet, else the link is copied). Below 80em they are a bar pinned to the bottom of the screen, above the safe area; from 80em a rail beside the page that stays in view. The sample form confirms in place, in words: nothing is sent.",
+    "The in-page navigation lists Photos, Facts, Floor plan and Tour (only when the home has them), Location, Costs, Listed by and Similar homes; the section being read is aria-current=\"location\".",
+    "The floor plan is the home's SVG drawn inline in the page's colors with one link per room that has photos (the same links are listed beneath it, which is the keyboard path). A room opens the shared viewer on that room's first photo, chosen by the photo's planRoom.",
+    "The tour is one u-tour per clip: nothing loads until it is started. Location is a drawing of the fictional neighborhood, labelled as not a map. Costs lists dues and taxes marked illustrative and a price-history table from the deal.",
+    "Listed by is the agent card from the dataset, labelled fictional; Similar homes are listing cards (u-card) for the other homes.",
+    "Structured data: one application/ld+json block, a schema.org RealEstateListing with an Offer and a Place, marked as fictional sample data and carrying no address.",
+    "build/property-pages.mjs fills this pattern once for each record of the shared example dataset; the pages are workflows/property-<id>.html."
+  ],
+  "customization": [
+    "Records (the shared example dataset)",
+    "u-plan: the floor-plan SVG and its room ids",
+    "Sections the record lacks are left out with their navigation entry"
+  ],
+  "dependencies": [
+    "design.css",
+    "map.css",
+    "interactions.js (listing, viewer, tour, dialog, toast and validation parts)"
+  ],
+  "limitations": [
+    "The forms send nothing: the page confirms locally and says so.",
+    "Costs and the price history are sample figures for the example dataset; a real listing supplies its own.",
+    "The location is a drawing, not a map: no address or coordinates are published."
+  ],
+  "verification": ["npx playwright test tests/property-detail.spec.mjs", "npm run test:contracts"],
+  "introduced": "1.0.0",
+  "module": "map",
+  "css": ["property-detail.css"],
+  "blocks": ["u-listing", "u-plan"],
+  "strings": ["listing.saved", "listing.unsaved", "listing.copied", "listing.shared", "listing.shareFailed"],
+  "behavior": ["interactions/parts/listing.js"]
+}

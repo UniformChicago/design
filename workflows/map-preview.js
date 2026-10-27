@@ -5,24 +5,8 @@ maplibre.setWorkerUrl(
 );
 (() => {
   const root = document.querySelector("[data-u-map-list]");
-  // The prices on the cards are text in the page locale. Read each as a number so the markers can show a
-  // compact price that never overstates, keeping the full value in the accessible label.
-  const locale = UniformFormat.locale(root);
-  const symbol = new Intl.NumberFormat(locale, { style: "currency", currency: "USD" })
-    .formatToParts(0)
-    .find((part) => part.type === "currency")?.value;
-  const priceOf = (text) => {
-    const parsed = UniformFormat.parseNumber(text, locale, "whole", symbol);
-    return parsed.ok ? parsed.value : undefined;
-  };
-  const records = [...root.querySelectorAll("[data-u-record]")].map((card) => ({
-    id: card.dataset.uRecord,
-    title: card.querySelector("h2").textContent,
-    label: card.querySelector("strong").textContent,
-    price: priceOf(card.querySelector("strong").textContent),
-    currency: "USD",
-    location: card.hasAttribute("data-lat") ? [Number(card.dataset.lat), Number(card.dataset.lng)] : null,
-  }));
+  // The records come from the cards: their title, price text, numeric price (data-price) and location.
+  const records = UniformMapList.readRecords(root).map((record) => ({ ...record, currency: "USD" }));
   const connection = UniformMapList.connect(root, {
     maplibre,
     records,
