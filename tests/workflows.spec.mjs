@@ -73,7 +73,7 @@ for (const path of ["", "dashboard.html", "workspace.html", "states.html", "map.
     await page.addInitScript(() => localStorage.setItem("u-docs-theme", "light"));
     await page.goto(base + path);
     for (const theme of ["light", "dark"]) {
-      if (theme === "dark") await page.getByRole("button", { name: "Switch to dark theme" }).click();
+      if (theme === "dark") await page.getByRole("button", { name: /^Theme: Light\. Switch to Dark\.$/ }).click();
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       expect(result.violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
@@ -154,7 +154,7 @@ test("theme follows system until explicitly selected and persists", async ({ pag
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto(base);
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "dark");
-  await page.getByRole("button", { name: "Switch to light theme" }).click();
+  await page.getByRole("button", { name: /^Theme: System\. Switch to Light\.$/ }).click();
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "light");
 });

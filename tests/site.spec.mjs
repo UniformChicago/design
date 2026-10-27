@@ -63,10 +63,10 @@ for (const path of [
 test("the light theme also has zero axe violations, and the choice survives a reload", async ({ page }) => {
   await page.goto(SITE + "/");
   const toggle = page.locator("#s-theme");
-  await expect(toggle).toHaveAccessibleName("Switch to light theme");
+  await expect(toggle).toHaveAccessibleName("Theme: System. Switch to Light.");
   await toggle.click();
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "light");
-  await expect(toggle).toHaveAccessibleName("Switch to dark theme");
+  await expect(toggle).toHaveAccessibleName("Theme: Light. Switch to Dark.");
   expect(await axe(page)).toEqual([]);
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "light");

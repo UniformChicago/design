@@ -2,8 +2,10 @@
 // Every user-visible string below is a catalog key with an English default, so the example works in any
 // language an adopter registers with UniformStrings.add(locale, { key: text }).
 const EN = {
-  "example.themeToLight": "Switch to light theme",
-  "example.themeToDark": "Switch to dark theme",
+  "example.themeLabel": "Theme: {current}. Switch to {next}.",
+  "example.themeSystem": "System",
+  "example.themeLight": "Light",
+  "example.themeDark": "Dark",
   "example.draftSaved": "Draft saved for this browser session.",
   "example.draftFailed": "Draft could not be saved. Keep this page open to continue.",
   "example.reviewStage": "Starting point",
@@ -33,37 +35,32 @@ try {
 } catch {
   draft = {};
 }
+// The three-state theme control (System, Light, Dark). The one theme script (theme.js) holds the state;
+// this only draws the button and names it from the string catalog.
 const theme = document.querySelector("[data-theme-toggle]");
-if (theme) {
-  const preference = matchMedia("(prefers-color-scheme: dark)");
-  let manualTheme = false;
-  try {
-    manualTheme = ["dark", "light"].includes(localStorage.getItem("u-docs-theme"));
-  } catch {}
+const themeApi = globalThis.UniformDocsTheme;
+if (theme && themeApi) {
+  const NEXT = { system: "light", light: "dark", dark: "system" };
+  const ICON = {
+    system: '<rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8M12 17v4" />',
+    light:
+      '<circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />',
+    dark: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />',
+  };
   const syncTheme = () => {
-    const label = t(
-      document.documentElement.dataset.uTheme === "dark" ? "example.themeToLight" : "example.themeToDark",
-    );
+    const choice = themeApi.choice();
+    const name = (c) => t("example.theme" + c[0].toUpperCase() + c.slice(1));
+    const label = t("example.themeLabel", { current: name(choice), next: name(NEXT[choice]) });
     theme.setAttribute("aria-label", label);
     theme.title = label;
+    theme.dataset.uState = choice;
+    const svg = theme.querySelector("svg");
+    if (svg) svg.innerHTML = ICON[choice];
   };
   syncTheme();
   theme.hidden = false;
-  theme.addEventListener("click", () => {
-    document.documentElement.dataset.uTheme =
-      document.documentElement.dataset.uTheme === "dark" ? "light" : "dark";
-    manualTheme = true;
-    try {
-      localStorage.setItem("u-docs-theme", document.documentElement.dataset.uTheme);
-    } catch {}
-    syncTheme();
-  });
-  preference.addEventListener("change", (event) => {
-    if (!manualTheme) {
-      document.documentElement.dataset.uTheme = event.matches ? "dark" : "light";
-      syncTheme();
-    }
-  });
+  theme.addEventListener("click", () => themeApi.next());
+  document.addEventListener("uniform:theme", syncTheme);
 }
 const form = document.querySelector("#onboarding");
 if (form) {
