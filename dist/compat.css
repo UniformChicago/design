@@ -1858,6 +1858,9 @@ a.u-shell-icon svg,
     .u-map-selection:has(> .u-sheet__dialog) {
     display: contents;
     }
+    .u-map-selection:not(:has(> .u-sheet__dialog)) {
+    display: none;
+    }
     .u-map-selection .u-sheet__dialog > .u-map__sheet {
     display: flex;
     flex-direction: column;
@@ -1870,6 +1873,8 @@ a.u-shell-icon svg,
     --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-left));
     }
     .u-map__sheet .u-property-gallery {
+
+    inline-size: auto;
     margin-inline: calc(var(--u-space-5) * -1);
     }
     [data-map-preview] {

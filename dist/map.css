@@ -1008,6 +1008,10 @@ u-map-list {
   .u-map__selection:has(> .u-sheet__dialog) {
     display: contents;
   }
+
+  .u-map__selection:not(:has(> .u-sheet__dialog)) {
+    display: none;
+  }
   .u-map__selection .u-sheet__dialog > .u-map__sheet {
     display: flex;
     flex-direction: column;
@@ -1023,6 +1027,8 @@ u-map-list {
     flex-shrink: 0;
   }
   .u-map__sheet .u-gallery {
+
+    inline-size: auto;
     margin-inline: calc(var(--u-space-5) * -1);
   }
 

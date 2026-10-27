@@ -174,7 +174,7 @@ function sizePreview(target) {
   const height = contentHeight(target);
   if (!height) return;
   const next = Math.max(FLOOR, height);
-  if (Math.abs(next - Number(target.height)) > 1) target.height = String(next);
+  if (next !== Number(target.height)) target.height = String(next);
   updateStage();
 }
 // The size label and the scroll cue follow the frame.
