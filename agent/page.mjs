@@ -2,6 +2,9 @@
 // Without script the commands stay readable and the panel stays hidden.
 import { createDesignApi } from "./api.mjs";
 
+// Module scripts run after the deferred behavior files, so the core is ready to mount the tabs.
+globalThis.UniformInteractions?.mount(document);
+
 for (const button of document.querySelectorAll("[data-a-copy]")) {
   button.hidden = false;
   button.addEventListener("click", async () => {
