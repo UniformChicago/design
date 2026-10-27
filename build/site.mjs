@@ -232,7 +232,13 @@ const SECTIONS = {
   usage: {
     group: "start",
     purpose: "Put the root class on the body and compose with native elements.",
-    useWhen: "you wire the first page or force a light or dark mode",
+    useWhen: "you wire your first page",
+    useInstead: "the Playground when you only want to try the kit",
+  },
+  "start-theme": {
+    group: "start",
+    purpose: "Give the page your brand, in light and dark.",
+    useWhen: "the default look is not your brand",
     useInstead: "your own variables only for values the kit has no token for",
   },
   color: {

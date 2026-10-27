@@ -29,7 +29,8 @@
         <p class="s-group"><a href="#install">Start</a></p>
         <ul class="u-nav">
           <li><a href="#install">Install</a></li>
-          <li><a href="#usage">Usage</a></li>
+          <li><a href="#usage">Your first component</a></li>
+          <li><a href="#start-theme">Theme it</a></li>
         </ul>
         <p class="s-group"><a href="#color">Foundations</a></p>
         <ul class="u-nav">
@@ -89,65 +90,128 @@
       </nav>
 
       <main id="main" class="s-main">
-        <header class="s-intro">
+        <header class="s-intro s-hero">
           <h1 class="u-page-title">Uniform Design<span class="u-dot" aria-hidden="true"></span></h1>
           <p class="u-lede">
             Brand tokens, plain CSS components and self-hosted fonts for websites, applications and documents.
           </p>
+          <div class="s-strip" role="group" aria-label="A listing card, live in this page's theme">
+            <article class="u-card u-card--horizontal">
+              <div class="u-card__media">
+                <img
+                  src="media/townhouse/exterior-960.jpg"
+                  alt="Blueprint elevation of a three-story brick and charcoal rowhouse"
+                  width="960"
+                  height="720"
+                />
+              </div>
+              <div class="u-card__body">
+                <div class="u-card__head">
+                  <p class="u-card__price">$765,000</p>
+                  <span class="u-tag u-card__status u-tag--ok">Active</span>
+                </div>
+                <ul class="u-card__facts">
+                  <li>3 <abbr title="bedrooms">bd</abbr></li>
+                  <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+                  <li>2,100 sq ft</li>
+                </ul>
+                <h2 class="u-card__title">The Charcoal &amp; Brick Rowhouse</h2>
+                <p class="u-card__meta">Canal District</p>
+                <dl class="u-facts s-strip__fact">
+                  <dt>Price per sq ft</dt>
+                  <dd>$364</dd>
+                </dl>
+                <a class="u-button" href="#install">Start with the kit</a>
+              </div>
+            </article>
+          </div>
+          <ul class="s-entries" aria-label="Where to start">
+            <li>
+              <article class="u-card s-entry">
+                <div class="u-card__body">
+                  <h2 class="u-card__title"><a class="u-card__link" href="#install">Install</a></h2>
+                  <p class="u-card__meta">Add a pinned release to your project.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="u-card s-entry">
+                <div class="u-card__body">
+                  <h2 class="u-card__title"><a class="u-card__link" href="#find">Find a component</a></h2>
+                  <p class="u-card__meta">Search by what you want to build.</p>
+                </div>
+              </article>
+            </li>
+            <li>
+              <article class="u-card s-entry">
+                <div class="u-card__body">
+                  <h2 class="u-card__title"><a class="u-card__link" href="theme/">Theme it</a></h2>
+                  <p class="u-card__meta">Make a brand of your own.</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+          <p class="u-hint s-example-note">
+            Example data: Draftline Realty is fictional and its photos are AI-generated.
+          </p>
         </header>
+
+        <div class="s-find" id="find" role="group" aria-labelledby="find-h">
+          <h2 class="u-section-heading" id="find-h">I want to&hellip;</h2>
+          <ul class="s-want">
+            <li><a href="#tags">Show a listing status</a></li>
+            <li><a href="#property">Show a listing with its photo and price</a></li>
+            <li><a href="#forms">Collect an offer or a contact request</a></li>
+            <li><a href="#search">Let people search an area</a></li>
+            <li><a href="#dialog">Ask for a decision before going on</a></li>
+            <li><a href="#toast">Confirm an action, with Undo</a></li>
+            <li><a href="#gallery">Show many photos of a listing</a></li>
+            <li><a href="#charts">Chart prices or activity</a></li>
+          </ul>
+        </div>
 
         <section id="install" aria-labelledby="install-h">
           <h2 id="install-h" class="s-h2">Install</h2>
-          <p>
-            Install a pinned release. <code class="u-code">dist/</code> is committed, so nothing builds on
-            install.
-          </p>
+          <p class="s-step">Step 1 of 3</p>
+          <p>Install from the Git tag below. The npm package isn't published yet.</p>
           <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
           <p>
-            The package name is <code class="u-code">@uniformchicago/design</code>. Publishing to npm is
-            decided in ADR 0006 and is not yet available; install from the Git tag, as above.
-          </p>
-          <p>
             Copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
-            directory, keeping its structure (CSS references fonts by relative path), and link the stylesheet:
+            directory as <code class="u-code">design/</code>. Not using npm? Download
+            <code class="u-code">dist/</code> from the same tag.
           </p>
-          <!--code:html
-<link rel="stylesheet" href="/design/design.css" />
--->
-          <p>
-            Not using npm? Download <code class="u-code">dist/</code> from a tag and check each file against
-            <code class="u-code">dist/manifest.json</code>.
-          </p>
+          <p class="s-next">Next: <a href="#usage">Your first component</a></p>
         </section>
 
         <section id="usage" aria-labelledby="usage-h">
-          <h2 id="usage-h" class="s-h2">Usage</h2>
-          <p>
-            Put <code class="u-code">u-root</code> on the body and compose with native elements. Pages follow
-            the device's light or dark setting; set <code class="u-code">data-u-theme="light"</code> or
-            <code class="u-code">"dark"</code> on any element to force a mode for it and everything inside.
-            Apps are dark-first: put <code class="u-code">data-u-theme="dark"</code> on the root.
-          </p>
+          <h2 id="usage-h" class="s-h2">Your first component</h2>
+          <p class="s-step">Step 2 of 3</p>
+          <p>Save this page next to the copied folder and open it.</p>
           <!--code:html
-<body class="u-root" data-u-theme="light">
+<!doctype html>
+<link rel="stylesheet" href="design/design.css" />
+<body class="u-root">
   <main class="u-panel">
     <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
-    <p class="u-lede">A clear place to begin.</p>
     <a class="u-button" href="/records">View records</a>
   </main>
 </body>
 -->
-          <p>For your own components, use the theme variables and the spacing and radius tokens:</p>
-          <!--code:css
-.record-card {
-  background: var(--u-color-surface-raised);
-  color: var(--u-color-on-surface);
-  padding: var(--u-space-5);
-  border-radius: var(--u-radius-lg);
-}
--->
+          <p class="s-next">Next: <a href="#start-theme">Theme it</a></p>
+        </section>
+
+        <section id="start-theme" aria-labelledby="start-theme-h">
+          <h2 id="start-theme-h" class="s-h2">Theme it</h2>
+          <p class="s-step">Step 3 of 3</p>
+          <p>
+            Pages follow the device's light or dark setting. Make a brand of your own in the
+            <a href="theme/">Theme builder</a>, then add its stylesheet after
+            <code class="u-code">design.css</code>.
+          </p>
+          <p><a class="u-button" href="theme/">Open the Theme builder</a></p>
+          <p class="s-next">Next: <a href="#find">Find a component</a></p>
         </section>
 
         <section id="color" aria-labelledby="color-h">

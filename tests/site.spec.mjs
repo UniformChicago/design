@@ -270,3 +270,27 @@ test("the docs pin the package version and make no accessibility conformance cla
   expect(text).toContain(`Uniform Design v${version}`);
   expect(text).not.toMatch(/WCAG[^\n]{0,40}(compliant|conform|certified|axe-tested)/i);
 });
+
+test("the first screen has a live listing strip, three entries and a numbered Start path", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  const strip = page.locator(".s-strip");
+  await expect(strip.locator(".u-card .u-card__price")).toHaveText("$765,000");
+  await expect(strip.locator(".u-tag")).toHaveText("Active");
+  await expect(strip.locator(".u-facts")).toContainText("$364");
+  await expect(strip.locator("a.u-button")).toBeVisible();
+  await expect(page.locator(".s-entries .u-card__link")).toHaveText([
+    "Install",
+    "Find a component",
+    "Theme it",
+  ]);
+  expect(await page.locator(".s-step").allTextContents()).toEqual([
+    "Step 1 of 3",
+    "Step 2 of 3",
+    "Step 3 of 3",
+  ]);
+  for (const id of ["install", "usage", "start-theme"])
+    await expect(page.locator(`#${id} .s-next`)).toContainText("Next:");
+  await expect(page.locator("#start-theme a[href='theme/']").first()).toBeVisible();
+});

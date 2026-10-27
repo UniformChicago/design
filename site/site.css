@@ -1212,3 +1212,72 @@ html {
   inline-size: 100%;
   box-sizing: border-box;
 }
+
+/* First screen: a live listing card, three entries, and the Start path */
+.s-main > .s-hero {
+  padding: var(--u-space-6) 0 0;
+}
+.s-strip {
+  margin-top: var(--u-space-5);
+  max-width: 44rem;
+}
+.s-strip__fact {
+  margin: var(--u-space-2) 0;
+}
+.s-strip .u-button {
+  align-self: flex-start;
+  margin-top: var(--u-space-2);
+}
+.s-entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--u-space-4);
+  margin: var(--u-space-5) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.s-main .s-entries {
+  max-width: 44rem;
+}
+.s-entry .u-card__title {
+  margin: 0 0 var(--u-space-1);
+}
+.s-example-note {
+  margin: var(--u-space-4) 0 0;
+}
+.s-find {
+  margin-top: var(--u-space-6);
+}
+.s-want {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: var(--u-space-2) var(--u-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.s-want a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--u-target-coarse);
+}
+.s-step {
+  margin: calc(-1 * var(--u-space-2)) 0 var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+}
+.s-next {
+  margin: var(--u-space-4) 0 0;
+  font-weight: 600;
+}
+.s-entries > li > .s-entry {
+  block-size: 100%;
+  box-sizing: border-box;
+}
+.s-strip .u-card__media {
+  align-self: stretch;
+}
+.s-strip .u-card__media > img {
+  block-size: 100%;
+}
