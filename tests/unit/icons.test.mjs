@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
-import { loadIcons, symbolId, statusGeometry, STROKE_PX, SIZES } from "../../build/icons.mjs";
+import { execFileSync } from "node:child_process";
+import { loadIcons, browserPage, symbolId, statusGeometry, STROKE_PX, SIZES } from "../../build/icons.mjs";
 import { verifyVendored } from "../../scripts/vendor-lucide.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
 import { budgets } from "../../scripts/budgets.mjs";
@@ -254,14 +255,41 @@ test("the docs site's inline icons are the vendored Lucide drawings", () => {
   }
 });
 
-test("the icon reference page lists every icon at 16, 20 and 24 from the sprite", () => {
+test("dist/icons.html is a small reference: every icon by name linking to its file, no script, a link to the browser", () => {
   const page = read("dist/icons.html");
   for (const icon of icons) {
     assert.ok(page.includes(`data-icon="${icon.name}"`), icon.name);
-    for (const size of SIZES)
-      assert.ok(page.includes(`#${symbolId(icon.name, icon.optical ? size : 24)}"`), `${icon.name} ${size}`);
+    assert.ok(page.includes(`href="icons/${icon.name}.svg"`), icon.name);
+    assert.ok(page.includes(`icons.svg#${symbolId(icon.name, 24)}"`), icon.name);
   }
   assert.doesNotMatch(page, /\sstyle=|<script|data:/);
+  assert.match(page, /href="https:\/\/design\.uniformrealestate\.com\/icons\/"/);
+  assert.ok(page.length < 60_000, "stays small");
+});
+
+test("the docs site's icon browser carries the symbol id for each size the detail panel shows", () => {
+  const page = browserPage(icons, { version: "0.0.0" }, { root: "../", head: "", header: "", footer: "" });
+  for (const icon of icons) {
+    assert.ok(page.includes(`data-icon="${icon.name}"`), icon.name);
+    for (const size of SIZES)
+      assert.ok(
+        page.includes(`data-s${size}="${symbolId(icon.name, icon.optical ? size : 24)}"`),
+        `${icon.name} ${size}`,
+      );
+  }
+  assert.doesNotMatch(page, /\sstyle=|<script/);
+});
+
+test("the published package carries no icon browser assets or docs chrome", () => {
+  const packed = JSON.parse(
+    execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, encoding: "utf8" }),
+  );
+  const files = packed[0].files.map((f) => f.path);
+  assert.ok(files.includes("dist/icons.html"));
+  assert.deepEqual(
+    files.filter((f) => /icons-page|icons-theme|(^|\/)shell\.(css|js)$/.test(f)),
+    [],
+  );
 });
 
 test("directional icons are flagged mirror in the manifest and mirrored by icon.css under :dir(rtl)", () => {
