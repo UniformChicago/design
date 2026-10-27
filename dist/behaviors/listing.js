@@ -96,6 +96,24 @@
           for (const link of links) link.removeAttribute("aria-current");
         });
       }
+      const hero = page.querySelector(".u-listing__mosaic img");
+      const moves = () => !root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (hero) {
+        const name = () => {
+          hero.style.viewTransitionName = "u-photo";
+        };
+        const clear = () => {
+          hero.style.viewTransitionName = "";
+        };
+        listen(root, "pageswap", (event) => {
+          if (event.viewTransition && moves()) name();
+        });
+        listen(root, "pagereveal", (event) => {
+          if (!event.viewTransition || !moves()) return;
+          name();
+          event.viewTransition.finished.then(clear, clear);
+        });
+      }
       page.dataset.uReady = "";
     });
   });

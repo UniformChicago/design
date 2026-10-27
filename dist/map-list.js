@@ -1349,6 +1349,93 @@
     let cardAbort;
     const cardListen = (target, name, handler) =>
       target?.addEventListener(name, guard("map-list", handler), { signal: cardAbort.signal });
+    // The selected photo travels: from the pin or the card the person used to the details' photo, from that photo
+    // to the viewer, and from a card to its page. View Transitions draw it where the browser has them and the
+    // person has not asked for less motion; elsewhere the change is instant. A name is on one element at a time
+    // and is always taken off again, so a failed transition leaves nothing behind.
+    const NAME = "u-photo";
+    const moves = () =>
+      typeof document.startViewTransition === "function" &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const unname = () =>
+      document.querySelectorAll("img, [data-u-pin], .u-map-marker").forEach((item) => {
+        if (item.style.viewTransitionName === NAME) item.style.viewTransitionName = "";
+      });
+    function travel(origin, update, target) {
+      const from = origin?.closest?.("[data-u-record]")?.querySelector(".u-card__media img") ?? origin;
+      if (!from || !moves()) return update();
+      try {
+        from.style.viewTransitionName = NAME;
+        const run = document.startViewTransition(() => {
+          unname();
+          update();
+          const to = target();
+          if (to?.getClientRects().length) to.style.viewTransitionName = NAME;
+        });
+        run.finished.then(unname, unname);
+      } catch {
+        unname();
+        update();
+      }
+    }
+    const detailPhoto = () => root.querySelector(".u-map__sheet .u-gallery__open img");
+    let opening = false;
+    // A details photo opens the viewer with the photo moving into it. The open waits until the old picture is
+    // captured, then runs as the same click the viewer part would have seen.
+    root.addEventListener(
+      "click",
+      guard("map-list", (event) => {
+        const link = event.target.closest?.(".u-map__sheet a.u-gallery__open");
+        if (!link || opening || event.defaultPrevented || event.button || !moves()) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const dialog = document.getElementById(link.closest("[data-u-viewer]")?.dataset.uViewer ?? "");
+        const image = link.querySelector("img");
+        if (!dialog || !image) return;
+        event.preventDefault();
+        event.stopPropagation();
+        opening = true;
+        const again = new MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          detail: event.detail,
+          view: globalThis,
+        });
+        travel(
+          image,
+          () => {
+            link.dispatchEvent(again);
+            opening = false;
+          },
+          () => dialog.querySelector(".u-viewer__content > img"),
+        );
+      }),
+      { capture: true, signal: abort.signal },
+    );
+    // Between pages: the card's photo is the page's first photo. Both pages name it for the browser.
+    const pageOf = (card) => {
+      const href = pickOf(card)?.href;
+      return href && !href.includes("#") ? new URL(href).pathname : "";
+    };
+    const cardAt = (url) => {
+      try {
+        const path = new URL(url).pathname;
+        return cards.find((card) => pageOf(card) === path);
+      } catch {
+        return undefined;
+      }
+    };
+    listen(globalThis, "pageswap", (event) => {
+      if (!event.viewTransition || !moves()) return;
+      const image = cardAt(event.activation?.entry?.url)?.querySelector(".u-card__media img");
+      if (image) image.style.viewTransitionName = NAME;
+    });
+    listen(globalThis, "pagereveal", (event) => {
+      if (!event.viewTransition || !moves()) return;
+      const image = cardAt(globalThis.navigation?.activation?.from?.url)?.querySelector(".u-card__media img");
+      if (!image) return;
+      image.style.viewTransitionName = NAME;
+      event.viewTransition.finished.then(unname, unname);
+    });
     function bindCards() {
       cardAbort?.abort();
       cardAbort = new AbortController();
@@ -1359,9 +1446,16 @@
           event.preventDefault();
           trigger = control;
           const id = control.dataset.uSelect || control.dataset.uPin;
-          select(id);
-          revealResult(cards.find((card) => card.dataset.uRecord === id));
-          revealDetails(event.detail === 0);
+          const keyboard = event.detail === 0;
+          travel(
+            control,
+            () => {
+              select(id);
+              revealResult(cards.find((card) => card.dataset.uRecord === id));
+              revealDetails(keyboard);
+            },
+            detailPhoto,
+          );
         }),
       );
       [...cards, ...pins].forEach((item) => {
@@ -1405,9 +1499,14 @@
         if (origin) trigger = origin;
         const card = cards.find((item) => item.dataset.uRecord === id && !item.hidden);
         if (id !== null && !card) throw new Error("Select a visible record id");
-        select(id);
-        revealResult(card);
-        if (card && origin) revealDetails(false);
+        const apply = () => {
+          select(id);
+          revealResult(card);
+          if (card && origin) revealDetails(false);
+        };
+        // A marker pressed on the map: its pin is where the photo starts.
+        if (origin && card) travel(origin, apply, detailPhoto);
+        else apply();
       },
       setState: setMapState,
       refresh: update,

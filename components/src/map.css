@@ -473,3 +473,15 @@ u-map-list {
 .u-map__dismiss {
   margin-inline-start: auto;
 }
+
+/* The selected photo travels between the pin or card, the details, the viewer and the home's page. The site shell
+   switches page transitions off; this one name opts back in, for people who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: none) {
+    ::view-transition-group(u-photo),
+    ::view-transition-old(u-photo),
+    ::view-transition-new(u-photo) {
+      animation: revert !important;
+    }
+  }
+}

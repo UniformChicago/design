@@ -1128,6 +1128,16 @@ u-map-list {
 .u-map__dismiss {
   margin-inline-start: auto;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: none) {
+    ::view-transition-group(u-photo),
+    ::view-transition-old(u-photo),
+    ::view-transition-new(u-photo) {
+      animation: revert !important;
+    }
+  }
+}
 .u-listing {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
