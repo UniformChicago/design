@@ -33,6 +33,47 @@ if (navigator.clipboard) {
   }
 }
 
+// Deep links: the browser's own jump on load is instant. Widgets mount and fonts load after it, so the
+// target is kept at the top until the person scrolls or the page settles. Clicks on in-page links
+// scroll smoothly (the stylesheet leaves reduced motion alone).
+const hashTarget = () => {
+  try {
+    return location.hash.length > 1
+      ? document.getElementById(decodeURIComponent(location.hash.slice(1)))
+      : null;
+  } catch {
+    return null;
+  }
+};
+if (hashTarget()) {
+  const events = ["wheel", "touchstart", "keydown", "pointerdown"];
+  const pin = () => hashTarget()?.scrollIntoView({ block: "start", behavior: "instant" });
+  const stop = () => {
+    observer.disconnect();
+    for (const type of events) removeEventListener(type, stop);
+  };
+  const observer = new ResizeObserver(pin);
+  observer.observe(document.querySelector(".s-main"));
+  for (const type of events) addEventListener(type, stop, { passive: true });
+  pin();
+  addEventListener("load", () => {
+    pin();
+    document.fonts?.ready.then(pin);
+    setTimeout(stop, 1500);
+  });
+}
+document.addEventListener("click", (event) => {
+  const link = event.target.closest?.("a[href^='#']");
+  if (!link) return;
+  document.documentElement.classList.add("s-smooth");
+  // The # beside a heading also copies the link to that section.
+  if (link.classList.contains("s-anchor") && navigator.clipboard)
+    navigator.clipboard.writeText(new URL(link.getAttribute("href"), location.href).href).then(
+      () => say("Link copied"),
+      () => {},
+    );
+});
+
 const links = new Map(
   [...document.querySelectorAll(".s-side li a[href^='#']")].map((a) => [a.getAttribute("href").slice(1), a]),
 );
