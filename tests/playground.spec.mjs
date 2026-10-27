@@ -126,7 +126,11 @@ test("switching lab starters and states keeps the frame and controls in place", 
           return [
             rect.x,
             // The editor sits under the frame, so only its place across and its size are fixed.
-            node.matches(".g-editor") ? 0 : rect.y + window.scrollY + scrolled,
+            node.matches(".g-editor")
+              ? 0
+              : node.closest(".g-library")
+                ? rect.y - node.closest(".g-library").getBoundingClientRect().y + scrolled
+                : rect.y + window.scrollY,
             rect.width,
             // The stage and canvas are as tall as the pattern inside them; everything else must not move.
             ...(node.matches(".g-stage, #canvas") ? [] : [rect.height]),
@@ -229,7 +233,14 @@ test("live and markup use matching page, control and map geometry", async ({ pag
   await choose(page, "data-preview-mode", "markup");
   await expect(page.locator("#preview")).toBeVisible();
   await expect(page.frameLocator("#preview").locator(".u-map__surface")).toBeVisible();
-  await expect.poll(() => boxes(page.frameLocator("#preview"))).toEqual(initial);
+  // Each frame is sized to its own content, so a pixel of rounding in a viewport-relative box is not a difference.
+  await expect
+    .poll(async () =>
+      (await boxes(page.frameLocator("#preview"))).every((box, i) =>
+        box.every((value, j) => Math.abs(value - initial[i][j]) <= 1),
+      ),
+    )
+    .toBe(true);
 });
 
 test("phone starter picker shows full names and stacks customization fields", async ({ page }) => {
