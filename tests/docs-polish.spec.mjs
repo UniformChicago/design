@@ -27,6 +27,7 @@ for (const theme of THEMES) {
   }) => {
     await page.goto(`${SITE}/#theme`);
     await setTheme(page, theme);
+    await page.locator("#theme .s-fold > summary").click();
     const rows = page.locator("#theme .s-theme-table tbody tr");
     expect(await rows.count()).toBeGreaterThanOrEqual(7);
     for (let i = 0; i < (await rows.count()); i++) {
@@ -48,6 +49,7 @@ for (const theme of THEMES) {
   test(`token table (${theme}): a state layer reads as a layer over its sample surface`, async ({ page }) => {
     await page.goto(`${SITE}/#theme`);
     await setTheme(page, theme);
+    await page.locator("#theme .s-fold > summary").click();
     for (const name of ["hover-layer", "pressed-layer", "hover-opacity", "pressed-opacity"]) {
       const preview = page.locator(`#theme .s-pv:has(.s-pv__over--state-${name})`);
       await preview.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));

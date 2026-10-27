@@ -134,7 +134,7 @@ test("copy buttons appear with JavaScript and copy the code", async ({ page, con
 test("docs show the current version and every color token", async ({ page }) => {
   await page.goto(SITE + "/");
   await expect(page.locator("#install pre code").first()).toContainText(`design#v${version}`);
-  expect(await page.locator("#color .s-card").count()).toBe(
+  expect(await page.locator("#color .s-role").count()).toBe(
     Object.values(registry.roles).filter((role) => role.category === "color" && role.type === "color").length,
   );
 });
@@ -331,6 +331,87 @@ test("on a phone, Contents opens a grouped sheet with the same filter and replac
   await expect
     .poll(() => page.locator("#tags > h2").evaluate((h) => h.getBoundingClientRect().top))
     .toBeLessThan(200);
+});
+
+test("color: five grouped rows of plain names with live ratios; token names stay out of sight until hover", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(SITE + "/#color");
+  await expect(page.locator("#color .s-roles > h3")).toHaveText([
+    "Page and text",
+    "Borders",
+    "Actions and links",
+    "Status",
+    "Charts",
+  ]);
+  const names = await page.locator("#color .s-roles .s-role__name").allTextContents();
+  expect(names).toEqual(expect.arrayContaining(["Page background", "Body text", "Primary button", "Error"]));
+  for (const name of names) expect(name, name).not.toMatch(/--u-|^u-/);
+  // Container and scrim roles sit behind a closed disclosure.
+  await expect(page.locator("#color details.s-advanced")).toHaveJSProperty("open", false);
+  // The token is hidden until hover, then shown; copy carries it.
+  const chip = page.locator("#color .s-role", { hasText: "Page background" });
+  await expect(chip.locator(".s-role__token")).toBeHidden();
+  await chip.hover();
+  await expect(chip.locator(".s-role__token")).toHaveText("--u-color-surface");
+  await expect(chip.locator("button[data-copy]")).toHaveAttribute("aria-label", "Copy --u-color-surface");
+  // Text on its background states a real ratio: body text is solved to at least 4.5:1.
+  const ratio = await page
+    .locator("#color .s-role", { hasText: "Body text" })
+    .locator(".s-role__ratio")
+    .textContent();
+  expect(parseFloat(ratio)).toBeGreaterThanOrEqual(4.5);
+});
+
+test("assets: a card per mark with a light/dark toggle, and one Download all", async ({ page, request }) => {
+  await page.goto(SITE + "/#assets");
+  const cards = page.locator("#assets .s-mark");
+  expect(await cards.count()).toBe(4);
+  const first = cards.first();
+  await expect(first.locator(".s-mark__preview--light")).toBeVisible();
+  await expect(first.locator(".s-mark__preview--dark")).toBeHidden();
+  await first.locator("input[value=dark]").check({ force: true });
+  await expect(first.locator(".s-mark__preview--dark")).toBeVisible();
+  await expect(first.locator(".s-mark__preview--light")).toBeHidden();
+  await expect(page.locator("#assets a[download]", { hasText: "Download all" })).toHaveCount(1);
+  const zip = await request.get(SITE + "/uniform-marks.zip");
+  expect(zip.status()).toBe(200);
+  expect((await zip.body()).subarray(0, 4).toString("hex")).toBe("504b0304");
+});
+
+test("Install, Releases and Theme variables read as one plain line with the detail folded away", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  await expect(page.locator("#install")).toContainText(
+    "Install from the Git tag below. The npm package isn't published yet.",
+  );
+  const text = await page.locator("#install, #usage, #releases, #theme").allInnerTexts();
+  expect(text.join("\n")).not.toMatch(/ADR|dist\/ is committed|nothing builds/);
+  await expect(page.locator("#releases details > summary")).toHaveText("Verify a download");
+  await expect(page.locator("#releases details")).toHaveJSProperty("open", false);
+  await expect(page.locator("#theme")).toContainText("Making your own brand? Use the Theme builder.");
+  await expect(page.locator("#theme details")).toHaveJSProperty("open", false);
+  expect((await page.locator("#usage pre code").innerText()).trim().split("\n").length).toBeLessThanOrEqual(
+    9,
+  );
+});
+
+test("the typography specimen is one Draftline listing header annotated with its tokens", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/#typography");
+  const preview = page.locator("#typography .s-preview");
+  await expect(preview).toContainText("$645,000");
+  await expect(preview).toContainText("3 bd");
+  await expect(preview).toContainText("1,400 sq ft");
+  await expect(preview).toContainText("Pending");
+  expect(await preview.locator(".s-specimen__token").count()).toBe(5);
+  const tabular = await preview
+    .locator(".u-card__price")
+    .evaluate((el) => getComputedStyle(el).fontVariantNumeric);
+  expect(tabular).toContain("tabular-nums");
 });
 
 test("the first screen has a live listing strip, three entries and a numbered Start path", async ({

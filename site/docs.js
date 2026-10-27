@@ -21,7 +21,7 @@ if (navigator.clipboard) {
         clearTimeout(reset);
         button.innerHTML = icon("check");
         button.dataset.copied = "true";
-        say("Copied to clipboard");
+        say(target ? "Copied to clipboard" : `Copied ${text}`);
         reset = setTimeout(() => {
           button.innerHTML = icon("copy");
           delete button.dataset.copied;
@@ -382,3 +382,41 @@ document.addEventListener("keydown", (e) => {
   }
 });
 document.querySelector(".s-side-search")?.addEventListener("click", openSearch);
+
+// Contrast ratios on the color chips, computed from the colors the page is showing now, so they follow the
+// brand, the light or dark setting and the contrast level.
+{
+  const probe = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const rgb = (value) => {
+    probe.clearRect(0, 0, 1, 1);
+    probe.fillStyle = "#000";
+    probe.fillStyle = value;
+    probe.fillRect(0, 0, 1, 1);
+    return probe.getImageData(0, 0, 1, 1).data;
+  };
+  const luminance = ([r, g, b]) => {
+    const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+  };
+  const ratio = (a, b) => {
+    const [hi, lo] = [luminance(rgb(a)), luminance(rgb(b))].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const ratios = [...document.querySelectorAll("[data-s-ratio]")];
+  const draw = () => {
+    const page = getComputedStyle(document.body).backgroundColor;
+    for (const el of ratios) {
+      const sw = getComputedStyle(el.closest(".s-role").querySelector(".s-role__sw"));
+      const value =
+        el.dataset.sRatio === "text" ? ratio(sw.color, sw.backgroundColor) : ratio(sw.backgroundColor, page);
+      el.textContent = `${value.toFixed(1)} : 1 ${el.dataset.sOn}`;
+    }
+  };
+  if (ratios.length) {
+    const later = () => setTimeout(draw, 150);
+    draw();
+    new MutationObserver(later).observe(document.documentElement, { attributes: true });
+    for (const query of ["(prefers-color-scheme: dark)", "(prefers-contrast: more)"])
+      matchMedia(query).addEventListener("change", later);
+  }
+}

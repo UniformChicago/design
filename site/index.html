@@ -168,48 +168,37 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="color" aria-labelledby="color-h">
           <h2 id="color-h" class="s-h2">Color</h2>
           <p>
-            Color roles, generated from <code class="u-code">tokens/</code> for every brand, mode and contrast
-            level, so each swatch follows this page's settings. Brand roles change with
-            <code class="u-code">data-u-brand</code>; system roles (focus and status) keep their meaning in
-            every brand. The values are also published as DTCG files, JavaScript (<code class="u-code"
-              >@uniformchicago/design/tokens</code
-            >) and Python. Consumers never hard-code hex values.
+            Every color role, drawn live: the chips follow this page's brand, light or dark setting and
+            contrast.
           </p>
-          <ul class="s-swatches">
-            <!--colors-->
-          </ul>
+          <!--colors-->
         </section>
 
         <section id="theme" aria-labelledby="theme-h">
           <h2 id="theme-h" class="s-h2">Theme variables</h2>
-          <p>
-            Interaction states come from state layers: primary mixed at a fixed opacity over whatever surface
-            a control sits on, rather than a hover color per role.
-          </p>
-          <p class="u-callout">
-            Making a brand of your own? The <a href="theme/">theme builder</a> solves your colors in this
-            browser, previews the components in light and dark, checks every contrast pair and downloads the
-            brand stylesheet.
-          </p>
-          <div class="u-table-wrap">
-            <table class="u-table s-theme-table">
-              <thead>
-                <tr>
-                  <th class="s-th-swatch">Preview</th>
-                  <th>Token</th>
-                  <th>Usage</th>
-                </tr>
-              </thead>
-              <tbody>
-                <!--semantic-->
-              </tbody>
-            </table>
-          </div>
+          <p>Making your own brand? Use the <a href="theme/">Theme builder</a>.</p>
+          <details class="s-fold">
+            <summary>Hover, press and focus variables</summary>
+            <div class="u-table-wrap">
+              <table class="u-table s-theme-table">
+                <thead>
+                  <tr>
+                    <th class="s-th-swatch">Preview</th>
+                    <th>Variable</th>
+                    <th>Usage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!--semantic-->
+                </tbody>
+              </table>
+            </div>
+          </details>
         </section>
 
         <section id="type" aria-labelledby="type-h">
           <h2 id="type-h" class="s-h2">Type</h2>
-          <p>Two self-hosted families under the SIL Open Font License. No font CDN.</p>
+          <p>Two self-hosted families. See them in use in the Typography specimen below.</p>
           <ul class="s-type">
             <!--fonts-->
           </ul>
@@ -217,21 +206,18 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
 
         <section id="spacing" aria-labelledby="spacing-h">
           <h2 id="spacing-h" class="s-h2">Spacing and radius</h2>
-          <div class="s-pair">
-            <ul class="s-scale">
-              <!--space-->
-            </ul>
-            <ul class="s-radii">
-              <!--radius-->
-            </ul>
-          </div>
+          <ul class="s-scale" aria-label="Spacing scale">
+            <!--space-->
+          </ul>
+          <ul class="s-radii" aria-label="Corner radius scale">
+            <!--radius-->
+          </ul>
         </section>
 
         <section id="assets" aria-labelledby="assets-h">
           <h2 id="assets-h" class="s-h2">Assets</h2>
           <p>
-            Brand marks ship in <code class="u-code">dist/svg/</code>, fonts in
-            <code class="u-code">dist/fonts/</code>. Use the on-dark variants on dark surfaces.
+            <a class="u-button" href="uniform-marks.zip" download>Download all</a>
           </p>
           <ul class="s-marks">
             <!--marks-->
@@ -289,7 +275,6 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
 
         <section id="typography" aria-labelledby="typography-h">
           <h2 id="typography-h" class="s-h2">Typography</h2>
-          <p>The brand dot is always <code class="u-code">u-dot</code>, never a typed period.</p>
           <!--example:typography-->
         </section>
 
@@ -445,12 +430,6 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
 
         <section id="charts" aria-labelledby="charts-h">
           <h2 id="charts-h" class="s-h2">Charts</h2>
-          <p>
-            SVG charts drawn from data for dashboards and reports: bars, stacked bars and sparklines. The
-            examples are generated at build time and work without JavaScript;
-            <code class="u-code">charts.js</code>
-            draws the same markup from live data, with no inline styles.
-          </p>
           <!--example:charts-->
         </section>
 
@@ -500,16 +479,17 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="releases" aria-labelledby="releases-h">
           <h2 id="releases-h" class="s-h2">Releases</h2>
           <p>
-            Every <code class="u-code">vX.Y.Z</code> tag becomes a
-            <a href="https://github.com/UniformChicago/design/releases">GitHub Release</a> once the full
-            checks pass, with notes, the npm tarball, <code class="u-code">SHA256SUMS</code> and a signed
-            build-provenance attestation. Upgrade on purpose: change the pinned tag, read the
-            <a href="https://github.com/UniformChicago/design/blob/main/CHANGELOG.md">changelog</a>, then
-            test.
+            Each tagged release is a
+            <a href="https://github.com/UniformChicago/design/releases">GitHub Release</a> with notes; read
+            the <a href="https://github.com/UniformChicago/design/blob/main/CHANGELOG.md">changelog</a> before
+            you change the pinned tag.
           </p>
-          <!--code:sh
+          <details class="s-fold">
+            <summary>Verify a download</summary>
+            <!--code:sh
 gh attestation verify uniform-design-{{version}}.tgz -R UniformChicago/design
 -->
+          </details>
         </section>
 
         <section id="licensing" aria-labelledby="licensing-h">
