@@ -408,6 +408,9 @@ for (const page of routes.map((route) => route.file)) {
 // The theme builder (/theme/): a tool page on the docs chrome. Its script, worker, stylesheet and
 // strings are copied as they are; only the header and cache-busted head extras are filled in.
 cpSync(join(SITE, "theme"), join(OUT, "theme"), { recursive: true });
+// Shared example dataset and sample media (docs site only; never part of the npm package).
+cpSync(join(SITE, "data"), join(OUT, "data"), { recursive: true });
+cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
 {
   const path = join(OUT, "theme/index.html");
   const cdn = JSON.parse(readFileSync(join(ROOT, "dist/cdn.json"), "utf8")).files["design.css"];

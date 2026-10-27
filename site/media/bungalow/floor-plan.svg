@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none" stroke="currentColor">
+  <!--
+    Property A ("Bungalow") Top-Down Architectural Floor Plan
+    Orientation: TOP = Street Facade (North), BOTTOM = Rear Yard & Patio (South).
+    Matches exterior-front.jpg: octagonal brick bay window on the front-left (Living Room)
+    and covered front porch with 3 steps on the front-right/center-right.
+    Strictly uses fill="currentColor" and stroke="currentColor" only (zero hex colors, zero text labels).
+  -->
+
+  <!-- 1. Room Floor Hotspot Paths (11 clickable room-* groups) -->
+  <g id="rooms-floor-layer" fill="currentColor" stroke="none">
+    <!-- Front Porch on Top (Street) Facade -->
+    <g id="room-porch">
+      <path d="M 480 82 H 832 V 176 H 480 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Living Room at Front-Left with Bay Window on Top (Street) Wall -->
+    <g id="room-living">
+      <path d="M 172 116 L 224 116 L 252 82 H 412 L 440 116 H 480 V 188 H 536 V 316 H 172 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Dining Room Open to Living Room (North) and Kitchen (East) -->
+    <g id="room-dining">
+      <path d="M 172 316 H 460 V 468 H 172 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Kitchen Open to Dining Room -->
+    <g id="room-kitchen">
+      <path d="M 460 316 H 684 V 468 H 460 Z" fill-opacity="0.07" />
+    </g>
+    <!-- Bedroom 2 (East Front-Mid) -->
+    <g id="room-bedroom-2">
+      <path d="M 624 188 H 828 V 316 H 624 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Bedroom 3 / Home Office (East Mid) -->
+    <g id="room-bedroom-3">
+      <path d="M 694 326 H 828 V 468 H 694 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Central Hallway -->
+    <g id="room-hall">
+      <path d="M 546 188 H 614 V 316 H 546 Z M 336 468 H 684 V 520 H 336 Z" fill-opacity="0.03" />
+    </g>
+    <!-- Laundry & Rear Mudroom Entry (Rear-Left) -->
+    <g id="room-laundry">
+      <path d="M 172 478 H 326 V 618 H 172 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Hall Bath (Rear-Center-Left) -->
+    <g id="room-hall-bath">
+      <path d="M 336 530 H 474 V 618 H 336 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Primary Bedroom at Rear -->
+    <g id="room-primary-bedroom">
+      <path d="M 484 530 H 712 V 648 H 484 Z" fill-opacity="0.06" />
+    </g>
+    <!-- En-Suite Primary Bath at Rear-Right -->
+    <g id="room-primary-bath">
+      <path d="M 722 478 H 828 V 648 H 722 Z" fill-opacity="0.05" />
+    </g>
+  </g>
+
+  <!-- 2. Architectural Fixtures, Steps, Counters & Built-ins -->
+  <g id="architectural-fixtures" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.55" fill="none">
+    <!-- Street-Side Front Porch 3 Steps (Top / North Facade, x=506..606, y=46..82) -->
+    <rect x="506" y="46" width="100" height="12" />
+    <rect x="506" y="58" width="100" height="12" />
+    <rect x="506" y="70" width="100" height="12" />
+    <!-- Porch Masonry Columns (Matching exterior-front.jpg piers) -->
+    <rect x="484" y="84" width="16" height="16" fill="currentColor" fill-opacity="0.25" />
+    <rect x="610" y="84" width="16" height="16" fill="currentColor" fill-opacity="0.25" />
+    <rect x="814" y="84" width="16" height="16" fill="currentColor" fill-opacity="0.25" />
+    <!-- Front Porch Balustrade Railings -->
+    <line x1="626" y1="92" x2="814" y2="92" stroke-width="2" />
+
+    <!-- Open Archway Dashed Header Lines (Living <-> Dining, Dining <-> Kitchen) -->
+    <line x1="210" y1="316" x2="424" y2="316" stroke-dasharray="6 5" />
+    <line x1="460" y1="340" x2="460" y2="444" stroke-dasharray="6 5" />
+
+    <!-- Kitchen Perimeter Countertop & Appliances (East & North Walls of Kitchen) -->
+    <path d="M 520 326 H 684 V 448 H 644 V 362 H 520 Z" />
+    <!-- Gas Range on North Kitchen Wall -->
+    <rect x="564" y="326" width="46" height="36" />
+    <circle cx="576" cy="337" r="4.5" />
+    <circle cx="598" cy="337" r="4.5" />
+    <circle cx="576" cy="351" r="4.5" />
+    <circle cx="598" cy="351" r="4.5" />
+    <!-- Refrigerator Enclosure -->
+    <rect x="642" y="410" width="40" height="38" />
+    <!-- Kitchen Center Island with Undermount Sink & 3 Barstools facing Dining -->
+    <rect x="498" y="380" width="104" height="58" fill="currentColor" fill-opacity="0.05" stroke-width="1.5" />
+    <rect x="530" y="390" width="40" height="28" rx="2" />
+    <circle cx="550" cy="404" r="2.5" />
+    <path d="M 550 384 V 395" stroke-width="2" />
+    <!-- 3 Walnut Barstools along Island -->
+    <circle cx="518" cy="449" r="8" />
+    <circle cx="550" cy="449" r="8" />
+    <circle cx="582" cy="449" r="8" />
+
+    <!-- Primary Bath Fixtures (Walk-in Shower, Double Vanity, Toilet) -->
+    <!-- Walk-in Glass Shower -->
+    <rect x="722" y="478" width="106" height="54" />
+    <line x1="722" y1="478" x2="828" y2="532" stroke-opacity="0.25" />
+    <line x1="828" y1="478" x2="722" y2="532" stroke-opacity="0.25" />
+    <circle cx="775" cy="505" r="4" />
+    <!-- Walnut Double Vanity on East Wall -->
+    <rect x="790" y="544" width="38" height="92" />
+    <ellipse cx="809" cy="568" rx="10" ry="13" />
+    <ellipse cx="809" cy="612" rx="10" ry="13" />
+    <!-- Toilet -->
+    <rect x="726" y="618" width="26" height="12" rx="2" />
+    <ellipse cx="739" cy="602" rx="10" ry="13" />
+
+    <!-- Hall Bath Fixtures (Tub, Vanity, Toilet) -->
+    <rect x="336" y="582" width="84" height="36" />
+    <rect x="342" y="587" width="72" height="26" rx="6" />
+    <rect x="438" y="540" width="36" height="44" />
+    <ellipse cx="456" cy="562" rx="9" ry="12" />
+    <rect x="344" y="532" width="24" height="11" rx="2" />
+    <ellipse cx="356" cy="554" rx="9" ry="12" />
+
+    <!-- Laundry Room Washer / Dryer Side-by-Side -->
+    <rect x="180" y="486" width="36" height="34" />
+    <circle cx="198" cy="503" r="10" />
+    <rect x="220" y="486" width="36" height="34" />
+    <circle cx="238" cy="503" r="10" />
+
+    <!-- Rear Exterior 3 Concrete Steps to Backyard Patio (Bottom / South Wall) -->
+    <rect x="236" y="630" width="68" height="12" />
+    <rect x="236" y="642" width="68" height="12" />
+    <rect x="236" y="654" width="68" height="12" />
+  </g>
+
+  <!-- 3. Doors & Swing Arcs -->
+  <g id="doors" stroke="currentColor" fill="none">
+    <!-- Front Entry Door from Porch into Living Room (x=516..564, y=182) -->
+    <line x1="516" y1="188" x2="516" y2="236" stroke-width="2.5" />
+    <path d="M 516 236 A 48 48 0 0 0 564 188" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Bedroom 2 Door (x=624, y=248..288) -->
+    <line x1="624" y1="248" x2="664" y2="248" stroke-width="2" />
+    <path d="M 664 248 A 40 40 0 0 1 624 288" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Bedroom 3 / Office Door (x=694, y=418..458) -->
+    <line x1="694" y1="418" x2="734" y2="418" stroke-width="2" />
+    <path d="M 734 418 A 40 40 0 0 1 694 458" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Laundry Room Interior Door (x=326, y=482..518) -->
+    <line x1="326" y1="482" x2="290" y2="482" stroke-width="2" />
+    <path d="M 290 482 A 36 36 0 0 0 326 518" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Hall Bath Door (x=392..428, y=525) -->
+    <line x1="428" y1="530" x2="428" y2="566" stroke-width="2" />
+    <path d="M 428 566 A 36 36 0 0 1 392 530" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bedroom Door off Hallway (x=526..568, y=525) -->
+    <line x1="526" y1="530" x2="526" y2="572" stroke-width="2.2" />
+    <path d="M 526 572 A 42 42 0 0 0 568 530" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bath En-Suite Door (x=717, y=552..592) -->
+    <line x1="722" y1="552" x2="762" y2="552" stroke-width="2" />
+    <path d="M 762 552 A 40 40 0 0 1 722 592" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Rear Back Door to Patio Steps (x=248..292, y=618) -->
+    <line x1="248" y1="618" x2="248" y2="574" stroke-width="2.2" />
+    <path d="M 248 574 A 44 44 0 0 1 292 618" stroke-width="1" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- 4. Windows (Thin double lines matching black-framed windows in photos) -->
+  <g id="windows" stroke="currentColor" stroke-width="1.5" fill="none">
+    <!-- Front Living Room Octagonal Bay Window on Street Facade (Top-Left) -->
+    <!-- Left angled bay window -->
+    <polygon points="220,116 248,74 258,82 230,122" />
+    <line x1="225" y1="119" x2="253" y2="78" />
+    <!-- Center wide bay window -->
+    <rect x="266" y="70" width="132" height="12" />
+    <line x1="266" y1="74" x2="398" y2="74" />
+    <line x1="266" y1="78" x2="398" y2="78" />
+    <!-- Right angled bay window -->
+    <polygon points="406,82 416,74 444,116 434,122" />
+    <line x1="411" y1="78" x2="439" y2="119" />
+
+    <!-- Front Trio of Windows under Porch Roof (x=612..756, y=176..188) -->
+    <rect x="612" y="176" width="144" height="12" />
+    <line x1="612" y1="180" x2="756" y2="180" />
+    <line x1="612" y1="184" x2="756" y2="184" />
+    <line x1="660" y1="176" x2="660" y2="188" />
+    <line x1="708" y1="176" x2="708" y2="188" />
+
+    <!-- Living Room West Side Row of 5 Casement Windows (x=160..172, y=144..294) -->
+    <rect x="160" y="144" width="12" height="150" />
+    <line x1="164" y1="144" x2="164" y2="294" />
+    <line x1="168" y1="144" x2="168" y2="294" />
+    <line x1="160" y1="174" x2="172" y2="174" />
+    <line x1="160" y1="204" x2="172" y2="204" />
+    <line x1="160" y1="234" x2="172" y2="234" />
+    <line x1="160" y1="264" x2="172" y2="264" />
+
+    <!-- Dining Room West Side Row of 4 Casement Windows (x=160..172, y=336..448) -->
+    <rect x="160" y="336" width="12" height="112" />
+    <line x1="164" y1="336" x2="164" y2="448" />
+    <line x1="168" y1="336" x2="168" y2="448" />
+    <line x1="160" y1="364" x2="172" y2="364" />
+    <line x1="160" y1="392" x2="172" y2="392" />
+    <line x1="160" y1="420" x2="172" y2="420" />
+
+    <!-- Bedroom 2 East Window (x=828..840, y=218..286) -->
+    <rect x="828" y="218" width="12" height="68" />
+    <line x1="832" y1="218" x2="832" y2="286" />
+    <line x1="836" y1="218" x2="836" y2="286" />
+
+    <!-- Bedroom 3 / Office East Window (x=828..840, y=364..432) -->
+    <rect x="828" y="364" width="12" height="68" />
+    <line x1="832" y1="364" x2="832" y2="432" />
+    <line x1="836" y1="364" x2="836" y2="432" />
+
+    <!-- Primary Bath Frosted East Window (x=828..840, y=496..536) -->
+    <rect x="828" y="496" width="12" height="40" />
+    <line x1="832" y1="496" x2="832" y2="536" />
+    <line x1="836" y1="496" x2="836" y2="536" />
+
+    <!-- Primary Bedroom Two Rear Double-Hung Windows (South & West/East) -->
+    <rect x="536" y="648" width="120" height="12" />
+    <line x1="536" y1="652" x2="656" y2="652" />
+    <line x1="536" y1="656" x2="656" y2="656" />
+    <line x1="596" y1="648" x2="596" y2="660" />
+
+    <!-- Laundry Rear Window (x=188..228, y=618..630) -->
+    <rect x="188" y="618" width="40" height="12" />
+    <line x1="188" y1="622" x2="228" y2="622" />
+    <line x1="188" y1="626" x2="228" y2="626" />
+  </g>
+
+  <!-- 5. Structural & Partition Walls (Filled shapes, fill="currentColor") -->
+  <g id="walls" fill="currentColor" stroke="none">
+    <!-- Top (North / Street) Exterior Wall with Octagonal Bay & Recessed Porch Entry -->
+    <rect x="160" y="108" width="66" height="12" />
+    <polygon points="248,74 266,70 266,82 256,82" />
+    <polygon points="398,70 416,74 408,82 398,82" />
+    <rect x="438" y="108" width="46" height="12" />
+    <!-- Porch Side & Front Wall Return -->
+    <rect x="476" y="108" width="12" height="80" />
+    <rect x="476" y="176" width="40" height="12" />
+    <rect x="564" y="176" width="48" height="12" />
+    <rect x="756" y="176" width="84" height="12" />
+
+    <!-- West Exterior Wall Segments -->
+    <rect x="160" y="108" width="12" height="36" />
+    <rect x="160" y="294" width="12" height="42" />
+    <rect x="160" y="448" width="12" height="182" />
+
+    <!-- East Exterior Wall Segments -->
+    <rect x="828" y="176" width="12" height="42" />
+    <rect x="828" y="286" width="12" height="78" />
+    <rect x="828" y="432" width="12" height="64" />
+    <rect x="828" y="536" width="12" height="124" />
+
+    <!-- South (Rear) Exterior Wall Segments -->
+    <rect x="160" y="618" width="28" height="12" />
+    <rect x="228" y="618" width="20" height="12" />
+    <rect x="292" y="618" width="192" height="12" />
+    <rect x="474" y="618" width="10" height="42" />
+    <rect x="474" y="648" width="62" height="12" />
+    <rect x="656" y="648" width="184" height="12" />
+
+    <!-- Interior Partition Walls (10px thickness) -->
+    <!-- Living / Dining Open Archway Piers (y=312..322) -->
+    <rect x="172" y="312" width="38" height="10" />
+    <rect x="424" y="312" width="46" height="10" />
+
+    <!-- Dining / Kitchen Open Archway Piers (x=455..465) -->
+    <rect x="455" y="312" width="10" height="28" />
+    <rect x="455" y="444" width="10" height="28" />
+
+    <!-- Living / Hallway Wall (x=536..546, y=188..276) -->
+    <rect x="536" y="188" width="10" height="88" />
+
+    <!-- Hall / Bedroom 2 Wall (x=614..624, y=188..326) -->
+    <rect x="614" y="188" width="10" height="60" />
+    <rect x="614" y="288" width="10" height="38" />
+
+    <!-- Kitchen / Hall & Bedroom 2 Wall (y=316..326, x=516..828) -->
+    <rect x="516" y="316" width="312" height="10" />
+
+    <!-- Kitchen / Bedroom 3 Wall (x=684..694, y=326..478) -->
+    <rect x="684" y="326" width="10" height="92" />
+    <rect x="684" y="458" width="10" height="20" />
+
+    <!-- Dining & Kitchen / Laundry & Rear Hall Wall (y=468..478) -->
+    <rect x="172" y="468" width="268" height="10" />
+    <rect x="490" y="468" width="154" height="10" />
+    <rect x="694" y="468" width="134" height="10" />
+
+    <!-- Laundry / Hall & Hall Bath Wall (x=326..336, y=478..618) -->
+    <rect x="326" y="478" width="10" height="4" />
+    <rect x="326" y="518" width="10" height="100" />
+
+    <!-- Rear Hall / Hall Bath & Primary Bedroom Wall (y=520..530, x=336..722) -->
+    <rect x="336" y="520" width="56" height="10" />
+    <rect x="428" y="520" width="98" height="10" />
+    <rect x="568" y="520" width="154" height="10" />
+
+    <!-- Hall Bath / Primary Bedroom Wall (x=474..484, y=530..618) -->
+    <rect x="474" y="530" width="10" height="88" />
+
+    <!-- Primary Bedroom / Primary Bath En-Suite Wall (x=712..722, y=478..648) -->
+    <rect x="712" y="478" width="10" height="74" />
+    <rect x="712" y="592" width="10" height="56" />
+  </g>
+</svg>
