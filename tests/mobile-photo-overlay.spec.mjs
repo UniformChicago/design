@@ -69,6 +69,9 @@ test.describe("phone overlays", () => {
     await live.locator('[data-u-select="courtyard"]').click();
     await expect(frame).toHaveClass(/g-preview-fullscreen/);
     await expect(live.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
+    await expect
+      .poll(() => live.locator(".u-sheet__dialog").evaluate((element) => element.scrollTop))
+      .toBeGreaterThan(100);
     await dismissBySnap(live.locator(".u-sheet__dialog"));
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {

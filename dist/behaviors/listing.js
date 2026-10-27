@@ -97,7 +97,7 @@
         });
       }
       const hero = page.querySelector(".u-listing__mosaic img");
-      const moves = () => !root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const moves = () => root.top === root && !root.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (hero) {
         const name = () => {
           hero.style.viewTransitionName = "u-photo";

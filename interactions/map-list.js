@@ -1330,6 +1330,8 @@
     const NAME = "u-photo";
     const moves = () =>
       typeof document.startViewTransition === "function" &&
+      globalThis.top === globalThis &&
+      matchMedia("(min-width: 48em)").matches &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches;
     const unname = () =>
       document.querySelectorAll("img, [data-u-pin], .u-map-marker").forEach((item) => {

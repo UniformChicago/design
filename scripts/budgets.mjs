@@ -46,7 +46,7 @@ export const budgets = {
   "behaviors/slider.js": 600,
   "behaviors/stepper.js": 1200,
   "behaviors/table.js": 1250,
-  "behaviors/listing.js": 1700, // measured 1533 + 10%
+  "behaviors/listing.js": 1900, // measured 1721 + 10%
   "behaviors/tabs.js": 1800,
   "behaviors/toast.js": 2550,
   "behaviors/tour.js": 1450,
@@ -64,7 +64,7 @@ export const budgets = {
   "catalog.json": 84000, // measured 82190: the property detail pattern ships its markup
   "map.js": 5150,
   "maplibre.js": 7750,
-  "map-list.js": 25200, // measured 24624: result cards, filters, search and the details photos
+  "map-list.js": 28300, // measured 25720: result cards, filters, search, details photos and the photo transitions
   "map-draw.js": 5150,
   // Loaded only with data-u-debug or ?u-debug, so outside the core path; carries the pre-1.0 names inline.
   "debug.js": 7400,

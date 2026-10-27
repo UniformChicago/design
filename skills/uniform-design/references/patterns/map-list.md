@@ -299,8 +299,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
           <img
             src="../media/bungalow/exterior-front-960.jpg"
             srcset="
-              /media/bungalow/exterior-front-480.webp 480w,
-              /media/bungalow/exterior-front-960.webp 960w
+              ../media/bungalow/exterior-front-480.webp 480w,
+              ../media/bungalow/exterior-front-960.webp 960w
             "
             sizes="(min-width: 48em) 9rem, 40vw"
             alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
@@ -909,31 +909,31 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
       </section>
     </div>
+    <fieldset class="u-segmented u-map__views">
+      <legend>View</legend>
+      <div class="u-segmented__track">
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="both"
+            data-u-map-view="both"
+            checked
+          /><span class="u-segmented__label">Map</span></label
+        >
+        <label class="u-segmented__option"
+          ><input
+            class="u-segmented__input"
+            type="radio"
+            name="map-view"
+            value="list"
+            data-u-map-view="list"
+          /><span class="u-segmented__label">List</span></label
+        >
+      </div>
+    </fieldset>
   </div>
-  <fieldset class="u-segmented u-map__views">
-    <legend>View</legend>
-    <div class="u-segmented__track">
-      <label class="u-segmented__option"
-        ><input
-          class="u-segmented__input"
-          type="radio"
-          name="map-view"
-          value="both"
-          data-u-map-view="both"
-          checked
-        /><span class="u-segmented__label">Map</span></label
-      >
-      <label class="u-segmented__option"
-        ><input
-          class="u-segmented__input"
-          type="radio"
-          name="map-view"
-          value="list"
-          data-u-map-view="list"
-        /><span class="u-segmented__label">List</span></label
-      >
-    </div>
-  </fieldset>
   <div
     id="property-context"
     class="u-context-menu"

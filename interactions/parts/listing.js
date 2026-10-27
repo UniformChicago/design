@@ -100,7 +100,7 @@ register("listing", "[data-u-listing]", (page, { options, listen, cleanups }) =>
   // Between pages the first photo is the card's photo, moving: this page names it for the browser, going and
   // coming. Without View Transitions, or with less motion asked for, nothing here does anything.
   const hero = page.querySelector(".u-listing__mosaic img");
-  const moves = () => !root.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const moves = () => root.top === root && !root.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (hero) {
     const name = () => {
       hero.style.viewTransitionName = "u-photo";

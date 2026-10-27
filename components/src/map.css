@@ -367,7 +367,7 @@ u-map-list {
 
   /* Map first: the results become a peek row over the map's bottom edge, above the pinned switch. */
   [data-u-map-list] {
-    --u-map-height: clamp(26rem, calc(100dvh - 12.5rem), 60rem);
+    --u-map-height: clamp(26rem, calc(100dvh - 22rem), 60rem);
   }
   .u-map__bar {
     gap: var(--u-space-2) var(--u-space-3);
@@ -416,6 +416,9 @@ u-map-list {
     gap: var(--u-space-3);
   }
   .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
+    /* A flex row (the Playground's preview frame makes one) gives each card its own width. */
+    flex: 0 0 86%;
+    min-inline-size: 0;
     --u-card-ratio: 16 / 7;
     scroll-snap-align: start;
     background: var(--u-color-surface-raised);
@@ -436,8 +439,8 @@ u-map-list {
   }
   /* The Map | List switch is pinned at the bottom of the screen, where a thumb rests. */
   .u-map__views {
-    position: fixed;
-    inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
+    position: absolute;
+    inset-block-end: var(--u-space-3);
     inset-inline: 0;
     inline-size: fit-content;
     margin-inline: auto;

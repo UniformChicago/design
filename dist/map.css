@@ -1025,7 +1025,7 @@ u-map-list {
   }
 
   [data-u-map-list] {
-    --u-map-height: clamp(26rem, calc(100dvh - 12.5rem), 60rem);
+    --u-map-height: clamp(26rem, calc(100dvh - 22rem), 60rem);
   }
   .u-map__bar {
     gap: var(--u-space-2) var(--u-space-3);
@@ -1074,6 +1074,9 @@ u-map-list {
     gap: var(--u-space-3);
   }
   .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
+
+    flex: 0 0 86%;
+    min-inline-size: 0;
     --u-card-ratio: 16 / 7;
     scroll-snap-align: start;
     background: var(--u-color-surface-raised);
@@ -1094,8 +1097,8 @@ u-map-list {
   }
 
   .u-map__views {
-    position: fixed;
-    inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
+    position: absolute;
+    inset-block-end: var(--u-space-3);
     inset-inline: 0;
     inline-size: fit-content;
     margin-inline: auto;
@@ -1579,5 +1582,11 @@ u-map-list {
 
 .u-listing__status {
   align-self: center;
+}
+
+@media (max-width: 79.99em) {
+  body:has(.u-listing__actions) .u-toaster:not([data-u-state="placed"]) {
+    inset-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
 }
 }

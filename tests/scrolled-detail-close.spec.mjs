@@ -48,6 +48,8 @@ test("a tap leaves no sticky hover and no flag, and keyboard focus is visible af
   }));
   await filter.tap();
   await expect(page.locator("html")).not.toHaveAttribute("data-u-touch", /.*/);
+  // The tap cleared the filter (the button is disabled now); filter again so the same button can be compared.
+  await page.locator("#property-kind").selectOption("House");
   expect(
     await filter.evaluate((e) => ({
       color: getComputedStyle(e).color,

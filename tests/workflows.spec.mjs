@@ -437,7 +437,7 @@ test("every home in the explorer has its own photo", async ({ page }) => {
     .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
   expect(sources).toHaveLength(5);
   expect(new Set(sources).size).toBe(5);
-  for (const src of sources) expect(src).toMatch(/^\/media\//);
+  for (const src of sources) expect(src).toMatch(/^\.\.\/media\//);
   const all = await page
     .locator("[data-u-photos] img")
     .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
@@ -471,6 +471,7 @@ test("the search layout keeps the list and the details above the fold at 1280", 
     await first.evaluate((body) => body.firstElementChild.querySelector(".u-card__price") !== null),
   ).toBe(true);
   await page.locator('[data-u-select="bungalow"]').click();
+  await expect(page.locator(".u-map__sheet")).toBeVisible();
   const panel = await page.locator(".u-map__sheet").boundingBox();
   expect(panel.y).toBeGreaterThanOrEqual(0);
   expect(panel.y + panel.height).toBeLessThanOrEqual(720);
@@ -515,6 +516,7 @@ test("property cards select from their photo or text and support keyboard activa
 });
 
 test("property results scroll with hidden scrollbar chrome", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "map.html");
   const state = await page.locator(".u-map__results").evaluate((list) => {
     const cards = list.querySelectorAll("[data-u-record]");
@@ -528,6 +530,7 @@ test("property results scroll with hidden scrollbar chrome", async ({ page }) =>
 test("native scrolling snaps gently, contains result scrolling and honors reduced motion", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(base + "map.html");
   const scrolling = () =>

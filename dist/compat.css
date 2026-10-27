@@ -1871,7 +1871,7 @@ a.u-shell-icon svg,
     margin-inline: calc(var(--u-space-5) * -1);
     }
     [data-map-preview] {
-    --u-map-height: clamp(26rem, calc(100dvh - 12.5rem), 60rem);
+    --u-map-height: clamp(26rem, calc(100dvh - 22rem), 60rem);
     }
     .u-map-layout {
     grid-template-columns: minmax(0, 1fr);
@@ -1898,6 +1898,9 @@ a.u-shell-icon svg,
     gap: var(--u-space-3);
     }
     .u-map-layout[data-view="both"] .u-map-results > .u-card {
+
+    flex: 0 0 86%;
+    min-inline-size: 0;
     --u-card-ratio: 16 / 7;
     scroll-snap-align: start;
     background: var(--u-color-surface-raised);
@@ -1932,6 +1935,11 @@ a.u-shell-icon svg,
   @media (min-width: 80em) {
     .u-listing__buttons .u-shell-icon {
     flex: 0 0 auto;
+    }
+  }
+  @media (max-width: 79.99em) {
+    body:has(.u-listing__actions) .u-toaster:not([data-state="placed"]) {
+    inset-block-end: calc(5rem + env(safe-area-inset-bottom));
     }
   }
 }
