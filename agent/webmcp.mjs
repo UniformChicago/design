@@ -1,16 +1,16 @@
 import { registerDesignTools } from "./api.mjs";
-const status = document.querySelector("#tool-status");
+// WebMCP is an optional browser draft standard. The page shows one neutral line either way.
+const tag = document.querySelector("#webmcp-tag");
 try {
   // The current draft puts modelContext on document; early previews put it on navigator. Detect both.
   const result = await registerDesignTools(
     document.modelContext ?? navigator.modelContext,
     globalThis.UniformDesignCatalog,
   );
-  if (result.supported) window.addEventListener("pagehide", () => result.dispose(), { once: true });
-  status.textContent = result.supported
-    ? `${result.registered.length} read-only design tools registered.`
-    : "WebMCP is unavailable in this browser. The same contracts are available in catalog.json and the local CLI.";
+  if (result.supported) {
+    window.addEventListener("pagehide", () => result.dispose(), { once: true });
+    tag.textContent = `WebMCP: ${result.registered.length} read-only tools registered`;
+  }
 } catch {
-  status.textContent =
-    "WebMCP registration failed. Use the static catalog or local CLI; no application data was accessed.";
+  // Leave the neutral line: the static files and the local tools work without it.
 }
