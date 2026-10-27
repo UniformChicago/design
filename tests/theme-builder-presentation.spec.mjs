@@ -1,0 +1,253 @@
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { SITE } from "./support/browser.mjs";
+import { ready, openColors, closeColors, openTech, setMode } from "./support/theme-builder.mjs";
+
+// The theme builder as a brokerage owner meets it: one plain verdict, the evidence behind a closed
+// disclosure, controls that stay in view, forgiving color fields and a short page.
+const URL = SITE + "/theme/";
+const AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
+const phone = (page) => page.locator("#t-bar-colors").isVisible();
+const visibleText = (page) => page.evaluate(() => document.body.innerText);
+
+test("the verdict appears exactly once, and the technical details are closed", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  await expect(page.locator("#t-result")).toBeVisible();
+  const text = await visibleText(page);
+  expect(text.split("All colors readable").length - 1).toBe(1);
+  expect(text).not.toMatch(/Every check passes/);
+  expect(text).not.toMatch(/\b\d{3} (contrast )?(pairs|checks)\b/);
+  await expect(page.locator("#t-tech")).toHaveJSProperty("open", false);
+  await expect(page.locator("#t-tech > summary")).toHaveText("Technical details for your designer");
+  if (!(await phone(page)))
+    expect(text).toContain("Text passes accessibility contrast in light, dark and high-contrast modes.");
+});
+
+test("no token names or numeric lightness deltas show until the details are opened", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  const text = await visibleText(page);
+  expect(text).not.toMatch(/color\.[a-z]/);
+  expect(text).not.toMatch(/palette\.|key\.|glass\.[a-z]/);
+  expect(text).not.toMatch(/\d\.\d{2,3} to \d\.\d{2,3}/);
+  expect(text).not.toMatch(/APCA|Lightness/);
+  await openTech(page);
+  const open = await visibleText(page);
+  expect(open).toMatch(/color\.on-surface/);
+});
+
+test("a failing brand opens the details and lists what failed in plain words first", async ({ page }) => {
+  // A solver that reports one failing pair, served in place of the real Worker script.
+  await page.route(/\/theme\/worker\.js/, (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: `import { createTheme } from "../dist/theme.js";
+self.addEventListener("message", ({ data }) => {
+  const { brand, css, dtcg, report } = createTheme(data.input);
+  report.pairs.find((p) => p.role === "color.link" && p.mode === "dark").pass = false;
+  self.postMessage({ id: data.id, ok: true, theme: { brand, css, dtcg, report } });
+});`,
+    }),
+  );
+  await page.goto(URL);
+  await ready(page);
+  await expect(page.locator("#t-tech")).toHaveJSProperty("open", true);
+  await expect(page.locator("#t-failing li").first()).toHaveText(
+    "Links on the page background is too faint in dark mode.",
+  );
+  await expect(page.locator("#t-result-tag")).toContainText("needs attention");
+  expect(await page.locator("#t-failing").evaluate((el) => el.getBoundingClientRect().top)).toBeLessThan(
+    await page.locator("#t-checks").evaluate((el) => el.getBoundingClientRect().top),
+  );
+});
+
+test("the colors stay in view while the preview scrolls (desktop) and the bottom bar works (phone)", async ({
+  page,
+}) => {
+  await page.goto(URL);
+  await ready(page);
+  if (await phone(page)) {
+    await page.evaluate(() => window.scrollTo(0, 1500));
+    await expect(page.locator("#t-bar")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator("#t-bar #t-result")).toBeVisible();
+    const before = await page.locator("#t-bar-swatch").evaluate((el) => getComputedStyle(el).backgroundColor);
+    await openColors(page);
+    await expect(page.locator("#t-primary-hex")).toBeInViewport();
+    await page.locator("#t-primary-hex").fill("#8a1b4c");
+    await ready(page);
+    await expect
+      .poll(() => page.locator("#t-bar-swatch").evaluate((el) => getComputedStyle(el).backgroundColor))
+      .not.toBe(before);
+    await closeColors(page);
+  } else {
+    await page.evaluate(() => window.scrollTo(0, 1400));
+    await expect(page.locator("#t-primary-hex")).toBeInViewport();
+    await expect(page.locator("#t-toolbar")).toBeInViewport({ ratio: 1 });
+    await expect(page.locator('input[name="t-mode"][value="light"]')).toBeAttached();
+    await setMode(page, "dark");
+    await expect(page.locator("#t-stage-light")).toBeHidden();
+  }
+});
+
+test("the view defaults to one mode below 1600px", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  const width = await page.evaluate(() => innerWidth);
+  if (width < 1600) await expect(page.locator("#t-stage-dark")).toBeHidden();
+  else await expect(page.locator("#t-stage-dark")).toBeVisible();
+  await expect(page.locator(".u-segmented input[name='t-mode']")).toHaveCount(3);
+});
+
+test("an invalid hex says so beside the field, marks the preview out of date and moves nothing", async ({
+  page,
+}) => {
+  await page.goto(URL);
+  await ready(page);
+  await openColors(page);
+  // Offsets from the name field: scrolling inside the colors panel cannot hide a shift.
+  const top = (selector) =>
+    page
+      .locator(selector)
+      .evaluate(
+        (el) =>
+          Math.round(el.getBoundingClientRect().top) -
+          Math.round(document.getElementById("t-name").getBoundingClientRect().top),
+      );
+  const before = [await top("#t-primary-hex"), await top("#t-secondary-hex"), await top("#t-logo")];
+  await expect(page.locator("#t-stale")).toHaveAttribute("aria-hidden", "true");
+  await page.locator("#t-primary-hex").fill("zzzzzzz");
+  await expect(page.locator("#t-primary-error")).toBeVisible();
+  await expect(page.locator("#t-primary-error")).toHaveText("Use a hex color like #1b6a8a.");
+  await expect(page.locator("#t-primary-hex")).toHaveAttribute("aria-invalid", "true");
+  await expect(page.locator("#t-stale")).toHaveAttribute("aria-hidden", "false");
+  await expect(page.locator("#t-stale")).toHaveText("Preview out of date");
+  const now = async () => [await top("#t-primary-hex"), await top("#t-secondary-hex"), await top("#t-logo")];
+  expect(await now()).toEqual(before);
+  await page.locator("#t-primary-hex").fill("#1b6a8a");
+  await ready(page);
+  await expect(page.locator("#t-primary-error")).toBeHidden();
+  await expect(page.locator("#t-stale")).toHaveAttribute("aria-hidden", "true");
+  expect(await now()).toEqual(before);
+});
+
+test("hex reads with or without the hash, in three digits, and pasted with spaces", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  await openColors(page);
+  const hex = page.locator("#t-primary-hex");
+  for (const [typed, expected] of [
+    ["1b6a8a", "#1b6a8a"],
+    ["abc", "#aabbcc"],
+    ["  #1B 6A 8A ", "#1b6a8a"],
+    ["#A1B2C3\n", "#a1b2c3"],
+  ]) {
+    await hex.fill(typed);
+    await hex.blur();
+    await expect(hex).toHaveValue(expected);
+    await expect(page.locator("#t-primary-error")).toBeHidden();
+  }
+});
+
+test("a sample brand applies its colors in one click", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  await openColors(page);
+  await expect(page.locator("[data-sample]")).toHaveCount(3);
+  const before = await page
+    .locator("#t-stage-light")
+    .evaluate((el) => getComputedStyle(el).getPropertyValue("--u-color-primary"));
+  await page.locator('[data-sample="prairie"]').click();
+  await expect(page.locator("#t-primary-hex")).toHaveValue("#2f6b3a");
+  await expect(page.locator("#t-secondary-hex")).toHaveValue("#8a5a12");
+  await expect(page.locator('[data-sample="prairie"]')).toHaveAttribute("aria-pressed", "true");
+  await ready(page);
+  await expect
+    .poll(() =>
+      page
+        .locator("#t-stage-light")
+        .evaluate((el) => getComputedStyle(el).getPropertyValue("--u-color-primary")),
+    )
+    .not.toBe(before);
+  await expect(page.locator("#t-name")).toHaveValue("Draftline Realty");
+  await expect(page.locator("#t-name")).not.toHaveValue(/my-brand/);
+});
+
+test("what we changed shows your color beside the one used, and hides moves too small to see", async ({
+  page,
+}) => {
+  await page.goto(URL + "#1.draftline-realty.f5d90a.2f7d5b.c8402a..f");
+  await ready(page);
+  const change = page.locator(".t-change").first();
+  await expect(change).toBeVisible();
+  await expect(change.locator(".t-swatch")).toHaveCount(2);
+  await expect(change).toContainText(/Darkened( slightly)? so white button text stays readable\./);
+  await page.goto(URL + "#1.draftline-realty.1b6a8a.2f7d5b.c8402a..f");
+  await page.reload();
+  await ready(page);
+  await expect(page.locator(".t-change")).toHaveCount(0);
+  await expect(page.locator("#t-changes-list")).toContainText("too small to see");
+});
+
+test("the locked panel shows the status colors and the focus ring with a lock", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  const items = page.locator("#t-locked-list li");
+  await expect(items).toHaveCount(5);
+  await expect(items.locator("svg use[href$='u-icon-lock']")).toHaveCount(5);
+  await expect(page.locator("#t-locked-text")).toHaveText(
+    "Status colors never change with your brand, so a red 'Sold' is never confused with your logo color.",
+  );
+  await expect(page.locator("#t-locked-focus")).toContainText("focus ring is locked too");
+});
+
+test("the downloads lead with brand.css and keep the developer choices closed", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  await expect(page.locator("#t-download-css")).toContainText("Download brand.css");
+  await expect(page.locator("#t-install")).toBeVisible();
+  await expect(page.locator("#t-copy-install")).toBeVisible();
+  await expect(page.locator("#t-copy-link")).toBeVisible();
+  await expect(page.locator("#t-dev")).toHaveJSProperty("open", false);
+  await expect(page.locator("#t-download-json")).toBeHidden();
+  await expect(page.locator("#t-snippet-source")).toBeHidden();
+});
+
+test("the preview is a Draftline page whose listings come from the shared dataset", async ({ page }) => {
+  await page.goto(URL);
+  await ready(page);
+  const stage = page.locator("#t-stage-light");
+  await expect(stage.locator(".u-card")).toHaveCount(3);
+  await expect(stage.locator(".t-photo img")).toBeVisible();
+  await expect(stage.locator(".t-glass__badge")).toBeVisible();
+  await expect(stage.locator(".t-components")).toHaveJSProperty("open", false);
+  await expect(stage.locator("#c-actions-light")).toBeHidden();
+  await expect(stage.locator('[data-t="name"]')).toHaveText("Draftline Realty");
+});
+
+test("at 1280px the page is at most 60% of its old 6,716px height", async ({ page }) => {
+  const size = page.viewportSize();
+  test.skip(size.width !== 1280, "measured at 1280");
+  await page.goto(URL);
+  await ready(page);
+  await page.waitForLoadState("load");
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  expect(height).toBeLessThanOrEqual(Math.round(6716 * 0.6));
+});
+
+for (const scheme of ["light", "dark"])
+  test(`axe passes in ${scheme} with the sheet, the badge and the disclosures`, async ({ page }) => {
+    await page.addInitScript((s) => localStorage.setItem("u-docs-theme", s), scheme);
+    await page.goto(URL);
+    await ready(page);
+    await page.locator("#t-stage-light .t-components > summary").first().click();
+    const results = await new AxeBuilder({ page }).setLegacyMode().withTags(AA).analyze();
+    expect(
+      results.violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`),
+    ).toEqual([]);
+    if (await phone(page)) {
+      await openColors(page);
+      const sheet = await new AxeBuilder({ page }).setLegacyMode().withTags(AA).analyze();
+      expect(sheet.violations.map((v) => v.id)).toEqual([]);
+    }
+  });

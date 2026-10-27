@@ -8,15 +8,15 @@ export const BRAND_NAME = /^(?!constructor$)[a-z][a-z0-9-]*$/;
 
 // Sample brand shown before anyone picks anything. "neutral" is unset: the engine derives it from primary.
 export const DEFAULTS = Object.freeze({
-  name: "my-brand",
+  name: "draftline-realty",
   colors: Object.freeze({ primary: "#1b6a8a", secondary: "#2f7d5b", tertiary: "#c8402a", neutral: "" }),
   material: "frosted",
 });
 
-// "#1B6A8A", "1b6a8a", "#abc" and " #abc " all read as a color; anything else is not one.
+// "#1B6A8A", "1b6a8a", "#abc", " #abc " and a pasted "1b 6a 8a" all read as a color; anything else is not.
 export function parseHex(text) {
   const value = String(text ?? "")
-    .trim()
+    .replace(/\s+/g, "")
     .replace(/^#/, "")
     .toLowerCase();
   if (/^[0-9a-f]{3}$/.test(value)) return "#" + [...value].map((c) => c + c).join("");
@@ -113,6 +113,11 @@ export function installSnippet(name, file, source = "hosted", cdn = {}) {
   ].join("\n");
 }
 
+// The two lines most people need: the brand file and the attribute that turns it on.
+export function shortInstall(name, file = `${name}.css`) {
+  return [`<link rel="stylesheet" href="/${file}" />`, `<html lang="en" data-u-brand="${name}">`].join("\n");
+}
+
 // The report's pairs grouped by role, in report order.
 export function groupPairs(report) {
   const groups = new Map();
@@ -136,4 +141,69 @@ export function isBrandRole(brand, role) {
 export function glassOpacity(report, material, mode, contrast) {
   const row = report.glass.opacities.find((o) => o.mode === mode && o.contrast === contrast);
   return row ? row[material] : undefined;
+}
+
+// Three one-click starting palettes. Neutral is unset, so the engine follows the primary hue.
+export const SAMPLES = Object.freeze([
+  { id: "lakeshore", primary: "#1b6a8a", secondary: "#2f7d5b", tertiary: "#c8402a" },
+  { id: "prairie", primary: "#2f6b3a", secondary: "#8a5a12", tertiary: "#b5532a" },
+  { id: "brick", primary: "#9b2c2c", secondary: "#2f5d7c", tertiary: "#c9a227" },
+]);
+
+// What a person types as a brokerage name ("Draftline Realty") becomes the brand's id ("draftline-realty").
+export function slugify(text) {
+  return String(text ?? "")
+    .normalize("NFKD")
+    .replace(/[̀-ͯ]/g, "")
+    .toLowerCase()
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+// The words a share link's id stands for ("draftline-realty" -> "Draftline Realty").
+export function titleFromSlug(slug) {
+  return String(slug ?? "")
+    .split("-")
+    .filter(Boolean)
+    .map((w) => w[0].toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+// "color.on-surface" -> "on-surface"; every chart color reads as "chart".
+export const plainName = (name) =>
+  String(name)
+    .replace(/^(color|glass)\./, "")
+    .replace(/^chart-.*/, "chart");
+
+// What failed, one item per role, background, mode and contrast level, for the page to put in plain words.
+export function failingItems(report) {
+  const seen = new Map();
+  for (const p of report.pairs)
+    if (!p.pass) {
+      const key = [p.role, p.on, p.mode, p.contrast].join("|");
+      if (!seen.has(key))
+        seen.set(key, { role: plainName(p.role), on: plainName(p.on), mode: p.mode, contrast: p.contrast });
+    }
+  return [...seen.values()];
+}
+export const failingVision = (report) => report.cvd.combos.filter((c) => !c.pass);
+
+// Moves of the brand's own key colors at standard contrast in light mode, big enough to see (lightness 0 to
+// 1; three points is about the smallest change an eye picks out). `slot` is the key the color came from.
+export const VISIBLE_MOVE = 0.03;
+export function brandAdjustments(report) {
+  return report.moved
+    .filter(
+      (m) =>
+        m.from.startsWith("key.") &&
+        m.mode === "light" &&
+        m.contrast === "standard" &&
+        Math.abs(m.by) >= VISIBLE_MOVE,
+    )
+    .map((m) => ({
+      slot: m.from.slice(4),
+      role: plainName(m.role),
+      darker: m.by < 0,
+      slight: Math.abs(m.by) < 0.06,
+    }));
 }
