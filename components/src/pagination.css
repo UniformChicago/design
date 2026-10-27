@@ -26,6 +26,16 @@
   font-variant-numeric: tabular-nums;
 }
 
+/* The current-item marker: one token set for nav, tabs, navbar and pagination (tests/current-marker.spec.mjs
+   fails on drift). Vertical lists draw it on the inline-start edge, horizontal ones on the block-end edge, both
+   flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
+   status edge. aria-current or aria-selected drive it. */
+.u-pagination {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
+
 .u-pagination a {
   box-sizing: border-box;
   display: inline-flex;
@@ -55,7 +65,9 @@
 }
 
 .u-pagination a[aria-current="page"] {
-  border-color: var(--u-color-on-surface);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: var(--u-current-edge);
   font-weight: 600;
 }
 
@@ -123,8 +135,8 @@
 
 @media (forced-colors: active) {
   .u-pagination a[aria-current="page"] {
-    border-color: Highlight;
-    border-width: 2px;
+    box-shadow: none;
+    border-block-end: var(--u-current-size) solid Highlight;
   }
 
   .u-pagination a[aria-disabled="true"] {

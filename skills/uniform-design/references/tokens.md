@@ -26,6 +26,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-color-border`, `--u-color-border-strong`, `--u-color-brand`, `--u-color-chart-1`, `--u-color-chart-2`, `--u-color-chart-3`, `--u-color-chart-4`, `--u-color-chart-5`, `--u-color-chart-other`, `--u-color-danger`, `--u-color-danger-container`, `--u-color-focus`, `--u-color-info`, `--u-color-info-container`, `--u-color-inverse-surface`, `--u-color-link`, `--u-color-neutral-container`, `--u-color-on-inverse-surface`, `--u-color-on-primary`, `--u-color-on-surface`, `--u-color-on-surface-muted`, `--u-color-primary`, `--u-color-scheme`, `--u-color-scrim`, `--u-color-success`, `--u-color-success-container`, `--u-color-surface`, `--u-color-surface-raised`, `--u-color-track`, `--u-color-warning`, `--u-color-warning-container`
 
+## current
+
+`--u-current-color`, `--u-current-edge`, `--u-current-size`
+
 ## density
 
 `--u-density-cell`, `--u-density-control`, `--u-density-control-pad`, `--u-density-gap`, `--u-density-pad`, `--u-density-row`

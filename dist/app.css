@@ -1025,6 +1025,12 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
   font-variant-numeric: tabular-nums;
 }
 
+.u-pagination {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
+
 .u-pagination a {
   box-sizing: border-box;
   display: inline-flex;
@@ -1054,7 +1060,9 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 }
 
 .u-pagination a[aria-current="page"] {
-  border-color: var(--u-color-on-surface);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: var(--u-current-edge);
   font-weight: 600;
 }
 
@@ -1121,8 +1129,8 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 
 @media (forced-colors: active) {
   .u-pagination a[aria-current="page"] {
-    border-color: Highlight;
-    border-width: 2px;
+    box-shadow: none;
+    border-block-end: var(--u-current-size) solid Highlight;
   }
 
   .u-pagination a[aria-disabled="true"] {
@@ -1781,6 +1789,12 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   background: var(--u-color-link);
 }
 .u-tabs {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
+
+.u-tabs {
   display: grid;
   gap: var(--u-space-4);
   min-inline-size: 0;
@@ -1818,7 +1832,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   min-block-size: var(--u-target-coarse);
   padding: var(--u-space-2) var(--u-space-3);
   border: 0;
-  border-block-end: 2px solid transparent;
   border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
   background: transparent;
   color: var(--u-color-on-surface-muted);
@@ -1847,7 +1860,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 
 .u-tabs__tab[aria-selected="true"] {
-  border-block-end-color: var(--u-color-brand);
+  box-shadow: var(--u-current-edge);
   color: var(--u-color-on-surface);
 }
 
@@ -1874,7 +1887,8 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 
 @media (forced-colors: active) {
   .u-tabs__tab[aria-selected="true"] {
-    border-block-end: 4px solid Highlight;
+    box-shadow: none;
+    border-block-end: var(--u-current-size) solid Highlight;
   }
 }
 .u-task-list {

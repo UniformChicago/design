@@ -184,16 +184,22 @@ eachBundle(["navbar"], () => {
   });
 
   test.describe("rail and skip link", () => {
-    test("the selected rail item keeps a thicker edge in forced colors", async ({ page, browserName }) => {
+    test("the selected rail item is marked by a Highlight edge in forced colors", async ({
+      page,
+      browserName,
+    }) => {
       test.skip(browserName !== "chromium", "forced colors is emulated in Chromium");
       await page.emulateMedia({ forcedColors: "active" });
       await openKit(page, rail);
-      const width = (i) =>
+      const edge = (i) =>
         page
           .locator(".u-nav a")
           .nth(i)
-          .evaluate((el) => parseFloat(getComputedStyle(el).borderInlineStartWidth));
-      expect(await width(0)).toBeGreaterThan(await width(1));
+          .evaluate((el) => getComputedStyle(el).borderInlineStartColor);
+      // The edge is the same width on every item (nothing shifts); only the current one is drawn.
+      const [current, other] = [await edge(0), await edge(1)];
+      expect(current).not.toBe(other);
+      expect(other).toBe(await page.evaluate(() => getComputedStyle(document.body).backgroundColor));
     });
 
     test("the skip link is hidden until focused, then shows inside the viewport, also right to left", async ({

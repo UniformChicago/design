@@ -26,6 +26,7 @@ Every component is held to these before it is called stable. Each item is a test
 - [ ] Icon-only controls (close, dismiss, previous, next, toolbar) are `.u-icon-button`: a 44px rounded square with the text-button radius and a 20px icon at a 2px stroke, with `u-icon-button--overlay` over photos and maps. Never a circle: circles are for the brand dot, avatars and status markers. `tests/icon-buttons.spec.mjs` fails on drift.
 - [ ] Status color always carries a glyph; status tags are ledger: hairline, colored inline-start edge, line-icon marker (one shared drawing in `theme.css`, ink centered on its optical center, `tests/status-marker.spec.mjs` fails on drift); phone sheets centre their grab handle in a bar inside the sheet.
 - [ ] Waiting is the kit's one busy spinner and one busy pulse (`base.css`: `u-busy-spin`, `u-busy-pulse`, one opacity range, reduced motion handled once); a component names its element there and never declares its own loop. `tests/unit/busy.test.mjs` fails on a copy.
+- [ ] "You are here" is one marker: `--u-current-size` and `--u-current-color` (brand, never a status role), a vertical edge on side navigation and a flush block-end edge of the same thickness on tabs, navbar and pagination, driven by `aria-current` or `aria-selected`; a breadcrumb's current item is weight only. `tests/current-marker.spec.mjs` fails on drift.
 - [ ] A new shared rule lands with its drift test and a line here.
 
 ## Presentation: every block earns its place

@@ -8,6 +8,16 @@
   list-style: none;
 }
 
+/* The current-item marker: one token set for nav, tabs, navbar and pagination (tests/current-marker.spec.mjs
+   fails on drift). Vertical lists draw it on the inline-start edge, horizontal ones on the block-end edge, both
+   flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
+   status edge. aria-current or aria-selected drive it. */
+.u-nav {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
+
 .u-nav :is(a, button) {
   display: flex;
   justify-content: space-between;
@@ -16,7 +26,7 @@
   min-height: var(--u-density-row);
   padding: 6px 10px;
   border: 0;
-  border-inline-start: 2px solid var(--u-color-border);
+  border-inline-start: var(--u-current-size) solid transparent;
   border-radius: 0;
   background: transparent;
   color: var(--u-color-on-surface-muted);
@@ -41,10 +51,9 @@
   color: var(--u-color-on-surface);
 }
 
-/* Selected: the pressed layer, which the current item keeps while it is hovered. */
+/* Selected: the shared marker and a heavier weight; no fill. */
 .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-inline-start-color: var(--u-color-brand);
-  background: var(--u-state-pressed-layer);
+  border-inline-start-color: var(--u-current-color);
   color: var(--u-color-on-surface);
   font-weight: 600;
 }
@@ -56,10 +65,13 @@
   }
 }
 
-/* Forced colors drop the pressed layer, so the selected item is marked by a thick edge in the highlight
-   color; the others keep a thin one. */
+/* Forced colors: the marker is the highlight color. */
 @media (forced-colors: active) {
+  .u-nav :is(a, button) {
+    border-inline-start-color: Canvas;
+  }
+
   .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-    border-inline-start: 4px solid Highlight;
+    border-inline-start-color: Highlight;
   }
 }
