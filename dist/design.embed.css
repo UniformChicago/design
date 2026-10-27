@@ -2932,7 +2932,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   }
 }
 .u-root .u-card {
-  --u-card-ratio: 3 / 2;
+  --u-card-ratio: 4 / 3;
   position: relative;
 
   isolation: isolate;
@@ -2959,12 +2959,28 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   block-size: 100%;
   object-fit: cover;
 }
-.u-root .u-card__status {
+.u-root .u-card__tools {
   position: absolute;
-  inset-block-start: var(--u-space-3);
-  inset-inline-start: var(--u-space-3);
-  background: var(--u-color-surface-raised);
-  color: var(--u-color-on-surface);
+  inset-block-start: var(--u-space-2);
+  inset-inline-end: var(--u-space-2);
+  z-index: var(--u-z-raised);
+  display: flex;
+  gap: var(--u-space-2);
+}
+.u-root .u-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--u-space-1) var(--u-space-3);
+}
+.u-root .u-card__status {
+  flex: none;
+}
+.u-root .u-card__sample {
+  align-self: flex-start;
+  margin-block-start: auto;
+  color: var(--u-color-on-surface-muted);
 }
 .u-root .u-card__body {
   display: flex;
@@ -2998,12 +3014,25 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-card__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--u-space-1) var(--u-space-4);
+  gap: var(--u-space-1) var(--u-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--u-font-size-small);
   font-variant-numeric: tabular-nums;
+}
+.u-root .u-card__facts > li + li::before {
+  content: "·";
+  margin-inline-end: var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+}
+@supports (content: "a" / "b") {
+  .u-root .u-card__facts > li + li::before {
+    content: "·" / "";
+  }
+}
+.u-root .u-card__facts abbr {
+  text-decoration: none;
 }
 .u-root .u-card__facts > li {
   display: inline-flex;
@@ -3084,12 +3113,18 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   color: var(--u-color-on-surface-muted);
 }
 .u-root .u-card--horizontal {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  --u-card-ratio: 16 / 10;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
-.u-root .u-card--horizontal .u-card__media {
-  aspect-ratio: auto;
-  min-block-size: 11rem;
+.u-root .u-card--horizontal > .u-card__media {
+  flex: 1 1 clamp(180px, 32%, 320px);
+  max-inline-size: 100%;
+  align-self: flex-start;
+}
+.u-root .u-card--horizontal > .u-card__body {
+  flex: 999 1 14rem;
+  min-inline-size: 0;
 }
 @media (forced-colors: active) {
   .u-root .u-card {

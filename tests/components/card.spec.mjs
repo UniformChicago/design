@@ -13,9 +13,9 @@ const SCRIPTS = ["strings.js", "format.js"];
 
 const listing = ({ img = photo, facts = "", state = "", extra = "" } = {}) => `
 <article id="card" class="u-card" ${state}>
-  <div class="u-card__media"><img src="${img}" alt="Illustrative house" width="640" height="427" /><span class="u-tag u-card__status">Pending</span></div>
+  <div class="u-card__media"><img src="${img}" alt="Illustrative house" width="640" height="427" /></div>
   <div class="u-card__body">
-    <p class="u-card__price" id="price">$425,000</p>
+    <div class="u-card__head"><p class="u-card__price" id="price">$425,000</p><span class="u-tag u-card__status">Pending</span></div>
     <h3 class="u-card__title"><a class="u-card__link" href="#open">12 Example Street</a></h3>
     <p class="u-card__meta">Example City</p>
     ${facts}
@@ -118,8 +118,11 @@ test.describe("the whole card is the link", () => {
 
   test("the card's accessible name is its title and the button keeps its own", async ({ page }) => {
     await openData(page, markup);
-    await expect(page.getByRole("link", { name: "12 Example Street" })).toHaveCount(1);
-    await expect(page.getByRole("button", { name: "Save" })).toHaveAttribute("aria-pressed", "true");
+    await expect(page.getByRole("link", { name: "The Charcoal & Brick Rowhouse" })).toHaveCount(1);
+    await expect(page.getByRole("button", { name: "Save The Charcoal & Brick Rowhouse" })).toHaveAttribute(
+      "aria-pressed",
+      "false",
+    );
   });
 });
 
@@ -160,7 +163,7 @@ test.describe("photo box", () => {
       page.locator(`#${id} .u-card__media`).evaluate((el) => el.getBoundingClientRect().toJSON());
     const before = await box("a");
     expect(before.width).toBeGreaterThan(200);
-    expect(Math.abs(before.height - before.width / 1.5)).toBeLessThan(1);
+    expect(Math.abs(before.height - before.width / (4 / 3))).toBeLessThan(1);
     release();
     await page.locator("#a img").evaluate((img) => img.decode());
     const after = await box("a");
@@ -312,7 +315,7 @@ test.describe("states", () => {
     await expect(page.locator("#card .u-card__status")).toHaveText("Sold");
   });
 
-  test("the status tag sits over the start corner of the photo, mirrored in right-to-left", async ({
+  test("the status tag sits beside the price below the photo, never over it, in either direction", async ({
     page,
   }) => {
     for (const dir of ["ltr", "rtl"]) {
@@ -321,9 +324,7 @@ test.describe("states", () => {
         document.querySelector("#card .u-card__media").getBoundingClientRect().toJSON(),
         document.querySelector("#card .u-card__status").getBoundingClientRect().toJSON(),
       ]);
-      if (dir === "ltr") expect(tag.left - media.left).toBeLessThan(20);
-      else expect(media.right - tag.right).toBeLessThan(20);
-      expect(tag.top - media.top).toBeLessThan(20);
+      expect(tag.top).toBeGreaterThanOrEqual(media.bottom - 1);
     }
   });
 

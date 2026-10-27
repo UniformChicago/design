@@ -3,7 +3,7 @@
    whole card is the target while any button inside it (u-card__action) stays above it and keeps its own press.
    <article class="u-card"><h3 class="u-card__title"><a class="u-card__link" href="…">Title</a></h3>…</article> */
 .u-card {
-  --u-card-ratio: 3 / 2;
+  --u-card-ratio: 4 / 3;
   position: relative;
   /* Its own stacking context, so the link's cover and the buttons above it stay inside the card. */
   isolation: isolate;
@@ -34,13 +34,36 @@
   object-fit: cover;
 }
 
-/* A status over the photo (Pending, Sold). It is text in a tag; the tag's fill only keeps it legible. */
-.u-card__status {
+/* Icon buttons over the photo (save, a menu). They sit above the link's cover and keep their own press, focus
+   ring and 44px target; write them as u-icon-button u-icon-button--overlay. */
+.u-card__tools {
   position: absolute;
-  inset-block-start: var(--u-space-3);
-  inset-inline-start: var(--u-space-3);
-  background: var(--u-color-surface-raised);
-  color: var(--u-color-on-surface);
+  inset-block-start: var(--u-space-2);
+  inset-inline-end: var(--u-space-2);
+  z-index: var(--u-z-raised);
+  display: flex;
+  gap: var(--u-space-2);
+}
+
+/* The status (Active, Pending, Under contract, Sold, Coming soon) is a ledger tag under the photo, beside the
+   price, never drawn on the photo. */
+.u-card__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--u-space-1) var(--u-space-3);
+}
+
+.u-card__status {
+  flex: none;
+}
+
+/* One small ledger tag outside the photo says the photo is a sample, in place of a caption drawn on it. */
+.u-card__sample {
+  align-self: flex-start;
+  margin-block-start: auto;
+  color: var(--u-color-on-surface-muted);
 }
 
 .u-card__body {
@@ -81,12 +104,29 @@
 .u-card__facts {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--u-space-1) var(--u-space-4);
+  gap: var(--u-space-1) var(--u-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
   font-size: var(--u-font-size-small);
   font-variant-numeric: tabular-nums;
+}
+
+/* Written as a line: 3 bd · 2 ba · 1,400 sq ft. The separator is generated and empty to assistive technology. */
+.u-card__facts > li + li::before {
+  content: "·";
+  margin-inline-end: var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+}
+
+@supports (content: "a" / "b") {
+  .u-card__facts > li + li::before {
+    content: "·" / "";
+  }
+}
+
+.u-card__facts abbr {
+  text-decoration: none;
 }
 
 .u-card__facts > li {
@@ -193,15 +233,23 @@
   color: var(--u-color-on-surface-muted);
 }
 
-/* Room for the photo beside the text: two columns when the card is wide enough for both, one when it is not. */
+/* Compact row for map and list results: the photo at the start (32% of the card, 180px to 320px, 16:10), the
+   details beside it. Where the card is too narrow for both, the details wrap under the photo. */
 .u-card--horizontal {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  --u-card-ratio: 16 / 10;
+  flex-direction: row;
+  flex-wrap: wrap;
 }
 
-.u-card--horizontal .u-card__media {
-  aspect-ratio: auto;
-  min-block-size: 11rem;
+.u-card--horizontal > .u-card__media {
+  flex: 1 1 clamp(180px, 32%, 320px);
+  max-inline-size: 100%;
+  align-self: flex-start;
+}
+
+.u-card--horizontal > .u-card__body {
+  flex: 999 1 14rem;
+  min-inline-size: 0;
 }
 
 @media (forced-colors: active) {
