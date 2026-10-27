@@ -93,7 +93,7 @@ test("the docs home page leads with a page title, and examples never use a headi
   const home = read("_site/index.html");
   assert.match(
     home,
-    /<main id="main" class="s-main">\s*<header class="s-intro">\s*<h1 class="u-page-title">Uniform Design/,
+    /<main id="main" class="s-main">\s*(?:<div class="s-contents-bar">[\s\S]*?<\/div>\s*)?<header class="s-intro s-hero">\s*<h1 class="u-page-title">Uniform Design/,
   );
   assert.doesNotMatch(read("site/examples/typography.html"), /<h[1-6]/);
 });

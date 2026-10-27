@@ -451,8 +451,6 @@ html {
   padding-inline-start: var(--u-space-3);
   color: var(--u-color-on-surface-muted);
   font: 500 var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-mono);
-  text-transform: uppercase;
-  letter-spacing: var(--u-letter-spacing-wide);
 }
 .s-navsub ul {
   margin-bottom: var(--u-space-2);

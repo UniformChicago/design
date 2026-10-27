@@ -394,7 +394,7 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
     <svg
       class="u-bar-chart"
       role="img"
-      aria-label="Monthly sample revenue, thousands of dollars: Jan Revenue 40; Feb Revenue 75; Mar Revenue 55; Apr Revenue 90; May Revenue 60; Jun Revenue 50"
+      aria-label="Monthly commission revenue, thousands of dollars: Jan Revenue 40; Feb Revenue 75; Mar Revenue 55; Apr Revenue 90; May Revenue 60; Jun Revenue 50"
       data-u-domain="0 90"
       data-u-range="18 156"
     >
@@ -480,11 +480,11 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
         class="u-table"
         role="region"
         tabindex="0"
-        aria-label="Monthly sample revenue, thousands of dollars"
+        aria-label="Monthly commission revenue, thousands of dollars"
       >
         <table>
           <caption class="u-sr">
-            Monthly sample revenue, thousands of dollars
+            Monthly commission revenue, thousands of dollars
           </caption>
           <thead>
             <tr>
@@ -521,13 +521,15 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
         </table>
       </div>
     </details>
-    <figcaption class="u-hint">Sample revenue by month, thousands of dollars. Bars start at zero.</figcaption>
+    <figcaption class="u-hint">
+      Commission revenue by month, thousands of dollars. Bars start at zero.
+    </figcaption>
   </figure>
   <figure class="u-stack">
     <svg
       class="u-bar-chart u-bar-chart--stacked"
       role="img"
-      aria-label="Sample listings by quarter: Q1 Active 12, Pending 5, Closed 8; Q2 Active 15, Pending 7, Closed 9; Q3 Active 11, Pending 6, Closed 12; Q4 Active 18, Pending 9, Closed 10"
+      aria-label="Listings by quarter: Q1 Active 12, Pending 5, Closed 8; Q2 Active 15, Pending 7, Closed 9; Q3 Active 11, Pending 6, Closed 12; Q4 Active 18, Pending 9, Closed 10"
       data-u-domain="0 37"
       data-u-range="18 156"
       data-u-stack=""
@@ -670,14 +672,14 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
       <li><span class="u-legend__swatch" data-u-series="3"></span>Closed</li>
     </ul>
     <figcaption class="u-hint">
-      Sample listings by quarter, stacked by status. Each stack is labeled with its total.
+      Listings by quarter, stacked by status. Each stack is labeled with its total.
     </figcaption>
   </figure>
   <figure class="u-stack">
     <svg
       class="u-sparkline u-sparkline--plot"
       role="img"
-      aria-label="Sample visits and inquiries by month: Jan Visits 120, Inquiries 30; Feb Visits 150, Inquiries 42; Mar Visits 135, Inquiries 38; Apr Visits 180, Inquiries 55; May Visits 210, Inquiries 61; Jun Visits 190, Inquiries 52"
+      aria-label="Visits and inquiries by month: Jan Visits 120, Inquiries 30; Feb Visits 150, Inquiries 42; Mar Visits 135, Inquiries 38; Apr Visits 180, Inquiries 55; May Visits 210, Inquiries 61; Jun Visits 190, Inquiries 52"
       data-u-domain="0 210"
       data-u-range="18 156"
     >
@@ -819,16 +821,14 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
       <li><span class="u-legend__swatch" data-u-series="1"></span>Visits</li>
       <li><span class="u-legend__swatch" data-u-series="2"></span>Inquiries</li>
     </ul>
-    <figcaption class="u-hint">
-      Sample visits and inquiries by month. The vertical scale starts at zero.
-    </figcaption>
+    <figcaption class="u-hint">Visits and inquiries by month. The vertical scale starts at zero.</figcaption>
   </figure>
   <figure class="u-stack">
     <p class="u-meta">52 views in week 11, up from 10 in week 1</p>
     <svg
       class="u-sparkline"
       role="img"
-      aria-label="Sample weekly views: Week 1 Views 10; Week 2 Views 18; Week 3 Views 14; Week 4 Views 28; Week 5 Views 24; Week 6 Views 44; Week 7 Views 34; Week 8 Views 48; Week 9 Views 40; Week 10 Views 46; Week 11 Views 52"
+      aria-label="Weekly views: Week 1 Views 10; Week 2 Views 18; Week 3 Views 14; Week 4 Views 28; Week 5 Views 24; Week 6 Views 44; Week 7 Views 34; Week 8 Views 48; Week 9 Views 40; Week 10 Views 46; Week 11 Views 52"
       data-u-domain="10 52"
       data-u-range="22 46"
     >
@@ -861,7 +861,7 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
       <text class="u-sparkline__value" x="91.67%" y="39.29%" data-u-states="52">High 52</text>
     </svg>
     <figcaption class="u-hint">
-      Sample weekly views. The first, last, highest and lowest points are labeled.
+      Weekly views. The first, last, highest and lowest points are labeled.
     </figcaption>
   </figure>
 </div>

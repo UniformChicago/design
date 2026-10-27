@@ -755,7 +755,7 @@ const buildNav = (order) => {
       body = Object.keys(SUBGROUPS)
         .map((sub) => {
           const inSub = own.filter((o) => subOf(o.id) === sub);
-          return `<div class="s-navsub"><p class="s-subgroup">${sub}</p><ul class="u-nav">${inSub.map(item).join("")}</ul></div>`;
+          return `<div class="s-navsub"><p class="u-eyebrow s-subgroup">${sub}</p><ul class="u-nav">${inSub.map(item).join("")}</ul></div>`;
         })
         .join("");
     } else body = `<ul class="u-nav">${own.map(item).join("")}</ul>`;
