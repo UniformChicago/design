@@ -35,7 +35,7 @@ test("every overlay header has the same title role and the same close position",
   await page.setViewportSize({ width: 1280, height: 800 });
   await openKit(page, page_);
   const seen = {};
-  await page.getByRole("button", { name: "Review action" }).click();
+  await page.getByRole("button", { name: "Review offer" }).click();
   seen.dialog = await page.evaluate(`(${measure})(document.getElementById("example-dialog"))`);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "About this price" }).click();
@@ -58,7 +58,7 @@ test("every overlay header has the same title role and the same close position",
 test("a phone sheet's close button keeps the same inline-end offset as the dialog's", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
   await openKit(page, page_);
-  await page.getByRole("button", { name: "Review action" }).click();
+  await page.getByRole("button", { name: "Review offer" }).click();
   const dialog = await page.evaluate(`(${measure})(document.getElementById("example-dialog"))`);
   await page.keyboard.press("Escape");
   await page.getByRole("link", { name: "Filters" }).click();
@@ -71,7 +71,7 @@ test("a phone sheet's close button keeps the same inline-end offset as the dialo
 test("the footer puts the primary action at the inline end", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await openKit(page, page_);
-  await page.getByRole("button", { name: "Review action" }).click();
+  await page.getByRole("button", { name: "Review offer" }).click();
   const [cancel, confirm, surface] = await Promise.all([
     page.getByRole("button", { name: "Cancel" }).boundingBox(),
     page.getByRole("button", { name: "Confirm" }).boundingBox(),
@@ -85,11 +85,11 @@ test("a destructive dialog has a verb-labelled danger primary and starts on the 
   page,
 }) => {
   await openKit(page, page_);
-  await page.getByRole("button", { name: "Delete sample" }).first().click();
-  const modal = page.getByRole("alertdialog", { name: "Delete this sample?" });
+  await page.getByRole("button", { name: "Delete draft" }).first().click();
+  const modal = page.getByRole("alertdialog", { name: "Delete this draft listing?" });
   await expect(modal).toBeVisible();
-  await expect(modal.getByRole("button", { name: "Keep sample" })).toBeFocused();
-  await expect(modal.getByRole("button", { name: "Delete sample" })).toHaveClass(/u-button--danger/);
+  await expect(modal.getByRole("button", { name: "Keep draft" })).toBeFocused();
+  await expect(modal.getByRole("button", { name: "Delete draft" })).toHaveClass(/u-button--danger/);
   await expect(modal.locator(".u-status")).toBeVisible();
 });
 
@@ -99,7 +99,7 @@ test("the sticky footer stays in view above the safe area when a phone dialog sc
     page,
     page_.replace("No records will be changed.", "No records will be changed. ".repeat(60)),
   );
-  await page.getByRole("button", { name: "Review action" }).click();
+  await page.getByRole("button", { name: "Review offer" }).click();
   const footer = page.locator("#example-dialog .u-overlay__footer");
   await expect(footer).toBeInViewport({ ratio: 1 });
   await expect(page.locator("#example-dialog .u-overlay__footer")).toHaveCSS("position", "sticky");

@@ -175,14 +175,14 @@ test("code headers retain their height when copy controls are revealed", async (
 
 test("the dialog example opens, confirms and restores focus", async ({ page }) => {
   await page.goto(SITE + "/#dialogs");
-  const trigger = page.getByRole("button", { name: "Review action", exact: true });
+  const trigger = page.getByRole("button", { name: "Review offer", exact: true });
   await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Confirm sample action" });
+  const dialog = page.getByRole("dialog", { name: "Accept this offer?" });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Confirm", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
-  await expect(page.locator("#example-dialog-status")).toContainText("Sample action confirmed");
+  await expect(page.locator("#example-dialog-status")).toContainText("Offer accepted");
 });
 
 test("dashboard task changes preserve panel positions", async ({ page }) => {
@@ -412,6 +412,32 @@ test("the typography specimen is one Draftline listing header annotated with its
     .locator(".u-card__price")
     .evaluate((el) => getComputedStyle(el).fontVariantNumeric);
   expect(tabular).toContain("tabular-nums");
+});
+
+test("demo content is Draftline data: no Example, Sample or placeholder wording outside the one note", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  const found = await page.evaluate(() => {
+    const word = /\b(example|sample|placeholder|lorem)s?\b|Jordan Rivera|Sam Lee/i;
+    const out = [];
+    for (const demo of document.querySelectorAll(".s-preview")) {
+      const pieces = [demo.innerText];
+      for (const el of demo.querySelectorAll("[aria-label], [alt], [placeholder], [title]"))
+        for (const a of ["aria-label", "alt", "placeholder", "title"])
+          if (el.getAttribute(a)) pieces.push(el.getAttribute(a));
+      for (const text of pieces)
+        if (word.test(text)) out.push(text.match(word)[0] + " in " + (demo.closest("section")?.id ?? "?"));
+    }
+    return out;
+  });
+  expect(found).toEqual([]);
+  // One honesty note for the whole page, never repeated.
+  const notes = await page
+    .locator("main")
+    .getByText(/Example data:/)
+    .count();
+  expect(notes).toBe(1);
 });
 
 test("the first screen has a live listing strip, three entries and a numbered Start path", async ({

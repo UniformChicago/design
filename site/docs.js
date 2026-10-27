@@ -209,7 +209,7 @@ document.addEventListener("keydown", (event) => {
 if (globalThis.UniformContextMenu) globalThis.UniformContextMenu.mount(document);
 document.addEventListener("uniform:context-action", (event) => {
   if (event.detail.trigger.dataset.uContextMenu === "example-context") {
-    document.getElementById("example-context-status").textContent = "Sample opened for review.";
+    document.getElementById("example-context-status").textContent = "Offer opened for review.";
   }
 });
 
@@ -221,14 +221,14 @@ else document.addEventListener("DOMContentLoaded", mountExamples, { once: true }
 document
   .getElementById("toast-archive")
   ?.addEventListener("click", (event) =>
-    globalThis.UniformInteractions?.toast("Example archived.", { undo() {}, near: event.currentTarget }),
+    globalThis.UniformInteractions?.toast("Listing archived.", { undo() {}, near: event.currentTarget }),
   );
 document.addEventListener("uniform:dialog-close", (event) => {
   if (event.target.dataset.uDialogOpen !== "example-dialog") return;
   document.getElementById("example-dialog-status").textContent =
     event.detail.value === "confirmed"
-      ? "Sample action confirmed. No records were changed."
-      : "Action canceled. Your sample stays in place.";
+      ? "Offer accepted. Nothing was changed."
+      : "Canceled. The offer stays as it was.";
 });
 
 // Animate components into view as you scroll out of the landing page

@@ -12,6 +12,7 @@ for (const width of [320, 390]) {
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.goto(SITE + "/#theme");
+    await page.locator("#theme .s-fold > summary").click();
     const table = page.locator(".s-theme-table");
     await table.scrollIntoViewIfNeeded();
     const names = await table.locator("code").evaluateAll((codes) =>
