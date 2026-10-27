@@ -132,14 +132,17 @@ test("a marker counts only in the same element, before or after its words", () =
 test("the status-glyph check stays linear on long inputs", () => {
   // Growth, not wall time: quadrupling the input should cost about four times as much (a quadratic pass
   // costs about sixteen). The ratio holds on a loaded machine where a fixed time budget does not.
-  const time = (source) => {
-    const runs = [];
-    for (let i = 0; i < 3; i++) {
-      const started = performance.now();
-      lintDesign(source, catalog);
-      runs.push(performance.now() - started);
-    }
-    return runs.sort((a, b) => a - b)[1];
+  // Small and large runs are interleaved and each keeps its fastest of five, so a burst of load on a busy
+  // machine slows both sides alike instead of skewing the ratio.
+  const pair = (small, large) => {
+    const best = [Infinity, Infinity];
+    for (let i = 0; i < 5; i++)
+      [small, large].forEach((source, side) => {
+        const started = performance.now();
+        lintDesign(source, catalog);
+        best[side] = Math.min(best[side], performance.now() - started);
+      });
+    return best;
   };
   const cases = {
     braces: (n) => "a{".repeat(n * 25),
@@ -151,8 +154,8 @@ test("the status-glyph check stays linear on long inputs", () => {
       `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x'.repeat(n * 2)}`,
   };
   for (const [name, make] of Object.entries(cases)) {
-    const small = Math.max(time(make(20000)), 5);
-    const large = time(make(80000));
+    const [measured, large] = pair(make(20000), make(80000));
+    const small = Math.max(measured, 5);
     assert.ok(large / small < 9, `${name}: 4x the input took ${(large / small).toFixed(1)}x as long`);
   }
 });

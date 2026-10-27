@@ -100,9 +100,9 @@ test("an ordinary brand keeps the kit's chart colors: it is solved alone against
 });
 
 test("one brand solves fast: the shipped brands and the chart search are not part of a call", () => {
-  // The best of three calls, so a busy machine does not decide the result. Solving every shipped brand and
+  // The best of five calls, so a busy machine does not decide the result. Solving every shipped brand and
   // searching the chart palette, as the build does, takes several times as long.
-  const times = [0, 1, 2].map((i) => {
+  const times = [0, 1, 2, 3, 4].map((i) => {
     const start = performance.now();
     bundled.createTheme({ name: `speed-${i}`, colors: { primary: "#d0021b" } });
     return performance.now() - start;
