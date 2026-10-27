@@ -37,6 +37,7 @@
     "mapList.announceLoading": "Map loading. Results remain available.",
     "mapList.announceError": "Map unavailable. Results remain available.",
     "mapList.selectRecord": "Select {title}",
+    "mapList.photoOpen": "Open photo {index} of {total}: {room}",
     "mapList.layers": "Layers",
     "mapList.layersLabel": "Map layers",
     "mapList.layerShown": "{layer} shown on the map.",
@@ -679,7 +680,14 @@
           // The record's own photo; a record without one shows no photo rather than the previous record's.
           const own = card.querySelector("img");
           if (photo.tagName === "IMG") {
-            if (own) photo.src = own.src;
+            if (own) {
+              photo.src = own.src;
+              const link = photo.closest("a[href]");
+              if (link) link.href = own.src;
+              // The record's own room name: the first part of its caption ("Exterior · sample").
+              const room = card.querySelector("figcaption")?.textContent.split("\u00b7")[0].trim();
+              if (room) photo.alt = room;
+            }
             (photo.closest("figure") || photo).hidden = !own;
           } else {
             photo.setAttribute(
@@ -688,6 +696,20 @@
             );
           }
         }
+        // Each photo is a link to its file (the viewer part opens it); its name says which photo it is.
+        const opens = [...root.querySelectorAll("[data-u-selection-facts] a.u-gallery__open")].filter(
+          (link) => !link.closest("figure")?.hidden,
+        );
+        opens.forEach((link, at) =>
+          link.setAttribute(
+            "aria-label",
+            t("mapList.photoOpen", {
+              index: at + 1,
+              total: opens.length,
+              room: link.querySelector("img")?.alt || "",
+            }),
+          ),
+        );
         for (const [key, value] of Object.entries({
           kind: field(card, "kind"),
           area: field(card, "area") || t("mapList.areaNone"),
