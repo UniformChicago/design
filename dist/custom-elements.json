@@ -187,6 +187,27 @@
     },
     {
       "kind": "javascript-module",
+      "path": "dist/icons-theme.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformDocsTheme",
+          "description": ""
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformDocsTheme",
+          "declaration": {
+            "name": "UniformDocsTheme",
+            "module": "dist/icons-theme.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
       "path": "dist/interactions.js",
       "declarations": [
         {

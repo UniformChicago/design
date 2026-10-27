@@ -254,14 +254,17 @@ test("the docs site's inline icons are the vendored Lucide drawings", () => {
   }
 });
 
-test("the icon reference page lists every icon at 16, 20 and 24 from the sprite", () => {
+test("the icon browser lists every icon, with the symbol id for each size the detail panel will show", () => {
   const page = read("dist/icons.html");
   for (const icon of icons) {
     assert.ok(page.includes(`data-icon="${icon.name}"`), icon.name);
     for (const size of SIZES)
-      assert.ok(page.includes(`#${symbolId(icon.name, icon.optical ? size : 24)}"`), `${icon.name} ${size}`);
+      assert.ok(
+        page.includes(`data-s${size}="${symbolId(icon.name, icon.optical ? size : 24)}"`),
+        `${icon.name} ${size}`,
+      );
   }
-  assert.doesNotMatch(page, /\sstyle=|<script|data:/);
+  assert.doesNotMatch(page, /\sstyle=|<script(?![^>]*\ssrc=)|data:/);
 });
 
 test("directional icons are flagged mirror in the manifest and mirrored by icon.css under :dir(rtl)", () => {
