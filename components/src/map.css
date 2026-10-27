@@ -161,6 +161,12 @@ u-map-list {
   max-width: 320px;
 }
 
+/* The property sheet's photos open the viewer but are the sheet's whole photo experience: each fills the
+   strip, with no peek of the next (the gallery's peek is for a listing's hero strip). */
+.u-map__sheet .u-gallery[data-u-viewer] .u-gallery__photos > figure:not(:only-child) {
+  flex-basis: 100%;
+}
+
 /* The clear-selection control is a .u-icon-button.u-icon-button--overlay in the panel's header row: its own
    line above the photos, at the end, so it never covers an image at rest. */
 .u-map__dismiss {

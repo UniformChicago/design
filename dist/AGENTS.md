@@ -3511,7 +3511,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior</figcaption>
+          <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
         <h2 class="u-card__title">Courtyard house</h2>
@@ -3553,7 +3553,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior</figcaption>
+          <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
         <h2 class="u-card__title">Terrace apartment</h2>
@@ -3595,7 +3595,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior</figcaption>
+          <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
         <h2 class="u-card__title">Garden house</h2>
@@ -3637,7 +3637,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior</figcaption>
+          <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
         <h2 class="u-card__title">Courtyard flat</h2>
@@ -3677,7 +3677,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior</figcaption>
+          <figcaption>Exterior · AI-generated sample</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
         <h2 class="u-card__title">Corner studio</h2>
@@ -3850,19 +3850,19 @@ Integration:
                   alt="Exterior"
                   loading="lazy"
               /></a>
-              <figcaption>Exterior</figcaption>
+              <figcaption>Exterior · AI-generated sample</figcaption>
             </figure>
             <figure>
               <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
                 ><img src="/design/gallery/img/modern_interior.jpg" alt="Living space" loading="lazy"
               /></a>
-              <figcaption>Living space</figcaption>
+              <figcaption>Living space · AI-generated sample</figcaption>
             </figure>
             <figure>
               <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
                 ><img src="/design/gallery/img/outdoor_space.jpg" alt="Outdoor space" loading="lazy"
               /></a>
-              <figcaption>Outdoor space</figcaption>
+              <figcaption>Outdoor space · AI-generated sample</figcaption>
             </figure>
           </div>
         </div>
