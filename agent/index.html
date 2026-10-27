@@ -7,52 +7,293 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'"
     />
-    <title>Agent contract · Uniform Design</title>
+    <title>Build with an AI agent · Uniform Design</title>
     <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="agent.css" />
     <script src="../workflows/theme.js"></script>
     <script src="../dist/catalog.js"></script>
+    <script src="../dist/behaviors/core.js" defer></script>
+    <script src="../dist/behaviors/tabs.js" defer></script>
     <script type="module" src="webmcp.mjs"></script>
+    <script type="module" src="page.mjs"></script>
   </head>
   <body class="u-root">
     <main class="u-workspace">
       <a href="../">Uniform Design</a>
-      <h1 class="u-page-title">Agent contract<span class="u-dot" aria-hidden="true"></span></h1>
+      <h1 class="u-page-title">Build with an AI agent<span class="u-dot" aria-hidden="true"></span></h1>
       <p class="u-lede">
-        Discover a pattern. Read its contract. Compose with supported components. Validate the result.
+        Connect Claude Code, Cursor or any MCP client, and it builds pages from the kit's real components.
       </p>
-      <div class="u-stack">
-        <section class="u-panel">
-          <h2 class="u-section-heading">Start here</h2>
-          <ul>
-            <li><a href="../dist/catalog.json">Versioned catalog: contracts, tokens and exact markup</a></li>
-            <li><a href="../dist/AGENTS.md">Generated agent instructions and examples</a></li>
-            <li><a href="../llms.txt">llms.txt</a> and <a href="../llms-full.txt">llms-full.txt</a></li>
-            <li><a href="../dist/agent-tools.json">Tool definitions with JSON Schemas</a></li>
-            <li><a href="../dist/shadcn/registry.json">shadcn theme registry</a></li>
-            <li><a href="../dist/custom-elements.json">Custom Elements Manifest</a></li>
-            <li><a href="../workflows/">Multi-step intake fixture</a></li>
-            <li><a href="../workflows/dashboard.html">Status dashboard fixture</a></li>
-            <li><a href="../workflows/workspace.html">Searchable collection fixture</a></li>
-            <li><a href="../workflows/map.html">Map and list</a></li>
-            <li><a href="../workflows/states.html">Core state fixtures</a></li>
-          </ul>
-        </section>
-        <section class="u-panel">
-          <h2 class="u-section-heading">Read-only tools</h2>
-          <p id="tool-status" role="status">
-            Static contracts are available above. WebMCP needs a compatible browser and an HTTP(S) origin.
+      <div class="a-layout">
+        <div class="a-journey u-stack">
+          <ol class="a-steps">
+            <li class="u-panel" id="connect">
+              <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">1</span> Connect</h2>
+              <p>
+                Point your agent at the kit's tool server. These commands run it from a checkout of the kit;
+                replace <code class="u-code">/path/to/design</code> with where you cloned it.
+              </p>
+              <div class="u-tabs" data-u-tabs-label="Your agent">
+                <section class="u-tabs__panel" id="agent-claude">
+                  <h3 class="u-tabs__heading">Claude Code</h3>
+                  <div class="a-cmd">
+                    <pre
+                      class="u-code a-code"
+                      id="cmd-claude"
+                      tabindex="0"
+                      aria-label="Claude Code command"
+                      data-command
+                    >
+claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
+                    <button type="button" class="u-button a-copy" data-a-copy="cmd-claude" hidden>
+                      Copy
+                    </button>
+                  </div>
+                </section>
+                <section class="u-tabs__panel" id="agent-cursor">
+                  <h3 class="u-tabs__heading">Cursor</h3>
+                  <p class="u-meta">
+                    Save as <code class="u-code">.cursor/mcp.json</code> in your project, or
+                    <code class="u-code">~/.cursor/mcp.json</code> for every project.
+                  </p>
+                  <div class="a-cmd">
+                    <pre
+                      class="u-code a-code"
+                      id="cmd-cursor"
+                      tabindex="0"
+                      aria-label="Cursor configuration"
+                      data-command
+                    >
+{
+  "mcpServers": {
+    "uniform-design": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/path/to/design/mcp/stdio.mjs"]
+    }
+  }
+}</pre>
+                    <button type="button" class="u-button a-copy" data-a-copy="cmd-cursor" hidden>
+                      Copy
+                    </button>
+                  </div>
+                </section>
+                <section class="u-tabs__panel" id="agent-other">
+                  <h3 class="u-tabs__heading">Other</h3>
+                  <p class="u-meta">
+                    Any client that starts a local tool server takes the same command and arguments. Save as
+                    <code class="u-code">.mcp.json</code> at your project root.
+                  </p>
+                  <div class="a-cmd">
+                    <pre
+                      class="u-code a-code"
+                      id="cmd-other"
+                      tabindex="0"
+                      aria-label="Generic MCP configuration"
+                      data-command
+                    >
+{
+  "mcpServers": {
+    "uniform-design": {
+      "command": "node",
+      "args": ["/path/to/design/mcp/stdio.mjs"]
+    }
+  }
+}</pre>
+                    <button type="button" class="u-button a-copy" data-a-copy="cmd-other" hidden>Copy</button>
+                  </div>
+                </section>
+              </div>
+              <p>
+                <strong>Working when</strong> your agent lists a server named
+                <code class="u-code">uniform-design</code> with nine tools, from
+                <code class="u-code">list_design</code> to <code class="u-code">doctor</code>.
+              </p>
+              <p class="u-meta">
+                After the npm package is published, the same server starts with
+                <code class="u-code">npx -y @uniformchicago/design mcp</code>. It does not work before then.
+              </p>
+            </li>
+            <li class="u-panel" id="ask">
+              <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">2</span> Ask</h2>
+              <p>Paste this into your agent, and change the page to the one you need.</p>
+              <div class="a-cmd">
+                <pre class="u-code a-code a-prose" id="cmd-prompt" tabindex="0" aria-label="Prompt">
+Build a Draftline Realty listings page with Uniform Design. Read llms.txt or the uniform-design skill first, use only catalog classes, and run the design lint before you answer.</pre>
+                <button type="button" class="u-button a-copy" data-a-copy="cmd-prompt" hidden>Copy</button>
+              </div>
+            </li>
+            <li class="u-panel" id="verify">
+              <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">3</span> Verify</h2>
+              <p>
+                Run both checks on the page the agent wrote. Lint checks the page's markup; doctor checks the
+                project for classes, colors and files the kit does not know.
+              </p>
+              <div class="a-cmd">
+                <pre class="u-code a-code" id="cmd-lint" tabindex="0" aria-label="Lint command" data-command>
+node /path/to/design/cli/design.mjs lint page.html</pre>
+                <button type="button" class="u-button a-copy" data-a-copy="cmd-lint" hidden>Copy</button>
+              </div>
+              <div class="a-cmd">
+                <pre
+                  class="u-code a-code"
+                  id="cmd-doctor"
+                  tabindex="0"
+                  aria-label="Doctor command"
+                  data-command
+                >
+node /path/to/design/cli/design.mjs doctor page.html</pre>
+                <button type="button" class="u-button a-copy" data-a-copy="cmd-doctor" hidden>Copy</button>
+              </div>
+              <div class="a-results">
+                <div>
+                  <p><span class="u-tag u-tag--ok">All clear</span></p>
+                  <pre class="u-code a-code a-prose" tabindex="0" aria-label="Sample passing result">
+Focused design checks passed (1 file). Run browser and accessibility tests separately.</pre>
+                </div>
+                <div>
+                  <p><span class="u-tag u-tag--warn">Finding</span></p>
+                  <pre class="u-code a-code a-prose" tabindex="0" aria-label="Sample finding">
+page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported classes; do not invent u-* names.</pre>
+                </div>
+              </div>
+              <p class="u-meta">
+                Both exit with 0 when clean and 1 when they find something, so a script or the agent itself
+                can stop on a finding. Sample output, shortened.
+              </p>
+            </li>
+          </ol>
+
+          <section class="u-panel" aria-labelledby="limits-heading">
+            <h2 class="u-section-heading" id="limits-heading">What the agent can and can't do</h2>
+            <div class="a-limits">
+              <div>
+                <h3 class="u-heading">It can</h3>
+                <ul>
+                  <li>Read the catalog of components, patterns and tokens.</li>
+                  <li>Return exact markup and tokens to build with.</li>
+                  <li>Check classes, tokens and inline styles in a page.</li>
+                  <li>Generate a brand theme from key colors.</li>
+                </ul>
+              </div>
+              <div>
+                <h3 class="u-heading">It can't</h3>
+                <ul>
+                  <li>Change your data or your application's settings.</li>
+                  <li>
+                    Certify accessibility. Lint is static: it checks names and structure, not how the page
+                    behaves.
+                  </li>
+                  <li>Use components or colors that are not in the catalog.</li>
+                </ul>
+              </div>
+            </div>
+            <p>
+              A person reviews the result: run lint and doctor, check both themes, and review accessibility.
+            </p>
+          </section>
+
+          <section class="u-panel" aria-labelledby="files-heading">
+            <h2 class="u-section-heading" id="files-heading">Files for agents</h2>
+            <ul class="a-files">
+              <li>
+                <a href="../dist/catalog.json">Catalog</a>
+                <span class="u-tag">JSON</span>
+                <span class="u-meta">Every component and pattern, with its rules and exact markup.</span>
+              </li>
+              <li>
+                <a href="../dist/AGENTS.md">Agent instructions</a>
+                <span class="u-tag">Markdown</span>
+                <span class="u-meta">The same rules as one file to use as your project's instructions.</span>
+              </li>
+              <li>
+                <a href="../llms.txt">llms.txt</a>
+                <span class="u-tag">Text</span>
+                <span class="u-meta">A plain index for agents and AI builders that read the web.</span>
+              </li>
+            </ul>
+            <details class="a-more">
+              <summary>More files</summary>
+              <ul class="a-files">
+                <li>
+                  <a href="../llms-full.txt">llms-full.txt</a>
+                  <span class="u-tag">Text</span>
+                  <span class="u-meta">The whole catalog in one plain file.</span>
+                </li>
+                <li>
+                  <a href="../dist/agent-tools.json">agent-tools.json</a>
+                  <span class="u-tag">JSON</span>
+                  <span class="u-meta">The tools an agent can call, with their input shapes.</span>
+                </li>
+                <li>
+                  <a href="../dist/shadcn/registry.json">shadcn registry</a>
+                  <span class="u-tag">JSON</span>
+                  <span class="u-meta">The kit's themes for projects that use shadcn.</span>
+                </li>
+                <li>
+                  <a href="../dist/custom-elements.json">Custom Elements Manifest</a>
+                  <span class="u-tag">JSON</span>
+                  <span class="u-meta">Script and element details for editors.</span>
+                </li>
+                <li>
+                  <a href="../workflows/">Intake flow</a>
+                  <span class="u-tag">Page</span>
+                  <span class="u-meta">A multi-step form built from the kit.</span>
+                </li>
+                <li>
+                  <a href="../workflows/dashboard.html">Status dashboard</a>
+                  <span class="u-tag">Page</span>
+                  <span class="u-meta">A dashboard built from the kit.</span>
+                </li>
+                <li>
+                  <a href="../workflows/workspace.html">Searchable collection</a>
+                  <span class="u-tag">Page</span>
+                  <span class="u-meta">A searchable list built from the kit.</span>
+                </li>
+                <li>
+                  <a href="../workflows/map.html">Map and list</a>
+                  <span class="u-tag">Page</span>
+                  <span class="u-meta">Listings on a map beside a list.</span>
+                </li>
+                <li>
+                  <a href="../workflows/states.html">Empty, loading and error states</a>
+                  <span class="u-tag">Page</span>
+                  <span class="u-meta">How the kit's components look in each state.</span>
+                </li>
+              </ul>
+            </details>
+          </section>
+
+          <section class="u-panel" aria-labelledby="see-heading">
+            <h2 class="u-section-heading" id="see-heading">See it work</h2>
+            <p>
+              Load what an agent receives when it asks for the map and list recipe. This reads the catalog on
+              this page; nothing is sent anywhere.
+            </p>
+            <p>
+              <button type="button" class="u-button" id="see-button" hidden>Show the recipe</button>
+            </p>
+            <p id="see-status" role="status" class="u-meta"></p>
+            <pre class="u-code a-see" id="see-output" tabindex="0" aria-label="Recipe result" hidden></pre>
+          </section>
+
+          <p class="a-webmcp">
+            <span class="u-tag" id="webmcp-tag">WebMCP: not detected, optional</span>
           </p>
-          <p class="u-hint">
-            Tools read the packaged catalog only. They do not inspect forms, access saved drafts or change
-            application data.
-          </p>
-          <pre class="u-code" tabindex="0" aria-label="Agent commands">
-node scripts/design.mjs recipe map-list
-node scripts/design.mjs list
-node scripts/design.mjs component select
-node scripts/design.mjs pattern multi-step-intake
-node scripts/lint-design.mjs path/to/page.html</pre>
-        </section>
+        </div>
+
+        <aside class="a-aside" aria-labelledby="get-heading">
+          <div class="u-panel">
+            <h2 class="u-section-heading" id="get-heading">What you get</h2>
+            <ul class="a-get">
+              <li>Pages built from real components, not invented class names.</li>
+              <li>Nine read-only tools: look up, validate and theme.</li>
+              <li>Colors and sizes from the kit's tokens, in light and dark.</li>
+              <li>A project check that finds anything outside the catalog.</li>
+            </ul>
+            <p class="u-meta">The tools never send anything to a server or write to your project.</p>
+          </div>
+        </aside>
       </div>
     </main>
   </body>

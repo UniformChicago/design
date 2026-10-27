@@ -1,0 +1,138 @@
+/* Layout and small parts for the agent page. Values come from tokens only. */
+.u-root .s-agent-main {
+  max-width: 1200px;
+}
+.a-layout {
+  display: grid;
+  gap: var(--u-space-6);
+  align-items: start;
+}
+@media (min-width: 80em) {
+  .a-layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+  .a-aside {
+    position: sticky;
+    inset-block-start: calc(var(--s-header-height, 4rem) + var(--u-space-4));
+  }
+}
+.a-journey {
+  min-width: 0;
+}
+.a-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--u-space-5);
+}
+.a-steps > li {
+  min-width: 0;
+}
+.a-num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.75em;
+  margin-inline-end: var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+}
+.a-cmd {
+  display: grid;
+  gap: var(--u-space-2);
+  justify-items: start;
+  margin-block: var(--u-space-3);
+}
+.a-cmd .a-code {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+}
+.u-root .s-agent-main pre.a-code {
+  overflow-x: visible;
+}
+.a-code {
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.a-prose {
+  font-family: var(--u-font-sans);
+  font-weight: 400;
+}
+.a-results {
+  display: grid;
+  gap: var(--u-space-3);
+}
+@media (min-width: 48em) {
+  .a-results {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.a-results p {
+  margin-block: 0 var(--u-space-2);
+}
+.a-limits {
+  display: grid;
+  gap: var(--u-space-4);
+}
+@media (min-width: 48em) {
+  .a-limits {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.a-files {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--u-space-3);
+}
+.a-files li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-1) var(--u-space-3);
+}
+.a-files .u-meta {
+  flex-basis: 100%;
+}
+.a-more {
+  margin-block-start: var(--u-space-4);
+}
+.a-more > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--u-color-link);
+  font-weight: 600;
+  cursor: pointer;
+}
+.a-more[open] > summary {
+  margin-block-end: var(--u-space-3);
+}
+.u-root .s-agent-main pre.a-see {
+  margin: 0;
+  max-height: 24rem;
+  overflow: auto;
+  white-space: pre;
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+}
+.u-root .s-agent-main pre.a-see[hidden] {
+  display: none;
+}
+.a-get {
+  margin: 0 0 var(--u-space-3);
+  padding-inline-start: var(--u-space-4);
+  display: grid;
+  gap: var(--u-space-2);
+}
+.a-webmcp {
+  margin: 0;
+}
