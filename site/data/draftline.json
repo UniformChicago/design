@@ -1,0 +1,1244 @@
+{
+  "note": "Fictional brokerage, people and listings. Photos are AI-generated samples.",
+  "demoDate": "2026-11-02",
+  "brokerage": {
+    "id": "draftline",
+    "name": "Draftline Realty",
+    "fictional": true
+  },
+  "people": [
+    {
+      "id": "broker-rowan",
+      "role": "Managing broker",
+      "name": "Rowan Ashgrove",
+      "initials": "RA",
+      "isYou": true
+    },
+    {
+      "id": "agent-imogen",
+      "role": "Agent",
+      "name": "Imogen Tallowby",
+      "initials": "IT"
+    },
+    {
+      "id": "agent-desmond",
+      "role": "Agent",
+      "name": "Desmond Fairweather",
+      "initials": "DF"
+    },
+    {
+      "id": "agent-priya",
+      "role": "Agent",
+      "name": "Priya Lanternwick",
+      "initials": "PL"
+    },
+    {
+      "id": "client-tobias",
+      "role": "Buyer",
+      "name": "Tobias Merrifield",
+      "initials": "TM"
+    },
+    {
+      "id": "client-wren",
+      "role": "Buyer",
+      "name": "Wren Halloway",
+      "initials": "WH"
+    },
+    {
+      "id": "client-odalys",
+      "role": "Seller",
+      "name": "Odalys Brightwater",
+      "initials": "OB"
+    },
+    {
+      "id": "client-cormac",
+      "role": "Seller",
+      "name": "Cormac Eldermere",
+      "initials": "CE"
+    },
+    {
+      "id": "agent-assistant",
+      "role": "Assistant",
+      "name": "Draftline assistant",
+      "initials": "DA",
+      "isAgent": true
+    }
+  ],
+  "properties": [
+    {
+      "id": "bungalow",
+      "name": "The Northfield Brick Bungalow",
+      "neighborhood": "maple-grove-park",
+      "neighborhoodLabel": "Maple Grove Park (Fictional)",
+      "price": 645000,
+      "facts": {
+        "beds": 3,
+        "baths": 2,
+        "sqft": 1400,
+        "lotSqft": 3750,
+        "yearBuilt": 1926
+      },
+      "status": "Pending",
+      "dealId": "deal-bungalow",
+      "media": {
+        "photos": [
+          {
+            "id": "bungalow-exterior-front",
+            "room": "Front exterior",
+            "planRoom": "porch",
+            "alt": "Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window",
+            "caption": "Front facade blueprint with limestone trim, covered porch, and octagonal bay",
+            "focal": {
+              "x": 0.5,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/bungalow/exterior-front-480.webp",
+              "960": "media/bungalow/exterior-front-960.webp",
+              "1600": "media/bungalow/exterior-front-1600.webp"
+            },
+            "fallback": "media/bungalow/exterior-front-960.jpg"
+          },
+          {
+            "id": "bungalow-exterior-front-dusk",
+            "room": "Front exterior at dusk",
+            "planRoom": "porch",
+            "alt": "Dusk architectural blueprint of the brick bungalow showing illuminated window bays and front porch",
+            "caption": "Front elevation at dusk with warm interior glazing highlights",
+            "focal": {
+              "x": 0.5,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/bungalow/exterior-front-dusk-480.webp",
+              "960": "media/bungalow/exterior-front-dusk-960.webp",
+              "1600": "media/bungalow/exterior-front-dusk-1600.webp"
+            },
+            "fallback": "media/bungalow/exterior-front-dusk-960.jpg"
+          },
+          {
+            "id": "bungalow-exterior-rear-yard",
+            "room": "Rear yard",
+            "planRoom": "kitchen",
+            "alt": "Rear yard architectural blueprint showing back steps, lawn, and detached brick garage",
+            "caption": "Rear elevation, yard, and detached alley garage",
+            "focal": {
+              "x": 0.48,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/exterior-rear-yard-480.webp",
+              "960": "media/bungalow/exterior-rear-yard-960.webp",
+              "1600": "media/bungalow/exterior-rear-yard-1600.webp"
+            },
+            "fallback": "media/bungalow/exterior-rear-yard-960.jpg"
+          },
+          {
+            "id": "bungalow-garage-alley",
+            "room": "Garage",
+            "planRoom": "laundry",
+            "alt": "Architectural blueprint detail of the detached two-car brick garage off the rear alley",
+            "caption": "Detached brick garage and rear alley access",
+            "focal": {
+              "x": 0.52,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/garage-alley-480.webp",
+              "960": "media/bungalow/garage-alley-960.webp",
+              "1600": "media/bungalow/garage-alley-1600.webp"
+            },
+            "fallback": "media/bungalow/garage-alley-960.jpg"
+          },
+          {
+            "id": "bungalow-living-1",
+            "room": "Living room",
+            "planRoom": "living",
+            "alt": "Architectural blueprint of the living room facing the street bay window with mid-century sofa and walnut table",
+            "caption": "Living room with front window bay and white oak flooring",
+            "focal": {
+              "x": 0.5,
+              "y": 0.52
+            },
+            "webp": {
+              "480": "media/bungalow/living-1-480.webp",
+              "960": "media/bungalow/living-1-960.webp",
+              "1600": "media/bungalow/living-1-1600.webp"
+            },
+            "fallback": "media/bungalow/living-1-960.jpg"
+          },
+          {
+            "id": "bungalow-living-2",
+            "room": "Living room",
+            "planRoom": "living",
+            "alt": "Reverse-angle architectural blueprint from the living room looking open toward the dining room and kitchen",
+            "caption": "Open sightline from living area through the dining room",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/living-2-480.webp",
+              "960": "media/bungalow/living-2-960.webp",
+              "1600": "media/bungalow/living-2-1600.webp"
+            },
+            "fallback": "media/bungalow/living-2-960.jpg"
+          },
+          {
+            "id": "bungalow-dining-1",
+            "room": "Dining room",
+            "planRoom": "dining",
+            "alt": "Architectural blueprint of the dining area with walnut table, six chairs, and matte black chandelier",
+            "caption": "Dining space open to the renovated kitchen",
+            "focal": {
+              "x": 0.5,
+              "y": 0.52
+            },
+            "webp": {
+              "480": "media/bungalow/dining-1-480.webp",
+              "960": "media/bungalow/dining-1-960.webp",
+              "1600": "media/bungalow/dining-1-1600.webp"
+            },
+            "fallback": "media/bungalow/dining-1-960.jpg"
+          },
+          {
+            "id": "bungalow-kitchen-1",
+            "room": "Kitchen",
+            "planRoom": "kitchen",
+            "alt": "Architectural blueprint of the kitchen with sage-green lower cabinets, white uppers, and quartz island",
+            "caption": "Kitchen with sage lower cabinetry, quartz counters, and brass hardware",
+            "focal": {
+              "x": 0.5,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/bungalow/kitchen-1-480.webp",
+              "960": "media/bungalow/kitchen-1-960.webp",
+              "1600": "media/bungalow/kitchen-1-1600.webp"
+            },
+            "fallback": "media/bungalow/kitchen-1-960.jpg"
+          },
+          {
+            "id": "bungalow-kitchen-2",
+            "room": "Kitchen",
+            "planRoom": "kitchen",
+            "alt": "Secondary architectural blueprint angle of the kitchen showing sink wall, matte black faucet, and island",
+            "caption": "Kitchen island and casement window over the sink",
+            "focal": {
+              "x": 0.52,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/kitchen-2-480.webp",
+              "960": "media/bungalow/kitchen-2-960.webp",
+              "1600": "media/bungalow/kitchen-2-1600.webp"
+            },
+            "fallback": "media/bungalow/kitchen-2-960.jpg"
+          },
+          {
+            "id": "bungalow-kitchen-detail",
+            "room": "Kitchen detail",
+            "planRoom": "kitchen",
+            "alt": "Detailed architectural blueprint close-up of quartz countertop, drawer pulls, and cabinet joinery",
+            "caption": "Cabinet joinery, quartz counter edge, and brushed brass pulls",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/kitchen-detail-480.webp",
+              "960": "media/bungalow/kitchen-detail-960.webp",
+              "1600": "media/bungalow/kitchen-detail-1600.webp"
+            },
+            "fallback": "media/bungalow/kitchen-detail-960.jpg"
+          },
+          {
+            "id": "bungalow-primary-bedroom-1",
+            "room": "Primary bedroom",
+            "planRoom": "primary-bedroom",
+            "alt": "Architectural blueprint of the rear primary bedroom with walnut platform bed and black-framed windows",
+            "caption": "Primary bedroom at the quiet rear corner of the home",
+            "focal": {
+              "x": 0.5,
+              "y": 0.52
+            },
+            "webp": {
+              "480": "media/bungalow/primary-bedroom-1-480.webp",
+              "960": "media/bungalow/primary-bedroom-1-960.webp",
+              "1600": "media/bungalow/primary-bedroom-1-1600.webp"
+            },
+            "fallback": "media/bungalow/primary-bedroom-1-960.jpg"
+          },
+          {
+            "id": "bungalow-primary-bedroom-2",
+            "room": "Primary bedroom",
+            "planRoom": "primary-bedroom",
+            "alt": "Second architectural blueprint angle of the primary bedroom showing walnut dresser and en-suite doorway",
+            "caption": "Primary bedroom view toward the en-suite bath",
+            "focal": {
+              "x": 0.48,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/primary-bedroom-2-480.webp",
+              "960": "media/bungalow/primary-bedroom-2-960.webp",
+              "1600": "media/bungalow/primary-bedroom-2-1600.webp"
+            },
+            "fallback": "media/bungalow/primary-bedroom-2-960.jpg"
+          },
+          {
+            "id": "bungalow-primary-bath-1",
+            "room": "Primary bath",
+            "planRoom": "primary-bath",
+            "alt": "Architectural blueprint of the primary bathroom with walnut vanity, quartz top, and walk-in glass shower",
+            "caption": "En-suite primary bath with matte black fixtures and walk-in shower",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/primary-bath-1-480.webp",
+              "960": "media/bungalow/primary-bath-1-960.webp",
+              "1600": "media/bungalow/primary-bath-1-1600.webp"
+            },
+            "fallback": "media/bungalow/primary-bath-1-960.jpg"
+          },
+          {
+            "id": "bungalow-bedroom-2",
+            "room": "Bedroom 2",
+            "planRoom": "bedroom-2",
+            "alt": "Architectural blueprint of the second bedroom with walnut bed frame and double casement windows",
+            "caption": "Second bedroom off the central hallway",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/bedroom-2-480.webp",
+              "960": "media/bungalow/bedroom-2-960.webp",
+              "1600": "media/bungalow/bedroom-2-1600.webp"
+            },
+            "fallback": "media/bungalow/bedroom-2-960.jpg"
+          },
+          {
+            "id": "bungalow-bedroom-3-office",
+            "room": "Bedroom 3 (study)",
+            "planRoom": "bedroom-3",
+            "alt": "Architectural blueprint of the third bedroom configured as a home office with built-in shelving and desk",
+            "caption": "Third bedroom / study with built-in walnut desk and shelving",
+            "focal": {
+              "x": 0.54,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/bungalow/bedroom-3-office-480.webp",
+              "960": "media/bungalow/bedroom-3-office-960.webp",
+              "1600": "media/bungalow/bedroom-3-office-1600.webp"
+            },
+            "fallback": "media/bungalow/bedroom-3-office-960.jpg"
+          },
+          {
+            "id": "bungalow-hall-bath",
+            "room": "Hall bath",
+            "planRoom": "hall-bath",
+            "alt": "Architectural blueprint of the full hallway bathroom with vanity, quartz counter, and tiled shower enclosure",
+            "caption": "Full hallway bath serving the secondary bedrooms",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/hall-bath-480.webp",
+              "960": "media/bungalow/hall-bath-960.webp",
+              "1600": "media/bungalow/hall-bath-1600.webp"
+            },
+            "fallback": "media/bungalow/hall-bath-960.jpg"
+          },
+          {
+            "id": "bungalow-laundry",
+            "room": "Laundry",
+            "planRoom": "laundry",
+            "alt": "Architectural blueprint of the laundry room with side-by-side washer and dryer, quartz folding counter, and upper cabinets",
+            "caption": "Dedicated laundry room with quartz folding counter and utility sink",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/laundry-480.webp",
+              "960": "media/bungalow/laundry-960.webp",
+              "1600": "media/bungalow/laundry-1600.webp"
+            },
+            "fallback": "media/bungalow/laundry-960.jpg"
+          },
+          {
+            "id": "bungalow-backyard-patio",
+            "room": "Patio",
+            "planRoom": "kitchen",
+            "alt": "Architectural blueprint of the rear patio with outdoor dining seating and landscaped yard",
+            "caption": "Rear paved patio and outdoor seating area",
+            "focal": {
+              "x": 0.5,
+              "y": 0.52
+            },
+            "webp": {
+              "480": "media/bungalow/backyard-patio-480.webp",
+              "960": "media/bungalow/backyard-patio-960.webp",
+              "1600": "media/bungalow/backyard-patio-1600.webp"
+            },
+            "fallback": "media/bungalow/backyard-patio-960.jpg"
+          }
+        ],
+        "panoramas": [
+          {
+            "id": "bungalow-pano-living",
+            "room": "Living room",
+            "planRoom": "living",
+            "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the open living and dining room",
+            "caption": "360° equirectangular panorama: Living & Dining Room",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/pano-living-480.webp",
+              "960": "media/bungalow/pano-living-960.webp",
+              "1600": "media/bungalow/pano-living-1600.webp",
+              "2048": "media/bungalow/pano-living-2048.webp"
+            },
+            "fallback": "media/bungalow/pano-living-960.jpg"
+          },
+          {
+            "id": "bungalow-pano-kitchen",
+            "room": "Kitchen",
+            "planRoom": "kitchen",
+            "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the renovated kitchen",
+            "caption": "360° equirectangular panorama: Kitchen",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/pano-kitchen-480.webp",
+              "960": "media/bungalow/pano-kitchen-960.webp",
+              "1600": "media/bungalow/pano-kitchen-1600.webp",
+              "2048": "media/bungalow/pano-kitchen-2048.webp"
+            },
+            "fallback": "media/bungalow/pano-kitchen-960.jpg"
+          },
+          {
+            "id": "bungalow-pano-primary-bedroom",
+            "room": "Primary bedroom",
+            "planRoom": "primary-bedroom",
+            "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the rear primary suite",
+            "caption": "360° equirectangular panorama: Primary Bedroom",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/bungalow/pano-primary-bedroom-480.webp",
+              "960": "media/bungalow/pano-primary-bedroom-960.webp",
+              "1600": "media/bungalow/pano-primary-bedroom-1600.webp",
+              "2048": "media/bungalow/pano-primary-bedroom-2048.webp"
+            },
+            "fallback": "media/bungalow/pano-primary-bedroom-960.jpg"
+          }
+        ],
+        "tour": [
+          {
+            "id": "bungalow-01-porch-to-entry",
+            "room": "Front porch",
+            "planRoom": "porch",
+            "video": "media/bungalow/tour/01-porch-to-entry.mp4",
+            "caption": "Stop 1: Front Porch to Entry (3D Panoramic Rotation)",
+            "alt": "3D panoramic rotation walkthrough video from the front porch into the living room entry",
+            "poster": {
+              "id": "bungalow-01-porch-to-entry",
+              "room": "Front porch",
+              "planRoom": "porch",
+              "alt": "Poster frame for Stop 1 walkthrough clip at the front porch entry",
+              "caption": "Stop 1 Poster: Front Porch to Entry",
+              "focal": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "webp": {
+                "480": "media/bungalow/tour/01-porch-to-entry-480.webp",
+                "960": "media/bungalow/tour/01-porch-to-entry-960.webp",
+                "1600": "media/bungalow/tour/01-porch-to-entry-1600.webp"
+              },
+              "fallback": "media/bungalow/tour/01-porch-to-entry-960.jpg"
+            }
+          },
+          {
+            "id": "bungalow-02-living-to-dining",
+            "room": "Living room",
+            "planRoom": "living",
+            "video": "media/bungalow/tour/02-living-to-dining.mp4",
+            "caption": "Stop 2: Living Room to Dining Room (3D Panoramic Rotation)",
+            "alt": "3D panoramic rotation walkthrough video sweeping from the front living bay to the dining room",
+            "poster": {
+              "id": "bungalow-02-living-to-dining",
+              "room": "Living room",
+              "planRoom": "living",
+              "alt": "Poster frame for Stop 2 walkthrough clip in the living and dining room",
+              "caption": "Stop 2 Poster: Living Room to Dining Room",
+              "focal": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "webp": {
+                "480": "media/bungalow/tour/02-living-to-dining-480.webp",
+                "960": "media/bungalow/tour/02-living-to-dining-960.webp",
+                "1600": "media/bungalow/tour/02-living-to-dining-1600.webp"
+              },
+              "fallback": "media/bungalow/tour/02-living-to-dining-960.jpg"
+            }
+          },
+          {
+            "id": "bungalow-03-kitchen",
+            "room": "Kitchen",
+            "planRoom": "kitchen",
+            "video": "media/bungalow/tour/03-kitchen.mp4",
+            "caption": "Stop 3: Kitchen (3D Panoramic Rotation)",
+            "alt": "3D panoramic rotation walkthrough video across the kitchen island and cabinetry",
+            "poster": {
+              "id": "bungalow-03-kitchen",
+              "room": "Kitchen",
+              "planRoom": "kitchen",
+              "alt": "Poster frame for Stop 3 walkthrough clip in the kitchen",
+              "caption": "Stop 3 Poster: Kitchen",
+              "focal": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "webp": {
+                "480": "media/bungalow/tour/03-kitchen-480.webp",
+                "960": "media/bungalow/tour/03-kitchen-960.webp",
+                "1600": "media/bungalow/tour/03-kitchen-1600.webp"
+              },
+              "fallback": "media/bungalow/tour/03-kitchen-960.jpg"
+            }
+          },
+          {
+            "id": "bungalow-04-hall-to-primary-bedroom",
+            "room": "Primary bedroom",
+            "planRoom": "primary-bedroom",
+            "video": "media/bungalow/tour/04-hall-to-primary-bedroom.mp4",
+            "caption": "Stop 4: Hallway to Primary Bedroom (3D Panoramic Rotation)",
+            "alt": "3D panoramic rotation walkthrough video entering the rear primary bedroom suite",
+            "poster": {
+              "id": "bungalow-04-hall-to-primary-bedroom",
+              "room": "Primary bedroom",
+              "planRoom": "primary-bedroom",
+              "alt": "Poster frame for Stop 4 walkthrough clip in the primary bedroom",
+              "caption": "Stop 4 Poster: Hallway to Primary Bedroom",
+              "focal": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "webp": {
+                "480": "media/bungalow/tour/04-hall-to-primary-bedroom-480.webp",
+                "960": "media/bungalow/tour/04-hall-to-primary-bedroom-960.webp",
+                "1600": "media/bungalow/tour/04-hall-to-primary-bedroom-1600.webp"
+              },
+              "fallback": "media/bungalow/tour/04-hall-to-primary-bedroom-960.jpg"
+            }
+          },
+          {
+            "id": "bungalow-05-primary-bath",
+            "room": "Primary bath",
+            "planRoom": "primary-bath",
+            "video": "media/bungalow/tour/05-primary-bath.mp4",
+            "caption": "Stop 5: Primary Bath (3D Panoramic Rotation)",
+            "alt": "3D panoramic rotation walkthrough video inside the en-suite primary bathroom",
+            "poster": {
+              "id": "bungalow-05-primary-bath",
+              "room": "Primary bath",
+              "planRoom": "primary-bath",
+              "alt": "Poster frame for Stop 5 walkthrough clip in the primary bathroom",
+              "caption": "Stop 5 Poster: Primary Bath",
+              "focal": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "webp": {
+                "480": "media/bungalow/tour/05-primary-bath-480.webp",
+                "960": "media/bungalow/tour/05-primary-bath-960.webp",
+                "1600": "media/bungalow/tour/05-primary-bath-1600.webp"
+              },
+              "fallback": "media/bungalow/tour/05-primary-bath-960.jpg"
+            }
+          },
+          {
+            "id": "bungalow-06-back-door-to-patio",
+            "room": "Laundry",
+            "planRoom": "laundry",
+            "video": "media/bungalow/tour/06-back-door-to-patio.mp4",
+            "caption": "Stop 6: Back Door to Rear Patio (3D Panoramic Rotation)",
+            "alt": "3D panoramic rotation walkthrough video stepping out the back door to the rear yard and patio",
+            "poster": {
+              "id": "bungalow-06-back-door-to-patio",
+              "room": "Laundry",
+              "planRoom": "laundry",
+              "alt": "Poster frame for Stop 6 walkthrough clip of the rear yard and patio",
+              "caption": "Stop 6 Poster: Back Door to Rear Patio",
+              "focal": {
+                "x": 0.5,
+                "y": 0.5
+              },
+              "webp": {
+                "480": "media/bungalow/tour/06-back-door-to-patio-480.webp",
+                "960": "media/bungalow/tour/06-back-door-to-patio-960.webp",
+                "1600": "media/bungalow/tour/06-back-door-to-patio-1600.webp"
+              },
+              "fallback": "media/bungalow/tour/06-back-door-to-patio-960.jpg"
+            }
+          }
+        ],
+        "plan": {
+          "src": "media/bungalow/floor-plan.svg",
+          "alt": "Top-down architectural SVG floor plan of the 3-bedroom bungalow with street-facing front porch and 11 interactive room hotspots",
+          "caption": "Interactive architectural floor plan (1,400 sq ft)"
+        }
+      }
+    },
+    {
+      "id": "courtyard",
+      "name": "The Cedar & Glass Courtyard Residence",
+      "neighborhood": "ravine-bluffs",
+      "neighborhoodLabel": "Ravine Bluffs (Fictional)",
+      "price": 1180000,
+      "facts": {
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 2350,
+        "lotSqft": 6200,
+        "yearBuilt": 2021
+      },
+      "status": "Coming soon",
+      "dealId": "deal-courtyard",
+      "media": {
+        "photos": [
+          {
+            "id": "courtyard-exterior",
+            "room": "Exterior",
+            "alt": "Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house",
+            "caption": "Modern single-story courtyard house elevation",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/exterior-480.webp",
+              "960": "media/courtyard/exterior-960.webp",
+              "1600": "media/courtyard/exterior-1600.webp"
+            },
+            "fallback": "media/courtyard/exterior-960.jpg"
+          },
+          {
+            "id": "courtyard-living",
+            "room": "Living room",
+            "alt": "Architectural blueprint of the courtyard house living room with floor-to-ceiling glass walls",
+            "caption": "Sunlit pavilion living room facing the central courtyard",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/living-480.webp",
+              "960": "media/courtyard/living-960.webp",
+              "1600": "media/courtyard/living-1600.webp"
+            },
+            "fallback": "media/courtyard/living-960.jpg"
+          },
+          {
+            "id": "courtyard-kitchen",
+            "room": "Kitchen",
+            "alt": "Architectural blueprint of the minimalist courtyard kitchen with waterfall island",
+            "caption": "Minimalist kitchen overlooking the courtyard garden",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/kitchen-480.webp",
+              "960": "media/courtyard/kitchen-960.webp",
+              "1600": "media/courtyard/kitchen-1600.webp"
+            },
+            "fallback": "media/courtyard/kitchen-960.jpg"
+          }
+        ],
+        "panoramas": [],
+        "tour": [],
+        "plan": null
+      }
+    },
+    {
+      "id": "condo",
+      "name": "The Lakeshore Mid-Rise Residence",
+      "neighborhood": "harbor-commons",
+      "neighborhoodLabel": "Harbor Commons (Fictional)",
+      "price": 515000,
+      "facts": {
+        "beds": 2,
+        "baths": 2,
+        "sqft": 1280,
+        "lotSqft": 0,
+        "yearBuilt": 1996
+      },
+      "status": "Under contract",
+      "dealId": "deal-condo",
+      "media": {
+        "photos": [
+          {
+            "id": "condo-exterior",
+            "room": "Exterior",
+            "alt": "Architectural blueprint elevation of a 1990s mid-rise residential condominium building",
+            "caption": "1990s mid-rise residential tower facade",
+            "focal": {
+              "x": 0.5,
+              "y": 0.45
+            },
+            "webp": {
+              "480": "media/condo/exterior-480.webp",
+              "960": "media/condo/exterior-960.webp",
+              "1600": "media/condo/exterior-1600.webp"
+            },
+            "fallback": "media/condo/exterior-960.jpg"
+          },
+          {
+            "id": "condo-living",
+            "room": "Living room",
+            "alt": "Architectural blueprint of the corner condo living space with full-height window mullions and light floors",
+            "caption": "Corner living room with floor-to-ceiling window wall",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/condo/living-480.webp",
+              "960": "media/condo/living-960.webp",
+              "1600": "media/condo/living-1600.webp"
+            },
+            "fallback": "media/condo/living-960.jpg"
+          },
+          {
+            "id": "condo-view",
+            "room": "View",
+            "alt": "Architectural blueprint view through floor-to-ceiling windows toward an unbranded urban skyline",
+            "caption": "Skyline view through floor-to-ceiling glazing",
+            "focal": {
+              "x": 0.5,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/condo/view-480.webp",
+              "960": "media/condo/view-960.webp",
+              "1600": "media/condo/view-1600.webp"
+            },
+            "fallback": "media/condo/view-960.jpg"
+          }
+        ],
+        "panoramas": [],
+        "tour": [],
+        "plan": null
+      }
+    },
+    {
+      "id": "greystone",
+      "name": "The Limestone Two-Flat Greystone",
+      "neighborhood": "founders-square",
+      "neighborhoodLabel": "Founders Square (Fictional)",
+      "price": 890000,
+      "facts": {
+        "beds": 4,
+        "baths": 3,
+        "sqft": 2900,
+        "lotSqft": 3125,
+        "yearBuilt": 1894
+      },
+      "status": "Sold",
+      "dealId": "deal-greystone",
+      "media": {
+        "photos": [
+          {
+            "id": "greystone-exterior",
+            "room": "Exterior",
+            "alt": "Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window",
+            "caption": "1890s rusticated limestone greystone facade with projecting bay",
+            "focal": {
+              "x": 0.5,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/greystone/exterior-480.webp",
+              "960": "media/greystone/exterior-960.webp",
+              "1600": "media/greystone/exterior-1600.webp"
+            },
+            "fallback": "media/greystone/exterior-960.jpg"
+          },
+          {
+            "id": "greystone-living",
+            "room": "Living room",
+            "alt": "Architectural blueprint of the greystone parlor with tall ceilings, front bay windows, and millwork trim",
+            "caption": "Front parlor with tall ceilings and bay window casings",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/greystone/living-480.webp",
+              "960": "media/greystone/living-960.webp",
+              "1600": "media/greystone/living-1600.webp"
+            },
+            "fallback": "media/greystone/living-960.jpg"
+          },
+          {
+            "id": "greystone-kitchen",
+            "room": "Kitchen",
+            "alt": "Architectural blueprint of the renovated greystone kitchen with tall cabinetry and center island",
+            "caption": "Renovated chef's kitchen with full-height cabinetry",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/greystone/kitchen-480.webp",
+              "960": "media/greystone/kitchen-960.webp",
+              "1600": "media/greystone/kitchen-1600.webp"
+            },
+            "fallback": "media/greystone/kitchen-960.jpg"
+          }
+        ],
+        "panoramas": [],
+        "tour": [],
+        "plan": null
+      }
+    },
+    {
+      "id": "townhouse",
+      "name": "The Charcoal & Brick Rowhouse",
+      "neighborhood": "canal-district",
+      "neighborhoodLabel": "Canal District (Fictional)",
+      "price": 765000,
+      "facts": {
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 2100,
+        "lotSqft": 1650,
+        "yearBuilt": 2024
+      },
+      "status": "Active",
+      "dealId": "deal-townhouse",
+      "media": {
+        "photos": [
+          {
+            "id": "townhouse-exterior",
+            "room": "Exterior",
+            "alt": "Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck",
+            "caption": "Three-story brick and fiber-cement townhouse with rooftop pergola",
+            "focal": {
+              "x": 0.5,
+              "y": 0.48
+            },
+            "webp": {
+              "480": "media/townhouse/exterior-480.webp",
+              "960": "media/townhouse/exterior-960.webp",
+              "1600": "media/townhouse/exterior-1600.webp"
+            },
+            "fallback": "media/townhouse/exterior-960.jpg"
+          },
+          {
+            "id": "townhouse-living",
+            "room": "Living room",
+            "alt": "Architectural blueprint of the open-concept second-floor townhouse living and dining level",
+            "caption": "Open-plan main living and dining level",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/townhouse/living-480.webp",
+              "960": "media/townhouse/living-960.webp",
+              "1600": "media/townhouse/living-1600.webp"
+            },
+            "fallback": "media/townhouse/living-960.jpg"
+          },
+          {
+            "id": "townhouse-kitchen",
+            "room": "Kitchen",
+            "alt": "Architectural blueprint of the modern townhouse kitchen with quartz counters and brass fixtures",
+            "caption": "Modern kitchen with quartz waterfall counter and architectural hardware",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/townhouse/kitchen-480.webp",
+              "960": "media/townhouse/kitchen-960.webp",
+              "1600": "media/townhouse/kitchen-1600.webp"
+            },
+            "fallback": "media/townhouse/kitchen-960.jpg"
+          }
+        ],
+        "panoramas": [],
+        "tour": [],
+        "plan": null
+      }
+    }
+  ],
+  "heroes": [
+    {
+      "id": "bungalow-hero-street-autumn",
+      "room": "Hero",
+      "alt": "Wide 16:9 architectural blueprint of a tree-lined Chicago bungalow street with calm left third for UI overlay",
+      "caption": "Tree-lined residential bungalow streetscape blueprint",
+      "focal": {
+        "x": 0.65,
+        "y": 0.48
+      },
+      "webp": {
+        "480": "media/hero/hero-street-autumn-480.webp",
+        "960": "media/hero/hero-street-autumn-960.webp",
+        "1600": "media/hero/hero-street-autumn-1600.webp"
+      },
+      "fallback": "media/hero/hero-street-autumn-960.jpg",
+      "propertyId": "bungalow"
+    },
+    {
+      "id": "condo-hero-lakefront",
+      "room": "Hero",
+      "alt": "Wide 16:9 architectural blueprint of a lakefront skyline with calm left and bottom thirds for glass UI overlay",
+      "caption": "Lakefront architectural skyline blueprint",
+      "focal": {
+        "x": 0.68,
+        "y": 0.45
+      },
+      "webp": {
+        "480": "media/hero/hero-lakefront-480.webp",
+        "960": "media/hero/hero-lakefront-960.webp",
+        "1600": "media/hero/hero-lakefront-1600.webp"
+      },
+      "fallback": "media/hero/hero-lakefront-960.jpg",
+      "propertyId": "condo"
+    },
+    {
+      "id": "bungalow-hero-interior-light",
+      "room": "Hero",
+      "alt": "Wide 16:9 architectural blueprint of a sunlit living room with calm left third for typographic overlay",
+      "caption": "Sunlit interior architectural blueprint",
+      "focal": {
+        "x": 0.64,
+        "y": 0.5
+      },
+      "webp": {
+        "480": "media/hero/hero-interior-light-480.webp",
+        "960": "media/hero/hero-interior-light-960.webp",
+        "1600": "media/hero/hero-interior-light-1600.webp"
+      },
+      "fallback": "media/hero/hero-interior-light-960.jpg",
+      "propertyId": "bungalow"
+    }
+  ],
+  "deals": [
+    {
+      "id": "deal-bungalow",
+      "propertyId": "bungalow",
+      "side": "listing",
+      "status": "Pending",
+      "stage": "Counter awaiting review",
+      "clientId": "client-odalys",
+      "buyerId": "client-tobias",
+      "agentId": "agent-imogen",
+      "listPrice": 645000,
+      "value": 638000,
+      "commissionRate": 0.03,
+      "closingDate": "2026-11-25",
+      "documents": [
+        {
+          "id": "preapproval",
+          "type": "Pre-approval letter",
+          "state": "Done"
+        },
+        {
+          "id": "disclosure",
+          "type": "Disclosure",
+          "state": "In review"
+        },
+        {
+          "id": "inspection",
+          "type": "Inspection report",
+          "state": "Needed"
+        },
+        {
+          "id": "closing",
+          "type": "Closing statement",
+          "state": "Needed"
+        }
+      ],
+      "thread": [
+        {
+          "id": "offer",
+          "kind": "offer",
+          "at": "2026-10-28T09:12:00Z",
+          "by": "client-tobias",
+          "amount": 625000,
+          "state": "Done",
+          "label": "Offer"
+        },
+        {
+          "id": "counter",
+          "kind": "counter",
+          "at": "2026-10-30T11:05:00Z",
+          "by": "client-odalys",
+          "amount": 638000,
+          "state": "Done",
+          "label": "Counter"
+        },
+        {
+          "id": "counter-email",
+          "kind": "email-draft",
+          "at": "2026-11-02T08:40:00Z",
+          "by": "agent-assistant",
+          "state": "In review",
+          "label": "Counter email, drafted by agent",
+          "subject": "Counter at $638,000 for The Northfield Brick Bungalow",
+          "body": "Hello Tobias, thank you for your offer of $625,000. The sellers would like to counter at $638,000, with a closing date of November 25 and the inspection completed within five days. Let us know and we will prepare the paperwork.",
+          "approval": {
+            "state": "Needed",
+            "on": {
+              "status": "Under contract",
+              "stage": "Counter approved",
+              "closingDate": "2026-11-25"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "deal-condo",
+      "propertyId": "condo",
+      "side": "buyer",
+      "status": "Under contract",
+      "stage": "Inspection in review",
+      "clientId": "client-wren",
+      "buyerId": "client-wren",
+      "agentId": "agent-desmond",
+      "listPrice": 515000,
+      "value": 505000,
+      "commissionRate": 0.025,
+      "closingDate": "2026-11-20",
+      "documents": [
+        {
+          "id": "preapproval",
+          "type": "Pre-approval letter",
+          "state": "Done"
+        },
+        {
+          "id": "disclosure",
+          "type": "Disclosure",
+          "state": "Done"
+        },
+        {
+          "id": "inspection",
+          "type": "Inspection report",
+          "state": "In review"
+        },
+        {
+          "id": "closing",
+          "type": "Closing statement",
+          "state": "Uploaded"
+        }
+      ]
+    },
+    {
+      "id": "deal-greystone",
+      "propertyId": "greystone",
+      "side": "listing",
+      "status": "Sold",
+      "stage": "Closed",
+      "clientId": "client-cormac",
+      "agentId": "agent-imogen",
+      "listPrice": 890000,
+      "value": 880000,
+      "commissionRate": 0.03,
+      "closingDate": "2026-10-16",
+      "documents": [
+        {
+          "id": "preapproval",
+          "type": "Pre-approval letter",
+          "state": "Done"
+        },
+        {
+          "id": "disclosure",
+          "type": "Disclosure",
+          "state": "Done"
+        },
+        {
+          "id": "inspection",
+          "type": "Inspection report",
+          "state": "Done"
+        },
+        {
+          "id": "closing",
+          "type": "Closing statement",
+          "state": "Done"
+        }
+      ]
+    },
+    {
+      "id": "deal-townhouse",
+      "propertyId": "townhouse",
+      "side": "listing",
+      "status": "Active",
+      "stage": "Showing",
+      "clientId": "client-odalys",
+      "agentId": "agent-priya",
+      "listPrice": 765000,
+      "value": 765000,
+      "commissionRate": 0.03,
+      "closingDate": null,
+      "documents": [
+        {
+          "id": "preapproval",
+          "type": "Pre-approval letter",
+          "state": "Needed"
+        },
+        {
+          "id": "disclosure",
+          "type": "Disclosure",
+          "state": "Uploaded"
+        },
+        {
+          "id": "inspection",
+          "type": "Inspection report",
+          "state": "Needed"
+        },
+        {
+          "id": "closing",
+          "type": "Closing statement",
+          "state": "Needed"
+        }
+      ]
+    },
+    {
+      "id": "deal-courtyard",
+      "propertyId": "courtyard",
+      "side": "listing",
+      "status": "Coming soon",
+      "stage": "Preparing listing",
+      "clientId": "client-cormac",
+      "agentId": "agent-desmond",
+      "listPrice": 1180000,
+      "value": 1180000,
+      "commissionRate": 0.03,
+      "closingDate": null,
+      "documents": [
+        {
+          "id": "preapproval",
+          "type": "Pre-approval letter",
+          "state": "Needed"
+        },
+        {
+          "id": "disclosure",
+          "type": "Disclosure",
+          "state": "Uploaded"
+        },
+        {
+          "id": "inspection",
+          "type": "Inspection report",
+          "state": "Needed"
+        },
+        {
+          "id": "closing",
+          "type": "Closing statement",
+          "state": "Needed"
+        }
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "id": "a01",
+      "at": "2026-11-02T08:40:00Z",
+      "actor": "agent-assistant",
+      "provenance": "Drafted by agent",
+      "text": "Drafted the counter email for The Northfield Brick Bungalow",
+      "dealId": "deal-bungalow"
+    },
+    {
+      "id": "a02",
+      "at": "2026-11-02T07:55:00Z",
+      "actor": "broker-rowan",
+      "provenance": "You approved",
+      "text": "Approved the disclosure for The Lakeshore Mid-Rise Residence",
+      "dealId": "deal-condo"
+    },
+    {
+      "id": "a03",
+      "at": "2026-11-01T16:20:00Z",
+      "actor": "agent-desmond",
+      "provenance": "Uploaded by Desmond Fairweather",
+      "text": "Uploaded the closing statement draft for The Lakeshore Mid-Rise Residence",
+      "dealId": "deal-condo"
+    },
+    {
+      "id": "a04",
+      "at": "2026-10-31T10:30:00Z",
+      "actor": "agent-assistant",
+      "provenance": "Drafted by agent",
+      "text": "Drafted the listing description for The Cedar & Glass Courtyard Residence",
+      "dealId": "deal-courtyard"
+    },
+    {
+      "id": "a05",
+      "at": "2026-10-30T11:05:00Z",
+      "actor": "agent-imogen",
+      "provenance": "Recorded by Imogen Tallowby",
+      "text": "Recorded the sellers' counter at $638,000",
+      "dealId": "deal-bungalow"
+    },
+    {
+      "id": "a06",
+      "at": "2026-10-29T14:30:00Z",
+      "actor": "agent-assistant",
+      "provenance": "Checked by agent",
+      "text": "Flagged a missing signature on the disclosure for The Northfield Brick Bungalow",
+      "dealId": "deal-bungalow"
+    },
+    {
+      "id": "a07",
+      "at": "2026-10-28T09:12:00Z",
+      "actor": "client-tobias",
+      "provenance": "Submitted by Tobias Merrifield",
+      "text": "Submitted an offer of $625,000",
+      "dealId": "deal-bungalow"
+    },
+    {
+      "id": "a08",
+      "at": "2026-10-25T13:00:00Z",
+      "actor": "agent-priya",
+      "provenance": "Published by Priya Lanternwick",
+      "text": "Published The Charcoal & Brick Rowhouse as active",
+      "dealId": "deal-townhouse"
+    },
+    {
+      "id": "a09",
+      "at": "2026-10-16T15:45:00Z",
+      "actor": "broker-rowan",
+      "provenance": "You approved",
+      "text": "Approved the closing statement for The Limestone Two-Flat Greystone",
+      "dealId": "deal-greystone"
+    },
+    {
+      "id": "a10",
+      "at": "2026-10-16T16:10:00Z",
+      "actor": "agent-imogen",
+      "provenance": "Closed by Imogen Tallowby",
+      "text": "Marked The Limestone Two-Flat Greystone as sold at $880,000",
+      "dealId": "deal-greystone"
+    }
+  ]
+}
