@@ -30,7 +30,7 @@ Gzip size of each stylesheet source with its comments removed, rounded up to 50 
 | table.css     | 2000 B |
 | facts.css     | 550 B  |
 | stats.css     | 700 B  |
-| card.css      | 1250 B |
+| card.css      | 1350 B |
 | matrix.css    | 600 B  |
 | bar-chart.css | 750 B  |
 | sparkline.css | 650 B  |
@@ -64,7 +64,7 @@ Unknown, not applicable, withheld and zero are different statements, so facts, s
 
 ## Card and listing card
 
-One link in the title covers the whole card; a button inside (`u-card__action`) stays above the cover and keeps its own press. The photo box has its ratio before the image loads or when it fails. The facts row lays out the same with or without the icon sprite (`<svg class="u-icon"><use href="…/icons.svg#u-icon-NAME"/></svg>` once the icon family lands); the number and the word carry the meaning. Selected is a heavier edge and the word Selected; saved is `aria-pressed` on a button whose words say Save or Saved.
+One link in the title covers the whole card; a button inside (`u-card__action`) stays above the cover and keeps its own press. The photo box has its ratio before the image loads or when it fails. The listing card reads price, facts line, name and neighbourhood, with a status tag beside the price and no caption on the photo (one "AI-generated sample" tag follows the details); the facts are words (3 bd · 2 ba · 1,400 sq ft), so they read the same with or without any icon. Selected is a heavier edge and the word Selected; saved is `aria-pressed` on a button whose words say Save or Saved.
 
 ## What is tested, and what is not
 
