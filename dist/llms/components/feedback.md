@@ -39,6 +39,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - `u-callout`
 - `u-callout--success`
 - `u-callout--warning`
+- `u-callout__lead`
+- `u-callout__action`
+- `u-button`
+- `u-button--quiet`
 - `u-callout--danger`
 
 ## Markup
@@ -46,6 +50,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ```html
 <p class="u-callout">Audit chain verified: 42 entries.</p>
 <p class="u-callout u-callout--success">Example changes saved.</p>
-<p class="u-callout u-callout--warning">Two example documents expire this week.</p>
+<div class="u-callout u-callout--warning">
+  <strong class="u-callout__lead">Two example documents expire this week.</strong>
+  <p>Renew them before the closing date.</p>
+  <div class="u-callout__action"><a class="u-button u-button--quiet" href="#">Review documents</a></div>
+</div>
 <p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
 ```

@@ -1,0 +1,30 @@
+/* Document row: a locally selected or uploaded document as a ledger row (hairline, inline-start edge, the shared
+   marker, the label in the text color). The document state sets the role through data-u-state:
+     needed (neutral edge, no marker), selected or uploaded (info), in-review (warning), done (success),
+     rejected (danger, for a wrong type or a file too large, with a plain message).
+   The edge scale and marker are the shared ledger rules in theme.css; this file places the row only.
+     <span class="u-file-row" role="status" data-u-state="needed">No file selected.</span> */
+.u-file-row {
+  --u-status-size: 1.25em;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--u-space-2);
+  padding: var(--u-space-1) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+  border-radius: var(--u-radius-sm);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.u-file-row::before {
+  margin-block-start: 0.15em;
+}
+
+@media (forced-colors: active) {
+  .u-file-row {
+    border-inline-start-color: Highlight;
+  }
+}

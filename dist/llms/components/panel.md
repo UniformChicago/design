@@ -7,7 +7,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## States
 
 - default
-- accent
+- info
+- success
+- warning
+- danger
 - long-content
 
 ## Requirements
@@ -19,7 +22,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - Heading
 - Content
-- Accent variant
+- Meaning (info, success, warning, danger)
 
 ## Dependencies
 
@@ -34,7 +37,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 - `u-panel`
 - `u-heading`
-- `u-panel--accent`
+- `u-panel--warning`
 
 ## Markup
 
@@ -43,8 +46,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <p class="u-heading">Panel</p>
   <p>A surface for grouped content.</p>
 </div>
-<div class="u-panel u-panel--accent">
-  <p class="u-heading">Accent panel</p>
-  <p>The accent edge marks the primary panel on a page.</p>
+<div class="u-panel u-panel--warning">
+  <p class="u-heading">Needs attention</p>
+  <p>A ledger edge and marker appear only when the panel carries meaning.</p>
 </div>
 ```

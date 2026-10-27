@@ -1068,7 +1068,11 @@ Limitations: A callout is static: it cannot be dismissed and announces itself on
 ```html
 <p class="u-callout">Audit chain verified: 42 entries.</p>
 <p class="u-callout u-callout--success">Example changes saved.</p>
-<p class="u-callout u-callout--warning">Two example documents expire this week.</p>
+<div class="u-callout u-callout--warning">
+  <strong class="u-callout__lead">Two example documents expire this week.</strong>
+  <p>Renew them before the closing date.</p>
+  <div class="u-callout__action"><a class="u-button u-button--quiet" href="#">Review documents</a></div>
+</div>
 <p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
 ```
 
@@ -1169,7 +1173,7 @@ Limitations: The controller checks only the first selected file, and accepts onl
     data-u-file
     aria-describedby="example-file-status"
   />
-  <span id="example-file-status" role="status" class="u-hint">No file selected.</span>
+  <span id="example-file-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
 </div>
 ```
 
@@ -1838,14 +1842,14 @@ Limitations: The kit does not compute which pages to show; the server writes the
 
 Group related content into a readable surface.
 
-Maturity: preview. States: default, accent, long-content.
+Maturity: preview. States: default, info, success, warning, danger, long-content.
 
 - Provide a heading for meaningful sections.
 - Avoid nested cards when a divider would suffice.
 
 Dependencies: design.css.
 
-Customization: Heading, Content, Accent variant.
+Customization: Heading, Content, Meaning (info, success, warning, danger).
 
 Limitations: A static surface: it does not collapse, drag or resize. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
@@ -1854,9 +1858,9 @@ Limitations: A static surface: it does not collapse, drag or resize. Screen read
   <p class="u-heading">Panel</p>
   <p>A surface for grouped content.</p>
 </div>
-<div class="u-panel u-panel--accent">
-  <p class="u-heading">Accent panel</p>
-  <p>The accent edge marks the primary panel on a page.</p>
+<div class="u-panel u-panel--warning">
+  <p class="u-heading">Needs attention</p>
+  <p>A ledger edge and marker appear only when the panel carries meaning.</p>
 </div>
 ```
 
@@ -2398,7 +2402,8 @@ Customization: Text, Status variants (ok, warn, danger, info).
 Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization. A tag wider than its container wraps onto more lines; keep tags to a word or two. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<span class="u-tag">Neutral</span>
+<span class="u-tag">Plain</span>
+<span class="u-tag u-tag--neutral">Neutral</span>
 <span class="u-tag u-tag--ok">Final</span>
 <span class="u-tag u-tag--warn">Inbox</span>
 <span class="u-tag u-tag--danger">Expired</span>

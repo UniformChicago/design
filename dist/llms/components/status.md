@@ -41,6 +41,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Classes
 
 - `u-tag`
+- `u-tag--neutral`
 - `u-tag--ok`
 - `u-tag--warn`
 - `u-tag--danger`
@@ -49,7 +50,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Markup
 
 ```html
-<span class="u-tag">Neutral</span>
+<span class="u-tag">Plain</span>
+<span class="u-tag u-tag--neutral">Neutral</span>
 <span class="u-tag u-tag--ok">Final</span>
 <span class="u-tag u-tag--warn">Inbox</span>
 <span class="u-tag u-tag--danger">Expired</span>

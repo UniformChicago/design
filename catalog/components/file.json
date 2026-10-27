@@ -20,7 +20,8 @@
   "verification": ["npm run test:contracts", "npx playwright test tests/components/fields.spec.mjs"],
   "introduced": "1.0.0",
   "module": "core",
-  "css": [],
+  "css": ["file.css"],
+  "blocks": ["u-file-row"],
   "strings": ["file.none", "file.invalid", "file.selected", "file.rejected"],
   "behavior": ["interactions/parts/file.js"]
 }

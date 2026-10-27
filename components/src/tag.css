@@ -3,7 +3,8 @@
    sentence-case sans in the normal text color. A status tag (ok, warn, danger, info) also draws the one shared
    status marker, a line icon in the status color (components/src/theme.css, "The status marker, drawn once"):
    check, triangle with !, octagon with a cross, rounded square with i, so status never rests on color alone.
-   A plain tag has the hairline only: no edge and no marker. The tag only places the marker; the words carry the
+   The neutral tag (u-tag--neutral) has the same structure with a muted gray edge and no marker. A plain tag has
+   the hairline only: no edge and no marker. The tag only places the marker; the words carry the
    meaning and the marker is decorative: it has no content, so there is nothing to read twice. */
 .u-tag {
   --u-status-size: 1.25em;
@@ -24,17 +25,17 @@
   vertical-align: middle;
 }
 
-.u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+.u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {
   display: inline-flex;
   align-items: center;
   gap: var(--u-space-2);
-  border-inline-start: 2px solid var(--u-status-color);
+  border-inline-start: var(--u-ledger-edge-inline) solid var(--u-status-color);
   overflow: clip;
 }
 
 /* A word slightly too wide for the tag still shows in full over the tag's own padding. */
 @supports (overflow-clip-margin: 1px) {
-  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {
     overflow-clip-margin: padding-box;
   }
 }

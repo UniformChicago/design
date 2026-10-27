@@ -20,6 +20,7 @@ register("file", "[data-u-file]", (field, { scope, options, listen }) => {
         file.size <= 5 * 1024 * 1024);
     field.setAttribute("aria-invalid", String(!valid));
     field.setCustomValidity(valid ? "" : t("file.invalid"));
+    output.dataset.uState = !file ? "needed" : valid ? "selected" : "rejected";
     output.textContent = !file
       ? t("file.none")
       : valid

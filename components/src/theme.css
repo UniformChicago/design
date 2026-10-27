@@ -15,7 +15,8 @@
    whose ink is not centered in its box. Each glyph is placed so the ink's centroid is the marker's centre (the
    check mark included, whose box centre is not its optical centre); the triangle sits 1.6 units up so its
    centroid, two thirds down its height, lands 0.9 units below the centre instead of 2.1.
-   The marker is the ::before of the status element, the status tag, the callout and the failed-request heading,
+   The marker is the ::before of the status element, the status tag, the callout, the failed-request heading and
+   the other ledger hosts listed below (a meaningful panel, a field error, the error summary, an upload row),
    and nowhere else: a host sets --u-status-color and --u-status-shape (below) and --u-status-size, and only
    positions the marker. Markup contract: the marker is decorative and the words beside it carry the meaning.
      <span class="u-status" data-u-status="danger" aria-hidden="true"></span> Payment failed */
@@ -30,7 +31,17 @@
 .u-status::before,
 .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before,
 .u-callout::before,
-.u-empty--failure :is(.u-heading, .u-section-heading)::before {
+.u-empty--failure :is(.u-heading, .u-section-heading)::before,
+.u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before,
+.u-field__error::before,
+.u-error-summary::before,
+.u-file-row:is(
+    [data-u-state="uploaded"],
+    [data-u-state="selected"],
+    [data-u-state="in-review"],
+    [data-u-state="done"],
+    [data-u-state="rejected"]
+  )::before {
   content: "";
   display: inline-block;
   flex: none;
@@ -43,7 +54,10 @@
 /* Information is the default; each status role overrides the pair. */
 .u-status,
 .u-tag--info,
-.u-callout {
+.u-callout,
+.u-panel--info,
+.u-file-row[data-u-state="uploaded"],
+[data-u-state="selected"] {
   --u-status-color: var(--u-color-info);
   --u-status-shape: polygon(
     evenodd,
@@ -76,6 +90,8 @@
 
 .u-tag--ok,
 .u-callout--success,
+.u-panel--success,
+.u-file-row[data-u-state="done"],
 .u-status[data-u-status="success"] {
   --u-status-color: var(--u-color-success);
   --u-status-shape: polygon(
@@ -127,6 +143,9 @@
 
 .u-tag--warn,
 .u-callout--warning,
+.u-panel--warning,
+.u-field__error[data-u-state="warning"],
+.u-file-row[data-u-state="in-review"],
 .u-status[data-u-status="warning"] {
   --u-status-color: var(--u-color-warning);
   --u-status-shape: polygon(
@@ -161,6 +180,10 @@
 
 .u-tag--danger,
 .u-callout--danger,
+.u-panel--danger,
+.u-field__error,
+.u-error-summary,
+.u-file-row[data-u-state="rejected"],
 .u-status[data-u-status="danger"],
 .u-empty--failure :is(.u-heading, .u-section-heading) {
   --u-status-color: var(--u-color-danger);
@@ -201,13 +224,41 @@
   );
 }
 
+/* The neutral ledger role: the edge in the muted text color and no marker (nothing to report, so nothing to
+   draw). Tags (.u-tag--neutral), facts without a value and a document still needed use it. */
+.u-tag--neutral,
+.u-facts dd[data-u-state="unknown"],
+.u-facts dd[data-u-state="not-applicable"],
+.u-facts dd[data-u-state="withheld"],
+.u-file-row[data-u-state="needed"] {
+  --u-status-color: var(--u-color-on-surface-muted);
+}
+
+/* The edge scale, declared once: the inline-start edge of every ledger host. An inline host (tag, a fact's
+   value) draws the thin edge, a block host (callout, panel, field error, error summary, upload row) the thick
+   one. A host only reads these; it never writes its own width. */
+:root {
+  --u-ledger-edge-inline: 2px;
+  --u-ledger-edge-block: 3px;
+}
+
 /* Forced colors: the hue gives way to the system text color and the shape stays. Author system colors are
    kept in forced colors, and the clip path that draws the shape is not a color. */
 @media (forced-colors: active) {
   .u-status::before,
   .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before,
   .u-callout::before,
-  .u-empty--failure :is(.u-heading, .u-section-heading)::before {
+  .u-empty--failure :is(.u-heading, .u-section-heading)::before,
+  .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before,
+  .u-field__error::before,
+  .u-error-summary::before,
+  .u-file-row:is(
+      [data-u-state="uploaded"],
+      [data-u-state="selected"],
+      [data-u-state="in-review"],
+      [data-u-state="done"],
+      [data-u-state="rejected"]
+    )::before {
     background: CanvasText;
   }
 }
