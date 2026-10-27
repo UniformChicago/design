@@ -137,9 +137,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
         <thead role="rowgroup">
           <tr role="row">
             <th role="columnheader" scope="col" aria-sort="none">
-              <button type="button" class="u-sort" data-u-sort>
-                Document <span aria-hidden="true">↕</span>
-              </button>
+              <button type="button" class="u-sort" data-u-sort>Document</button>
             </th>
             <th role="columnheader" scope="col">Category</th>
             <th role="columnheader" scope="col">Status</th>
