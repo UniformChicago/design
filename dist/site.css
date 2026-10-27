@@ -708,9 +708,6 @@
 }
 
 .u-navbar {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-navbar__list a {

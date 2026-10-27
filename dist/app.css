@@ -1068,9 +1068,6 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 }
 
 .u-pagination {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-pagination a {
@@ -1831,9 +1828,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   background: var(--u-color-link);
 }
 .u-tabs {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-tabs {

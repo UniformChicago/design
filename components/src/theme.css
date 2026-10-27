@@ -242,6 +242,15 @@
   --u-ledger-edge-block: 3px;
 }
 
+/* The current-item marker ("you are here"), declared once: nav draws it as an inline-start edge, tabs, navbar and
+   pagination as a flush block-end edge, all at this thickness. Its color is the brand key, never a status role,
+   so it cannot read as a ledger status edge. */
+:root {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
+
 /* Forced colors: the hue gives way to the system text color and the shape stays. Author system colors are
    kept in forced colors, and the clip path that draws the shape is not a color. */
 @media (forced-colors: active) {

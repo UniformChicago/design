@@ -1513,9 +1513,6 @@ a.u-icon-button svg,
 }
 
 .u-nav {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-nav :is(a, button) {
@@ -2792,6 +2789,12 @@ table[data-u-sortable] th[data-u-sort] {
 :root {
   --u-ledger-edge-inline: 2px;
   --u-ledger-edge-block: 3px;
+}
+
+:root {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 @media (forced-colors: active) {
@@ -4072,9 +4075,6 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 }
 
 .u-pagination {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-pagination a {
@@ -4835,9 +4835,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   background: var(--u-color-link);
 }
 .u-tabs {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-tabs {
@@ -5887,9 +5884,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 
 .u-navbar {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-navbar__list a {

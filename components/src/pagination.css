@@ -31,9 +31,6 @@
    flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
    status edge. aria-current or aria-selected drive it. */
 .u-pagination {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-pagination a {

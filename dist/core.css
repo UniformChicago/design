@@ -1513,9 +1513,6 @@ a.u-icon-button svg,
 }
 
 .u-nav {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 .u-nav :is(a, button) {
@@ -2792,6 +2789,12 @@ table[data-u-sortable] th[data-u-sort] {
 :root {
   --u-ledger-edge-inline: 2px;
   --u-ledger-edge-block: 3px;
+}
+
+:root {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 
 @media (forced-colors: active) {

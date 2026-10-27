@@ -1364,9 +1364,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   list-style: none;
 }
 .u-root .u-nav {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 .u-root .u-nav :is(a, button) {
   display: flex;
@@ -2491,6 +2488,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   --u-ledger-edge-inline: 2px;
   --u-ledger-edge-block: 3px;
 }
+:root {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
 @media (forced-colors: active) {
   .u-root .u-status::before,
 .u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before,
@@ -3593,9 +3595,6 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   font-variant-numeric: tabular-nums;
 }
 .u-root .u-pagination {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 .u-root .u-pagination a {
   box-sizing: border-box;
@@ -4248,9 +4247,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   background: var(--u-color-link);
 }
 .u-root .u-tabs {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 .u-root .u-tabs {
   display: grid;
@@ -5166,9 +5162,6 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   list-style: none;
 }
 .u-root .u-navbar {
-  --u-current-size: 3px;
-  --u-current-color: var(--u-color-brand);
-  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
 }
 .u-root .u-navbar__list a {
   display: inline-flex;

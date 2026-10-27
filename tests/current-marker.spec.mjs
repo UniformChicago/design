@@ -18,14 +18,12 @@ const body = `
   <span id="s-success" class="u-tag u-tag--ok">a</span><span id="s-warning" class="u-tag u-tag--warn">b</span>
   <span id="s-danger" class="u-tag u-tag--danger">c</span><span id="s-info" class="u-tag u-tag--info">d</span>`;
 
-test("the marker's token set is declared identically in every source", () => {
-  const decls = SOURCES.map((n) => {
-    const css = readFileSync(new URL(`../components/src/${n}.css`, import.meta.url), "utf8");
-    const m = css.match(/--u-current-size:[^;]+;\s*--u-current-color:[^;]+;\s*--u-current-edge:[^;]+;/);
-    expect(m, n).not.toBeNull();
-    return m[0];
-  });
-  expect(new Set(decls).size).toBe(1);
+test("the marker's token set is declared once, in theme.css, and nowhere else", () => {
+  const read = (n) => readFileSync(new URL(`../components/src/${n}.css`, import.meta.url), "utf8");
+  expect(read("theme")).toMatch(
+    /--u-current-size:[^;]+;\s*--u-current-color:[^;]+;\s*--u-current-edge:[^;]+;/,
+  );
+  for (const n of SOURCES) expect(read(n), n).not.toMatch(/--u-current-(size|color|edge):/);
 });
 
 for (const theme of ["light", "dark"]) {
