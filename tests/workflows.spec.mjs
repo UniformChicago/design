@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { SITE } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
@@ -670,3 +671,45 @@ test("first mobile selection in map and list reveals details and can reopen afte
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
   }
 });
+
+// A stacked table turns into cards inside its own container: no sideways scroll at phone widths, and the one
+// sort control stays a full-size, reachable button above the cards.
+const checkStacks = async (page) => {
+  const stacks = page.locator(".u-table--stack");
+  expect(await stacks.count()).toBeGreaterThan(0);
+  for (const stack of await stacks.all()) {
+    const { clientWidth, scrollWidth } = await stack.evaluate((el) => ({
+      clientWidth: el.clientWidth,
+      scrollWidth: el.scrollWidth,
+    }));
+    expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
+    const sort = stack.locator(".u-sort").first();
+    if (!(await sort.count())) continue;
+    await sort.scrollIntoViewIfNeeded();
+    const box = await sort.boundingBox();
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    // Clickable: the point at its center belongs to the button, nothing covers it.
+    expect(
+      await sort.evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+      }),
+    ).toBe(true);
+  }
+};
+
+for (const width of [320, 390]) {
+  test(`stacked tables fit ${width}px with a reachable sort control`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base + "workspace.html");
+    await checkStacks(page);
+    const thead = page.locator(".u-table--stack thead").first();
+    expect(await thead.evaluate((el) => getComputedStyle(el).display)).toBe("block");
+    await page.goto("/dist/vars.css");
+    await page.setContent(
+      `<!doctype html><html lang="en" data-u-theme="dark"><head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><link rel="stylesheet" href="/dist/design.css" /></head><body class="u-root"><main>${readFileSync(new URL("../catalog/examples/table.html", import.meta.url), "utf8")}</main></body></html>`,
+      { waitUntil: "load" },
+    );
+    await checkStacks(page);
+  });
+}

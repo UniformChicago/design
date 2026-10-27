@@ -2073,12 +2073,31 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   inline-size: 100%;
 }
 @container (max-width: 40rem) {
+  .u-root .u-table--stack thead:has([aria-sort]) {
+    display: block;
+    margin-block-end: var(--u-space-3);
+  }
+  .u-root .u-table--stack thead:has([aria-sort]) tr {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
   .u-root .u-table--stack thead:has([aria-sort]) th:not([aria-sort]) {
     display: none;
   }
-  .u-root .u-table--stack thead:has([aria-sort]) tr {
-    padding-block: 0;
+  .u-root .u-table--stack thead th[aria-sort] {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
     border: 0;
+  }
+  .u-root .u-table--stack thead th[aria-sort] > .u-sort {
+    inline-size: 100%;
+    justify-content: space-between;
+    min-block-size: max(44px, var(--u-density-row));
+    padding-inline: var(--u-space-3);
+    border: 1px solid var(--u-color-border);
+    border-radius: var(--u-radius-md);
   }
   .u-root .u-table--stack thead:not(:has([aria-sort])) {
     position: absolute;
@@ -2089,6 +2108,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   }
   .u-root .u-table--stack :is(table, tbody, tr, th, td) {
     display: block;
+  }
+  .u-root .u-table--stack table {
+    min-inline-size: 0 !important;
+  }
+  .u-root .u-table--stack :is(th, td) {
+    inline-size: auto !important;
   }
   .u-root .u-table--stack tr {
     margin-block-end: var(--u-space-3);
