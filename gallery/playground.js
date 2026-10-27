@@ -4,8 +4,14 @@ const drafts = new Map();
 let active = presets[0];
 let mode = "live";
 const liveFrame = $("live-preview");
-// The preview starts in the page theme; its own Light/Dark control changes only the preview.
-let theme = document.documentElement.dataset.uTheme === "light" ? "light" : "dark";
+// The preview follows the page theme (the one theme script, theme.js) until its own Light/Dark control
+// overrides it; the override changes only the preview.
+const pageTheme = () =>
+  (globalThis.UniformDocsTheme?.theme() ?? document.documentElement.dataset.uTheme) === "light"
+    ? "light"
+    : "dark";
+let override = null;
+let theme = pageTheme();
 let renderTimer;
 let copyTimer;
 $("customize-toggle").addEventListener("click", () => {
@@ -29,6 +35,7 @@ function updatePreview() {
   const content = doc?.querySelector(".p-content");
   if (!previewReady || !content || !pendingContent) return;
   doc.documentElement.dataset.uTheme = theme;
+  doc.documentElement.dataset.uThemePinned = "";
   content.replaceChildren(doc.importNode(pendingContent, true));
 }
 frame.addEventListener("load", () => {
@@ -68,8 +75,10 @@ function syncPreview() {
       f.hidden = f !== targetFrame;
       f.id = f === targetFrame ? "live-preview" : "live-preview-cache-" + index;
     });
-    if (targetFrame.contentDocument?.documentElement)
+    if (targetFrame.contentDocument?.documentElement) {
       targetFrame.contentDocument.documentElement.dataset.uTheme = theme;
+      targetFrame.contentDocument.documentElement.dataset.uThemePinned = "";
+    }
   } else {
     document.querySelectorAll("#canvas iframe:not(#preview)").forEach((f) => {
       f.hidden = true;
@@ -322,18 +331,35 @@ $("copy").addEventListener("click", async () => {
     $("status").textContent = "Copy unavailable. Select the HTML and copy it manually.";
   }
 });
-document.querySelectorAll("[data-theme-choice]").forEach((button) =>
-  button.addEventListener("click", () => {
-    theme = button.dataset.themeChoice;
-    document
-      .querySelectorAll("[data-theme-choice]")
-      .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-    render(false);
-  }),
-);
+// A badge shows when the preview differs from the page; activating it returns the preview to the page.
+const themeBadge = document.createElement("button");
+themeBadge.type = "button";
+themeBadge.className = "u-button u-button--quiet";
+themeBadge.hidden = true;
+themeBadge.textContent = "Differs from page · Reset";
+document.querySelector("[data-theme-choice]").closest(".g-segment").after(themeBadge);
+function syncThemeControls() {
+  document
+    .querySelectorAll("[data-theme-choice]")
+    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
+  themeBadge.hidden = theme === pageTheme();
+}
+function setPreviewTheme(next) {
+  theme = next;
+  syncThemeControls();
+  render(false);
+}
 document
   .querySelectorAll("[data-theme-choice]")
-  .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
+  .forEach((button) =>
+    button.addEventListener("click", () => setPreviewTheme((override = button.dataset.themeChoice))),
+  );
+themeBadge.addEventListener("click", () => setPreviewTheme(((override = null), pageTheme())));
+document.addEventListener("uniform:theme", () => {
+  if (override === null) setPreviewTheme(pageTheme());
+  else syncThemeControls();
+});
+syncThemeControls();
 document.querySelectorAll("[data-width]").forEach((button) =>
   button.addEventListener("click", () => {
     $("canvas").dataset.width = button.dataset.width;
