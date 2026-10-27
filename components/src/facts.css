@@ -45,6 +45,16 @@
 .u-facts dd[data-u-state="not-applicable"],
 .u-facts dd[data-u-state="withheld"] {
   color: var(--u-color-on-surface-muted);
+  /* A deliberate state, not dimmer text: the neutral ledger edge (theme.css) and no marker. */
+  padding-inline-start: var(--u-space-2);
+  border-inline-start: var(--u-ledger-edge-inline) solid var(--u-status-color);
+  /* The pair's gap moves from padding to margin so the edge spans the value, not the gap beneath it. */
+  padding-block-end: 0;
+  margin-block-end: var(--u-density-gap);
+}
+
+.u-facts > dd[data-u-state]:last-child {
+  margin-block-end: 0;
 }
 
 /* Two lists in a row keep a gap between them. */
@@ -93,5 +103,11 @@
   .u-facts dd[data-u-state],
   .u-facts__note {
     color: CanvasText;
+  }
+
+  .u-facts dd[data-u-state="unknown"],
+  .u-facts dd[data-u-state="not-applicable"],
+  .u-facts dd[data-u-state="withheld"] {
+    border-inline-start-color: CanvasText;
   }
 }

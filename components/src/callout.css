@@ -1,13 +1,17 @@
 /* Callout: a static message about an outcome or what to do next. The stripe at the start edge takes the
    meaning role's color and the status marker beside the title carries its shape (the shared marker: info
    rounded square with i, success circle with a check, warning triangle with !, danger octagon with a cross), so
-   the variant never rests on color alone. Write the words; the marker and stripe are drawn by the callout. */
+   the variant never rests on color alone. Write the words; the marker and stripe are drawn by the callout.
+   It fills its container. Optional parts: a bold lead (u-callout__lead), the body, and an action slot
+   (u-callout__action, or the kit's u-actions). The edge width is the ledger scale in theme.css. */
 .u-callout {
   position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
   padding: var(--u-space-4) var(--u-space-5);
   padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
   border: 1px solid var(--u-color-border);
-  border-inline-start: 3px solid var(--u-status-color);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
@@ -22,6 +26,12 @@
   margin-block-start: 0;
 }
 
+.u-callout__lead {
+  display: block;
+  font-weight: 700;
+}
+
+.u-callout__action,
 .u-callout .u-actions {
   margin-block-start: var(--u-space-3);
 }

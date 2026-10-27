@@ -66,6 +66,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-icon-size`, `--u-icon-stroke`
 
+## ledger
+
+`--u-ledger-edge-block`, `--u-ledger-edge-inline`
+
 ## letter
 
 `--u-letter-spacing-normal`, `--u-letter-spacing-tight`, `--u-letter-spacing-wide`

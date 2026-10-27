@@ -4,12 +4,12 @@
   "purpose": "Group related content into a readable surface.",
   "maturity": "preview",
   "source": "site/examples/panels.html",
-  "states": ["default", "accent", "long-content"],
+  "states": ["default", "info", "success", "warning", "danger", "long-content"],
   "requirements": [
     "Provide a heading for meaningful sections.",
     "Avoid nested cards when a divider would suffice."
   ],
-  "customization": ["Heading", "Content", "Accent variant"],
+  "customization": ["Heading", "Content", "Meaning (info, success, warning, danger)"],
   "dependencies": ["design.css"],
   "limitations": [
     "A static surface: it does not collapse, drag or resize.",

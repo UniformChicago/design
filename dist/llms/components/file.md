@@ -38,7 +38,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Classes
 
 - `u-field`
-- `u-hint`
+- `u-file-row`
 
 ## Markup
 
@@ -52,6 +52,6 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
     data-u-file
     aria-describedby="example-file-status"
   />
-  <span id="example-file-status" role="status" class="u-hint">No file selected.</span>
+  <span id="example-file-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
 </div>
 ```

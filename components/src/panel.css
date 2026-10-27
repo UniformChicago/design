@@ -15,8 +15,24 @@
   margin-top: var(--u-space-4);
 }
 
+/* A panel that carries meaning takes a ledger edge at the inline start (info, success, warning or danger) and
+   the shared marker; the edge scale and marker are in theme.css. Never decorative: a plain panel has none, and
+   u-panel--accent, which was a coral top edge, now draws nothing and stays only so existing markup keeps working. */
+.u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger) {
+  position: relative;
+  padding-inline-start: calc(20px + 1.25em + var(--u-space-3));
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+}
+
+.u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before {
+  --u-status-size: 1.25em;
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-start: 20px;
+}
+
 .u-panel--accent {
-  border-top: 2px solid var(--u-color-brand);
+  border-top-width: 1px;
 }
 
 /* Long words wrap inside the panel instead of widening it. */
@@ -25,7 +41,8 @@
 }
 
 @media (forced-colors: active) {
-  .u-panel--accent {
-    border-top-color: Highlight;
+  .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger) {
+    border-inline-start-color: Highlight;
+    border-inline-start-width: 6px;
   }
 }

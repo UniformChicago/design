@@ -811,10 +811,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-callout {
   position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
   padding: var(--u-space-4) var(--u-space-5);
   padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
   border: 1px solid var(--u-color-border);
-  border-inline-start: 3px solid var(--u-status-color);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
@@ -826,6 +828,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-callout > :first-child {
   margin-block-start: 0;
 }
+.u-root .u-callout__lead {
+  display: block;
+  font-weight: 700;
+}
+.u-root .u-callout__action,
 .u-root .u-callout .u-actions {
   margin-block-start: var(--u-space-3);
 }
@@ -1081,6 +1088,15 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-facts dd[data-u-state="not-applicable"],
 .u-root .u-facts dd[data-u-state="withheld"] {
   color: var(--u-color-on-surface-muted);
+
+  padding-inline-start: var(--u-space-2);
+  border-inline-start: var(--u-ledger-edge-inline) solid var(--u-status-color);
+
+  padding-block-end: 0;
+  margin-block-end: var(--u-density-gap);
+}
+.u-root .u-facts > dd[data-u-state]:last-child {
+  margin-block-end: 0;
 }
 .u-root .u-facts + .u-facts {
   margin-block-start: var(--u-space-5);
@@ -1118,6 +1134,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-facts dd[data-u-state],
 .u-root .u-facts__note {
     color: CanvasText;
+  }
+  .u-root .u-facts dd[data-u-state="unknown"],
+.u-root .u-facts dd[data-u-state="not-applicable"],
+.u-root .u-facts dd[data-u-state="withheld"] {
+    border-inline-start-color: CanvasText;
   }
 }
 .u-root .u-field {
@@ -1177,11 +1198,26 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   box-shadow: inset 0 0 0 1px var(--u-color-danger);
 }
 .u-root .u-field__error {
-  display: block;
+  --u-status-size: 1.25em;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--u-space-2);
   margin-top: var(--u-space-2);
-  color: var(--u-color-danger);
+  padding: var(--u-space-1) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+  border-radius: var(--u-radius-sm);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
   font-size: var(--u-font-size-small);
   font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.u-root .u-field__error::before {
+  margin-block-start: 0.15em;
+}
+.u-root .u-field__error[hidden] {
+  display: none;
 }
 .u-root .u-field input:read-only,
 .u-root .u-field textarea:read-only {
@@ -1196,11 +1232,20 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-error-summary {
   margin-block-end: var(--u-space-5);
+  position: relative;
   padding: var(--u-space-4);
-  border: 2px solid var(--u-color-danger);
+  padding-inline-start: calc(var(--u-space-4) + 1.25em + var(--u-space-3));
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
+}
+.u-root .u-error-summary::before {
+  --u-status-size: 1.25em;
+  position: absolute;
+  inset-block-start: var(--u-space-4);
+  inset-inline-start: var(--u-space-4);
 }
 .u-root .u-error-summary:focus {
   outline: var(--u-state-focus-width) solid var(--u-color-focus);
@@ -1217,7 +1262,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   padding-inline-start: var(--u-space-5);
 }
 .u-root .u-error-summary__list a {
-  color: var(--u-color-danger);
+  color: var(--u-color-on-surface);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
@@ -1228,12 +1273,38 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   }
 }
 @media (forced-colors: active) {
+  .u-root .u-field__error,
+.u-root .u-error-summary {
+    border-inline-start-color: Highlight;
+  }
   .u-root .u-field :is(input, select, textarea)[aria-invalid="true"] {
     border-width: 2px;
   }
   .u-root .u-field :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea):disabled {
     color: GrayText;
     border-color: GrayText;
+  }
+}
+.u-root .u-file-row {
+  --u-status-size: 1.25em;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--u-space-2);
+  padding: var(--u-space-1) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+  border-radius: var(--u-radius-sm);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-small);
+  overflow-wrap: anywhere;
+}
+.u-root .u-file-row::before {
+  margin-block-start: 0.15em;
+}
+@media (forced-colors: active) {
+  .u-root .u-file-row {
+    border-inline-start-color: Highlight;
   }
 }
 .u-root .u-icon {
@@ -1351,15 +1422,27 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-panel > .u-actions + .u-facts {
   margin-top: var(--u-space-4);
 }
+.u-root .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger) {
+  position: relative;
+  padding-inline-start: calc(20px + 1.25em + var(--u-space-3));
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+}
+.u-root .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before {
+  --u-status-size: 1.25em;
+  position: absolute;
+  inset-block-start: 20px;
+  inset-inline-start: 20px;
+}
 .u-root .u-panel--accent {
-  border-top: 2px solid var(--u-color-brand);
+  border-top-width: 1px;
 }
 .u-root .u-panel {
   overflow-wrap: anywhere;
 }
 @media (forced-colors: active) {
-  .u-root .u-panel--accent {
-    border-top-color: Highlight;
+  .u-root .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger) {
+    border-inline-start-color: Highlight;
+    border-inline-start-width: 6px;
   }
 }
 .u-root .u-progress {
@@ -2178,15 +2261,15 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   hyphens: manual;
   vertical-align: middle;
 }
-.u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+.u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {
   display: inline-flex;
   align-items: center;
   gap: var(--u-space-2);
-  border-inline-start: 2px solid var(--u-status-color);
+  border-inline-start: var(--u-ledger-edge-inline) solid var(--u-status-color);
   overflow: clip;
 }
 @supports (overflow-clip-margin: 1px) {
-  .u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+  .u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {
     overflow-clip-margin: padding-box;
   }
 }
@@ -2209,7 +2292,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-status::before,
 .u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before,
 .u-root .u-callout::before,
-.u-root .u-empty--failure :is(.u-heading, .u-section-heading)::before {
+.u-root .u-empty--failure :is(.u-heading, .u-section-heading)::before,
+.u-root .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before,
+.u-root .u-field__error::before,
+.u-root .u-error-summary::before,
+.u-root .u-file-row:is( [data-u-state="uploaded"], [data-u-state="selected"], [data-u-state="in-review"], [data-u-state="done"], [data-u-state="rejected"] )::before {
   content: "";
   display: inline-block;
   flex: none;
@@ -2220,7 +2307,10 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-status,
 .u-root .u-tag--info,
-.u-root .u-callout {
+.u-root .u-callout,
+.u-root .u-panel--info,
+.u-root .u-file-row[data-u-state="uploaded"],
+.u-root [data-u-state="selected"] {
   --u-status-color: var(--u-color-info);
   --u-status-shape: polygon(
     evenodd,
@@ -2252,6 +2342,8 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-tag--ok,
 .u-root .u-callout--success,
+.u-root .u-panel--success,
+.u-root .u-file-row[data-u-state="done"],
 .u-root .u-status[data-u-status="success"] {
   --u-status-color: var(--u-color-success);
   --u-status-shape: polygon(
@@ -2302,6 +2394,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-tag--warn,
 .u-root .u-callout--warning,
+.u-root .u-panel--warning,
+.u-root .u-field__error[data-u-state="warning"],
+.u-root .u-file-row[data-u-state="in-review"],
 .u-root .u-status[data-u-status="warning"] {
   --u-status-color: var(--u-color-warning);
   --u-status-shape: polygon(
@@ -2335,6 +2430,10 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-tag--danger,
 .u-root .u-callout--danger,
+.u-root .u-panel--danger,
+.u-root .u-field__error,
+.u-root .u-error-summary,
+.u-root .u-file-row[data-u-state="rejected"],
 .u-root .u-status[data-u-status="danger"],
 .u-root .u-empty--failure :is(.u-heading, .u-section-heading) {
   --u-status-color: var(--u-color-danger);
@@ -2374,11 +2473,26 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     0% 30.9%
   );
 }
+.u-root .u-tag--neutral,
+.u-root .u-facts dd[data-u-state="unknown"],
+.u-root .u-facts dd[data-u-state="not-applicable"],
+.u-root .u-facts dd[data-u-state="withheld"],
+.u-root .u-file-row[data-u-state="needed"] {
+  --u-status-color: var(--u-color-on-surface-muted);
+}
+:root {
+  --u-ledger-edge-inline: 2px;
+  --u-ledger-edge-block: 3px;
+}
 @media (forced-colors: active) {
   .u-root .u-status::before,
 .u-root .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info)::before,
 .u-root .u-callout::before,
-.u-root .u-empty--failure :is(.u-heading, .u-section-heading)::before {
+.u-root .u-empty--failure :is(.u-heading, .u-section-heading)::before,
+.u-root .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before,
+.u-root .u-field__error::before,
+.u-root .u-error-summary::before,
+.u-root .u-file-row:is( [data-u-state="uploaded"], [data-u-state="selected"], [data-u-state="in-review"], [data-u-state="done"], [data-u-state="rejected"] )::before {
     background: CanvasText;
   }
 }

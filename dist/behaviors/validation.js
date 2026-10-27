@@ -129,6 +129,7 @@
             error.replaceChildren(prefix, message);
           }
           error.hidden = !message;
+          if (message) error.removeAttribute("data-u-state");
           describe(el, error, Boolean(message));
         };
 

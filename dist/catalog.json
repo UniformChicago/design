@@ -1502,7 +1502,7 @@
         "u-facts"
       ],
       "weight": {
-        "css": 550,
+        "css": 621,
         "js": 0
       },
       "markup": "<dl class=\"u-facts\">\n  <dt>Category</dt>\n  <dd>Agreement</dd>\n  <dt>Size</dt>\n  <dd>2.4 MB</dd>\n  <dt>Estimated value</dt>\n  <dd>$425,000<span class=\"u-facts__note\">Estimated, not an appraisal</span></dd>\n  <dt>Year built</dt>\n  <dd data-u-state=\"unknown\"><span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span></dd>\n  <dt>HOA fee</dt>\n  <dd data-u-state=\"not-applicable\">Not applicable</dd>\n  <dt>Back taxes</dt>\n  <dd data-u-state=\"zero\"><span aria-hidden=\"true\">$0</span><span class=\"u-sr\">$0, none</span></dd>\n  <dt>Owner of record</dt>\n  <dd data-u-state=\"withheld\">Withheld</dd>\n</dl>\n<dl class=\"u-facts u-facts--stacked\">\n  <dt>Name</dt>\n  <dd>Jordan Rivera</dd>\n  <dt>Service area</dt>\n  <dd>Example City</dd>\n</dl>\n",
@@ -1557,14 +1557,18 @@
         "u-callout"
       ],
       "weight": {
-        "css": 378,
+        "css": 446,
         "js": 0
       },
-      "markup": "<p class=\"u-callout\">Audit chain verified: 42 entries.</p>\n<p class=\"u-callout u-callout--success\">Example changes saved.</p>\n<p class=\"u-callout u-callout--warning\">Two example documents expire this week.</p>\n<p class=\"u-callout u-callout--danger\">Audit chain broken at entry 17.</p>\n",
+      "markup": "<p class=\"u-callout\">Audit chain verified: 42 entries.</p>\n<p class=\"u-callout u-callout--success\">Example changes saved.</p>\n<div class=\"u-callout u-callout--warning\">\n  <strong class=\"u-callout__lead\">Two example documents expire this week.</strong>\n  <p>Renew them before the closing date.</p>\n  <div class=\"u-callout__action\"><a class=\"u-button u-button--quiet\" href=\"#\">Review documents</a></div>\n</div>\n<p class=\"u-callout u-callout--danger\">Audit chain broken at entry 17.</p>\n",
       "classes": [
         "u-callout",
         "u-callout--success",
         "u-callout--warning",
+        "u-callout__lead",
+        "u-callout__action",
+        "u-button",
+        "u-button--quiet",
         "u-callout--danger"
       ]
     },
@@ -1635,8 +1639,8 @@
         "validation.failed"
       ],
       "weight": {
-        "css": 894,
-        "js": 3323
+        "css": 1067,
+        "js": 3336
       },
       "markup": "<form data-u-validate action=\"#forms\">\n  <input type=\"hidden\" name=\"attempt\" data-u-attempt-key />\n  <div class=\"u-field\">\n    <label for=\"ex-deal\">Transaction</label>\n    <input id=\"ex-deal\" name=\"deal\" type=\"text\" required placeholder=\"e.g. 100 Example St\" />\n    <span class=\"u-field__error\" id=\"ex-deal-error\" hidden>Enter the property address.</span>\n  </div>\n  <div class=\"u-field\">\n    <label for=\"ex-price\">Offer price</label>\n    <input\n      id=\"ex-price\"\n      name=\"price\"\n      type=\"text\"\n      inputmode=\"numeric\"\n      data-u-number=\"whole\"\n      required\n      aria-describedby=\"ex-price-hint\"\n    />\n    <span class=\"u-hint\" id=\"ex-price-hint\">Whole dollars, for example 450,000.</span>\n    <span class=\"u-field__error\" id=\"ex-price-error\" hidden>Enter the offer price.</span>\n  </div>\n  <div class=\"u-field\">\n    <label for=\"ex-rate\">Interest rate (%)</label>\n    <input id=\"ex-rate\" name=\"rate\" type=\"text\" inputmode=\"decimal\" data-u-number=\"rate\" />\n  </div>\n  <div class=\"u-field\">\n    <label for=\"ex-category\">Category</label>\n    <span class=\"u-select\">\n      <select id=\"ex-category\" name=\"category\" aria-describedby=\"ex-category-hint\">\n        <option>agreement</option>\n        <option>disclosure</option>\n      </select>\n    </span>\n    <span class=\"u-hint\" id=\"ex-category-hint\">Uploads stay in your inbox until finalized.</span>\n  </div>\n  <div class=\"u-field\">\n    <label for=\"ex-notes\">Notes</label>\n    <textarea id=\"ex-notes\" name=\"notes\" rows=\"3\"></textarea>\n  </div>\n  <label class=\"u-choice\"\n    ><input type=\"checkbox\" name=\"terms\" id=\"ex-terms\" required /> I have read the disclosure</label\n  >\n  <span class=\"u-field__error\" id=\"ex-terms-error\" hidden>Confirm that you have read the disclosure.</span>\n  <div class=\"u-form-footer\">\n    <span class=\"u-hint\" role=\"status\"></span>\n    <button class=\"u-button\" type=\"submit\" data-u-busy=\"Sending your offer…\">Send offer</button>\n  </div>\n</form>\n",
       "classes": [
@@ -1687,7 +1691,12 @@
       ],
       "introduced": "1.0.0",
       "module": "core",
-      "css": [],
+      "css": [
+        "file.css"
+      ],
+      "blocks": [
+        "u-file-row"
+      ],
       "strings": [
         "file.none",
         "file.invalid",
@@ -1695,13 +1704,13 @@
         "file.rejected"
       ],
       "weight": {
-        "css": 0,
-        "js": 665
+        "css": 312,
+        "js": 691
       },
-      "markup": "<div class=\"u-field\">\n  <label for=\"example-file\">Sample PDF</label>\n  <input\n    id=\"example-file\"\n    type=\"file\"\n    accept=\"application/pdf,.pdf\"\n    data-u-file\n    aria-describedby=\"example-file-status\"\n  />\n  <span id=\"example-file-status\" role=\"status\" class=\"u-hint\">No file selected.</span>\n</div>\n",
+      "markup": "<div class=\"u-field\">\n  <label for=\"example-file\">Sample PDF</label>\n  <input\n    id=\"example-file\"\n    type=\"file\"\n    accept=\"application/pdf,.pdf\"\n    data-u-file\n    aria-describedby=\"example-file-status\"\n  />\n  <span id=\"example-file-status\" role=\"status\" class=\"u-file-row\" data-u-state=\"needed\">No file selected.</span>\n</div>\n",
       "classes": [
         "u-field",
-        "u-hint"
+        "u-file-row"
       ]
     },
     {
@@ -2212,7 +2221,10 @@
       "source": "site/examples/panels.html",
       "states": [
         "default",
-        "accent",
+        "info",
+        "success",
+        "warning",
+        "danger",
         "long-content"
       ],
       "requirements": [
@@ -2222,7 +2234,7 @@
       "customization": [
         "Heading",
         "Content",
-        "Accent variant"
+        "Meaning (info, success, warning, danger)"
       ],
       "dependencies": [
         "design.css"
@@ -2245,14 +2257,14 @@
         "u-panel"
       ],
       "weight": {
-        "css": 268,
+        "css": 415,
         "js": 0
       },
-      "markup": "<div class=\"u-panel\">\n  <p class=\"u-heading\">Panel</p>\n  <p>A surface for grouped content.</p>\n</div>\n<div class=\"u-panel u-panel--accent\">\n  <p class=\"u-heading\">Accent panel</p>\n  <p>The accent edge marks the primary panel on a page.</p>\n</div>\n",
+      "markup": "<div class=\"u-panel\">\n  <p class=\"u-heading\">Panel</p>\n  <p>A surface for grouped content.</p>\n</div>\n<div class=\"u-panel u-panel--warning\">\n  <p class=\"u-heading\">Needs attention</p>\n  <p>A ledger edge and marker appear only when the panel carries meaning.</p>\n</div>\n",
       "classes": [
         "u-panel",
         "u-heading",
-        "u-panel--accent"
+        "u-panel--warning"
       ]
     },
     {
@@ -3006,12 +3018,13 @@
         "u-tag"
       ],
       "weight": {
-        "css": 457,
+        "css": 475,
         "js": 0
       },
-      "markup": "<span class=\"u-tag\">Neutral</span>\n<span class=\"u-tag u-tag--ok\">Final</span>\n<span class=\"u-tag u-tag--warn\">Inbox</span>\n<span class=\"u-tag u-tag--danger\">Expired</span>\n<span class=\"u-tag u-tag--info\">Draft</span>\n",
+      "markup": "<span class=\"u-tag\">Plain</span>\n<span class=\"u-tag u-tag--neutral\">Neutral</span>\n<span class=\"u-tag u-tag--ok\">Final</span>\n<span class=\"u-tag u-tag--warn\">Inbox</span>\n<span class=\"u-tag u-tag--danger\">Expired</span>\n<span class=\"u-tag u-tag--info\">Draft</span>\n",
       "classes": [
         "u-tag",
+        "u-tag--neutral",
         "u-tag--ok",
         "u-tag--warn",
         "u-tag--danger",
@@ -4235,7 +4248,7 @@
       ],
       "weight": {
         "css": 790,
-        "js": 3821
+        "js": 3835
       },
       "markup": "<div class=\"u-page-header\">\n  <div>\n    <span class=\"u-tag\">Preview · onboarding</span>\n    <h1 class=\"u-page-title\">Your next chapter starts here<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n    <p class=\"u-lede\">Start with where you are. Build a plan you can come back to.</p>\n  </div>\n</div>\n<div class=\"u-columns\">\n  <section class=\"u-panel\">\n    <form id=\"onboarding\" data-u-stepper action=\"dashboard.html\" method=\"post\">\n      <p class=\"u-meta\" id=\"step-count\" data-u-step-count>Two parts, shown on one page</p>\n      <div data-u-step=\"0\">\n        <h2 class=\"u-section-heading\" tabindex=\"-1\">Your starting point</h2>\n        <p class=\"u-hint\">Choose a starting point for this sample plan.</p>\n        <div class=\"u-field\">\n          <label for=\"stage\">Where are you in your journey?</label\n          ><span class=\"u-select\"\n            ><select id=\"stage\" name=\"stage\" required aria-describedby=\"stage-error\">\n              <option value=\"\">Choose your current stage</option>\n              <option>Exploring a first license</option>\n              <option>Preparing an application</option>\n              <option>Managing an existing license</option>\n            </select></span\n          ><span class=\"u-field__error\" id=\"stage-error\" hidden>Choose your current stage to continue.</span>\n        </div>\n        <div class=\"u-field\">\n          <label for=\"goal\">Your next goal</label\n          ><span class=\"u-select\"\n            ><select id=\"goal\" name=\"goal\">\n              <option>Get organized</option>\n              <option>Find a sponsoring firm</option>\n              <option>Prepare for renewal</option>\n            </select></span\n          >\n        </div>\n      </div>\n      <div data-u-step=\"1\">\n        <h2 class=\"u-section-heading\" tabindex=\"-1\">Make room for progress</h2>\n        <p class=\"u-hint\">Set a personal check-in. This is not a regulatory deadline.</p>\n        <div class=\"u-field\">\n          <label for=\"checkin\">Check-in date (optional)</label\n          ><input id=\"checkin\" name=\"checkin\" type=\"date\" />\n        </div>\n        <div class=\"u-field\">\n          <label for=\"notes\">What would help you move forward? (optional)</label\n          ><textarea\n            id=\"notes\"\n            name=\"notes\"\n            rows=\"4\"\n            maxlength=\"500\"\n            placeholder=\"For example, gathering my education records\"\n          ></textarea>\n        </div>\n      </div>\n      <div data-u-step=\"2\" data-u-needs-js>\n        <h2 class=\"u-section-heading\" tabindex=\"-1\">Your plan, at a glance</h2>\n        <p class=\"u-hint\">Review your choices before opening the sample dashboard.</p>\n        <dl id=\"review\" class=\"u-facts u-facts--stacked\"></dl>\n      </div>\n      <div class=\"u-form-footer\">\n        <button type=\"button\" class=\"u-button u-button--quiet\" id=\"back\" data-u-back data-u-needs-js disabled>\n          Back\n        </button>\n        <div class=\"u-actions\">\n          <button type=\"button\" class=\"u-button u-button--quiet\" id=\"save\" disabled data-u-needs-js>\n            Save draft</button\n          ><button\n            type=\"submit\"\n            class=\"u-button\"\n            id=\"next\"\n            data-u-next\n            data-u-final-label=\"Open dashboard\"\n            data-u-busy=\"Opening your dashboard…\"\n          >\n            Open dashboard\n          </button>\n        </div>\n      </div>\n      <p id=\"form-status\" class=\"u-hint\" role=\"status\"></p>\n    </form>\n    <noscript\n      ><p class=\"u-hint\">\n        Without JavaScript the form is shown on one page and submits normally; required fields are checked by\n        the browser. Back, Save draft and the review step need JavaScript, so they are not shown.\n      </p></noscript\n    >\n  </section>\n  <aside class=\"u-stack\">\n    <section class=\"u-panel\">\n      <h2 class=\"u-section-heading\">Your route</h2>\n      <ol class=\"u-step-list\" data-u-step-list>\n        <li>\n          <span>Starting point<small>Your experience and next goal</small></span>\n        </li>\n        <li>\n          <span>Personal check-in<small>A pace that works for you</small></span>\n        </li>\n        <li data-u-needs-js>\n          <span>Review your plan<small>Everything in one place</small></span>\n        </li>\n      </ol>\n    </section>\n    <section class=\"u-panel\">\n      <h2 class=\"u-section-heading\">One step at a time</h2>\n      <p class=\"u-hint\">\n        A useful plan makes the next action clear, while keeping the bigger picture in view.\n      </p>\n      <p class=\"u-hint\">Drafts stay in this browser session. Use only sample information.</p>\n    </section>\n  </aside>\n</div>\n",
       "classes": [
@@ -5028,6 +5041,8 @@
     "--u-halo-width",
     "--u-icon-size",
     "--u-icon-stroke",
+    "--u-ledger-edge-block",
+    "--u-ledger-edge-inline",
     "--u-letter-spacing-normal",
     "--u-letter-spacing-tight",
     "--u-letter-spacing-wide",
@@ -5138,6 +5153,8 @@
     "u-callout--danger",
     "u-callout--success",
     "u-callout--warning",
+    "u-callout__action",
+    "u-callout__lead",
     "u-card",
     "u-card--horizontal",
     "u-card__action",
@@ -5208,6 +5225,7 @@
     "u-facts__note",
     "u-field",
     "u-field__error",
+    "u-file-row",
     "u-flow",
     "u-form-footer",
     "u-form-grid",
@@ -5314,6 +5332,10 @@
     "u-pagination__status",
     "u-panel",
     "u-panel--accent",
+    "u-panel--danger",
+    "u-panel--info",
+    "u-panel--success",
+    "u-panel--warning",
     "u-popover",
     "u-progress",
     "u-property",
@@ -5397,6 +5419,7 @@
     "u-tag",
     "u-tag--danger",
     "u-tag--info",
+    "u-tag--neutral",
     "u-tag--ok",
     "u-tag--warn",
     "u-task-list",

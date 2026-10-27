@@ -144,6 +144,8 @@ register(
         error.replaceChildren(prefix, message);
       }
       error.hidden = !message;
+      // A real error is never styled as a warning left on the slot by an earlier advisory message.
+      if (message) error.removeAttribute("data-u-state");
       describe(el, error, Boolean(message));
     };
 
