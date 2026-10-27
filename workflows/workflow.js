@@ -41,12 +41,19 @@ const theme = document.querySelector("[data-theme-toggle]");
 const themeApi = globalThis.UniformDocsTheme;
 if (theme && themeApi) {
   const NEXT = { system: "light", light: "dark", dark: "system" };
+  // Each icon is a list of [tag, attributes] drawn with DOM calls (no HTML string reaches a sink).
   const ICON = {
-    system: '<rect width="20" height="14" x="2" y="3" rx="2" /><path d="M8 21h8M12 17v4" />',
-    light:
-      '<circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" />',
-    dark: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />',
+    system: [
+      ["rect", { width: "20", height: "14", x: "2", y: "3", rx: "2" }],
+      ["path", { d: "M8 21h8M12 17v4" }],
+    ],
+    light: [
+      ["circle", { cx: "12", cy: "12", r: "4" }],
+      ["path", { d: "M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" }],
+    ],
+    dark: [["path", { d: "M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" }]],
   };
+
   const syncTheme = () => {
     const choice = themeApi.choice();
     const name = (c) => t("example.theme" + c[0].toUpperCase() + c.slice(1));
@@ -55,7 +62,14 @@ if (theme && themeApi) {
     theme.title = label;
     theme.dataset.uState = choice;
     const svg = theme.querySelector("svg");
-    if (svg) svg.innerHTML = ICON[choice];
+    if (svg)
+      svg.replaceChildren(
+        ...ICON[choice].map(([tag, attributes]) => {
+          const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+          for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+          return node;
+        }),
+      );
   };
   syncTheme();
   theme.hidden = false;

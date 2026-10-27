@@ -428,3 +428,17 @@ test.describe("accessibility", () => {
         expect(await run()).toEqual([]);
       });
 });
+
+test("a rate warning is drawn in the warning role, never as an error", async ({ page }) => {
+  await page.goto(SITE + "/workflows/calculator.html");
+  const rate = page.locator("#calc-rate");
+  await rate.fill("0");
+  await rate.blur();
+  const slot = page.locator("#calc-rate-error");
+  await expect(slot).toHaveAttribute("data-u-state", "warning");
+  await expect(rate).not.toHaveAttribute("aria-invalid", "true");
+  await rate.fill("abc");
+  await rate.blur();
+  await expect(slot).not.toHaveAttribute("data-u-state", "warning");
+  await expect(rate).toHaveAttribute("aria-invalid", "true");
+});

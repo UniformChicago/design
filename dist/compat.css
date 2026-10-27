@@ -1813,6 +1813,9 @@ a.u-shell-icon svg,
   margin-top: var(--u-space-4);
   max-width: 320px;
   }
+  .u-map__sheet .u-property-gallery[data-u-viewer] .u-property-photos > figure:not(:only-child) {
+  flex-basis: 100%;
+  }
   .u-property-dismiss {
   display: grid;
   margin-inline-start: auto;

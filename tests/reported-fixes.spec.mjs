@@ -7,11 +7,11 @@ test("calculator stays finite and complete at extreme inputs", async ({ page }) 
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto(`${site}/workflows/calculator.html`);
   await expect(page.locator("#calc-payment")).toHaveText(/\$[\d,]+/);
-  for (const [price, rate, down] of [
+  for (const [price, rate, down, valid = true] of [
     ["342,000", "6.5", 20],
     ["450000", "0", 20],
     ["450000", "0.000000000000001", 100],
-    ["0", "0", 0],
+    ["0", "0", 0, false], // a price of 0 is rejected (calculator inputs contract), never NaN
     ["1000000000000", "100", 0],
   ]) {
     await page.locator("#calc-price").fill(price);
@@ -20,8 +20,13 @@ test("calculator stays finite and complete at extreme inputs", async ({ page }) 
       input.value = value;
       input.dispatchEvent(new Event("input", { bubbles: true }));
     }, String(down));
-    await expect(page.locator("#calc-price")).not.toHaveAttribute("aria-invalid", "true");
-    await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
+    if (valid) {
+      await expect(page.locator("#calc-price")).not.toHaveAttribute("aria-invalid", "true");
+      await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
+    } else {
+      await expect(page.locator("#calc-price")).toHaveAttribute("aria-invalid", "true");
+      await expect(page.locator("#calc-payment")).not.toContainText(/NaN|Infinity/);
+    }
     await expect(page.locator("[data-u-calculator] table")).not.toContainText(/NaN|Infinity/);
   }
   await page.locator("#calc-hoa-input").fill("0");

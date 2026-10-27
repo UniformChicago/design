@@ -169,6 +169,9 @@
       else field.input.setAttribute("aria-invalid", "true");
       field.error.textContent = text;
       field.error.hidden = !text;
+      // A warning is drawn in the warning role, not as an error; an error or an empty slot drops it.
+      if (result.ok && result.warning) field.error.dataset.uState = "warning";
+      else delete field.error.dataset.uState;
     }
 
     // An amount, or its empty state: a part that does not apply says so, one that cannot be worked out yet is

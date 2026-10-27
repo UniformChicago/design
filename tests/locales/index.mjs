@@ -113,7 +113,13 @@ export async function speak(page, name) {
 // Words that Intl, not the kit, writes (unit names), and values the tests type in.
 const INTL_WORDS = new Set(["year", "years"]);
 // The docs site shell (not a kit script) writes its own theme-switch label.
-const SITE_SHELL = new Set(["Switch to light theme", "Switch to dark theme"]);
+const SITE_SHELL = new Set([
+  "Switch to light theme",
+  "Switch to dark theme",
+  "Theme: System. Switch to Light.",
+  "Theme: Light. Switch to Dark.",
+  "Theme: Dark. Switch to System.",
+]);
 
 // Strings the scripts wrote that did not come from the catalog: an English default left untranslated, or
 // Latin words that appear nowhere in the page as it first loaded.

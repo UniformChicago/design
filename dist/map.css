@@ -840,6 +840,10 @@ u-map-list {
   max-width: 320px;
 }
 
+.u-map__sheet .u-gallery[data-u-viewer] .u-gallery__photos > figure:not(:only-child) {
+  flex-basis: 100%;
+}
+
 .u-map__dismiss {
   display: grid;
   margin-inline-start: auto;
