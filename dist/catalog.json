@@ -2053,7 +2053,7 @@
         "long-content"
       ],
       "requirements": [
-        "Use <nav class=\"u-navbar\" aria-label> holding a button.u-navbar__toggle (aria-expanded=\"false\", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current=\"page\".",
+        "Use <nav class=\"u-navbar\" aria-label> holding a button.u-navbar__toggle (aria-expanded=\"false\", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current=\"page\" (the shared current-item marker).",
         "Without a script the toggle stays hidden and the list is always visible, wrapping onto more lines. With UniformInteractions.mount(), below 36rem of the navbar's width the toggle shows and the list opens below the header as a solid panel; Escape (focus returns to the toggle), a chosen link, a press outside or focus leaving closes it.",
         "Place it in a positioned header (u-shell-header is sticky) so the open panel spans the header. The header may be glass; the open list is always solid."
       ],
@@ -2084,7 +2084,7 @@
         "u-navbar"
       ],
       "weight": {
-        "css": 1040,
+        "css": 1076,
         "js": 518
       },
       "markup": "<header class=\"u-shell-header\">\n  <strong>Example site</strong>\n  <nav class=\"u-navbar\" aria-label=\"Main\">\n    <button type=\"button\" class=\"u-navbar__toggle\" aria-expanded=\"false\" aria-controls=\"navbar-list\" hidden>\n      Menu\n    </button>\n    <ul class=\"u-navbar__list\" id=\"navbar-list\">\n      <li><a href=\"#buy\" aria-current=\"page\">Buy</a></li>\n      <li><a href=\"#rent\">Rent</a></li>\n      <li><a href=\"#sell\">Sell</a></li>\n      <li><a href=\"#about\">About</a></li>\n    </ul>\n  </nav>\n</header>\n",
@@ -2109,7 +2109,7 @@
         "right-to-left"
       ],
       "requirements": [
-        "Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The selected item has a brand edge and, in forced colors, a thick highlight edge.",
+        "Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The current item carries the kit's one current-item marker (a 3px brand edge, the same thickness as the tabs, navbar and pagination marker, never a status color) and, in forced colors, a Highlight edge.",
         "Put a.u-skip (\"Skip to content\", linking to the main landmark's id) first in the body: it is visually hidden until focused, never moved off-screen, so a right-to-left page never scrolls sideways.",
         "Items are at least the density row tall, and the coarse target on touch."
       ],
@@ -2140,7 +2140,7 @@
         "u-skip"
       ],
       "weight": {
-        "css": 701,
+        "css": 748,
         "js": 0
       },
       "markup": "<nav class=\"u-nav\" aria-label=\"Example navigation\">\n  <a href=\"#navigation\" aria-current=\"page\"><span>Office</span></a>\n  <a href=\"#navigation\"><span>Records</span></a>\n  <a href=\"#navigation\"><span>Activity</span></a>\n</nav>\n",
@@ -2162,7 +2162,7 @@
         "right-to-left"
       ],
       "requirements": [
-        "Use <nav class=\"u-pagination\" aria-label=\"Pagination\"> around a <ul> of links written by the server. The current page link carries aria-current=\"page\".",
+        "Use <nav class=\"u-pagination\" aria-label=\"Pagination\"> around a <ul> of links written by the server. The current page link carries aria-current=\"page\" and the shared current-item marker.",
         "Previous and next are links with u-pagination__prev and u-pagination__next (rel=\"prev\" and rel=\"next\"); a missing one is an <a> with no href and aria-disabled=\"true\". A gap is li.u-pagination__gap with aria-hidden=\"true\".",
         "Include li.u-pagination__status (\"Page 3 of 12\"): below 30rem of its own width the page numbers give way to it, between previous and next.",
         "Every link is at least the coarse target in both directions."
@@ -2192,7 +2192,7 @@
         "u-pagination"
       ],
       "weight": {
-        "css": 807,
+        "css": 888,
         "js": 0
       },
       "markup": "<nav class=\"u-pagination\" aria-label=\"Pagination\">\n  <ul>\n    <li><a class=\"u-pagination__prev\" href=\"#page-2\" rel=\"prev\">Previous</a></li>\n    <li><a href=\"#page-1\">1</a></li>\n    <li><a href=\"#page-2\">2</a></li>\n    <li><a href=\"#page-3\" aria-current=\"page\">3</a></li>\n    <li><a href=\"#page-4\">4</a></li>\n    <li class=\"u-pagination__gap\" aria-hidden=\"true\">…</li>\n    <li><a href=\"#page-12\">12</a></li>\n    <li class=\"u-pagination__status\">Page 3 of 12</li>\n    <li><a class=\"u-pagination__next\" href=\"#page-4\" rel=\"next\">Next</a></li>\n  </ul>\n</nav>\n",
@@ -3205,7 +3205,7 @@
         "u-tabs"
       ],
       "weight": {
-        "css": 765,
+        "css": 816,
         "js": 1375
       },
       "markup": "<div class=\"u-tabs\" data-u-tabs-label=\"Listing details\">\n  <section class=\"u-tabs__panel\" id=\"tabs-overview\">\n    <h3 class=\"u-tabs__heading\">Overview</h3>\n    <p>A two-bedroom example home with a garden and a short walk to the station.</p>\n  </section>\n  <section class=\"u-tabs__panel\" id=\"tabs-costs\">\n    <h3 class=\"u-tabs__heading\">Costs</h3>\n    <p>Example monthly costs: rent, service charge and utilities.</p>\n  </section>\n  <section class=\"u-tabs__panel\" id=\"tabs-documents\">\n    <h3 class=\"u-tabs__heading\">Documents</h3>\n    <p>No documents yet.</p>\n  </section>\n</div>\n",
@@ -4990,6 +4990,9 @@
     "--u-color-track",
     "--u-color-warning",
     "--u-color-warning-container",
+    "--u-current-color",
+    "--u-current-edge",
+    "--u-current-size",
     "--u-density-cell",
     "--u-density-control",
     "--u-density-control-pad",

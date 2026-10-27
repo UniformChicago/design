@@ -1433,6 +1433,12 @@ a.u-icon-button svg,
   list-style: none;
 }
 
+.u-nav {
+  --u-current-size: 3px;
+  --u-current-color: var(--u-color-brand);
+  --u-current-edge: inset 0 calc(-1 * var(--u-current-size)) 0 0 var(--u-current-color);
+}
+
 .u-nav :is(a, button) {
   display: flex;
   justify-content: space-between;
@@ -1441,7 +1447,7 @@ a.u-icon-button svg,
   min-height: var(--u-density-row);
   padding: 6px 10px;
   border: 0;
-  border-inline-start: 2px solid var(--u-color-border);
+  border-inline-start: var(--u-current-size) solid transparent;
   border-radius: 0;
   background: transparent;
   color: var(--u-color-on-surface-muted);
@@ -1467,8 +1473,7 @@ a.u-icon-button svg,
 }
 
 .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-  border-inline-start-color: var(--u-color-brand);
-  background: var(--u-state-pressed-layer);
+  border-inline-start-color: var(--u-current-color);
   color: var(--u-color-on-surface);
   font-weight: 600;
 }
@@ -1480,8 +1485,12 @@ a.u-icon-button svg,
 }
 
 @media (forced-colors: active) {
+  .u-nav :is(a, button) {
+    border-inline-start-color: Canvas;
+  }
+
   .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
-    border-inline-start: 4px solid Highlight;
+    border-inline-start-color: Highlight;
   }
 }
 .u-panel {

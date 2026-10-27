@@ -1750,7 +1750,7 @@ Put a site's or app's main destinations in its header, with a disclosure menu on
 
 Maturity: preview. States: no-script, wide, collapsed, expanded, current, long-content.
 
-- Use <nav class="u-navbar" aria-label> holding a button.u-navbar__toggle (aria-expanded="false", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current="page".
+- Use <nav class="u-navbar" aria-label> holding a button.u-navbar__toggle (aria-expanded="false", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current="page" (the shared current-item marker).
 - Without a script the toggle stays hidden and the list is always visible, wrapping onto more lines. With UniformInteractions.mount(), below 36rem of the navbar's width the toggle shows and the list opens below the header as a solid panel; Escape (focus returns to the toggle), a chosen link, a press outside or focus leaving closes it.
 - Place it in a positioned header (u-shell-header is sticky) so the open panel spans the header. The header may be glass; the open list is always solid.
 
@@ -1783,7 +1783,7 @@ Locate the current view in a side rail and let a keyboard skip past repeated nav
 
 Maturity: preview. States: default, current, pressed, long-content, right-to-left.
 
-- Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The selected item has a brand edge and, in forced colors, a thick highlight edge.
+- Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The current item carries the kit's one current-item marker (a 3px brand edge, the same thickness as the tabs, navbar and pagination marker, never a status color) and, in forced colors, a Highlight edge.
 - Put a.u-skip ("Skip to content", linking to the main landmark's id) first in the body: it is visually hidden until focused, never moved off-screen, so a right-to-left page never scrolls sideways.
 - Items are at least the density row tall, and the coarse target on touch.
 
@@ -1807,7 +1807,7 @@ Link to the pages of a long result, with the current page marked and a compact f
 
 Maturity: preview. States: first, middle, last, compact, right-to-left.
 
-- Use <nav class="u-pagination" aria-label="Pagination"> around a <ul> of links written by the server. The current page link carries aria-current="page".
+- Use <nav class="u-pagination" aria-label="Pagination"> around a <ul> of links written by the server. The current page link carries aria-current="page" and the shared current-item marker.
 - Previous and next are links with u-pagination__prev and u-pagination__next (rel="prev" and rel="next"); a missing one is an <a> with no href and aria-disabled="true". A gap is li.u-pagination__gap with aria-hidden="true".
 - Include li.u-pagination__status ("Page 3 of 12"): below 30rem of its own width the page numbers give way to it, between previous and next.
 - Every link is at least the coarse target in both directions.

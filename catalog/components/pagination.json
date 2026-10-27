@@ -6,7 +6,7 @@
   "source": "catalog/examples/pagination.html",
   "states": ["first", "middle", "last", "compact", "right-to-left"],
   "requirements": [
-    "Use <nav class=\"u-pagination\" aria-label=\"Pagination\"> around a <ul> of links written by the server. The current page link carries aria-current=\"page\".",
+    "Use <nav class=\"u-pagination\" aria-label=\"Pagination\"> around a <ul> of links written by the server. The current page link carries aria-current=\"page\" and the shared current-item marker.",
     "Previous and next are links with u-pagination__prev and u-pagination__next (rel=\"prev\" and rel=\"next\"); a missing one is an <a> with no href and aria-disabled=\"true\". A gap is li.u-pagination__gap with aria-hidden=\"true\".",
     "Include li.u-pagination__status (\"Page 3 of 12\"): below 30rem of its own width the page numbers give way to it, between previous and next.",
     "Every link is at least the coarse target in both directions."

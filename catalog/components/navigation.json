@@ -6,7 +6,7 @@
   "source": "site/examples/navigation.html",
   "states": ["default", "current", "pressed", "long-content", "right-to-left"],
   "requirements": [
-    "Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The selected item has a brand edge and, in forced colors, a thick highlight edge.",
+    "Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The current item carries the kit's one current-item marker (a 3px brand edge, the same thickness as the tabs, navbar and pagination marker, never a status color) and, in forced colors, a Highlight edge.",
     "Put a.u-skip (\"Skip to content\", linking to the main landmark's id) first in the body: it is visually hidden until focused, never moved off-screen, so a right-to-left page never scrolls sideways.",
     "Items are at least the density row tall, and the coarse target on touch."
   ],
