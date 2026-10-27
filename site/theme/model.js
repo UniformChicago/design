@@ -113,6 +113,11 @@ export function installSnippet(name, file, source = "hosted", cdn = {}) {
   ].join("\n");
 }
 
+// The two lines most people need: the brand file and the attribute that turns it on.
+export function shortInstall(name, file = `${name}.css`) {
+  return [`<link rel="stylesheet" href="/${file}" />`, `<html lang="en" data-u-brand="${name}">`].join("\n");
+}
+
 // The report's pairs grouped by role, in report order.
 export function groupPairs(report) {
   const groups = new Map();

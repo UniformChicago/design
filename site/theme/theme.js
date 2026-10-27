@@ -13,9 +13,16 @@ import {
   classify,
   solvedColors,
   installSnippet,
+  shortInstall,
   groupPairs,
   isBrandRole,
   glassOpacity,
+  SAMPLES,
+  slugify,
+  titleFromSlug,
+  failingItems,
+  failingVision,
+  brandAdjustments,
 } from "./model.js";
 import { drawCard } from "./card.js";
 
@@ -129,8 +136,10 @@ const field = {
 const picker = (slot) => $(`t-${slot}-picker`);
 const useBox = (slot) => $(`t-${slot}-use`);
 
+// What the person typed as the brokerage name; the brand id (state.name) is its slug.
+let label = "Draftline Realty";
 function writeInputs() {
-  field.name.input.value = state.name;
+  field.name.input.value = label;
   for (const slot of SLOTS) {
     const on = Boolean(state.colors[slot]);
     field[slot].input.value = state.colors[slot];
@@ -218,20 +227,29 @@ function setBusy(value) {
 }
 const whenIdle = () => (busy ? new Promise((resolve) => waiters.push(resolve)) : Promise.resolve());
 
+// "Preview out of date" holds its place in the toolbar, so showing it never moves anything.
+function setStale(on) {
+  $("t-stale").setAttribute("aria-hidden", on ? "false" : "true");
+  if (on) announce(t("theme.status.stale"));
+}
+
 // A message about how the inputs arrived (a share link) stays until the next edit.
 let shareNotice = "";
 function changed({ delay = 160, immediate = false, keep = false } = {}) {
   if (!keep) shareNotice = "";
   serverError = null;
+  markSamples();
   const found = renderErrors();
   $("t-summary").hidden = true;
   if (found.length) {
-    notice(current ? t("theme.status.stale") : shareNotice);
+    notice(shareNotice);
+    setStale(Boolean(current));
     setOutputs(false);
     setBusy(false);
     return;
   }
   notice(shareNotice);
+  setStale(false);
   setBusy(true);
   clearTimeout(timer);
   timer = setTimeout(run, immediate ? 0 : delay);
@@ -242,8 +260,10 @@ for (const slot of SLOTS) {
   input.addEventListener("input", () => {
     state.colors[slot] = input.value.trim();
     const hex = parseHex(input.value);
-    if (hex && input.value.trim().length >= 4) picker(slot).value = hex;
+    if (hex && input.value.trim().length >= 3) picker(slot).value = hex;
     if (hex) touched.delete(slot);
+    // A value that looks finished but is not a color says so at once; a short one waits for the blur.
+    else if (input.value.replace(/\s+/g, "").length >= 6) touched.add(slot);
     changed();
   });
   input.addEventListener("blur", () => {
@@ -273,14 +293,52 @@ for (const slot of SLOTS) {
   });
 }
 field.name.input.addEventListener("input", () => {
-  state.name = field.name.input.value.trim();
+  label = field.name.input.value.trim();
+  state.name = slugify(label);
   changed();
 });
 field.name.input.addEventListener("blur", () => {
-  const cleaned = field.name.input.value.trim().toLowerCase().replace(/\s+/g, "-");
-  field.name.input.value = state.name = cleaned;
   touched.add("name");
   changed({ delay: 60 });
+});
+
+// --- Sample brands -------------------------------------------------------------------------------------
+
+const sampleRow = document.querySelector("#t-samples .t-samples__row");
+for (const sample of SAMPLES) {
+  const button = h("button", {
+    type: "button",
+    class: "u-button u-button--quiet t-sample",
+    "data-sample": sample.id,
+    "aria-pressed": "false",
+  });
+  const dots = h("span", { class: "t-sample__dots", "aria-hidden": "true" });
+  for (const slot of ["primary", "secondary", "tertiary"]) {
+    const dot = h("span", { class: "t-swatch" });
+    dot.style.setProperty("--t-swatch", sample[slot]);
+    dots.append(dot);
+  }
+  button.append(dots, h("span", { text: t(`theme.sample.${sample.id}`) }));
+  sampleRow.append(button);
+}
+function markSamples() {
+  for (const button of sampleRow.children) {
+    const sample = SAMPLES.find((s) => s.id === button.dataset.sample);
+    const same = ["primary", "secondary", "tertiary"].every(
+      (slot) => parseHex(state.colors[slot]) === sample[slot],
+    );
+    button.setAttribute("aria-pressed", same && !state.colors.neutral ? "true" : "false");
+  }
+}
+sampleRow.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-sample]");
+  if (!button) return;
+  const sample = SAMPLES.find((s) => s.id === button.dataset.sample);
+  for (const slot of SLOTS) state.colors[slot] = sample[slot] ?? "";
+  touched.clear();
+  writeInputs();
+  announce(t("theme.sample.applied", { name: t(`theme.sample.${sample.id}`) }));
+  changed({ delay: 0, immediate: true });
 });
 for (const radio of document.querySelectorAll('input[name="t-material"]'))
   radio.addEventListener("change", () => {
@@ -429,18 +487,20 @@ function applyPreview(theme) {
   if (sheet) sheet.replaceSync(theme.css);
   else systemNotice(t("theme.error.unsupported"));
   const material = state.material;
-  for (const [stageMode, stage] of Object.entries(stages)) {
+  for (const stage of Object.values(stages)) {
     stage.dataset.uBrand = name;
     stage.dataset.uContrast = contrast;
-    stage.querySelector('[data-t="name"]').textContent = name;
-    const glass = stage.querySelector(".u-glass");
-    glass.dataset.uMaterial = material;
-    const opacity = glassOpacity(theme.report, material, stageMode, contrast);
-    stage.querySelector('[data-t="glass"]').textContent = t("theme.glass.opacity", {
-      material: t(`theme.material.${material}`),
-      percent: percent(opacity),
-    });
+    stage.querySelector('[data-t="name"]').textContent = label || titleFromSlug(name);
+    stage.querySelector(".u-glass").dataset.uMaterial = material;
   }
+  $("t-bar-swatch").style.setProperty("--t-swatch", solvedColors(theme.css).light.primary);
+}
+
+// The material choice is one control; it sits beside the glass banner of the first preview showing.
+function placeMaterial() {
+  const first = mode === "dark" ? stages.dark : stages.light;
+  const slot = first.querySelector('[data-t="material-slot"]');
+  if (slot && $("t-material").parentNode !== slot) slot.append($("t-material"));
 }
 
 function applyView() {
@@ -448,6 +508,7 @@ function applyView() {
   stages.dark.hidden = mode === "light";
   $("t-stages").dataset.mode = mode;
   for (const stage of Object.values(stages)) stage.dataset.uContrast = contrast;
+  placeMaterial();
   if (current) applyPreview(current.theme);
 }
 for (const radio of document.querySelectorAll('input[name="t-mode"]'))
@@ -598,9 +659,100 @@ function swatchRow(colors, label) {
   return list;
 }
 
+function icon(name) {
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(NS, "svg");
+  svg.setAttribute("class", "u-icon");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  const use = document.createElementNS(NS, "use");
+  use.setAttribute("href", `../dist/icons.svg#u-icon-${name}`);
+  svg.append(use);
+  return svg;
+}
+function paint(swatch, color) {
+  swatch.style.setProperty("--t-swatch", color);
+  return swatch;
+}
+// A phrase from the catalog, or its "other" form for a name the catalog does not list.
+function phrase(prefix, name) {
+  const key = `theme.plain.${prefix}.${name}`;
+  const text = t(key);
+  return text === key ? t(`theme.plain.${prefix}.other`) : text;
+}
+const modeWords = (mode, level) => t(`theme.plain.mode.${mode}.${level}`);
+
+// "What we changed and why": the brand colors the engine moved far enough to see, yours beside the one used.
+function renderChanges({ brand, css, report }) {
+  const colors = solvedColors(css).light;
+  const rows = brandAdjustments(report).filter((m) => typeof brand.keys[m.slot] === "string");
+  const box = $("t-changes-list");
+  if (!rows.length) return box.replaceChildren(h("p", { text: t("theme.changes.none") }));
+  box.replaceChildren(
+    h("p", { text: t("theme.changes.intro") }),
+    h(
+      "ul",
+      { class: "t-changes__list" },
+      rows.map((m) => {
+        const yours = brand.keys[m.slot];
+        const used = colors[m.role];
+        const how = t(`theme.changes.${m.darker ? "darkened" : "lightened"}${m.slight ? "Slight" : ""}`);
+        const known = ["primary", "link", "brand"].includes(m.role) ? m.role : "other";
+        const pair = (word, color) =>
+          h(
+            "span",
+            { class: "t-pair" },
+            paint(
+              h("span", { class: "t-swatch t-swatch--lg", role: "img", "aria-label": `${word} ${color}` }),
+              color,
+            ),
+            h("span", { class: "u-meta", text: `${word} ${color}` }),
+          );
+        return h(
+          "li",
+          { class: "t-change", "data-slot": m.slot },
+          h(
+            "span",
+            { class: "t-pairs" },
+            pair(t("theme.changes.yours"), yours),
+            pair(t("theme.changes.used"), used),
+          ),
+          h("p", {}, h("strong", { text: slotLabel(m.slot) + ". " }), t(`theme.changes.${known}`, { how })),
+        );
+      }),
+    ),
+  );
+}
+
+// "Locked for safety": the meaning colors and the focus ring, which no brand can set.
+function renderLocked(css) {
+  const colors = solvedColors(css).light;
+  const entries = ["success", "warning", "danger", "info", "focus"];
+  $("t-locked-list").replaceChildren(
+    ...entries.map((role) =>
+      h(
+        "li",
+        { class: "t-locked__item", "data-role": role },
+        paint(
+          h("span", {
+            class: role === "focus" ? "t-swatch t-swatch--ring" : "t-swatch t-swatch--lg",
+            "aria-hidden": "true",
+          }),
+          colors[role],
+        ),
+        h("span", { text: t(role === "focus" ? "theme.locked.focusLabel" : `theme.locked.${role}`) }),
+        icon("lock"),
+      ),
+    ),
+  );
+  $("t-locked-text").textContent = t("theme.locked.text");
+  $("t-locked-focus").textContent = t("theme.locked.focus");
+}
+
 function renderChecks({ brand, css, report }) {
-  const failing =
-    report.pairs.filter((p) => !p.pass).length + report.cvd.combos.filter((c) => !c.pass).length;
+  const items = failingItems(report);
+  const vision = failingVision(report);
+  const failing = report.pairs.filter((p) => !p.pass).length + vision.length;
   const colors = solvedColors(css);
   const groups = groupPairs(report);
   const moved = report.moved;
@@ -616,17 +768,34 @@ function renderChecks({ brand, css, report }) {
       ...["frosted", "glass", "solid"].map((m) => h("td", { text: percent(o[m]) })),
     ),
   );
+  // Failing items first, in plain words; the tables stay behind the disclosure.
+  $("t-failing").replaceChildren(
+    ...(failing
+      ? [
+          h(
+            "div",
+            { class: "u-callout u-callout--danger t-failing" },
+            h("h3", { class: "u-section-heading", text: t("theme.tech.failing") }),
+            h("ul", {}, [
+              ...items.map((i) =>
+                h("li", {
+                  text: t("theme.plain.fail", {
+                    what: phrase("role", i.role),
+                    where: phrase("on", i.on),
+                    mode: modeWords(i.mode, i.contrast),
+                  }),
+                }),
+              ),
+              ...vision.map((c) =>
+                h("li", { text: t("theme.plain.vision", { mode: modeWords(c.mode, c.contrast) }) }),
+              ),
+            ]),
+          ),
+        ]
+      : []),
+  );
+  if (failing) $("t-tech").open = true;
   $("t-checks").replaceChildren(
-    h(
-      "p",
-      { class: "t-verdict" },
-      h("span", {
-        class: `u-tag ${failing ? "u-tag--warn" : "u-tag--ok"}`,
-        text: failing ? t("theme.summary.fail", { count: failing }) : t("theme.summary.pass"),
-      }),
-      " ",
-      h("span", { class: "u-meta", text: t("theme.summary.pairs", { count: report.pairs.length }) }),
-    ),
     h("h3", { class: "u-section-heading", text: t("theme.checks.headingRoles") }),
     h("div", { class: "t-roles" }, groups.map(roleDetails)),
     h("h3", { class: "u-section-heading", text: t("theme.checks.headingMoved") }),
@@ -695,10 +864,15 @@ function renderChecks({ brand, css, report }) {
     ),
     h("p", { class: "u-hint", text: t("theme.checks.apcaNote") }),
   );
-  const tag = $("t-result");
-  tag.hidden = false;
-  tag.className = `u-tag ${failing ? "u-tag--warn" : "u-tag--ok"}`;
-  tag.textContent = failing ? t("theme.summary.fail", { count: failing }) : t("theme.summary.pass");
+  renderChanges({ brand, css, report });
+  renderLocked(css);
+  // The one verdict on the page.
+  $("t-result").hidden = false;
+  $("t-result-tag").className = `u-tag ${failing ? "u-tag--warn" : "u-tag--ok"}`;
+  $("t-result-tag").textContent = failing
+    ? t("theme.summary.fail", { count: failing })
+    : t("theme.summary.pass");
+  $("t-result-why").textContent = t(failing ? "theme.summary.failWhy" : "theme.summary.passWhy");
   return { failing, total: report.pairs.length + report.cvd.combos.length };
 }
 
@@ -721,7 +895,7 @@ function setOutputs(ready) {
     if (ready) link.removeAttribute("aria-disabled");
     else link.setAttribute("aria-disabled", "true");
   }
-  for (const id of ["t-copy-link", "t-copy-snippet"]) {
+  for (const id of ["t-copy-link", "t-copy-snippet", "t-copy-install"]) {
     if (ready) $(id).removeAttribute("aria-disabled");
     else $(id).setAttribute("aria-disabled", "true");
   }
@@ -764,13 +938,18 @@ $("t-copy-link").addEventListener("click", (event) => {
   const go = () => copy(location.href, t("theme.status.copied"));
   if (guard(event, go)) go();
 });
+$("t-copy-install").addEventListener("click", () => {
+  const go = () => copy($("t-install").textContent, t("theme.status.copiedSnippet"));
+  if (guard(null, go)) go();
+});
 $("t-copy-snippet").addEventListener("click", () => {
   const go = () => copy($("t-snippet").textContent, t("theme.status.copiedSnippet"));
   if (guard(null, go)) go();
 });
 
-let snippetFor = "my-brand";
+let snippetFor = DEFAULTS.name;
 function showSnippet() {
+  $("t-install").textContent = shortInstall(snippetFor);
   const source = $("t-snippet-source").value;
   const box = $("t-snippet-box");
   $("t-snippet").textContent = installSnippet(snippetFor, `${snippetFor}.css`, source, {
@@ -860,6 +1039,7 @@ function restoreFromHash() {
     const restored = fromInput(fromShareState(decodeURIComponent(raw)));
     Object.assign(state, restored);
     state.colors = restored.colors;
+    label = titleFromSlug(restored.name);
     touched.clear();
     attempted = false;
     writeInputs();
@@ -880,12 +1060,23 @@ addEventListener("hashchange", () => {
 
 // --- Start ---------------------------------------------------------------------------------------------
 
-const wide = matchMedia("(min-width: 60em)").matches;
-if (!wide) {
+// Side by side only where two previews fit comfortably (1600px); below that one mode at a time.
+if (!matchMedia("(min-width: 100em)").matches) {
   mode = "light";
   document.querySelector('input[name="t-mode"][value="light"]').checked = true;
 }
+// On a phone the verdict badge lives in the bottom bar; it is the same element, so it is never shown twice.
+const phone = matchMedia("(max-width: 47.99em)");
+function placeBadge() {
+  const home = phone.matches ? $("t-bar-badge") : $("t-badge-home");
+  if ($("t-result").parentNode !== home) home.append($("t-result"));
+}
+phone.addEventListener("change", placeBadge);
+placeBadge();
+$("t-bar").hidden = false;
 app.hidden = false; // whatever the link holds, the builder opens
+// The colors panel becomes a sheet below 48em; the kit's sheet part does it, and mounts only on request.
+globalThis.UniformInteractions?.mount(document);
 $("t-logo-hint").textContent = t("theme.logo.hint");
 const fromLink = restoreFromHash();
 writeInputs();
