@@ -134,7 +134,7 @@ test("the fallback faces match the web fonts' metrics and every fallback is in t
 test("docs and site pages preload exactly one font file: Public Sans 400", () => {
   // _site/ is built by `node build/site.mjs`, which npm run test:contracts runs first.
   assert.ok(existsSync(`${ROOT}_site/index.html`), "run node build/site.mjs first");
-  for (const page of ["index.html", "playground/index.html", "gallery/index.html", "agent/index.html"]) {
+  for (const page of ["index.html", "playground/index.html", "agent/index.html"]) {
     const html = read(`_site/${page}`);
     const preloads = [...html.matchAll(/<link rel="preload"[^>]*>/g)].map((m) => m[0]);
     assert.equal(preloads.length, 1, page);

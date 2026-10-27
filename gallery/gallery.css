@@ -33,7 +33,7 @@
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: 50%;
+  border-radius: var(--u-radius-sm);
   background: var(--u-color-primary);
   color: var(--u-color-on-primary);
   font-weight: 600;
@@ -450,7 +450,7 @@
   .g-actions {
     position: sticky;
     bottom: 0;
-    z-index: 5;
+    z-index: var(--u-z-sticky);
     order: 9;
     padding: var(--u-space-3) var(--u-space-4);
     padding-block-end: max(var(--u-space-3), env(safe-area-inset-bottom));
