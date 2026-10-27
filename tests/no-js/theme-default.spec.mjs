@@ -9,7 +9,9 @@ for (const scheme of ["light", "dark"])
       await page.goto(SITE + path);
       await expect(page.locator("html")).not.toHaveAttribute("data-u-theme", /.*/);
       const bright = await page.evaluate(() => {
-        const [r, g, b] = getComputedStyle(document.body).backgroundColor.match(/[\d.]+/g).map(Number);
+        const [r, g, b] = getComputedStyle(document.body)
+          .backgroundColor.match(/[\d.]+/g)
+          .map(Number);
         return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
       });
       if (scheme === "light") expect(bright).toBeGreaterThan(0.6);

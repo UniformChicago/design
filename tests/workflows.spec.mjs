@@ -73,7 +73,8 @@ for (const path of ["", "dashboard.html", "workspace.html", "states.html", "map.
     await page.addInitScript(() => localStorage.setItem("u-docs-theme", "light"));
     await page.goto(base + path);
     for (const theme of ["light", "dark"]) {
-      if (theme === "dark") await page.getByRole("button", { name: /^Theme: Light\. Switch to Dark\.$/ }).click();
+      if (theme === "dark")
+        await page.getByRole("button", { name: /^Theme: Light\. Switch to Dark\.$/ }).click();
       const result = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze();
       expect(result.violations).toEqual([]);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
