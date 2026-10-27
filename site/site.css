@@ -2,8 +2,10 @@
 html {
   scroll-padding-top: calc(var(--s-header-height) + var(--u-space-5));
 }
+/* A hash load jumps instantly. Smooth scrolling is switched on by docs.js only after a click on an
+   in-page link, so a deep link never animates and never moves later. */
 @media (prefers-reduced-motion: no-preference) {
-  html {
+  html.s-smooth {
     scroll-behavior: smooth;
   }
 }
@@ -51,12 +53,105 @@ html {
 .s-intro .u-page-title {
   margin-bottom: var(--u-space-3);
 }
+/* Spacing is margin, not padding, so a deep link puts the heading itself at the top. */
 .s-main > section {
-  padding-top: calc(var(--u-space-7) * 1.5);
+  margin-top: var(--u-space-7);
 }
 /* The first section starts where .u-shell-main content starts on other pages. */
 .s-main > section:first-of-type {
-  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
+}
+.s-main > .s-band + section {
+  margin-top: var(--u-space-6);
+}
+
+/* Group opener bands */
+.s-band {
+  display: grid;
+  gap: var(--u-space-2);
+  margin-top: var(--u-space-7);
+  padding: var(--u-space-5) var(--u-space-6);
+  border: 1px solid var(--u-color-border);
+  border-inline-start: 4px solid var(--u-color-brand);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-color-surface-raised);
+}
+.s-band__title {
+  margin: 0;
+  font-size: var(--u-font-size-display-1);
+  font-weight: 700;
+}
+.s-band__purpose,
+.s-band__count {
+  margin: 0;
+}
+.s-band__count {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+/* Section template: purpose, use-when, demo, closed HTML, back to top */
+.s-purpose {
+  margin: 0 0 var(--u-space-2);
+}
+.s-use {
+  margin: 0 0 var(--u-space-4);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+.s-use strong {
+  color: var(--u-color-on-surface);
+}
+.s-anchor {
+  margin-inline-start: var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.5;
+}
+.s-h2:hover .s-anchor,
+.s-anchor:focus-visible {
+  opacity: 1;
+}
+.s-top {
+  display: inline-block;
+  margin-top: var(--u-space-3);
+  font-size: var(--u-font-size-small);
+}
+/* A reserve for the demo, so late-mounting widgets do not push a deep-linked heading. */
+.s-example .s-preview {
+  min-height: 9rem;
+}
+.s-source {
+  position: relative;
+  border-top: 1px solid var(--u-color-border);
+}
+.s-source__details > summary {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  min-height: 44px;
+  padding-inline: var(--u-space-5) 4.5rem;
+  color: var(--u-color-link);
+  font: 600 var(--u-font-size-label)/var(--u-line-height-none) var(--u-font-sans);
+  cursor: pointer;
+}
+.s-source__details[open] > summary {
+  border-bottom: 1px solid var(--u-color-border);
+}
+.s-source > .s-source__copy {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: var(--u-space-2);
+  min-width: 44px;
+  height: 32px;
+  min-height: 0;
+}
+@media (pointer: coarse) {
+  .s-source > .s-source__copy {
+    height: 44px;
+    inset-block-start: 0;
+  }
 }
 .s-main > section > p {
   max-width: 68ch;
@@ -170,7 +265,6 @@ html {
 .s-example .s-code {
   margin: 0;
   border: 0;
-  border-top: 1px solid var(--u-color-border);
   border-radius: 0;
 }
 .s-w40 {

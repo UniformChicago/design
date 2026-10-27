@@ -76,6 +76,13 @@ const codeBlock = (code, lang) => {
   return `<div class="s-code"><div class="s-code-bar"><span>${lang}</span><button type="button" class="s-copy" data-copy data-copy-from="${id}" aria-label="Copy code" title="Copy code" hidden>${icon("copy")}</button></div><pre tabindex="0" aria-label="${lang} code"><code id="${id}">${highlight(code, lang)}</code></pre></div>`;
 };
 
+// The HTML behind a demo: a closed "Show HTML" disclosure. The copy button sits beside the summary,
+// outside the <details>, so it is visible and copies the whole source while the code is closed.
+const exampleSource = (code) => {
+  const id = `code-${++codeId}`;
+  return `<div class="s-source"><details class="s-source__details"><summary>Show HTML</summary><div class="s-code"><pre tabindex="0" aria-label="html code"><code id="${id}">${highlight(code, "html")}</code></pre></div></details><button type="button" class="s-copy s-source__copy" data-copy data-copy-from="${id}" aria-label="Copy HTML" title="Copy HTML" hidden>${icon("copy")}</button></div>`;
+};
+
 // --- Token demos. Swatches and bars are classes, never inline styles, so the page stays
 // CSP-clean like every consumer.
 const copyBtn = (text) =>
@@ -210,6 +217,332 @@ const marks = ["wordmark", "real-estate", "transaction", "icon"]
       `<li><div class="s-mark-preview" data-u-theme="${theme}"><img src="dist/svg/${f}" alt="" width="200" height="56" /></div><div class="s-mark-info"><strong>${f.includes("wordmark") ? "Wordmark" : f.includes("real-estate") ? "Real estate" : f.includes("transaction") ? "Transaction" : "Symbol"} · ${label}</strong><a href="dist/svg/${f}" download aria-label="Download ${esc(f)}">Download SVG <span aria-hidden="true">↓</span></a></div></li>`,
   );
 
+// --- Section data: every section of the docs home page. purpose, useWhen and useInstead are all
+// required; the build fails when one is missing or when a section has no entry, so no section ships
+// without them. The build renders each section from one template:
+//   heading with a copy-link anchor, purpose, "Use when / Use instead", the live demo,
+//   the HTML behind a closed "Show HTML" disclosure (copy stays visible), a back-to-top link.
+const SECTIONS = {
+  install: {
+    group: "start",
+    purpose: "Add the kit to a project from a pinned release.",
+    useWhen: "you start a project or upgrade a pinned release",
+    useInstead: "the CDN links in the Playground when you only want to try the kit",
+  },
+  usage: {
+    group: "start",
+    purpose: "Put the root class on the body and compose with native elements.",
+    useWhen: "you wire the first page or force a light or dark mode",
+    useInstead: "your own variables only for values the kit has no token for",
+  },
+  color: {
+    group: "foundations",
+    purpose: "Color roles generated for every brand, mode and contrast level.",
+    useWhen: "you need a color for text, a surface, a border or a status",
+    useInstead: "the theme builder when you make a brand of your own",
+  },
+  theme: {
+    group: "foundations",
+    purpose: "Interaction states and glass come from shared state layers.",
+    useWhen: "you style a control of your own and want hover, press and focus to match the kit",
+    useInstead: "a component class when the kit already has the control",
+  },
+  type: {
+    group: "foundations",
+    purpose: "Two self-hosted font families, with no font CDN.",
+    useWhen: "you set text in your own components",
+    useInstead: "the typography classes when a heading, lede or label already exists",
+  },
+  spacing: {
+    group: "foundations",
+    purpose: "The spacing and corner-radius scales.",
+    useWhen: "you space or round something of your own",
+    useInstead: "a component's own layout when one already arranges the content",
+  },
+  assets: {
+    group: "foundations",
+    purpose: "Brand marks and fonts as files.",
+    useWhen: "you place the logo or load fonts yourself",
+    useInstead: "the brand dot element for the dot in a title",
+  },
+  typography: {
+    group: "components",
+    purpose: "Titles, ledes, labels and code, with the brand dot as its own element.",
+    useWhen: "you set page or panel text",
+    useInstead: "a plain paragraph for body copy, which needs no class",
+  },
+  buttons: {
+    group: "components",
+    purpose: "Anchors for navigation and buttons for actions; the class only sets the look.",
+    useWhen: "a person takes one clear action or moves to another page",
+    useInstead: "a link in the text for secondary navigation",
+  },
+  tags: {
+    group: "components",
+    purpose: "Short status labels that stay meaningful without their color.",
+    useWhen: "you label a state such as Active or Pending",
+    useInstead: "a callout when the message needs a sentence",
+  },
+  panels: {
+    group: "components",
+    purpose: "A bordered surface that groups related content.",
+    useWhen: "content belongs together and needs a visible edge",
+    useInstead: "a plain section when spacing and a heading are enough",
+  },
+  callouts: {
+    group: "components",
+    purpose: "A short message set apart from the text around it.",
+    useWhen: "a note, warning or result must not be missed",
+    useInstead: "a toast to confirm an action that just happened",
+  },
+  facts: {
+    group: "components",
+    purpose: "Label and value pairs on a description list, inline or stacked.",
+    useWhen: "you show a few details about one thing",
+    useInstead: "a table when you compare many records",
+  },
+  tables: {
+    group: "components",
+    purpose: "Rows and columns, in a wrapper that scrolls on narrow screens.",
+    useWhen: "people compare values across several records",
+    useInstead: "facts for a single record",
+  },
+  forms: {
+    group: "components",
+    purpose: "Labeled fields with an error summary and number parsing in the page language.",
+    useWhen: "you collect input from a person",
+    useInstead: "a search field for a single query",
+  },
+  choices: {
+    group: "components",
+    purpose: "Segmented controls, checkboxes, radios and switches.",
+    useWhen: "a person picks from a few options or turns a setting on or off",
+    useInstead: "a select control when the list is long",
+  },
+  search: {
+    group: "components",
+    purpose: "A search field with a clear button, and a combobox that suggests as you type.",
+    useWhen: "people look up an area, address or record",
+    useInstead: "a select control when the options are few and fixed",
+  },
+  dates: {
+    group: "components",
+    purpose: "Native date inputs; a range keeps its end after its start.",
+    useWhen: "a person picks a day or a span of days",
+    useInstead: "a select control for a month or year only",
+  },
+  sliders: {
+    group: "components",
+    purpose: "Range inputs with a filled track.",
+    useWhen: "an approximate value on a scale is enough",
+    useInstead: "a number field when the exact value matters",
+  },
+  navigation: {
+    group: "components",
+    purpose: "A list of links that marks the current page.",
+    useWhen: "people move between the pages of a site or app",
+    useInstead: "tabs when the views share one page",
+  },
+  "header-nav": {
+    group: "components",
+    purpose: "A header navigation that folds into a menu button on narrow screens.",
+    useWhen: "the top of every page lists its main destinations",
+    useInstead: "side navigation for long lists",
+  },
+  tabs: {
+    group: "components",
+    purpose: "Panels switched by tabs, built from the panels' own headings.",
+    useWhen: "related views share one page and one shows at a time",
+    useInstead: "separate pages when each view needs its own link",
+  },
+  breadcrumbs: {
+    group: "components",
+    purpose: "The path back up through a page's parents; one back link in a narrow container.",
+    useWhen: "pages sit several levels deep",
+    useInstead: "navigation when the site has one level",
+  },
+  pagination: {
+    group: "components",
+    purpose: "Previous and next links, with page numbers on wide screens.",
+    useWhen: "a long list is split across pages",
+    useInstead: "a Load more button for short feeds",
+  },
+  sheet: {
+    group: "components",
+    purpose: "A bottom sheet on phones and a side drawer on wider screens.",
+    useWhen: "a task or detail should open without leaving the page",
+    useInstead: "a dialog when a person must decide before going on",
+  },
+  popover: {
+    group: "components",
+    purpose: "A popover opened from a button, and tooltips that describe a control.",
+    useWhen: "a small extra panel or hint belongs next to its control",
+    useInstead: "visible text when people need the words to act",
+  },
+  toast: {
+    group: "components",
+    purpose: "A polite confirmation next to where an action happened, with Undo.",
+    useWhen: "an action finished and can be undone",
+    useInstead: "a callout when the message must stay on the page",
+  },
+  skeleton: {
+    group: "components",
+    purpose: "Placeholders in the shape of content that is loading.",
+    useWhen: "content takes more than a moment to arrive",
+    useInstead: "a progress bar when you know how far along it is",
+  },
+  empty: {
+    group: "components",
+    purpose: "A message for a list or page that has nothing to show yet.",
+    useWhen: "there are no records, results or notifications",
+    useInstead: "a callout for an error",
+  },
+  progress: {
+    group: "components",
+    purpose: "A progress bar and a checklist of steps.",
+    useWhen: "a task has measurable steps or a known share complete",
+    useInstead: "a skeleton when only the wait is unknown",
+  },
+  select: {
+    group: "components",
+    purpose: "Native select controls styled to match the kit.",
+    useWhen: "a person picks one option from a longer list",
+    useInstead: "choices when there are only a few options",
+  },
+  file: {
+    group: "components",
+    purpose: "A file upload field with the chosen files listed.",
+    useWhen: "a person attaches documents or photos",
+    useInstead: "a link to your own upload service for very large files",
+  },
+  dialog: {
+    group: "components",
+    purpose: "A modal dialog for a decision that cannot wait.",
+    useWhen: "a person must confirm or cancel before going on",
+    useInstead: "a sheet for a longer task, or a toast for a result",
+  },
+  "context-menu": {
+    group: "components",
+    purpose: "A menu of actions for one item, opened by right click or long press.",
+    useWhen: "an item has several secondary actions",
+    useInstead: "visible buttons for the main action",
+  },
+  charts: {
+    group: "components",
+    purpose: "SVG bars, stacked bars and sparklines drawn from data.",
+    useWhen: "a trend or comparison reads faster as a picture",
+    useInstead: "a table when people need exact values",
+  },
+  identity: {
+    group: "components",
+    purpose: "A person or company shown as an avatar with a name.",
+    useWhen: "you show who an item belongs to",
+    useInstead: "plain text when the name alone is enough",
+  },
+  property: {
+    group: "components",
+    purpose: "A listing card with photo, price and key facts.",
+    useWhen: "you list homes or other properties people compare",
+    useInstead: "facts for one property that is already open",
+  },
+  activity: {
+    group: "components",
+    purpose: "A timeline of events and a list of tasks.",
+    useWhen: "people follow what happened or what is left to do",
+    useInstead: "a table for records that need sorting",
+  },
+  maps: {
+    group: "visualizations",
+    purpose: "Interactive location maps with a list of results beside them.",
+    useWhen: "where a listing is matters as much as what it is",
+    useInstead: "a list alone when location does not matter",
+  },
+  gallery: {
+    group: "visualizations",
+    purpose: "Listing photos as a hero, a strip or grouped by room, opening in a viewer.",
+    useWhen: "a listing has more than a few photos",
+    useInstead: "a carousel when one photo at a time is enough",
+  },
+  carousel: {
+    group: "visualizations",
+    purpose: "One photo at a time on scroll snap, with previous and next buttons.",
+    useWhen: "space is tight and photos are browsed in order",
+    useInstead: "a gallery to show many photos at once",
+  },
+  hotspots: {
+    group: "visualizations",
+    purpose: "Numbered points on a floor or site plan, each opening its detail.",
+    useWhen: "details belong to places on a plan",
+    useInstead: "a list when the places do not need a drawing",
+  },
+  tour: {
+    group: "visualizations",
+    purpose: "A 3D tour behind your own poster; nothing loads until it starts.",
+    useWhen: "a listing has a tour or walkthrough hosted elsewhere",
+    useInstead: "a gallery when you have photos only",
+  },
+  releases: {
+    group: "project",
+    purpose: "How releases are published and verified.",
+    useWhen: "you upgrade or audit the kit you installed",
+    useInstead: "the changelog for what changed in one version",
+  },
+  licensing: {
+    group: "project",
+    purpose: "What the code, brand marks and fonts are licensed under.",
+    useWhen: "you ship the kit or its marks in a product",
+    useInstead: "your own legal advice for questions the license does not answer",
+  },
+};
+const GROUPS = {
+  foundations: {
+    title: "Foundations",
+    purpose: "Color, type, spacing and assets every component is built from.",
+  },
+  components: {
+    title: "Components",
+    purpose: "Plain CSS building blocks for pages and apps, each with a live demo.",
+  },
+  visualizations: {
+    title: "Visualizations",
+    purpose: "Maps, photos and plans for showing places and properties.",
+  },
+  project: { title: "Project", purpose: "Releases and licensing for the kit itself." },
+};
+for (const [id, s] of Object.entries(SECTIONS))
+  for (const field of ["group", "purpose", "useWhen", "useInstead"])
+    if (!s[field]?.trim()) throw new Error(`site section "${id}" needs a ${field}`);
+const sectionCount = (group) => Object.values(SECTIONS).filter((s) => s.group === group).length;
+
+// The section template, applied to every <section> of site/index.html.
+const renderSections = (source) => {
+  const seen = new Set();
+  const seenGroups = new Set();
+  const out = source.replace(
+    /<section id="([\w-]+)" aria-labelledby="[\w-]+">\s*<h2 id="([\w-]+)" class="s-h2">([^<]*)<\/h2>([\s\S]*?)<\/section>/g,
+    (_, id, hid, title, body) => {
+      const s = SECTIONS[id];
+      if (!s) throw new Error(`site/index.html: section "${id}" has no entry in the section data`);
+      seen.add(id);
+      let band = "";
+      const group = GROUPS[s.group];
+      if (group && !seenGroups.has(s.group)) {
+        seenGroups.add(s.group);
+        const n = sectionCount(s.group);
+        band = `<div class="s-band" id="${s.group}" role="group" aria-labelledby="${s.group}-h"><h2 class="s-band__title" id="${s.group}-h">${group.title}</h2><p class="s-band__purpose">${group.purpose}</p><p class="s-band__count">${n} ${n === 1 ? "section" : "sections"}</p></div>\n        `;
+      }
+      return `${band}<section id="${id}" aria-labelledby="${hid}" class="s-section">
+          <h2 id="${hid}" class="s-h2">${title}<a class="s-anchor" href="#${id}" aria-label="Link to ${esc(title)}">#</a></h2>
+          <p class="s-purpose">${s.purpose}</p>
+          <p class="s-use"><strong>Use when</strong> ${s.useWhen}. <strong>Use instead</strong> ${s.useInstead}.</p>${body}<a class="s-top" href="#main">Back to top</a>
+        </section>`;
+    },
+  );
+  const missing = Object.keys(SECTIONS).filter((id) => !seen.has(id));
+  if (missing.length) throw new Error(`section data without a section in site/index.html: ${missing}`);
+  return out;
+};
+
 // --- Page
 const STACKED = new Set([
   "typography",
@@ -227,13 +560,13 @@ const STACKED = new Set([
   "maps",
   "property",
 ]);
-let html = readFileSync(join(SITE, "index.html"), "utf8")
+let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
   .replaceAll("{{version}}", esc(version))
   .replace(/<!--code:(\w+)\n([\s\S]*?)\n\s*-->/g, (_, lang, code) => codeBlock(code, lang))
   .replace(/<!--example:([\w-]+)-->/g, (_, name) => {
     const src = readFileSync(join(SITE, "examples", `${name}.html`), "utf8").trimEnd();
     const cls = STACKED.has(name) ? "s-preview s-preview--stack" : "s-preview";
-    return `<div class="s-example"><div class="${cls}">${src}</div>${codeBlock(src, "html")}</div>`;
+    return `<div class="s-example"><div class="${cls}">${src}</div>${exampleSource(src)}</div>`;
   })
   .replace("<!--colors-->", colors.join("\n"))
   .replace("<!--semantic-->", semantic.join("\n"))
