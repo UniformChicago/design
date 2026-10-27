@@ -5,14 +5,19 @@ import AxeBuilder from "@axe-core/playwright";
 // The built Playground, as deployed (its header is injected at build time).
 const GALLERY = SITE + "/playground/";
 
-test("Playground shell has zero axe violations (WCAG 2.2 AA + best practices)", async ({ page }) => {
-  await page.goto(GALLERY);
-  const r = await new AxeBuilder({ page })
-    .setLegacyMode()
-    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
-    .analyze();
-  expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
-});
+for (const scheme of ["light", "dark"])
+  test(`Playground shell has zero axe violations in the ${scheme} theme (WCAG 2.2 AA + best practices)`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ colorScheme: scheme });
+    await page.goto(GALLERY + "#records");
+    await expect(page.locator("html")).toHaveAttribute("data-u-theme", scheme);
+    const r = await new AxeBuilder({ page })
+      .setLegacyMode()
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"])
+      .analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length} node(s)`)).toEqual([]);
+  });
 
 test("keyboard: skip link first, and every control shows a visible focus ring", async ({
   page,
