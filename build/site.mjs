@@ -873,7 +873,33 @@ writeFileSync(
 cpSync(join(ROOT, "agent"), join(OUT, "agent"), { recursive: true });
 for (const f of ["llms.txt", "llms-full.txt"]) cpSync(join(ROOT, "dist", f), join(OUT, f)); // llmstxt.org lives at the site root
 cpSync(join(ROOT, "workflows"), join(OUT, "workflows"), { recursive: true });
-cpSync(join(ROOT, "gallery"), join(OUT, "gallery"), { recursive: true });
+// /gallery/ is the Playground under its old name: only the assets the live previews load stay here, and the
+// page itself is a static redirect (meta refresh, canonical link and a visible link; no script).
+mkdirSync(join(OUT, "gallery"));
+for (const f of ["img", "preview.css"]) cpSync(join(ROOT, "gallery", f), join(OUT, "gallery", f), { recursive: true });
+writeFileSync(
+  join(OUT, "gallery/index.html"),
+  `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playground · Uniform Design</title>
+    <meta name="description" content="The gallery is now the Playground." />
+    <meta http-equiv="refresh" content="0; url=../playground/" />
+    <link rel="canonical" href="${SITE_URL}/playground/" />
+    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="u-root">
+    <main id="main" class="u-shell-layout u-shell-main">
+      <h1 class="u-section-heading">Playground<span class="u-dot" aria-hidden="true"></span></h1>
+      <p>The gallery moved. <a href="../playground/">Continue to the Playground</a>.</p>
+    </main>
+  </body>
+</html>
+`,
+);
 cpSync(join(ROOT, "gallery"), join(OUT, "playground"), { recursive: true });
 
 // Ship the initial lab as HTML; enhancement must not reveal an entire hidden page.
@@ -899,7 +925,7 @@ const initialPreview = `<!doctype html><html lang="en"><head><meta charset="utf-
     0,
     10,
   )}"><title>Pattern preview</title></head><body class="u-root"><main class="p-content" aria-label="Component preview"><h1 class="u-sr">Component preview</h1><div class="u-app p-markup">${initialCode}</div></main></body></html>`;
-for (const p of ["gallery/index.html", "playground/index.html"]) {
+for (const p of ["playground/index.html"]) {
   const path = join(OUT, p);
   const html = readFileSync(path, "utf8")
     .replaceAll("{{version}}", esc(version))
@@ -1070,7 +1096,6 @@ for (const [path, property] of propertyShares) {
 for (const f of ["og.png", "apple-touch-icon.png"]) cpSync(join(SITE, f), join(OUT, f));
 for (const p of [
   "index.html",
-  "gallery/index.html",
   "playground/index.html",
   "workflows/index.html",
   "workflows/dashboard.html",
@@ -1131,7 +1156,6 @@ const IMPORT = /(from ")(\.\.?\/[^"?#]+\.m?js)(")/g;
 const ATTR = /((?:href|src)=")([^"?#]+\.(?:css|m?js|svg))(")/g;
 for (const dir of [
   OUT,
-  join(OUT, "gallery"),
   join(OUT, "playground"),
   join(OUT, "agent"),
   join(OUT, "theme"),
@@ -1140,7 +1164,6 @@ for (const dir of [
   for (const f of readdirSync(dir).filter((f) => /\.m?js$/.test(f))) bust(join(dir, f), IMPORT);
 for (const p of [
   "index.html",
-  "gallery/index.html",
   "playground/index.html",
   "workflows/index.html",
   "workflows/dashboard.html",
