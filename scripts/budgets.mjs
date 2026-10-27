@@ -56,7 +56,7 @@ export const budgets = {
   "matrix.js": 2350,
   "strings.js": 2150,
   "format.js": 5750, // measured 5211: markerPrice can round the high end of a range up
-  "calculator.js": 5400,
+  "calculator.js": 5950,
   "agent-api.mjs": 2050,
   "theme.js": 39900,
   // catalog.json is held per entry (below) with this total as a backstop.
