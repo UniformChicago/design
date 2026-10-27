@@ -2,6 +2,7 @@
    site.css; colors, spacing and type are kit tokens. */
 .dp-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--u-space-6);
   min-width: 0;
   padding-block: var(--u-space-5) var(--u-space-6);
@@ -251,4 +252,11 @@
 .s-results__none {
   padding: var(--u-space-3);
   color: var(--u-color-on-surface-muted);
+}
+
+/* A phone's header has no room for a fifth control: the breadcrumb and Contents lead to the same list. */
+@media (max-width: 26em) {
+  .s-docs-link {
+    display: none;
+  }
 }

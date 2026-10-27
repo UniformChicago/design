@@ -237,7 +237,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
     : "Part of design.css";
   const list = (items) => `<ul class="dp-list">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
   const disclose = (title, body) => `<details class="dp-more"><summary>${title}</summary>${body}</details>`;
-  const crumb = `<nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${root}">Docs</a></li><li><a href="${root}docs/">All components</a></li><li><a aria-current="page">${esc(model.title)}</a></li></ol></nav>`;
+  const crumb = `<nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Docs</a></li><li><a href="${root}docs/">All components</a></li><li><a aria-current="page">${esc(model.title)}</a></li></ol></nav>`;
   const needsMenu = /data-u-context-menu/.test(model.markup ?? "");
   const main = `<main id="main" class="s-main dp">
         <div class="s-contents-bar">
@@ -369,7 +369,7 @@ export function renderIndex(models, tree, shell) {
     <a class="u-skip" href="#main">Skip to content</a>
     ${shell.header(root)}
     <main id="main" class="dp-wide">
-      <nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${root}">Docs</a></li><li><a aria-current="page">All components</a></li></ol></nav>
+      <nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Docs</a></li><li><a aria-current="page">All components</a></li></ol></nav>
       <h1 class="u-page-title">All components and patterns<span class="u-dot" aria-hidden="true"></span></h1>
       <p class="u-lede">${models.length} reference pages. Each has a live demo, its HTML, how to add it, and the tests that cover it.</p>
       ${shell.searchForm(root, "page")}

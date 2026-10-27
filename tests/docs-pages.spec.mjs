@@ -39,7 +39,7 @@ test("the docs home links each section to its page", async ({ page }) => {
   const link = page.locator("#tags .s-ref a");
   await expect(link).toHaveText(/Full reference/);
   await expect(link).toHaveAttribute("href", "docs/status/");
-  await expect(page.locator(".s-side a[href='docs/']")).toHaveCount(1);
+  await expect(page.locator(".s-side li a[href='docs/']")).toHaveCount(1);
 });
 
 test("a page shows the demo, its HTML closed with a visible Copy, tests and related", async ({ page }) => {
