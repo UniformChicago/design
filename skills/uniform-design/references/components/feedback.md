@@ -48,12 +48,12 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ## Markup
 
 ```html
-<p class="u-callout">Audit chain verified: 42 entries.</p>
-<p class="u-callout u-callout--success">Example changes saved.</p>
+<p class="u-callout">Showings start Saturday at 10:00 AM.</p>
+<p class="u-callout u-callout--success">Offer saved for The Northfield Brick Bungalow.</p>
 <div class="u-callout u-callout--warning">
-  <strong class="u-callout__lead">Two example documents expire this week.</strong>
+  <strong class="u-callout__lead">Two documents expire this week.</strong>
   <p>Renew them before the closing date.</p>
   <div class="u-callout__action"><a class="u-button u-button--quiet" href="#">Review documents</a></div>
 </div>
-<p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
+<p class="u-callout u-callout--danger">The inspection report could not be attached.</p>
 ```

@@ -108,8 +108,8 @@ Limitations: CSS styles the busy state but cannot stop repeat activations; ignor
 
 ```html
 <div class="u-cluster">
-  <a class="u-button" href="#buttons">Primary action</a>
-  <button class="u-button u-button--quiet" type="button">Quiet action</button>
+  <a class="u-button" href="#buttons">Request a tour</a>
+  <button class="u-button u-button--quiet" type="button">Share listing</button>
   <button class="u-button u-button--danger" type="button">Delete draft</button>
   <button class="u-icon-button" type="button" aria-label="Save to favorites">
     <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>
@@ -394,7 +394,7 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
     <svg
       class="u-bar-chart"
       role="img"
-      aria-label="Monthly sample revenue, thousands of dollars: Jan Revenue 40; Feb Revenue 75; Mar Revenue 55; Apr Revenue 90; May Revenue 60; Jun Revenue 50"
+      aria-label="Monthly commission revenue, thousands of dollars: Jan Revenue 40; Feb Revenue 75; Mar Revenue 55; Apr Revenue 90; May Revenue 60; Jun Revenue 50"
       data-u-domain="0 90"
       data-u-range="18 156"
     >
@@ -480,11 +480,11 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
         class="u-table"
         role="region"
         tabindex="0"
-        aria-label="Monthly sample revenue, thousands of dollars"
+        aria-label="Monthly commission revenue, thousands of dollars"
       >
         <table>
           <caption class="u-sr">
-            Monthly sample revenue, thousands of dollars
+            Monthly commission revenue, thousands of dollars
           </caption>
           <thead>
             <tr>
@@ -521,13 +521,15 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
         </table>
       </div>
     </details>
-    <figcaption class="u-hint">Sample revenue by month, thousands of dollars. Bars start at zero.</figcaption>
+    <figcaption class="u-hint">
+      Commission revenue by month, thousands of dollars. Bars start at zero.
+    </figcaption>
   </figure>
   <figure class="u-stack">
     <svg
       class="u-bar-chart u-bar-chart--stacked"
       role="img"
-      aria-label="Sample listings by quarter: Q1 Active 12, Pending 5, Closed 8; Q2 Active 15, Pending 7, Closed 9; Q3 Active 11, Pending 6, Closed 12; Q4 Active 18, Pending 9, Closed 10"
+      aria-label="Listings by quarter: Q1 Active 12, Pending 5, Closed 8; Q2 Active 15, Pending 7, Closed 9; Q3 Active 11, Pending 6, Closed 12; Q4 Active 18, Pending 9, Closed 10"
       data-u-domain="0 37"
       data-u-range="18 156"
       data-u-stack=""
@@ -670,14 +672,14 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
       <li><span class="u-legend__swatch" data-u-series="3"></span>Closed</li>
     </ul>
     <figcaption class="u-hint">
-      Sample listings by quarter, stacked by status. Each stack is labeled with its total.
+      Listings by quarter, stacked by status. Each stack is labeled with its total.
     </figcaption>
   </figure>
   <figure class="u-stack">
     <svg
       class="u-sparkline u-sparkline--plot"
       role="img"
-      aria-label="Sample visits and inquiries by month: Jan Visits 120, Inquiries 30; Feb Visits 150, Inquiries 42; Mar Visits 135, Inquiries 38; Apr Visits 180, Inquiries 55; May Visits 210, Inquiries 61; Jun Visits 190, Inquiries 52"
+      aria-label="Visits and inquiries by month: Jan Visits 120, Inquiries 30; Feb Visits 150, Inquiries 42; Mar Visits 135, Inquiries 38; Apr Visits 180, Inquiries 55; May Visits 210, Inquiries 61; Jun Visits 190, Inquiries 52"
       data-u-domain="0 210"
       data-u-range="18 156"
     >
@@ -819,16 +821,14 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
       <li><span class="u-legend__swatch" data-u-series="1"></span>Visits</li>
       <li><span class="u-legend__swatch" data-u-series="2"></span>Inquiries</li>
     </ul>
-    <figcaption class="u-hint">
-      Sample visits and inquiries by month. The vertical scale starts at zero.
-    </figcaption>
+    <figcaption class="u-hint">Visits and inquiries by month. The vertical scale starts at zero.</figcaption>
   </figure>
   <figure class="u-stack">
     <p class="u-meta">52 views in week 11, up from 10 in week 1</p>
     <svg
       class="u-sparkline"
       role="img"
-      aria-label="Sample weekly views: Week 1 Views 10; Week 2 Views 18; Week 3 Views 14; Week 4 Views 28; Week 5 Views 24; Week 6 Views 44; Week 7 Views 34; Week 8 Views 48; Week 9 Views 40; Week 10 Views 46; Week 11 Views 52"
+      aria-label="Weekly views: Week 1 Views 10; Week 2 Views 18; Week 3 Views 14; Week 4 Views 28; Week 5 Views 24; Week 6 Views 44; Week 7 Views 34; Week 8 Views 48; Week 9 Views 40; Week 10 Views 46; Week 11 Views 52"
       data-u-domain="10 52"
       data-u-range="22 46"
     >
@@ -861,7 +861,7 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
       <text class="u-sparkline__value" x="91.67%" y="39.29%" data-u-states="52">High 52</text>
     </svg>
     <figcaption class="u-hint">
-      Sample weekly views. The first, last, highest and lowest points are labeled.
+      Weekly views. The first, last, highest and lowest points are labeled.
     </figcaption>
   </figure>
 </div>
@@ -941,12 +941,12 @@ Limitations: Shows at most ten datalist suggestions; an asynchronous source deci
   </div>
   <input type="hidden" name="area-id" data-u-combobox-value />
   <datalist id="combobox-area-list">
-    <option value="Lakeview">Neighborhood</option>
-    <option value="Lake Forest">City</option>
-    <option value="Lincoln Park">Neighborhood</option>
-    <option value="Logan Square">Neighborhood</option>
+    <option value="Maple Grove Park">Neighborhood</option>
+    <option value="Canal District">Neighborhood</option>
+    <option value="Harbor Commons">Neighborhood</option>
+    <option value="Founders Square">Neighborhood</option>
     <option value="60614">ZIP code</option>
-    <option value="100 Example Street">Address</option>
+    <option value="412 Cedar Lane">Address</option>
   </datalist>
   <span class="u-hint" id="combobox-area-hint">A neighborhood, city, ZIP code or street address.</span>
 </form>
@@ -973,9 +973,9 @@ Limitations: Screen reader (VoiceOver, NVDA) and real-device passes are not reco
 
 ```html
 <button type="button" class="u-button" data-u-context-menu="example-context" data-u-context-open>Open actions</button>
-<div id="example-context" class="u-context-menu" popover="manual" role="menu" aria-label="Example actions">
-  <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review sample</button>
-  <button type="button" role="menuitem" tabindex="-1" disabled>Unavailable action</button>
+<div id="example-context" class="u-context-menu" popover="manual" role="menu" aria-label="Listing actions">
+  <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review offer</button>
+  <button type="button" role="menuitem" tabindex="-1" disabled>Withdraw listing</button>
 </div>
 <p class="u-hint">Right-click the button, use Shift+F10, or open its actions directly.</p>
 <p class="u-hint" id="example-context-status" role="status">No action taken.</p>
@@ -1041,24 +1041,24 @@ Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (
 ```html
 <div class="u-stack">
   <div>
-    <h3 class="u-section-heading">Review a sample action</h3>
-    <p class="u-hint">Open a confirmation dialog. Cancel returns you to the preview; confirm updates its status.</p>
+    <h3 class="u-section-heading">Review an offer</h3>
+    <p class="u-hint">Accepting an offer asks for confirmation first.</p>
   </div>
   <div class="u-actions">
-    <button type="button" class="u-button" data-u-dialog-open="example-dialog">Review action</button>
-    <button type="button" class="u-button u-button--danger" data-u-dialog-open="example-dialog-danger">Delete sample</button>
+    <button type="button" class="u-button" data-u-dialog-open="example-dialog">Review offer</button>
+    <button type="button" class="u-button u-button--danger" data-u-dialog-open="example-dialog-danger">Delete draft</button>
   </div>
   <p class="u-hint" id="example-dialog-status" role="status">No action taken.</p>
   <noscript><p class="u-hint">Enable JavaScript to try the confirmation.</p></noscript>
 </div>
 <dialog id="example-dialog" class="u-dialog" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description">
   <header class="u-overlay__header">
-    <h2 id="example-dialog-title" class="u-overlay__title">Confirm sample action</h2>
+    <h2 id="example-dialog-title" class="u-overlay__title">Accept this offer?</h2>
     <button type="button" class="u-icon-button u-overlay__close" data-u-dialog-close aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
     </button>
   </header>
-  <p id="example-dialog-description">This demonstrates a confirmation flow. No records will be changed.</p>
+  <p id="example-dialog-description">Accept the $638,000 counter offer on The Northfield Brick Bungalow.</p>
   <footer class="u-overlay__footer">
     <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
     <button type="button" class="u-button" data-u-dialog-close="confirmed">Confirm</button>
@@ -1066,15 +1066,15 @@ Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (
 </dialog>
 <dialog id="example-dialog-danger" class="u-dialog u-dialog--danger" role="alertdialog" aria-labelledby="example-dialog-danger-title" aria-describedby="example-dialog-danger-description">
   <header class="u-overlay__header">
-    <h2 id="example-dialog-danger-title" class="u-overlay__title"><span class="u-status" data-u-status="danger" aria-hidden="true"></span>Delete this sample?</h2>
+    <h2 id="example-dialog-danger-title" class="u-overlay__title"><span class="u-status" data-u-status="danger" aria-hidden="true"></span>Delete this draft listing?</h2>
     <button type="button" class="u-icon-button u-overlay__close" data-u-dialog-close aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
     </button>
   </header>
-  <p id="example-dialog-danger-description">The sample listing and its notes are removed. This cannot be undone.</p>
+  <p id="example-dialog-danger-description">The draft listing and its notes are removed. This cannot be undone.</p>
   <footer class="u-overlay__footer">
-    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Keep sample</button>
-    <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">Delete sample</button>
+    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Keep draft</button>
+    <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">Delete draft</button>
   </footer>
 </dialog>
 ```
@@ -1097,12 +1097,12 @@ Limitations: The kit chooses no copy or action for you: the heading, explanation
 
 ```html
 <div class="u-empty">
-  <p class="u-heading">No records yet</p>
-  <p>Upload a document to start.</p>
+  <p class="u-heading">No documents yet</p>
+  <p>Upload the pre-approval letter to start.</p>
 </div>
 
 <div class="u-empty u-empty--failure">
-  <p class="u-heading">Records could not be loaded</p>
+  <p class="u-heading">Documents could not be loaded</p>
   <p>The request did not finish. Check your connection and try again.</p>
   <button class="u-button" type="button">Try again</button>
 </div>
@@ -1127,26 +1127,26 @@ Limitations: Values are shown as written; the kit does not convert units or curr
 
 ```html
 <dl class="u-facts">
-  <dt>Category</dt>
-  <dd>Agreement</dd>
-  <dt>Size</dt>
-  <dd>2.4 MB</dd>
+  <dt>Property type</dt>
+  <dd>Brick bungalow</dd>
+  <dt>Lot</dt>
+  <dd>3,750 sq ft</dd>
   <dt>Estimated value</dt>
-  <dd>$425,000<span class="u-facts__note">Estimated, not an appraisal</span></dd>
-  <dt>Year built</dt>
+  <dd>$640,000<span class="u-facts__note">Estimated, not an appraisal</span></dd>
+  <dt>Roof replaced</dt>
   <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
   <dt>HOA fee</dt>
   <dd data-u-state="not-applicable">Not applicable</dd>
   <dt>Back taxes</dt>
   <dd data-u-state="zero"><span aria-hidden="true">$0</span><span class="u-sr">$0, none</span></dd>
-  <dt>Owner of record</dt>
+  <dt>Seller's reserve</dt>
   <dd data-u-state="withheld">Withheld</dd>
 </dl>
 <dl class="u-facts u-facts--stacked">
-  <dt>Name</dt>
-  <dd>Jordan Rivera</dd>
-  <dt>Service area</dt>
-  <dd>Example City</dd>
+  <dt>Listing agent</dt>
+  <dd>Imogen Tallowby</dd>
+  <dt>Brokerage</dt>
+  <dd>Draftline Realty</dd>
 </dl>
 ```
 
@@ -1167,14 +1167,14 @@ Customization: Message, Recovery action (u-actions), Variant.
 Limitations: A callout is static: it cannot be dismissed and announces itself only if the application puts it in a live region. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<p class="u-callout">Audit chain verified: 42 entries.</p>
-<p class="u-callout u-callout--success">Example changes saved.</p>
+<p class="u-callout">Showings start Saturday at 10:00 AM.</p>
+<p class="u-callout u-callout--success">Offer saved for The Northfield Brick Bungalow.</p>
 <div class="u-callout u-callout--warning">
-  <strong class="u-callout__lead">Two example documents expire this week.</strong>
+  <strong class="u-callout__lead">Two documents expire this week.</strong>
   <p>Renew them before the closing date.</p>
   <div class="u-callout__action"><a class="u-button u-button--quiet" href="#">Review documents</a></div>
 </div>
-<p class="u-callout u-callout--danger">Audit chain broken at entry 17.</p>
+<p class="u-callout u-callout--danger">The inspection report could not be attached.</p>
 ```
 
 ## field: Fields
@@ -1202,7 +1202,7 @@ Limitations: Validation reads the browser's constraint validation and the number
   <input type="hidden" name="attempt" data-u-attempt-key />
   <div class="u-field">
     <label for="ex-deal">Transaction</label>
-    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 100 Example St" />
+    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 412 Cedar Lane" />
     <span class="u-field__error" id="ex-deal-error" hidden>Enter the property address.</span>
   </div>
   <div class="u-field">
@@ -1216,7 +1216,7 @@ Limitations: Validation reads the browser's constraint validation and the number
       required
       aria-describedby="ex-price-hint"
     />
-    <span class="u-hint" id="ex-price-hint">Whole dollars, for example 450,000.</span>
+    <span class="u-hint" id="ex-price-hint">Whole dollars, such as 645,000.</span>
     <span class="u-field__error" id="ex-price-error" hidden>Enter the offer price.</span>
   </div>
   <div class="u-field">
@@ -1266,7 +1266,7 @@ Limitations: The controller checks only the first selected file, and accepts onl
 
 ```html
 <div class="u-field">
-  <label for="example-file">Sample PDF</label>
+  <label for="example-file">Pre-approval letter (PDF)</label>
   <input
     id="example-file"
     type="file"
@@ -1577,7 +1577,7 @@ Customization: Name, Relationship, Avatar initials.
 Limitations: Shows only the data it is given; it does not verify a person or organization or fetch photos. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<div class="u-identity"><span class="u-avatar" aria-hidden="true">E</span><div><strong>Example contact</strong><p class="u-hint">Primary contact · Pending</p></div></div>
+<div class="u-identity"><span class="u-avatar" aria-hidden="true">RA</span><div><strong>Rowan Ashgrove</strong><p class="u-hint">Managing broker · Draftline Realty</p></div></div>
 ```
 
 ## matrix: Comparison matrix
@@ -1899,10 +1899,10 @@ Customization: Destinations, Labels.
 Limitations: The current item is set in markup with aria-current; the kit does not read the URL. No dropdown or nested menu; for a header use the header navigation (u-navbar), for a path breadcrumbs. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<nav class="u-nav" aria-label="Example navigation">
-  <a href="#navigation" aria-current="page"><span>Office</span></a>
-  <a href="#navigation"><span>Records</span></a>
-  <a href="#navigation"><span>Activity</span></a>
+<nav class="u-nav" aria-label="Draftline">
+  <a href="#navigation" aria-current="page"><span>Overview</span></a>
+  <a href="#navigation"><span>Listings</span></a>
+  <a href="#navigation"><span>Deals</span></a>
 </nav>
 ```
 
@@ -1956,12 +1956,12 @@ Limitations: A static surface: it does not collapse, drag or resize. Screen read
 
 ```html
 <div class="u-panel">
-  <p class="u-heading">Panel</p>
-  <p>A surface for grouped content.</p>
+  <p class="u-heading">Closing checklist</p>
+  <p>Four documents are tracked for The Northfield Brick Bungalow.</p>
 </div>
 <div class="u-panel u-panel--warning">
-  <p class="u-heading">Needs attention</p>
-  <p>A ledger edge and marker appear only when the panel carries meaning.</p>
+  <p class="u-heading">Inspection report needed</p>
+  <p>Order it before the November 25 closing.</p>
 </div>
 ```
 
@@ -2327,9 +2327,9 @@ Limitations: The styled picker needs appearance: base-select; other browsers sho
   <label for="example-status">Status</label>
   <span class="u-select"
     ><select id="example-status" name="status">
-      <option>Draft</option>
-      <option>Under review</option>
-      <option>Complete</option>
+      <option>Coming soon</option>
+      <option>Active</option>
+      <option>Under contract</option>
       <option>Withdrawn after the inspection period and returned to the seller</option>
     </select></span
   >
@@ -2509,12 +2509,12 @@ Customization: Text, Status variants (ok, warn, danger, info).
 Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization. A tag wider than its container wraps onto more lines; keep tags to a word or two. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<span class="u-tag">Plain</span>
-<span class="u-tag u-tag--neutral">Neutral</span>
-<span class="u-tag u-tag--ok">Final</span>
-<span class="u-tag u-tag--warn">Inbox</span>
-<span class="u-tag u-tag--danger">Expired</span>
-<span class="u-tag u-tag--info">Draft</span>
+<span class="u-tag">Coming soon</span>
+<span class="u-tag u-tag--neutral">Sold</span>
+<span class="u-tag u-tag--ok">Active</span>
+<span class="u-tag u-tag--warn">Pending</span>
+<span class="u-tag u-tag--danger">Withdrawn</span>
+<span class="u-tag u-tag--info">Under contract</span>
 ```
 
 ## switch: Switch

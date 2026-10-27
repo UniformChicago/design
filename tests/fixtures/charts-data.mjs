@@ -12,14 +12,14 @@ const root = new URL("../../", import.meta.url);
 export const specs = {
   revenue: {
     type: "bar",
-    title: "Monthly sample revenue, thousands of dollars",
+    title: "Monthly commission revenue, thousands of dollars",
     table: true,
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     series: [{ label: "Revenue", values: [40, 75, 55, 90, 60, 50] }],
   },
   listings: {
     type: "stacked",
-    title: "Sample listings by quarter",
+    title: "Listings by quarter",
     labels: ["Q1", "Q2", "Q3", "Q4"],
     series: [
       { label: "Active", values: [12, 15, 11, 18] },
@@ -29,7 +29,7 @@ export const specs = {
   },
   visits: {
     type: "line",
-    title: "Sample visits and inquiries by month",
+    title: "Visits and inquiries by month",
     labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
     series: [
       { label: "Visits", values: [120, 150, 135, 180, 210, 190] },
@@ -39,7 +39,7 @@ export const specs = {
   views: {
     type: "line",
     spark: true,
-    title: "Sample weekly views",
+    title: "Weekly views",
     labels: [
       "Week 1",
       "Week 2",
@@ -87,13 +87,10 @@ const views = '<p class="u-meta">52 views in week 11, up from 10 in week 1</p>\n
 
 export function pages() {
   const body = [
-    figure("revenue", "Sample revenue by month, thousands of dollars. Bars start at zero."),
-    figure(
-      "listings",
-      "Sample listings by quarter, stacked by status. Each stack is labeled with its total.",
-    ),
-    figure("visits", "Sample visits and inquiries by month. The vertical scale starts at zero."),
-    figure("views", "Sample weekly views. The first, last, highest and lowest points are labeled.", views),
+    figure("revenue", "Commission revenue by month, thousands of dollars. Bars start at zero."),
+    figure("listings", "Listings by quarter, stacked by status. Each stack is labeled with its total."),
+    figure("visits", "Visits and inquiries by month. The vertical scale starts at zero."),
+    figure("views", "Weekly views. The first, last, highest and lowest points are labeled.", views),
   ];
   return {
     "catalog/examples/charts.html": `<div class="u-stack">\n${body.join("\n")}\n</div>\n`,

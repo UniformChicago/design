@@ -39,5 +39,5 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 ## Markup
 
 ```html
-<div class="u-identity"><span class="u-avatar" aria-hidden="true">E</span><div><strong>Example contact</strong><p class="u-hint">Primary contact · Pending</p></div></div>
+<div class="u-identity"><span class="u-avatar" aria-hidden="true">RA</span><div><strong>Rowan Ashgrove</strong><p class="u-hint">Managing broker · Draftline Realty</p></div></div>
 ```

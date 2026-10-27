@@ -43,11 +43,11 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ```html
 <div class="u-panel">
-  <p class="u-heading">Panel</p>
-  <p>A surface for grouped content.</p>
+  <p class="u-heading">Closing checklist</p>
+  <p>Four documents are tracked for The Northfield Brick Bungalow.</p>
 </div>
 <div class="u-panel u-panel--warning">
-  <p class="u-heading">Needs attention</p>
-  <p>A ledger edge and marker appear only when the panel carries meaning.</p>
+  <p class="u-heading">Inspection report needed</p>
+  <p>Order it before the November 25 closing.</p>
 </div>
 ```

@@ -66,24 +66,24 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 ```html
 <div class="u-stack">
   <div>
-    <h3 class="u-section-heading">Review a sample action</h3>
-    <p class="u-hint">Open a confirmation dialog. Cancel returns you to the preview; confirm updates its status.</p>
+    <h3 class="u-section-heading">Review an offer</h3>
+    <p class="u-hint">Accepting an offer asks for confirmation first.</p>
   </div>
   <div class="u-actions">
-    <button type="button" class="u-button" data-u-dialog-open="example-dialog">Review action</button>
-    <button type="button" class="u-button u-button--danger" data-u-dialog-open="example-dialog-danger">Delete sample</button>
+    <button type="button" class="u-button" data-u-dialog-open="example-dialog">Review offer</button>
+    <button type="button" class="u-button u-button--danger" data-u-dialog-open="example-dialog-danger">Delete draft</button>
   </div>
   <p class="u-hint" id="example-dialog-status" role="status">No action taken.</p>
   <noscript><p class="u-hint">Enable JavaScript to try the confirmation.</p></noscript>
 </div>
 <dialog id="example-dialog" class="u-dialog" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description">
   <header class="u-overlay__header">
-    <h2 id="example-dialog-title" class="u-overlay__title">Confirm sample action</h2>
+    <h2 id="example-dialog-title" class="u-overlay__title">Accept this offer?</h2>
     <button type="button" class="u-icon-button u-overlay__close" data-u-dialog-close aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
     </button>
   </header>
-  <p id="example-dialog-description">This demonstrates a confirmation flow. No records will be changed.</p>
+  <p id="example-dialog-description">Accept the $638,000 counter offer on The Northfield Brick Bungalow.</p>
   <footer class="u-overlay__footer">
     <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
     <button type="button" class="u-button" data-u-dialog-close="confirmed">Confirm</button>
@@ -91,15 +91,15 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 </dialog>
 <dialog id="example-dialog-danger" class="u-dialog u-dialog--danger" role="alertdialog" aria-labelledby="example-dialog-danger-title" aria-describedby="example-dialog-danger-description">
   <header class="u-overlay__header">
-    <h2 id="example-dialog-danger-title" class="u-overlay__title"><span class="u-status" data-u-status="danger" aria-hidden="true"></span>Delete this sample?</h2>
+    <h2 id="example-dialog-danger-title" class="u-overlay__title"><span class="u-status" data-u-status="danger" aria-hidden="true"></span>Delete this draft listing?</h2>
     <button type="button" class="u-icon-button u-overlay__close" data-u-dialog-close aria-label="Close">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
     </button>
   </header>
-  <p id="example-dialog-danger-description">The sample listing and its notes are removed. This cannot be undone.</p>
+  <p id="example-dialog-danger-description">The draft listing and its notes are removed. This cannot be undone.</p>
   <footer class="u-overlay__footer">
-    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Keep sample</button>
-    <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">Delete sample</button>
+    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Keep draft</button>
+    <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">Delete draft</button>
   </footer>
 </dialog>
 ```

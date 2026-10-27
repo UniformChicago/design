@@ -134,13 +134,13 @@ test("copy buttons appear with JavaScript and copy the code", async ({ page, con
 test("docs show the current version and every color token", async ({ page }) => {
   await page.goto(SITE + "/");
   await expect(page.locator("#install pre code").first()).toContainText(`design#v${version}`);
-  expect(await page.locator("#color .s-card").count()).toBe(
+  expect(await page.locator("#color .s-role").count()).toBe(
     Object.values(registry.roles).filter((role) => role.category === "color" && role.type === "color").length,
   );
 });
 
 test("menus retain native scrolling with hidden scrollbars", async ({ page }) => {
-  for (const width of [320, 1280]) {
+  for (const width of [1280]) {
     await page.setViewportSize({ width, height: 600 });
     await page.goto(SITE + "/");
     const result = await page.locator(".s-side").evaluate((menu) => {
@@ -175,14 +175,14 @@ test("code headers retain their height when copy controls are revealed", async (
 
 test("the dialog example opens, confirms and restores focus", async ({ page }) => {
   await page.goto(SITE + "/#dialogs");
-  const trigger = page.getByRole("button", { name: "Review action", exact: true });
+  const trigger = page.getByRole("button", { name: "Review offer", exact: true });
   await trigger.click();
-  const dialog = page.getByRole("dialog", { name: "Confirm sample action" });
+  const dialog = page.getByRole("dialog", { name: "Accept this offer?" });
   await expect(dialog).toBeVisible();
   await dialog.getByRole("button", { name: "Confirm", exact: true }).click();
   await expect(dialog).not.toBeVisible();
   await expect(trigger).toBeFocused();
-  await expect(page.locator("#example-dialog-status")).toContainText("Sample action confirmed");
+  await expect(page.locator("#example-dialog-status")).toContainText("Offer accepted");
 });
 
 test("dashboard task changes preserve panel positions", async ({ page }) => {
@@ -269,4 +269,197 @@ test("the docs pin the package version and make no accessibility conformance cla
   expect(text).toContain(`#v${version}`);
   expect(text).toContain(`Uniform Design v${version}`);
   expect(text).not.toMatch(/WCAG[^\n]{0,40}(compliant|conform|certified|axe-tested)/i);
+});
+
+test("the sidebar filter: / focuses it, 'status' finds Tags, a sentence lands on Tags, and its marker is the kit's", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(SITE + "/");
+  await page.evaluate(() => document.fonts.ready);
+  await page.keyboard.press("/");
+  const filter = page.locator(".s-side [data-s-filter-input]");
+  await expect(filter).toBeFocused();
+  await filter.fill("status");
+  await expect(page.locator('.s-side li:not([hidden]) a[href="#tags"]')).toBeVisible();
+  await filter.fill("how do I show a listing status");
+  const shown = await page
+    .locator(".s-side li:not([hidden]) a")
+    .evaluateAll((as) => as.map((a) => a.textContent));
+  expect(shown).toEqual(["Tags"]);
+  await filter.fill("zzzz");
+  await expect(page.locator(".s-side [data-s-nomatch]")).toBeVisible();
+  await filter.fill("");
+  await page.locator('.s-side a[href="#tags"]').click();
+  await expect(page.locator('.s-side a[href="#tags"]')).toHaveAttribute("aria-current", "location");
+  // The current item is the kit's marker, drawn by .u-nav at the shared thickness.
+  const edge = await page
+    .locator('.s-side a[href="#tags"]')
+    .evaluate((a) => [
+      getComputedStyle(a).borderInlineStartWidth,
+      getComputedStyle(a).borderInlineStartStyle,
+    ]);
+  expect(edge).toEqual(["3px", "solid"]);
+  // Every component belongs to one of the five sub-groups.
+  await expect(page.locator(".s-side .s-subgroup")).toHaveText([
+    "Actions",
+    "Display",
+    "Forms",
+    "Overlays",
+    "Media",
+  ]);
+});
+
+test("on a phone, Contents opens a grouped sheet with the same filter and replaces the chip rail", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE + "/");
+  await expect(page.locator(".s-side")).toBeHidden();
+  const button = page.getByRole("link", { name: "Contents", exact: true });
+  await expect(button).toBeVisible();
+  await button.click();
+  const sheet = page.getByRole("dialog", { name: "Contents" });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator(".u-overlay__header")).toBeVisible();
+  await expect(sheet.locator(".s-group")).toHaveCount(5);
+  const filter = sheet.locator("[data-s-filter-input]");
+  await filter.fill("status");
+  await expect(sheet.locator('li:not([hidden]) a[href="#tags"]')).toBeVisible();
+  await sheet.locator('li:not([hidden]) a[href="#tags"]').click();
+  await expect(sheet).not.toBeVisible();
+  await expect
+    .poll(() => page.locator("#tags > h2").evaluate((h) => h.getBoundingClientRect().top))
+    .toBeLessThan(200);
+});
+
+test("color: five grouped rows of plain names with live ratios; token names stay out of sight until hover", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(SITE + "/#color");
+  await expect(page.locator("#color .s-roles > h3")).toHaveText([
+    "Page and text",
+    "Borders",
+    "Actions and links",
+    "Status",
+    "Charts",
+  ]);
+  const names = await page.locator("#color .s-roles .s-role__name").allTextContents();
+  expect(names).toEqual(expect.arrayContaining(["Page background", "Body text", "Primary button", "Error"]));
+  for (const name of names) expect(name, name).not.toMatch(/--u-|^u-/);
+  // Container and scrim roles sit behind a closed disclosure.
+  await expect(page.locator("#color details.s-advanced")).toHaveJSProperty("open", false);
+  // The token is hidden until hover, then shown; copy carries it.
+  const chip = page.locator("#color .s-role", { hasText: "Page background" });
+  await expect(chip.locator(".s-role__token")).toBeHidden();
+  await chip.hover();
+  await expect(chip.locator(".s-role__token")).toHaveText("--u-color-surface");
+  await expect(chip.locator("button[data-copy]")).toHaveAttribute("aria-label", "Copy --u-color-surface");
+  // Text on its background states a real ratio: body text is solved to at least 4.5:1.
+  const ratio = await page
+    .locator("#color .s-role", { hasText: "Body text" })
+    .locator(".s-role__ratio")
+    .textContent();
+  expect(parseFloat(ratio)).toBeGreaterThanOrEqual(4.5);
+});
+
+test("assets: a card per mark with a light/dark toggle, and one Download all", async ({ page, request }) => {
+  await page.goto(SITE + "/#assets");
+  const cards = page.locator("#assets .s-mark");
+  expect(await cards.count()).toBe(4);
+  const first = cards.first();
+  await expect(first.locator(".s-mark__preview--light")).toBeVisible();
+  await expect(first.locator(".s-mark__preview--dark")).toBeHidden();
+  await first.locator("input[value=dark]").check({ force: true });
+  await expect(first.locator(".s-mark__preview--dark")).toBeVisible();
+  await expect(first.locator(".s-mark__preview--light")).toBeHidden();
+  await expect(page.locator("#assets a[download]", { hasText: "Download all" })).toHaveCount(1);
+  const zip = await request.get(SITE + "/uniform-marks.zip");
+  expect(zip.status()).toBe(200);
+  expect((await zip.body()).subarray(0, 4).toString("hex")).toBe("504b0304");
+});
+
+test("Install, Releases and Theme variables read as one plain line with the detail folded away", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  await expect(page.locator("#install")).toContainText(
+    "Install from the Git tag below. The npm package isn't published yet.",
+  );
+  const text = await page.locator("#install, #usage, #releases, #theme").allInnerTexts();
+  expect(text.join("\n")).not.toMatch(/ADR|dist\/ is committed|nothing builds/);
+  await expect(page.locator("#releases details > summary")).toHaveText("Verify a download");
+  await expect(page.locator("#releases details")).toHaveJSProperty("open", false);
+  await expect(page.locator("#theme")).toContainText("Making your own brand? Use the Theme builder.");
+  await expect(page.locator("#theme details")).toHaveJSProperty("open", false);
+  expect((await page.locator("#usage pre code").innerText()).trim().split("\n").length).toBeLessThanOrEqual(
+    9,
+  );
+});
+
+test("the typography specimen is one Draftline listing header annotated with its tokens", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/#typography");
+  const preview = page.locator("#typography .s-preview");
+  await expect(preview).toContainText("$645,000");
+  await expect(preview).toContainText("3 bd");
+  await expect(preview).toContainText("1,400 sq ft");
+  await expect(preview).toContainText("Pending");
+  expect(await preview.locator(".s-specimen__token").count()).toBe(5);
+  const tabular = await preview
+    .locator(".u-card__price")
+    .evaluate((el) => getComputedStyle(el).fontVariantNumeric);
+  expect(tabular).toContain("tabular-nums");
+});
+
+test("demo content is Draftline data: no Example, Sample or placeholder wording outside the one note", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  const found = await page.evaluate(() => {
+    const word = /\b(example|sample|placeholder|lorem)s?\b|Jordan Rivera|Sam Lee/i;
+    const out = [];
+    for (const demo of document.querySelectorAll(".s-preview")) {
+      const pieces = [demo.innerText];
+      for (const el of demo.querySelectorAll("[aria-label], [alt], [placeholder], [title]"))
+        for (const a of ["aria-label", "alt", "placeholder", "title"])
+          if (el.getAttribute(a)) pieces.push(el.getAttribute(a));
+      for (const text of pieces)
+        if (word.test(text)) out.push(text.match(word)[0] + " in " + (demo.closest("section")?.id ?? "?"));
+    }
+    return out;
+  });
+  expect(found).toEqual([]);
+  // One honesty note for the whole page, never repeated.
+  const notes = await page
+    .locator("main")
+    .getByText(/Example data:/)
+    .count();
+  expect(notes).toBe(1);
+});
+
+test("the first screen has a live listing strip, three entries and a numbered Start path", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  const strip = page.locator(".s-strip");
+  await expect(strip.locator(".u-card .u-card__price")).toHaveText("$765,000");
+  await expect(strip.locator(".u-tag")).toHaveText("Active");
+  await expect(strip.locator(".u-facts")).toContainText("$364");
+  await expect(strip.locator("a.u-button")).toBeVisible();
+  await expect(page.locator(".s-entries .u-card__link")).toHaveText([
+    "Install",
+    "Find a component",
+    "Theme it",
+  ]);
+  expect(await page.locator(".s-step").allTextContents()).toEqual([
+    "Step 1 of 3",
+    "Step 2 of 3",
+    "Step 3 of 3",
+  ]);
+  for (const id of ["install", "usage", "start-theme"])
+    await expect(page.locator(`#${id} .s-next`)).toContainText("Next:");
+  await expect(page.locator("#start-theme a[href='theme/']").first()).toBeVisible();
 });

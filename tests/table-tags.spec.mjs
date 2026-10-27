@@ -112,7 +112,7 @@ test("a toast floats: raised fill, visible edge, elevation shadow and an enter a
   expect(s.shadow).not.toBe("none");
   expect(s.edge).not.toBe("rgba(0, 0, 0, 0)");
   expect(s.fill).not.toBe("rgba(0, 0, 0, 0)");
-  expect(s.animation).toContain("u-toast-in");
+  expect(s.animation).toContain("u-overlay-in");
 });
 
 test("the playground searchable collection stacks on a phone", async ({ page }) => {

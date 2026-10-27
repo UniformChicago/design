@@ -47,9 +47,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <label for="example-status">Status</label>
   <span class="u-select"
     ><select id="example-status" name="status">
-      <option>Draft</option>
-      <option>Under review</option>
-      <option>Complete</option>
+      <option>Coming soon</option>
+      <option>Active</option>
+      <option>Under contract</option>
       <option>Withdrawn after the inspection period and returned to the seller</option>
     </select></span
   >

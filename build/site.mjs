@@ -92,11 +92,103 @@ const copyBtn = (text) =>
 const roles = Object.values(registry.roles).filter(
   (role) => role.category === "color" && role.type === "color",
 );
-const colors = roles.map((role) => {
+// Color roles in five plain-language rows. Each chip is a swatch, a plain name and a copy control; the
+// token name shows on hover and focus and is what copy gives. A role that carries text is drawn as text on
+// its background, and docs.js fills in the contrast ratio from the live colors. Container and scrim roles sit
+// behind an "Advanced roles" disclosure.
+// [role, plain name, background it is shown on, what the ratio says]
+const TEXT_ROLES = new Set([
+  "on-surface",
+  "on-surface-muted",
+  "on-primary",
+  "link",
+  "brand",
+  "on-inverse-surface",
+]);
+const COLOR_ROWS = [
+  [
+    "Page and text",
+    [
+      ["surface", "Page background"],
+      ["surface-raised", "Panel and card background"],
+      ["on-surface", "Body text", "surface", "on the page"],
+      ["on-surface-muted", "Secondary text", "surface", "on the page"],
+    ],
+  ],
+  [
+    "Borders",
+    [
+      ["border", "Divider"],
+      ["border-strong", "Control border", "surface", "on the page"],
+      ["track", "Slider track", "surface", "on the page"],
+    ],
+  ],
+  [
+    "Actions and links",
+    [
+      ["primary", "Primary button"],
+      ["on-primary", "Text on a primary button", "primary", "on the button"],
+      ["link", "Link text", "surface", "on the page"],
+      ["brand", "Brand accent", "surface", "on the page"],
+      ["focus", "Focus ring", "surface", "on the page"],
+    ],
+  ],
+  [
+    "Status",
+    [
+      ["success", "Success", "surface", "on the page"],
+      ["warning", "Warning", "surface", "on the page"],
+      ["danger", "Error", "surface", "on the page"],
+      ["info", "Information", "surface", "on the page"],
+    ],
+  ],
+  [
+    "Charts",
+    [
+      ["chart-1", "Series 1"],
+      ["chart-2", "Series 2"],
+      ["chart-3", "Series 3"],
+      ["chart-4", "Series 4"],
+      ["chart-5", "Series 5"],
+      ["chart-other", "All other series"],
+    ],
+  ],
+];
+const COLOR_ADVANCED = [
+  ["inverse-surface", "Tooltip background"],
+  ["on-inverse-surface", "Tooltip text", "inverse-surface", "on the tooltip"],
+  ["scrim", "Overlay scrim"],
+  ["success-container", "Success wash"],
+  ["warning-container", "Warning wash"],
+  ["danger-container", "Error wash"],
+  ["info-container", "Information wash"],
+  ["neutral-container", "Neutral wash"],
+];
+const covered = new Set([...COLOR_ROWS.flatMap(([, r]) => r), ...COLOR_ADVANCED].map(([k]) => k));
+for (const role of roles) {
   const k = role.css.slice("--u-color-".length);
-  demoCss.push(`.s-chip--${k} {\n  background: var(${role.css});\n}`);
-  return `<li class="s-card"><span class="s-chip s-chip--${k}"></span><div class="s-token-heading"><code>${role.css}</code>${copyBtn(`var(${role.css})`)}</div><span class="u-meta">${role.owner === "system" ? "System role" : "Brand role"}</span><span class="s-note">${esc(role.description)}</span></li>`;
-});
+  if (!covered.has(k)) throw new Error(`color role ${k} has no plain name in build/site.mjs`);
+}
+const chip = ([k, name, on, onLabel]) => {
+  const role = roles.find((r) => r.css === `--u-color-${k}`);
+  const text = TEXT_ROLES.has(k);
+  demoCss.push(
+    text
+      ? `.s-sw--${k} {\n  background: var(--u-color-${on});\n  color: var(${role.css});\n}`
+      : `.s-sw--${k} {\n  background: var(${role.css});\n}`,
+  );
+  const ratio = on
+    ? `<span class="s-role__ratio" data-s-ratio="${text ? "text" : "page"}" data-s-on="${esc(onLabel)}"></span>`
+    : "";
+  return `<li class="s-role"><span class="s-role__sw s-sw--${k}" aria-hidden="true">${text ? "Aa" : ""}</span><span class="s-role__text"><span class="s-role__name">${name}</span>${ratio}</span><button type="button" class="s-copy" data-copy="var(${role.css})" aria-label="Copy ${role.css}" title="Copy ${role.css}" hidden>${icon("copy")}</button><code class="s-role__token" aria-hidden="true">${role.css}</code></li>`;
+};
+const colors = [
+  ...COLOR_ROWS.map(
+    ([title, items]) =>
+      `<div class="s-roles"><h3 class="u-section-heading">${title}</h3><ul class="s-role-list">${items.map(chip).join("")}</ul></div>`,
+  ),
+  `<details class="s-advanced"><summary>Advanced roles</summary><ul class="s-role-list">${COLOR_ADVANCED.map(chip).join("")}</ul></details>`,
+].join("\n");
 // State layers, focus and glass: the tokens components use for interaction and materials.
 const STATES = [
   "state.hover-layer",
@@ -185,37 +277,87 @@ const headExtras = (root, other, speculation = true) =>
       : []),
   ].join("\n    ") + "\n  </head>";
 
-const FACES = [
-  ["sans", 400, "Public Sans", "Regular · body"],
-  ["sans", 600, "Public Sans", "Semibold · headings"],
-  ["sans", 700, "Public Sans", "Bold · titles"],
-  ["mono", 500, "IBM Plex Mono", "Medium · labels, code"],
-];
-const fonts = FACES.map(([f, w, name, use]) => {
-  demoCss.push(`.s-aa--${f}-${w} {\n  font-family: var(--u-font-${f});\n  font-weight: ${w};\n}`);
-  return `<li><span class="s-aa s-aa--${f}-${w}" aria-hidden="true">Aa</span><p class="u-heading">${name}</p><p class="u-meta">${use} · <code class="u-code">--u-font-${f}</code></p></li>`;
+const fonts = [
+  ["sans", "Public Sans", "Body text and headings · 400, 600, 700"],
+  ["mono", "IBM Plex Mono", "Labels and code · 500"],
+].map(([f, name, use]) => {
+  demoCss.push(`.s-aa--${f} {\n  font-family: var(--u-font-${f});\n}`);
+  return `<li><span class="s-aa s-aa--${f}" aria-hidden="true">Aa</span><p class="u-heading">${name}</p><p class="u-meta">${use}</p></li>`;
 });
+// One horizontal scale: a square per step, drawn at its real size, with its name on hover.
 const space = entries("space").map(([k, v]) => {
-  demoCss.push(`.s-bar--${k} {\n  width: var(--u-space-${k});\n}`);
-  return `<li><span class="u-meta">${esc(v.value)}</span><code class="u-code">--u-space-${k}</code><span class="s-bar s-bar--${k}"></span></li>`;
+  demoCss.push(`.s-sq--${k} {\n  width: var(--u-space-${k});\n  height: var(--u-space-${k});\n}`);
+  return `<li><span class="s-sq s-sq--${k}" aria-hidden="true"></span><span class="s-tip">space ${k} · ${esc(v.value)}</span></li>`;
 });
 const radius = entries("radius").map(([k, v]) => {
   demoCss.push(`.s-radius--${k} {\n  border-radius: var(--u-radius-${k});\n}`);
-  return `<li><span class="s-radius s-radius--${k}"></span><code class="u-code">--u-radius-${k}</code><span class="u-meta">${esc(v.value)}</span></li>`;
+  return `<li><span class="s-radius s-radius--${k}" aria-hidden="true"></span><span class="s-tip">radius ${k} · ${k === "full" ? "pill" : esc(v.value)}</span></li>`;
 });
 
+// Brand marks: one card per mark with a light/dark toggle (pure CSS: the checked radio picks the preview)
+// and one "Download all" zip of every file shown.
 const svgs = readdirSync(join(ROOT, "dist/svg"));
-const marks = ["wordmark", "real-estate", "transaction", "icon"]
-  .flatMap((m) => [
-    [`uniform-${m}-color.svg`, "light", "On light"],
-    [`uniform-${m}-on-dark.svg`, "dark", "On dark"],
-  ])
-  .concat([["uniform-icon.svg", "dark", "Favicon"]])
-  .filter(([f]) => svgs.includes(f))
-  .map(
-    ([f, theme, label]) =>
-      `<li><div class="s-mark-preview" data-u-theme="${theme}"><img src="dist/svg/${f}" alt="" width="200" height="56" /></div><div class="s-mark-info"><strong>${f.includes("wordmark") ? "Wordmark" : f.includes("real-estate") ? "Real estate" : f.includes("transaction") ? "Transaction" : "Symbol"} · ${label}</strong><a href="dist/svg/${f}" download aria-label="Download ${esc(f)}">Download SVG <span aria-hidden="true">↓</span></a></div></li>`,
-  );
+const MARKS = [
+  ["wordmark", "Wordmark"],
+  ["real-estate", "Real estate"],
+  ["transaction", "Transaction"],
+  ["icon", "Symbol"],
+].filter(([m]) => svgs.includes(`uniform-${m}-color.svg`) && svgs.includes(`uniform-${m}-on-dark.svg`));
+const markFiles = MARKS.flatMap(([m]) => [`uniform-${m}-color.svg`, `uniform-${m}-on-dark.svg`]);
+const marks = MARKS.map(([m, label]) => {
+  const [light, dark] = [`uniform-${m}-color.svg`, `uniform-${m}-on-dark.svg`];
+  const opt = (value, text, checked) =>
+    `<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="mark-${m}" value="${value}"${checked ? " checked" : ""} /><span class="u-segmented__label">${text}</span></label>`;
+  return `<li class="s-mark"><fieldset class="u-segmented"><legend class="u-sr">Background for ${label}</legend><div class="u-segmented__track">${opt("light", "Light", true)}${opt("dark", "Dark", false)}</div></fieldset><div class="s-mark__preview s-mark__preview--light" data-u-theme="light"><img src="dist/svg/${light}" alt="${label} on a light background" width="200" height="56" /></div><div class="s-mark__preview s-mark__preview--dark" data-u-theme="dark"><img src="dist/svg/${dark}" alt="${label} on a dark background" width="200" height="56" /></div><p class="s-mark__info"><strong>${label}</strong><span><a href="dist/svg/${light}" download>Light SVG</a> <a href="dist/svg/${dark}" download>Dark SVG</a></span></p></li>`;
+});
+
+// A stored (uncompressed) zip, so "Download all" needs no library.
+const crcTable = Array.from({ length: 256 }, (_, n) => {
+  let c = n;
+  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+  return c >>> 0;
+});
+const crc32 = (buf) => {
+  let c = 0xffffffff;
+  for (const byte of buf) c = crcTable[(c ^ byte) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+};
+const zip = (files) => {
+  const local = [];
+  const central = [];
+  let offset = 0;
+  for (const [name, data] of files) {
+    const nameBuf = Buffer.from(name);
+    const crc = crc32(data);
+    const head = Buffer.alloc(30);
+    head.writeUInt32LE(0x04034b50, 0);
+    head.writeUInt16LE(20, 4);
+    head.writeUInt32LE(crc, 14);
+    head.writeUInt32LE(data.length, 18);
+    head.writeUInt32LE(data.length, 22);
+    head.writeUInt16LE(nameBuf.length, 26);
+    const entry = Buffer.alloc(46);
+    entry.writeUInt32LE(0x02014b50, 0);
+    entry.writeUInt16LE(20, 4);
+    entry.writeUInt16LE(20, 6);
+    entry.writeUInt32LE(crc, 16);
+    entry.writeUInt32LE(data.length, 20);
+    entry.writeUInt32LE(data.length, 24);
+    entry.writeUInt16LE(nameBuf.length, 28);
+    entry.writeUInt32LE(offset, 42);
+    local.push(head, nameBuf, data);
+    central.push(entry, nameBuf);
+    offset += head.length + nameBuf.length + data.length;
+  }
+  const centralBuf = Buffer.concat(central);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(files.length, 8);
+  end.writeUInt16LE(files.length, 10);
+  end.writeUInt32LE(centralBuf.length, 12);
+  end.writeUInt32LE(offset, 16);
+  return Buffer.concat([...local, centralBuf, end]);
+};
 
 // --- Section data: every section of the docs home page. purpose, useWhen and useInstead are all
 // required; the build fails when one is missing or when a section has no entry, so no section ships
@@ -232,7 +374,13 @@ const SECTIONS = {
   usage: {
     group: "start",
     purpose: "Put the root class on the body and compose with native elements.",
-    useWhen: "you wire the first page or force a light or dark mode",
+    useWhen: "you wire your first page",
+    useInstead: "the Playground when you only want to try the kit",
+  },
+  "start-theme": {
+    group: "start",
+    purpose: "Give the page your brand, in light and dark.",
+    useWhen: "the default look is not your brand",
     useInstead: "your own variables only for values the kit has no token for",
   },
   color: {
@@ -514,16 +662,122 @@ for (const [id, s] of Object.entries(SECTIONS))
     if (!s[field]?.trim()) throw new Error(`site section "${id}" needs a ${field}`);
 const sectionCount = (group) => Object.values(SECTIONS).filter((s) => s.group === group).length;
 
+// --- Findability: keywords per section (what a person types), the Components sub-groups, and the
+// navigation built from them. The sidebar and the phone Contents sheet are the same list.
+const KEYWORDS = {
+  install: "npm, git, download, setup, add to project, pin version",
+  usage: "first page, hello world, quick start, u-root, html, example page",
+  "start-theme": "brand, theme builder, light, dark, colors, own brand",
+  color: "palette, colors, text color, background, border, contrast, status colors, chart colors",
+  theme: "hover, pressed, focus ring, state layer, glass, variables",
+  type: "fonts, font, Public Sans, IBM Plex Mono, text size, weights",
+  spacing: "space, gap, padding, margin, radius, rounded corners, scale",
+  assets: "logo, brand mark, svg, download, wordmark, favicon, icon",
+  typography: "title, heading, lede, eyebrow, price, tabular figures, text styles, listing header, brand dot",
+  buttons: "button, action, call to action, primary, save, submit, link button, icon button, delete",
+  tags: "status, badge, listing status, ledger, label, active, pending, sold, chip",
+  panels: "panel, box, surface, group content, section, container",
+  callouts: "callout, alert, notice, warning, banner, message, note",
+  facts: "facts, details, description list, key value, bedrooms, baths, square feet, specs",
+  tables: "table, grid, rows, columns, records, compare, deals, data",
+  forms: "form, input, field, validation, error, offer, contact request, text field, textarea, submit",
+  choices: "checkbox, radio, switch, toggle, segmented, option, filter, preference",
+  search: "search, find, autocomplete, address, neighborhood, area, combobox, lookup",
+  dates: "date, calendar, closing date, range, open house, day picker",
+  sliders: "slider, range, price range, amount, down payment",
+  navigation: "side nav, menu, links, sidebar, current page, wayfinding",
+  "header-nav": "header, navbar, top menu, hamburger, main menu, mobile menu",
+  tabs: "tabs, tabbed, views, overview, switch view, panels",
+  breadcrumbs: "breadcrumb, path, back link, trail, hierarchy, parent",
+  pagination: "pagination, pages, next, previous, page numbers, paging",
+  sheet: "sheet, drawer, bottom sheet, side panel, filters, slide over, mobile panel",
+  popover: "popover, tooltip, hint, help text, hover, info bubble",
+  toast: "toast, snackbar, undo, confirmation, saved message, notification",
+  skeleton: "skeleton, loading, placeholder, spinner, waiting, shimmer",
+  empty: "empty state, no results, nothing yet, error state, failed to load, retry",
+  progress: "progress, meter, steps, checklist, done, percent, stepper",
+  select: "select, dropdown, picker, choose one, list of options",
+  file: "file, upload, attach, document, pdf, photo upload",
+  dialog: "dialog, modal, confirm, delete, are you sure, decision, popup",
+  "context-menu": "context menu, right click, long press, more actions, menu of actions",
+  charts: "chart, graph, bars, sparkline, trend, prices, activity, analytics, data visualization",
+  identity: "avatar, person, agent, contact, name, user, company, profile",
+  property: "listing card, property card, home, house, price, photo, listing, search result",
+  activity: "timeline, activity, history, tasks, to do, events, checklist, log",
+  maps: "map, location, pins, markers, results beside map, geography, neighborhood",
+  gallery: "photos, gallery, images, viewer, rooms, listing photos, lightbox",
+  carousel: "carousel, slider of photos, swipe, slideshow, photo strip",
+  hotspots: "floor plan, plan, hotspots, site plan, rooms, numbered points",
+  tour: "3D tour, walkthrough, virtual tour, video, embed, matterport",
+  releases: "release, version, changelog, verify download, checksum, upgrade, attestation",
+  licensing: "license, apache, fonts license, brand use, legal, open source",
+};
+const SUBGROUPS = {
+  Actions: ["buttons", "context-menu", "navigation", "header-nav", "tabs", "breadcrumbs", "pagination"],
+  Display: [
+    "typography",
+    "tags",
+    "panels",
+    "callouts",
+    "facts",
+    "tables",
+    "empty",
+    "skeleton",
+    "progress",
+    "activity",
+  ],
+  Forms: ["forms", "choices", "search", "dates", "sliders", "select", "file"],
+  Overlays: ["sheet", "popover", "toast", "dialog"],
+  Media: ["identity", "property", "charts"],
+};
+const subOf = (id) => Object.entries(SUBGROUPS).find(([, ids]) => ids.includes(id))?.[0];
+for (const id of Object.keys(SECTIONS)) {
+  if (!KEYWORDS[id]) throw new Error(`site section "${id}" needs keywords`);
+  if (SECTIONS[id].group === "components" && !subOf(id))
+    throw new Error(`site section "${id}" needs a sub-group`);
+}
+const NAV_GROUPS = [
+  ["start", "Start"],
+  ["foundations", "Foundations"],
+  ["components", "Components"],
+  ["visualizations", "Visualizations"],
+  ["project", "Project"],
+];
+// The navigation, from the sections in page order. Each item carries its search words.
+const buildNav = (order) => {
+  const item = ({ id, title }) =>
+    `<li data-s-keys="${esc(`${title} ${KEYWORDS[id]}`.toLowerCase())}"><a href="#${id}">${title}</a></li>`;
+  const groups = NAV_GROUPS.map(([key, label]) => {
+    const own = order.filter((o) => SECTIONS[o.id].group === key);
+    if (!own.length) return "";
+    let body;
+    if (key === "components") {
+      body = Object.keys(SUBGROUPS)
+        .map((sub) => {
+          const inSub = own.filter((o) => subOf(o.id) === sub);
+          return `<div class="s-navsub"><p class="u-eyebrow s-subgroup">${sub}</p><ul class="u-nav">${inSub.map(item).join("")}</ul></div>`;
+        })
+        .join("");
+    } else body = `<ul class="u-nav">${own.map(item).join("")}</ul>`;
+    return `<div class="s-navgroup"><p class="s-group"><a href="#${own[0].id}">${label}</a></p>${body}</div>`;
+  });
+  return groups.join("");
+};
+const filterForm = (id, name) =>
+  `<form class="u-search s-filter" role="search" aria-label="${name}" data-s-filter hidden><label class="u-sr" for="${id}">Find a component</label><svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-search" /></svg><input class="u-search__input" id="${id}" type="search" placeholder="Find a component" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" data-s-filter-input /><button class="u-icon-button u-search__clear" type="button" aria-label="Clear filter" disabled><svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg></button></form><p class="u-hint s-nomatch" data-s-nomatch hidden>Nothing matches. Try another word, such as status or photo.</p>`;
+
 // The section template, applied to every <section> of site/index.html.
 const renderSections = (source) => {
   const seen = new Set();
   const seenGroups = new Set();
+  const order = [];
   const out = source.replace(
     /<section id="([\w-]+)" aria-labelledby="[\w-]+">\s*<h2 id="([\w-]+)" class="s-h2">([^<]*)<\/h2>([\s\S]*?)<\/section>/g,
     (_, id, hid, title, body) => {
       const s = SECTIONS[id];
       if (!s) throw new Error(`site/index.html: section "${id}" has no entry in the section data`);
       seen.add(id);
+      order.push({ id, title });
       let band = "";
       const group = GROUPS[s.group];
       if (group && !seenGroups.has(s.group)) {
@@ -540,7 +794,10 @@ const renderSections = (source) => {
   );
   const missing = Object.keys(SECTIONS).filter((id) => !seen.has(id));
   if (missing.length) throw new Error(`section data without a section in site/index.html: ${missing}`);
-  return out;
+  return out
+    .replaceAll("<!--nav-->", buildNav(order))
+    .replace("<!--filter:side-->", filterForm("s-filter", "Find in the sidebar"))
+    .replace("<!--filter:sheet-->", filterForm("s-filter-sheet", "Find in contents"));
 };
 
 // --- Page
@@ -568,7 +825,7 @@ let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
     const cls = STACKED.has(name) ? "s-preview s-preview--stack" : "s-preview";
     return `<div class="s-example"><div class="${cls}">${src}</div>${exampleSource(src)}</div>`;
   })
-  .replace("<!--colors-->", colors.join("\n"))
+  .replace("<!--colors-->", () => colors)
   .replace("<!--semantic-->", semantic.join("\n"))
   .replace("<!--fonts-->", fonts.join("\n"))
   .replace("<!--space-->", space.join("\n"))
@@ -589,6 +846,10 @@ for (const f of ["site.css", "shell.css", "shell.js", "docs.js", "icons.js", "ma
 cpSync(join(ROOT, "workflows/theme.js"), join(OUT, "theme.js"));
 writeFileSync(join(OUT, "tokens-demo.css"), `/* Generated by build/site.mjs. */\n${demoCss.join("\n")}\n`);
 cpSync(join(ROOT, "dist"), join(OUT, "dist"), { recursive: true });
+writeFileSync(
+  join(OUT, "uniform-marks.zip"),
+  zip(markFiles.map((f) => [f, readFileSync(join(ROOT, "dist/svg", f))])),
+);
 // The catalog is also served at /catalog/catalog.json (same bytes as /dist/catalog.json).
 mkdirSync(join(OUT, "catalog"));
 cpSync(join(ROOT, "dist/catalog.json"), join(OUT, "catalog/catalog.json"));
