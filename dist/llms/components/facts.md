@@ -50,25 +50,25 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ```html
 <dl class="u-facts">
-  <dt>Category</dt>
-  <dd>Agreement</dd>
-  <dt>Size</dt>
-  <dd>2.4 MB</dd>
+  <dt>Property type</dt>
+  <dd>Brick bungalow</dd>
+  <dt>Lot</dt>
+  <dd>3,750 sq ft</dd>
   <dt>Estimated value</dt>
-  <dd>$425,000<span class="u-facts__note">Estimated, not an appraisal</span></dd>
-  <dt>Year built</dt>
+  <dd>$640,000<span class="u-facts__note">Estimated, not an appraisal</span></dd>
+  <dt>Roof replaced</dt>
   <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
   <dt>HOA fee</dt>
   <dd data-u-state="not-applicable">Not applicable</dd>
   <dt>Back taxes</dt>
   <dd data-u-state="zero"><span aria-hidden="true">$0</span><span class="u-sr">$0, none</span></dd>
-  <dt>Owner of record</dt>
+  <dt>Seller's reserve</dt>
   <dd data-u-state="withheld">Withheld</dd>
 </dl>
 <dl class="u-facts u-facts--stacked">
-  <dt>Name</dt>
-  <dd>Jordan Rivera</dd>
-  <dt>Service area</dt>
-  <dd>Example City</dd>
+  <dt>Listing agent</dt>
+  <dd>Imogen Tallowby</dd>
+  <dt>Brokerage</dt>
+  <dd>Draftline Realty</dd>
 </dl>
 ```

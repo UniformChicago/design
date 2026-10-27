@@ -45,12 +45,12 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ```html
 <div class="u-empty">
-  <p class="u-heading">No records yet</p>
-  <p>Upload a document to start.</p>
+  <p class="u-heading">No documents yet</p>
+  <p>Upload the pre-approval letter to start.</p>
 </div>
 
 <div class="u-empty u-empty--failure">
-  <p class="u-heading">Records could not be loaded</p>
+  <p class="u-heading">Documents could not be loaded</p>
   <p>The request did not finish. Check your connection and try again.</p>
   <button class="u-button" type="button">Try again</button>
 </div>

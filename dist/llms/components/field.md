@@ -62,7 +62,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <input type="hidden" name="attempt" data-u-attempt-key />
   <div class="u-field">
     <label for="ex-deal">Transaction</label>
-    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 100 Example St" />
+    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 412 Cedar Lane" />
     <span class="u-field__error" id="ex-deal-error" hidden>Enter the property address.</span>
   </div>
   <div class="u-field">
@@ -76,7 +76,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
       required
       aria-describedby="ex-price-hint"
     />
-    <span class="u-hint" id="ex-price-hint">Whole dollars, for example 450,000.</span>
+    <span class="u-hint" id="ex-price-hint">Whole dollars, such as 645,000.</span>
     <span class="u-field__error" id="ex-price-error" hidden>Enter the offer price.</span>
   </div>
   <div class="u-field">

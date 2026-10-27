@@ -44,7 +44,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ```html
 <div class="u-field">
-  <label for="example-file">Sample PDF</label>
+  <label for="example-file">Pre-approval letter (PDF)</label>
   <input
     id="example-file"
     type="file"

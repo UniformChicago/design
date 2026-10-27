@@ -55,8 +55,8 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ```html
 <div class="u-cluster">
-  <a class="u-button" href="#buttons">Primary action</a>
-  <button class="u-button u-button--quiet" type="button">Quiet action</button>
+  <a class="u-button" href="#buttons">Request a tour</a>
+  <button class="u-button u-button--quiet" type="button">Share listing</button>
   <button class="u-button u-button--danger" type="button">Delete draft</button>
   <button class="u-icon-button" type="button" aria-label="Save to favorites">
     <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>

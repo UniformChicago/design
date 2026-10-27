@@ -49,9 +49,9 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 <button type="button" class="u-button" data-u-context-menu="example-context" data-u-context-open>
   Open actions
 </button>
-<div id="example-context" class="u-context-menu" popover="manual" role="menu" aria-label="Example actions">
-  <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review sample</button>
-  <button type="button" role="menuitem" tabindex="-1" disabled>Unavailable action</button>
+<div id="example-context" class="u-context-menu" popover="manual" role="menu" aria-label="Listing actions">
+  <button type="button" role="menuitem" tabindex="-1" data-u-context-action="review">Review offer</button>
+  <button type="button" role="menuitem" tabindex="-1" disabled>Withdraw listing</button>
 </div>
 <p class="u-hint">Right-click the button, use Shift+F10, or open its actions directly.</p>
 <p class="u-hint" id="example-context-status" role="status">No action taken.</p>

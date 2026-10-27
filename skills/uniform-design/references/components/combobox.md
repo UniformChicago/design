@@ -80,12 +80,12 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
   </div>
   <input type="hidden" name="area-id" data-u-combobox-value />
   <datalist id="combobox-area-list">
-    <option value="Lakeview">Neighborhood</option>
-    <option value="Lake Forest">City</option>
-    <option value="Lincoln Park">Neighborhood</option>
-    <option value="Logan Square">Neighborhood</option>
+    <option value="Maple Grove Park">Neighborhood</option>
+    <option value="Canal District">Neighborhood</option>
+    <option value="Harbor Commons">Neighborhood</option>
+    <option value="Founders Square">Neighborhood</option>
     <option value="60614">ZIP code</option>
-    <option value="100 Example Street">Address</option>
+    <option value="412 Cedar Lane">Address</option>
   </datalist>
   <span class="u-hint" id="combobox-area-hint">A neighborhood, city, ZIP code or street address.</span>
 </form>

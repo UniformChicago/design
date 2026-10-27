@@ -40,10 +40,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ```html
 <div class="u-identity">
-  <span class="u-avatar" aria-hidden="true">E</span>
+  <span class="u-avatar" aria-hidden="true">RA</span>
   <div>
-    <strong>Example contact</strong>
-    <p class="u-hint">Primary contact · Pending</p>
+    <strong>Rowan Ashgrove</strong>
+    <p class="u-hint">Managing broker · Draftline Realty</p>
   </div>
 </div>
 ```
