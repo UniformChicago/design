@@ -107,7 +107,7 @@ test("the Playground preview follows the page, overrides on its own and flags a 
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(preview).toHaveAttribute("data-u-theme", "dark");
   await expect(badge).toBeHidden();
-  await group.getByText("Light", { exact: true }).click();
+  await group.locator("label", { hasText: "Light" }).click();
   await expect(preview).toHaveAttribute("data-u-theme", "light");
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "dark");
   await expect(badge).toBeVisible();

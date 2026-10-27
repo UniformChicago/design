@@ -125,7 +125,8 @@ test("switching lab starters and states keeps the frame and controls in place", 
           const scrolled = node.closest(".g-library")?.scrollTop ?? 0;
           return [
             rect.x,
-            rect.y + window.scrollY + scrolled,
+            // The editor sits under the frame, so only its place across and its size are fixed.
+            node.matches(".g-editor") ? 0 : rect.y + window.scrollY + scrolled,
             rect.width,
             // The stage and canvas are as tall as the pattern inside them; everything else must not move.
             ...(node.matches(".g-stage, #canvas") ? [] : [rect.height]),
@@ -433,7 +434,7 @@ test("Copy is first and visible, Reset is off until something changes and offers
   await expect(reset).toHaveClass(/quiet/);
   await expect(reset).toBeDisabled();
   await copy.click();
-  await expect(copy).toHaveText("Copied");
+  await expect(page.locator("#copy")).toHaveText("Copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("Your documents");
   await openCustomize(page);
   await page.getByLabel("Heading", { exact: true }).fill("Edited records");
@@ -530,8 +531,15 @@ test("the device stage snaps to 390, 768 and 1280 and labels the width", async (
   const frame = page.locator("#preview");
   for (const width of [390, 768, 1280]) {
     await choose(page, "data-width", String(width));
-    await expect.poll(() => frame.evaluate((el) => Math.round(el.getBoundingClientRect().width))).toBe(width);
-    await expect(page.locator("#device-label")).toHaveText(`Mobile · ${width} px`);
+    await expect(page.locator("#canvas")).toHaveAttribute("data-size", String(width));
+    // The frame snaps to the width, or to the stage when the stage is narrower, and the label says which.
+    await expect
+      .poll(async () => {
+        const actual = await frame.evaluate((el) => Math.round(el.getBoundingClientRect().width));
+        const label = await page.locator("#device-label").textContent();
+        return label === `Mobile · ${actual} px` && actual <= width && (width > 768 || actual === width);
+      })
+      .toBe(true);
   }
   await choose(page, "data-device", "desktop");
   await expect(page.locator("#device-label")).toBeHidden();

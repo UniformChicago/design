@@ -102,7 +102,6 @@ test("sidebar group links are sentence case, not uppercase", async ({ page }) =>
 // heading smaller than the heading above it in the outline.
 const PAGES = [
   `${SITE}/`,
-  `${SITE}/gallery/`,
   `${SITE}/playground/`,
   `${SITE}/agent/`,
   `${SITE}/workflows/`,

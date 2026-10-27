@@ -121,7 +121,7 @@ Use native elements for their behavior: anchors for navigation, buttons for acti
 
 [Playground](https://design.uniformrealestate.com/playground/) offers starter patterns, state and heading controls, light/dark previews, a mobile-width preview, and editable HTML with copy/reset actions. Drafts survive switching patterns within the current page; reloading clears them. State and heading controls regenerate the current pattern.
 
-For a local preview, run `npm run build`, `node build/site.mjs`, and `node scripts/serve.mjs 4401 ../_site/`, then open `http://127.0.0.1:4401/playground/`. The built site also keeps `/gallery/` working as an alias.
+For a local preview, run `npm run build`, `node build/site.mjs`, and `node scripts/serve.mjs 4401 ../_site/`, then open `http://127.0.0.1:4401/playground/`. The built site keeps `/gallery/` as a redirect to the Playground.
 
 For a labeled field with help text:
 
@@ -230,7 +230,7 @@ atmosphere/    Shared wave implementation and types
 brand/         Marks, fonts, and font licenses
 build/         Deterministic asset generation
 scripts/       Repository checks
-gallery/       Playground source (built at /playground/ and /gallery/)
+gallery/       Playground source (built at /playground/; /gallery/ redirects there)
 site/          Docs site source (built into _site/ by build/site.mjs)
 docs/adr/      Decisions 0001 to 0004 and 0006: distribution, docs hosting, agent contract, map list (there is no 0005)
 dist/          Committed release assets
