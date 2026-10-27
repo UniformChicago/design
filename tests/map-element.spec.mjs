@@ -70,19 +70,14 @@ test("setData maps data of any shape through the field configuration", async ({ 
   }, live);
   expect(await filtered).toEqual(["a1", "b2", "c3"]);
   await expect(page.locator("[data-u-record]")).toHaveCount(3);
-  await expect(page.locator('[data-u-record="a1"] h2')).toHaveText("Maple house");
-  await expect(page.locator('[data-u-record="a1"] strong')).toHaveText("$410,000");
+  await expect(page.locator('[data-u-record="a1"] .u-card__title')).toHaveText("Maple house");
+  await expect(page.locator('[data-u-record="a1"] .u-card__price')).toHaveText("$410,000");
   // The page's own data attributes are written by the field configuration, never data-u-*.
   expect(await page.locator('[data-u-record="a1"]').getAttribute("data-lat")).toBe("41.94");
   expect(await page.locator('[data-u-record="c3"]').getAttribute("data-lat")).toBeNull();
-  await expect(page.locator("[data-u-map-count]")).toHaveText("3 properties · 2 on map");
+  await expect(page.locator("[data-u-map-count]")).toHaveText("3 homes");
   await expect(page.locator(".u-map-marker")).toHaveCount(2);
-  await expect(page.locator("[data-u-map-filter] option")).toHaveText([
-    "All properties",
-    "House",
-    "Condo",
-    "Land",
-  ]);
+  await expect(page.locator("#property-kind option")).toHaveText(["Any type", "House", "Condo", "Land"]);
   // Selecting from the new list opens the details.
   await page.locator('[data-u-select="b2"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Elm flat");
@@ -115,7 +110,7 @@ test("disconnecting destroys the map and the wiring; connecting wires it again",
   await ready(page);
   await expect(page.locator(".u-map-marker").first()).toBeVisible();
   await page.locator('[data-u-select="courtyard"]').click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText("Courtyard house");
+  await expect(page.locator("[data-u-selection-title]")).toHaveText("The Cedar & Glass Courtyard Residence");
   expect(messages.filter((message) => message.type === "error")).toEqual([]);
   expect(await page.evaluate(() => globalThis.UniformErrors ?? [])).toEqual([]);
 });
@@ -125,6 +120,6 @@ test("a renderer that fails to load leaves the list working and offers a retry",
   await page.evaluate(() => document.querySelector("u-map-list").load());
   await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "list-only");
   await expect(page.getByRole("button", { name: "Try the map again" })).toBeVisible();
-  await page.locator('[data-u-select="terrace"]').click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText("Terrace apartment");
+  await page.locator('[data-u-select="condo"]').click();
+  await expect(page.locator("[data-u-selection-title]")).toHaveText("The Lakeshore Mid-Rise Residence");
 });

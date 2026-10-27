@@ -57,7 +57,7 @@ test.describe("finger-tracking sheets", () => {
     await page.waitForTimeout(250); // a resting finger carries no momentum
     await touch.up();
     await expect.poll(top).toBe(0); // short of the threshold it springs back open
-    await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-current", "true");
     // A drag from the expanded sheet that stops at the peek keeps it open there.
     touch = await finger(page);
     await touch.down(200, 200);
@@ -76,7 +76,7 @@ test.describe("finger-tracking sheets", () => {
     await page.waitForTimeout(250);
     await touch.up();
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
-    await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator('[data-u-select="courtyard"]')).not.toHaveAttribute("aria-current", "true");
   });
 
   test("the photo viewer follows the finger, springs back and dismisses past the threshold", async ({
@@ -85,7 +85,7 @@ test.describe("finger-tracking sheets", () => {
     test.skip(!realTouch(info), "Drives a real finger with Chromium touch input");
     await page.goto(map);
     await page.locator('[data-u-select="courtyard"]').click();
-    await page.locator("[data-u-selection-photo]").click();
+    await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     const viewer = page.locator("#gallery-modal");
     await expect(viewer).toBeVisible();
     const content = viewer.locator(".u-viewer__content");
@@ -131,7 +131,7 @@ test.describe("finger-tracking sheets", () => {
     await details.evaluate(scrollToDismissed);
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
     await page.locator('[data-u-select="courtyard"]').click();
-    await page.locator("[data-u-selection-photo]").click();
+    await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     const viewer = page.locator("#gallery-modal");
     await expect(viewer).toHaveCSS("scroll-snap-type", "y mandatory");
     const viewerHandle = await viewer.locator(".u-viewer__content").evaluate((element) => ({
@@ -182,10 +182,11 @@ test.describe("finger-tracking sheets", () => {
         const handle = sheet.querySelector(".u-sheet__handle").getBoundingClientRect();
         const pill = getComputedStyle(sheet.querySelector(".u-sheet__handle"), "::before");
         const close = sheet.querySelector(".u-map__dismiss").getBoundingClientRect();
+        const header = sheet.querySelector(".u-overlay__header").getBoundingClientRect();
         // The bar ends where the content starts: the first visible block after the close button.
         const next = [...sheet.children].find(
           (c) =>
-            !c.matches(".u-sheet__handle, .u-map__dismiss, .u-sr") &&
+            !c.matches(".u-sheet__handle, .u-overlay__header, .u-sr") &&
             c.getBoundingClientRect().height > 0 &&
             getComputedStyle(c).display !== "none",
         );
@@ -196,16 +197,19 @@ test.describe("finger-tracking sheets", () => {
           pill: [pill.width, pill.height],
           closeTop: close.top - top,
           closeBottom: close.bottom - top,
+          headerTop: header.top - top,
+          headerBottom: header.bottom - top,
           contentTop: next.getBoundingClientRect().top - top,
         };
       });
       expect(m.bar, id).toBeGreaterThanOrEqual(44);
       expect(Math.abs(m.width - m.sheet), `${id} spans the sheet`).toBeLessThan(2);
       expect(m.pill).toEqual(["40px", "5px"]);
-      // The close control sits inside the bar, and the bar is all that precedes the content.
-      expect(m.closeBottom, id).toBeLessThanOrEqual(m.bar + 1.5);
-      expect(m.closeTop, id).toBeGreaterThanOrEqual(0);
-      expect(m.contentTop, id).toBeGreaterThanOrEqual(m.bar - 1);
+      // The close control sits in the family header under the handle bar, and the header precedes the content.
+      expect(m.closeTop, id).toBeGreaterThanOrEqual(m.headerTop - 1);
+      expect(m.closeBottom, id).toBeLessThanOrEqual(m.headerBottom + 1);
+      expect(m.headerTop, id).toBeGreaterThanOrEqual(m.bar - 16);
+      expect(m.contentTop, id).toBeGreaterThanOrEqual(m.headerBottom - 1);
       await page.locator(".u-sheet__dialog").evaluate(scrollToDismissed);
       await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
     }
@@ -295,7 +299,7 @@ test.describe("finger-tracking sheets", () => {
     expect(Math.round(box.height)).toBeGreaterThanOrEqual(44);
     expect(box.right).toBeLessThanOrEqual(phone.width);
     expect(box.top).toBeGreaterThanOrEqual(0);
-    await page.locator("[data-u-selection-photo]").click();
+    await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     const close = page.locator("#gallery-modal .u-viewer__close");
     await expect(close).toBeVisible();
     await expect(close).toHaveCSS("clip-path", "none");
@@ -347,7 +351,7 @@ test.describe("long-press context menus", () => {
     await expect(menu).toBeVisible({ timeout: 2000 }); // held: open without a release
     await send("pointerup");
     await expect(menu).toBeVisible();
-    await expect(card).toHaveAttribute("aria-pressed", "false");
+    await expect(card).not.toHaveAttribute("aria-current", "true");
     // A moving finger is a scroll, not a long press.
     await page.keyboard.press("Escape");
     await expect(menu).toBeHidden();
@@ -370,7 +374,7 @@ test.describe("long-press context menus", () => {
     await expect(menu).toBeVisible({ timeout: 3000 });
     await touch.up();
     await expect(menu).toBeVisible();
-    await expect(card).toHaveAttribute("aria-pressed", "false"); // lifting did not tap the card
+    await expect(card).not.toHaveAttribute("aria-current", "true"); // lifting did not tap the card
     // Tapping a menu item still works afterwards.
     await menu.getByRole("menuitem", { name: "View details" }).tap();
     await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
@@ -442,28 +446,8 @@ test.describe("pressed states", () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(map);
-    await pressedDiffers(page, page.getByRole("button", { name: "Clear filter", exact: true }));
-    const listOnly = page.getByRole("radio", { name: "List only", exact: true });
-    if (browserName !== "chromium") {
-      // WebKit and Firefox never set :active on a radio (or its label) for a mouse press, so the pressed state of a
-      // segment cannot be observed there; the shared rule must still exist in the style sheets.
-      const rule = await page.evaluate(() =>
-        [...document.styleSheets].some((sheet) => {
-          const walk = (rules) =>
-            [...rules].some(
-              (r) =>
-                (r.selectorText?.includes(".u-segmented__input") && r.selectorText.includes(":active")) ||
-                (r.cssRules && walk(r.cssRules)),
-            );
-          try {
-            return walk(sheet.cssRules);
-          } catch {
-            return false;
-          }
-        }),
-      );
-      expect(rule).toBe(true);
-    } else await pressedDiffers(page, listOnly, listOnly.locator("xpath=following-sibling::span"));
+    await page.locator("#property-kind").selectOption("House");
+    await pressedDiffers(page, page.getByRole("button", { name: "Clear", exact: true }));
     await pressedDiffers(page, page.locator('[data-u-record="courtyard"] .u-context-trigger'));
     const select = page.locator('[data-u-select="courtyard"]');
     await pressedDiffers(page, select, page.locator('[data-u-record="courtyard"]'));
@@ -475,7 +459,7 @@ test.describe("pressed states", () => {
   test("markers respond to a press without moving", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(map);
-    const marker = page.getByRole("button", { name: "Select Garden house, $560,000" });
+    const marker = page.getByRole("button", { name: "Select The Limestone Two-Flat Greystone, $890,000" });
     test.skip(
       !(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")))),
       "This browser build has no WebGL2, which the map renderer needs",
@@ -522,7 +506,8 @@ test.describe("focus", () => {
     browserName,
   }, info) => {
     await page.goto(map);
-    const filter = page.getByRole("button", { name: "Clear filter", exact: true });
+    await page.locator("#property-kind").selectOption("House");
+    const filter = page.getByRole("button", { name: "Clear", exact: true });
     if (info.project.use.hasTouch) await filter.tap();
     else await filter.click();
     await expect(page.locator("html")).not.toHaveAttribute("data-u-touch", /.*/);
@@ -593,7 +578,7 @@ test.describe("scroll lock", () => {
     await page.evaluate(() => document.querySelector("#tip").hidePopover());
     // A modal dialog locks, without moving the layout.
     await page.locator('[data-u-select="courtyard"]').click();
-    await page.locator("[data-u-selection-photo]").click();
+    await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     await expect(page.locator("#gallery-modal")).toBeVisible();
     expect(await locked(page)).toBe(true);
     await expect(page.locator("html")).toHaveCSS("scrollbar-gutter", "stable");
@@ -746,7 +731,7 @@ test.describe("feedback appears where the user acted", () => {
     await page.addInitScript(() => Object.defineProperty(navigator, "share", { value: undefined }));
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(map);
-    const card = page.locator('[data-u-record="terrace"]');
+    const card = page.locator('[data-u-record="condo"]');
     await card.scrollIntoViewIfNeeded();
     await card.locator(".u-context-trigger").click();
     await page.getByRole("menuitem", { name: "Share property" }).click();
@@ -776,7 +761,9 @@ test.describe("feedback appears where the user acted", () => {
     await card.locator(".u-context-trigger").click();
     await page.getByRole("menuitem", { name: "Save property" }).click();
     await expect(page.locator(".u-toast__message")).toHaveText("Saved to shortlist.");
-    await expect(page.locator("[data-u-map-selection]")).toContainText("Saved Courtyard house to shortlist");
+    await expect(page.locator("[data-u-map-selection]")).toContainText(
+      "Saved The Cedar & Glass Courtyard Residence to shortlist",
+    );
     // Saving from the menu does not open the details.
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
     await expect(card).toHaveAttribute("data-u-selected", "false");

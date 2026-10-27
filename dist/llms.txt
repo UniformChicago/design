@@ -69,6 +69,7 @@ Read the usage rules first (the Rules section of [the full text](https://design.
 - [Map and list](https://design.uniformrealestate.com/dist/llms/patterns/map-list.md): Keep property selection and filtering consistent between an accessible list and a map.
 - [Map Preview](https://design.uniformrealestate.com/dist/llms/patterns/map-preview.md): A simple, read-only map embed for displaying a single property location.
 - [Multi-step intake](https://design.uniformrealestate.com/dist/llms/patterns/multi-step-intake.md): Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
+- [Property detail](https://design.uniformrealestate.com/dist/llms/patterns/property-detail.md): One home on one page: photos, price and facts, the actions a buyer takes, and every section a decision needs, each reachable from an in-page navigation.
 - [Searchable collection](https://design.uniformrealestate.com/dist/llms/patterns/searchable-collection.md): Combine search and status filters; announce result count; Clear restores all records and focuses search.
 - [Status dashboard](https://design.uniformrealestate.com/dist/llms/patterns/status-dashboard.md): Update task counts and progress together; do not treat personal reminders as official deadlines.
 

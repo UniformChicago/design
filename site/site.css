@@ -109,9 +109,13 @@ html {
   text-decoration: none;
   opacity: 0.5;
 }
-.s-h2:hover .s-anchor,
 .s-anchor:focus-visible {
   opacity: 1;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-h2:hover .s-anchor {
+    opacity: 1;
+  }
 }
 .s-top {
   display: inline-block;
@@ -1237,8 +1241,13 @@ html {
   overflow-wrap: anywhere;
   pointer-events: none;
 }
-.s-role:is(:hover, :focus-within) .s-role__token {
+.s-role:focus-within .s-role__token {
   visibility: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-role:hover .s-role__token {
+    visibility: visible;
+  }
 }
 @media (any-pointer: coarse) {
   .s-role .s-copy {
@@ -1345,12 +1354,21 @@ html {
   height: 1px;
   overflow: hidden;
 }
-.s-scale li:is(:hover, :focus-within) .s-tip,
-.s-radii li:is(:hover, :focus-within) .s-tip {
+.s-scale li:focus-within .s-tip,
+.s-radii li:focus-within .s-tip {
   clip-path: none;
   width: auto;
   height: auto;
   overflow: visible;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-scale li:hover .s-tip,
+  .s-radii li:hover .s-tip {
+    clip-path: none;
+    width: auto;
+    height: auto;
+    overflow: visible;
+  }
 }
 .s-scale li:last-child .s-tip,
 .s-radii li:last-child .s-tip {

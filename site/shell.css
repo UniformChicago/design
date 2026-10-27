@@ -166,13 +166,6 @@ html {
 .s-pages > a {
   scroll-snap-align: start;
 }
-.u-map__results {
-  scroll-snap-type: y proximity;
-  overscroll-behavior-y: contain;
-}
-.u-map-card {
-  scroll-snap-align: start;
-}
 .u-root pre,
 .u-table {
   overscroll-behavior-x: contain;

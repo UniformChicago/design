@@ -5,7 +5,9 @@ import { readFileSync } from "node:fs";
 // other engines ignore the directive, so the same behaviors are still exercised there.
 const read = (path) => readFileSync(new URL(path, import.meta.url), "utf8");
 const shell = read("./fixtures/trusted-types.html");
-const html = shell.replace(/<!--pattern:([a-z-]+)-->/g, (_, name) => read(`../dist/patterns/${name}.html`));
+const html = shell.replace(/<!--pattern:([a-z-]+)-->/g, (_, name) =>
+  read(`../dist/patterns/${name}.html`).replaceAll("../media/", "/site/media/"),
+);
 const POLICY = "require-trusted-types-for 'script'";
 
 test.beforeEach(async ({ page }) => {
@@ -71,16 +73,13 @@ test("kit scripts run under enforced Trusted Types with zero violations", async 
   // Map list without a renderer: filter and selection update the list and the details.
   const list = page.locator("[data-u-map-list]");
   await list.locator('[data-u-select="courtyard"]').click();
-  await expect(list.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
-  await expect(list.locator("[data-u-selection-title]")).toHaveText("Courtyard house");
-  await list.locator("[data-u-map-filter]").selectOption("Apartment");
-  await expect(list.locator("[data-u-record]:not([hidden])").first()).toHaveAttribute(
-    "data-kind",
-    "Apartment",
-  );
+  await expect(list.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-current", "true");
+  await expect(list.locator("[data-u-selection-title]")).toHaveText("The Cedar & Glass Courtyard Residence");
+  await list.locator("#property-kind").selectOption("Condo");
+  await expect(list.locator("[data-u-record]:not([hidden])").first()).toHaveAttribute("data-kind", "Condo");
 
   // Context menu: the visible trigger opens it, Escape closes it.
-  await list.locator("[data-u-map-filter]").selectOption("all");
+  await list.locator("#property-kind").selectOption("all");
   const trigger = list.locator("[data-u-context-open]").first();
   await trigger.click();
   const menu = page.locator("#property-context");

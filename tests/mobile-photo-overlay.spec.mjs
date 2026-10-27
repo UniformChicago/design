@@ -12,18 +12,14 @@ test.describe("phone overlays", () => {
     await page.goto(SITE + "/playground/#map-list");
     const frame = page.locator("#live-preview");
     const live = page.frameLocator("#live-preview");
-    await expect(live.locator("[data-u-map-filter]")).toHaveCSS("white-space", "nowrap");
-    const filterWidth = (await live.locator("[data-u-map-filter]").boundingBox()).width;
-    expect(filterWidth).toBeGreaterThan(180);
     await live.locator('[data-u-select="courtyard"]').click();
     await expect(frame).toHaveClass(/g-preview-fullscreen/);
+    // The details are the listing card's pieces and the shared sheet, not the u-property facts block.
+    await expect(live.locator(".u-property")).toHaveCount(0);
     expect(await frame.boundingBox()).toEqual({ x: 0, y: 0, width: 390, height: 844 });
-    const facts = await live.locator(".u-property__facts").boundingBox();
-    const overview = await live.locator(".u-property__overview").boundingBox();
-    expect(Math.abs(facts.x - overview.x)).toBeLessThan(1);
     await live.locator("[data-u-selection-save]").scrollIntoViewIfNeeded();
     await page.screenshot({ path: test.info().outputPath("mobile-property-details.png") });
-    await live.locator("[data-u-selection-photo]").click();
+    await live.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     const modal = live.locator("#gallery-modal");
     await expect(modal).toBeVisible();
     await expect(modal.locator(".u-viewer__nav--next")).toBeHidden();
@@ -72,6 +68,10 @@ test.describe("phone overlays", () => {
     await page.emulateMedia({ reducedMotion: "reduce" });
     await live.locator('[data-u-select="courtyard"]').click();
     await expect(frame).toHaveClass(/g-preview-fullscreen/);
+    await expect(live.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
+    await expect
+      .poll(() => live.locator(".u-sheet__dialog").evaluate((element) => element.scrollTop))
+      .toBeGreaterThan(100);
     await dismissBySnap(live.locator(".u-sheet__dialog"));
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
@@ -87,7 +87,7 @@ test("desktop photo viewer retains one photo and arrow navigation", async ({ pag
   test.skip(Boolean(info.project.use.hasTouch), "Desktop pointer controls");
   await page.goto(SITE + "/workflows/map.html");
   await page.locator('[data-u-select="courtyard"]').click();
-  await page.locator("[data-u-selection-photo]").click();
+  await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
   const image = page.locator("#gallery-image");
   await expect(image).toBeVisible();
   await expect(page.locator(".u-viewer__stack")).toBeHidden();

@@ -65,11 +65,13 @@ const patterns = {
     async drive(page) {
       await page.locator("[data-u-select]").first().click();
       await page.locator("[data-u-selection-save]").click();
-      await page.locator("[data-u-map-filter]").selectOption({ index: 1 });
+      await page.locator("#property-kind").selectOption({ index: 1 });
       await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
-      await page.locator("[data-u-map-state]").selectOption("error");
-      await page.locator("[data-u-map-state]").selectOption("loading");
-      await page.locator("[data-u-map-state]").selectOption("ready");
+      for (const state of ["error", "loading", "ready"])
+        await page.evaluate(
+          (value) => UniformMapList.mount(document.querySelector("[data-u-map-list]")).setState(value),
+          state,
+        );
     },
     // The provider's credit is its own text.
     typed: ["OpenFreeMap", "OpenMapTiles", "OpenStreetMap contributors"],

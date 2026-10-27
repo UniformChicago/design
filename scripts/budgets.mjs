@@ -13,7 +13,7 @@ export const budgets = {
   "design.css": 24000,
   "design.embed.css": 24100,
   "widgets.css": 4500,
-  "map.css": 4900,
+  "map.css": 6400, // measured 5788 + 10%: the search layout and the property detail page (property-detail.css)
   // Token CSS carries every role for both modes and both contrast levels (three axes, see docs/tokens.md).
   "tokens.css": 3650,
   "vars.css": 3250,
@@ -46,6 +46,7 @@ export const budgets = {
   "behaviors/slider.js": 600,
   "behaviors/stepper.js": 1200,
   "behaviors/table.js": 1250,
+  "behaviors/listing.js": 1900, // measured 1721 + 10%
   "behaviors/tabs.js": 1800,
   "behaviors/toast.js": 2550,
   "behaviors/tour.js": 1450,
@@ -60,10 +61,10 @@ export const budgets = {
   "agent-api.mjs": 2050,
   "theme.js": 39900,
   // catalog.json is held per entry (below) with this total as a backstop.
-  "catalog.json": 80000,
+  "catalog.json": 84000, // measured 82190: the property detail pattern ships its markup
   "map.js": 5150,
   "maplibre.js": 7750,
-  "map-list.js": 24200,
+  "map-list.js": 28300, // measured 25720: result cards, filters, search, details photos and the photo transitions
   "map-draw.js": 5150,
   // Loaded only with data-u-debug or ?u-debug, so outside the core path; carries the pre-1.0 names inline.
   "debug.js": 7400,

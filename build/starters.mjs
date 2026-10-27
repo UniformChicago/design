@@ -29,6 +29,9 @@ export function livePreview(route) {
   const scripts = route.script
     ? `${route.id === "map-list" ? '<script src="../../dist/map-list.js"></script><script src="../../dist/maplibre.js"></script>' : ""}<script type="module" src="../../workflows/${route.script}"></script>`
     : "";
-  const body = route.body.replaceAll("../gallery/img/", "../../gallery/img/");
+  const body = route.body
+    .replaceAll("../gallery/img/", "../../gallery/img/")
+    .replaceAll("../media/", "../../media/")
+    .replaceAll('href="property-', 'href="../property-');
   return `<!doctype html><html lang="en"><head>${head}<link rel="stylesheet" href="../../gallery/preview.css" /><script src="../../workflows/theme.js"></script></head><body class="u-root p-live"><div class="u-app"><main class="u-workspace" aria-label="Live preview">${body}</main></div>${scripts}</body></html>`;
 }

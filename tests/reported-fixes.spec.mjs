@@ -60,11 +60,11 @@ test("property arrow keys select adjacent filtered results", async ({ page }) =>
   const first = page.locator('[data-u-select="courtyard"]');
   await first.focus();
   await page.keyboard.press("ArrowDown");
-  await expect(page.locator('[data-u-select="terrace"]')).toBeFocused();
-  await expect(page.locator('[data-u-select="terrace"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-u-select="condo"]')).toBeFocused();
+  await expect(page.locator('[data-u-select="condo"]')).toHaveAttribute("aria-current", "true");
   await page.keyboard.press("ArrowUp");
   await expect(first).toBeFocused();
-  await expect(first).toHaveAttribute("aria-pressed", "true");
+  await expect(first).toHaveAttribute("aria-current", "true");
   await expect(page.locator(".u-map-caption")).toHaveCount(0);
 });
 
@@ -100,7 +100,7 @@ test("fullscreen sample photos remain labeled and captions clear the viewport ed
   );
   await page.goto(`${site}/workflows/map.html`);
   await page.locator('[data-u-select="courtyard"]').click();
-  await page.locator("[data-u-selection-photo]").click();
+  await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
   const gallery = page.getByRole("dialog", { name: "Property photo gallery" });
   await expect(gallery).toBeVisible();
   await expect(page.locator("#gallery-caption")).toHaveText(/AI-generated sample/);
@@ -113,5 +113,5 @@ test("fullscreen sample photos remain labeled and captions clear the viewport ed
   expect(clearance).toBeGreaterThanOrEqual(24);
   await page.keyboard.press("Escape");
   await expect(gallery).toBeHidden();
-  await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-current", "true");
 });

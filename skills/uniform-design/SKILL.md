@@ -93,6 +93,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`map-list`](references/patterns/map-list.md): Keep property selection and filtering consistent between an accessible list and a map.
 - [`map-preview`](references/patterns/map-preview.md): A simple, read-only map embed for displaying a single property location.
 - [`multi-step-intake`](references/patterns/multi-step-intake.md): Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
+- [`property-detail`](references/patterns/property-detail.md): One home on one page: photos, price and facts, the actions a buyer takes, and every section a decision needs, each reachable from an in-page navigation.
 - [`searchable-collection`](references/patterns/searchable-collection.md): Combine search and status filters; announce result count; Clear restores all records and focuses search.
 - [`status-dashboard`](references/patterns/status-dashboard.md): Update task counts and progress together; do not treat personal reminders as official deadlines.
 

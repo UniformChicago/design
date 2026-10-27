@@ -10,7 +10,7 @@
   const EN = {
     "mapList.title": "Property details",
     "mapList.prompt": "Select a marker or result to inspect it.",
-    "mapList.empty": "Select a property to explore its photos, features and review notes.",
+    "mapList.empty": "Select a home to explore its photos and facts.",
     "mapList.selected": "Selected {title}.",
     "mapList.selectedNoLocation": "Selected {title}. Location unknown.",
     "mapList.areaNone": "Not provided",
@@ -26,9 +26,11 @@
     "mapList.linkCopied": "Property link copied.",
     "mapList.shareFailed": "Property could not be shared.",
     "mapList.count": {
-      one: "{count} property · {located} on map",
-      other: "{count} properties · {located} on map",
+      one: "{count} home",
+      other: "{count} homes",
     },
+    "mapList.cardSelected": "Selected",
+    "mapList.viewDetails": "View full details",
     "mapList.loadingTitle": "Bringing the map into view",
     "mapList.loadingCopy": "Keep exploring your results while the map loads.",
     "mapList.errorTitle": "The map couldn’t load",
@@ -38,6 +40,7 @@
     "mapList.announceError": "Map unavailable. Results remain available.",
     "mapList.selectRecord": "Select {title}",
     "mapList.photoOpen": "Open photo {index} of {total}: {room}",
+    "mapList.photoCaption": "{room} \u00b7 AI-generated sample",
     "mapList.layers": "Layers",
     "mapList.layersLabel": "Map layers",
     "mapList.layerShown": "{layer} shown on the map.",
@@ -46,8 +49,8 @@
     "mapList.draw": "Filter by area",
     "mapList.drawFailed": "The area tools couldn\u2019t load. The list still works.",
     "mapList.areaCount": {
-      one: "{count} property in this area",
-      other: "{count} properties in this area",
+      one: "{count} home in this area",
+      other: "{count} homes in this area",
     },
     "mapList.listOnlyTitle": "Showing the list only",
     "mapList.listOnlyCopy": "The map couldn\u2019t load from any source. Every result is still here.",
@@ -106,6 +109,7 @@
     lat: "lat",
     lng: "lng",
     price: "price",
+    beds: "beds",
     currency: "currency",
     status: "status",
     statusLabel: "status-label",
@@ -567,10 +571,20 @@
     const t = translate(root, options);
     const field = (card, key) => card.getAttribute(`data-${fields[key]}`);
     const located = (card) => card.hasAttribute(`data-${fields.lat}`);
+    // A result is the kit's listing card (u-card); older markup (h2, strong) still reads.
+    const titleOf = (card) => card.querySelector(".u-card__title, h2")?.textContent.trim() ?? "";
+    const priceOf = (card) => card.querySelector(".u-card__price, strong")?.textContent.trim() ?? "";
+    const pickOf = (card) => card.querySelector("[data-u-select]");
     const abort = new AbortController();
     const listen = (target, name, handler) =>
       target?.addEventListener(name, guard("map-list", handler), { signal: abort.signal });
-    const filter = root.querySelector("[data-u-map-filter]");
+    // Filters: the type chip (data-u-map-filter, by kind) and any chip that names its field (price, beds), plus
+    // the search box. A chip's value "all" lifts it; "min-max" is a range; a bare number is a minimum.
+    const filters = [...root.querySelectorAll("[data-u-map-filter]")];
+    const filter = filters.find((item) => !item.dataset.uMapFilter) ?? filters[0];
+    const search = root.querySelector("[data-u-map-search]");
+    const clears = [...root.querySelectorAll("[data-u-map-clear]")];
+    const savedCount = root.querySelector("[data-u-map-saved]");
     let cards = [...root.querySelectorAll("[data-u-record]")];
     let pins = [...root.querySelectorAll("[data-u-pin]")];
     const saved = new Set();
@@ -639,7 +653,7 @@
       if (notice) {
         notice.hidden = !missing || Boolean(unavailable);
         const name = notice.querySelector("[data-u-map-location-name]");
-        if (name) name.textContent = card ? card.querySelector("h2").textContent : "";
+        if (name) name.textContent = card ? titleOf(card) : "";
       }
       const canvas = root.querySelector(".u-map__canvas");
       const obscured = Boolean(failed || (missing && notice));
@@ -647,12 +661,76 @@
       canvas.inert = obscured;
       canvas.setAttribute("aria-hidden", String(obscured));
     }
+    // The details' photos are the record's own: links the card carries (data-u-photos), else its one photo.
+    // Each opens the shared viewer; a record without a photo shows none rather than the previous record's.
+    function showPhotos(card) {
+      const strip = root.querySelector("[data-u-selection-photos]");
+      if (!strip) return;
+      const make = (name, className) =>
+        Object.assign(document.createElement(name), className ? { className } : {});
+      const listed = [...card.querySelectorAll("[data-u-photos] a[href]")].map((link) => ({
+        full: link.href,
+        thumb: link.querySelector("img")?.currentSrc || link.querySelector("img")?.src || link.href,
+        alt: link.querySelector("img")?.alt ?? "",
+        room: link.dataset.uRoom || "",
+      }));
+      const own = card.querySelector(".u-card__media img, :scope > figure img");
+      if (!listed.length && own)
+        listed.push({
+          full: own.currentSrc || own.src,
+          thumb: own.currentSrc || own.src,
+          alt: own.alt,
+          room: "",
+        });
+      const figures = listed.map((photo, at) => {
+        const figure = make("figure");
+        const link = make("a", "u-gallery__open");
+        link.href = photo.full;
+        const image = make("img");
+        image.src = photo.thumb;
+        image.alt = photo.alt;
+        image.width = 480;
+        image.height = 320;
+        if (at) image.loading = "lazy";
+        link.setAttribute(
+          "aria-label",
+          t("mapList.photoOpen", { index: at + 1, total: listed.length, room: photo.alt }),
+        );
+        link.append(image);
+        figure.append(link);
+        // The viewer shows this caption full screen: the photo is named a sample there, and the strip stays quiet.
+        if (photo.room)
+          figure.append(
+            Object.assign(make("figcaption", "u-sr"), {
+              textContent: t("mapList.photoCaption", { room: photo.room }),
+            }),
+          );
+        return figure;
+      });
+      strip.replaceChildren(...figures);
+      strip.scrollTo?.({ left: 0 });
+      const gallery = strip.closest(".u-gallery");
+      if (gallery) gallery.hidden = !figures.length;
+    }
     function select(id) {
       selected = id;
       cards.forEach((card) => {
         const active = card.dataset.uRecord === id;
         card.dataset.uSelected = String(active);
-        card.querySelector("button").setAttribute("aria-pressed", String(active));
+        // The listing card's own selected state: data-u-state and a word, never color alone.
+        if (active) card.dataset.uState = "selected";
+        else if (card.dataset.uState === "selected") delete card.dataset.uState;
+        const marker = card.querySelector(".u-card__selected");
+        if (active && !marker && card.querySelector(".u-card__body")) {
+          const word = document.createElement("span");
+          word.className = "u-card__selected";
+          word.textContent = t("mapList.cardSelected");
+          card.querySelector(".u-card__body").append(word);
+        } else if (!active) marker?.remove();
+        const pick = pickOf(card);
+        if (pick?.localName === "button") pick.setAttribute("aria-pressed", String(active));
+        else if (active) pick?.setAttribute("aria-current", "true");
+        else pick?.removeAttribute("aria-current");
       });
       pins.forEach((pin) => {
         if (pin.dataset.uPin === id) pin.setAttribute("aria-current", "true");
@@ -662,71 +740,61 @@
       syncLocationView();
       const locationNotice = root.querySelector("[data-u-selection-location-notice]");
       if (locationNotice) locationNotice.hidden = !card || located(card);
-      root.querySelector("[data-u-selection-title]").textContent = card
-        ? card.querySelector("h2").textContent
-        : t("mapList.title");
+      root.querySelector("[data-u-selection-title]").textContent = card ? titleOf(card) : t("mapList.title");
+      details.dataset.uOpen = String(Boolean(card));
       summary.textContent = card
         ? t(located(card) ? "mapList.selected" : "mapList.selectedNoLocation", {
-            title: card.querySelector("h2").textContent,
+            title: titleOf(card),
           })
         : t("mapList.prompt");
       root.querySelector("[data-u-selection-facts]").hidden = !card;
       const empty = root.querySelector("[data-u-selection-empty]");
       if (empty) empty.hidden = Boolean(card);
-      root.querySelector("[data-u-map-dismiss]").hidden = !card;
+      const actions = root.querySelector("[data-u-selection-actions]");
+      if (actions) actions.hidden = !card;
+      const dismissControl = root.querySelector("[data-u-map-dismiss]");
+      if (dismissControl) dismissControl.hidden = !card;
       if (card) {
-        const photo = root.querySelector("[data-u-selection-photo]");
-        if (photo) {
-          // The record's own photo; a record without one shows no photo rather than the previous record's.
-          const own = card.querySelector("img");
-          if (photo.tagName === "IMG") {
-            if (own) {
-              photo.src = own.src;
-              const link = photo.closest("a[href]");
-              if (link) link.href = own.src;
-              // The record's own room name: the first part of its caption ("Exterior · sample").
-              const room = card.querySelector("figcaption")?.textContent.split("\u00b7")[0].trim();
-              if (room) photo.alt = room;
-            }
-            (photo.closest("figure") || photo).hidden = !own;
-          } else {
-            photo.setAttribute(
-              "href",
-              field(card, "kind") === "Apartment" ? "#property-photo-apartment" : "#property-photo-exterior",
-            );
+        showPhotos(card);
+        const facts = [...card.querySelectorAll(".u-card__facts li")]
+          .map((item) => item.textContent.trim())
+          .join(" \u00b7 ");
+        for (const [selector, value] of [
+          ["[data-u-selection-kind]", field(card, "kind")],
+          ["[data-u-selection-area]", field(card, "area") || t("mapList.areaNone")],
+          ["[data-u-selection-description]", field(card, "description") || ""],
+          ["[data-u-selection-review]", field(card, "review") || ""],
+          ["[data-u-selection-price]", priceOf(card)],
+          ["[data-u-selection-layout]", facts || card.querySelector("p")?.textContent.trim() || ""],
+          [
+            "[data-u-selection-location]",
+            card.querySelector(".u-card__meta, .u-hint")?.textContent.trim() ?? "",
+          ],
+        ]) {
+          const output = root.querySelector(selector);
+          if (output) output.textContent = value;
+        }
+        // The status tag keeps the card's own tone and words (ledger tag: glyph, edge and text).
+        const status = root.querySelector("[data-u-selection-status]");
+        const cardStatus = card.querySelector(".u-card__status");
+        if (status) {
+          status.hidden = !cardStatus;
+          if (cardStatus) {
+            status.className = cardStatus.className;
+            status.textContent = cardStatus.textContent;
           }
         }
-        // Each photo is a link to its file (the viewer part opens it); its name says which photo it is.
-        const opens = [...root.querySelectorAll("[data-u-selection-facts] a.u-gallery__open")].filter(
-          (link) => !link.closest("figure")?.hidden,
-        );
-        opens.forEach((link, at) =>
-          link.setAttribute(
-            "aria-label",
-            t("mapList.photoOpen", {
-              index: at + 1,
-              total: opens.length,
-              room: link.querySelector("img")?.alt || "",
-            }),
-          ),
-        );
-        for (const [key, value] of Object.entries({
-          kind: field(card, "kind"),
-          area: field(card, "area") || t("mapList.areaNone"),
-          description: field(card, "description") || "",
-          review: field(card, "review") || "",
-        })) {
-          const output = root.querySelector(`[data-u-selection-${key}]`);
-          if (output) output.textContent = value;
+        const open = root.querySelector("[data-u-selection-open]");
+        const own = pickOf(card);
+        if (open) {
+          open.textContent = t("mapList.viewDetails");
+          if (own?.getAttribute("href")) open.setAttribute("href", own.getAttribute("href"));
+          else open.hidden = true;
         }
         if (saveButton) {
           saveButton.textContent = saved.has(id) ? t("mapList.saved") : t("mapList.save");
           saveButton.setAttribute("aria-pressed", String(saved.has(id)));
         }
-        root.querySelector("[data-u-selection-price]").textContent = card.querySelector("strong").textContent;
-        root.querySelector("[data-u-selection-layout]").textContent = card.querySelector("p").textContent;
-        root.querySelector("[data-u-selection-location]").textContent =
-          card.querySelector(".u-hint").textContent;
       }
       showSheet(Boolean(card));
       root.dispatchEvent(new CustomEvent("uniform:map-select", { detail: { id }, bubbles: true }));
@@ -741,10 +809,43 @@
     // The area filter (see map-draw.js): a test of [latitude, longitude]. A record without a location is
     // outside any area.
     let areaTest = null;
+    let rememberFilters = null;
+    // One chip against one card: the type chip compares the kind, a named chip compares its number (a range
+    // "min-max", or a minimum).
+    function passes(card, control) {
+      const value = control.value;
+      if (value === "all" || value === "") return true;
+      const by = control.dataset.uMapFilter || "kind";
+      if (by === "kind") return field(card, "kind") === value;
+      const own = Number(field(card, by));
+      if (!Number.isFinite(own) || field(card, by) === null || field(card, by) === "") return false;
+      const [low, high] = value.includes("-") ? value.split("-") : [value, ""];
+      return own >= (low === "" ? -Infinity : Number(low)) && (high === "" || own <= Number(high));
+    }
+    const words = (text) => text.toLocaleLowerCase(t.locale).split(/\s+/).filter(Boolean);
+    function matchesSearch(card) {
+      const wanted = words(search?.value ?? "");
+      if (!wanted.length) return true;
+      const text = words(
+        `${titleOf(card)} ${card.querySelector(".u-card__meta, .u-hint")?.textContent ?? ""} ${field(card, "kind") ?? ""}`,
+      ).join(" ");
+      return wanted.every((word) => text.includes(word));
+    }
+    const filtered = () =>
+      Boolean(areaTest) ||
+      Boolean(search?.value.trim()) ||
+      filters.some((control) => !["all", ""].includes(control.value));
+    function resetFilters() {
+      filters.forEach((control) => (control.value = control.querySelector("option")?.value ?? "all"));
+      if (search) search.value = "";
+      areaTest = null;
+      update();
+    }
     function update() {
       cards.forEach((card) => {
         card.hidden =
-          (filter.value !== "all" && field(card, "kind") !== filter.value) ||
+          !filters.every((control) => passes(card, control)) ||
+          !matchesSearch(card) ||
           Boolean(areaTest && !(located(card) && areaTest([+field(card, "lat"), +field(card, "lng")])));
       });
       pins.forEach((pin) => {
@@ -762,6 +863,12 @@
       root.querySelector("[data-u-map-count]").textContent = areaTest
         ? t("mapList.areaCount", { count: visible.length })
         : t("mapList.count", { count: visible.length, located: visible.filter(located).length });
+      rememberFilters?.();
+      // Clear does something only while something is filtered.
+      clears.forEach((button) => {
+        if (button.closest("[data-u-map-empty]")) return;
+        button.disabled = !filtered();
+      });
     }
     listen(root, "uniform:context-open", (event) => {
       const card = event.detail.trigger.closest("[data-u-record]");
@@ -779,30 +886,34 @@
       if (!card) return;
       const id = card.dataset.uRecord;
       if (event.detail.action === "view") {
-        trigger = card.querySelector("[data-u-select]");
+        trigger = pickOf(card);
         select(id);
         revealDetails(true);
       } else if (event.detail.action === "save") {
         // Saving from a card's menu changes the shortlist and nothing else: the sheet stays closed, and
         // an open sheet for this record updates its own button.
         toggleSaved(id);
-        const title = card.querySelector("h2").textContent;
+        const title = titleOf(card);
         feedback(
           event.detail.trigger,
           saved.has(id) ? t("mapList.noteSaved") : t("mapList.noteRemoved"),
           t(saved.has(id) ? "mapList.statusSaved" : "mapList.statusRemoved", { title, count: saved.size }),
         );
       } else if (event.detail.action === "share") {
-        const url = new URL(card.dataset.uShareUrl || location.href, location.href);
-        if (!card.dataset.uShareUrl) {
+        // A card whose link is a page of its own shares that page; otherwise this page with the record in its address.
+        const page = pickOf(card)?.getAttribute("href");
+        const shared = card.dataset.uShareUrl || (page && !page.startsWith("#") ? page : "");
+        const url = new URL(shared || location.href, location.href);
+        if (shared) url.pathname = url.pathname.replace("/previews/", "/");
+        else {
           url.pathname = url.pathname.replace("/previews/", "/");
           url.hash = `property=${encodeURIComponent(id)}`;
         }
         const data = {
-          title: card.querySelector("h2").textContent,
+          title: titleOf(card),
           text: t("mapList.shareText", {
-            title: card.querySelector("h2").textContent,
-            price: card.querySelector("strong").textContent,
+            title: titleOf(card),
+            price: priceOf(card),
           }),
           url: url.href,
         };
@@ -819,6 +930,7 @@
     function toggleSaved(id) {
       if (saved.has(id)) saved.delete(id);
       else saved.add(id);
+      if (savedCount) savedCount.textContent = new Intl.NumberFormat(t.locale).format(saved.size);
       if (selected === id) select(id);
     }
     listen(saveButton, "click", () => {
@@ -829,12 +941,17 @@
         count: saved.size,
       });
     });
-    listen(filter, "change", update);
-    listen(root.querySelector("[data-u-map-clear]"), "click", () => {
-      filter.value = "all";
-      update();
-      filter.focus();
-    });
+    filters.forEach((control) => listen(control, "change", update));
+    listen(search, "input", update);
+    clears.forEach((button) =>
+      listen(button, "click", () => {
+        const inEmpty = Boolean(button.closest("[data-u-map-empty]"));
+        resetFilters();
+        // The control that was pressed may now be disabled or hidden: focus goes to the first result or the field.
+        const first = cards.find((card) => !card.hidden);
+        (inEmpty && first ? pickOf(first) : (search ?? filter))?.focus({ preventScroll: true });
+      }),
+    );
     function setView(view) {
       root.querySelector(".u-map__layout").dataset.uView = view;
       const settings = root.querySelector("[data-u-map-gallery-controls]");
@@ -1146,12 +1263,12 @@
         .querySelectorAll("[data-u-map-view]")
         .forEach((radio) => (radio.checked = radio.dataset.uMapView === "list"));
       const first = cards.find((card) => !card.hidden);
-      (first ? first.querySelector("button") : filter).focus({ preventScroll: true });
+      (first ? pickOf(first) : (search ?? filter))?.focus({ preventScroll: true });
     });
     function dismiss() {
       select(null);
       if (trigger && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
-      else filter.focus({ preventScroll: true });
+      else (search ?? filter)?.focus({ preventScroll: true });
     }
     listen(root.querySelector("[data-u-map-dismiss]"), "click", dismiss);
     const details = root.querySelector(".u-map__selection");
@@ -1187,7 +1304,7 @@
             ? visible.length - 1
             : Math.max(0, Math.min(visible.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
       const card = visible[next];
-      trigger = card.querySelector("[data-u-select]");
+      trigger = pickOf(card);
       select(card.dataset.uRecord);
       revealResult(card);
       // On a phone the sheet now covers the list and the list is inert, so focus goes to the sheet.
@@ -1206,6 +1323,95 @@
     let cardAbort;
     const cardListen = (target, name, handler) =>
       target?.addEventListener(name, guard("map-list", handler), { signal: cardAbort.signal });
+    // The selected photo travels: from the pin or the card the person used to the details' photo, from that photo
+    // to the viewer, and from a card to its page. View Transitions draw it where the browser has them and the
+    // person has not asked for less motion; elsewhere the change is instant. A name is on one element at a time
+    // and is always taken off again, so a failed transition leaves nothing behind.
+    const NAME = "u-photo";
+    const moves = () =>
+      typeof document.startViewTransition === "function" &&
+      globalThis.top === globalThis &&
+      matchMedia("(min-width: 48em)").matches &&
+      !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const unname = () =>
+      document.querySelectorAll("img, [data-u-pin], .u-map-marker").forEach((item) => {
+        if (item.style.viewTransitionName === NAME) item.style.viewTransitionName = "";
+      });
+    function travel(origin, update, target) {
+      const from = origin?.closest?.("[data-u-record]")?.querySelector(".u-card__media img") ?? origin;
+      if (!from || !moves()) return update();
+      try {
+        from.style.viewTransitionName = NAME;
+        const run = document.startViewTransition(() => {
+          unname();
+          update();
+          const to = target();
+          if (to?.getClientRects().length) to.style.viewTransitionName = NAME;
+        });
+        run.finished.then(unname, unname);
+      } catch {
+        unname();
+        update();
+      }
+    }
+    const detailPhoto = () => root.querySelector(".u-map__sheet .u-gallery__open img");
+    let opening = false;
+    // A details photo opens the viewer with the photo moving into it. The open waits until the old picture is
+    // captured, then runs as the same click the viewer part would have seen.
+    root.addEventListener(
+      "click",
+      guard("map-list", (event) => {
+        const link = event.target.closest?.(".u-map__sheet a.u-gallery__open");
+        if (!link || opening || event.defaultPrevented || event.button || !moves()) return;
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const dialog = document.getElementById(link.closest("[data-u-viewer]")?.dataset.uViewer ?? "");
+        const image = link.querySelector("img");
+        if (!dialog || !image) return;
+        event.preventDefault();
+        event.stopPropagation();
+        opening = true;
+        const again = new MouseEvent("click", {
+          bubbles: true,
+          cancelable: true,
+          detail: event.detail,
+          view: globalThis,
+        });
+        travel(
+          image,
+          () => {
+            link.dispatchEvent(again);
+            opening = false;
+          },
+          () => dialog.querySelector(".u-viewer__content > img"),
+        );
+      }),
+      { capture: true, signal: abort.signal },
+    );
+    // Between pages: the card's photo is the page's first photo. Both pages name it for the browser.
+    const pageOf = (card) => {
+      const href = pickOf(card)?.href;
+      return href && !href.includes("#") ? new URL(href).pathname : "";
+    };
+    const cardAt = (url) => {
+      try {
+        const path = new URL(url).pathname;
+        return cards.find((card) => pageOf(card) === path);
+      } catch {
+        return undefined;
+      }
+    };
+    listen(globalThis, "pageswap", (event) => {
+      if (!event.viewTransition || !moves()) return;
+      const image = cardAt(event.activation?.entry?.url)?.querySelector(".u-card__media img");
+      if (image) image.style.viewTransitionName = NAME;
+    });
+    listen(globalThis, "pagereveal", (event) => {
+      if (!event.viewTransition || !moves()) return;
+      const image = cardAt(globalThis.navigation?.activation?.from?.url)?.querySelector(".u-card__media img");
+      if (!image) return;
+      image.style.viewTransitionName = NAME;
+      event.viewTransition.finished.then(unname, unname);
+    });
     function bindCards() {
       cardAbort?.abort();
       cardAbort = new AbortController();
@@ -1216,9 +1422,16 @@
           event.preventDefault();
           trigger = control;
           const id = control.dataset.uSelect || control.dataset.uPin;
-          select(id);
-          revealResult(cards.find((card) => card.dataset.uRecord === id));
-          revealDetails(event.detail === 0);
+          const keyboard = event.detail === 0;
+          travel(
+            control,
+            () => {
+              select(id);
+              revealResult(cards.find((card) => card.dataset.uRecord === id));
+              revealDetails(keyboard);
+            },
+            detailPhoto,
+          );
         }),
       );
       [...cards, ...pins].forEach((item) => {
@@ -1262,9 +1475,14 @@
         if (origin) trigger = origin;
         const card = cards.find((item) => item.dataset.uRecord === id && !item.hidden);
         if (id !== null && !card) throw new Error("Select a visible record id");
-        select(id);
-        revealResult(card);
-        if (card && origin) revealDetails(false);
+        const apply = () => {
+          select(id);
+          revealResult(card);
+          if (card && origin) revealDetails(false);
+        };
+        // A marker pressed on the map: its pin is where the photo starts.
+        if (origin && card) travel(origin, apply, detailPhoto);
+        else apply();
       },
       setState: setMapState,
       refresh: update,
@@ -1280,6 +1498,39 @@
       },
     };
     mounts.set(root, api);
+    // A page that sets data-u-remember keeps the filters for the browser session: coming back from a record's
+    // own page restores them. Storage can be blocked or full; the filters then simply start clear.
+    const memory = root.dataset.uRemember ? `u-map-list-${root.dataset.uRemember}` : "";
+    let remember = null;
+    if (memory) {
+      let saved = null;
+      try {
+        saved = JSON.parse(globalThis.sessionStorage.getItem(memory) || "null");
+      } catch {
+        /* storage is blocked: the filters start clear */
+      }
+      if (saved) {
+        filters.forEach((control, at) => {
+          const value = saved.filters?.[control.id || at];
+          if ([...control.options].some((option) => option.value === value)) control.value = value;
+        });
+        if (search && typeof saved.search === "string") search.value = saved.search;
+      }
+      remember = () => {
+        try {
+          globalThis.sessionStorage.setItem(
+            memory,
+            JSON.stringify({
+              filters: Object.fromEntries(filters.map((control, at) => [control.id || at, control.value])),
+              search: search?.value ?? "",
+            }),
+          );
+        } catch {
+          /* storage is blocked or full: nothing to keep */
+        }
+      };
+      rememberFilters = remember;
+    }
     update();
     const openShared = () => {
       const shared =
@@ -1287,10 +1538,7 @@
         root.dataset.uInitialRecord;
       const card = cards.find((card) => card.dataset.uRecord === shared);
       if (!card) return;
-      if (card.hidden) {
-        filter.value = "all";
-        update();
-      }
+      if (card.hidden) resetFilters();
       select(shared);
     };
     listen(globalThis, "hashchange", openShared);
@@ -1308,8 +1556,8 @@
       const [lat, lng] = [number("lat"), number("lng")];
       return {
         id: card.dataset.uRecord,
-        title: card.querySelector("h2")?.textContent ?? "",
-        label: card.querySelector("strong")?.textContent ?? "",
+        title: card.querySelector(".u-card__title, h2")?.textContent.trim() ?? "",
+        label: card.querySelector(".u-card__price, strong")?.textContent.trim() ?? "",
         price: number("price") ?? undefined,
         currency: get("currency") || undefined,
         status: get("status") || undefined,
@@ -1602,7 +1850,7 @@
       if (text !== undefined) node.textContent = text;
       return node;
     };
-    const card = make("article", "u-map-card");
+    const card = make("article", "u-card u-card--horizontal");
     card.dataset.uRecord = item.id;
     const written = {
       kind: item.kind,
@@ -1619,13 +1867,13 @@
     for (const [key, value] of Object.entries(written))
       if (value !== null && value !== "") card.setAttribute(`data-${attributes[key]}`, String(value));
     if (item.image) {
-      const figure = make("figure", "u-carousel");
+      const media = make("div", "u-card__media");
       const image = make("img");
       image.src = item.image;
       image.alt = "";
       image.loading = "lazy";
-      figure.append(image);
-      card.append(figure);
+      media.append(image);
+      card.append(media);
     }
     let shown = item.label;
     if (!shown && item.price !== null) {
@@ -1639,19 +1887,29 @@
         shown = String(item.price);
       }
     }
-    const button = make("button", "u-map-card__select");
-    button.type = "button";
-    button.dataset.uSelect = item.id;
-    button.setAttribute("aria-pressed", "false");
-    button.append(make("span", "u-sr", t("mapList.selectRecord", { title: item.title })));
-    card.append(
-      make("span", "u-eyebrow", item.kind),
-      make("h2", "u-section-heading", item.title),
-      make("p", "", item.layout),
-      make("strong", "", shown),
-      make("p", "u-hint", item.place),
-      button,
-    );
+    // The whole card is the one link: it selects the record here, and names it in the address for anyone
+    // without script.
+    const link = make("a", "u-card__link", item.title);
+    link.href = `#property=${encodeURIComponent(item.id)}`;
+    link.dataset.uSelect = item.id;
+    const title = make("h2", "u-card__title");
+    title.append(link);
+    const head = make("div", "u-card__head");
+    head.append(make("p", "u-card__price", shown));
+    if (item.status)
+      head.append(
+        make(
+          "span",
+          `u-tag u-card__status${/^(ok|warn|danger|info)$/.test(item.status) ? ` u-tag--${item.status}` : ""}`,
+          item.statusLabel || item.status,
+        ),
+      );
+    const body = make("div", "u-card__body");
+    body.append(head);
+    if (item.layout) body.append(make("p", "u-card__meta", item.layout));
+    body.append(title);
+    if (item.place) body.append(make("p", "u-card__meta", item.place));
+    card.append(body);
     return card;
   }
 
@@ -1827,11 +2085,12 @@
           pane.querySelectorAll("[data-u-record]").forEach((card) => card.remove());
           pane.prepend(...normalized.map((item) => buildCard(item, attributes, t)));
           // The kind filter offers the kinds the data has.
-          const filter = root.querySelector("[data-u-map-filter]");
+          const filter = root.querySelector('[data-u-map-filter=""]');
           if (filter) {
             const kept = filter.value;
             const first =
               filter.options[0] || Object.assign(document.createElement("option"), { value: "all" });
+            first.textContent ||= "All";
             const kinds = [...new Set(normalized.map((item) => item.kind).filter(Boolean))];
             filter.replaceChildren(
               first,

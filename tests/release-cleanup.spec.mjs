@@ -73,7 +73,7 @@ test("context trigger toggles, native sharing uses the selected property and fal
   await trigger.click();
   await menu.getByRole("menuitem", { name: "Share property" }).click();
   const data = await page.evaluate(() => window.shared);
-  expect(data.title).toBe("Courtyard house");
+  expect(data.title).toBe("The Cedar & Glass Courtyard Residence");
   expect(data.url).toBe(SITE + "/workflows/property-courtyard.html");
   await expect(menu).toBeHidden();
   await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
@@ -81,7 +81,7 @@ test("context trigger toggles, native sharing uses the selected property and fal
   await menu.getByRole("menuitem", { name: "Share property" }).click();
   expect(await page.evaluate(() => window.copied)).toBe(data.url);
   await page.goto(data.url);
-  await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Cedar & Glass Courtyard Residence");
 });
 test.describe("details swipe", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.

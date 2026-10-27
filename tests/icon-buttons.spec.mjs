@@ -228,6 +228,9 @@ test.describe("icon buttons share one shape", () => {
     test(`${path}: the map's clear-selection control and zoom group`, async ({ page }) => {
       await page.goto(path);
       await page.locator("[data-u-map-dismiss]").waitFor({ state: "attached" });
+      // The close control belongs to the details, which open with a selection.
+      await page.locator('[data-u-select="courtyard"]').click();
+      await expect(page.locator("[data-u-map-dismiss]")).toBeVisible();
       const buttons = await audit(page, path);
       expect(buttons.some((b) => b.className.includes("u-map__dismiss"))).toBe(true);
     });

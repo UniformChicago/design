@@ -19,15 +19,15 @@ test("map-list filters and describes records through a field configuration", asy
   await root.evaluate((element) => {
     globalThis.mapList = UniformMapList.mount(element, { fields: { kind: "type" } });
   });
-  await page.locator("[data-u-map-filter]").selectOption("Apartment");
+  await page.locator("#property-kind").selectOption("House");
   const shown = await page
     .locator("[data-u-record]:not([hidden])")
     .evaluateAll((cards) => cards.map((c) => c.dataset.type));
-  expect(shown.length).toBe(3);
-  expect(new Set(shown)).toEqual(new Set(["Apartment"]));
+  expect(shown.length).toBe(2);
+  expect(new Set(shown)).toEqual(new Set(["House"]));
   const id = await page.locator("[data-u-record]:not([hidden])").first().getAttribute("data-u-record");
   await page.evaluate((id) => mapList.select(id), id);
-  await expect(page.locator("[data-u-selection-kind]")).toHaveText("Apartment");
+  await expect(page.locator("[data-u-selection-kind]")).toHaveText("House");
   expect(await page.evaluate(() => Object.keys(UniformMapList.fields))).toEqual([
     "kind",
     "area",
@@ -36,6 +36,7 @@ test("map-list filters and describes records through a field configuration", asy
     "lat",
     "lng",
     "price",
+    "beds",
     "currency",
     "status",
     "statusLabel",

@@ -40,13 +40,16 @@ test("a tap leaves no sticky hover and no flag, and keyboard focus is visible af
 }, info) => {
   test.skip(!info.project.use.hasTouch, "Requires a touch pointer");
   await page.goto(SITE + "/workflows/map.html");
-  const filter = page.getByRole("button", { name: "Clear filter", exact: true });
+  await page.locator("#property-kind").selectOption("House");
+  const filter = page.getByRole("button", { name: "Clear", exact: true });
   const baseline = await filter.evaluate((e) => ({
     color: getComputedStyle(e).color,
     background: getComputedStyle(e).backgroundColor,
   }));
   await filter.tap();
   await expect(page.locator("html")).not.toHaveAttribute("data-u-touch", /.*/);
+  // The tap cleared the filter (the button is disabled now); filter again so the same button can be compared.
+  await page.locator("#property-kind").selectOption("House");
   expect(
     await filter.evaluate((e) => ({
       color: getComputedStyle(e).color,
@@ -60,17 +63,17 @@ test("property share pages expose photo metadata without scripts and generic pag
   page,
 }) => {
   for (const [id, photo] of [
-    ["courtyard", "house_exterior"],
-    ["terrace", "apartment_exterior"],
+    ["courtyard", "courtyard/exterior-960"],
+    ["bungalow", "bungalow/exterior-front-960"],
   ]) {
     const response = await page.request.get(`${SITE}/workflows/property-${id}.html`);
     expect(response.status()).toBe(200);
     const html = await response.text();
     expect(html).toContain(
-      `property="og:image" content="https://design.uniformrealestate.com/share/${photo}.jpg"`,
+      `property="og:image" content="https://design.uniformrealestate.com/media/${photo}.jpg"`,
     );
-    expect(html).toContain(`data-u-initial-record="${id}"`);
-    const image = await page.request.get(`${SITE}/share/${photo}.jpg`);
+    expect(html).toContain(`data-u-listing="${id}"`);
+    const image = await page.request.get(`${SITE}/media/${photo}.jpg`);
     expect(image.status()).toBe(200);
     expect(image.headers()["content-type"]).toContain("image/jpeg");
   }
