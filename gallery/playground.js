@@ -42,7 +42,7 @@ frame.addEventListener("load", () => {
   previewReady = true;
   updatePreview();
 });
-const policy = `default-src 'none'; img-src 'self' ${new URL("../gallery/img/", location.href).href}; style-src ${css} ${previewCss} ${mapCss} ${widgetsCss}; font-src ${new URL("../dist/fonts/", location.href).href}; base-uri 'none'; form-action 'none'`;
+const policy = `default-src 'none'; img-src 'self' ${new URL("../gallery/img/", location.href).href} ${new URL("../media/", location.href).href}; style-src ${css} ${previewCss} ${mapCss} ${widgetsCss}; font-src ${new URL("../dist/fonts/", location.href).href}; base-uri 'none'; form-action 'none'`;
 // Firefox does not match 'self' inside an about:srcdoc document, so the preview's policy always names
 // the exact stylesheet, image and font URLs. The built page's initial preview keeps its content.
 const previewShell =
@@ -238,6 +238,12 @@ function render(forceMarkup = true) {
         );
         if (match && !/^[a-z]+:/i.test(attr.value) && !attr.value.startsWith("//")) {
           node.setAttribute("src", new URL(`../gallery/img/${match[1]}.jpg`, location.href).href);
+          continue;
+        }
+        // The example dataset's own photos: a property folder and a file, nothing else.
+        const media = attr.value.match(/(?:^|\/)media\/([a-z-]+)\/([\w-]+\.(?:jpg|webp))$/);
+        if (media && !/^[a-z]+:/i.test(attr.value) && !attr.value.startsWith("//")) {
+          node.setAttribute("src", new URL(`../media/${media[1]}/${media[2]}`, location.href).href);
           continue;
         }
       }

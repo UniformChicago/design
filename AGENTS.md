@@ -14,7 +14,7 @@ This is a **public** repository. Keep it to design: tokens, assets, components, 
 8. **Public names follow one pattern** (enforced by `npm run lint:api`): classes `u-block`, `u-block__element`, `u-block--modifier`, with the block registered in its fragment; runtime state in ARIA or `data-u-state`, never a class; kit attributes `data-u-*` (adopter record fields go through a field configuration); custom properties `--u-*`; events `uniform:*`; globals `Uniform*`.
 9. **Stay on the browser floor** (Baseline "widely available", enforced by `npm run lint:css`). Anything newer goes inside `@supports` with a working fallback. Animate only `transform` and `opacity`.
 10. **Strings are drop-in.** Never hard-code user-visible text in kit scripts: take it from the string catalog, with an English default an adopter can override for any language. Format numbers, currency and dates with `Intl`. The kit ships English only.
-11. Before saying done: `npm run gate` (build, `npm run check`, Playwright on Chromium, WebKit desktop and iPhone, and Firefox), and look at `gallery/index.html` in both themes.
+11. Before saying done: `npm run gate` (build, `npm run check`, Playwright on Chromium, WebKit desktop and iPhone, and Firefox), and look at the Playground (`/playground/` on the docs site, source `gallery/index.html`) in both themes.
 
 ## Contributor tooling
 
