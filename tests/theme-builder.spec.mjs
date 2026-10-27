@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { SITE, allowClipboard } from "./support/browser.mjs";
+import { ready, openColors, closeColors, openTech, openDev, setMode } from "./support/theme-builder.mjs";
 
 // The web theme builder at /theme/: it solves in a Worker, previews with a constructed stylesheet and keeps
 // every image and color on the device.
@@ -9,8 +10,6 @@ const URL = SITE + "/theme/";
 const LOGO = new globalThis.URL("./fixtures/logo-two-colors.png", import.meta.url).pathname;
 const AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 
-const ready = (page) =>
-  expect(page.locator("#t-vision")).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
 const role = (page, stage = "light") =>
   page
     .locator(`#t-stage-${stage}`)
@@ -34,12 +33,16 @@ test("the page carries its own strict policy and no violation happens in a full 
   expect(csp).toContain("script-src 'self'");
   expect(csp).toContain("worker-src 'self'");
   expect(csp).not.toMatch(/unsafe-|data:|blob:|https?:/);
+  await openColors(page);
   await page.setInputFiles("#t-logo", LOGO);
   await page.locator(".t-candidate").first().click();
+  await closeColors(page);
   await ready(page);
   await expect(page.locator("#t-download-css")).toHaveAttribute("href", /^blob:/);
+  await openDev(page);
   await page.locator("#t-download-png").click({ trial: true });
-  await page.locator('input[name="t-mode"][value="both"]').check();
+  await setMode(page, "both");
+  await openTech(page);
   await page.locator("#t-vision-select").selectOption("deuteranopia");
   expect(await page.evaluate(() => window.__violations)).toEqual([]);
 });
@@ -49,16 +52,20 @@ test("picking a color updates the preview and the checks", async ({ page }) => {
   await ready(page);
   const before = await role(page);
   const checksBefore = await page.locator("#t-checks").innerHTML();
+  await openColors(page);
   await page.locator("#t-primary-hex").fill("#8a1b4c");
   await ready(page);
   await expect.poll(() => role(page)).not.toBe(before);
   expect(await page.locator("#t-checks").innerHTML()).not.toBe(checksBefore);
-  await expect(page.locator("#t-stage-light")).toHaveAttribute("data-u-brand", "my-brand");
+  await expect(page.locator("#t-stage-light")).toHaveAttribute("data-u-brand", "draftline-realty");
   await expect(page.locator("#t-result")).toBeVisible();
+  await closeColors(page);
+  await openTech(page);
   expect(await page.locator("#t-checks details.t-role").count()).toBeGreaterThan(10);
   await page.locator("#t-checks details.t-role").first().locator("summary").click();
   await expect(page.locator("#t-checks details.t-role").first().locator("tbody tr").first()).toBeVisible();
   // the native picker drives the same state
+  await openColors(page);
   await page.locator("#t-primary-picker").fill("#224488");
   await expect(page.locator("#t-primary-hex")).toHaveValue("#224488");
   await expect.poll(() => page.evaluate(() => location.hash)).toContain("224488");
@@ -69,16 +76,18 @@ test("light, dark, more contrast, material and color-vision controls change the 
 }) => {
   await page.goto(URL);
   await ready(page);
-  await page.locator('input[name="t-mode"][value="both"]').check();
+  await setMode(page, "both");
   await expect(page.locator("#t-stage-dark")).toBeVisible();
-  await page.locator('input[name="t-mode"][value="dark"]').check();
+  await setMode(page, "dark");
   await expect(page.locator("#t-stage-light")).toBeHidden();
+  await openTech(page);
   await page.locator('input[name="t-contrast"][value="more"]').check();
   await expect(page.locator("#t-stage-dark")).toHaveAttribute("data-u-contrast", "more");
+  // the material choice sits beside the glass banner of the preview that shows
+  await expect(page.locator("#t-stage-dark #t-material")).toHaveCount(1);
   await page.locator('input[name="t-material"][value="glass"]').check();
   await ready(page);
   await expect(page.locator("#t-stage-dark .u-glass")).toHaveAttribute("data-u-material", "glass");
-  await expect(page.locator('#t-stage-dark [data-t="glass"]')).toContainText("%");
   await page.locator("#t-vision-select").selectOption("protanopia");
   await expect(page.locator("#t-vision")).toHaveAttribute("data-vision", "protanopia");
   expect(await page.locator("#t-vision").evaluate((el) => getComputedStyle(el).filter)).toContain(
@@ -91,6 +100,7 @@ test("a logo or photo offers its colors as one-tap choices, on this device", asy
   page.on("request", (r) => /^https?:/.test(r.url()) && !r.url().startsWith(SITE) && requests.push(r.url()));
   await page.goto(URL);
   await ready(page);
+  await openColors(page);
   await expect(page.locator("#t-logo-hint")).toContainText("never leaves your device");
   await page.setInputFiles("#t-logo", LOGO);
   const colors = page.locator(".t-candidate");
@@ -109,7 +119,8 @@ test("a logo or photo offers its colors as one-tap choices, on this device", asy
 test("a share link restores the inputs and the inputs update the link", async ({ page }) => {
   await page.goto(URL + "#1.harbor.1b6a8a..c8402a.6b7378.g");
   await ready(page);
-  await expect(page.locator("#t-name")).toHaveValue("harbor");
+  await openColors(page);
+  await expect(page.locator("#t-name")).toHaveValue("Harbor");
   await expect(page.locator("#t-primary-hex")).toHaveValue("#1b6a8a");
   await expect(page.locator("#t-secondary-use")).not.toBeChecked();
   await expect(page.locator("#t-tertiary-hex")).toHaveValue("#c8402a");
@@ -122,14 +133,17 @@ test("a share link restores the inputs and the inputs update the link", async ({
   const hash = await page.evaluate(() => location.hash);
   const other = await page.context().newPage();
   await other.goto(URL + hash);
+  await ready(other);
+  await openColors(other);
   await expect(other.locator("#t-primary-hex")).toHaveValue("#334455");
-  await expect(other.locator("#t-name")).toHaveValue("harbor");
+  await expect(other.locator("#t-name")).toHaveValue("Harbor");
 });
 
 test("a broken share link says so and starts from the sample", async ({ page }) => {
   await page.goto(URL + "#1.nope");
   await ready(page);
   await expect(page.locator("#t-notice")).toContainText("share link could not be read");
+  await openColors(page);
   await expect(page.locator("#t-primary-hex")).toHaveValue("#1b6a8a");
 });
 
@@ -148,6 +162,7 @@ test("the downloads are exactly what createTheme returns", async ({ page }) => {
   await page.goto(URL + "#1.harbor.1b6a8a.2f7d5b.c8402a..f");
   await ready(page);
   await expect(page.locator("#t-download-css")).toHaveAttribute("href", /^blob:/);
+  await openDev(page);
   const expected = await page.evaluate(async () => {
     const { createTheme } = await import("/dist/theme.js");
     const { css, dtcg } = createTheme({
@@ -195,6 +210,7 @@ test("solving runs in a Worker and typing is never blocked", async ({ page }) =>
     };
     requestAnimationFrame(tick);
   });
+  await openColors(page);
   await page.evaluate(() => (window.__gap = 0));
   const hex = page.locator("#t-primary-hex");
   await hex.click();
@@ -211,15 +227,15 @@ test("errors read from the string catalog, next to the field and in a summary", 
   await page.goto(URL);
   await ready(page);
   const text = (key) => page.evaluate((k) => globalThis.UniformStrings.catalog()[k], key);
+  await openColors(page);
   // a bad color: inline on blur, summary on an action
   await page.locator("#t-primary-hex").fill("zzz");
   await page.locator("#t-primary-hex").blur();
-  await expect(page.locator("#t-primary-error")).toHaveText(
-    (await text("theme.error.color")).replace("{slot}", "primary"),
-  );
+  await expect(page.locator("#t-primary-error")).toHaveText(await text("theme.error.color"));
   await expect(page.locator("#t-primary-hex")).toHaveAttribute("aria-invalid", "true");
   await expect(page.locator("#t-download-css")).toHaveAttribute("aria-disabled", "true");
-  await page.locator("#t-download-css").click({ force: true }); // aria-disabled: the click raises the summary
+  await closeColors(page);
+  await page.locator("#t-download-css").evaluate((el) => el.click()); // aria-disabled: the click raises the summary
   await expect(page.locator("#t-summary")).toBeVisible();
   await expect(page.locator("#t-summary")).toBeFocused();
   await expect(page.locator("#t-summary-title")).toHaveText(await text("theme.error.summary"));
@@ -240,7 +256,7 @@ test("errors read from the string catalog, next to the field and in a summary", 
   );
   await page.locator("#t-name").fill("neutral");
   await expect(page.locator("#t-name-error")).toHaveText("Pick another name.", { timeout: 20_000 });
-  await page.locator("#t-name").fill("Bad Name!");
+  await page.locator("#t-name").fill("123 Homes");
   await page.locator("#t-name").blur();
   await expect(page.locator("#t-name-error")).toHaveText(await text("theme.error.name"));
 });
@@ -250,7 +266,9 @@ for (const scheme of ["light", "dark"])
     await page.addInitScript((s) => localStorage.setItem("u-docs-theme", s), scheme);
     await page.goto(URL);
     await ready(page);
-    await page.locator('input[name="t-mode"][value="both"]').check();
+    await setMode(page, "both");
+    await openTech(page);
+    await openDev(page);
     await page.locator("#t-checks details.t-role").first().locator("summary").click();
     const results = await new AxeBuilder({ page }).setLegacyMode().withTags(AA).analyze();
     expect(
@@ -264,7 +282,8 @@ for (const scheme of ["light", "dark"])
 test("the page never scrolls horizontally", async ({ page }) => {
   await page.goto(URL);
   await ready(page);
-  await page.locator('input[name="t-mode"][value="both"]').check();
+  await setMode(page, "both");
+  await openTech(page);
   await page.locator("#t-checks details.t-role").first().locator("summary").click();
   const [scroll, client] = await page.evaluate(() => [
     document.documentElement.scrollWidth,

@@ -53,6 +53,13 @@
     overscroll-behavior: contain;
   }
 }
+@media (min-width: 48em) {
+  /* The kit's sheet adds a close button; a panel of the page has nothing to close. */
+  .t-colors > .u-sheet__close,
+  .t-colors > .u-sheet__handle {
+    display: none;
+  }
+}
 @media (max-width: 47.99em) {
   .t-head__badge {
     display: none; /* the verdict badge sits in the bottom bar here */
@@ -167,6 +174,12 @@
   min-height: 1.75rem;
   font-weight: 600;
 }
+@media (pointer: coarse) {
+  .t-slot > label,
+  .t-slot > .t-use {
+    min-height: var(--u-target-coarse, 44px);
+  }
+}
 .t-slot[data-slot="primary"] > label {
   padding-inline-start: calc(18px + var(--u-space-2));
 }
@@ -182,7 +195,7 @@
 /* A hint and its error share one cell, so an error replaces the hint without moving anything below it. */
 .t-msg {
   display: grid;
-  min-block-size: 2.4rem;
+  min-block-size: 3rem;
   align-content: start;
 }
 .t-msg > * {

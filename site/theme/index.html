@@ -467,11 +467,11 @@
       </div>
     </main>
 
-    <div class="t-bar" id="t-bar" hidden>
+    <aside class="t-bar" id="t-bar" aria-label="Your brand colors" hidden>
       <span class="t-swatch t-bar__swatch" id="t-bar-swatch" role="img" aria-label="Primary color"></span>
       <span class="t-bar__badge" id="t-bar-badge"></span>
       <button type="button" class="u-button" id="t-bar-colors" data-u-sheet-open="t-form">Colors</button>
-    </div>
+    </aside>
 
     <!-- The preview's real kit markup. Cloned once per mode, with ids made unique. The listings come from
          site/data/draftline.json; tests/unit/theme-builder-layout.test.mjs checks they still match it. -->
@@ -635,7 +635,7 @@
         </div>
 
         <div class="t-contact">
-          <section class="u-panel u-stack" aria-labelledby="c-agent">
+          <div class="u-panel u-stack">
             <h3 class="u-section-heading" id="c-agent">Your agent</h3>
             <div class="u-identity">
               <span class="u-avatar" aria-hidden="true">IT</span>
@@ -648,9 +648,9 @@
               <button type="button" class="u-button">Call</button>
               <button type="button" class="u-button u-button--quiet">Email</button>
             </div>
-            <p class="u-hint">A <a href="#preview-link">text link</a> uses the link color.</p>
-          </section>
-          <form class="u-panel u-stack" aria-labelledby="c-lead" novalidate>
+            <p class="u-hint">Prefer a visit? <a href="#open-houses">See this weekend's open houses</a>.</p>
+          </div>
+          <form class="u-panel u-stack" novalidate>
             <h3 class="u-section-heading" id="c-lead">Request a showing</h3>
             <div class="u-field">
               <label for="c-name">Your name</label>

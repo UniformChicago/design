@@ -1,13 +1,12 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import { SITE } from "./support/browser.mjs";
+import { ready, openColors, closeColors, openTech, openDev } from "./support/theme-builder.mjs";
 
 // More theme builder behavior: bad links, refused files, the Worker fallback, waiting actions, the preview
 // image's layout, the install snippet and touch targets.
 const URL = SITE + "/theme/";
 const LOGO = new globalThis.URL("./fixtures/logo-two-colors.png", import.meta.url).pathname;
-const ready = (page) =>
-  expect(page.locator("#t-vision")).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
 const catalog = (page, key) => page.evaluate((k) => globalThis.UniformStrings.catalog()[k], key);
 
 test("a malformed share link never breaks the page", async ({ page }) => {
@@ -17,6 +16,7 @@ test("a malformed share link never breaks the page", async ({ page }) => {
   await ready(page);
   await expect(page.locator("#t-app")).toBeVisible();
   await expect(page.locator("#t-notice")).toHaveText(await catalog(page, "theme.error.share"));
+  await openColors(page);
   await expect(page.locator("#t-primary-hex")).toHaveValue("#1b6a8a");
   expect(errors).toEqual([]);
 });
@@ -26,6 +26,7 @@ test("the logo field takes PNG, JPEG and WebP, and says why SVG and other files 
 }) => {
   await page.goto(URL);
   await ready(page);
+  await openColors(page);
   const accept = await page.locator("#t-logo").getAttribute("accept");
   expect(accept).toMatch(/image\/png.*image\/jpeg.*image\/webp/);
   expect(accept).not.toMatch(/svg|image\/\*/);
@@ -57,6 +58,7 @@ test("when the Worker cannot start the solve runs on the page and both notices s
     await catalog(page, "theme.status.workerFallback"),
   );
   await expect(page.locator("#t-notice")).toHaveText(await catalog(page, "theme.status.shared"));
+  await openColors(page);
   await page.locator("#t-primary-hex").fill("#334455");
   await ready(page);
   await expect.poll(() => page.evaluate(() => location.hash)).toContain("334455");
@@ -66,7 +68,9 @@ test("when the Worker cannot start the solve runs on the page and both notices s
 test("a download pressed while a solve is running waits for it", async ({ page }) => {
   await page.goto(URL);
   await ready(page);
+  await openColors(page);
   await page.locator("#t-primary-hex").fill("#8a1b4c");
+  await closeColors(page);
   const [download] = await Promise.all([
     page.waitForEvent("download"),
     page.locator("#t-download-css").click({ force: true }),
@@ -74,7 +78,7 @@ test("a download pressed while a solve is running waits for it", async ({ page }
   const expected = await page.evaluate(async () => {
     const { createTheme } = await import("/dist/theme.js");
     return createTheme({
-      name: "my-brand",
+      name: "draftline-realty",
       colors: { primary: "#8a1b4c", secondary: "#2f7d5b", tertiary: "#c8402a" },
       material: "frosted",
     }).css;
@@ -85,6 +89,7 @@ test("a download pressed while a solve is running waits for it", async ({ page }
 test("the preview image keeps every swatch and label inside its half", async ({ page }) => {
   await page.goto(URL + "#1.a-rather-long-brand-name.1b6a8a.2f7d5b.c8402a..f");
   await ready(page);
+  await openDev(page);
   const rows = await page.locator("#t-card").evaluate(async (canvas) => {
     await new Promise((r) => setTimeout(r, 300));
     const context = canvas.getContext("2d");
@@ -99,9 +104,15 @@ test("the preview image keeps every swatch and label inside its half", async ({ 
   for (const [seam, edge] of rows) expect(seam).toBe(edge);
 });
 
-test("the install snippet names where the kit's files live and offers npm and jsDelivr", async ({ page }) => {
+test("the install lines lead, and the developer snippet names where the kit's files live and offers jsDelivr", async ({
+  page,
+}) => {
   await page.goto(URL);
   await ready(page);
+  await expect(page.locator("#t-install")).toHaveText(
+    '<link rel="stylesheet" href="/draftline-realty.css" />\n<html lang="en" data-u-brand="draftline-realty">',
+  );
+  await openDev(page);
   const snippet = page.locator("#t-snippet");
   await expect(snippet).toContainText("/design/design.css");
   await expect(page.locator('[data-t-caption="hosted"]')).toContainText("wherever you copied");
@@ -109,17 +120,15 @@ test("the install snippet names where the kit's files live and offers npm and js
     "href",
     /docs\/distribution\.md$/,
   );
-  await page.locator("#t-snippet-source").selectOption("npm");
-  await expect(snippet).toContainText('import "@uniformchicago/design/design.css"');
-  await expect(page.locator('[data-t-caption="npm"]')).toBeVisible();
-  await expect(page.locator('[data-t-caption="hosted"]')).toBeHidden();
+  // npm is not offered until the package is published
+  await expect(page.locator('#t-snippet-source option[value="npm"]')).toHaveCount(0);
   await page.locator("#t-snippet-source").selectOption("cdn");
   const cdn = JSON.parse(readFileSync(new globalThis.URL("../dist/cdn.json", import.meta.url), "utf8")).files[
     "design.css"
   ];
   await expect(snippet).toContainText(cdn.url);
   await expect(snippet).toContainText(`integrity="${cdn.integrity}"`);
-  await expect(snippet).toContainText('href="/my-brand.css"');
+  await expect(snippet).toContainText('href="/draftline-realty.css"');
   await expect(page.locator('[data-t-caption="cdn"]')).toContainText("the one you host yourself");
 });
 
@@ -127,10 +136,14 @@ test("a coarse pointer gets 44px targets on every builder control", async ({ pag
   await page.goto(URL);
   await ready(page);
   test.skip(!(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)), "needs a touch device");
+  await openTech(page);
+  await openDev(page);
   await page.locator("#t-checks details.t-role").first().locator("summary").click();
+  await openColors(page);
   await page.setInputFiles("#t-logo", LOGO);
   await expect(page.locator(".t-candidate")).toHaveCount(2);
-  const small = await page.locator("#t-app").evaluate((app) => {
+  const small = await page.locator("#t-form, #t-app, #t-bar").evaluateAll((nodes) => {
+    const app = { querySelectorAll: (sel) => nodes.flatMap((n) => [...n.querySelectorAll(sel)]) };
     const found = [];
     const SELECTOR = 'a[href], button, input:not([type="hidden"]), select, summary';
     for (const el of app.querySelectorAll(SELECTOR)) {
@@ -152,8 +165,6 @@ test("a coarse pointer gets 44px targets on every builder control", async ({ pag
 test("the jump link reaches the downloads and keeps the share link", async ({ page }) => {
   await page.goto(URL);
   await ready(page);
-  const visible = await page.locator(".t-jump").isVisible();
-  test.skip(!visible, "the jump link is for narrow screens");
   const before = await page.evaluate(() => location.hash);
   await page.locator(".t-jump").click();
   await expect(page.locator("#t-outputs-title")).toBeInViewport();

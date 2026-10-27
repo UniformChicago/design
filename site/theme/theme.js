@@ -196,6 +196,8 @@ $("t-summary-list").addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
   event.preventDefault(); // a hash change would replace the share link
+  // On a phone the field is in the colors sheet: open it first.
+  if (matchMedia("(max-width: 47.99em)").matches) globalThis.UniformInteractions?.sheet($("t-form"), true);
   document.getElementById(link.hash.slice(1))?.focus();
 });
 
@@ -1022,11 +1024,11 @@ async function run() {
   attempted = false;
   $("t-summary").hidden = true;
   applyPreview(answer.theme);
-  const { failing, total } = renderChecks(answer.theme);
+  const { failing } = renderChecks(answer.theme);
   renderOutputs(answer.theme);
   setOutputs(true);
   history.replaceState(null, "", "#" + shareState(input));
-  announce(t("theme.status.ready", { pass: total - failing, total }));
+  announce(failing ? t("theme.summary.fail", { count: failing }) : t("theme.status.ready"));
   setBusy(false);
 }
 

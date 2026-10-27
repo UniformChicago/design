@@ -3,7 +3,7 @@
 // Markup text in index.html is the page's own.
 export const EN = {
   "theme.status.solving": "Checking your colors…",
-  "theme.status.ready": "Preview updated. {pass} of {total} checks pass.",
+  "theme.status.ready": "Preview updated.",
   "theme.status.shared": "Colors restored from the share link.",
   "theme.status.copied": "Share link copied.",
   "theme.status.copiedSnippet": "Install snippet copied.",
