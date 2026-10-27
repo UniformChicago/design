@@ -492,7 +492,7 @@ test.describe("pressed states", () => {
   });
 
   test("hover styles apply only where hover exists, so a tap leaves nothing stuck", async ({ page }) => {
-    for (const path of ["/workflows/map.html", "/gallery/index.html", "/"])
+    for (const path of ["/workflows/map.html", "/playground/", "/"])
       await test.step(path, async () => {
         await page.goto(SITE + path);
         expect(await page.evaluate(stickyHoverRules)).toEqual([]);

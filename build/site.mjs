@@ -17,6 +17,7 @@ import { presets } from "../gallery/presets.js";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
 const OUT = join(ROOT, "_site");
+const SITE_URL = "https://design.uniformrealestate.com";
 const { version } = JSON.parse(readFileSync(join(ROOT, "package.json"), "utf8"));
 const base = JSON.parse(readFileSync(join(ROOT, "tokens/base.tokens.json"), "utf8"));
 const registry = JSON.parse(readFileSync(join(ROOT, "tokens/registry.json"), "utf8"));
@@ -874,7 +875,34 @@ writeFileSync(
 cpSync(join(ROOT, "agent"), join(OUT, "agent"), { recursive: true });
 for (const f of ["llms.txt", "llms-full.txt"]) cpSync(join(ROOT, "dist", f), join(OUT, f)); // llmstxt.org lives at the site root
 cpSync(join(ROOT, "workflows"), join(OUT, "workflows"), { recursive: true });
-cpSync(join(ROOT, "gallery"), join(OUT, "gallery"), { recursive: true });
+// /gallery/ is the Playground under its old name: only the assets the live previews load stay here, and the
+// page itself is a static redirect (meta refresh, canonical link and a visible link; no script).
+mkdirSync(join(OUT, "gallery"));
+for (const f of ["img", "preview.css"])
+  cpSync(join(ROOT, "gallery", f), join(OUT, "gallery", f), { recursive: true });
+writeFileSync(
+  join(OUT, "gallery/index.html"),
+  `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Playground · Uniform Design</title>
+    <meta name="description" content="The gallery is now the Playground." />
+    <meta http-equiv="refresh" content="0; url=../playground/" />
+    <link rel="canonical" href="${SITE_URL}/playground/" />
+    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="u-root">
+    <main id="main" class="u-shell-layout u-shell-main">
+      <h1 class="u-section-heading">Playground<span class="u-dot" aria-hidden="true"></span></h1>
+      <p>The gallery moved. <a href="../playground/">Continue to the Playground</a>.</p>
+    </main>
+  </body>
+</html>
+`,
+);
 cpSync(join(ROOT, "gallery"), join(OUT, "playground"), { recursive: true });
 
 // Ship the initial lab as HTML; enhancement must not reveal an entire hidden page.
@@ -900,41 +928,120 @@ const initialPreview = `<!doctype html><html lang="en"><head><meta charset="utf-
     0,
     10,
   )}"><title>Pattern preview</title></head><body class="u-root"><main class="p-content" aria-label="Component preview"><h1 class="u-sr">Component preview</h1><div class="u-app p-markup">${initialCode}</div></main></body></html>`;
-for (const p of ["gallery/index.html", "playground/index.html"]) {
+// A wireframe thumbnail per pattern: line drawings only, in the current text color.
+const GLYPHS = {
+  "map-list":
+    '<rect x="2" y="3" width="44" height="26" rx="3"/><path d="M26 3v26M6 9h14M6 15h14M6 21h14"/><circle cx="36" cy="14" r="3"/>',
+  "multi-step-intake":
+    '<circle cx="9" cy="8" r="3"/><circle cx="24" cy="8" r="3"/><circle cx="39" cy="8" r="3"/><path d="M12 8h9M27 8h9M6 18h36M6 24h22"/>',
+  "status-dashboard":
+    '<rect x="3" y="4" width="12" height="9" rx="2"/><rect x="18" y="4" width="12" height="9" rx="2"/><rect x="33" y="4" width="12" height="9" rx="2"/><path d="M5 28V20l7 3 8-8 8 6 8-7 7 4v10z"/>',
+  "searchable-collection":
+    '<rect x="3" y="3" width="42" height="7" rx="3"/><path d="M7 17h34M7 23h34M7 29h22"/>',
+  "component-states":
+    '<rect x="3" y="5" width="12" height="8" rx="2"/><rect x="18" y="5" width="12" height="8" rx="2"/><rect x="33" y="5" width="12" height="8" rx="2"/><path d="M3 21h12M18 21h12M33 21h12M3 27h8M18 27h8M33 27h8"/>',
+  calculator:
+    '<rect x="12" y="2" width="24" height="28" rx="3"/><path d="M16 8h16M17 15h3M22.5 15h3M28 15h3M17 21h3M22.5 21h3M28 21h3"/>',
+  records: '<rect x="3" y="4" width="42" height="24" rx="3"/><path d="M3 11h42M3 18h42M17 11v17"/>',
+  form: '<path d="M6 7h14M6 14h36M6 22h36M6 28h12"/><rect x="26" y="25" width="16" height="5" rx="2"/>',
+  empty: '<rect x="14" y="3" width="20" height="14" rx="3"/><path d="M10 24h28M17 29h14"/>',
+  buttons:
+    '<rect x="4" y="11" width="22" height="10" rx="3"/><rect x="30" y="11" width="14" height="10" rx="3"/>',
+  callout: '<rect x="3" y="8" width="42" height="16" rx="3"/><path d="M9 16h6M20 13h20M20 19h12"/>',
+  auth: '<rect x="12" y="3" width="24" height="26" rx="3"/><path d="M17 10h14M17 16h14"/><rect x="17" y="22" width="14" height="3" rx="1.5"/>',
+};
+const glyph = (id) =>
+  `<svg class="g-glyph" viewBox="0 0 48 32" width="48" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[id] ?? ""}</svg>`;
+const PICKER_GROUPS = [
+  ["Full pages", true],
+  ["Parts", false],
+];
+const presetLink = (preset, current) =>
+  `<a href="preview/${esc(preset.id)}.html" data-preset="${esc(preset.id)}"${current ? ' aria-current="page"' : ""}>${glyph(preset.id)}<span class="g-preset-text"><strong>${esc(preset.name)}</strong><span>${esc(preset.description)}</span></span></a>`;
+
+// No-JavaScript pattern pages: the pattern, then its HTML in a plain code block.
+mkdirSync(join(OUT, "playground/preview"), { recursive: true });
+const cssHash = (f) =>
+  createHash("sha256")
+    .update(readFileSync(join(ROOT, f)))
+    .digest("hex")
+    .slice(0, 10);
+for (const preset of presets) {
+  const code = preset.render(preset.title, preset.states[0]);
+  const shown = preset.live
+    ? `<iframe class="g-static-frame" height="720" title="${esc(preset.name)} preview" referrerpolicy="no-referrer" src="../${esc(preset.live)}"></iframe>`
+    : `<div class="g-static-part">${code.replace(/ style="[^"]*"/g, "")}</div>`;
+  writeFileSync(
+    join(OUT, `playground/preview/${preset.id}.html`),
+    `<!doctype html>
+<html lang="en" data-u-brand="uniform">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>${esc(preset.name)} · Playground · Uniform Design</title>
+    <meta name="description" content="${esc(preset.description)}. Example data." />
+    <link rel="stylesheet" href="../../dist/design.css" />
+    <link rel="stylesheet" href="../../dist/uniform.css" />
+    <link rel="stylesheet" href="../../shell.css" />
+    <link rel="stylesheet" href="../gallery.css" />
+    <script src="../../theme.js"></script>
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    ${makeHeader("../../", true)}
+    <main id="main" class="g-main u-shell-layout u-shell-main">
+      <p><a href="../#${esc(preset.id)}">← Playground</a></p>
+      <h1 class="u-section-heading">${esc(preset.name)}<span class="u-dot" aria-hidden="true"></span></h1>
+      <p class="g-value">${esc(preset.description)}</p>
+      <div class="g-static">${shown}</div>
+      <p class="u-meta">Example data</p>
+      <h2 class="u-heading">HTML</h2>
+      <pre class="g-code"><code>${esc(preset.live ? preset.markup : code)}</code></pre>
+    </main>
+    <script type="module" src="../../shell.js"></script>
+  </body>
+</html>
+`,
+  );
+}
+
+for (const p of ["playground/index.html"]) {
   const path = join(OUT, p);
   const html = readFileSync(path, "utf8")
     .replaceAll("{{version}}", esc(version))
     .replace("<!--header-->", makeHeader("../", true))
-    .replace("<!--workspace-nav-->", workspaceNav("../"))
     .replace(
       "<!--component-presets-->",
-      presets
-        .map(
-          (preset, index) =>
-            `${index === routes.length ? '<p class="g-starter-label u-eyebrow">Component pieces</p>' : ""}<button type="button" data-preset="${esc(preset.id)}" aria-pressed="${preset === initialPreset}"><strong>${esc(preset.name)}</strong><span>${esc(preset.description)}</span></button>`,
-        )
-        .join(""),
+      PICKER_GROUPS.map(
+        ([label, live]) =>
+          `<p class="g-group-label u-eyebrow">${label}</p><div class="g-group">${presets
+            .filter((preset) => Boolean(preset.live) === live)
+            .map((preset) => presetLink(preset, preset === initialPreset))
+            .join("")}</div>`,
+      ).join(""),
     )
     .replace(
       "<!--starter-options-->",
-      [true, false]
-        .map(
-          (live) =>
-            `<optgroup label="${live ? "Complete interfaces" : "Component pieces"}">${presets
-              .filter((preset) => Boolean(preset.live) === live)
-              .map((preset) => `<option value="${esc(preset.id)}">${esc(preset.name)}</option>`)
-              .join("")}</optgroup>`,
-        )
-        .join(""),
+      PICKER_GROUPS.map(
+        ([label, live]) =>
+          `<optgroup label="${label}">${presets
+            .filter((preset) => Boolean(preset.live) === live)
+            .map((preset) => `<option value="${esc(preset.id)}">${esc(preset.name)}</option>`)
+            .join("")}</optgroup>`,
+      ).join(""),
     )
     .replace(
       "<!--initial-states-->",
       initialPreset.states.map((state) => `<option>${esc(state)}</option>`).join(""),
     )
     .replace("{{initial-title}}", esc(initialPreset.title))
+    .replace("{{initial-name}}", esc(initialPreset.name))
+    .replace("{{initial-description}}", esc(initialPreset.description))
+    .replace("{{initial-static}}", `preview/${esc(initialPreset.id)}.html`)
     .replace("{{initial-live}}", esc(initialPreset.live))
     .replace('srcdoc=""', `srcdoc="${esc(initialPreview)}"`)
-    .replace("<!--initial-code-->", esc(initialCode))
+    .replaceAll("<!--initial-code-->", esc(initialCode))
     .replace("</body>", `${resourceFooter("../")}</body>`)
     .replace("</head>", headExtras("../", "../"));
   writeFileSync(path, html);
@@ -1023,7 +1130,6 @@ cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
 // Link previews (iMessage, Slack, social) and Safari's share sheet: the same Open Graph and Twitter
 // tags as the main site, filled from each page's own title and description. Images come from
 // scripts/render-share.mjs and need absolute URLs.
-const SITE_URL = "https://design.uniformrealestate.com";
 const metaDescription = (html) => html.match(/<meta\s+name="description"\s+content="([^"]*)"/)?.[1];
 // One detail page per record in the shared example dataset (build/property-pages.mjs fills the
 // property-detail pattern). They sit in the same chrome as the map page and share its URLs: workflows/property-<id>.html.
@@ -1062,7 +1168,6 @@ for (const page of propertyPages(ROOT, SITE_URL)) {
 for (const f of ["og.png", "apple-touch-icon.png"]) cpSync(join(SITE, f), join(OUT, f));
 for (const p of [
   "index.html",
-  "gallery/index.html",
   "playground/index.html",
   "workflows/index.html",
   "workflows/dashboard.html",
@@ -1123,7 +1228,6 @@ const IMPORT = /(from ")(\.\.?\/[^"?#]+\.m?js)(")/g;
 const ATTR = /((?:href|src)=")([^"?#]+\.(?:css|m?js|svg))(")/g;
 for (const dir of [
   OUT,
-  join(OUT, "gallery"),
   join(OUT, "playground"),
   join(OUT, "agent"),
   join(OUT, "theme"),
@@ -1132,8 +1236,8 @@ for (const dir of [
   for (const f of readdirSync(dir).filter((f) => /\.m?js$/.test(f))) bust(join(dir, f), IMPORT);
 for (const p of [
   "index.html",
-  "gallery/index.html",
   "playground/index.html",
+  ...presets.map((preset) => `playground/preview/${preset.id}.html`),
   "workflows/index.html",
   "workflows/dashboard.html",
   "workflows/workspace.html",

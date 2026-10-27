@@ -6,7 +6,7 @@ import { SITE } from "../support/browser.mjs";
 
 for (const path of [
   "/",
-  "/gallery/",
+  "/playground/",
   "/workflows/",
   "/workflows/map.html",
   "/workflows/states.html",

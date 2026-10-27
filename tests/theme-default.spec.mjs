@@ -100,14 +100,14 @@ test("the Playground preview follows the page, overrides on its own and flags a 
   await page.goto(SITE + "/playground/");
   const preview = page.frameLocator("#preview").locator("html");
   const badge = page.getByRole("button", { name: "Differs from page · Reset" });
-  const group = page.getByRole("group", { name: "Preview", exact: true });
+  const group = page.getByRole("group", { name: "Preview theme", exact: true });
   await expect(preview).toHaveAttribute("data-u-theme", "light");
-  await expect(group.getByRole("button", { name: "Light" })).toHaveAttribute("aria-pressed", "true");
+  await expect(group.getByRole("radio", { name: "Light" })).toBeChecked();
   await expect(badge).toBeHidden();
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(preview).toHaveAttribute("data-u-theme", "dark");
   await expect(badge).toBeHidden();
-  await group.getByRole("button", { name: "Light" }).click();
+  await group.locator("label", { hasText: "Light" }).click();
   await expect(preview).toHaveAttribute("data-u-theme", "light");
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "dark");
   await expect(badge).toBeVisible();

@@ -6,7 +6,6 @@ import { readFileSync, existsSync } from "node:fs";
 const pages = [
   "index.html",
   "playground/index.html",
-  "gallery/index.html",
   "agent/index.html",
   ...["index", "dashboard", "workspace", "states", "map"].map((name) => `workflows/${name}.html`),
 ];
@@ -45,12 +44,12 @@ test("workflows link to editable starters and retain the shared bounded workspac
 });
 
 test("Component Lab ships its initial workspace and preview before JavaScript", () => {
-  for (const page of ["playground/index.html", "gallery/index.html"]) {
+  for (const page of ["playground/index.html"]) {
     const html = readFileSync(new URL(`../../_site/${page}`, import.meta.url), "utf8");
     const workspace = html.match(/<div[^>]*id="workspace"[^>]*>/)?.[0];
     assert.ok(workspace, page);
     assert.ok(!workspace.includes("hidden"), page);
-    assert.ok(html.includes('data-preset="map-list" aria-pressed="true"'), page);
+    assert.ok(html.includes('data-preset="map-list" aria-current="page"'), page);
     assert.ok(html.includes("<option>Default</option>"), page);
     const preview = html.match(/srcdoc="([^"]+)"/)?.[1];
     assert.ok(preview?.includes("Homes for sale"), page);

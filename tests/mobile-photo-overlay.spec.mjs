@@ -77,7 +77,7 @@ test.describe("phone overlays", () => {
     for (const theme of ["light", "dark"]) {
       await page.goto("/gallery/index.html");
       await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);
-      await page.locator(`[data-theme-choice="${theme}"]`).click();
+      await page.locator(`label:has([data-theme-choice="${theme}"])`).click();
       await page.screenshot({ path: test.info().outputPath(`gallery-${theme}.png`) });
     }
   });

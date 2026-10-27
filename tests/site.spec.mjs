@@ -14,7 +14,6 @@ const axe = async (page) =>
 
 for (const path of [
   "/",
-  "/gallery/",
   "/playground/",
   "/agent/",
   "/workflows/",
