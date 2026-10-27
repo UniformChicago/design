@@ -18,6 +18,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - Placement: CSS anchor positioning under @supports (below the button, flipping when it would overflow); elsewhere UniformInteractions.mount() measures and places it and follows scroll and resize. With neither it opens in the middle of the screen.
 - Light dismiss shim: where a tap outside does not close it (iOS before 18.3), the script closes it after a press that started and ended outside. It is detected by behavior, not browser name.
 - Menus, popovers and tooltips never lock page scroll and never trap focus. UniformInteractions.place(floating, anchor) is the placement helper.
+- An optional header.u-overlay__header with h2.u-overlay__title (and a .u-overlay__close if the content needs one) gives it the family title. The panel sits 8px (--u-overlay-gap) from its opener and is at most 22rem wide. There is no caret: the panel flips to the other side of its opener, and a caret would have to follow.
 
 ## Customization
 
@@ -39,14 +40,17 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-button`
 - `u-button--quiet`
 - `u-popover`
-- `u-heading`
+- `u-overlay__header`
+- `u-overlay__title`
 
 ## Markup
 
 ```html
 <button type="button" class="u-button u-button--quiet" popovertarget="popover-price">About this price</button>
 <div class="u-popover" id="popover-price" popover>
-  <p class="u-heading">About this price</p>
+  <header class="u-overlay__header">
+    <h2 class="u-overlay__title">About this price</h2>
+  </header>
   <p>The example asking price, before fees. It is not an offer.</p>
 </div>
 ```

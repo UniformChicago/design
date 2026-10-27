@@ -11,8 +11,9 @@
    browser's own scroll physics drag it between peek (its top 45%), expanded (the whole screen) and
    dismissed. At peek the page above stays usable; expanded, the rest of the page is inert and focus stays
    in the sheet. A wider screen shows it as a drawer at the inline end over a scrim, always expanded.
-   The script adds a grab handle (a button: a tap toggles peek and expanded) and a close icon button in the
-   sheet's header bar, unless the section carries its own .u-sheet__close as its first child. A section with
+   The script adds a grab handle (a button: a tap toggles peek and expanded) and a close icon button: in the
+   section's .u-overlay__header (the family header of dialog.css, with its title) when it has one, else in the
+   sheet's bar, unless the section carries its own .u-sheet__close as its first child. A section with
    u-sheet--inline stays a panel of the page from 48em and is a sheet below it.
    data-u-state on the sheet is peek, expanded or dragging. A sheet may be glass (class u-glass): frosted at
    peek, solid once expanded or dragged. data-u-scroll-lock on the sheet locks the page while it is
@@ -39,16 +40,16 @@
 
 .u-sheet__dialog > .u-sheet {
   box-sizing: border-box;
-  padding: var(--u-space-5);
+  padding: var(--u-overlay-pad);
   outline-offset: var(--u-state-focus-inset);
 }
 
 /* A glass sheet keeps the material's own background and rim. */
 /* A raised surface with a visible edge, so the sheet stands apart from the page in dark mode too. */
 .u-sheet__dialog > .u-sheet:not(.u-glass) {
-  border: 1px solid var(--u-color-border);
-  background: var(--u-color-surface-raised);
-  box-shadow: var(--u-elevation-3);
+  border: 1px solid var(--u-overlay-border);
+  background: var(--u-overlay-surface);
+  box-shadow: var(--u-overlay-shadow);
 }
 
 .u-sheet__dialog > .u-sheet > :first-child,
@@ -81,7 +82,37 @@
   margin-inline-start: auto;
 }
 
+/* The overlay header (dialog.css) in a sheet: it stays at the top while the content scrolls, so the close
+   control is always reachable. Its padding holds the close button's reach, and the negative top margin
+   puts it where the dialog's header sits. A glass sheet's header stays in the flow. */
+.u-sheet__dialog > .u-sheet > .u-overlay__header {
+  position: sticky;
+  top: env(safe-area-inset-top);
+  z-index: var(--u-z-sticky);
+  margin-block: calc(var(--u-space-3) * -1) var(--u-space-2);
+  padding-block: var(--u-space-3);
+  background: inherit;
+}
+
+.u-sheet__dialog > .u-sheet.u-glass > .u-overlay__header {
+  position: static;
+  background: transparent;
+}
+
+.u-sheet__dialog > .u-sheet:has(> .u-overlay__footer) {
+  padding-block-end: var(--u-overlay-pad);
+}
+
 @media (max-width: 47.99em) {
+  .u-sheet__dialog > .u-sheet > .u-overlay__header {
+    margin-block-start: 0;
+  }
+
+  .u-sheet__dialog > .u-sheet > .u-overlay__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .u-sheet__dialog {
     flex-direction: column;
     overflow-y: auto;

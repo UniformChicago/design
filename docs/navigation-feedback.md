@@ -39,6 +39,23 @@ Breadcrumbs, pagination, the rail, the skip link, callouts, tags, progress, skel
 
 A status tag (`u-tag--ok`, `--warn`, `--danger`, `--info`), every callout variant and the failed empty state draw their role's status marker: the one line icon `.u-status` draws (circle with a check, triangle with !, octagon with a cross, rounded square with i, from `tokens/registry.json`), in the status color. A status tag is a ledger tag: a neutral surface, a hairline border and a 2px edge in the status color on the inline start. A plain `u-tag` has the hairline only. The design lint's `status-glyph` rule flags any other element colored by a status role that has no `.u-status` marker, status icon or trend shape beside its words, and a stat change's `data-u-tone` without its `data-u-trend`.
 
+## Choosing an overlay
+
+Dialog, sheet, popover, menu and toast are one family: they differ in size and anchor, and share a surface, an elevation per size, a title role (`u-overlay__title`), a close control at the inline end (`u-overlay__close`, a `.u-icon-button`) and a footer with the primary action at the inline end (`u-overlay__footer`).
+
+| Use a...                | When                                    | Example                                   |
+| ----------------------- | --------------------------------------- | ----------------------------------------- |
+| Dialog (`u-dialog`)     | A blocking decision                     | Delete this listing? (`u-dialog--danger`) |
+| Sheet (`u-sheet`)       | A task with several fields              | Filters, an offer form                    |
+| Popover (`u-popover`)   | Extra information not needed to proceed | What "price" includes                     |
+| Menu (`u-context-menu`) | Actions on one item                     | Save, share, hide on a card               |
+| Toast (`toast()`)       | Confirms something done, with Undo      | "Listing archived." Undo                  |
+| Callout (`u-callout`)   | A persistent state                      | "Prices are from last week."              |
+
+A destructive dialog labels its primary with the verb and the object (`Delete sample`), uses `u-button--danger`, and leaves the quiet cancel as the first focus.
+
+A toast has one placement rule: next to the element that acted from 40em, never under a sticky header, and bottom-center above the safe area on a phone. Set `--u-overlay-offset-block-start` (px) on `.u-toaster` if a sticky bar other than `.u-shell-header` sits at the top.
+
 ## Overlays and layering
 
 - Popovers, menus and tooltips never lock page scroll and never trap focus. Only a modal dialog and an expanded sheet (or the drawer) keep focus in themselves; the rest of the page is inert while they are open.

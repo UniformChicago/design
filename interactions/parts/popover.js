@@ -97,10 +97,14 @@ register(
     const openers = [...scope.querySelectorAll(`[popovertarget="${CSS.escape(pop.id)}"]`)];
     let opener = openers[0];
     for (const button of openers) listen(button, "click", () => (opener = button));
-    const follow = () => opener && pop.matches(":popover-open") && place(pop, opener, false);
+    const follow = () => opener && pop.matches(":popover-open") && place(pop, opener, false, { gap: 8 });
     // A first placement before it shows (its size is not known yet), so it never flashes at the browser's
     // default position; the toggle event refines it once it has a size.
-    listen(pop, "beforetoggle", (event) => event.newState === "open" && opener && place(pop, opener, false));
+    listen(
+      pop,
+      "beforetoggle",
+      (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8 }),
+    );
     listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
     if (!anchored) {
       listen(root, "resize", follow);

@@ -20,6 +20,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - At most three show; a fourth sends the oldest away. On a phone toasts sit at the bottom, by the thumb; from 40em the stack appears next to the element passed as near, below it or above it where it would not fit, always inside the viewport. While a modal dialog is open the region moves into it, so Undo is reachable.
 - A toast floats above the page: a raised surface lifted one step, a visible edge, the elevation-3 shadow and a short rise-and-fade on enter (transform and opacity only; none under reduced motion), so it never reads as part of the layout beneath it.
 - Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close).
+- One placement rule: from 40em next to the element passed as near, never under a sticky header (the script keeps it below .u-shell-header and below the px length --u-overlay-offset-block-start set on .u-toaster); on a phone, or with no near, bottom-center above the safe area. The Undo button is a quiet button with primary text, a strong edge and weight 600, so it never reads as disabled.
 
 ## Customization
 

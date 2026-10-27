@@ -963,6 +963,7 @@ Maturity: preview. States: closed, open, disabled, held, keyboard, right-to-left
 - Provide a visible opener and equivalent ordinary actions. Browser context menus remain available outside opted-in controls.
 - A touch or pen press held for 500 ms opens the menu while the finger is still down; moving more than 10 px or lifting first cancels it. Right-click, the ContextMenu key, Shift+F10 and the visible opener keep working.
 - Arrow keys, Home and End move between items; Escape closes and returns focus to the trigger; Tab closes the menu. Items are at least the coarse target tall on touch, and the focused item is outlined in forced colors.
+- Shares the overlay family's surface, elevation and radius (--u-overlay-* in dialog.css). Choose a menu for actions on one item.
 
 Dependencies: design.css, widgets.css, context-menu.js.
 
@@ -1023,15 +1024,17 @@ Review a consequential action in a native modal dialog.
 
 Maturity: preview. States: closed, open, cancelled, confirmed, long-content, narrow.
 
+- Overlay family (dialog.css): a titled overlay uses the shared header (header.u-overlay__header holding h2.u-overlay__title, one type role, and an optional .u-icon-button.u-overlay__close at the inline end) and the shared footer (footer.u-overlay__footer: a quiet secondary, then the primary at the inline end; sticky above the safe area, full width on a phone). Surface, elevation, radius, enter motion and gap come from the --u-overlay-* custom properties.
 - Use showModal through the optional interaction controller.
 - Provide aria-labelledby and an explicit cancel button.
 - Initialize focus on the least destructive action.
-- Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the actions stack at full width in source order. u-dialog--wide allows 720px for longer content.
+- Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the footer's buttons stack at full width in source order. u-dialog--wide allows 720px for longer content.
 - Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
+- Destructive: add u-dialog--danger and role="alertdialog", put the shared danger marker (.u-status, data-u-status="danger") in the title, label the primary with the verb and the object it acts on ("Delete sample") as a u-button--danger, and keep the quiet cancel as the autofocus action.
 
 Dependencies: design.css, behaviors/core.js, behaviors/dialog.js, UniformInteractions.mount(document).
 
-Customization: Title, Description, Action labels, u-dialog--wide.
+Customization: Title, Description, Action labels, u-dialog--wide, u-dialog--danger.
 
 Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (or your own script); without scripts the dialog stays closed and its opener stays hidden. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
@@ -1041,17 +1044,38 @@ Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (
     <h3 class="u-section-heading">Review a sample action</h3>
     <p class="u-hint">Open a confirmation dialog. Cancel returns you to the preview; confirm updates its status.</p>
   </div>
-  <div><button type="button" class="u-button" data-u-dialog-open="example-dialog">Review action</button></div>
+  <div class="u-actions">
+    <button type="button" class="u-button" data-u-dialog-open="example-dialog">Review action</button>
+    <button type="button" class="u-button u-button--danger" data-u-dialog-open="example-dialog-danger">Delete sample</button>
+  </div>
   <p class="u-hint" id="example-dialog-status" role="status">No action taken.</p>
   <noscript><p class="u-hint">Enable JavaScript to try the confirmation.</p></noscript>
 </div>
 <dialog id="example-dialog" class="u-dialog" aria-labelledby="example-dialog-title" aria-describedby="example-dialog-description">
-  <h3 id="example-dialog-title" class="u-section-heading">Confirm sample action</h3>
+  <header class="u-overlay__header">
+    <h2 id="example-dialog-title" class="u-overlay__title">Confirm sample action</h2>
+    <button type="button" class="u-icon-button u-overlay__close" data-u-dialog-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+    </button>
+  </header>
   <p id="example-dialog-description">This demonstrates a confirmation flow. No records will be changed.</p>
-  <div class="u-actions">
+  <footer class="u-overlay__footer">
     <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
     <button type="button" class="u-button" data-u-dialog-close="confirmed">Confirm</button>
-  </div>
+  </footer>
+</dialog>
+<dialog id="example-dialog-danger" class="u-dialog u-dialog--danger" role="alertdialog" aria-labelledby="example-dialog-danger-title" aria-describedby="example-dialog-danger-description">
+  <header class="u-overlay__header">
+    <h2 id="example-dialog-danger-title" class="u-overlay__title"><span class="u-status" data-u-status="danger" aria-hidden="true"></span>Delete this sample?</h2>
+    <button type="button" class="u-icon-button u-overlay__close" data-u-dialog-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12" /></svg>
+    </button>
+  </header>
+  <p id="example-dialog-danger-description">The sample listing and its notes are removed. This cannot be undone.</p>
+  <footer class="u-overlay__footer">
+    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Keep sample</button>
+    <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">Delete sample</button>
+  </footer>
 </dialog>
 ```
 
@@ -1951,6 +1975,7 @@ Maturity: preview. States: closed, open, light-dismissed, no-popover-support, fl
 - Placement: CSS anchor positioning under @supports (below the button, flipping when it would overflow); elsewhere UniformInteractions.mount() measures and places it and follows scroll and resize. With neither it opens in the middle of the screen.
 - Light dismiss shim: where a tap outside does not close it (iOS before 18.3), the script closes it after a press that started and ended outside. It is detected by behavior, not browser name.
 - Menus, popovers and tooltips never lock page scroll and never trap focus. UniformInteractions.place(floating, anchor) is the placement helper.
+- An optional header.u-overlay__header with h2.u-overlay__title (and a .u-overlay__close if the content needs one) gives it the family title. The panel sits 8px (--u-overlay-gap) from its opener and is at most 22rem wide. There is no caret: the panel flips to the other side of its opener, and a caret would have to follow.
 
 Dependencies: design.css, behaviors/core.js (for placement where anchor positioning is missing), behaviors/popover.js (for placement where anchor positioning is missing).
 
@@ -1961,7 +1986,9 @@ Limitations: Non-modal only; for a decision use the dialog. Screen reader (Voice
 ```html
 <button type="button" class="u-button u-button--quiet" popovertarget="popover-price">About this price</button>
 <div class="u-popover" id="popover-price" popover>
-  <p class="u-heading">About this price</p>
+  <header class="u-overlay__header">
+    <h2 class="u-overlay__title">About this price</h2>
+  </header>
   <p>The example asking price, before fees. It is not an offer.</p>
 </div>
 ```
@@ -2329,6 +2356,7 @@ Maturity: preview. States: no-script, closed, peek, expanded, dragging, drawer, 
 - The script adds a grab handle at the top of the phone sheet: a real button (.u-sheet__handle, labeled from the string catalog key sheet.handle) across the whole bar, at least 44px tall, with the pill drawn in it. A drag on it drags the sheet; a tap toggles peek and expanded, and aria-expanded follows. It also adds a close icon button (.u-icon-button, key sheet.close) at the end of the header bar, unless the section brings its own .u-sheet__close as its first child.
 - u-sheet--inline makes the section a panel of the page from 48em, where it stays where it is written, and a sheet below it, wrapped in its dialog in place. UniformInteractions.sheet(element, true) opens it on a phone and does nothing on a wider screen; an inline sheet adds no history entry and reopens if it was open when the screen narrows.
 - data-u-state on the sheet is peek, expanded or dragging. A sheet may carry u-glass: frosted at peek, solid once expanded or dragged; like all glass it carries primary text only, never muted or accent text. data-u-scroll-lock on the sheet locks the page while it is expanded and reserves the scrollbar gutter.
+- The family header and footer (dialog.css) apply: write header.u-overlay__header with h2.u-overlay__title and the script adds the close icon button to it at the inline end (the header stays at the top while the content scrolls); a footer.u-overlay__footer sticks to the bottom above the safe area and fills the width below 48em. A section without the header keeps the older bar close button.
 
 Dependencies: design.css, behaviors/core.js, behaviors/sheet.js.
 
@@ -2339,11 +2367,13 @@ Limitations: Opening adds one history entry so Back closes the sheet; a page tha
 ```html
 <a class="u-button" href="#sheet-filters" data-u-sheet-open="sheet-filters">Filters</a>
 <section class="u-sheet" id="sheet-filters" aria-labelledby="sheet-filters-title">
-  <h2 id="sheet-filters-title" class="u-section-heading">Filters</h2>
+  <header class="u-overlay__header">
+    <h2 id="sheet-filters-title" class="u-overlay__title">Filters</h2>
+  </header>
   <p>Narrow the example results by price and size.</p>
-  <div class="u-actions">
+  <footer class="u-overlay__footer">
     <button type="button" class="u-button" data-u-sheet-close hidden>Show results</button>
-  </div>
+  </footer>
 </section>
 ```
 
@@ -2727,6 +2757,7 @@ Maturity: preview. States: shown, with-undo, paused, stacked, dismissed, long-co
 - At most three show; a fourth sends the oldest away. On a phone toasts sit at the bottom, by the thumb; from 40em the stack appears next to the element passed as near, below it or above it where it would not fit, always inside the viewport. While a modal dialog is open the region moves into it, so Undo is reachable.
 - A toast floats above the page: a raised surface lifted one step, a visible edge, the elevation-3 shadow and a short rise-and-fade on enter (transform and opacity only; none under reduced motion), so it never reads as part of the layout beneath it.
 - Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close).
+- One placement rule: from 40em next to the element passed as near, never under a sticky header (the script keeps it below .u-shell-header and below the px length --u-overlay-offset-block-start set on .u-toaster); on a phone, or with no near, bottom-center above the safe area. The Undo button is a quiet button with primary text, a strong edge and weight 600, so it never reads as disabled.
 
 Dependencies: design.css, behaviors/core.js, behaviors/toast.js.
 

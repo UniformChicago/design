@@ -1273,8 +1273,12 @@
         const openers = [...scope.querySelectorAll(`[popovertarget="${CSS.escape(pop.id)}"]`)];
         let opener = openers[0];
         for (const button of openers) listen(button, "click", () => (opener = button));
-        const follow = () => opener && pop.matches(":popover-open") && place(pop, opener, false);
-        listen(pop, "beforetoggle", (event) => event.newState === "open" && opener && place(pop, opener, false));
+        const follow = () => opener && pop.matches(":popover-open") && place(pop, opener, false, { gap: 8 });
+        listen(
+          pop,
+          "beforetoggle",
+          (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8 }),
+        );
         listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
         if (!anchored) {
           listen(root, "resize", follow);
@@ -1589,10 +1593,13 @@
         handle.setAttribute("aria-expanded", "false");
         panel.prepend(handle);
         let made = null;
-        if (!panel.querySelector(".u-sheet__close")) {
+        const header = panel.querySelector(":scope > .u-overlay__header");
+        if (!panel.querySelector(".u-sheet__close, .u-overlay__close")) {
           made = doc.createElement("button");
           made.type = "button";
-          made.className = "u-icon-button u-icon-button--overlay u-sheet__close";
+          made.className = header
+            ? "u-icon-button u-overlay__close"
+            : "u-icon-button u-icon-button--overlay u-sheet__close";
           made.setAttribute("data-u-sheet-close", "");
           made.setAttribute("aria-label", t("sheet.close"));
           const icon = doc.createElementNS(SVG, "svg");
@@ -1602,7 +1609,8 @@
           path.setAttribute("d", "M18 6L6 18M6 6l12 12");
           icon.append(path);
           made.append(icon);
-          handle.after(made);
+          if (header) header.append(made);
+          else handle.after(made);
         }
         const heading = doc.getElementById(panel.getAttribute("aria-labelledby") || "");
         const start = heading && panel.contains(heading) ? heading : panel;
@@ -1935,6 +1943,17 @@
       for (let node = near; node; node = node.parentElement) if (node.isConnected && shown(node)) return node;
       return null;
     }
+    function floor(region) {
+      const doc = region.ownerDocument;
+      let top = 0;
+      for (const bar of doc.querySelectorAll(".u-shell-header")) {
+        const position = root.getComputedStyle(bar).position;
+        if (position === "sticky" || position === "fixed")
+          top = Math.max(top, bar.getBoundingClientRect().bottom);
+      }
+      const offset = parseFloat(root.getComputedStyle(region).getPropertyValue("--u-overlay-offset-block-start"));
+      return Math.max(16, top + 8, offset + 8 || 0);
+    }
     const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
     function place(region) {
       const doc = region.ownerDocument;
@@ -1952,8 +1971,9 @@
       const stack = region.getBoundingClientRect().height;
       const below = box.bottom + 8;
       const above = box.top - 8 - stack;
-      const top = below + stack <= height - 16 ? below : above >= 16 ? above : height - 16 - stack;
-      region.style.top = `${Math.max(16, top)}px`;
+      const least = floor(region);
+      const top = below + stack <= height - 16 ? below : above >= least ? above : height - 16 - stack;
+      region.style.top = `${Math.max(least, top)}px`;
       const start = root.getComputedStyle(near).direction === "rtl" ? box.right - width : box.left;
       region.style.left = `${Math.max(16, Math.min(start, doc.documentElement.clientWidth - 16 - width))}px`;
     }
