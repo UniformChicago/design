@@ -1,6 +1,83 @@
+/* Overlay family: the dialog, sheet, popover, context menu and toast differ in size and anchor only. They
+   share one surface, one elevation per size, one enter motion and, for the three that carry a title, one
+   header and one footer, defined here once:
+     <header class="u-overlay__header">
+       <h2 class="u-overlay__title" id="t">Title</h2>
+       <button type="button" class="u-icon-button u-overlay__close" aria-label="Close">…</button>
+     </header>
+     … content …
+     <footer class="u-overlay__footer"><button class="u-button u-button--quiet">Cancel</button> <button class="u-button">Save</button></footer>
+   The title is one type role (the component-title role of type.css), the close control is a .u-icon-button at the
+   inline end, and the footer puts the primary action at the inline end after a quiet secondary. The footer sticks
+   to the bottom (above the safe area) while the content scrolls, and below 30em (below 48em in a sheet) its
+   buttons fill the width. A popover or menu is small and anchored; a dialog and a sheet are large and modal. */
+:where(.u-dialog, .u-sheet, .u-popover, .u-context-menu, .u-toast) {
+  --u-overlay-surface: var(--u-color-surface-raised);
+  --u-overlay-border: var(--u-color-border);
+  --u-overlay-pad: var(--u-space-5);
+  --u-overlay-shadow: var(--u-elevation-3);
+  --u-overlay-duration: var(--u-motion-duration-base);
+  --u-overlay-easing: var(--u-motion-easing-enter);
+  --u-overlay-gap: var(--u-space-2);
+}
+
+/* Small and anchored: one step lower in elevation (and in radius: md here, lg on a dialog and sheet). */
+:where(.u-popover, .u-context-menu) {
+  --u-overlay-shadow: var(--u-elevation-2);
+}
+
+.u-overlay__header {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  margin-block: 0 var(--u-space-3);
+}
+
+.u-overlay__title {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  letter-spacing: var(--u-letter-spacing-normal);
+  overflow-wrap: anywhere;
+}
+
+/* The close control sits at the inline end, its 44px box reaching 12px past the header's rows and edge so the
+   glyph lines up with the surface padding. */
+.u-overlay__close {
+  flex: none;
+  margin-block: calc(var(--u-space-3) * -1);
+  margin-inline: auto calc(var(--u-space-3) * -1);
+}
+
+.u-overlay__footer {
+  position: sticky;
+  inset-block-end: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--u-space-2) var(--u-space-3);
+  margin-block-start: var(--u-space-5);
+  /* A bar that reaches the surface's edges and its bottom padding, so content that scrolls passes under it. */
+  margin-inline: calc(var(--u-overlay-pad) * -1);
+  margin-block-end: calc(var(--u-overlay-pad) * -1);
+  padding: var(--u-space-3) var(--u-overlay-pad) max(var(--u-space-3), env(safe-area-inset-bottom));
+  background: inherit;
+}
+
+@media (max-width: 30em) {
+  .u-overlay__footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 /* Confirmation dialog: a native <dialog> opened with showModal, so the browser traps focus, makes the page
-   inert and closes it on Escape. The kit adds the surface, a scrim, a page scroll lock with a reserved
-   scrollbar gutter (base.css) and, on a narrow screen, actions that stack at full width. */
+   inert and closes it on Escape. The kit adds the surface, a scrim and a page scroll lock with a reserved
+   scrollbar gutter (base.css). */
 .u-dialog {
   box-sizing: border-box;
   margin: auto;
@@ -8,17 +85,33 @@
   max-height: calc(100dvh - 48px);
   overflow: auto;
   overscroll-behavior: contain;
-  padding: var(--u-space-6);
-  border: 1px solid var(--u-color-border);
+  padding: var(--u-overlay-pad);
+  border: 1px solid var(--u-overlay-border);
   border-radius: var(--u-radius-lg);
   color: var(--u-color-on-surface);
-  background: var(--u-color-surface);
+  background: var(--u-overlay-surface);
+  box-shadow: var(--u-overlay-shadow);
   font-family: var(--u-font-sans);
   overflow-wrap: anywhere;
 }
 
+.u-dialog[open] {
+  animation: u-overlay-in var(--u-overlay-duration) var(--u-overlay-easing);
+}
+
 .u-dialog--wide {
   max-width: min(720px, calc(100vw - 32px));
+}
+
+/* A destructive confirmation: a danger edge on the inline start, a verb-labelled u-button--danger as the
+   primary action and, in the title, the shared danger marker, so the role never rests on color alone. */
+.u-dialog--danger {
+  border-inline-start: 3px solid var(--u-color-danger);
+}
+
+.u-dialog--danger .u-overlay__title .u-status {
+  margin-inline-end: var(--u-space-2);
+  vertical-align: -0.2em;
 }
 
 .u-dialog::backdrop {
@@ -29,24 +122,36 @@
   margin-block-start: 0;
 }
 
+/* Actions written as a plain .u-actions row (before the footer existed) keep the same end alignment. */
 .u-dialog .u-actions {
   margin-top: var(--u-space-5);
   justify-content: flex-end;
 }
 
 @media (max-width: 30em) {
-  .u-dialog {
-    padding: var(--u-space-5);
-  }
-
   .u-dialog .u-actions {
     flex-direction: column;
     align-items: stretch;
   }
 }
 
+/* The same enter for every overlay that arrives: a short rise and fade (transform and opacity only). */
+@keyframes u-overlay-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-dialog[open] {
+    animation: none;
+  }
+}
+
 @media (forced-colors: active) {
-  .u-dialog {
+  .u-dialog,
+  .u-dialog--danger {
     border-color: CanvasText;
   }
 }

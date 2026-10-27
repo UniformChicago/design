@@ -78,6 +78,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-motion-duration-base`, `--u-motion-duration-fast`, `--u-motion-duration-instant`, `--u-motion-duration-loop`, `--u-motion-duration-slow`, `--u-motion-easing-enter`, `--u-motion-easing-exit`, `--u-motion-easing-loop`, `--u-motion-easing-standard`
 
+## overlay
+
+`--u-overlay-border`, `--u-overlay-duration`, `--u-overlay-easing`, `--u-overlay-gap`, `--u-overlay-offset-block-start`, `--u-overlay-pad`, `--u-overlay-shadow`, `--u-overlay-surface`
+
 ## progress
 
 `--u-progress`

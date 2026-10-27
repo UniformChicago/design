@@ -165,11 +165,16 @@ eachBundle(["sheet"], () => {
     }) => {
       await openKit(
         page,
-        markup.replace(
-          "</section>",
-          '<button type="button" id="ask">Clear all</button><a href="#sheet-more" data-u-sheet-open="sheet-more">More</a></section>' +
-            '<section class="u-sheet" id="sheet-more" aria-labelledby="more-title"><h2 id="more-title">More filters</h2><button type="button" id="more-done" data-u-sheet-close>Done</button></section>',
-        ) +
+        markup
+          .replace(
+            '<footer class="u-overlay__footer">',
+            '<button type="button" id="ask">Clear all</button><a href="#sheet-more" data-u-sheet-open="sheet-more">More</a><footer class="u-overlay__footer">',
+          )
+          .replace(
+            "</section>",
+            "</section>" +
+              '<section class="u-sheet" id="sheet-more" aria-labelledby="more-title"><h2 id="more-title">More filters</h2><button type="button" id="more-done" data-u-sheet-close>Done</button></section>',
+          ) +
           '<dialog id="confirm" aria-label="Confirm"><p>Clear?</p><button type="button" id="yes">Yes</button></dialog>',
       );
       await open(page);

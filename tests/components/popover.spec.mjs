@@ -62,7 +62,7 @@ eachBundle(["popover"], () => {
       await expect(panel).toHaveAttribute("data-u-state", "placed");
       const below = async () => {
         const [b, p] = await Promise.all([button.boundingBox(), panel.boundingBox()]);
-        return [Math.round(p.y - (b.y + b.height + 4)), Math.round(p.x - Math.max(8, b.x))];
+        return [Math.round(p.y - (b.y + b.height + 8)), Math.round(p.x - Math.max(8, b.x))];
       };
       expect(await below()).toEqual([0, 0]); // below the button, kept 8px inside the viewport
       // It follows the page when it scrolls.

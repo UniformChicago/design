@@ -23,6 +23,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 - The script adds a grab handle at the top of the phone sheet: a real button (.u-sheet__handle, labeled from the string catalog key sheet.handle) across the whole bar, at least 44px tall, with the pill drawn in it. A drag on it drags the sheet; a tap toggles peek and expanded, and aria-expanded follows. It also adds a close icon button (.u-icon-button, key sheet.close) at the end of the header bar, unless the section brings its own .u-sheet__close as its first child.
 - u-sheet--inline makes the section a panel of the page from 48em, where it stays where it is written, and a sheet below it, wrapped in its dialog in place. UniformInteractions.sheet(element, true) opens it on a phone and does nothing on a wider screen; an inline sheet adds no history entry and reopens if it was open when the screen narrows.
 - data-u-state on the sheet is peek, expanded or dragging. A sheet may carry u-glass: frosted at peek, solid once expanded or dragged; like all glass it carries primary text only, never muted or accent text. data-u-scroll-lock on the sheet locks the page while it is expanded and reserves the scrollbar gutter.
+- The family header and footer (dialog.css) apply: write header.u-overlay__header with h2.u-overlay__title and the script adds the close icon button to it at the inline end (the header stays at the top while the content scrolls); a footer.u-overlay__footer sticks to the bottom above the safe area and fills the width below 48em. A section without the header keeps the older bar close button.
 
 ## Customization
 
@@ -47,18 +48,21 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - `u-button`
 - `u-sheet`
-- `u-section-heading`
-- `u-actions`
+- `u-overlay__header`
+- `u-overlay__title`
+- `u-overlay__footer`
 
 ## Markup
 
 ```html
 <a class="u-button" href="#sheet-filters" data-u-sheet-open="sheet-filters">Filters</a>
 <section class="u-sheet" id="sheet-filters" aria-labelledby="sheet-filters-title">
-  <h2 id="sheet-filters-title" class="u-section-heading">Filters</h2>
+  <header class="u-overlay__header">
+    <h2 id="sheet-filters-title" class="u-overlay__title">Filters</h2>
+  </header>
   <p>Narrow the example results by price and size.</p>
-  <div class="u-actions">
+  <footer class="u-overlay__footer">
     <button type="button" class="u-button" data-u-sheet-close hidden>Show results</button>
-  </div>
+  </footer>
 </section>
 ```

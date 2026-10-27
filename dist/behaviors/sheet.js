@@ -50,10 +50,13 @@
         handle.setAttribute("aria-expanded", "false");
         panel.prepend(handle);
         let made = null;
-        if (!panel.querySelector(".u-sheet__close")) {
+        const header = panel.querySelector(":scope > .u-overlay__header");
+        if (!panel.querySelector(".u-sheet__close, .u-overlay__close")) {
           made = doc.createElement("button");
           made.type = "button";
-          made.className = "u-icon-button u-icon-button--overlay u-sheet__close";
+          made.className = header
+            ? "u-icon-button u-overlay__close"
+            : "u-icon-button u-icon-button--overlay u-sheet__close";
           made.setAttribute("data-u-sheet-close", "");
           made.setAttribute("aria-label", t("sheet.close"));
           const icon = doc.createElementNS(SVG, "svg");
@@ -63,7 +66,8 @@
           path.setAttribute("d", "M18 6L6 18M6 6l12 12");
           icon.append(path);
           made.append(icon);
-          handle.after(made);
+          if (header) header.append(made);
+          else handle.after(made);
         }
         const heading = doc.getElementById(panel.getAttribute("aria-labelledby") || "");
         const start = heading && panel.contains(heading) ? heading : panel;

@@ -1,20 +1,21 @@
 /* Popover: a non-modal panel opened by a button through the native popover attribute
    (<button popovertarget="id">, <div class="u-popover" id="id" popover>). The browser opens, closes and
    light-dismisses it without a script. Placement: under @supports for CSS anchor positioning the panel sits
-   below its opener and flips when it would overflow; elsewhere the interactions script places it, and with
+   below its opener (an 8px gap, --u-overlay-gap) and flips when it would overflow; elsewhere the interactions script places it, and with
    neither it opens in the middle of the screen (the browser's own popover position). A browser without
-   popover support shows the content inline where it is written. */
+   popover support shows the content inline where it is written. A title and close control use the overlay
+   header (dialog.css); there is no caret, because the panel flips to the other side of its opener. */
 .u-popover {
   box-sizing: border-box;
   max-inline-size: min(22rem, calc(100vw - 16px));
   max-block-size: calc(100dvh - 16px);
   overflow: auto;
-  padding: var(--u-space-4);
-  border: 1px solid var(--u-color-border);
+  padding: var(--u-overlay-pad);
+  border: 1px solid var(--u-overlay-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
+  background: var(--u-overlay-surface);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-2);
+  box-shadow: var(--u-overlay-shadow);
   overscroll-behavior: contain;
   overflow-wrap: anywhere;
 }
@@ -41,7 +42,7 @@
 @supports (position-area: block-end) {
   .u-popover {
     inset: auto;
-    margin-block: var(--u-space-1);
+    margin-block: var(--u-overlay-gap);
     margin-inline: 0 8px;
     min-inline-size: min(16rem, calc(100vw - 16px));
     position-area: block-end span-inline-end;

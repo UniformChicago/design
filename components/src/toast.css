@@ -2,8 +2,9 @@
    UniformInteractions.toast(message, { undo, action, near, timeout }) writes it into the page's one toast
    region (.u-toaster, role="status"; the script adds one if the page has none), so it is announced once and
    never takes focus. It waits while the pointer is over it or focus is in it, shows at most three at a time
-   (the oldest leaves first) and appears where the person acted: at the bottom of a phone screen, by their
-   thumb, and next to the element named by near on a wider screen. A toast needs the script; a message the
+   (the oldest leaves first) and follows one placement rule: next to the element named by near from 40em, never
+   under a sticky header (the script keeps it below .u-shell-header and below --u-overlay-offset-block-start, a
+   length in px a page sets for any other sticky bar), and bottom-center above the safe area on a phone. A toast needs the script; a message the
    server renders is a callout. */
 .u-toaster {
   position: fixed;
@@ -18,6 +19,8 @@
   padding: 0;
   container-type: inline-size;
   pointer-events: none;
+  /* The room a page's own sticky bars take at the top, in px (see the placement rule above). */
+  --u-overlay-offset-block-start: 0px;
 }
 
 /* Near the element that acted (set by the script on a wider screen). */
@@ -41,11 +44,11 @@
      shows), the raised surface and the largest elevation. */
   border: 1px solid var(--u-color-border-strong);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface-raised);
+  background: var(--u-overlay-surface);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-3);
+  box-shadow: var(--u-overlay-shadow);
   pointer-events: auto;
-  animation: u-toast-in var(--u-motion-duration-base) var(--u-motion-easing-enter);
+  animation: u-overlay-in var(--u-overlay-duration) var(--u-overlay-easing);
 }
 
 .u-toast__message {
@@ -55,9 +58,16 @@
   overflow-wrap: anywhere;
 }
 
-/* The action is a quiet .u-button; the toast only keeps it from shrinking. */
+/* The action is a quiet .u-button; the toast keeps it from shrinking and gives it the primary text color and
+   the strong edge, so Undo reads as a control and never as a disabled one. */
 .u-toast > .u-button {
   flex: none;
+}
+
+.u-toast > .u-button--quiet {
+  border-color: var(--u-color-border-strong);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
 }
 
 /* The close control is a .u-icon-button; the toast only trims its end margin so the row stays tight. */
@@ -69,13 +79,6 @@
 @container (max-width: 20rem) {
   .u-toast {
     flex-wrap: wrap;
-  }
-}
-
-@keyframes u-toast-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
   }
 }
 

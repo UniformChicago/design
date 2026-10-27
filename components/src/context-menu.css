@@ -16,11 +16,11 @@
   max-height: calc(100dvh - 16px);
   overflow: auto;
   padding: var(--u-space-1);
-  border: 1px solid var(--u-color-border);
+  border: 1px solid var(--u-overlay-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
+  background: var(--u-overlay-surface);
   color: var(--u-color-on-surface);
-  box-shadow: var(--u-elevation-2);
+  box-shadow: var(--u-overlay-shadow);
   overscroll-behavior: contain;
 }
 

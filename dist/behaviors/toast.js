@@ -15,6 +15,17 @@
       for (let node = near; node; node = node.parentElement) if (node.isConnected && shown(node)) return node;
       return null;
     }
+    function floor(region) {
+      const doc = region.ownerDocument;
+      let top = 0;
+      for (const bar of doc.querySelectorAll(".u-shell-header")) {
+        const position = root.getComputedStyle(bar).position;
+        if (position === "sticky" || position === "fixed")
+          top = Math.max(top, bar.getBoundingClientRect().bottom);
+      }
+      const offset = parseFloat(root.getComputedStyle(region).getPropertyValue("--u-overlay-offset-block-start"));
+      return Math.max(16, top + 8, offset + 8 || 0);
+    }
     const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
     function place(region) {
       const doc = region.ownerDocument;
@@ -32,8 +43,9 @@
       const stack = region.getBoundingClientRect().height;
       const below = box.bottom + 8;
       const above = box.top - 8 - stack;
-      const top = below + stack <= height - 16 ? below : above >= 16 ? above : height - 16 - stack;
-      region.style.top = `${Math.max(16, top)}px`;
+      const least = floor(region);
+      const top = below + stack <= height - 16 ? below : above >= least ? above : height - 16 - stack;
+      region.style.top = `${Math.max(least, top)}px`;
       const start = root.getComputedStyle(near).direction === "rtl" ? box.right - width : box.left;
       region.style.left = `${Math.max(16, Math.min(start, doc.documentElement.clientWidth - 16 - width))}px`;
     }

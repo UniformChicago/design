@@ -6,7 +6,8 @@
 // [data-u-sheet-close] button and, on a wider screen, a press on the scrim close it; focus returns to the
 // opener. Fires uniform:sheet-close on the sheet. UniformInteractions.sheet(element, open) opens or closes a
 // mounted sheet from code. The script adds the grab handle (a real button: a tap toggles peek and expanded)
-// and, unless the section has its own .u-sheet__close, a close icon button.
+// and, unless the section has its own .u-sheet__close or .u-overlay__close, a close icon button (in the
+// section's .u-overlay__header when it has one).
 // A section with u-sheet--inline is a panel of the page on a wider screen and a sheet on a phone: it is
 // wrapped in its dialog, where it is written, only below 48em, and opening it from code on a wider screen
 // does nothing. It adds no history entry, so Back leaves the page as it would without the sheet.
@@ -57,10 +58,14 @@ register(
     handle.setAttribute("aria-expanded", "false");
     panel.prepend(handle);
     let made = null;
-    if (!panel.querySelector(".u-sheet__close")) {
+    // A section with the family header (.u-overlay__header) gets its close control there, at the inline end.
+    const header = panel.querySelector(":scope > .u-overlay__header");
+    if (!panel.querySelector(".u-sheet__close, .u-overlay__close")) {
       made = doc.createElement("button");
       made.type = "button";
-      made.className = "u-icon-button u-icon-button--overlay u-sheet__close";
+      made.className = header
+        ? "u-icon-button u-overlay__close"
+        : "u-icon-button u-icon-button--overlay u-sheet__close";
       made.setAttribute("data-u-sheet-close", "");
       made.setAttribute("aria-label", t("sheet.close"));
       const icon = doc.createElementNS(SVG, "svg");
@@ -70,7 +75,8 @@ register(
       path.setAttribute("d", "M18 6L6 18M6 6l12 12");
       icon.append(path);
       made.append(icon);
-      handle.after(made);
+      if (header) header.append(made);
+      else handle.after(made);
     }
     // Opening focuses the sheet's heading (or the sheet), a static start point that is not a control.
     const heading = doc.getElementById(panel.getAttribute("aria-labelledby") || "");

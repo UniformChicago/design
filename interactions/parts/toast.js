@@ -2,8 +2,10 @@
 // region (.u-toaster, role="status"), added once if the page has none. It never moves focus. Options:
 //   undo      a function: adds an Undo button (a real button) that calls it and closes the toast
 //   action    { label, run }: any other one button
-//   near      the element the person acted on: on a wider screen the toasts appear next to it, below it or,
-//             where the stack would not fit, above it, always inside the viewport
+//   near      the element the person acted on: from 40em the toasts appear next to it, below it or,
+//             where the stack would not fit, above it, always inside the viewport and never under a sticky
+//             header (.u-shell-header, or the px length --u-overlay-offset-block-start on .u-toaster);
+//             on a phone, or with no near, they sit bottom-center above the safe area
 //             (an element with no box, such as a hidden button, counts as absent: its nearest visible
 //             ancestor stands in)
 //   onclose   a function called when the toast leaves, however it left
@@ -22,6 +24,18 @@ function anchorOf(near) {
   for (let node = near; node; node = node.parentElement) if (node.isConnected && shown(node)) return node;
   return null;
 }
+// The top of the room the stack may use: 16px in, and below a sticky or fixed header that is on screen.
+function floor(region) {
+  const doc = region.ownerDocument;
+  let top = 0;
+  for (const bar of doc.querySelectorAll(".u-shell-header")) {
+    const position = root.getComputedStyle(bar).position;
+    if (position === "sticky" || position === "fixed")
+      top = Math.max(top, bar.getBoundingClientRect().bottom);
+  }
+  const offset = parseFloat(root.getComputedStyle(region).getPropertyValue("--u-overlay-offset-block-start"));
+  return Math.max(16, top + 8, offset + 8 || 0);
+}
 const FOCUSABLE = "a[href],button,input,select,textarea,summary,[tabindex]";
 function place(region) {
   const doc = region.ownerDocument;
@@ -39,8 +53,9 @@ function place(region) {
   const stack = region.getBoundingClientRect().height;
   const below = box.bottom + 8;
   const above = box.top - 8 - stack;
-  const top = below + stack <= height - 16 ? below : above >= 16 ? above : height - 16 - stack;
-  region.style.top = `${Math.max(16, top)}px`;
+  const least = floor(region);
+  const top = below + stack <= height - 16 ? below : above >= least ? above : height - 16 - stack;
+  region.style.top = `${Math.max(least, top)}px`;
   // Lined up with the element's inline start, kept 16px inside the viewport.
   const start = root.getComputedStyle(near).direction === "rtl" ? box.right - width : box.left;
   region.style.left = `${Math.max(16, Math.min(start, doc.documentElement.clientWidth - 16 - width))}px`;
