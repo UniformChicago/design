@@ -6,7 +6,7 @@ import { readPng } from "./support/png.mjs";
 const manifest = JSON.parse(readFileSync(new URL("../dist/icons.json", import.meta.url), "utf8"));
 const names = manifest.icons.map((icon) => icon.name);
 const custom = manifest.icons.filter((icon) => icon.source === "custom");
-const PAGE = "/dist/icons.html";
+const PAGE = `${process.env.UNIFORM_SITE_URL}/icons/`;
 const tile = (page, name) => page.locator(`.ip-tile[data-icon="${name}"]`);
 const shown = (page) => page.locator(".ip-grid li:not([hidden]) .ip-tile");
 const shownNames = async (page) => shown(page).evaluateAll((els) => els.map((e) => e.dataset.icon));
@@ -37,7 +37,7 @@ for (const [name, media] of cases)
     test.setTimeout(180_000);
     const violations = [];
     page.on("console", (m) => /Content Security Policy/i.test(m.text()) && violations.push(m.text()));
-    await page.route("**/dist/icons.html", async (route) => {
+    await page.route("**/icons/", async (route) => {
       const response = await route.fetch();
       await route.fulfill({
         response,
@@ -68,7 +68,7 @@ for (const [name, media] of cases)
         for (const size of [16, 20])
           host.insertAdjacentHTML(
             "beforeend",
-            `<svg class="u-icon u-icon--${size}" data-id="${name}" data-size="${size}"><use href="icons.svg#u-icon-${name}${optical ? `-${size}` : ""}"/></svg>`,
+            `<svg class="u-icon u-icon--${size}" data-id="${name}" data-size="${size}"><use href="../dist/icons.svg#u-icon-${name}${optical ? `-${size}` : ""}"/></svg>`,
           );
       document.querySelector("main").append(host);
     }, manifest.icons);
@@ -199,9 +199,9 @@ test("the detail panel shows the exact per-size symbol ids, and copy confirms wh
     .locator("#ip-sizes use")
     .evaluateAll((els) => els.map((u) => u.getAttribute("href")));
   expect(hrefs).toEqual([
-    "icons.svg#u-icon-listing-sold-16",
-    "icons.svg#u-icon-listing-sold-20",
-    "icons.svg#u-icon-listing-sold",
+    "../dist/icons.svg#u-icon-listing-sold-16",
+    "../dist/icons.svg#u-icon-listing-sold-20",
+    "../dist/icons.svg#u-icon-listing-sold",
   ]);
   await expect(dialog.locator("#ip-sprite")).toContainText("icons.svg#u-icon-listing-sold");
   await dialog.locator(`.u-segmented__option:has(input[value="16"])`).click();
@@ -228,7 +228,7 @@ test("the detail panel shows the exact per-size symbol ids, and copy confirms wh
   const lucide = await dialog
     .locator("#ip-sizes use")
     .evaluateAll((els) => els.map((u) => u.getAttribute("href")));
-  expect(new Set(lucide)).toEqual(new Set(["icons.svg#u-icon-bed"]));
+  expect(new Set(lucide)).toEqual(new Set(["../dist/icons.svg#u-icon-bed"]));
   await dialog.locator(`.u-segmented__option:has(input[value="16"])`).click();
   await expect(dialog.locator("#ip-sprite")).toContainText('class="u-icon u-icon--16"');
   await expect(dialog.locator("#ip-sprite")).toContainText("icons.svg#u-icon-bed");

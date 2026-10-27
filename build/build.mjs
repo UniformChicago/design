@@ -30,7 +30,6 @@ import {
   iconFiles,
   manifest as iconManifest,
   referencePage,
-  iconPageFiles,
   catalogSummary,
 } from "./icons.mjs";
 
@@ -288,7 +287,6 @@ put(
 for (const [path, svg] of iconFiles(icons)) put(path, svg);
 put("icons.json", json(iconManifest(icons, pkg)));
 put("icons.html", referencePage(icons, pkg));
-for (const [path, text] of iconPageFiles()) put(path, text);
 {
   const attributes = [
     ...Object.keys(catalog.api.attributes),

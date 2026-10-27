@@ -6,13 +6,13 @@ const manifest = JSON.parse(readFileSync(new URL("../../dist/icons.json", import
 test("without a script the icon grid, names, shelves and quickstart show, and each tile links to its file", async ({
   page,
 }) => {
-  await page.goto("/dist/icons.html");
+  await page.goto(`${process.env.UNIFORM_SITE_URL}/icons/`);
   await expect(page.locator(".ip-tile")).toHaveCount(manifest.count);
   await expect(page.locator("#custom .ip-tile")).toHaveCount(
     manifest.icons.filter((i) => i.source === "custom").length,
   );
   await expect(page.locator('.ip-tile[data-icon="bed"] .ip-tile__name')).toHaveText("bed");
-  await expect(page.locator('.ip-tile[data-icon="bed"]')).toHaveAttribute("href", "icons/bed.svg");
+  await expect(page.locator('.ip-tile[data-icon="bed"]')).toHaveAttribute("href", "../dist/icons/bed.svg");
   await expect(page.locator("#ip-quick")).toContainText("icons.svg#u-icon-house");
   await expect(page.locator("header.u-shell-header")).toBeVisible();
   await expect(page.locator(".ip-license")).toBeVisible();

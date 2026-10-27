@@ -195,42 +195,30 @@ export const catalogSummary = (icons) => ({
   abstract: icons.filter((icon) => icon.abstract).map((icon) => icon.name),
 });
 
-// dist/icons.html: the icon browser. The grid and names are plain links to each icon's file, so the page works
-// without a script; site/icons-page.js adds search, filters, the detail panel and copy. The docs header,
-// stylesheet and scripts are the docs site's own (site/shell.css, workflows/theme.js, site/shell.js), gathered
-// into dist by iconPageFiles() so the page stands on its own in the package and on the docs site.
+// The icon browser (the docs site's /icons/ page, written by build/site.mjs). The grid and names are plain links to
+// each icon's file, so the page works without a script; site/icons-page.js adds search, filters, the detail panel
+// and copy. The docs site supplies its own header, head and footer, so nothing of the docs chrome is copied
+// into dist/. `shell` is { root, head, header, footer }: root is the path from the page to the site root.
 const ROOT = new URL("..", import.meta.url).pathname;
 const readRoot = (path) => readFileSync(join(ROOT, path), "utf8");
 const categoryLabel = (id) => sentence(id);
 const SOURCES = { custom: "Uniform custom", lucide: "Lucide" };
 const GITHUB = "https://github.com/UniformChicago/design";
-const GITHUB_MARK = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
-const WORKSPACE_MARK = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="18" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/></svg>`;
+export const BROWSER_URL = "https://design.uniformrealestate.com/icons/";
 
-// Files the page needs beside it: one stylesheet, the theme script and one script.
-export function iconPageFiles() {
-  const strip = (code) => code.replace(/^export /gm, "").replace(/^import .*$/gm, "");
-  return new Map([
-    ["icons-page.css", `${readRoot("site/shell.css")}\n${readRoot("site/icons-page.css")}`],
-    ["icons-theme.js", readRoot("workflows/theme.js")],
-    [
-      "icons-page.js",
-      `${strip(readRoot("site/icons.js"))}\n${strip(readRoot("site/shell.js"))}\n${readRoot("site/icons-page.js")}`,
-    ],
-  ]);
-}
-
-export function referencePage(icons, pkg) {
+export function browserPage(icons, pkg, shell) {
+  const sprite = `${shell.root}dist/icons.svg`;
+  const files = `${shell.root}dist/icons/`;
   const notice = readRoot("NOTICE");
   if (!/custom glyphs[\s\S]*?are Apache-2\.0/.test(notice))
     throw new Error("NOTICE no longer states the custom glyph license");
   const customLicense = "Apache-2.0";
   const lucideLicense = "ISC";
   const use = (icon, size) =>
-    `<svg class="u-icon u-icon--${size}" aria-hidden="true"><use href="icons.svg#${symbolId(icon.name, icon.optical ? size : 24)}"/></svg>`;
+    `<svg class="u-icon u-icon--${size}" aria-hidden="true"><use href="${sprite}#${symbolId(icon.name, icon.optical ? size : 24)}"/></svg>`;
   const tile = (icon) => {
     const symbols = SIZES.map((s) => ` data-s${s}="${symbolId(icon.name, icon.optical ? s : 24)}"`).join("");
-    return `<li><a class="ip-tile" href="icons/${icon.name}.svg" data-icon="${icon.name}" data-label="${esc(icon.label)}" data-keywords="${esc(icon.keywords.join(", "))}" data-category="${icon.category}" data-category-label="${esc(categoryLabel(icon.category.replace(/-/g, " ")))}" data-source="${icon.source}"${icon.abstract ? ' data-abstract="true"' : ""}${symbols}>${use(icon, 24)}<span class="ip-tile__name">${icon.name}</span>${icon.source === "custom" ? '<span class="ip-tag">Custom</span>' : ""}</a></li>`;
+    return `<li><a class="ip-tile" href="${files}${icon.name}.svg" data-icon="${icon.name}" data-label="${esc(icon.label)}" data-keywords="${esc(icon.keywords.join(", "))}" data-category="${icon.category}" data-category-label="${esc(categoryLabel(icon.category.replace(/-/g, " ")))}" data-source="${icon.source}"${icon.abstract ? ' data-abstract="true"' : ""}${symbols}>${use(icon, 24)}<span class="ip-tile__name">${icon.name}</span>${icon.source === "custom" ? '<span class="ip-tag">Custom</span>' : ""}</a></li>`;
   };
   const custom = icons.filter((i) => i.source === "custom");
   const lucide = icons.filter((i) => i.source !== "custom");
@@ -250,35 +238,23 @@ ${list.map(tile).join("\n")}
     `<button type="button" class="ip-chip" data-category="${value}" aria-pressed="${pressed}">${text} <span class="ip-chip__n">${n}</span></button>`;
   const radio = (value, text, n, checked = false) =>
     `<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-source" value="${value}"${checked ? " checked" : ""} /><span class="u-segmented__label">${text} <span class="ip-chip__n ip-source__n">${n}</span></span></label>`;
-  const closeIcon = `<svg class="u-icon u-icon--20" aria-hidden="true"><use href="icons.svg#u-icon-x"/></svg>`;
+  const closeIcon = `<svg class="u-icon u-icon--20" aria-hidden="true"><use href="${sprite}#u-icon-x"/></svg>`;
   const copyButton = (target, what, hidden) =>
     `<button type="button" class="u-button u-button--quiet" data-copy-target="${target}" data-copy-what="${what}"${hidden ? " hidden" : ""}><span class="ip-copy__label">Copy</span></button>`;
   return `<!doctype html>
-<html lang="en" class="u-root" data-u-brand="uniform">
+<html lang="en" data-u-brand="uniform">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Icons - Uniform Design</title>
 <meta name="description" content="${total} icons for property, listing and app interfaces: search, copy the snippet, check the license." />
-<link rel="stylesheet" href="design.css" />
-<link rel="stylesheet" href="uniform.css" />
-<link rel="stylesheet" href="icons-page.css" />
-<script src="icons-theme.js"></script>
-<script src="icons-page.js" defer></script>
+${shell.head}
 </head>
 <body class="u-root">
 <a class="u-skip" href="#main">Skip to content</a>
-<header class="u-shell-header">
-<a href="../" class="s-brand" aria-label="Uniform Design components" title="Components"><img class="s-logo s-logo--dark" src="svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
-<span class="u-tag s-version">v${pkg.version}</span>
-<span class="u-shell-header__actions">
-<nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="../playground/" aria-label="Playground" title="Playground">${WORKSPACE_MARK}</a></nav>
-<button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
-<a class="u-icon-button" href="${GITHUB}" aria-label="GitHub" title="GitHub">${GITHUB_MARK}</a>
-</span>
-</header>
-<main id="main" class="u-shell-layout ip-main">
-<nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="../">Docs</a></li><li><a aria-current="page">Icons</a></li></ol></nav>
+${shell.header}
+<main id="main" class="u-shell-layout ip-main" data-sprite="${sprite}" data-files="${files}">
+<nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${shell.root}">Docs</a></li><li><a aria-current="page">Icons</a></li></ol></nav>
 <h1 class="ip-title">Icons</h1>
 <p class="ip-lede">${total} icons in one sprite: ${custom.length} drawn for real estate and ${lucide.length} from Lucide. Search, pick one, copy the snippet.</p>
 
@@ -293,7 +269,7 @@ ${list.map(tile).join("\n")}
 <div class="ip-search-row">
 <form class="u-search" id="ip-search" role="search">
 <label class="u-sr" for="ip-q">Search icons</label>
-<svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="icons.svg#u-icon-search"/></svg>
+<svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="${sprite}#u-icon-search"/></svg>
 <input class="u-search__input" id="ip-q" type="search" placeholder="Search ${total} icons: bed, HOA, open house" autocomplete="off" aria-keyshortcuts="/" />
 <button class="u-icon-button u-search__clear" id="ip-clear" type="button" aria-label="Clear search" hidden>${closeIcon}</button>
 </form>
@@ -324,9 +300,10 @@ ${shelf("lucide", SOURCES.lucide, `General interface icons, one drawing at every
 </div>
 
 <footer class="ip-license" aria-label="Licenses">
-<p>Lucide icons: <a href="vendor/lucide/LICENSE.txt">ISC</a>. Uniform glyphs: <a href="${GITHUB}/blob/main/NOTICE">${customLicense}</a> (NOTICE). Brand marks: see <a href="${GITHUB}/blob/main/LICENSE-BRAND">LICENSE-BRAND</a>.</p>
+<p>Lucide icons: <a href="${shell.root}dist/vendor/lucide/LICENSE.txt">ISC</a>. Uniform glyphs: <a href="${GITHUB}/blob/main/NOTICE">${customLicense}</a> (NOTICE). Brand marks: see <a href="${GITHUB}/blob/main/LICENSE-BRAND">LICENSE-BRAND</a>.</p>
 </footer>
 </main>
+${shell.footer}
 
 <dialog id="ip-detail" class="u-dialog ip-detail" aria-labelledby="ip-detail-title" data-copy-scope data-custom-license="${customLicense}" data-lucide-license="${lucideLicense}">
 <header class="u-overlay__header">
@@ -355,6 +332,38 @@ ${shelf("lucide", SOURCES.lucide, `General interface icons, one drawing at every
 <p class="ip-note" id="ip-source"></p>
 <span class="u-sr" id="ip-copy-status" role="status"></span>
 </dialog>
+</body>
+</html>
+`;
+}
+
+// dist/icons.html: a small reference with no script and no dependency beyond the kit's stylesheet: every icon
+// as a link to its file, by name. The docs site has the searchable browser (BROWSER_URL).
+export function referencePage(icons, pkg) {
+  const use = (icon) =>
+    `<svg class="u-icon u-icon--24" aria-hidden="true"><use href="icons.svg#${symbolId(icon.name, 24)}"/></svg>`;
+  const items = icons
+    .map(
+      (icon) =>
+        `<li><a href="icons/${icon.name}.svg" data-icon="${icon.name}">${use(icon)}<code>${icon.name}</code></a></li>`,
+    )
+    .join("\n");
+  return `<!doctype html>
+<html lang="en" class="u-root">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Uniform icons</title>
+<link rel="stylesheet" href="design.css" />
+</head>
+<body class="u-root">
+<main class="u-center u-stack">
+<h1 class="u-title">Icons</h1>
+<p>${icons.length} icons in ${pkg.name} ${pkg.version}. To search, filter and copy snippets, use the <a href="${BROWSER_URL}">icon browser</a>.</p>
+<ul class="u-cluster">
+${items}
+</ul>
+</main>
 </body>
 </html>
 `;

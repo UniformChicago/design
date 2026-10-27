@@ -1,4 +1,4 @@
-// The icon browser's behavior (dist/icons.html). The page works without it: the grid and names are
+// The icon browser's behavior (the docs site's /icons/ page). The page works without it: the grid and names are
 // plain links to each icon's file. This adds search, filters, the detail panel and copy. Docs script, so its
 // strings are inline English.
 (() => {
@@ -13,6 +13,8 @@
   const count = $("#ip-count");
   const empty = $("#ip-empty");
   const total = tiles.length;
+  const SPRITE = grid.closest("main").dataset.sprite;
+  const FILES = grid.closest("main").dataset.files;
 
   // Real estate terms people search by, mapped to the icons that answer them.
   const SYNONYMS = {
@@ -340,7 +342,7 @@
   const svgCache = new Map();
   const symbolFor = (tile, s) => tile.dataset[`s${s}`];
   const useMarkup = (tile, s) =>
-    `<svg class="u-icon u-icon--${s}" aria-hidden="true"><use href="icons.svg#${symbolFor(tile, s)}"/></svg>`;
+    `<svg class="u-icon u-icon--${s}" aria-hidden="true"><use href="${SPRITE}#${symbolFor(tile, s)}"/></svg>`;
 
   function sprite(tile, s) {
     const cls = s === 24 ? "u-icon" : `u-icon u-icon--${s}`;
@@ -350,7 +352,7 @@
       : `<svg class="${cls}" aria-hidden="true">${use}</svg>`;
   }
   async function inline(tile, s) {
-    const file = `icons/${tile.dataset.icon}${s === 24 ? "" : `-${s}`}.svg`;
+    const file = `${FILES}${tile.dataset.icon}${s === 24 ? "" : `-${s}`}.svg`;
     if (!svgCache.has(file)) {
       svgCache.set(
         file,
