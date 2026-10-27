@@ -191,7 +191,7 @@ function watchPreview(target) {
   previewObservers.get(target)?.disconnect();
   const doc = target.contentDocument;
   if (!doc?.body) return;
-  const observer = new ResizeObserver(() => sizePreview(target));
+  const observer = new ResizeObserver(() => requestAnimationFrame(() => sizePreview(target)));
   const overlayObserver = new MutationObserver(() => {
     syncMobileOverlay();
     sizePreview(target);
@@ -421,7 +421,7 @@ $("device").addEventListener("animationend", () => $("device").classList.remove(
 document
   .querySelectorAll("[data-device], [data-width]")
   .forEach((input) => input.addEventListener("change", setDevice));
-new ResizeObserver(updateStage).observe($("device"));
+new ResizeObserver(() => requestAnimationFrame(updateStage)).observe($("device"));
 $("viewport").addEventListener("scroll", updateStage, { passive: true });
 
 document.querySelectorAll("[data-preview-mode]").forEach((input) =>
