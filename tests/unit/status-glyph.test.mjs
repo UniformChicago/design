@@ -130,8 +130,8 @@ test("a marker counts only in the same element, before or after its words", () =
 });
 
 test("the status-glyph check stays linear on long inputs", () => {
-  // Growth, not wall time: quadrupling the input should cost about four times as much (a quadratic pass
-  // costs about sixteen). The ratio holds on a loaded machine where a fixed time budget does not.
+  // Growth, not wall time: eight times the input should cost about eight times as much (a quadratic pass
+  // costs about sixty-four), a gap wide enough that load on a busy machine cannot close it. The ratio holds on a loaded machine where a fixed time budget does not.
   // Small and large runs are interleaved and each keeps its fastest of five, so a burst of load on a busy
   // machine slows both sides alike instead of skewing the ratio.
   const pair = (small, large) => {
@@ -154,9 +154,9 @@ test("the status-glyph check stays linear on long inputs", () => {
       `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x'.repeat(n * 2)}`,
   };
   for (const [name, make] of Object.entries(cases)) {
-    const [measured, large] = pair(make(20000), make(80000));
+    const [measured, large] = pair(make(10000), make(80000));
     const small = Math.max(measured, 5);
-    assert.ok(large / small < 9, `${name}: 4x the input took ${(large / small).toFixed(1)}x as long`);
+    assert.ok(large / small < 24, `${name}: 8x the input took ${(large / small).toFixed(1)}x as long`);
   }
 });
 
