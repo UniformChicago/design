@@ -21,6 +21,17 @@
     pmiApplied: "{rate} of the loan per year, because the down payment is under {threshold}",
     pmiNotApplied: "Not applied, because the down payment is {threshold} or more",
     hoa: "{amount} per month, as entered",
+    priceAbove: "Enter a price above {amount}.",
+    noLoan: "No loan needed",
+    zeroRate: "0% rate: the payment includes no interest.",
+    highRate: "Unusually high rate; check it.",
+    blocked: "Add {field} to see your payment.",
+    "field.price": "a home price",
+    "field.rate": "an interest rate",
+    "field.hoa": "an HOA amount",
+    "field.taxRate": "a property tax rate",
+    "field.insurance": "an insurance amount",
+    "field.pmiRate": "a mortgage insurance rate",
   };
 
   // Mortgage insurance is charged while the down payment is under this share of the price.
@@ -41,7 +52,8 @@
     return (key, values = {}) =>
       (strings[key] ?? EN[key]).replace(/\{(\w+)\}/g, (_, name) => values[name] ?? "");
   };
-  const parseNumber = (...args) => root.UniformFormat.parseNumber(...args);
+  const parseNumber = (text, ...args) =>
+    root.UniformFormat.parseNumber(String(text).replace(/^\s*\$|%\s*$/g, ""), ...args);
 
   function monthlyPayment(principal, annualRate, years) {
     const finite = (value) => (Number.isFinite(value) && value > 0 ? value : 0);
@@ -95,6 +107,7 @@
     const { UniformFormat } = root;
     const locale = UniformFormat.locale(element, options.locale);
     const t = translate(element, locale, { ...root.UniformCalculatorStrings, ...options.strings });
+    const c = (key, values) => t(`calculator.${key}`, values);
     const currency = element.dataset.uCurrency || "USD";
     const format = (value, extra) => UniformFormat.number(value, { locale, ...extra });
     const money = { format: (value) => UniformFormat.currency(value, { locale, currency, digits: 0 }) };
@@ -135,27 +148,27 @@
     function read(field) {
       const result = parseNumber(field.input.value, locale, field.kind, symbol);
       if (!result.ok) {
-        return { ok: false, message: t(`calculator.${result.reason}`, { example: exampleText(field) }) };
+        return { ok: false, message: c(result.reason, { example: exampleText(field) }) };
       }
+      if (field.key === "price" && result.value <= 0)
+        return { ok: false, message: c("priceAbove", { amount: money.format(0) }) };
       if (result.value < 0 || result.value > field.max) {
         return {
           ok: false,
-          message: t("calculator.range", { min: formatField(field, 0), max: formatField(field, field.max) }),
+          message: c("range", { min: formatField(field, 0), max: formatField(field, field.max) }),
         };
       }
-      return { ok: true, value: result.value };
+      const warn =
+        field.key === "rate" && (result.value === 0 ? "zeroRate" : result.value > 20 && "highRate");
+      return { ok: true, value: result.value, warning: warn ? c(warn) : "" };
     }
 
     function flag(field, result) {
-      if (result.ok) {
-        field.input.removeAttribute("aria-invalid");
-        field.error.hidden = true;
-        field.error.textContent = "";
-      } else {
-        field.input.setAttribute("aria-invalid", "true");
-        field.error.textContent = result.message;
-        field.error.hidden = false;
-      }
+      const text = result.ok ? result.warning : result.message;
+      if (result.ok) field.input.removeAttribute("aria-invalid");
+      else field.input.setAttribute("aria-invalid", "true");
+      field.error.textContent = text;
+      field.error.hidden = !text;
     }
 
     // An amount, or its empty state: a part that does not apply says so, one that cannot be worked out yet is
@@ -166,10 +179,15 @@
     };
     const putAmount = (target, amount) =>
       mark(target, UniformFormat.put(target, amount, { as: "currency", currency, digits: 0, locale }));
+    let loanless;
     const show = (part, amount, assumption) => {
       const row = rows[part];
       if (!row) return;
-      putAmount(row.querySelector('[data-u-cell="amount"]'), amount);
+      const cellAmount = row.querySelector('[data-u-cell="amount"]');
+      if (part === "pi" && amount === 0 && loanless) {
+        cellAmount.textContent = c("noLoan");
+        delete cellAmount.dataset.uState;
+      } else putAmount(cellAmount, amount);
       const cell = row.querySelector('[data-u-cell="assumption"]');
       if (assumption === null) mark(cell, UniformFormat.put(cell, null, { locale }));
       else {
@@ -177,14 +195,20 @@
         delete cell.dataset.uState;
       }
     };
+    const live = paymentOutput.closest("p") ?? paymentOutput.parentElement;
+    if (!live.hasAttribute("aria-live")) live.setAttribute("aria-live", "polite");
+    const blocked = live.appendChild(element.ownerDocument.createElement("span"));
+    blocked.className = "u-hint";
     const NOT_APPLICABLE = { state: "not-applicable" };
 
     function calculate() {
       const values = {};
+      let stuck = "";
       for (const field of fields) {
         const result = read(field);
         flag(field, result);
         if (result.ok) values[field.key] = result.value;
+        else stuck ||= field.key;
       }
       const known = (part) => NEEDS[part].every((key) => values[key] !== undefined);
       const downPercent = Number(downInput.value);
@@ -192,7 +216,7 @@
       downLabel.textContent =
         values.price === undefined
           ? percentText
-          : t("calculator.downPayment", {
+          : c("downPayment", {
               percent: percentText,
               amount: money.format(Math.round(values.price * (downPercent / 100))),
             });
@@ -218,11 +242,12 @@
         pmi: amount("pmi", result.pmiApplies),
         hoa: amount("hoa"),
       };
+      loanless = result.loan <= 0;
       show(
         "pi",
         parts.pi,
         known("pi")
-          ? t("calculator.loanTerms", {
+          ? c("loanTerms", {
               rate: rateText(values.rate),
               term: years(termYears),
               loan: money.format(Math.round(result.loan)),
@@ -233,33 +258,33 @@
         "tax",
         parts.tax,
         !result.included
-          ? t("calculator.notIncluded")
+          ? c("notIncluded")
           : values.taxRate === undefined
             ? null
-            : t("calculator.taxRate", { rate: rateText(values.taxRate) }),
+            : c("taxRate", { rate: rateText(values.taxRate) }),
       );
       show(
         "insurance",
         parts.insurance,
         !result.included
-          ? t("calculator.notIncluded")
+          ? c("notIncluded")
           : values.insurance === undefined
             ? null
-            : t("calculator.insurance", { amount: money.format(values.insurance) }),
+            : c("insurance", { amount: money.format(values.insurance) }),
       );
       show(
         "pmi",
         parts.pmi,
         !result.pmiApplies
-          ? t("calculator.pmiNotApplied", { threshold })
+          ? c("pmiNotApplied", { threshold })
           : values.pmiRate === undefined
             ? null
-            : t("calculator.pmiApplied", { rate: rateText(values.pmiRate), threshold }),
+            : c("pmiApplied", { rate: rateText(values.pmiRate), threshold }),
       );
       show(
         "hoa",
         parts.hoa,
-        values.hoa === undefined ? null : t("calculator.hoa", { amount: money.format(values.hoa) }),
+        values.hoa === undefined ? null : c("hoa", { amount: money.format(values.hoa) }),
       );
       // The total adds the parts that apply; it is unknown while any of them is.
       const total = Object.values(parts).reduce(
@@ -267,6 +292,7 @@
         0,
       );
       putAmount(paymentOutput, total);
+      blocked.textContent = stuck ? c("blocked", { field: c(`field.${stuck}`) }) : "";
       setState(rows.tax, !result.included);
       setState(rows.insurance, !result.included);
       setState(rows.pmi, !result.pmiApplies);

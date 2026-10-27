@@ -49,6 +49,17 @@
     "calculator.notIncluded",
     "calculator.pmiApplied",
     "calculator.pmiNotApplied",
-    "calculator.hoa"
+    "calculator.hoa",
+    "calculator.priceAbove",
+    "calculator.noLoan",
+    "calculator.zeroRate",
+    "calculator.highRate",
+    "calculator.blocked",
+    "calculator.field.price",
+    "calculator.field.rate",
+    "calculator.field.hoa",
+    "calculator.field.taxRate",
+    "calculator.field.insurance",
+    "calculator.field.pmiRate"
   ]
 }

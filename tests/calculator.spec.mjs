@@ -114,6 +114,7 @@ test.describe("numeric input", () => {
     ["calc-price", "450.000", "ambiguous"],
     ["calc-price", "450,00", "bad grouping"],
     ["calc-price", "-5", "negative"],
+    ["calc-price", "0", "not above zero"],
     ["calc-price", "", "empty"],
     ["calc-price", "2000000000000", "too large"],
     ["calc-rate", "6,5", "ambiguous decimal comma"],
@@ -131,9 +132,10 @@ test.describe("numeric input", () => {
       await expect(message).not.toHaveText("");
       expect(await input.getAttribute("aria-describedby")).toContain(`${id}-error`);
       // Errors are announced through the description, never a live region.
+      expect(await page.locator("[data-u-calculator] [aria-live] #calc-payment").count()).toBe(1);
       expect(
         await page.locator("[data-u-calculator] [aria-live], [data-u-calculator] [role=alert]").count(),
-      ).toBe(0);
+      ).toBe(1);
       await input.blur();
       await expect(input).toHaveValue(text);
       // The total cannot be worked out: it says Unknown in words anyone can see, muted, with no stray dash.
@@ -148,6 +150,80 @@ test.describe("numeric input", () => {
       await expect(page.locator("#calc-payment")).toHaveText(/^\$[\d,]+$/);
       await expect(page.locator("#calc-payment")).not.toHaveAttribute("data-u-state", /./);
     });
+
+  test("a price of 0 is invalid with a plain message, and the blocked total names the field", async ({
+    page,
+  }) => {
+    await page.goto(PAGE);
+    await page.locator("#calc-price").fill("0");
+    await expect(page.locator("#calc-price-error")).toHaveText("Enter a price above $0.");
+    await expect(page.locator("#calc-payment")).toHaveText("Unknown");
+    await expect(page.locator("[aria-live]", { has: page.locator("#calc-payment") })).toContainText(
+      "Add a home price to see your payment.",
+    );
+    await expect(cell(page, "pi", "amount")).not.toContainText("none");
+    await page.locator("#calc-price").fill("");
+    await page.locator("#calc-rate").fill("");
+    await expect(page.locator("[aria-live]", { has: page.locator("#calc-payment") })).toContainText(
+      "Add a home price to see your payment.",
+    );
+    await page.locator("#calc-price").fill("450000");
+    await expect(page.locator("[aria-live]", { has: page.locator("#calc-payment") })).toContainText(
+      "Add an interest rate to see your payment.",
+    );
+  });
+
+  test("a 100% down payment needs no loan and reads as words", async ({ page }) => {
+    await page.goto(PAGE);
+    await setDown(page, 100);
+    await expect(cell(page, "pi", "amount")).toHaveText("No loan needed");
+    await expect(cell(page, "pi", "amount")).not.toHaveAttribute("data-u-state", /./);
+    await setDown(page, 20);
+    await expect(cell(page, "pi", "amount")).toHaveText(money(breakdown(DEFAULTS).parts.pi));
+  });
+
+  test("a rate of 0 warns and still computes; a rate above 20 warns too", async ({ page }) => {
+    await page.goto(PAGE);
+    const rate = page.locator("#calc-rate");
+    await rate.fill("0");
+    await expect(rate).not.toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#calc-rate-error")).toHaveText("0% rate: the payment includes no interest.");
+    await expect(cell(page, "pi", "amount")).toHaveText(money(breakdown({ ...DEFAULTS, rate: 0 }).parts.pi));
+    await rate.fill("25");
+    await expect(rate).not.toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator("#calc-rate-error")).toHaveText("Unusually high rate; check it.");
+    await expect(cell(page, "pi", "amount")).toHaveText(money(breakdown({ ...DEFAULTS, rate: 25 }).parts.pi));
+    await rate.fill("6.5");
+    await expect(page.locator("#calc-rate-error")).toBeHidden();
+  });
+
+  for (const [id, text, shown] of [
+    ["calc-rate", "6.5%", "6.5"],
+    ["calc-rate", " 6.5 % ", "6.5"],
+    ["calc-price", "$450,000", "450,000"],
+    ["calc-price", " 450000 ", "450,000"],
+  ])
+    test(`${id} "${text}" is accepted and shown as ${shown} on blur`, async ({ page }) => {
+      await page.goto(PAGE);
+      const input = page.locator(`#${id}`);
+      await input.fill(text);
+      await expect(input).not.toHaveAttribute("aria-invalid", "true");
+      await input.blur();
+      await expect(input).toHaveValue(shown);
+      await expect(page.locator("#calc-payment")).toHaveText(money(breakdown(DEFAULTS).total));
+    });
+
+  test("aria-invalid is present only while a field is invalid", async ({ page }) => {
+    await page.goto(PAGE);
+    const price = page.locator("#calc-price");
+    await expect(price).not.toHaveAttribute("aria-invalid", /.*/);
+    await price.fill("abc");
+    await expect(price).toHaveAttribute("aria-invalid", "true");
+    await price.fill("0");
+    await expect(price).toHaveAttribute("aria-invalid", "true");
+    await price.fill("450000");
+    await expect(price).not.toHaveAttribute("aria-invalid", /.*/);
+  });
 
   test("one invalid field blanks only the parts that depend on it, and says so", async ({ page }) => {
     await page.goto(PAGE);

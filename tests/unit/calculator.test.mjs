@@ -131,7 +131,7 @@ test("rates parse as plain decimals and flag a foreign decimal separator", () =>
   assert.equal(ok("0.000000000000001", "en", "rate"), 1e-15);
   assert.equal(reason("6,5", "en", "rate"), "ambiguous");
   assert.equal(reason("6.5.5", "en", "rate"), "invalid");
-  assert.equal(reason("6.5%", "en", "rate"), "invalid");
+  assert.equal(ok("6.5%", "en", "rate"), 6.5);
   assert.equal(reason(".", "en", "rate"), "invalid");
 });
 
@@ -164,4 +164,15 @@ test("the calculator behavior ships in the package, and the catalog says how to 
   const { UniformCalculator } = globalThis;
   for (const name of ["connect", "breakdown", "monthlyPayment", "parseNumber"])
     assert.equal(typeof UniformCalculator[name], "function", name);
+});
+
+test("parsing allows a trailing percent sign and a leading dollar sign, and keeps ambiguous input flagged", () => {
+  assert.deepEqual(parseNumber("6.5%", "en-US", "rate", "$"), { ok: true, value: 6.5 });
+  assert.deepEqual(parseNumber(" $450,000 ", "en-US", "whole", "$"), { ok: true, value: 450000 });
+  assert.equal(parseNumber("6,5", "en-US", "rate", "$").reason, "ambiguous");
+  assert.equal(parseNumber("450.000", "en-US", "whole", "$").reason, "ambiguous");
+});
+
+test("a 100% down payment leaves no loan", () => {
+  assert.equal(breakdown({ ...base, downPercent: 100 }).parts.pi, 0);
 });
