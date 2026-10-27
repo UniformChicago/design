@@ -69,7 +69,7 @@ function syncPreview() {
       targetFrame.id = "live-preview-" + active.id;
       targetFrame.addEventListener("load", syncPreview);
       targetFrame.addEventListener("load", () => watchPreview(targetFrame));
-      $("canvas").appendChild(targetFrame);
+      $("device").appendChild(targetFrame);
     }
     document.querySelectorAll("#canvas iframe:not(#preview)").forEach((f, index) => {
       f.hidden = f !== targetFrame;
@@ -86,10 +86,14 @@ function syncPreview() {
   }
   syncMobileOverlay();
   requestAnimationFrame(() => sizePreview(targetFrame));
-  $("preview-mode-label").textContent = live ? "Interactive preview" : "Markup preview";
-  document.querySelectorAll("[data-preview-mode]").forEach((button) => {
-    button.disabled = button.dataset.previewMode === "live" && !active.live;
-    button.setAttribute("aria-pressed", String(button.dataset.previewMode === (live ? "live" : "markup")));
+  syncModeControls(live);
+}
+function syncModeControls(live) {
+  // Parts have no live example, so there is nothing to switch between.
+  $("mode-group").hidden = !active.live;
+  $("edit-chip").hidden = !(active.live && !live);
+  document.querySelectorAll("[data-preview-mode]").forEach((input) => {
+    input.checked = input.dataset.previewMode === (live ? "live" : "markup");
   });
 }
 liveFrame.addEventListener("load", syncPreview);
@@ -150,11 +154,38 @@ function syncMobileOverlay() {
   }
   document.body.classList.toggle("g-preview-open", open || locked);
 }
+// The frame is as tall as its content (never shorter than FLOOR); the stage around it is the one scroller.
+const FLOOR = 480;
+function contentHeight(target) {
+  const doc = target.contentDocument;
+  const body = doc?.body;
+  if (!body) return 0;
+  const style = target.contentWindow.getComputedStyle(body);
+  let height = Math.ceil(
+    body.getBoundingClientRect().height + parseFloat(style.marginTop) + parseFloat(style.marginBottom),
+  );
+  // Anything reaching past the body (positioned or overflowing content) still counts.
+  const reach = doc.documentElement.scrollHeight;
+  if (reach > target.clientHeight + 1) height = Math.max(height, reach);
+  return height;
+}
 function sizePreview(target) {
-  const body = target.contentDocument?.body;
-  if (!phone.matches || target.hidden || !body || target.classList.contains("g-preview-fullscreen")) return;
-  target.height = String(Math.max(240, Math.ceil(body.getBoundingClientRect().height)));
-  target.contentWindow.scrollTo({ top: 0, behavior: "instant" });
+  if (target.hidden || target.classList.contains("g-preview-fullscreen")) return;
+  const height = contentHeight(target);
+  if (!height) return;
+  const next = Math.max(FLOOR, height);
+  if (Math.abs(next - Number(target.height)) > 1) target.height = String(next);
+  updateStage();
+}
+// The size label and the scroll cue follow the frame.
+function updateStage() {
+  const viewport = $("viewport");
+  const more = viewport.scrollHeight - viewport.clientHeight > 4;
+  $("scroll-cue").hidden = !(more && viewport.scrollTop + viewport.clientHeight < viewport.scrollHeight - 4);
+  const shown = document.querySelector("#device iframe:not([hidden])");
+  const mobile = $("canvas").dataset.stage === "mobile";
+  $("device-label").hidden = !mobile;
+  if (mobile && shown) $("device-label").textContent = `Mobile · ${Math.round(shown.clientWidth)} px`;
 }
 function watchPreview(target) {
   previewObservers.get(target)?.disconnect();
@@ -235,6 +266,7 @@ function render(forceMarkup = true) {
   updatePreview();
   $("canvas").dataset.uTheme = theme;
   syncPreview();
+  updateActions();
 }
 function save() {
   drafts.set(active.id, {
@@ -243,6 +275,13 @@ function save() {
     state: $("variant").value,
     mode,
   });
+}
+// Reset is quiet and off while the pattern still matches its starting point.
+function isDirty() {
+  return $("editor").value !== active.render(active.title, active.states[0]);
+}
+function updateActions() {
+  $("reset").disabled = !isDirty();
 }
 function generate() {
   $("editor").value = active.render($("sample-title").value, $("variant").value);
@@ -260,48 +299,33 @@ function select(preset) {
   $("sample-title").value = draft?.title ?? active.title;
   $("editor").value = draft?.code ?? active.render(active.title, active.states[0]);
   $("component-docs").href = `../#${active.section}`;
-  $("preview-caption").textContent = active.name;
-
-  const headingEl = document.querySelector(".g-heading h1");
-  const hintEl = document.querySelector(".g-heading .u-hint");
-  if (headingEl) {
-    const dot = document.createElement("span");
-    dot.className = "u-dot";
-    dot.setAttribute("aria-hidden", "true");
-    headingEl.replaceChildren(document.createTextNode(active.name), dot);
-  }
-  if (hintEl) hintEl.textContent = active.description;
-  document
-    .querySelectorAll("[data-preset]")
-    .forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.preset === active.id)));
+  $("pattern-name").textContent = active.name;
+  $("pattern-description").textContent = active.description;
+  document.querySelectorAll("[data-preset]").forEach((link) => {
+    if (link.dataset.preset === active.id) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  });
   render(false);
 }
-if (!$("starter-picker").options.length)
-  $("starter-picker").replaceChildren(...presets.map((preset) => new Option(preset.name, preset.id)));
-$("starter-picker").addEventListener("change", () => {
-  const preset = presets.find((preset) => preset.id === $("starter-picker").value);
-  if (!preset) return;
+const open = (preset, push) => {
   save();
   select(preset);
-  history.replaceState(null, "", `#${preset.id}`);
+  if (push && location.hash !== `#${preset.id}`) history.pushState(null, "", `#${preset.id}`);
+};
+$("starter-picker").addEventListener("change", () => {
+  const preset = presets.find((preset) => preset.id === $("starter-picker").value);
+  if (preset) open(preset, true);
 });
-for (const preset of presets) {
-  let button = document.querySelector(`[data-preset="${preset.id}"]`);
-  if (!button) {
-    button = document.createElement("button");
-    button.type = "button";
-    button.dataset.preset = preset.id;
-    const name = document.createElement("strong");
-    name.textContent = preset.name;
-    const description = document.createElement("span");
-    description.textContent = preset.description;
-    button.append(name, description);
-    $("presets").append(button);
-  }
-  button.addEventListener("click", () => {
-    save();
-    select(preset);
-    history.replaceState(null, "", `#${preset.id}`);
+// Each pattern has its own address. Without scripts the links open its static preview; with them they
+// become the deep link and select in place.
+for (const link of document.querySelectorAll("[data-preset]")) {
+  const preset = presets.find((p) => p.id === link.dataset.preset);
+  if (!preset) continue;
+  link.setAttribute("href", `#${preset.id}`);
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button) return;
+    event.preventDefault();
+    open(preset, true);
   });
 }
 $("variant").addEventListener("change", generate);
@@ -310,25 +334,41 @@ $("editor").addEventListener("input", () => {
   mode = "markup";
   syncPreview();
   save();
+  updateActions();
   clearTimeout(renderTimer);
   renderTimer = setTimeout(render, 250);
 });
+const say = (text) => {
+  $("status").textContent = text;
+};
 $("reset").addEventListener("click", () => {
-  drafts.delete(active.id);
-  select(active);
-  $("status").textContent = "Pattern reset to its starting point.";
+  save();
+  const previous = drafts.get(active.id);
+  const preset = active;
+  drafts.delete(preset.id);
+  select(preset);
+  say("Pattern reset to its starting point.");
+  const toast = globalThis.UniformInteractions?.toast;
+  toast?.("Pattern reset.", {
+    near: $("reset"),
+    undo() {
+      if (previous) drafts.set(preset.id, previous);
+      select(preset);
+      say("Your edits are back.");
+    },
+  });
 });
 $("copy").addEventListener("click", async () => {
   try {
     await navigator.clipboard.writeText($("editor").value);
     clearTimeout(copyTimer);
     $("copy").textContent = "Copied";
-    $("status").textContent = "HTML copied to clipboard.";
+    say("HTML copied to clipboard.");
     copyTimer = setTimeout(() => {
       $("copy").textContent = "Copy HTML";
     }, 1500);
   } catch {
-    $("status").textContent = "Copy unavailable. Select the HTML and copy it manually.";
+    say("Copy unavailable. Open Edit HTML, select the code and copy it manually.");
   }
 });
 // A badge shows when the preview differs from the page; activating it returns the preview to the page.
@@ -337,11 +377,11 @@ themeBadge.type = "button";
 themeBadge.className = "u-button u-button--quiet";
 themeBadge.hidden = true;
 themeBadge.textContent = "Differs from page · Reset";
-document.querySelector("[data-theme-choice]").closest(".g-segment").after(themeBadge);
+document.querySelector("[data-theme-choice]").closest(".u-segmented").after(themeBadge);
 function syncThemeControls() {
-  document
-    .querySelectorAll("[data-theme-choice]")
-    .forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === theme)));
+  document.querySelectorAll("[data-theme-choice]").forEach((input) => {
+    input.checked = input.dataset.themeChoice === theme;
+  });
   themeBadge.hidden = theme === pageTheme();
 }
 function setPreviewTheme(next) {
@@ -351,8 +391,8 @@ function setPreviewTheme(next) {
 }
 document
   .querySelectorAll("[data-theme-choice]")
-  .forEach((button) =>
-    button.addEventListener("click", () => setPreviewTheme((override = button.dataset.themeChoice))),
+  .forEach((input) =>
+    input.addEventListener("change", () => setPreviewTheme((override = input.dataset.themeChoice))),
   );
 themeBadge.addEventListener("click", () => setPreviewTheme(((override = null), pageTheme())));
 document.addEventListener("uniform:theme", () => {
@@ -360,26 +400,44 @@ document.addEventListener("uniform:theme", () => {
   else syncThemeControls();
 });
 syncThemeControls();
-document.querySelectorAll("[data-width]").forEach((button) =>
-  button.addEventListener("click", () => {
-    $("canvas").dataset.width = button.dataset.width;
-    document
-      .querySelectorAll("[data-width]")
-      .forEach((b) => b.setAttribute("aria-pressed", String(b === button)));
-  }),
-);
-document.querySelectorAll("[data-preview-mode]").forEach((button) =>
-  button.addEventListener("click", () => {
-    mode = button.dataset.previewMode;
+
+// The device stage: Desktop fills the stage; Mobile is a phone frame that snaps to 390, 768 or 1280.
+function setDevice() {
+  const mobile = document.querySelector("[data-device]:checked").dataset.device === "mobile";
+  const size = document.querySelector("[data-width]:checked").dataset.width;
+  $("canvas").dataset.stage = mobile ? "mobile" : "desktop";
+  $("canvas").dataset.size = size;
+  $("size-group").hidden = !mobile;
+  const stage = $("device");
+  stage.classList.remove("g-device--settle");
+  void stage.offsetWidth;
+  stage.classList.add("g-device--settle");
+  requestAnimationFrame(() => {
+    for (const target of document.querySelectorAll("#device iframe")) sizePreview(target);
+    updateStage();
+  });
+}
+$("device").addEventListener("animationend", () => $("device").classList.remove("g-device--settle"));
+document
+  .querySelectorAll("[data-device], [data-width]")
+  .forEach((input) => input.addEventListener("change", setDevice));
+new ResizeObserver(updateStage).observe($("device"));
+$("viewport").addEventListener("scroll", updateStage, { passive: true });
+
+document.querySelectorAll("[data-preview-mode]").forEach((input) =>
+  input.addEventListener("change", () => {
+    mode = input.dataset.previewMode;
     syncPreview();
     save();
   }),
 );
+$("back-to-live").addEventListener("click", () => {
+  mode = "live";
+  syncPreview();
+  save();
+});
 window.addEventListener("hashchange", () => {
   const starter = presets.find((preset) => `#${preset.id}` === location.hash);
-  if (starter) {
-    save();
-    select(starter);
-  }
+  if (starter && starter !== active) open(starter, false);
 });
 select(presets.find((preset) => `#${preset.id}` === location.hash) ?? presets[0]);
