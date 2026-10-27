@@ -3511,7 +3511,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
+          <figcaption>Exterior</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
         <h2 class="u-card__title">Courtyard house</h2>
@@ -3553,7 +3553,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
+          <figcaption>Exterior</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
         <h2 class="u-card__title">Terrace apartment</h2>
@@ -3595,7 +3595,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
+          <figcaption>Exterior</figcaption>
         </figure>
         <span class="u-eyebrow">House</span>
         <h2 class="u-card__title">Garden house</h2>
@@ -3637,7 +3637,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
+          <figcaption>Exterior</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
         <h2 class="u-card__title">Courtyard flat</h2>
@@ -3677,7 +3677,7 @@ Integration:
       >
         <figure class="u-carousel">
           <img src="/design/gallery/img/apartment_exterior.jpg" alt="" loading="lazy" />
-          <figcaption>Exterior · AI-generated sample</figcaption>
+          <figcaption>Exterior</figcaption>
         </figure>
         <span class="u-eyebrow">Apartment</span>
         <h2 class="u-card__title">Corner studio</h2>
@@ -3835,7 +3835,7 @@ Integration:
         Select a property to explore its photos, features and review notes.
       </p>
       <div data-u-selection-facts hidden>
-        <div class="u-gallery" aria-label="Sample property photo placeholders">
+        <div class="u-gallery" data-u-viewer="gallery-modal" aria-label="Sample property photo placeholders">
           <div
             class="u-gallery__photos"
             tabindex="0"
@@ -3843,16 +3843,26 @@ Integration:
             aria-label="Property photos. Swipe or use arrow keys to browse three images."
           >
             <figure>
-              <img data-u-selection-photo src="/design/gallery/img/house_exterior.jpg" alt="" loading="lazy" />
-              <figcaption>Exterior · 1 of 3</figcaption>
+              <a class="u-gallery__open" href="/design/gallery/img/house_exterior.jpg"
+                ><img
+                  data-u-selection-photo
+                  src="/design/gallery/img/house_exterior.jpg"
+                  alt="Exterior"
+                  loading="lazy"
+              /></a>
+              <figcaption>Exterior</figcaption>
             </figure>
             <figure>
-              <img src="/design/gallery/img/modern_interior.jpg" alt="" loading="lazy" />
-              <figcaption>Living space · 2 of 3</figcaption>
+              <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
+                ><img src="/design/gallery/img/modern_interior.jpg" alt="Living space" loading="lazy"
+              /></a>
+              <figcaption>Living space</figcaption>
             </figure>
             <figure>
-              <img src="/design/gallery/img/outdoor_space.jpg" alt="" loading="lazy" />
-              <figcaption>Outdoor space · 3 of 3</figcaption>
+              <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
+                ><img src="/design/gallery/img/outdoor_space.jpg" alt="Outdoor space" loading="lazy"
+              /></a>
+              <figcaption>Outdoor space</figcaption>
             </figure>
           </div>
         </div>

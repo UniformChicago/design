@@ -36,16 +36,22 @@ test.describe("the phone results sheet", () => {
       })),
     ).toEqual({ toolbar: true, results: true, sheet: false });
     const outside = [];
-    for (let press = 0; press < 30; press++) {
+    const seen = new Set();
+    for (let press = 0; press < 40; press++) {
       await page.keyboard.press(tabKey(browserName));
-      outside.push(
-        await page.evaluate(() => {
-          const active = document.activeElement;
-          return active === document.body || document.querySelector(".u-map__selection").contains(active)
-            ? null
-            : `${active.tagName}.${active.className}`;
-        }),
-      );
+      const [where, id] = await page.evaluate(() => {
+        const active = document.activeElement;
+        const inside =
+          active === document.body || document.querySelector(".u-map__selection").contains(active);
+        return [
+          inside ? null : `${active.tagName}.${active.className}`,
+          `${active.tagName}#${active.id}.${active.className}:${active.textContent.slice(0, 20)}`,
+        ];
+      });
+      outside.push(where);
+      // One lap of the sheet's own tab stops is the whole check; past it the browser wraps to its own chrome.
+      if (seen.has(id)) break;
+      seen.add(id);
     }
     expect(outside.filter(Boolean)).toEqual([]);
     // Closing the sheet gives the page back.
