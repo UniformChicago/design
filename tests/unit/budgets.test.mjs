@@ -24,8 +24,12 @@ test("an oversized entry fails and the message names it", () => {
 
 test("the limits are the documented ones and the total keeps a backstop", () => {
   assert.equal(ENTRY_CEILING, 3100);
-  assert.deepEqual(Object.keys(ENTRY_LIMITS).sort(), ["components/charts", "patterns/map-list"]);
-  assert.equal(budgets["catalog.json"], 80000);
+  assert.deepEqual(Object.keys(ENTRY_LIMITS).sort(), [
+    "components/charts",
+    "patterns/map-list",
+    "patterns/property-detail",
+  ]);
+  assert.equal(budgets["catalog.json"], 84000);
 });
 
 // The behavior layer: every file in dist/behaviors/ has a budget (its own line, or the part ceiling for a part

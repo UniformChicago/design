@@ -6,7 +6,7 @@ import { pattern } from "./kit-page.mjs";
 // not upgraded in one written with setContent), served by a route so scripts load from /dist as on a site.
 export const markup = pattern("map-list")
   .replaceAll("../gallery/img/", "/dist/gallery/img/")
-  .replaceAll("/media/", "/site/media/");
+  .replaceAll("../media/", "/site/media/");
 const stylesheets = ["design.css", "widgets.css", "map.css", "vendor/leaflet.css"];
 const scripts = ["strings.js", "format.js", "map-list.js"];
 

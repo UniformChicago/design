@@ -11,8 +11,8 @@ test("a details photo opens the viewer from the keyboard and focus returns on cl
   await page.locator('[data-u-select="courtyard"]').click();
   const links = page.locator("[data-u-selection-facts] a.u-gallery__open");
   await expect(links).toHaveCount(3);
-  await expect(links.nth(1)).toHaveAttribute("aria-label", "Open photo 2 of 3: Living space");
-  await expect(links.nth(1).locator("img")).toHaveAttribute("alt", "Living space");
+  await expect(links.nth(1)).toHaveAttribute("aria-label", /^Open photo 2 of 3: .*living room/);
+  await expect(links.nth(1).locator("img")).toHaveAttribute("alt", /living room/);
   await links.nth(1).focus();
   await page.keyboard.press("Enter");
   const viewer = page.locator("#gallery-modal");

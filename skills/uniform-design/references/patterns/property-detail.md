@@ -79,6 +79,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-listing__rail-note`
 - `u-listing__main`
 - `u-listing__photos`
+- `u-sr`
 - `u-gallery`
 - `u-listing__mosaic`
 - `u-listing__caption`
@@ -186,7 +187,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       <p class="u-hint u-listing__rail-note">Sample listing: requests are not sent anywhere.</p>
     </aside>
     <div class="u-listing__main">
-      <section class="u-listing__photos" id="photos" aria-label="Photos">
+      <section class="u-listing__photos" id="photos" aria-labelledby="photos-title">
+        <h2 class="u-sr" id="photos-title">Photos</h2>
         <div class="u-gallery u-listing__mosaic" data-u-viewer="photo-viewer" data-u-count="{{photoCount}}">
           <!--slot:mosaic-->
         </div>

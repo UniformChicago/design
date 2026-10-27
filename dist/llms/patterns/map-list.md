@@ -161,6 +161,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 - `u-map__sheet`
 - `u-overlay__header`
 - `u-overlay__title`
+- `u-overlay__close`
+- `u-map__dismiss`
 - `u-hint`
 - `u-map__detail`
 - `u-gallery`
@@ -235,7 +237,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 ## Markup
 
 ```html
-<section data-u-map-list aria-label="Homes for sale">
+<section data-u-map-list data-u-remember="homes" aria-label="Homes for sale">
   <h1 class="u-sr">Homes for sale</h1>
   <div class="u-map__bar">
     <div class="u-field u-map__search">
@@ -308,7 +310,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       >
         <div class="u-card__media">
           <img
-            src="/media/bungalow/exterior-front-960.jpg"
+            src="../media/bungalow/exterior-front-960.jpg"
             srcset="
               /media/bungalow/exterior-front-480.webp 480w,
               /media/bungalow/exterior-front-960.webp 960w
@@ -359,45 +361,45 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
         <ul data-u-photos hidden>
           <li>
-            <a href="/media/bungalow/exterior-front-1600.webp" data-u-room="Front exterior"
+            <a href="../media/bungalow/exterior-front-1600.webp" data-u-room="Front exterior"
               ><img
-                src="/media/bungalow/exterior-front-480.webp"
+                src="../media/bungalow/exterior-front-480.webp"
                 alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/bungalow/exterior-front-dusk-1600.webp" data-u-room="Front exterior at dusk"
+            <a href="../media/bungalow/exterior-front-dusk-1600.webp" data-u-room="Front exterior at dusk"
               ><img
-                src="/media/bungalow/exterior-front-dusk-480.webp"
+                src="../media/bungalow/exterior-front-dusk-480.webp"
                 alt="Dusk architectural blueprint of the brick bungalow showing illuminated window bays and front porch"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/bungalow/exterior-rear-yard-1600.webp" data-u-room="Rear yard"
+            <a href="../media/bungalow/exterior-rear-yard-1600.webp" data-u-room="Rear yard"
               ><img
-                src="/media/bungalow/exterior-rear-yard-480.webp"
+                src="../media/bungalow/exterior-rear-yard-480.webp"
                 alt="Rear yard architectural blueprint showing back steps, lawn, and detached brick garage"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/bungalow/garage-alley-1600.webp" data-u-room="Garage"
+            <a href="../media/bungalow/garage-alley-1600.webp" data-u-room="Garage"
               ><img
-                src="/media/bungalow/garage-alley-480.webp"
+                src="../media/bungalow/garage-alley-480.webp"
                 alt="Architectural blueprint detail of the detached two-car brick garage off the rear alley"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/bungalow/living-1-1600.webp" data-u-room="Living room"
+            <a href="../media/bungalow/living-1-1600.webp" data-u-room="Living room"
               ><img
-                src="/media/bungalow/living-1-480.webp"
+                src="../media/bungalow/living-1-480.webp"
                 alt="Architectural blueprint of the living room facing the street bay window with mid-century sofa and walnut table"
                 width="480"
                 height="320"
@@ -418,8 +420,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       >
         <div class="u-card__media">
           <img
-            src="/media/courtyard/exterior-960.jpg"
-            srcset="/media/courtyard/exterior-480.webp 480w, /media/courtyard/exterior-960.webp 960w"
+            src="../media/courtyard/exterior-960.jpg"
+            srcset="../media/courtyard/exterior-480.webp 480w, ../media/courtyard/exterior-960.webp 960w"
             sizes="(min-width: 48em) 9rem, 40vw"
             alt="Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house"
             width="960"
@@ -466,27 +468,27 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
         <ul data-u-photos hidden>
           <li>
-            <a href="/media/courtyard/exterior-1600.webp" data-u-room="Exterior"
+            <a href="../media/courtyard/exterior-1600.webp" data-u-room="Exterior"
               ><img
-                src="/media/courtyard/exterior-480.webp"
+                src="../media/courtyard/exterior-480.webp"
                 alt="Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/courtyard/living-1600.webp" data-u-room="Living room"
+            <a href="../media/courtyard/living-1600.webp" data-u-room="Living room"
               ><img
-                src="/media/courtyard/living-480.webp"
+                src="../media/courtyard/living-480.webp"
                 alt="Architectural blueprint of the courtyard house living room with floor-to-ceiling glass walls"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/courtyard/kitchen-1600.webp" data-u-room="Kitchen"
+            <a href="../media/courtyard/kitchen-1600.webp" data-u-room="Kitchen"
               ><img
-                src="/media/courtyard/kitchen-480.webp"
+                src="../media/courtyard/kitchen-480.webp"
                 alt="Architectural blueprint of the minimalist courtyard kitchen with waterfall island"
                 width="480"
                 height="320"
@@ -507,8 +509,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       >
         <div class="u-card__media">
           <img
-            src="/media/condo/exterior-960.jpg"
-            srcset="/media/condo/exterior-480.webp 480w, /media/condo/exterior-960.webp 960w"
+            src="../media/condo/exterior-960.jpg"
+            srcset="../media/condo/exterior-480.webp 480w, ../media/condo/exterior-960.webp 960w"
             sizes="(min-width: 48em) 9rem, 40vw"
             alt="Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
             width="960"
@@ -555,27 +557,27 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
         <ul data-u-photos hidden>
           <li>
-            <a href="/media/condo/exterior-1600.webp" data-u-room="Exterior"
+            <a href="../media/condo/exterior-1600.webp" data-u-room="Exterior"
               ><img
-                src="/media/condo/exterior-480.webp"
+                src="../media/condo/exterior-480.webp"
                 alt="Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/condo/living-1600.webp" data-u-room="Living room"
+            <a href="../media/condo/living-1600.webp" data-u-room="Living room"
               ><img
-                src="/media/condo/living-480.webp"
+                src="../media/condo/living-480.webp"
                 alt="Architectural blueprint of the corner condo living space with full-height window mullions and light floors"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/condo/view-1600.webp" data-u-room="View"
+            <a href="../media/condo/view-1600.webp" data-u-room="View"
               ><img
-                src="/media/condo/view-480.webp"
+                src="../media/condo/view-480.webp"
                 alt="Architectural blueprint view through floor-to-ceiling windows toward an unbranded urban skyline"
                 width="480"
                 height="320"
@@ -596,8 +598,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       >
         <div class="u-card__media">
           <img
-            src="/media/greystone/exterior-960.jpg"
-            srcset="/media/greystone/exterior-480.webp 480w, /media/greystone/exterior-960.webp 960w"
+            src="../media/greystone/exterior-960.jpg"
+            srcset="../media/greystone/exterior-480.webp 480w, ../media/greystone/exterior-960.webp 960w"
             sizes="(min-width: 48em) 9rem, 40vw"
             alt="Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window"
             width="960"
@@ -644,27 +646,27 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
         <ul data-u-photos hidden>
           <li>
-            <a href="/media/greystone/exterior-1600.webp" data-u-room="Exterior"
+            <a href="../media/greystone/exterior-1600.webp" data-u-room="Exterior"
               ><img
-                src="/media/greystone/exterior-480.webp"
+                src="../media/greystone/exterior-480.webp"
                 alt="Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/greystone/living-1600.webp" data-u-room="Living room"
+            <a href="../media/greystone/living-1600.webp" data-u-room="Living room"
               ><img
-                src="/media/greystone/living-480.webp"
+                src="../media/greystone/living-480.webp"
                 alt="Architectural blueprint of the greystone parlor with tall ceilings, front bay windows, and millwork trim"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/greystone/kitchen-1600.webp" data-u-room="Kitchen"
+            <a href="../media/greystone/kitchen-1600.webp" data-u-room="Kitchen"
               ><img
-                src="/media/greystone/kitchen-480.webp"
+                src="../media/greystone/kitchen-480.webp"
                 alt="Architectural blueprint of the renovated greystone kitchen with tall cabinetry and center island"
                 width="480"
                 height="320"
@@ -685,8 +687,8 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
       >
         <div class="u-card__media">
           <img
-            src="/media/townhouse/exterior-960.jpg"
-            srcset="/media/townhouse/exterior-480.webp 480w, /media/townhouse/exterior-960.webp 960w"
+            src="../media/townhouse/exterior-960.jpg"
+            srcset="../media/townhouse/exterior-480.webp 480w, ../media/townhouse/exterior-960.webp 960w"
             sizes="(min-width: 48em) 9rem, 40vw"
             alt="Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
             width="960"
@@ -733,27 +735,27 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         </div>
         <ul data-u-photos hidden>
           <li>
-            <a href="/media/townhouse/exterior-1600.webp" data-u-room="Exterior"
+            <a href="../media/townhouse/exterior-1600.webp" data-u-room="Exterior"
               ><img
-                src="/media/townhouse/exterior-480.webp"
+                src="../media/townhouse/exterior-480.webp"
                 alt="Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/townhouse/living-1600.webp" data-u-room="Living room"
+            <a href="../media/townhouse/living-1600.webp" data-u-room="Living room"
               ><img
-                src="/media/townhouse/living-480.webp"
+                src="../media/townhouse/living-480.webp"
                 alt="Architectural blueprint of the open-concept second-floor townhouse living and dining level"
                 width="480"
                 height="320"
             /></a>
           </li>
           <li>
-            <a href="/media/townhouse/kitchen-1600.webp" data-u-room="Kitchen"
+            <a href="../media/townhouse/kitchen-1600.webp" data-u-room="Kitchen"
               ><img
-                src="/media/townhouse/kitchen-480.webp"
+                src="../media/townhouse/kitchen-480.webp"
                 alt="Architectural blueprint of the modern townhouse kitchen with quartz counters and brass fixtures"
                 width="480"
                 height="320"
@@ -866,6 +868,26 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
         >
           <header class="u-overlay__header">
             <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+            <button
+              type="button"
+              class="u-icon-button u-overlay__close u-map__dismiss"
+              data-u-sheet-close
+              data-u-map-dismiss
+              aria-label="Close details"
+              hidden
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
           </header>
           <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
           <p class="u-hint" data-u-selection-empty>Select a home to explore its photos and facts.</p>

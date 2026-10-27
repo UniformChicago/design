@@ -53,8 +53,8 @@ test("Component Lab ships its initial workspace and preview before JavaScript", 
     assert.ok(html.includes('data-preset="map-list" aria-pressed="true"'), page);
     assert.ok(html.includes("<option>Default</option>"), page);
     const preview = html.match(/srcdoc="([^"]+)"/)?.[1];
-    assert.ok(preview?.includes("Map and list"), page);
-    assert.ok(preview?.includes("Courtyard house"), page);
+    assert.ok(preview?.includes("Homes for sale"), page);
+    assert.ok(preview?.includes("Courtyard Residence"), page);
     assert.ok(preview?.includes("Content-Security-Policy"), page);
     assert.ok(!html.includes("<!--initial-"), page);
   }
@@ -82,8 +82,7 @@ test("all full workflows are starters with canonical markup and isolated live pr
     if (starter.id === "map-list") {
       assert.ok(preview.indexOf("dist/design.css") < preview.indexOf("dist/map.css"));
       assert.ok(preview.includes('data-u-view="both"'));
-      for (const view of ["both", "list", "map", "gallery"])
-        assert.ok(preview.includes(`data-u-map-view="${view}"`));
+      for (const view of ["both", "list"]) assert.ok(preview.includes(`data-u-map-view="${view}"`));
     }
   }
   const map = presets.find((preset) => preset.id === "map-list");

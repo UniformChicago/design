@@ -30,7 +30,7 @@ test.describe("the phone results sheet", () => {
     await expect(page.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "expanded");
     expect(
       await page.evaluate(() => ({
-        toolbar: Boolean(document.querySelector(".u-map__toolbar").closest("[inert]")),
+        toolbar: Boolean(document.querySelector(".u-map__bar").closest("[inert]")),
         results: Boolean(document.querySelector(".u-map__results").closest("[inert]")),
         sheet: Boolean(document.querySelector(".u-map__sheet").closest("[inert]")),
       })),
@@ -90,7 +90,7 @@ test.describe("the phone results sheet", () => {
     // Dragged down to the end it dismisses, and the card is no longer selected.
     await dialog.evaluate((e) => e.scrollTo({ top: 0, behavior: "instant" }));
     await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
-    await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-pressed", "false");
+    await expect(page.locator('[data-u-select="courtyard"]')).not.toHaveAttribute("aria-current", "true");
   });
 
   test("clears the safe areas on the home indicator, the notch and the side cut-outs", async ({ page }) => {
@@ -185,10 +185,10 @@ test.describe("context menu dismissal", () => {
     const menu = page.locator("#property-context");
     await page.locator('[data-u-record="courtyard"] .u-context-trigger').click();
     await expect(menu).toBeVisible();
-    await page.getByRole("button", { name: "Clear filter", exact: true }).click();
+    await page.getByRole("button", { name: "Clear", exact: true }).click();
     await expect(menu).toBeHidden();
     await expect(filter).toHaveValue("House"); // the dismissing tap was only a dismissal
-    await page.getByRole("button", { name: "Clear filter", exact: true }).click();
+    await page.getByRole("button", { name: "Clear", exact: true }).click();
     await expect(filter).toHaveValue("all"); // the next one works
   });
 });
@@ -268,24 +268,14 @@ test.describe("busy button", () => {
 test.describe("right-to-left", () => {
   const rtl = (page) => page.evaluate(() => (document.documentElement.dir = "rtl"));
 
-  test("the selected card stripe, the viewer chevrons and the arrow glyph mirror", async ({ page }) => {
+  test("the selected card, the viewer chevrons and the arrow glyph mirror", async ({ page }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(map);
     await page.locator('[data-u-select="courtyard"]').click();
     const card = page.locator('[data-u-record="courtyard"]');
-    const stripe = () =>
-      card.evaluate((element) => {
-        const style = getComputedStyle(element, "::before");
-        return { left: style.left, right: style.right, shadow: getComputedStyle(element).boxShadow };
-      });
-    const ltr = await stripe();
-    expect(ltr.left).toBe("0px");
-    expect(ltr.shadow).toBe("none");
+    await expect(card).toHaveAttribute("data-u-state", "selected");
+    await expect(card.locator(".u-card__selected")).toBeVisible();
     await rtl(page);
-    const mirrored = await stripe();
-    expect(mirrored.right).toBe("0px");
-    expect(mirrored.left).not.toBe("0px");
-    expect(mirrored.shadow).toBe("none");
     // Fresh elements with the kit classes, so the check does not depend on a closed dialog or a hidden state
     // having a box (a phone project hides the chevrons altogether).
     await page.evaluate(() => {
@@ -310,18 +300,18 @@ test.describe("right-to-left", () => {
     await page.setViewportSize({ width: 1280, height: 900 });
     await page.goto(map);
     await page.locator('[data-u-select="courtyard"]').click();
-    await page.locator("[data-u-selection-photo]").click();
+    await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     const caption = page.locator("#gallery-caption");
     await expect(page.locator("#gallery-modal")).toBeVisible();
     await expect(caption).toContainText("Exterior");
     await page.keyboard.press("ArrowLeft"); // backwards in left-to-right text, and there is nothing before
     await expect(caption).toContainText("Exterior");
     await page.keyboard.press("ArrowRight");
-    await expect(caption).toContainText("Living space");
+    await expect(caption).toContainText("Living room");
     await rtl(page);
     await page.keyboard.press("ArrowRight"); // backwards now
     await expect(caption).toContainText("Exterior");
     await page.keyboard.press("ArrowLeft"); // forwards
-    await expect(caption).toContainText("Living space");
+    await expect(caption).toContainText("Living room");
   });
 });

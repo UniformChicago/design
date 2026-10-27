@@ -36,7 +36,12 @@
 
 .u-listing__title {
   margin: 0;
-  text-wrap: balance;
+}
+
+@supports (text-wrap: balance) {
+  .u-listing__title {
+    text-wrap: balance;
+  }
 }
 
 /* ---- Photos ----------------------------------------------------------------------------------------------- */
@@ -382,10 +387,6 @@
 
 .u-listing__done > * {
   margin: 0;
-}
-
-.u-listing__done:focus {
-  outline: none;
 }
 
 .u-dialog form[data-u-sample-form] {

@@ -29,7 +29,9 @@ async function expectOthersWork(page) {
   await expect(page.locator("#property-context")).toBeHidden();
   const card = page.locator("[data-u-record]").first();
   await card.locator("[data-u-select]").click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText(await card.locator("h2").innerText());
+  await expect(page.locator("[data-u-selection-title]")).toHaveText(
+    await card.locator(".u-card__title").innerText(),
+  );
 }
 
 const body = () => pattern("multi-step-intake") + pattern("searchable-collection") + pattern("map-list");
@@ -146,8 +148,8 @@ const connectMap = (page) =>
     }
     const records = [...root.querySelectorAll("[data-u-record]")].map((card) => ({
       id: card.dataset.uRecord,
-      title: card.querySelector("h2").textContent,
-      label: card.querySelector("strong").textContent,
+      title: card.querySelector(".u-card__title").textContent,
+      label: card.querySelector(".u-card__price").textContent,
       location: card.hasAttribute("data-lat") ? [Number(card.dataset.lat), Number(card.dataset.lng)] : null,
     }));
     try {
@@ -163,11 +165,13 @@ const connectMap = (page) =>
   });
 
 async function expectListWorks(page) {
-  await page.locator("[data-u-map-filter]").selectOption("Apartment");
-  await expect(page.locator("[data-u-record]:not([hidden])")).toHaveCount(3);
+  await page.locator("#property-kind").selectOption("House");
+  await expect(page.locator("[data-u-record]:not([hidden])")).toHaveCount(2);
   const card = page.locator("[data-u-record]:not([hidden])").first();
   await card.locator("[data-u-select]").click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText(await card.locator("h2").innerText());
+  await expect(page.locator("[data-u-selection-title]")).toHaveText(
+    await card.locator(".u-card__title").innerText(),
+  );
 }
 
 test("a blocked map worker is reported once, shows the error state and leaves the list working", async ({

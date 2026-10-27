@@ -69,9 +69,7 @@ test("Search this area filters to the view from the keyboard, and Clear area und
   await page.keyboard.press("Enter");
   const shown = await page.locator("[data-u-record]:not([hidden])").count();
   expect(shown).toBeLessThan(5);
-  await expect(count(page)).toHaveText(
-    shown === 1 ? "1 home in this area" : `${shown} homes in this area`,
-  );
+  await expect(count(page)).toHaveText(shown === 1 ? "1 home in this area" : `${shown} homes in this area`);
   // The count is a polite status, so the change is announced.
   expect(await count(page).getAttribute("role")).toBe("status");
   const detail = await page.evaluate(() => window.areas.at(-1));

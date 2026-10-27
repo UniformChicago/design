@@ -338,9 +338,6 @@
       "data-u-selection-location-notice": {
         "description": "Selection panel: notice about location accuracy."
       },
-      "data-u-selection-photo": {
-        "description": "Selection panel: photo of the selected record."
-      },
       "data-u-selection-facts": {
         "description": "Selection panel: facts list, hidden when nothing is selected."
       },
@@ -422,6 +419,57 @@
       },
       "data-u-tour-title": {
         "description": "On a tour embed's load link: the title of the iframe."
+      },
+      "data-u-map-search": {
+        "description": "On the search field of the map and list: filters the results by name or neighborhood as you type."
+      },
+      "data-u-map-saved": {
+        "description": "On an element of the map and list: receives the number of saved homes."
+      },
+      "data-u-selection-photos": {
+        "description": "Selection panel: the strip the selected record's photos are written into."
+      },
+      "data-u-photos": {
+        "description": "On a list inside a result card: links to the record's photos, copied into the details panel."
+      },
+      "data-u-selection-actions": {
+        "description": "Selection panel: the footer of actions, shown with a selection."
+      },
+      "data-u-selection-status": {
+        "description": "Selection panel: the status tag of the selected record."
+      },
+      "data-u-selection-open": {
+        "description": "Selection panel: the link to the record's own page."
+      },
+      "data-u-room": {
+        "description": "On a photo link in a result card: the room the photo shows."
+      },
+      "data-u-open": {
+        "description": "On the details panel of the map and list: whether a record is selected."
+      },
+      "data-u-listing": {
+        "description": "On the property detail page: wires its actions, forms and navigation; its value is the record id."
+      },
+      "data-u-listing-save": {
+        "description": "On the Save button of a property page: toggles the sample shortlist."
+      },
+      "data-u-listing-share": {
+        "description": "On the Share button of a property page: shares or copies the link."
+      },
+      "data-u-sample-form": {
+        "description": "On a form in a dialog that sends nothing: confirms in place."
+      },
+      "data-u-sample-done": {
+        "description": "On the confirmation panel of a sample form."
+      },
+      "data-u-plan": {
+        "description": "On a floor-plan figure: its rooms open the matching photos."
+      },
+      "data-u-plan-room": {
+        "description": "On a plan room or a photo link: the plan room it belongs to."
+      },
+      "data-u-remember": {
+        "description": "On the map and list root: keeps its filters for the browser session, so coming back from a record's page restores them. The value names the memory."
       }
     }
   },

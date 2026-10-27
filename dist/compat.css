@@ -1860,8 +1860,12 @@ a.u-shell-icon svg,
     display: flex;
     flex-direction: column;
     padding-block-end: env(safe-area-inset-bottom);
-    --u-sheet-inset-start: var(--u-space-5);
-    --u-sheet-inset-end: var(--u-space-5);
+    --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-left));
+    --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-right));
+    }
+    .u-map-selection .u-sheet__dialog > .u-map__sheet:dir(rtl) {
+    --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-right));
+    --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-left));
     }
     .u-map__sheet .u-property-gallery {
     margin-inline: calc(var(--u-space-5) * -1);
@@ -1913,11 +1917,6 @@ a.u-shell-icon svg,
     padding-block-end: 4.5rem;
     }
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .u-map-results .u-card {
-    transition: border-color var(--u-motion-duration-fast, 120ms);
-    }
-  }
   .u-map-toolbar {
   margin-block: 0 var(--u-space-4);
   }
@@ -1928,9 +1927,7 @@ a.u-shell-icon svg,
   margin-block-end: var(--u-space-5);
   }
   .u-property-dismiss {
-  display: grid;
   margin-inline-start: auto;
-  margin-block-end: var(--u-space-2);
   }
   @media (min-width: 80em) {
     .u-listing__buttons .u-shell-icon {

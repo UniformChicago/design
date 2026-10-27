@@ -40,6 +40,7 @@
     "mapList.announceError": "Map unavailable. Results remain available.",
     "mapList.selectRecord": "Select {title}",
     "mapList.photoOpen": "Open photo {index} of {total}: {room}",
+    "mapList.photoCaption": "{room} \u00b7 AI-generated sample",
     "mapList.layers": "Layers",
     "mapList.layersLabel": "Map layers",
     "mapList.layerShown": "{layer} shown on the map.",
@@ -573,7 +574,7 @@
     // A result is the kit's listing card (u-card); older markup (h2, strong) still reads.
     const titleOf = (card) => card.querySelector(".u-card__title, h2")?.textContent.trim() ?? "";
     const priceOf = (card) => card.querySelector(".u-card__price, strong")?.textContent.trim() ?? "";
-    const control = (card) => card.querySelector("[data-u-select]");
+    const pickOf = (card) => card.querySelector("[data-u-select]");
     const abort = new AbortController();
     const listen = (target, name, handler) =>
       target?.addEventListener(name, guard("map-list", handler), { signal: abort.signal });
@@ -697,7 +698,13 @@
         );
         link.append(image);
         figure.append(link);
-        if (photo.room) figure.append(Object.assign(make("figcaption"), { textContent: photo.room }));
+        // The viewer shows this caption full screen: the photo is named a sample there, and the strip stays quiet.
+        if (photo.room)
+          figure.append(
+            Object.assign(make("figcaption", "u-sr"), {
+              textContent: t("mapList.photoCaption", { room: photo.room }),
+            }),
+          );
         return figure;
       });
       strip.replaceChildren(...figures);
@@ -720,7 +727,7 @@
           word.textContent = t("mapList.cardSelected");
           card.querySelector(".u-card__body").append(word);
         } else if (!active) marker?.remove();
-        const pick = control(card);
+        const pick = pickOf(card);
         if (pick?.localName === "button") pick.setAttribute("aria-pressed", String(active));
         else if (active) pick?.setAttribute("aria-current", "true");
         else pick?.removeAttribute("aria-current");
@@ -749,21 +756,22 @@
       if (dismissControl) dismissControl.hidden = !card;
       if (card) {
         showPhotos(card);
-        for (const [key, value] of Object.entries({
-          kind: field(card, "kind"),
-          area: field(card, "area") || t("mapList.areaNone"),
-          description: field(card, "description") || "",
-          review: field(card, "review") || "",
-          price: priceOf(card),
-          layout:
-            [...card.querySelectorAll(".u-card__facts li")]
-              .map((item) => item.textContent.trim())
-              .join(" \u00b7 ") ||
-            card.querySelector("p")?.textContent.trim() ||
-            "",
-          location: card.querySelector(".u-card__meta, .u-hint")?.textContent.trim() ?? "",
-        })) {
-          const output = root.querySelector(`[data-u-selection-${key}]`);
+        const facts = [...card.querySelectorAll(".u-card__facts li")]
+          .map((item) => item.textContent.trim())
+          .join(" \u00b7 ");
+        for (const [selector, value] of [
+          ["[data-u-selection-kind]", field(card, "kind")],
+          ["[data-u-selection-area]", field(card, "area") || t("mapList.areaNone")],
+          ["[data-u-selection-description]", field(card, "description") || ""],
+          ["[data-u-selection-review]", field(card, "review") || ""],
+          ["[data-u-selection-price]", priceOf(card)],
+          ["[data-u-selection-layout]", facts || card.querySelector("p")?.textContent.trim() || ""],
+          [
+            "[data-u-selection-location]",
+            card.querySelector(".u-card__meta, .u-hint")?.textContent.trim() ?? "",
+          ],
+        ]) {
+          const output = root.querySelector(selector);
           if (output) output.textContent = value;
         }
         // The status tag keeps the card's own tone and words (ledger tag: glyph, edge and text).
@@ -777,7 +785,7 @@
           }
         }
         const open = root.querySelector("[data-u-selection-open]");
-        const own = control(card);
+        const own = pickOf(card);
         if (open) {
           open.textContent = t("mapList.viewDetails");
           if (own?.getAttribute("href")) open.setAttribute("href", own.getAttribute("href"));
@@ -801,6 +809,7 @@
     // The area filter (see map-draw.js): a test of [latitude, longitude]. A record without a location is
     // outside any area.
     let areaTest = null;
+    let rememberFilters = null;
     // One chip against one card: the type chip compares the kind, a named chip compares its number (a range
     // "min-max", or a minimum).
     function passes(card, control) {
@@ -854,6 +863,7 @@
       root.querySelector("[data-u-map-count]").textContent = areaTest
         ? t("mapList.areaCount", { count: visible.length })
         : t("mapList.count", { count: visible.length, located: visible.filter(located).length });
+      rememberFilters?.();
       // Clear does something only while something is filtered.
       clears.forEach((button) => {
         if (button.closest("[data-u-map-empty]")) return;
@@ -876,7 +886,7 @@
       if (!card) return;
       const id = card.dataset.uRecord;
       if (event.detail.action === "view") {
-        trigger = control(card);
+        trigger = pickOf(card);
         select(id);
         revealDetails(true);
       } else if (event.detail.action === "save") {
@@ -890,8 +900,12 @@
           t(saved.has(id) ? "mapList.statusSaved" : "mapList.statusRemoved", { title, count: saved.size }),
         );
       } else if (event.detail.action === "share") {
-        const url = new URL(card.dataset.uShareUrl || location.href, location.href);
-        if (!card.dataset.uShareUrl) {
+        // A card whose link is a page of its own shares that page; otherwise this page with the record in its address.
+        const page = pickOf(card)?.getAttribute("href");
+        const shared = card.dataset.uShareUrl || (page && !page.startsWith("#") ? page : "");
+        const url = new URL(shared || location.href, location.href);
+        if (shared) url.pathname = url.pathname.replace("/previews/", "/");
+        else {
           url.pathname = url.pathname.replace("/previews/", "/");
           url.hash = `property=${encodeURIComponent(id)}`;
         }
@@ -935,7 +949,7 @@
         resetFilters();
         // The control that was pressed may now be disabled or hidden: focus goes to the first result or the field.
         const first = cards.find((card) => !card.hidden);
-        (inEmpty && first ? control(first) : (search ?? filter))?.focus({ preventScroll: true });
+        (inEmpty && first ? pickOf(first) : (search ?? filter))?.focus({ preventScroll: true });
       }),
     );
     function setView(view) {
@@ -1249,7 +1263,7 @@
         .querySelectorAll("[data-u-map-view]")
         .forEach((radio) => (radio.checked = radio.dataset.uMapView === "list"));
       const first = cards.find((card) => !card.hidden);
-      (first ? control(first) : (search ?? filter))?.focus({ preventScroll: true });
+      (first ? pickOf(first) : (search ?? filter))?.focus({ preventScroll: true });
     });
     function dismiss() {
       select(null);
@@ -1290,7 +1304,7 @@
             ? visible.length - 1
             : Math.max(0, Math.min(visible.length - 1, index + (event.key === "ArrowDown" ? 1 : -1)));
       const card = visible[next];
-      trigger = control(card);
+      trigger = pickOf(card);
       select(card.dataset.uRecord);
       revealResult(card);
       // On a phone the sheet now covers the list and the list is inert, so focus goes to the sheet.
@@ -1383,6 +1397,39 @@
       },
     };
     mounts.set(root, api);
+    // A page that sets data-u-remember keeps the filters for the browser session: coming back from a record's
+    // own page restores them. Storage can be blocked or full; the filters then simply start clear.
+    const memory = root.dataset.uRemember ? `u-map-list-${root.dataset.uRemember}` : "";
+    let remember = null;
+    if (memory) {
+      let saved = null;
+      try {
+        saved = JSON.parse(globalThis.sessionStorage.getItem(memory) || "null");
+      } catch {
+        /* storage is blocked: the filters start clear */
+      }
+      if (saved) {
+        filters.forEach((control, at) => {
+          const value = saved.filters?.[control.id || at];
+          if ([...control.options].some((option) => option.value === value)) control.value = value;
+        });
+        if (search && typeof saved.search === "string") search.value = saved.search;
+      }
+      remember = () => {
+        try {
+          globalThis.sessionStorage.setItem(
+            memory,
+            JSON.stringify({
+              filters: Object.fromEntries(filters.map((control, at) => [control.id || at, control.value])),
+              search: search?.value ?? "",
+            }),
+          );
+        } catch {
+          /* storage is blocked or full: nothing to keep */
+        }
+      };
+      rememberFilters = remember;
+    }
     update();
     const openShared = () => {
       const shared =

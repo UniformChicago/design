@@ -351,8 +351,12 @@ u-map-list {
     display: flex;
     flex-direction: column;
     padding-block-end: env(safe-area-inset-bottom);
-    --u-sheet-inset-start: var(--u-space-5);
-    --u-sheet-inset-end: var(--u-space-5);
+    --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-left));
+    --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-right));
+  }
+  .u-map__selection .u-sheet__dialog > .u-map__sheet:dir(rtl) {
+    --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-right));
+    --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-left));
   }
   .u-map__sheet > * {
     flex-shrink: 0;
@@ -442,12 +446,6 @@ u-map-list {
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .u-map__results .u-card {
-    transition: border-color var(--u-motion-duration-fast, 120ms);
-  }
-}
-
 /* The arrow after "View results" points in the reading direction. */
 .u-map__arrow {
   display: inline-block;
@@ -471,8 +469,7 @@ u-map-list {
   margin-block-end: var(--u-space-5);
 }
 
+/* The details' close control: the family header's own close button, at the inline end. */
 .u-map__dismiss {
-  display: grid;
   margin-inline-start: auto;
-  margin-block-end: var(--u-space-2);
 }

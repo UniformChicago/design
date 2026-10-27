@@ -77,12 +77,7 @@ test("setData maps data of any shape through the field configuration", async ({ 
   expect(await page.locator('[data-u-record="c3"]').getAttribute("data-lat")).toBeNull();
   await expect(page.locator("[data-u-map-count]")).toHaveText("3 homes");
   await expect(page.locator(".u-map-marker")).toHaveCount(2);
-  await expect(page.locator("#property-kind option")).toHaveText([
-    "Any type",
-    "House",
-    "Condo",
-    "Land",
-  ]);
+  await expect(page.locator("#property-kind option")).toHaveText(["Any type", "House", "Condo", "Land"]);
   // Selecting from the new list opens the details.
   await page.locator('[data-u-select="b2"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("Elm flat");
