@@ -295,6 +295,14 @@ for (const width of [320, 390, 430, 700]) {
     expect((await photo.boundingBox()).y).toBeLessThan(900);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: info.outputPath("phone-preview.png") });
+    // Tap only once the frame has stopped resizing to its content, as a person would.
+    await expect
+      .poll(async () => {
+        const before = await frame.evaluate((el) => el.clientHeight);
+        await page.waitForTimeout(250);
+        return before === (await frame.evaluate((el) => el.clientHeight));
+      })
+      .toBe(true);
     await live.locator('[data-u-select="courtyard"]').click();
     // The sheet opens at its peek position; expand it to its top snap position once it has risen and settled.
     await expect(live.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
