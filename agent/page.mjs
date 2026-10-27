@@ -45,5 +45,4 @@ see.addEventListener("click", async () => {
 });
 
 for (const link of document.querySelectorAll(".s-resource-footer a")) {
-  if (new URL(link.href).pathname === location.pathname) link.setAttribute("aria-current", "page");
 }

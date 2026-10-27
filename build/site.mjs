@@ -255,8 +255,10 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
 function workspaceNav(root, current = "lab") {
   return `<p class="u-eyebrow">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
-function resourceFooter(root) {
-  return `<footer class="s-resource-footer" aria-label="Developer resources"><a href="${root}theme/">Theme builder</a><a href="${root}icons/">Icons</a><a href="${root}agent/">Agents</a><a href="${root}dist/catalog.json">Design catalog</a></footer>`;
+function resourceFooter(root, here = "") {
+  const link = (path, label) =>
+    `<a href="${root}${path}"${path === here ? ' aria-current="page"' : ""}>${label}</a>`;
+  return `<footer class="s-resource-footer" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}</footer>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -1115,7 +1117,10 @@ for (const page of routes.map((route) => route.file)) {
       `<a class="u-skip" href="#main">Skip to content</a>${makeHeader("../", false, "agent")}<main id="main" class="u-shell-layout u-shell-main s-agent-main">`,
     )
     .replace('<a href="../">Uniform Design</a>', '<p class="u-eyebrow">Developer resources</p>')
-    .replace("</body>", `${resourceFooter("../")}<script type="module" src="../shell.js"></script></body>`);
+    .replace(
+      "</body>",
+      `${resourceFooter("../", "agent/")}<script type="module" src="../shell.js"></script></body>`,
+    );
   writeFileSync(path, source);
 }
 
@@ -1133,7 +1138,7 @@ cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
     .replace("{{cdn-integrity}}", cdn.integrity)
     .replace("<!--header-->", makeHeader("../", false, "theme"))
     .replace("<!--head-->", headExtras("../", "../playground/", false).replace(/\n\s*<\/head>$/, ""))
-    .replace("</body>", `${resourceFooter("../")}</body>`);
+    .replace("</body>", `${resourceFooter("../", "theme/")}</body>`);
   writeFileSync(path, source);
 }
 
@@ -1155,7 +1160,7 @@ cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
           '<script src="../theme.js"></script>',
         ].join("\n") + headExtras("../", "../playground/", false).replace(/\n\s*<\/head>$/, ""),
       header: makeHeader("../", false, "icons"),
-      footer: `${resourceFooter("../")}<script type="module" src="../shell.js"></script><script type="module" src="../icons-page.js"></script>`,
+      footer: `${resourceFooter("../", "icons/")}<script type="module" src="../shell.js"></script><script type="module" src="../icons-page.js"></script>`,
     }),
   );
 }
