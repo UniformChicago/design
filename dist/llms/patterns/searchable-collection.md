@@ -26,6 +26,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - Combine search and status filters; announce result count; Clear restores all records and focuses search.
 - Replace fixture copy and persistence with application-owned data and policy.
 - Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM.
+- u-toolbar is the row for the controls: u-field children and buttons, wrapping; it needs no script (see the layout foundation).
 
 ## Customization
 

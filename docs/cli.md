@@ -133,6 +133,12 @@ npx @uniformchicago/design doctor [paths…] [--json] [--ignore <glob>]…
 | `look`            | warning  | A project that was on 0.3.x whose pages set neither `data-u-brand` nor `data-u-theme`. 1.0 starts in the neutral brand and follows the device's light or dark setting, so the pages will look different. To keep the 0.3.x look, put `data-u-brand="uniform"` (and `data-u-theme="dark"` for a dark page) on `<html>` and link `uniform.css` after `design.css`. |
 | `skipped`         | note     | A file that was not scanned: binary, not valid UTF-8, or a link to outside the scanned folders.                                                                                                                                                                                                                                                                  |
 
+Pass a folder or several files in one run (`doctor index.html main.js`). For each HTML file it scans, doctor
+also reads the same-origin scripts the page loads with a relative `<script src>` (read-only; the kit's own
+files and remote URLs are not followed), so a `UniformInteractions.mount(document)` call in `main.js` counts
+for the page that loads it. A pattern is recognised by its defining attribute (`data-u-collection` for the
+searchable collection), not by classes it shares with other entries such as `u-toolbar`.
+
 The required map origins come from the `map-list` pattern's integration contract in the catalog. Each finding
 has a file, a line and a fix hint. `--json` prints `{ version, findings, summary }`. Exit 1 when there are
 errors.

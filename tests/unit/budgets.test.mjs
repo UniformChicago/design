@@ -29,7 +29,7 @@ test("the limits are the documented ones and the total keeps a backstop", () => 
     "patterns/map-list",
     "patterns/property-detail",
   ]);
-  assert.equal(budgets["catalog.json"], 84000);
+  assert.equal(budgets["catalog.json"], 88500);
 });
 
 // The behavior layer: every file in dist/behaviors/ has a budget (its own line, or the part ceiling for a part

@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { startMarkdown } from "./agent-guide.mjs";
 
 export const LAYERS = ["reset", "tokens", "base", "composition", "blocks", "utilities"];
 export const MODULES = ["core", "app", "site", "widgets", "map"];
@@ -138,12 +139,39 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
       ),
     ];
   }
+  // Recipes: named markup examples beside an entry's main markup, written as a string or an array of
+  // lines. Every u-* class in one must exist, like the main markup.
+  const joined = (value) => [].concat(value).join("\n");
+  for (const item of [...source.foundations, ...entries])
+    for (const recipe of item.recipes || []) {
+      if (!recipe.title || !recipe.markup) throw new Error(`${item.id}: a recipe needs a title and markup`);
+      recipe.markup = joined(recipe.markup);
+      for (const match of recipe.markup.matchAll(/class="([^"]*)"/g))
+        for (const cls of match[1].split(/\s+/))
+          if (cls.startsWith("u-") && !css.includes(`.${cls}`))
+            throw new Error(`${item.id}: recipe "${recipe.title}" uses unknown class ${cls}`);
+    }
+  // Start a page: the page and its mount script as text, and the stylesheet each entry asks for beyond
+  // design.css, read from the entries' own dependencies so the list cannot drift.
+  const start = source.start && {
+    ...source.start,
+    html: joined(source.start.html),
+    script: joined(source.start.script),
+    stylesheets: {},
+  };
+  if (start)
+    for (const item of entries)
+      for (const dep of item.dependencies || []) {
+        const file = /^([\w.-]+\.css)\b/.exec(dep)?.[1];
+        if (file && file !== "design.css") (start.stylesheets[file] ||= []).push(item.id);
+      }
   for (const pattern of source.patterns)
     for (const id of pattern.components)
       if (!source.components.some((item) => item.id === id))
         throw new Error(`${pattern.id}: missing component ${id}`);
   return {
     ...source,
+    ...(start && { start }),
     version,
     tokens,
     customProperties: [...new Set([...css.matchAll(/(--u-[\w-]+)\s*:/g)].map((match) => match[1]))]
@@ -160,8 +188,9 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
   };
 }
 export function catalogMarkdown(catalog) {
+  const start = catalog.start ? `${startMarkdown(catalog)}\n\n` : "";
   return (
-    `# Uniform Design agent contract\n\nPackage version: ${catalog.version}. Schema: ${catalog.schemaVersion}.\n\nRead catalog.json for machine-readable contracts and exact markup. These are preview contracts.\n\n${catalog.rules.map((x) => `- ${x}`).join("\n")}\n\n` +
+    `# Uniform Design agent contract\n\nPackage version: ${catalog.version}. Schema: ${catalog.schemaVersion}.\n\nRead catalog.json for machine-readable contracts and exact markup. These are preview contracts.\n\n${catalog.rules.map((x) => `- ${x}`).join("\n")}\n\n${start}` +
     [...catalog.components, ...catalog.patterns]
       .map(
         (item) =>

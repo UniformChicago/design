@@ -236,7 +236,14 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
     ? `${bytes(model.weight.css)} CSS, ${bytes(model.weight.js)} JS`
     : "Part of design.css";
   const list = (items) => `<ul class="dp-list">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-  const disclose = (title, body) => `<details class="dp-more"><summary>${title}</summary>${body}</details>`;
+  const disclose = (title, items) =>
+    items?.length ? `<details class="dp-more"><summary>${title}</summary>${list(items)}</details>` : "";
+  const recipes = (model.recipes || [])
+    .map(
+      (r) =>
+        `<details class="dp-more"><summary>Recipe: ${esc(r.title)}</summary>${r.note ? `<p>${esc(r.note)}</p>` : ""}${shell.codeBlock(r.markup, "html")}</details>`,
+    )
+    .join("");
   const crumb = `<nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Docs</a></li><li><a href="${root}docs/">All components</a></li><li><a aria-current="page">${esc(model.title)}</a></li></ol></nav>`;
   const needsMenu = /data-u-context-menu/.test(model.markup ?? "");
   const main = `<main id="main" class="s-main dp">
@@ -275,9 +282,10 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           ${
             model.requirements
               ? `<section class="dp-sec" aria-labelledby="dp-details"><h2 id="dp-details" class="s-h2">Details</h2>
-            ${disclose("Requirements", list(model.requirements))}
-            ${disclose("Customization", list(model.customization))}
-            ${disclose("Limits", list(model.limitations))}
+            ${disclose("Requirements", model.requirements)}
+            ${disclose("Customization", model.customization)}
+            ${disclose("Limits", model.limitations)}
+            ${recipes}
           </section>`
               : ""
           }

@@ -7,6 +7,7 @@
 // Prettier configuration so `prettier --check .` accepts it.
 import { format, resolveConfig } from "prettier";
 import { mcpTools } from "../mcp/tools.mjs";
+import { startMarkdown, verifyMarkdown } from "./agent-guide.mjs";
 
 export const SKILL_DIR = "skills/uniform-design";
 export const SNIPPET_PATH = "docs/agents-snippet.md";
@@ -32,6 +33,8 @@ metadata:
 
 Uniform Design is plain CSS: \`u-*\` classes, \`--u-*\` tokens and native HTML. Components work without JavaScript and under a strict content security policy. Every component and pattern is a contract in the catalog with exact markup, so build from the contract and do not invent class names.
 
+${startMarkdown(catalog)}
+
 ## Workflow
 
 1. **Find the closest recipe.** Search the catalog (\`list_design\` with a query, or the lists below). Prefer a pattern: \`get_recipe\` returns the pattern, its components, dependencies, rules and verification in one call.
@@ -40,8 +43,10 @@ Uniform Design is plain CSS: \`u-*\` classes, \`--u-*\` tokens and native HTML. 
 4. **Tokens only.** Every color, size, radius and duration comes from a \`--u-*\` custom property. Never write a hex value or a literal color. Meaning colors (focus, success, warning, danger, info, charts) belong to the system; a brand never sets them.
 5. **Strings are drop-in.** Kit scripts take their text from the string catalog (\`UniformStrings\`). Do not hard-code user-visible text in scripts; format numbers, currency and dates with \`Intl\` or \`UniformFormat\`. Markup text is yours.
 6. **State lives in ARIA or \`data-u-state\`,** never in a class. Use \`textContent\` for user-controlled values.
-7. **Validate.** Run \`validate_markup\` on each page fragment, and \`doctor\` on the files you changed (pass their text in \`files\`). Fix every finding using the rule and line it returns. These are bounded static checks; they are not an accessibility audit, so also check the result in a browser at phone and desktop width, in both light and dark, including empty, error and loading states.
+7. **Validate.** Follow Verify your page below: \`design lint\` and \`design doctor\` on the files you wrote, or \`validate_markup\` and \`doctor\` through MCP. Fix every finding using the rule and line it returns. These are bounded static checks; they are not an accessibility audit.
 8. **Theme with the function, not by hand.** For a brand, call \`generate_theme\` (or \`createTheme\` from \`${PACKAGE}/theme\`). It solves every role pair to the contrast policy and returns the stylesheet, a report and a share state. Never edit generated brand files or hard-code brand colors.
+
+${verifyMarkdown()}
 
 ## Tools
 

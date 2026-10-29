@@ -22,6 +22,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the footer's buttons stack at full width in source order. u-dialog--wide allows 720px for longer content.
 - Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
 - Destructive: add u-dialog--danger and role="alertdialog", put the shared danger marker (.u-status, data-u-status="danger") in the title, label the primary with the verb and the object it acts on ("Delete sample") as a u-button--danger, and keep the quiet cancel as the autofocus action.
+- Without a script the opener does nothing and the dialog stays closed. Mark the opener hidden (the script reveals it when it mounts) and give script-free readers a way to the same content: a <noscript> link, or an <a href="#section"> beside the button that points at an in-page section holding what the dialog would show.
 
 ## Customization
 
@@ -123,6 +124,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
     <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">
       Delete draft
     </button>
+  </footer>
+</dialog>
+```
+
+## Recipe: Opener with a script-free fallback
+
+The button is hidden in the markup and shown by UniformInteractions.mount; without a script the visitor sees the link to the same details on the page.
+
+```html
+<section id="offer-details" class="u-panel">
+  <h2 class="u-section-heading">Offer details</h2>
+  <p>Accepting the counter offer asks for confirmation first.</p>
+  <button type="button" class="u-button" data-u-dialog-open="offer-dialog" hidden>Review offer</button>
+  <noscript><a class="u-button" href="#offer-details">Read the offer details</a></noscript>
+</section>
+<dialog id="offer-dialog" class="u-dialog" aria-labelledby="offer-dialog-title">
+  <header class="u-overlay__header">
+    <h2 id="offer-dialog-title" class="u-overlay__title">Accept this offer?</h2>
+  </header>
+  <p>The counter offer is final once you confirm.</p>
+  <footer class="u-overlay__footer">
+    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
+    <button type="button" class="u-button" data-u-dialog-close="confirmed">Confirm</button>
   </footer>
 </dialog>
 ```

@@ -61,7 +61,7 @@ export const budgets = {
   "agent-api.mjs": 2050,
   "theme.js": 39900,
   // catalog.json is held per entry (below) with this total as a backstop.
-  "catalog.json": 84000, // measured 82190: the property detail pattern ships its markup
+  "catalog.json": 88500, // measured 86650: the property detail pattern ships its markup; Start a page, recipes and layout contracts
   "map.js": 5150,
   "maplibre.js": 7750,
   "map-list.js": 28300, // measured 25720: result cards, filters, search, details photos and the photo transitions

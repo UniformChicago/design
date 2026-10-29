@@ -18,6 +18,74 @@
 
 ---
 
+## Start a page
+
+The one canonical skeleton for a page that uses the kit: the root elements, which stylesheets to link and when, which scripts to load and when to mount them.
+
+- Root: `<html lang="en">` (add `data-u-theme="light"` or `"dark"` only to force a mode; without it the page follows the device's setting; `data-u-brand` picks a brand) and `<body class="u-root">`. The kit styles only what sits inside a `.u-root` element.
+- Stylesheets: link `design.css` in every page. It holds the tokens, the base styles, the layout primitives, the core, app and site components and the font faces (keep its `fonts/` folder beside it). Add another stylesheet only for the entries named under Stylesheets below.
+- Scripts are optional: a page with no `data-u-*` behavior attribute needs none. Option 1: `interactions.js`, one file with every behavior (about 106 KB before compression), the simplest choice. Option 2: `behaviors/core.js` followed by only the parts you use (each entry's Dependencies name its parts, for example `behaviors/dialog.js`); load the core first. Load every script with `defer` so they run in order after the page is parsed.
+- Mount: neither option starts itself. Call `UniformInteractions.mount(document)` once from an external file loaded with `defer` after the kit scripts (the kit runs under a strict policy: no inline scripts, no inline styles). Skip it when you use no behavior. After you replace part of the page, call `UniformInteractions.mount(element)` on the new element. Standalone scripts an entry names (`format.js` for `data-u-number` fields, `charts.js`, `calculator.js`, `map-list.js`) are separate files that load beside the above.
+- Fastest route: `npx @uniformchicago/design init <folder>` writes this page with the kit's files copied beside it, and `npx @uniformchicago/design add <id>` prints an entry's markup with its exact link and script lines.
+
+### Stylesheets
+
+`design.css` always. Add another only when the page uses one of its entries (an entry's Dependencies list the exact files):
+
+- `widgets.css`: `carousel`, `charts`, `context-menu`, `gallery`, `matrix`, `slider`, `viewer`, `calculator`, `map-list`, `searchable-collection`
+- `maplibre-gl.css`: `map-list`
+- `map.css`: `map-list`, `map-preview`, `property-detail`
+
+### A complete minimal page
+
+It loads `behaviors/core.js` and the dialog part, mounts them from `main.js`, and gives the dialog's opener a script-free fallback.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open house</title>
+    <link rel="stylesheet" href="uniform/design.css" />
+    <script src="uniform/behaviors/core.js" defer></script>
+    <script src="uniform/behaviors/dialog.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    <main id="main" class="u-center u-stack">
+      <h1 class="u-page-title">Open house<span class="u-dot" aria-hidden="true"></span></h1>
+      <p class="u-lede">Sunday, 1 to 3 pm.</p>
+      <section id="tour-details" class="u-panel">
+        <h2 class="u-section-heading">Request a tour</h2>
+        <p>Tours last thirty minutes. Reply to the confirmation to change the time.</p>
+        <button type="button" class="u-button" data-u-dialog-open="tour-dialog" hidden>Review the request</button>
+        <noscript><a class="u-button" href="mailto:tours@example.com">Email to request a tour</a></noscript>
+      </section>
+      <dialog id="tour-dialog" class="u-dialog" aria-labelledby="tour-dialog-title">
+        <header class="u-overlay__header">
+          <h2 id="tour-dialog-title" class="u-overlay__title">Send the request?</h2>
+        </header>
+        <p>The agent replies within one business day.</p>
+        <footer class="u-overlay__footer">
+          <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
+          <button type="button" class="u-button" data-u-dialog-close="confirmed">Send</button>
+        </footer>
+      </dialog>
+    </main>
+  </body>
+</html>
+```
+
+`main.js`:
+
+```js
+UniformInteractions.mount(document);
+```
+
+---
+
 ## Usage
 
 - Find the entry: list the catalog, or call the list_design tool.
@@ -25,6 +93,18 @@
 - Load only the dependencies the entry names; scripts are optional and explicitly mounted.
 - Take every color, size and radius from a --u-* custom property; set data-u-theme, data-u-brand or data-u-contrast to change theme.
 - Run validate_markup or npm run lint:design on the result, then run browser and accessibility checks in the application.
+
+---
+
+## Verify your page
+
+Two commands check the files you wrote. Run them with the `design` bin from the package (`npx design`, or `node <kit>/cli/design.mjs` from a checkout), and fix every finding before you finish.
+
+- `design lint <files or folders>`: the design lint. It reports unknown `u-*` classes and tokens, inline styles, literal colors, button types, field labels, glass placement and chart honesty, with `file:line [rule]`. It is static: it reads source text and never renders the page, so a clean run does not certify accessibility or behavior. Exit codes: 0 no findings, 1 findings, 2 usage error (for example a path that does not exist).
+- `design doctor <files or folders>`: the setup scan. It reports unknown classes, pre-1.0 names, stylesheets and scripts an entry needs that nothing loads, missing setup calls such as `UniformInteractions.mount(document)`, the map's policy, and duplicate ids. Pass several files in one run (`design doctor index.html main.js`) or a folder. It also reads the same-origin `<script src>` files an HTML page loads (relative paths, read-only), so a mount call in `main.js` counts. Options: `--json`, `--ignore <glob>`. Exit codes: 0 no errors (warnings and notes may remain), 1 errors, 2 usage error.
+- MCP: `validate_markup` checks one fragment; the `doctor` tool's `files` argument (`{ path, content }` for each file) is the MCP form of `design doctor <files>`. Pass the text of every file, including the script files, because the tool does not follow `<script src>`.
+
+Then open the page in a browser at phone and desktop width, in light and dark, and check empty, error and loading states, with scripts on and off.
 
 ---
 
@@ -326,7 +406,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 - A card is an article with an optional u-card__media, then a u-card__body holding the u-card__title, u-card__meta, u-card__price, u-card__facts and u-card__actions that the record has.
 - A card that opens something puts one link, u-card__link, inside its title: its ::after covers the card, so the whole card is the target and the accessible name is the title. A button inside the card (u-card__action) sits above that cover and keeps its own press, focus ring and target size; do not nest a link or button inside the title link.
-- Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading="lazy") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption: one u-tag u-card__sample ("AI-generated sample") after the details says the photo is a sample, or the page shows one footnote instead and leaves the tag out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: "currency" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not "value").
+- Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading="lazy") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption. The sample tag applies only to sample or AI-generated photos: then one u-tag u-card__sample ("AI-generated sample") after the details says so, or the page shows one footnote instead and leaves the tag out. A listing with real photographs of the property takes no tag and no footnote; leave u-card__sample out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: "currency" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not "value").
 - Facts are words, not icons: the row reads the same with no sprite. An icon used elsewhere in the card is the icon family's sprite markup, <svg class="u-icon" aria-hidden="true"><use href="…/icons.svg#u-icon-NAME"/></svg>.
 - Selected is data-u-state="selected" on the card, with a u-card__selected element that reads Selected; saved is aria-pressed on a u-card__action button whose name stays Save (a pressed layer and a check mark show it; do not also change the label); unavailable is data-u-state="unavailable" with a status tag that says why; loading is aria-busy="true" on the card with Loading in the title.
 - u-card--horizontal is the compact row for map and list results: the photo at the start, 32% of the card between 180px and 320px, 16:10, the details beside it. A card too narrow for both puts the details under the photo.
@@ -1520,6 +1600,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the footer's buttons stack at full width in source order. u-dialog--wide allows 720px for longer content.
 - Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.
 - Destructive: add u-dialog--danger and role="alertdialog", put the shared danger marker (.u-status, data-u-status="danger") in the title, label the primary with the verb and the object it acts on ("Delete sample") as a u-button--danger, and keep the quiet cancel as the autofocus action.
+- Without a script the opener does nothing and the dialog stays closed. Mark the opener hidden (the script reveals it when it mounts) and give script-free readers a way to the same content: a <noscript> link, or an <a href="#section"> beside the button that points at an in-page section holding what the dialog would show.
 
 ### Customization
 
@@ -1598,6 +1679,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <footer class="u-overlay__footer">
     <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Keep draft</button>
     <button type="button" class="u-button u-button--danger" data-u-dialog-close="deleted">Delete draft</button>
+  </footer>
+</dialog>
+```
+
+### Recipe: Opener with a script-free fallback
+
+The button is hidden in the markup and shown by UniformInteractions.mount; without a script the visitor sees the link to the same details on the page.
+
+```html
+<section id="offer-details" class="u-panel">
+  <h2 class="u-section-heading">Offer details</h2>
+  <p>Accepting the counter offer asks for confirmation first.</p>
+  <button type="button" class="u-button" data-u-dialog-open="offer-dialog" hidden>Review offer</button>
+  <noscript><a class="u-button" href="#offer-details">Read the offer details</a></noscript>
+</section>
+<dialog id="offer-dialog" class="u-dialog" aria-labelledby="offer-dialog-title">
+  <header class="u-overlay__header">
+    <h2 id="offer-dialog-title" class="u-overlay__title">Accept this offer?</h2>
+  </header>
+  <p>The counter offer is final once you confirm.</p>
+  <footer class="u-overlay__footer">
+    <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
+    <button type="button" class="u-button" data-u-dialog-close="confirmed">Confirm</button>
   </footer>
 </dialog>
 ```
@@ -1829,6 +1933,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - Without JavaScript the browser validates natively; validate again on the server and re-render the form with a u-error-summary (data-u-error-summary) at the top, which the script focuses on load.
 - Whole-dollar fields: type=text inputmode=numeric data-u-number="whole"; rates: inputmode=decimal data-u-number="rate". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.
 - uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
+- Price range: one fieldset with a shared legend and two whole-number fields (type=text inputmode=numeric data-u-number="whole"), minimum then maximum, each with its own visible label. The kit has no range-slider pair; use this for price filters, and load format.js. See the price-range recipe.
 
 ### Customization
 
@@ -1911,6 +2016,45 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
     <button class="u-button" type="submit" data-u-busy="Sending your offer…">Send offer</button>
   </div>
 </form>
+```
+
+### Recipe: A field showing its error
+
+The default field keeps its error element hidden. A field in error sets aria-invalid="true", removes hidden from the error span and names it in aria-describedby after the hint.
+
+```html
+<div class="u-field">
+  <label for="offer-price">Offer price</label>
+  <input id="offer-price" name="price" type="text" inputmode="numeric" data-u-number="whole" aria-describedby="offer-price-hint" />
+  <span class="u-hint" id="offer-price-hint">Whole dollars, such as 645,000.</span>
+  <span class="u-field__error" id="offer-price-error" hidden>Enter the offer price.</span>
+</div>
+<div class="u-field">
+  <label for="offer-price-2">Offer price</label>
+  <input id="offer-price-2" name="price" type="text" inputmode="numeric" data-u-number="whole" aria-invalid="true" aria-describedby="offer-price-2-hint offer-price-2-error" />
+  <span class="u-hint" id="offer-price-2-hint">Whole dollars, such as 645,000.</span>
+  <span class="u-field__error" id="offer-price-2-error">Enter the offer price.</span>
+</div>
+```
+
+### Recipe: Price range
+
+Recommended price filter: two whole-number fields under one legend. It is two text inputs, not a slider pair, because people type exact prices and the number parser reads their locale.
+
+```html
+<fieldset class="u-stack">
+  <legend>Price</legend>
+  <div class="u-cluster">
+    <div class="u-field">
+      <label for="price-min">Minimum</label>
+      <input id="price-min" name="price-min" type="text" inputmode="numeric" data-u-number="whole" />
+    </div>
+    <div class="u-field">
+      <label for="price-max">Maximum</label>
+      <input id="price-max" name="price-max" type="text" inputmode="numeric" data-u-number="whole" />
+    </div>
+  </div>
+</fieldset>
 ```
 
 ---
@@ -2927,6 +3071,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+you group a few related lines into a readable surface: a checklist, a note, a status message. For one record shown as a listing use the card; for a repeated set of records use a table or a grid of cards.
+
 ### States
 
 - default
@@ -2938,8 +3086,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Requirements
 
-- Provide a heading for meaningful sections.
+- Provide a heading for meaningful sections: a p.u-heading for a small group, or a real h2 (u-section-heading) when the panel starts a section of the page.
 - Avoid nested cards when a divider would suffice.
+- A panel is a plain block that holds its children: it sets padding, border, radius and surface and nothing about layout. Arrange panels with u-stack, u-grid or u-sidebar, not by styling the panel.
+- For meaning add one modifier (u-panel--info, --success, --warning or --danger); it draws the shared marker and an edge, and the message still says it in words.
 
 ### Customization
 
@@ -2973,6 +3123,15 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
   <p class="u-heading">Inspection report needed</p>
   <p>Order it before the November 25 closing.</p>
 </div>
+```
+
+### Recipe: A section panel with a meaning
+
+```html
+<section class="u-panel u-panel--warning" aria-labelledby="inspection-title">
+  <h2 id="inspection-title" class="u-section-heading">Inspection report needed</h2>
+  <p>Order it before the November 25 closing.</p>
+</section>
 ```
 
 ---
@@ -3775,6 +3934,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - Use a native input type=range inside a labelled u-field.
 - Show the chosen value as text next to the control when it matters, and keep it equal to the input's value.
+- For a price range use two whole-number fields under one legend (the field entry's price-range recipe), not two sliders: a native range input has one thumb and gives no way to type an exact price.
 
 ### Customization
 
@@ -7014,6 +7174,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - Combine search and status filters; announce result count; Clear restores all records and focuses search.
 - Replace fixture copy and persistence with application-owned data and policy.
 - Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM.
+- u-toolbar is the row for the controls: u-field children and buttons, wrapping; it needs no script (see the layout foundation).
 
 ### Customization
 
