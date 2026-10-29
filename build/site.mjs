@@ -257,8 +257,7 @@ function searchForm(root, where) {
   const id = `s-q-${++searchCount}`;
   return `<form class="u-search s-search s-search--${where}" role="search" aria-label="${SEARCH_LABEL[where]}" data-s-search="${root}docs/search.json" action="${root}docs/" hidden><label class="u-sr" for="${id}">Search components, patterns and guides</label><svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-search" /></svg><input class="u-search__input" id="${id}" type="search" placeholder="Search" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" data-s-search-input /><ul class="s-results" id="${id}-list" role="listbox" aria-label="Results" hidden></ul><p class="u-sr" role="status" data-s-search-status></p></form>`;
 }
-const docsSearch = (root) =>
-  `${searchForm(root, "header")}<a class="u-icon-button s-docs-link" href="${root}docs/" aria-label="All components" title="All components"><svg class="u-icon u-icon--20" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-layout-grid" /></svg></a>`;
+const docsSearch = (root) => searchForm(root, "header");
 
 function makeHeader(root, isPlayground, current = isPlayground ? "playground" : "docs") {
   return `<header class="u-shell-header">
@@ -885,6 +884,10 @@ let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
   .replace("<!--marks-->", marks.join("\n"))
   .replace("<!--header-->", makeHeader("./", false))
   .replace("</body>", `${resourceFooter("./")}<script type="module" src="docs-search.js"></script></body>`)
+  .replace(
+    '<link rel="stylesheet" href="site.css" />',
+    '<link rel="stylesheet" href="site.css" />\n    <link rel="stylesheet" href="docs-page.css" />',
+  )
   .replace("</head>", headExtras("./", "playground/"));
 const left = html.match(/\{\{\w+\}\}|<!--[\w:-]+/);
 if (left) throw new Error(`site/index.html: unfilled placeholder ${left[0]}`);

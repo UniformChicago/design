@@ -83,7 +83,8 @@ test("docs and Playground share one header: same position, size and controls", a
       return {
         header: box(document.querySelector(".u-shell-header")),
         brand: box(document.querySelector(".s-brand")),
-        controls: [...document.querySelectorAll(".u-shell-header__actions > *")].map(box),
+        // The docs pages add a search field before the shared controls; the controls themselves match.
+        controls: [...document.querySelectorAll(".u-shell-header__actions > :not(.s-search)")].map(box),
       };
     });
   };
@@ -276,8 +277,9 @@ test("the sidebar filter: / focuses it, 'status' finds Tags, a sentence lands on
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(SITE + "/");
   await page.evaluate(() => document.fonts.ready);
-  await page.keyboard.press("/");
+  // "/" now reaches the site search (tests/docs-pages.spec.mjs); the sidebar filter is a click away.
   const filter = page.locator(".s-side [data-s-filter-input]");
+  await filter.click();
   await expect(filter).toBeFocused();
   await filter.fill("status");
   await expect(page.locator('.s-side li:not([hidden]) a[href="#tags"]')).toBeVisible();
@@ -321,7 +323,7 @@ test("on a phone, Contents opens a grouped sheet with the same filter and replac
   const sheet = page.getByRole("dialog", { name: "Contents" });
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".u-overlay__header")).toBeVisible();
-  await expect(sheet.locator(".s-group")).toHaveCount(5);
+  await expect(sheet.locator(".s-group")).toHaveCount(6); // five groups and Reference
   const filter = sheet.locator("[data-s-filter-input]");
   await filter.fill("status");
   await expect(sheet.locator('li:not([hidden]) a[href="#tags"]')).toBeVisible();

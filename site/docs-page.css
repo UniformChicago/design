@@ -177,12 +177,6 @@
     display: none;
   }
 }
-/* With the field on screen, the plain link is redundant on wide screens. */
-@media (min-width: 48.01em) {
-  :root[data-s-search="on"] .s-docs-link {
-    display: none;
-  }
-}
 .s-search--sheet {
   margin: 0 var(--u-space-4) var(--u-space-3);
 }
@@ -252,11 +246,4 @@
 .s-results__none {
   padding: var(--u-space-3);
   color: var(--u-color-on-surface-muted);
-}
-
-/* A phone's header has no room for a fifth control: the breadcrumb and Contents lead to the same list. */
-@media (max-width: 26em) {
-  .s-docs-link {
-    display: none;
-  }
 }
