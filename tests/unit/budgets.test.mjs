@@ -27,9 +27,11 @@ test("the limits are the documented ones and the total keeps a backstop", () => 
   assert.deepEqual(Object.keys(ENTRY_LIMITS).sort(), [
     "components/charts",
     "patterns/map-list",
+    "patterns/multi-step-intake",
     "patterns/property-detail",
+    "patterns/status-dashboard",
   ]);
-  assert.equal(budgets["catalog.json"], 84000);
+  assert.equal(budgets["catalog.json"], 87000);
 });
 
 // The behavior layer: every file in dist/behaviors/ has a budget (its own line, or the part ceiling for a part
