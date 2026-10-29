@@ -90,7 +90,6 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-search__input`
 - `u-field`
 - `u-segmented`
-- `u-intake__timeline`
 - `u-segmented__track`
 - `u-segmented__option`
 - `u-segmented__input`
@@ -106,8 +105,6 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-facts--stacked`
 - `u-intake__actions`
 - `u-intake__done`
-- `u-intake__reference`
-- `u-intake__next-title`
 - `u-intake__next`
 - `u-actions`
 - `u-intake__note`
@@ -209,7 +206,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
           >Enter an amount in whole dollars, like 650,000.</span
         >
       </div>
-      <fieldset class="u-segmented u-intake__timeline">
+      <fieldset class="u-segmented">
         <legend>Timeline</legend>
         <div class="u-segmented__track">
           <label class="u-segmented__option"
@@ -306,9 +303,9 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
   <section class="u-panel u-intake__done" id="done" aria-labelledby="done-title" hidden>
     <span class="u-tag u-tag--ok">Request received</span>
     <h2 class="u-section-heading" id="done-title" tabindex="-1">Thanks, we have your request</h2>
-    <p class="u-intake__reference">Reference <strong id="reference">DR-000000</strong></p>
+    <p>Reference <strong id="reference">DR-000000</strong></p>
     <p>An agent replies within 1 business day.</p>
-    <h3 class="u-intake__next-title">What happens next</h3>
+    <h3 class="u-section-heading">What happens next</h3>
     <ol class="u-intake__next">
       <li>An agent who knows <span id="done-area">your area</span> reads your request.</li>
       <li>They email or call you within 1 business day.</li>

@@ -27,7 +27,10 @@
     "Example controllers are examples; application backend, authorization and regulatory rules are not supplied.",
     "Back, the progress cue, the Saved tag and the review are unavailable, and not shown, without JavaScript."
   ],
-  "verification": ["npx playwright test tests/no-js/multi-step-intake.spec.mjs"],
+  "verification": [
+    "npx playwright test tests/intake.spec.mjs",
+    "npx playwright test tests/no-js/multi-step-intake.spec.mjs"
+  ],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["step-list.css", "form.css", "intake.css"],

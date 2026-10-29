@@ -1,14 +1,8 @@
-/* Dashboard: one page for the day. The first thing is the hero action, the single decision that cannot wait, with
-   the drafted work, what it changes and the review bar under it (review.css). Figures follow as stats
-   (stats.css), then a ranked attention list, the next dates and the activity with who did what.
-     <div class="u-dashboard">
-       <section class="u-panel u-panel--warning u-hero-action"> title · drafted message · diff · review bar </section>
-       <dl class="u-stats">…</dl>
-       <div class="u-columns"> <ol class="u-dashboard__queue"> · <ol class="u-dashboard__calendar"> </div>
-       <ul class="u-activity"><li><div class="u-dashboard__entry"><span class="u-avatar u-dashboard__actor"> … </li></ul>
-     </div>
-   On a phone the hero comes first, as it does on a wide screen. When it is decided it fades out (opacity only, and
-   not at all under reduced motion) and a calm panel takes its place. */
+/* Dashboard: one page for the day. The first thing is the hero action, the one decision that cannot wait, with the
+   drafted work, what it changes (diff.css) and the review bar (review.css). Figures follow as stats (stats.css),
+   then a ranked attention list, the next dates and the activity with who did what. On a phone the hero comes
+   first too. When it is decided it fades out (opacity only, not at all under reduced motion) and a calm panel
+   takes its place. */
 .u-dashboard {
   display: grid;
   gap: var(--u-space-5);
@@ -24,6 +18,12 @@
   gap: var(--u-space-4);
 }
 
+.u-hero-action > *,
+.u-hero-action__head > *,
+.u-hero-action__message > * {
+  margin-block: 0;
+}
+
 /* The app shell tightens panel padding; the ledger marker still needs its room at the inline start. */
 .u-app .u-panel.u-hero-action {
   padding-inline-start: calc(var(--u-space-4) + 1.25em + var(--u-space-3));
@@ -34,24 +34,6 @@
   inset-inline-start: var(--u-space-4);
 }
 
-.u-hero-action > * {
-  margin-block: 0;
-}
-
-/* The calm state: the same place, nothing to decide, so it is quieter and closer set. */
-.u-hero-action--calm {
-  gap: var(--u-space-1);
-}
-
-.u-hero-action__head {
-  display: grid;
-  gap: var(--u-space-1);
-}
-
-.u-hero-action__head > * {
-  margin: 0;
-}
-
 .u-hero-action__message {
   display: grid;
   gap: var(--u-space-2);
@@ -59,10 +41,6 @@
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface);
-}
-
-.u-hero-action__message > p {
-  margin: 0;
 }
 
 .u-hero-action__to {
@@ -76,9 +54,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .u-hero-action {
-    transition-property: opacity;
-    transition-duration: var(--u-motion-duration-fast);
-    transition-timing-function: var(--u-motion-easing-standard);
+    transition: opacity var(--u-motion-duration-fast) var(--u-motion-easing-standard);
   }
 }
 
@@ -86,12 +62,9 @@
   opacity: 0;
 }
 
-/* The ranked list: a number, the work, and its due date as a ledger tag. */
 .u-dashboard__queue,
 .u-dashboard__calendar,
 .u-dashboard__setup {
-  display: grid;
-  gap: 0;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -122,31 +95,24 @@
   counter-increment: rank;
 }
 
-.u-dashboard__queue > li > div {
-  min-inline-size: 0;
-}
-
-.u-dashboard__queue > li > div > .u-dashboard__item::before {
+.u-dashboard__queue .u-dashboard__item::before {
   content: counter(rank) ". ";
   color: var(--u-color-on-surface-muted);
-  font-variant-numeric: tabular-nums;
 }
 
 .u-dashboard__queue > li > .u-tag {
   flex: none;
 }
 
-.u-dashboard__item {
+.u-dashboard__item,
+.u-dashboard :is(.u-dashboard__queue, .u-dashboard__calendar) .u-hint {
   margin: 0;
+}
+
+.u-dashboard__item {
   font-weight: 600;
 }
 
-.u-dashboard__queue .u-hint,
-.u-dashboard__calendar .u-hint {
-  margin: 0;
-}
-
-/* The next dates: a small calendar tile, then what happens. */
 .u-dashboard__calendar > li {
   justify-content: flex-start;
   align-items: center;
@@ -155,8 +121,8 @@
 .u-dashboard__date {
   display: grid;
   flex: none;
+  place-content: center;
   justify-items: center;
-  align-content: center;
   inline-size: 3.5rem;
   block-size: 3.5rem;
   border: 1px solid var(--u-color-border-strong);
@@ -168,20 +134,16 @@
 .u-dashboard__date > span {
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-label);
-  text-transform: uppercase;
 }
 
 .u-dashboard__date > strong {
   font-size: var(--u-font-size-heading);
-  font-variant-numeric: tabular-nums;
 }
 
-/* Activity: who did it, in a small marker, then what and the provenance. */
 .u-dashboard__entry {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   gap: var(--u-space-3);
-  align-items: start;
 }
 
 .u-dashboard__entry p {
@@ -195,15 +157,10 @@
   font-size: var(--u-font-size-label);
 }
 
-/* The assistant's marker is dashed and set in the mono face, as agent provenance is. */
-.u-dashboard__actor[data-u-actor="agent"] {
+.u-dashboard__actor--agent {
   border: 1px dashed var(--u-color-border-strong);
   background: transparent;
   font-family: var(--u-font-mono);
-}
-
-.u-dashboard__setup > li > a {
-  font-weight: 600;
 }
 
 .u-dashboard__footer {
@@ -214,10 +171,6 @@
   gap: var(--u-space-3);
 }
 
-.u-dashboard__footer > .u-hint {
-  margin: 0;
-}
-
-.u-dashboard__footer > .u-segmented {
+.u-dashboard__footer > * {
   margin: 0;
 }

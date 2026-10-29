@@ -4429,7 +4429,7 @@ Limitations: Example controllers are examples; application backend, authorizatio
           >Enter an amount in whole dollars, like 650,000.</span
         >
       </div>
-      <fieldset class="u-segmented u-intake__timeline">
+      <fieldset class="u-segmented">
         <legend>Timeline</legend>
         <div class="u-segmented__track">
           <label class="u-segmented__option"
@@ -4526,9 +4526,9 @@ Limitations: Example controllers are examples; application backend, authorizatio
   <section class="u-panel u-intake__done" id="done" aria-labelledby="done-title" hidden>
     <span class="u-tag u-tag--ok">Request received</span>
     <h2 class="u-section-heading" id="done-title" tabindex="-1">Thanks, we have your request</h2>
-    <p class="u-intake__reference">Reference <strong id="reference">DR-000000</strong></p>
+    <p>Reference <strong id="reference">DR-000000</strong></p>
     <p>An agent replies within 1 business day.</p>
-    <h3 class="u-intake__next-title">What happens next</h3>
+    <h3 class="u-section-heading">What happens next</h3>
     <ol class="u-intake__next">
       <li>An agent who knows <span id="done-area">your area</span> reads your request.</li>
       <li>They email or call you within 1 business day.</li>
@@ -5266,7 +5266,7 @@ Limitations: Example controllers are examples; the kit does not send, apply or u
   </section>
 
   <section
-    class="u-panel u-panel--success u-hero-action u-hero-action--calm"
+    class="u-panel u-panel--success u-hero-action"
     id="all-clear"
     data-u-views="clear"
     aria-labelledby="all-clear-title"
@@ -5408,7 +5408,7 @@ Limitations: Example controllers are examples; the kit does not send, apply or u
     <ul class="u-activity" id="timeline">
       <li>
         <div class="u-dashboard__entry">
-          <span class="u-avatar u-dashboard__actor" data-u-actor="agent" aria-hidden="true">DA</span>
+          <span class="u-avatar u-dashboard__actor u-dashboard__actor--agent" aria-hidden="true">DA</span>
           <div>
             <p>Drafted the counter email for The Northfield Brick Bungalow</p>
             <p class="u-provenance" data-u-source="agent">
@@ -5444,7 +5444,7 @@ Limitations: Example controllers are examples; the kit does not send, apply or u
       </li>
       <li>
         <div class="u-dashboard__entry">
-          <span class="u-avatar u-dashboard__actor" data-u-actor="agent" aria-hidden="true">DA</span>
+          <span class="u-avatar u-dashboard__actor u-dashboard__actor--agent" aria-hidden="true">DA</span>
           <div>
             <p>Drafted the listing description for The Cedar &amp; Glass Courtyard Residence</p>
             <p class="u-provenance" data-u-source="agent">

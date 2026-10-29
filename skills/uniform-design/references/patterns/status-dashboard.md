@@ -89,7 +89,6 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-button--danger`
 - `u-review__status`
 - `u-panel--success`
-- `u-hero-action--calm`
 - `u-stats`
 - `u-stat`
 - `u-stat__note`
@@ -106,6 +105,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 - `u-dashboard__entry`
 - `u-avatar`
 - `u-dashboard__actor`
+- `u-dashboard__actor--agent`
 - `u-dashboard__setup`
 - `u-stack`
 - `u-skeleton`
@@ -218,7 +218,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
   </section>
 
   <section
-    class="u-panel u-panel--success u-hero-action u-hero-action--calm"
+    class="u-panel u-panel--success u-hero-action"
     id="all-clear"
     data-u-views="clear"
     aria-labelledby="all-clear-title"
@@ -360,7 +360,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
     <ul class="u-activity" id="timeline">
       <li>
         <div class="u-dashboard__entry">
-          <span class="u-avatar u-dashboard__actor" data-u-actor="agent" aria-hidden="true">DA</span>
+          <span class="u-avatar u-dashboard__actor u-dashboard__actor--agent" aria-hidden="true">DA</span>
           <div>
             <p>Drafted the counter email for The Northfield Brick Bungalow</p>
             <p class="u-provenance" data-u-source="agent">
@@ -396,7 +396,7 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
       </li>
       <li>
         <div class="u-dashboard__entry">
-          <span class="u-avatar u-dashboard__actor" data-u-actor="agent" aria-hidden="true">DA</span>
+          <span class="u-avatar u-dashboard__actor u-dashboard__actor--agent" aria-hidden="true">DA</span>
           <div>
             <p>Drafted the listing description for The Cedar &amp; Glass Courtyard Residence</p>
             <p class="u-provenance" data-u-source="agent">

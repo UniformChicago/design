@@ -23,7 +23,7 @@
   "limitations": [
     "Example controllers are examples; the kit does not send, apply or undo anything: the page's uniform:review listener does."
   ],
-  "verification": ["npx playwright test tests/dashboard.spec.mjs", "npm run test:a11y"],
+  "verification": ["npx playwright test tests/dashboard.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
   "css": ["dashboard.css"],
