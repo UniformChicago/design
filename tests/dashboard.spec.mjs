@@ -27,7 +27,7 @@ test("the hero action comes first and states what each choice does", async ({ pa
   await expect(hero.locator(".u-diff del")).toContainText("$625,000");
   await expect(hero.locator(".u-provenance__who").first()).toHaveText("Drafted by assistant");
   for (const id of ["hero-approve", "hero-edit", "hero-reject"])
-    await expect(page.locator(`#${id}`)).toContainText(/^(Approve|Edit|Reject): /);
+    await expect(page.locator(`#${id}`)).toContainText(/^\s*(Approve|Edit|Reject): /);
   await expect(approve(page)).toHaveAccessibleDescription(/sends the email to Tobias Merrifield/);
   // Hero first: above the figures on every width, so on a phone it leads.
   const [h, k] = await Promise.all([hero.boundingBox(), page.locator("#kpis").boundingBox()]);
@@ -76,7 +76,7 @@ test("under reduced motion the hero is gone at once", async ({ page }) => {
   await page.goto(url);
   await approve(page).click();
   await expect(page.locator("#hero")).toBeHidden({ timeout: 100 });
-  await expect(page.locator("#all-clear")).toBeFocused();
+  await expect(page.locator("#all-clear-title")).toBeFocused();
 });
 
 test("rejecting records it, sends nothing and can be undone", async ({ page }) => {

@@ -71,7 +71,7 @@ test("workspace combines search and status filters and clears empty results", as
 
 test("mobile masthead stays compact and exposes navigation on demand", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base);
+  await page.goto(base + "dashboard.html");
   const bounds = await page.locator(".u-app__nav").boundingBox();
   expect(bounds.height).toBeLessThanOrEqual(80);
   await expect(page.getByRole("navigation", { name: "Mobile patterns" })).toBeHidden();
