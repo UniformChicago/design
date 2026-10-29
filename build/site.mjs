@@ -14,6 +14,14 @@ import { loadIcons, browserPage } from "./icons.mjs";
 import { routes } from "./patterns.mjs";
 import { propertyPages } from "./property-pages.mjs";
 import { presets } from "../gallery/presets.js";
+import {
+  buildModels,
+  referencesBySection,
+  navTree,
+  renderPage,
+  renderIndex,
+  searchIndex,
+} from "./docs-pages.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = join(ROOT, "site");
@@ -237,12 +245,26 @@ const semantic = STATES.map(
 
 const HEADER_SVG_GH = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
 
+// Site search (build/docs-pages.mjs builds its index; site/docs-search.js runs it). The form stays hidden until the
+// script runs; the "All components" link is the same list as a plain page, and is always there.
+let searchCount = 0;
+const SEARCH_LABEL = {
+  header: "Search all pages",
+  sheet: "Search all pages from contents",
+  page: "Search all pages on this page",
+};
+function searchForm(root, where) {
+  const id = `s-q-${++searchCount}`;
+  return `<form class="u-search s-search s-search--${where}" role="search" aria-label="${SEARCH_LABEL[where]}" data-s-search="${root}docs/search.json" action="${root}docs/" hidden><label class="u-sr" for="${id}">Search components, patterns and guides</label><svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-search" /></svg><input class="u-search__input" id="${id}" type="search" placeholder="Search" role="combobox" aria-expanded="false" aria-controls="${id}-list" aria-autocomplete="list" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" data-s-search-input /><ul class="s-results" id="${id}-list" role="listbox" aria-label="Results" hidden></ul><p class="u-sr" role="status" data-s-search-status></p></form>`;
+}
+const docsSearch = (root) => searchForm(root, "header");
+
 function makeHeader(root, isPlayground, current = isPlayground ? "playground" : "docs") {
   return `<header class="u-shell-header">
       <a href="${root}" class="s-brand" aria-label="Uniform Design components" title="Components"${current === "docs" ? ' aria-current="page"' : ""}
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
-      <span class="u-shell-header__actions">
+      <span class="u-shell-header__actions">${["docs", "docs-page"].includes(current) ? docsSearch(root) : ""}
         <nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
         <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
         <a class="u-icon-button" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
@@ -741,6 +763,12 @@ for (const id of Object.keys(SECTIONS)) {
   if (SECTIONS[id].group === "components" && !subOf(id))
     throw new Error(`site section "${id}" needs a sub-group`);
 }
+// --- Reference pages: one model per catalog entry (the build throws when an entry lacks a field).
+const catalog = JSON.parse(readFileSync(join(ROOT, "dist/catalog.json"), "utf8"));
+const cdn = JSON.parse(readFileSync(join(ROOT, "dist/cdn.json"), "utf8"));
+const docModels = buildModels(catalog, { sections: SECTIONS, keywords: KEYWORDS, subOf });
+const docTree = navTree(docModels);
+const docRefs = referencesBySection(docModels);
 const NAV_GROUPS = [
   ["start", "Start"],
   ["foundations", "Foundations"],
@@ -766,10 +794,24 @@ const buildNav = (order) => {
     } else body = `<ul class="u-nav">${own.map(item).join("")}</ul>`;
     return `<div class="s-navgroup"><p class="s-group"><a href="#${own[0].id}">${label}</a></p>${body}</div>`;
   });
+  groups.push(
+    `<div class="s-navgroup"><p class="s-group"><a href="docs/">Reference</a></p><ul class="u-nav"><li data-s-keys="reference all components patterns pages every page full reference"><a href="docs/">All components and patterns</a></li></ul></div>`,
+  );
   return groups.join("");
 };
 const filterForm = (id, name) =>
   `<form class="u-search s-filter" role="search" aria-label="${name}" data-s-filter hidden><label class="u-sr" for="${id}">Find a component</label><svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-search" /></svg><input class="u-search__input" id="${id}" type="search" placeholder="Find a component" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" data-s-filter-input /><button class="u-icon-button u-search__clear" type="button" aria-label="Clear filter" disabled><svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg></button></form><p class="u-hint s-nomatch" data-s-nomatch hidden>Nothing matches. Try another word, such as status or photo.</p>`;
+
+// "Full reference →" under a section's heading: the generated page(s) behind it.
+const homeSections = [];
+const fullReference = (id) => {
+  const pages = docRefs.get(id);
+  if (!pages) return "";
+  const links = pages.map(
+    (m) => `<a href="docs/${m.id}/">${pages.length === 1 ? "Full reference" : esc(m.title)} &rarr;</a>`,
+  );
+  return `<p class="s-ref">${pages.length > 1 ? "Full reference: " : ""}${links.join(" ")}</p>`;
+};
 
 // The section template, applied to every <section> of site/index.html.
 const renderSections = (source) => {
@@ -783,6 +825,7 @@ const renderSections = (source) => {
       if (!s) throw new Error(`site/index.html: section "${id}" has no entry in the section data`);
       seen.add(id);
       order.push({ id, title });
+      homeSections.push({ id, title, purpose: s.purpose, keywords: `${title} ${KEYWORDS[id]}` });
       let band = "";
       const group = GROUPS[s.group];
       if (group && !seenGroups.has(s.group)) {
@@ -793,7 +836,7 @@ const renderSections = (source) => {
       return `${band}<section id="${id}" aria-labelledby="${hid}" class="s-section">
           <h2 id="${hid}" class="s-h2">${title}<a class="s-anchor" href="#${id}" aria-label="Link to ${esc(title)}">#</a></h2>
           <p class="s-purpose">${s.purpose}</p>
-          <p class="s-use"><strong>Use when</strong> ${s.useWhen}. <strong>Use instead</strong> ${s.useInstead}.</p>${body}<a class="s-top" href="#main">Back to top</a>
+          <p class="s-use"><strong>Use when</strong> ${s.useWhen}. <strong>Use instead</strong> ${s.useInstead}.</p>${fullReference(id)}${body}<a class="s-top" href="#main">Back to top</a>
         </section>`;
     },
   );
@@ -802,7 +845,10 @@ const renderSections = (source) => {
   return out
     .replaceAll("<!--nav-->", buildNav(order))
     .replace("<!--filter:side-->", filterForm("s-filter", "Find in the sidebar"))
-    .replace("<!--filter:sheet-->", filterForm("s-filter-sheet", "Find in contents"));
+    .replace(
+      "<!--filter:sheet-->",
+      searchForm("./", "sheet") + filterForm("s-filter-sheet", "Find in contents"),
+    );
 };
 
 // --- Page
@@ -837,7 +883,11 @@ let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
   .replace("<!--radius-->", radius.join("\n"))
   .replace("<!--marks-->", marks.join("\n"))
   .replace("<!--header-->", makeHeader("./", false))
-  .replace("</body>", `${resourceFooter("./")}</body>`)
+  .replace("</body>", `${resourceFooter("./")}<script type="module" src="docs-search.js"></script></body>`)
+  .replace(
+    '<link rel="stylesheet" href="site.css" />',
+    '<link rel="stylesheet" href="site.css" />\n    <link rel="stylesheet" href="docs-page.css" />',
+  )
   .replace("</head>", headExtras("./", "playground/"));
 const left = html.match(/\{\{\w+\}\}|<!--[\w:-]+/);
 if (left) throw new Error(`site/index.html: unfilled placeholder ${left[0]}`);
@@ -854,6 +904,8 @@ for (const f of [
   "icons-page.css",
   "icons-page.js",
   "map-demo.js",
+  "docs-page.css",
+  "docs-search.js",
 ])
   cpSync(join(SITE, f), join(OUT, f));
 // The one theme script lives with the workflow pages; the docs, Playground and patterns load this copy.
@@ -1203,6 +1255,57 @@ for (const page of propertyPages(ROOT, SITE_URL)) {
       ),
   );
 }
+// Reference pages: /docs/<id>/ for every catalog entry, the /docs/ index and the search index.
+const docsShell = {
+  routes,
+  stacked: STACKED,
+  exampleSource,
+  codeBlock,
+  searchForm,
+  head: (root) => headExtras(root, `${root}playground/`, false),
+  header: (root) => makeHeader(root, false, "docs-page"),
+  footer: (root, menu) =>
+    `${resourceFooter(root)}${menu ? `<script src="${root}dist/context-menu.js" defer></script>` : ""}<script type="module" src="${root}shell.js"></script><script src="${root}dist/interactions.js" defer></script><script type="module" src="${root}docs.js"></script><script type="module" src="${root}docs-search.js"></script>`,
+};
+mkdirSync(join(OUT, "docs"));
+for (const model of docModels) {
+  mkdirSync(join(OUT, "docs", model.id));
+  writeFileSync(
+    join(OUT, "docs", model.id, "index.html"),
+    renderPage(model, docModels, docTree, docsShell, ROOT, cdn),
+  );
+}
+writeFileSync(join(OUT, "docs/index.html"), renderIndex(docModels, docTree, docsShell));
+const TOOLS = [
+  {
+    u: "playground/",
+    t: "Playground",
+    d: "Edit starters and see them live.",
+    k: "playground, try, editor, starters, preview",
+  },
+  {
+    u: "theme/",
+    t: "Theme builder",
+    d: "Make a brand of your own.",
+    k: "theme, brand, colors, logo, light, dark, stylesheet",
+  },
+  { u: "icons/", t: "Icons", d: "Browse and copy every icon.", k: "icons, glyphs, sprite, symbols, lucide" },
+  {
+    u: "agent/",
+    t: "Agents",
+    d: "The machine-readable contract for AI agents.",
+    k: "agent, ai, mcp, catalog, llms",
+  },
+  {
+    u: "dist/catalog.json",
+    t: "Design catalog",
+    d: "Every component and pattern as JSON.",
+    k: "catalog, json, api, contract, machine readable",
+  },
+];
+writeFileSync(join(OUT, "docs/search.json"), JSON.stringify(searchIndex(docModels, homeSections, TOOLS)));
+const DOC_PAGES = ["docs/index.html", ...docModels.map((m) => `docs/${m.id}/index.html`)];
+
 for (const f of ["og.png", "apple-touch-icon.png"]) cpSync(join(SITE, f), join(OUT, f));
 for (const p of [
   "index.html",
@@ -1215,6 +1318,8 @@ for (const p of [
   "workflows/calculator.html",
   "agent/index.html",
   "theme/index.html",
+  "icons/index.html",
+  ...DOC_PAGES,
   ...propertyShares.keys(),
 ]) {
   const file = join(OUT, p);
@@ -1284,6 +1389,8 @@ for (const p of [
   "workflows/calculator.html",
   "agent/index.html",
   "theme/index.html",
+  "icons/index.html",
+  ...DOC_PAGES,
   ...routes.map((route) => `workflows/previews/${route.file}`),
 ])
   bust(join(OUT, p), ATTR);
