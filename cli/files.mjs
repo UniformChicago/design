@@ -1,7 +1,7 @@
 // Finding an adopter's source files: skips dependencies, build output, version control, hidden folders,
 // binary files and copies of the kit itself, and honors --ignore globs.
 import { existsSync, lstatSync, readdirSync, readFileSync, realpathSync, statSync } from "node:fs";
-import { basename, join, relative, resolve, sep } from "node:path";
+import { basename, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { UsageError } from "./theme.mjs";
 
 const SKIP_DIRS = new Set(["node_modules", "dist", ".git", "bower_components", "coverage"]);
@@ -39,6 +39,14 @@ export function ignored(path, globs) {
     if (glob.includes("/")) return re.test(posix);
     return posix.split("/").some((_, i, parts) => re.test(parts.slice(i).join("/")) || re.test(parts[i]));
   });
+}
+
+// How a file is named in output: relative to the working folder, or absolute when it lies outside it
+// (never "../../../tmp/…", which reads as a different place from every folder).
+export function displayPath(cwd, abs) {
+  const rel = relative(cwd, abs);
+  if (!rel) return basename(abs);
+  return rel === ".." || rel.startsWith(`..${sep}`) || isAbsolute(rel) ? abs : rel;
 }
 
 // A folder that holds a copy of the kit's dist files (for example one a sync script copies into public/).
@@ -80,9 +88,9 @@ export function collect(paths, { cwd, ignore = [] }) {
   const roots = [];
   const inside = (real) => roots.some((root) => real === root || real.startsWith(root + sep));
   const visit = (abs, root, explicit) => {
-    const rel = relative(cwd, abs) || basename(abs);
+    const rel = displayPath(cwd, abs);
     if (!explicit && ignored(relative(root, abs), ignore)) return;
-    if (ignore.length && ignored(rel, ignore)) return;
+    if (ignore.length && ignored(relative(cwd, abs) || rel, ignore)) return;
     let real;
     let stat;
     try {

@@ -57,7 +57,7 @@ export function entriesUsing(classes) {
 // A dependency line from the catalog is either a file ("widgets.css"), a file with a condition
 // ("charts.js (only to draw from live data)") or a setup call ("UniformInteractions.mount(document)").
 export function parseDependency(text) {
-  const file = /^([\w./-]+\.(?:css|m?js))(?:\s+\((.+)\))?$/.exec(text);
+  const file = /^([\w./-]+\.(?:css|m?js|svg))(?:\s+\((.+)\))?$/.exec(text);
   if (file) return { type: "file", file: file[1], condition: file[2] || null };
   return { type: "call", call: text };
 }
