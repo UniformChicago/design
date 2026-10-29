@@ -17,6 +17,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 - Use a native input type=range inside a labelled u-field.
 - Show the chosen value as text next to the control when it matters, and keep it equal to the input's value.
+- For a price range use two whole-number fields under one legend (the field entry's price-range recipe), not two sliders: a native range input has one thumb and gives no way to type an exact price.
 
 ## Customization
 

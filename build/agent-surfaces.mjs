@@ -6,6 +6,7 @@
 // agentSurfaces() is pure and deterministic: same inputs, same bytes. build/build.mjs adds the result to dist/.
 import { readFileSync } from "node:fs";
 import { designTools } from "../agent/api.mjs";
+import { startMarkdown, verifyMarkdown } from "./agent-guide.mjs";
 
 export const SITE_URL = "https://design.uniformrealestate.com";
 const SHADCN_SCHEMA = "https://ui.shadcn.com/schema";
@@ -237,6 +238,7 @@ function entryMarkdown(item, kind, depth = 1) {
     `${h(1)} ${item.title} (${item.id})`,
     `> ${item.purpose}`,
     `${kind}. Maturity: ${item.maturity}. Introduced: ${item.introduced}. Module: ${item.module}.`,
+    ...(item.useWhen ? [`${h(2)} Use when\n\n${item.useWhen}`] : []),
     ...(item.components ? [`${h(2)} Components\n\n${list(item.components.map((id) => `\`${id}\``))}`] : []),
     `${h(2)} States\n\n${list(item.states)}`,
     `${h(2)} Requirements\n\n${list(item.requirements)}`,
@@ -248,7 +250,16 @@ function entryMarkdown(item, kind, depth = 1) {
   if (item.integration)
     parts.push(`${h(2)} Integration\n\n\`\`\`json\n${JSON.stringify(item.integration, null, 2)}\n\`\`\``);
   parts.push(`${h(2)} Markup\n\n\`\`\`html\n${item.markup.trimEnd()}\n\`\`\``);
+  parts.push(...recipeParts(item, h));
   return parts.join("\n\n") + "\n";
+}
+
+// Named markup examples beside an entry's main markup (a shown error, a price range, a no-script fallback).
+function recipeParts(item, h) {
+  return (item.recipes || []).map(
+    (r) =>
+      `${h(2)} Recipe: ${r.title}\n\n${r.note ? `${r.note}\n\n` : ""}\`\`\`html\n${r.markup.trimEnd()}\n\`\`\``,
+  );
 }
 
 function llms({ catalog }) {
@@ -268,7 +279,11 @@ function llms({ catalog }) {
         `# ${item.title} (${item.id})`,
         `> ${item.purpose}`,
         `Foundation. Maturity: ${item.maturity}. Introduced: ${item.introduced}.`,
+        ...(item.useWhen ? [`## Use when\n\n${item.useWhen}`] : []),
+        ...(item.blocks?.length ? [`## Classes\n\n${list(item.blocks.map((c) => `\`${c}\``))}`] : []),
+        ...(item.requirements?.length ? [`## Requirements\n\n${list(item.requirements)}`] : []),
         ...(item.limitations?.length ? [`## Limitations\n\n${list(item.limitations)}`] : []),
+        ...recipeParts(item, (n) => "#".repeat(n)),
       ].join("\n\n") + "\n";
   const docs = [
     [
@@ -300,7 +315,9 @@ function llms({ catalog }) {
     [
       `# Uniform Design`,
       `> ${summary}`,
-      `Read the usage rules first (the Rules section of [the full text](${SITE_URL}/llms-full.txt)), then fetch the component or pattern you need. Use the markup as given, take every color from a \`--u-*\` token, and validate the result with the \`validate_markup\` tool or \`npm run lint:design\`. Preview components are not certified.`,
+      `Read the usage rules first (the Rules section of [the full text](${SITE_URL}/llms-full.txt)), then fetch the component or pattern you need. Use the markup as given, take every color from a \`--u-*\` token, and check the result as the Verify your page section describes. Preview components are not certified.`,
+      startMarkdown(catalog),
+      verifyMarkdown(),
       `## Docs\n\n${docs.map((d) => link(...d)).join("\n")}`,
       ...kinds.map(
         ([key, heading]) =>
@@ -314,6 +331,7 @@ function llms({ catalog }) {
       `# Uniform Design`,
       `> ${summary}`,
       `## Rules\n\n${list(catalog.rules)}`,
+      startMarkdown(catalog),
       `## Usage\n\n${list([
         "Find the entry: list the catalog, or call the list_design tool.",
         "Fetch its contract (get_component, get_pattern or get_recipe) and use the exact markup, replacing content and ids.",
@@ -321,6 +339,7 @@ function llms({ catalog }) {
         "Take every color, size and radius from a --u-* custom property; set data-u-theme, data-u-brand or data-u-contrast to change theme.",
         "Run validate_markup or npm run lint:design on the result, then run browser and accessibility checks in the application.",
       ])}`,
+      verifyMarkdown(),
       `## Theme attributes\n\n${list(attributes.map(([name, values]) => `\`${name}\`: ${values.join(", ")}`))}`,
       `## Globals\n\n${list(Object.entries(catalog.api.globals).map(([n, d]) => `\`${n}\`: ${d}`))}`,
       `## Events\n\n${list(Object.entries(catalog.api.events).map(([n, d]) => `\`${n}\`: ${d}`))}`,

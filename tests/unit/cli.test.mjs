@@ -577,3 +577,43 @@ test("doctor accepts interactions.js in place of the behaviors/ files, and names
   assert.equal(without.length, 1);
   assert.match(without[0], /behaviors\/dialog\.js/);
 });
+
+test("doctor keys the searchable-collection pattern on data-u-collection, not on the shared u-toolbar", async () => {
+  const page = (attrs) =>
+    `<!doctype html><html lang="en"><head><link rel="stylesheet" href="uniform/design.css"></head>` +
+    `<body class="u-root"><form class="u-toolbar"${attrs}><div class="u-field"><label for="q">Area</label>` +
+    `<input id="q" type="search"></div><div class="u-field"><label for="s">Status</label>` +
+    `<span class="u-select"><select id="s"><option>Any</option></select></span></div></form></body></html>`;
+  const cwd = files(temp(), { "plain.html": page("") });
+  const plain = JSON.parse((await run(["doctor", "--json"], cwd)).out);
+  assert.deepEqual(
+    plain.findings.filter((f) => f.kind === "missing-include" || f.kind === "missing-setup"),
+    [],
+    "a toolbar with fields is not the pattern",
+  );
+  const real = files(temp(), { "collection.html": page(" data-u-collection") });
+  const kinds = JSON.parse((await run(["doctor", "--json"], real)).out).findings.map((f) => f.kind);
+  assert.ok(kinds.includes("missing-include"), "the marker makes it the pattern, which needs widgets.css");
+});
+
+test("doctor follows same-origin script files an HTML page loads, and several files can be passed", async () => {
+  const html = (src) =>
+    `<!doctype html><html lang="en"><head><link rel="stylesheet" href="uniform/design.css">` +
+    `<script src="uniform/interactions.js" defer></script><script src="${src}" defer></script></head>` +
+    `<body class="u-root"><button class="u-button" data-u-dialog-open="d">Open</button>` +
+    `<dialog id="d" class="u-dialog" aria-label="x"><button class="u-button" data-u-dialog-close>Close</button></dialog></body></html>`;
+  const setup = (p) => p.findings.filter((f) => f.kind === "missing-setup");
+  const withCall = files(temp(), {
+    "index.html": html("js/main.js"),
+    "js/main.js": "UniformInteractions.mount(document);\n",
+  });
+  assert.deepEqual(setup(JSON.parse((await run(["doctor", "index.html", "--json"], withCall)).out)), []);
+  const without = files(temp(), { "index.html": html("js/main.js"), "js/main.js": "console.log(1);\n" });
+  assert.equal(setup(JSON.parse((await run(["doctor", "index.html", "--json"], without)).out)).length, 1);
+  // A remote script is not followed and does not fail the scan.
+  const remote = files(temp(), { "index.html": html("https://example.com/x.js") });
+  assert.ok([0, 1].includes((await run(["doctor", "index.html"], remote)).code));
+  // The same files passed explicitly give the same answer.
+  const both = await run(["doctor", "index.html", "js/main.js", "--json"], withCall);
+  assert.deepEqual(setup(JSON.parse(both.out)), []);
+});

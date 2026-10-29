@@ -24,6 +24,7 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 - Without JavaScript the browser validates natively; validate again on the server and re-render the form with a u-error-summary (data-u-error-summary) at the top, which the script focuses on load.
 - Whole-dollar fields: type=text inputmode=numeric data-u-number="whole"; rates: inputmode=decimal data-u-number="rate". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.
 - uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
+- Price range: one fieldset with a shared legend and two whole-number fields (type=text inputmode=numeric data-u-number="whole"), minimum then maximum, each with its own visible label. The kit has no range-slider pair; use this for price filters, and load format.js. See the price-range recipe.
 
 ## Customization
 
@@ -106,4 +107,58 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
     <button class="u-button" type="submit" data-u-busy="Sending your offer…">Send offer</button>
   </div>
 </form>
+```
+
+## Recipe: A field showing its error
+
+The default field keeps its error element hidden. A field in error sets aria-invalid="true", removes hidden from the error span and names it in aria-describedby after the hint.
+
+```html
+<div class="u-field">
+  <label for="offer-price">Offer price</label>
+  <input
+    id="offer-price"
+    name="price"
+    type="text"
+    inputmode="numeric"
+    data-u-number="whole"
+    aria-describedby="offer-price-hint"
+  />
+  <span class="u-hint" id="offer-price-hint">Whole dollars, such as 645,000.</span>
+  <span class="u-field__error" id="offer-price-error" hidden>Enter the offer price.</span>
+</div>
+<div class="u-field">
+  <label for="offer-price-2">Offer price</label>
+  <input
+    id="offer-price-2"
+    name="price"
+    type="text"
+    inputmode="numeric"
+    data-u-number="whole"
+    aria-invalid="true"
+    aria-describedby="offer-price-2-hint offer-price-2-error"
+  />
+  <span class="u-hint" id="offer-price-2-hint">Whole dollars, such as 645,000.</span>
+  <span class="u-field__error" id="offer-price-2-error">Enter the offer price.</span>
+</div>
+```
+
+## Recipe: Price range
+
+Recommended price filter: two whole-number fields under one legend. It is two text inputs, not a slider pair, because people type exact prices and the number parser reads their locale.
+
+```html
+<fieldset class="u-stack">
+  <legend>Price</legend>
+  <div class="u-cluster">
+    <div class="u-field">
+      <label for="price-min">Minimum</label>
+      <input id="price-min" name="price-min" type="text" inputmode="numeric" data-u-number="whole" />
+    </div>
+    <div class="u-field">
+      <label for="price-max">Maximum</label>
+      <input id="price-max" name="price-max" type="text" inputmode="numeric" data-u-number="whole" />
+    </div>
+  </div>
+</fieldset>
 ```

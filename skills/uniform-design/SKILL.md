@@ -11,6 +11,74 @@ metadata:
 
 Uniform Design is plain CSS: `u-*` classes, `--u-*` tokens and native HTML. Components work without JavaScript and under a strict content security policy. Every component and pattern is a contract in the catalog with exact markup, so build from the contract and do not invent class names.
 
+## Start a page
+
+The one canonical skeleton for a page that uses the kit: the root elements, which stylesheets to link and when, which scripts to load and when to mount them.
+
+- Root: `<html lang="en">` (add `data-u-theme="light"` or `"dark"` only to force a mode; without it the page follows the device's setting; `data-u-brand` picks a brand) and `<body class="u-root">`. The kit styles only what sits inside a `.u-root` element.
+- Stylesheets: link `design.css` in every page. It holds the tokens, the base styles, the layout primitives, the core, app and site components and the font faces (keep its `fonts/` folder beside it). Add another stylesheet only for the entries named under Stylesheets below.
+- Scripts are optional: a page with no `data-u-*` behavior attribute needs none. Option 1: `interactions.js`, one file with every behavior (about 106 KB before compression), the simplest choice. Option 2: `behaviors/core.js` followed by only the parts you use (each entry's Dependencies name its parts, for example `behaviors/dialog.js`); load the core first. Load every script with `defer` so they run in order after the page is parsed.
+- Mount: neither option starts itself. Call `UniformInteractions.mount(document)` once from an external file loaded with `defer` after the kit scripts (the kit runs under a strict policy: no inline scripts, no inline styles). Skip it when you use no behavior. After you replace part of the page, call `UniformInteractions.mount(element)` on the new element. Standalone scripts an entry names (`format.js` for `data-u-number` fields, `charts.js`, `calculator.js`, `map-list.js`) are separate files that load beside the above.
+- Fastest route: `npx @uniformchicago/design init <folder>` writes this page with the kit's files copied beside it, and `npx @uniformchicago/design add <id>` prints an entry's markup with its exact link and script lines.
+
+### Stylesheets
+
+`design.css` always. Add another only when the page uses one of its entries (an entry's Dependencies list the exact files):
+
+- `widgets.css`: `carousel`, `charts`, `context-menu`, `gallery`, `matrix`, `slider`, `viewer`, `calculator`, `map-list`, `searchable-collection`
+- `maplibre-gl.css`: `map-list`
+- `map.css`: `map-list`, `map-preview`, `property-detail`
+
+### A complete minimal page
+
+It loads `behaviors/core.js` and the dialog part, mounts them from `main.js`, and gives the dialog's opener a script-free fallback.
+
+```html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open house</title>
+    <link rel="stylesheet" href="uniform/design.css" />
+    <script src="uniform/behaviors/core.js" defer></script>
+    <script src="uniform/behaviors/dialog.js" defer></script>
+    <script src="main.js" defer></script>
+  </head>
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    <main id="main" class="u-center u-stack">
+      <h1 class="u-page-title">Open house<span class="u-dot" aria-hidden="true"></span></h1>
+      <p class="u-lede">Sunday, 1 to 3 pm.</p>
+      <section id="tour-details" class="u-panel">
+        <h2 class="u-section-heading">Request a tour</h2>
+        <p>Tours last thirty minutes. Reply to the confirmation to change the time.</p>
+        <button type="button" class="u-button" data-u-dialog-open="tour-dialog" hidden>
+          Review the request
+        </button>
+        <noscript><a class="u-button" href="mailto:tours@example.com">Email to request a tour</a></noscript>
+      </section>
+      <dialog id="tour-dialog" class="u-dialog" aria-labelledby="tour-dialog-title">
+        <header class="u-overlay__header">
+          <h2 id="tour-dialog-title" class="u-overlay__title">Send the request?</h2>
+        </header>
+        <p>The agent replies within one business day.</p>
+        <footer class="u-overlay__footer">
+          <button type="button" class="u-button u-button--quiet" data-u-dialog-close autofocus>Cancel</button>
+          <button type="button" class="u-button" data-u-dialog-close="confirmed">Send</button>
+        </footer>
+      </dialog>
+    </main>
+  </body>
+</html>
+```
+
+`main.js`:
+
+```js
+UniformInteractions.mount(document);
+```
+
 ## Workflow
 
 1. **Find the closest recipe.** Search the catalog (`list_design` with a query, or the lists below). Prefer a pattern: `get_recipe` returns the pattern, its components, dependencies, rules and verification in one call.
@@ -19,8 +87,18 @@ Uniform Design is plain CSS: `u-*` classes, `--u-*` tokens and native HTML. Comp
 4. **Tokens only.** Every color, size, radius and duration comes from a `--u-*` custom property. Never write a hex value or a literal color. Meaning colors (focus, success, warning, danger, info, charts) belong to the system; a brand never sets them.
 5. **Strings are drop-in.** Kit scripts take their text from the string catalog (`UniformStrings`). Do not hard-code user-visible text in scripts; format numbers, currency and dates with `Intl` or `UniformFormat`. Markup text is yours.
 6. **State lives in ARIA or `data-u-state`,** never in a class. Use `textContent` for user-controlled values.
-7. **Validate.** Run `validate_markup` on each page fragment, and `doctor` on the files you changed (pass their text in `files`). Fix every finding using the rule and line it returns. These are bounded static checks; they are not an accessibility audit, so also check the result in a browser at phone and desktop width, in both light and dark, including empty, error and loading states.
+7. **Validate.** Follow Verify your page below: `design lint` and `design doctor` on the files you wrote, or `validate_markup` and `doctor` through MCP. Fix every finding using the rule and line it returns. These are bounded static checks; they are not an accessibility audit.
 8. **Theme with the function, not by hand.** For a brand, call `generate_theme` (or `createTheme` from `@uniformchicago/design/theme`). It solves every role pair to the contrast policy and returns the stylesheet, a report and a share state. Never edit generated brand files or hard-code brand colors.
+
+## Verify your page
+
+Two commands check the files you wrote. Run them with the `design` bin from the package (`npx design`, or `node <kit>/cli/design.mjs` from a checkout), and fix every finding before you finish.
+
+- `design lint <files or folders>`: the design lint. It reports unknown `u-*` classes and tokens, inline styles, literal colors, button types, field labels, glass placement and chart honesty, with `file:line [rule]`. It is static: it reads source text and never renders the page, so a clean run does not certify accessibility or behavior. Exit codes: 0 no findings, 1 findings, 2 usage error (for example a path that does not exist).
+- `design doctor <files or folders>`: the setup scan. It reports unknown classes, pre-1.0 names, stylesheets and scripts an entry needs that nothing loads, missing setup calls such as `UniformInteractions.mount(document)`, the map's policy, and duplicate ids. Pass several files in one run (`design doctor index.html main.js`) or a folder. It also reads the same-origin `<script src>` files an HTML page loads (relative paths, read-only), so a mount call in `main.js` counts. Options: `--json`, `--ignore <glob>`. Exit codes: 0 no errors (warnings and notes may remain), 1 errors, 2 usage error.
+- MCP: `validate_markup` checks one fragment; the `doctor` tool's `files` argument (`{ path, content }` for each file) is the MCP form of `design doctor <files>`. Pass the text of every file, including the script files, because the tool does not follow `<script src>`.
+
+Then open the page in a browser at phone and desktop width, in light and dark, and check empty, error and loading states, with scripts on and off.
 
 ## Tools
 

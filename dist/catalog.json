@@ -9,6 +9,41 @@
     "Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.",
     "Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone."
   ],
+  "start": {
+    "title": "Start a page",
+    "purpose": "The one canonical skeleton for a page that uses the kit: the root elements, which stylesheets to link and when, which scripts to load and when to mount them.",
+    "steps": [
+      "Root: `<html lang=\"en\">` (add `data-u-theme=\"light\"` or `\"dark\"` only to force a mode; without it the page follows the device's setting; `data-u-brand` picks a brand) and `<body class=\"u-root\">`. The kit styles only what sits inside a `.u-root` element.",
+      "Stylesheets: link `design.css` in every page. It holds the tokens, the base styles, the layout primitives, the core, app and site components and the font faces (keep its `fonts/` folder beside it). Add another stylesheet only for the entries named under Stylesheets below.",
+      "Scripts are optional: a page with no `data-u-*` behavior attribute needs none. Option 1: `interactions.js`, one file with every behavior (about 106 KB before compression), the simplest choice. Option 2: `behaviors/core.js` followed by only the parts you use (each entry's Dependencies name its parts, for example `behaviors/dialog.js`); load the core first. Load every script with `defer` so they run in order after the page is parsed.",
+      "Mount: neither option starts itself. Call `UniformInteractions.mount(document)` once from an external file loaded with `defer` after the kit scripts (the kit runs under a strict policy: no inline scripts, no inline styles). Skip it when you use no behavior. After you replace part of the page, call `UniformInteractions.mount(element)` on the new element. Standalone scripts an entry names (`format.js` for `data-u-number` fields, `charts.js`, `calculator.js`, `map-list.js`) are separate files that load beside the above.",
+      "Fastest route: `npx @uniformchicago/design init <folder>` writes this page with the kit's files copied beside it, and `npx @uniformchicago/design add <id>` prints an entry's markup with its exact link and script lines."
+    ],
+    "html": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    <title>Open house</title>\n    <link rel=\"stylesheet\" href=\"uniform/design.css\" />\n    <script src=\"uniform/behaviors/core.js\" defer></script>\n    <script src=\"uniform/behaviors/dialog.js\" defer></script>\n    <script src=\"main.js\" defer></script>\n  </head>\n  <body class=\"u-root\">\n    <a class=\"u-skip\" href=\"#main\">Skip to content</a>\n    <main id=\"main\" class=\"u-center u-stack\">\n      <h1 class=\"u-page-title\">Open house<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n      <p class=\"u-lede\">Sunday, 1 to 3 pm.</p>\n      <section id=\"tour-details\" class=\"u-panel\">\n        <h2 class=\"u-section-heading\">Request a tour</h2>\n        <p>Tours last thirty minutes. Reply to the confirmation to change the time.</p>\n        <button type=\"button\" class=\"u-button\" data-u-dialog-open=\"tour-dialog\" hidden>Review the request</button>\n        <noscript><a class=\"u-button\" href=\"mailto:tours@example.com\">Email to request a tour</a></noscript>\n      </section>\n      <dialog id=\"tour-dialog\" class=\"u-dialog\" aria-labelledby=\"tour-dialog-title\">\n        <header class=\"u-overlay__header\">\n          <h2 id=\"tour-dialog-title\" class=\"u-overlay__title\">Send the request?</h2>\n        </header>\n        <p>The agent replies within one business day.</p>\n        <footer class=\"u-overlay__footer\">\n          <button type=\"button\" class=\"u-button u-button--quiet\" data-u-dialog-close autofocus>Cancel</button>\n          <button type=\"button\" class=\"u-button\" data-u-dialog-close=\"confirmed\">Send</button>\n        </footer>\n      </dialog>\n    </main>\n  </body>\n</html>",
+    "script": "UniformInteractions.mount(document);",
+    "stylesheets": {
+      "widgets.css": [
+        "carousel",
+        "charts",
+        "context-menu",
+        "gallery",
+        "matrix",
+        "slider",
+        "viewer",
+        "calculator",
+        "map-list",
+        "searchable-collection"
+      ],
+      "maplibre-gl.css": [
+        "map-list"
+      ],
+      "map.css": [
+        "map-list",
+        "map-preview",
+        "property-detail"
+      ]
+    }
+  },
   "attributes": {
     "$comment": "Theme attributes. Each works on <html> or any element and applies to everything inside it; an element's own value wins over an ancestor's.",
     "data-u-theme": [
@@ -613,6 +648,33 @@
         "u-stack",
         "u-switcher"
       ],
+      "useWhen": "you arrange blocks on a page: u-stack for vertical rhythm, u-cluster or u-actions for a wrapping row, u-grid for equal cards, u-sidebar for a rail beside content, u-switcher for a row that stacks all at once, u-center for the page width, u-columns for main content with an aside. They arrange children and never style them, so put the surface (u-panel, u-card) on the child.",
+      "requirements": [
+        "Load design.css only; the primitives are in the core module and need no script.",
+        "u-stack (grid, one column): the gap between direct children; tune it with --u-stack-space on one instance. Put the stack on the wrapper, never on the items.",
+        "u-cluster (flex, wrapping): tags, chips or links in a row; --u-cluster-space sets the gap. u-actions is the same for buttons, with a tighter row gap.",
+        "u-grid (auto-fit columns): children each at least --u-grid-min wide (default 240px) and equal; --u-grid-space sets the gap. Use it for a set of like cards, not for a form.",
+        "u-sidebar (flex): exactly two children. The first keeps --u-sidebar-width (default 240px); the last takes the rest; the pair wraps when the content would be narrower than --u-sidebar-content-min (default 50%). It reacts to its container, not the viewport.",
+        "u-switcher (flex): children share one row until the container is narrower than --u-switcher-threshold (default 640px), then all stack at once. Use it for two to four peers such as a form beside a summary.",
+        "u-center: a centered column up to --u-center-max (default 1240px) with --u-center-gutter at the sides. Put it on <main> or on a wrapper inside the page, once per width level.",
+        "u-columns: two columns (main, then a narrower aside) that become one column below 900px; the aside comes second in source order.",
+        "u-toolbar: a wrapping row of u-field controls and buttons, for filters above a list; no script needed."
+      ],
+      "recipes": [
+        {
+          "title": "Page column with a stack",
+          "markup": "<main id=\"main\" class=\"u-center u-stack\">\n  <h1 class=\"u-page-title\">Saved homes<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n  <div class=\"u-cluster\"><span class=\"u-tag\">3 beds</span><span class=\"u-tag\">Under $500,000</span></div>\n  <div class=\"u-grid\">\n    <div class=\"u-panel\">First home</div>\n    <div class=\"u-panel\">Second home</div>\n    <div class=\"u-panel\">Third home</div>\n  </div>\n  <div class=\"u-actions\">\n    <button type=\"button\" class=\"u-button\">Compare</button>\n    <button type=\"button\" class=\"u-button u-button--quiet\">Clear</button>\n  </div>\n</main>"
+        },
+        {
+          "title": "Sidebar and switcher",
+          "markup": "<div class=\"u-sidebar\">\n  <nav aria-label=\"Filters\">Filters</nav>\n  <div class=\"u-switcher\">\n    <section class=\"u-panel\">Results</section>\n    <section class=\"u-panel\">Summary</section>\n  </div>\n</div>"
+        },
+        {
+          "title": "Toolbar of fields",
+          "note": "u-toolbar (defined by the searchable-collection pattern) is a wrapping row of u-field controls; each field is at most 280px wide.",
+          "markup": "<div class=\"u-toolbar\">\n  <div class=\"u-field\">\n    <label for=\"area\">Area</label>\n    <input id=\"area\" type=\"search\" />\n  </div>\n  <div class=\"u-field\">\n    <label for=\"status\">Status</label>\n    <span class=\"u-select\"><select id=\"status\"><option>Any status</option><option>Active</option></select></span>\n  </div>\n  <button type=\"button\" class=\"u-button u-button--quiet\">Clear filters</button>\n</div>"
+        }
+      ],
       "dependencies": []
     },
     {
@@ -643,6 +705,19 @@
         "u-shell-header",
         "u-shell-layout",
         "u-shell-main"
+      ],
+      "useWhen": "you build a documentation-style or marketing site with a sticky header above a page-width main area. For a signed-in application use the application-shell pattern instead.",
+      "requirements": [
+        "Load design.css only; the shell is in the site module and needs no script.",
+        "u-shell-header: put it directly inside <body class=\"u-root\">, before the layout. It is sticky, 64px high and frosted; items sit in a row, and u-shell-header__actions pushes its buttons to the inline end. Put the skip link before it and the site's navigation (a navbar or links) inside it.",
+        "u-shell-layout: the page-width wrapper (max 1320px, side gutters) that holds the page's columns. u-shell-main: the <main id=\"main\"> inside it, with vertical padding. Give <main> the id the skip link targets.",
+        "Keep exactly one <header> landmark for the site and one <main> per page."
+      ],
+      "recipes": [
+        {
+          "title": "Site header and main",
+          "markup": "<a class=\"u-skip\" href=\"#main\">Skip to content</a>\n<header class=\"u-shell-header\">\n  <a href=\"/\">Draftline</a>\n  <div class=\"u-shell-header__actions\">\n    <a class=\"u-button\" href=\"/contact\">Contact</a>\n  </div>\n</header>\n<div class=\"u-shell-layout\">\n  <main id=\"main\" class=\"u-shell-main u-stack\">\n    <h1 class=\"u-page-title\">Welcome<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n    <p>Page content.</p>\n  </main>\n</div>"
+        }
       ],
       "dependencies": []
     },
@@ -897,7 +972,7 @@
       "requirements": [
         "A card is an article with an optional u-card__media, then a u-card__body holding the u-card__title, u-card__meta, u-card__price, u-card__facts and u-card__actions that the record has.",
         "A card that opens something puts one link, u-card__link, inside its title: its ::after covers the card, so the whole card is the target and the accessible name is the title. A button inside the card (u-card__action) sits above that cover and keeps its own press, focus ring and target size; do not nest a link or button inside the title link.",
-        "Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading=\"lazy\") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption: one u-tag u-card__sample (\"AI-generated sample\") after the details says the photo is a sample, or the page shows one footnote instead and leaves the tag out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: \"currency\" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not \"value\").",
+        "Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading=\"lazy\") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption. The sample tag applies only to sample or AI-generated photos: then one u-tag u-card__sample (\"AI-generated sample\") after the details says so, or the page shows one footnote instead and leaves the tag out. A listing with real photographs of the property takes no tag and no footnote; leave u-card__sample out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: \"currency\" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not \"value\").",
         "Facts are words, not icons: the row reads the same with no sprite. An icon used elsewhere in the card is the icon family's sprite markup, <svg class=\"u-icon\" aria-hidden=\"true\"><use href=\"…/icons.svg#u-icon-NAME\"/></svg>.",
         "Selected is data-u-state=\"selected\" on the card, with a u-card__selected element that reads Selected; saved is aria-pressed on a u-card__action button whose name stays Save (a pressed layer and a check mark show it; do not also change the label); unavailable is data-u-state=\"unavailable\" with a status tag that says why; loading is aria-busy=\"true\" on the card with Loading in the title.",
         "u-card--horizontal is the compact row for map and list results: the photo at the start, 32% of the card between 180px and 320px, 16:10, the details beside it. A card too narrow for both puts the details under the photo."
@@ -1411,7 +1486,8 @@
         "Initialize focus on the least destructive action.",
         "Focus is trapped by the native modal (showModal), Escape cancels, and focus returns to the opener on close. On a narrow screen (below 30em) the footer's buttons stack at full width in source order. u-dialog--wide allows 720px for longer content.",
         "Modal kit dialogs lock page scroll while open and the page reserves its scrollbar gutter so locking never shifts layout. Menus, popovers and tooltips never lock. Mark another modal dialog with data-u-scroll-lock to opt it in.",
-        "Destructive: add u-dialog--danger and role=\"alertdialog\", put the shared danger marker (.u-status, data-u-status=\"danger\") in the title, label the primary with the verb and the object it acts on (\"Delete sample\") as a u-button--danger, and keep the quiet cancel as the autofocus action."
+        "Destructive: add u-dialog--danger and role=\"alertdialog\", put the shared danger marker (.u-status, data-u-status=\"danger\") in the title, label the primary with the verb and the object it acts on (\"Delete sample\") as a u-button--danger, and keep the quiet cancel as the autofocus action.",
+        "Without a script the opener does nothing and the dialog stays closed. Mark the opener hidden (the script reveals it when it mounts) and give script-free readers a way to the same content: a <noscript> link, or an <a href=\"#section\"> beside the button that points at an in-page section holding what the dialog would show."
       ],
       "customization": [
         "Title",
@@ -1443,6 +1519,13 @@
       "blocks": [
         "u-dialog",
         "u-overlay"
+      ],
+      "recipes": [
+        {
+          "title": "Opener with a script-free fallback",
+          "note": "The button is hidden in the markup and shown by UniformInteractions.mount; without a script the visitor sees the link to the same details on the page.",
+          "markup": "<section id=\"offer-details\" class=\"u-panel\">\n  <h2 class=\"u-section-heading\">Offer details</h2>\n  <p>Accepting the counter offer asks for confirmation first.</p>\n  <button type=\"button\" class=\"u-button\" data-u-dialog-open=\"offer-dialog\" hidden>Review offer</button>\n  <noscript><a class=\"u-button\" href=\"#offer-details\">Read the offer details</a></noscript>\n</section>\n<dialog id=\"offer-dialog\" class=\"u-dialog\" aria-labelledby=\"offer-dialog-title\">\n  <header class=\"u-overlay__header\">\n    <h2 id=\"offer-dialog-title\" class=\"u-overlay__title\">Accept this offer?</h2>\n  </header>\n  <p>The counter offer is final once you confirm.</p>\n  <footer class=\"u-overlay__footer\">\n    <button type=\"button\" class=\"u-button u-button--quiet\" data-u-dialog-close autofocus>Cancel</button>\n    <button type=\"button\" class=\"u-button\" data-u-dialog-close=\"confirmed\">Confirm</button>\n  </footer>\n</dialog>"
+        }
       ],
       "weight": {
         "css": 1015,
@@ -1664,7 +1747,8 @@
         "Mark a one-page form data-u-validate and call UniformInteractions.mount(document). The script adds novalidate (never put it in the markup), shows and focuses the error summary on a submit with errors, prefixes the page title, clears each error live once fixed and adds new ones only on blur or change. Error text is never a live region.",
         "Without JavaScript the browser validates natively; validate again on the server and re-render the form with a u-error-summary (data-u-error-summary) at the top, which the script focuses on load.",
         "Whole-dollar fields: type=text inputmode=numeric data-u-number=\"whole\"; rates: inputmode=decimal data-u-number=\"rate\". Load format.js: the value is parsed in the page locale, ambiguous text is flagged and the field's text is never rewritten.",
-        "uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success."
+        "uniform:submit carries detail.wait(promise) and detail.key; call wait() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored). A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.",
+        "Price range: one fieldset with a shared legend and two whole-number fields (type=text inputmode=numeric data-u-number=\"whole\"), minimum then maximum, each with its own visible label. The kit has no range-slider pair; use this for price filters, and load format.js. See the price-range recipe."
       ],
       "customization": [
         "Label, hint and error text",
@@ -1706,6 +1790,18 @@
         "validation.ambiguous",
         "validation.busy",
         "validation.failed"
+      ],
+      "recipes": [
+        {
+          "title": "A field showing its error",
+          "note": "The default field keeps its error element hidden. A field in error sets aria-invalid=\"true\", removes hidden from the error span and names it in aria-describedby after the hint.",
+          "markup": "<div class=\"u-field\">\n  <label for=\"offer-price\">Offer price</label>\n  <input id=\"offer-price\" name=\"price\" type=\"text\" inputmode=\"numeric\" data-u-number=\"whole\" aria-describedby=\"offer-price-hint\" />\n  <span class=\"u-hint\" id=\"offer-price-hint\">Whole dollars, such as 645,000.</span>\n  <span class=\"u-field__error\" id=\"offer-price-error\" hidden>Enter the offer price.</span>\n</div>\n<div class=\"u-field\">\n  <label for=\"offer-price-2\">Offer price</label>\n  <input id=\"offer-price-2\" name=\"price\" type=\"text\" inputmode=\"numeric\" data-u-number=\"whole\" aria-invalid=\"true\" aria-describedby=\"offer-price-2-hint offer-price-2-error\" />\n  <span class=\"u-hint\" id=\"offer-price-2-hint\">Whole dollars, such as 645,000.</span>\n  <span class=\"u-field__error\" id=\"offer-price-2-error\">Enter the offer price.</span>\n</div>"
+        },
+        {
+          "title": "Price range",
+          "note": "Recommended price filter: two whole-number fields under one legend. It is two text inputs, not a slider pair, because people type exact prices and the number parser reads their locale.",
+          "markup": "<fieldset class=\"u-stack\">\n  <legend>Price</legend>\n  <div class=\"u-cluster\">\n    <div class=\"u-field\">\n      <label for=\"price-min\">Minimum</label>\n      <input id=\"price-min\" name=\"price-min\" type=\"text\" inputmode=\"numeric\" data-u-number=\"whole\" />\n    </div>\n    <div class=\"u-field\">\n      <label for=\"price-max\">Maximum</label>\n      <input id=\"price-max\" name=\"price-max\" type=\"text\" inputmode=\"numeric\" data-u-number=\"whole\" />\n    </div>\n  </div>\n</fieldset>"
+        }
       ],
       "weight": {
         "css": 1067,
@@ -2297,8 +2393,10 @@
         "long-content"
       ],
       "requirements": [
-        "Provide a heading for meaningful sections.",
-        "Avoid nested cards when a divider would suffice."
+        "Provide a heading for meaningful sections: a p.u-heading for a small group, or a real h2 (u-section-heading) when the panel starts a section of the page.",
+        "Avoid nested cards when a divider would suffice.",
+        "A panel is a plain block that holds its children: it sets padding, border, radius and surface and nothing about layout. Arrange panels with u-stack, u-grid or u-sidebar, not by styling the panel.",
+        "For meaning add one modifier (u-panel--info, --success, --warning or --danger); it draws the shared marker and an edge, and the message still says it in words."
       ],
       "customization": [
         "Heading",
@@ -2324,6 +2422,13 @@
       ],
       "blocks": [
         "u-panel"
+      ],
+      "useWhen": "you group a few related lines into a readable surface: a checklist, a note, a status message. For one record shown as a listing use the card; for a repeated set of records use a table or a grid of cards.",
+      "recipes": [
+        {
+          "title": "A section panel with a meaning",
+          "markup": "<section class=\"u-panel u-panel--warning\" aria-labelledby=\"inspection-title\">\n  <h2 id=\"inspection-title\" class=\"u-section-heading\">Inspection report needed</h2>\n  <p>Order it before the November 25 closing.</p>\n</section>"
+        }
       ],
       "weight": {
         "css": 415,
@@ -2939,7 +3044,8 @@
       ],
       "requirements": [
         "Use a native input type=range inside a labelled u-field.",
-        "Show the chosen value as text next to the control when it matters, and keep it equal to the input's value."
+        "Show the chosen value as text next to the control when it matters, and keep it equal to the input's value.",
+        "For a price range use two whole-number fields under one legend (the field entry's price-range recipe), not two sliders: a native range input has one thumb and gives no way to type an exact price."
       ],
       "customization": [
         "Range limits",
@@ -4523,7 +4629,8 @@
       "requirements": [
         "Combine search and status filters; announce result count; Clear restores all records and focuses search.",
         "Replace fixture copy and persistence with application-owned data and policy.",
-        "Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM."
+        "Keep data-u-collection hooks and row headers for the optional controller. Remount after replacing the collection DOM.",
+        "u-toolbar is the row for the controls: u-field children and buttons, wrapping; it needs no script (see the layout foundation)."
       ],
       "customization": [
         "Content",
@@ -4551,6 +4658,7 @@
       "blocks": [
         "u-toolbar"
       ],
+      "marker": "data-u-collection",
       "strings": [
         "collection.count",
         "collection.sortedAscending",
