@@ -17,7 +17,7 @@ const SUITE = "npm run test:a11y";
 const SPEC = /^npx playwright test (\S+\.spec\.mjs)$/;
 
 // Fragments no browser spec names yet. Add a spec that exercises the block, then remove the entry.
-const GAPS = new Set(["component-states", "identity", "map-preview", "status-dashboard"]);
+const GAPS = new Set(["component-states", "identity", "map-preview"]);
 
 // Attributes a spec may use to reach a pattern that has no block of its own.
 const ALSO = { "multi-step-intake": ["data-u-step"] };

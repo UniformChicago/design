@@ -170,10 +170,10 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`component-states`](references/patterns/component-states.md): State examples are fixtures; only labeled interactions perform local actions.
 - [`map-list`](references/patterns/map-list.md): Keep property selection and filtering consistent between an accessible list and a map.
 - [`map-preview`](references/patterns/map-preview.md): A simple, read-only map embed for displaying a single property location.
-- [`multi-step-intake`](references/patterns/multi-step-intake.md): Validate before advancing; retain values on Back; focus each new step heading; announce save failure.
+- [`multi-step-intake`](references/patterns/multi-step-intake.md): Ask a short series of questions, one step at a time, with a review and an in-page confirmation.
 - [`property-detail`](references/patterns/property-detail.md): One home on one page: photos, price and facts, the actions a buyer takes, and every section a decision needs, each reachable from an in-page navigation.
 - [`searchable-collection`](references/patterns/searchable-collection.md): Combine search and status filters; announce result count; Clear restores all records and focuses search.
-- [`status-dashboard`](references/patterns/status-dashboard.md): Update task counts and progress together; do not treat personal reminders as official deadlines.
+- [`status-dashboard`](references/patterns/status-dashboard.md): Lead with the one decision that cannot wait, then the figures, a ranked attention list, the next dates and who did what.
 
 ## Foundations
 

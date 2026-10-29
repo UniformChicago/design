@@ -12,7 +12,10 @@ test("without a script the icon grid, names, shelves and quickstart show, and ea
     manifest.icons.filter((i) => i.source === "custom").length,
   );
   await expect(page.locator('.ip-tile[data-icon="bed"] .ip-tile__name')).toHaveText("bed");
-  await expect(page.locator('.ip-tile[data-icon="bed"]')).toHaveAttribute("href", "../dist/icons/bed.svg");
+  await expect(page.locator('.ip-tile[data-icon="bed"]')).toHaveAttribute(
+    "href",
+    /^\.\.\/dist\/icons\/bed\.svg(\?v=[0-9a-f]+)?$/,
+  );
   await expect(page.locator("#ip-quick")).toContainText("icons.svg#u-icon-house");
   await expect(page.locator("header.u-shell-header")).toBeVisible();
   await expect(page.locator(".ip-license")).toBeVisible();

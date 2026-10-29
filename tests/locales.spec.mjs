@@ -26,14 +26,20 @@ const patterns = {
     async drive(page) {
       const next = page.locator("[data-u-next]");
       await next.click();
-      await page.getByLabel("Where are you in your journey?").selectOption("Preparing an application");
+      await page.locator(".u-intake__choice:has(input[value=Buy])").click();
       await next.click();
-      await page.getByLabel("What would help").fill("Typed note");
+      await page.locator("#area").fill("Harbor Commons");
+      await page.locator("#budget").fill("650000");
+      await next.click();
+      await page.locator("#name").fill("Tobias Merrifield");
+      await page.locator("#email").fill("tobias@example.com");
+      await next.click();
+      await page.locator("#consent").check();
       await next.click();
       await page.locator("[data-u-back]").click();
       await next.click();
     },
-    typed: ["Typed note"],
+    typed: ["Buy", "3 months", "Harbor Commons", "$650,000", "Tobias Merrifield", "tobias@example.com"],
   },
   "searchable collection": {
     path: "workspace.html",
@@ -108,7 +114,7 @@ for (const [name, pattern] of Object.entries(patterns))
 
 // Mirroring: in right-to-left the same structures swap sides.
 const mirrored = {
-  "multi-step intake": ["", "[data-u-back]", "[data-u-next]"],
+  "multi-step intake": ["", "[data-u-step-count]", "[data-u-back]"],
   "map and list": ["map.html", ".u-map__results", ".u-map__surface"],
   calculator: ["calculator.html", ".u-calculator__prefix", "#calc-price"],
 };
@@ -167,7 +173,7 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
   const inside = (box, width) => box && box.x >= -0.5 && box.x + box.width <= width + 0.5;
   const centre = (box) => box.x + box.width / 2;
 
-  const intake = ["[data-u-back]", "[data-u-next]"];
+  const intake = ["[data-u-step-count]", "[data-u-back]"];
   const calculator = [".u-calculator__prefix", "#calc-price"];
   const map = [".u-map__results", ".u-map__surface", "[data-u-map-count]"];
   const sheet = ["[data-u-map-dismiss]", ".u-map__sheet"];
@@ -225,7 +231,7 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
 test("english through the catalog matches the built-in text", async ({ page }) => {
   await speak(page, "english");
   await page.goto(base);
-  await expect(page.locator("[data-u-step-count]")).toHaveText("Step 1 of 3");
+  await expect(page.locator("[data-u-step-count]")).toHaveText("Step 1 of 3 · about a minute");
   await expect(page.locator("[data-u-next]")).toHaveText("Continue");
 });
 

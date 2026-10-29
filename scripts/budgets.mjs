@@ -8,10 +8,10 @@ import { entryProblems } from "./budget-entries.mjs";
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
   "core.css": 13700, // measured 12439 + 10%, under the 15 KB published target
-  "app.css": 8250,
+  "app.css": 9750, // measured 8840
   "site.css": 4700,
-  "design.css": 24000,
-  "design.embed.css": 24100,
+  "design.css": 26600,
+  "design.embed.css": 26700,
   "widgets.css": 4500,
   "map.css": 6400, // measured 5788 + 10%: the search layout and the property detail page (property-detail.css)
   // Token CSS carries every role for both modes and both contrast levels (three axes, see docs/tokens.md).
@@ -61,7 +61,7 @@ export const budgets = {
   "agent-api.mjs": 2050,
   "theme.js": 39900,
   // catalog.json is held per entry (below) with this total as a backstop.
-  "catalog.json": 88500, // measured 86650: the property detail pattern ships its markup; Start a page, recipes and layout contracts
+  "catalog.json": 100050, // measured 90912 + 10%: property detail, intake and dashboard ship their markup; Start a page, recipes and layout contracts
   "map.js": 5150,
   "maplibre.js": 7750,
   "map-list.js": 28300, // measured 25720: result cards, filters, search, details photos and the photo transitions

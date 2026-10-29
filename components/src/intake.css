@@ -1,0 +1,230 @@
+/* Intake: a short request form in three questions and a review, on a page of its own. The form is the stepper
+   (form.css, the stepper part); this file styles only its position and the shapes it adds: the large selectable
+   choice (a native radio inside a card), the segmented progress cue and the confirmation. The step count is text
+   ("Step 1 of 3 · about a minute"); the segments are decoration and hidden from assistive technology. A focused
+   flow draws no side navigation. On a phone the action is a full-width bar that stays at the bottom. */
+.u-app:has(.u-intake) {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.u-app:has(.u-intake) > .u-app__nav {
+  display: none;
+}
+
+.u-intake {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+}
+
+.u-intake__progress {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--u-space-2) var(--u-space-3);
+  margin-block-end: var(--u-space-5);
+}
+
+.u-intake__count,
+.u-intake__status {
+  margin: 0;
+}
+
+.u-intake__status {
+  grid-column: 1 / -1;
+}
+
+.u-intake__status:empty {
+  display: none;
+}
+
+.u-intake__progress [data-u-back]:disabled,
+.u-intake__saved:not([data-u-state="saved"]) {
+  visibility: hidden;
+}
+
+.u-intake__segments {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--u-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-intake__segments li {
+  block-size: 4px;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-border);
+}
+
+.u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
+  background: var(--u-color-primary);
+}
+
+@media (forced-colors: active) {
+  .u-intake__segments li {
+    background: GrayText;
+  }
+
+  .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
+    background: Highlight;
+  }
+
+  .u-intake__choice:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .u-intake__choice:has(input[aria-invalid="true"]) {
+    border-color: Mark;
+  }
+}
+
+.u-intake__choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--u-space-3);
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.u-intake__choices > :is(.u-hint, .u-field__error) {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.u-intake__choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  gap: var(--u-space-1) var(--u-space-3);
+  box-sizing: border-box;
+  min-block-size: 5.5rem;
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+  cursor: pointer;
+}
+
+.u-intake__choice > input {
+  grid-row: 1 / 3;
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 2px 0 0;
+  accent-color: var(--u-color-link);
+}
+
+.u-intake__choice-title {
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+}
+
+.u-intake__choice-hint {
+  grid-column: 2;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+.u-intake__choice:has(input:checked) {
+  border-color: var(--u-color-primary);
+  box-shadow: inset 0 0 0 2px var(--u-color-primary);
+}
+
+.u-intake__choice:has(input:focus-visible) {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+
+.u-intake__choice:has(input[aria-invalid="true"]) {
+  border-color: var(--u-color-danger);
+}
+
+.u-intake__consent {
+  align-items: flex-start;
+  margin-block-start: var(--u-space-3);
+  font-weight: 400;
+}
+
+.u-intake__summary {
+  display: grid;
+  gap: var(--u-space-4);
+}
+
+.u-intake__summary-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--u-space-2) var(--u-space-3);
+}
+
+.u-intake__summary-row > dl {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+
+.u-intake__summary-title {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+}
+
+.u-intake__edit {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
+  font-weight: 600;
+}
+
+.u-intake__actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: var(--u-space-5);
+  padding-block-start: var(--u-space-5);
+  border-block-start: 1px solid var(--u-color-border);
+}
+
+@media (max-width: 40em) {
+  .u-intake__choices {
+    grid-template-columns: 1fr;
+  }
+
+  .u-intake__actions {
+    position: sticky;
+    inset-block-end: 0;
+    z-index: var(--u-z-raised);
+    margin-inline: calc(var(--u-space-4) * -1);
+    padding: var(--u-space-3) var(--u-space-4) calc(var(--u-space-3) + env(safe-area-inset-bottom, 0px));
+    background: var(--u-color-surface);
+  }
+
+  .u-intake__actions .u-button {
+    inline-size: 100%;
+  }
+}
+
+.u-intake__done {
+  display: grid;
+  justify-items: start;
+  gap: var(--u-space-3);
+}
+
+.u-intake__done[hidden] {
+  display: none;
+}
+
+.u-intake__done > *,
+.u-intake__next {
+  margin-block: 0;
+}
+
+.u-intake__next {
+  padding-inline-start: var(--u-space-5);
+}
+
+.u-intake__note {
+  margin-block-start: var(--u-space-5);
+}

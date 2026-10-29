@@ -63,12 +63,12 @@ test("kit scripts run under enforced Trusted Types with zero violations", async 
   // Stepper: validation, advance, back.
   const form = page.locator("[data-u-stepper]");
   await form.locator("[data-u-next]").click();
-  await expect(form.locator("#stage-error")).toBeVisible();
-  await form.locator("#stage").selectOption({ index: 1 });
+  await expect(form.locator("#move-error")).toBeVisible();
+  await form.locator(".u-intake__choice").first().click();
   await form.locator("[data-u-next]").click();
-  await expect(form.locator("[data-u-step-count]")).toHaveText("Step 2 of 3");
+  await expect(form.locator("[data-u-step-count]")).toHaveText("Step 2 of 4");
   await form.locator("[data-u-back]").click();
-  await expect(form.locator("[data-u-step-count]")).toHaveText("Step 1 of 3");
+  await expect(form.locator("[data-u-step-count]")).toHaveText("Step 1 of 4");
 
   // Map list without a renderer: filter and selection update the list and the details.
   const list = page.locator("[data-u-map-list]");

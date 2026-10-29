@@ -16,11 +16,17 @@ test("the busy button in the state fixtures stays focusable and explained", asyn
 
 test("the stepper submit stays focused, ignores repeats and clears when done", async ({ page }) => {
   await page.goto(SITE + "/workflows/");
-  await page.locator("#stage").selectOption("Preparing an application");
+  await page.locator(".u-intake__choice:has(input[value=Buy])").click();
   const next = page.locator("#next");
   await next.click();
+  await page.locator("#area").fill("Canal District");
+  await page.locator("#budget").fill("500000");
   await next.click();
-  await expect(next).toHaveText("Open dashboard");
+  await page.locator("#name").fill("Wren Halloway");
+  await page.locator("#email").fill("wren@example.com");
+  await page.locator("#consent").check();
+  await next.click();
+  await expect(next).toHaveText("Send my request");
   // Take over completion in the capture phase so the page's own navigation does not run.
   await page.evaluate(() => {
     window.__completions = 0;
@@ -40,7 +46,7 @@ test("the stepper submit stays focused, ignores repeats and clears when done", a
   await expect(next).toHaveAttribute("aria-disabled", "true");
   expect(await next.evaluate((el) => el.disabled)).toBe(false);
   await expect(next).toBeFocused();
-  await expect(page.locator("#form-status")).toHaveText("Opening your dashboard…");
+  await expect(page.locator("#form-status")).toHaveText("Sending your request…");
   await page.keyboard.press("Enter");
   await next.click({ force: true });
   await next.dispatchEvent("click");
@@ -55,10 +61,9 @@ test("the stepper submit stays focused, ignores repeats and clears when done", a
 
 test("a mounted stepper is marked ready and validates itself", async ({ page }) => {
   await page.goto(SITE + "/workflows/");
-  const form = page.locator("#onboarding");
+  const form = page.locator("#request-form");
   await expect(form).toHaveAttribute("data-u-ready", "");
   expect(await form.evaluate((el) => el.noValidate)).toBe(true);
   await expect(form.locator('[data-u-step="1"]')).toBeHidden();
-  await expect(page.locator("#save")).toBeEnabled();
   await expect(page.locator("#back")).toBeDisabled();
 });
