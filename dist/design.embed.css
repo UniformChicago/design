@@ -3578,6 +3578,18 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-dashboard__footer > * {
   margin: 0;
 }
+@media (forced-colors: active) {
+  .u-root .u-hero-action {
+    border-inline-start: 6px solid Highlight;
+  }
+  .u-root .u-hero-action__message,
+.u-root .u-dashboard__date {
+    border-color: CanvasText;
+  }
+  .u-root .u-dashboard__actor--agent {
+    border-color: CanvasText;
+  }
+}
 .u-root .u-field :is(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"]) {
   text-align: start;
   font-variant-numeric: tabular-nums;
@@ -3843,6 +3855,21 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 .u-root .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
   background: var(--u-color-primary);
+}
+@media (forced-colors: active) {
+  .u-root .u-intake__segments li {
+    background: GrayText;
+  }
+  .u-root .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
+    background: Highlight;
+  }
+  .u-root .u-intake__choice:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+  .u-root .u-intake__choice:has(input[aria-invalid="true"]) {
+    border-color: Mark;
+  }
 }
 .u-root .u-intake__choices {
   display: grid;

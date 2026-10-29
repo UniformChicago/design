@@ -645,6 +645,11 @@ a.u-shell-icon svg,
   .u-intake__segments :is([aria-current="step"], [data-complete="true"]) {
   background: var(--u-color-primary);
   }
+  @media (forced-colors: active) {
+    .u-intake__segments :is([aria-current="step"], [data-complete="true"]) {
+    background: Highlight;
+    }
+  }
   .u-intake__choices > :is(.u-hint, .u-field-error) {
   grid-column: 1 / -1;
   margin: 0;

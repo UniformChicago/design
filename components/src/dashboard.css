@@ -174,3 +174,19 @@
 .u-dashboard__footer > * {
   margin: 0;
 }
+
+/* Forced colors: the ledger edge, the diff marks and the actor markers keep a system-color edge. */
+@media (forced-colors: active) {
+  .u-hero-action {
+    border-inline-start: 6px solid Highlight;
+  }
+
+  .u-hero-action__message,
+  .u-dashboard__date {
+    border-color: CanvasText;
+  }
+
+  .u-dashboard__actor--agent {
+    border-color: CanvasText;
+  }
+}

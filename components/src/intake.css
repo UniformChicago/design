@@ -64,6 +64,25 @@
   background: var(--u-color-primary);
 }
 
+@media (forced-colors: active) {
+  .u-intake__segments li {
+    background: GrayText;
+  }
+
+  .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
+    background: Highlight;
+  }
+
+  .u-intake__choice:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .u-intake__choice:has(input[aria-invalid="true"]) {
+    border-color: Mark;
+  }
+}
+
 .u-intake__choices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

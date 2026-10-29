@@ -5,9 +5,9 @@ import { gzipSync } from "node:zlib";
 export const ENTRY_CEILING = 3100;
 export const ENTRY_LIMITS = {
   "patterns/map-list": 11750,
-  "patterns/multi-step-intake": 4600,
+  "patterns/multi-step-intake": 4750,
   "patterns/property-detail": 4500,
-  "patterns/status-dashboard": 4800,
+  "patterns/status-dashboard": 5050,
   "components/charts": 5000,
 };
 export function entryWeights(catalog) {

@@ -4060,6 +4060,21 @@ table[data-u-sortable] th[data-u-sort] {
 .u-dashboard__footer > * {
   margin: 0;
 }
+
+@media (forced-colors: active) {
+  .u-hero-action {
+    border-inline-start: 6px solid Highlight;
+  }
+
+  .u-hero-action__message,
+  .u-dashboard__date {
+    border-color: CanvasText;
+  }
+
+  .u-dashboard__actor--agent {
+    border-color: CanvasText;
+  }
+}
 .u-field :is(input[type="date"], input[type="time"], input[type="datetime-local"], input[type="month"]) {
   text-align: start;
   font-variant-numeric: tabular-nums;
@@ -4371,6 +4386,25 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 
 .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
   background: var(--u-color-primary);
+}
+
+@media (forced-colors: active) {
+  .u-intake__segments li {
+    background: GrayText;
+  }
+
+  .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
+    background: Highlight;
+  }
+
+  .u-intake__choice:has(input:checked) {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .u-intake__choice:has(input[aria-invalid="true"]) {
+    border-color: Mark;
+  }
 }
 
 .u-intake__choices {
