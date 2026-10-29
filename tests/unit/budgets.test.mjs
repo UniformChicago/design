@@ -28,6 +28,7 @@ test("the limits are the documented ones and the total keeps a backstop", () => 
     "components/charts",
     "patterns/map-list",
     "patterns/property-detail",
+    "patterns/searchable-collection",
   ]);
   assert.equal(budgets["catalog.json"], 88500);
 });

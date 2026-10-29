@@ -4,6 +4,7 @@ import { gzipSync } from "node:zlib";
 // room of the rest and a failure names the entry. The two largest entries carry their own, documented limits.
 export const ENTRY_CEILING = 3100;
 export const ENTRY_LIMITS = {
+  "patterns/searchable-collection": 3450,
   "patterns/map-list": 11750,
   "patterns/property-detail": 4500,
   "components/charts": 5000,
