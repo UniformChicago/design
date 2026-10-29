@@ -242,3 +242,22 @@ test("paths outside the working folder print as absolute, not ../../..", async (
   assert.equal(displayPath(outside, join(outside, "page.html")), "page.html");
   assert.equal(displayPath(outside, join(outside, "a", "b.html")), join("a", "b.html"));
 });
+
+test("the command-line entry point has one statement, and no doc says `npx design`", async () => {
+  const { CLI_RUN } = await import("../../build/agent-guide.mjs");
+  assert.match(CLI_RUN, /node <path-to-kit>\/cli\/design\.mjs/);
+  assert.match(CLI_RUN, /npx @uniformchicago\/design lint/);
+  const cli = readFileSync(join(ROOT, "docs/cli.md"), "utf8").replace(/\s+/g, " ");
+  assert.ok(cli.includes(CLI_RUN), "docs/cli.md carries the same text as build/agent-guide.mjs");
+  const skill = readFileSync(join(ROOT, "skills/uniform-design/SKILL.md"), "utf8");
+  assert.ok(skill.replace(/\s+/g, " ").includes(CLI_RUN), "the skill carries it too");
+  for (const file of [
+    "docs/cli.md",
+    "skills/uniform-design/SKILL.md",
+    "dist/llms.txt",
+    "dist/llms-full.txt",
+  ]) {
+    const text = readFileSync(join(ROOT, file), "utf8").replace("`npx design` is not a published name", "");
+    assert.ok(!/npx design(\s|`|$)/.test(text), `${file} names npx design`);
+  }
+});
