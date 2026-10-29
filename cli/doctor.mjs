@@ -1,7 +1,8 @@
 // design doctor [paths…] [--json] [--ignore <glob>]…
 // A static scan of an adopter project. It reads files and prints findings; it never sends anything anywhere.
-import { basename } from "node:path";
-import { collect, readText } from "./files.mjs";
+import { existsSync, realpathSync, statSync } from "node:fs";
+import { basename, dirname, relative, resolve } from "node:path";
+import { collect, ignored, isKitCopy, readText } from "./files.mjs";
 import { prepare, rewrite } from "./rewrite.mjs";
 import { catalog, entries, knownBlocks, knownClasses, parseDependency, pkg, renames } from "./kit.mjs";
 
@@ -62,6 +63,28 @@ export function allows(policy, directive, source) {
       const wild = /^(?:(https?):\/\/)?\*\.(.+)$/.exec(s);
       return wild && (!wild[1] || wild[1] === url[1]) && url[2].endsWith(`.${wild[2]}`);
     });
+  }
+  return false;
+}
+
+// The same-origin scripts an HTML page loads: relative <script src> values, without query or fragment.
+// Absolute, root-relative and protocol-relative URLs, data: and blob: sources are never followed.
+export function localScripts(html) {
+  const found = [];
+  for (const m of html.matchAll(/<script\b[^>]*?\ssrc\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+    const src = (m[1] ?? m[2]).trim().replace(/[?#].*$/, "");
+    if (!src || src.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(src)) continue;
+    found.push(src);
+  }
+  return found;
+}
+
+// Whether a file sits in a copy of the kit (behaviors/ and vendor/ folders included): any folder above it,
+// up to the working folder, holds the kit's files.
+function inKitCopy(file, cwd) {
+  for (let dir = dirname(file); dir !== dirname(dir); dir = dirname(dir)) {
+    if (isKitCopy(dir)) return true;
+    if (dir === cwd) break;
   }
   return false;
 }
@@ -137,7 +160,12 @@ export function scan(paths, { cwd, ignore = [] }) {
     findings.push({ kind, severity, file, line, message, fix });
   const texts = [];
   const tokens = []; // { token, file, line }
-  for (const file of files) {
+  // Scripts that a scanned page loads from its own folder are scanned too (read-only), so a setup call in
+  // main.js counts for the page that loads it. The kit's own files are not followed.
+  const queue = [...files];
+  const queued = new Set(files.map((f) => f.path));
+  while (queue.length) {
+    const file = queue.shift();
     const text = readText(file.path);
     if (text === null) {
       add(
@@ -151,6 +179,23 @@ export function scan(paths, { cwd, ignore = [] }) {
       continue;
     }
     texts.push({ ...file, text });
+    if (/\.html?$/i.test(file.path))
+      for (const src of localScripts(text)) {
+        const abs = resolve(dirname(file.path), src);
+        let real;
+        try {
+          if (!existsSync(abs)) continue;
+          real = realpathSync(abs);
+          if (!statSync(real).isFile() || statSync(real).size > 2_000_000) continue;
+        } catch {
+          continue;
+        }
+        const rel = relative(cwd, real) || basename(real);
+        if (queued.has(real) || !/\.m?js$/i.test(real) || ignored(rel, ignore) || inKitCopy(real, cwd))
+          continue;
+        queued.add(real);
+        queue.push({ path: real, rel });
+      }
     const result = rewrite(text, file.rel, maps, { abs: file.path, kitDirs });
     for (const c of result.changes)
       add(
@@ -231,6 +276,9 @@ export function scan(paths, { cwd, ignore = [] }) {
       const marker = entry.integration.global?.split(".")[0];
       return new RegExp(`data-u-${entry.id}\\b${marker ? `|\\b${marker}\\b` : ""}`).test(all);
     }
+    // A pattern that names a defining attribute is used only where that attribute appears: a block it
+    // shares with other entries (u-toolbar) does not make a page that pattern.
+    if (entry.marker) return new RegExp(`(?<![\\w-])${entry.marker}(?![\\w-])`).test(all);
     return (entry.blocks || []).some(usesBlock);
   };
   const references = (file) => {

@@ -4551,6 +4551,7 @@
       "blocks": [
         "u-toolbar"
       ],
+      "marker": "data-u-collection",
       "strings": [
         "collection.count",
         "collection.sortedAscending",

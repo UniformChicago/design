@@ -21,6 +21,7 @@
   "module": "app",
   "css": ["toolbar.css"],
   "blocks": ["u-toolbar"],
+  "marker": "data-u-collection",
   "strings": ["collection.count", "collection.sortedAscending", "collection.sortedDescending"],
   "behavior": ["interactions/parts/collection.js"]
 }
