@@ -1,21 +1,31 @@
 {
   "id": "status-dashboard",
   "title": "Status dashboard",
-  "purpose": "Update task counts and progress together; do not treat personal reminders as official deadlines.",
+  "purpose": "Lead with the one decision that cannot wait, then the figures, a ranked attention list, the next dates and who did what.",
   "maturity": "preview",
   "source": "patterns/status-dashboard.html",
-  "components": ["progress", "stats", "status", "facts", "panel"],
-  "states": ["in-progress", "complete", "documents-empty", "deadlines-unknown"],
+  "components": ["review", "stats", "status", "activity", "panel", "empty", "skeleton", "segmented"],
+  "states": ["today", "all-clear", "first-day", "loading", "error", "approved", "rejected"],
   "requirements": [
-    "Update task counts and progress together; do not treat personal reminders as official deadlines.",
-    "Replace fixture copy and persistence with application-owned data and policy."
+    "Lead with the hero action: the drafted work, what it changes (u-diff) and a review bar (u-review) whose Approve, Edit and Reject each state their effect. On a phone it comes first too.",
+    "Deciding the hero collapses it into the activity as one entry (\"You approved\"), ticks the review count down and shows a calm \"Nothing needs you\" panel; Undo, offered by the review toast, puts it all back. Only opacity animates, and not under reduced motion.",
+    "Figures are u-stats, each with a unit and an \"as of\" time, and are computed from the records (site/data/draftline.mjs deriveMetrics), never typed in.",
+    "Rank what needs attention and give each item its due date as a ledger tag. Show the next three dates as a calendar and the activity with u-provenance and an actor marker.",
+    "Every state has a view: empty (all clear), first day (a setup checklist and zero values), loading (busy stats and a skeleton) and error (a retry and the last updated time).",
+    "Replace example copy and persistence with application-owned data and policy."
   ],
   "customization": ["Content", "Data bindings", "Composition using documented components"],
-  "dependencies": ["design.css"],
-  "limitations": [
-    "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
+  "dependencies": [
+    "design.css",
+    "interactions.js (review part; toast part; sheet part)",
+    "UniformInteractions.mount(document)"
   ],
-  "verification": ["npm run test:a11y"],
+  "limitations": [
+    "Example controllers are examples; the kit does not send, apply or undo anything: the page's uniform:review listener does."
+  ],
+  "verification": ["npx playwright test tests/dashboard.spec.mjs", "npm run test:a11y"],
   "introduced": "1.0.0",
-  "module": "app"
+  "module": "app",
+  "css": ["dashboard.css"],
+  "blocks": ["u-dashboard", "u-hero-action"]
 }

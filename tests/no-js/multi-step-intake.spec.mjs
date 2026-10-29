@@ -1,58 +1,56 @@
 import { test, expect } from "@playwright/test";
 import { SITE } from "../support/browser.mjs";
 
-// The multi-step intake is one complete page without scripts: every step shows, native validation guards the
-// submit, and the form submits normally. The stepper only hides steps once it has mounted.
+// The intake is one complete page without scripts: every question shows, native validation guards the submit,
+// and the form submits normally. The stepper only hides steps once it has mounted.
 const url = SITE + "/workflows/";
 
-test("every step and field is visible and nothing a scripted page reveals is hidden", async ({ page }) => {
+test("every question is visible and nothing a scripted page reveals is hidden", async ({ page }) => {
   await page.goto(url);
-  const form = page.locator("#onboarding");
+  const form = page.locator("#request-form");
   await expect(form).not.toHaveAttribute("novalidate", /.*/);
   await expect(form).not.toHaveAttribute("data-u-ready", /.*/);
-  for (const index of [0, 1]) await expect(form.locator(`[data-u-step="${index}"]`)).toBeVisible();
-  for (const field of ["stage", "goal", "checkin", "notes"])
+  for (const index of [0, 1, 2]) await expect(form.locator(`[data-u-step="${index}"]`)).toBeVisible();
+  for (const field of ["area", "budget", "name", "email", "consent"])
     await expect(form.locator(`#${field}`)).toBeVisible();
-  // Only inline error messages (shown on invalid input) carry hidden; script-only controls are disabled and say so.
   const hidden = await form.evaluate(
     (root) =>
       [...root.querySelectorAll("[hidden]")].filter((el) => !el.classList.contains("u-field__error")).length,
   );
   expect(hidden).toBe(0);
-  // What needs the script is not offered: no Back, no Save draft, and no review step (it is filled in by
-  // the script and would be an empty heading).
-  await expect(form.locator('[data-u-step="2"]')).toBeHidden();
+  // What needs the script is not offered: no Back, no step count, no Saved tag and no review.
+  await expect(form.locator('[data-u-step="3"]')).toBeHidden();
   await expect(page.locator("#back")).toBeHidden();
-  await expect(page.locator("#save")).toBeHidden();
-  await expect(page.locator("#save")).toBeDisabled();
-  // The submit names what it does: its final label is in the markup.
-  await expect(page.locator("#next")).toHaveText("Open dashboard");
-  await expect(page.locator("noscript")).not.toContainText("cannot be navigated");
-  await expect(page.locator("main")).toContainText("shown on one page");
+  await expect(page.locator("#step-count")).toBeHidden();
+  await expect(page.locator(".u-intake__saved")).toBeHidden();
+  await expect(page.locator("#next")).toHaveText("Send my request");
+  await expect(page.locator("main")).toContainText("shown on one page", { useInnerText: true });
 });
 
 test("required fields block submission through native validation", async ({ page }) => {
   await page.goto(url);
-  await page.getByRole("button", { name: "Open dashboard" }).click();
+  await page.getByRole("button", { name: "Send my request" }).click();
   await expect(page).toHaveURL(url);
-  expect(await page.locator("#stage").evaluate((el) => el.validity.valueMissing)).toBe(true);
-  expect(await page.locator("#stage").evaluate((el) => el.matches(":focus"))).toBe(true);
+  expect(await page.locator("#move").evaluate((el) => el.validity.valueMissing)).toBe(true);
 });
 
-test("the form submits natively with every step's values", async ({ page }) => {
+test("the form submits natively with every answer", async ({ page }) => {
   await page.goto(url);
-  await page.locator("#stage").selectOption("Preparing an application");
-  await page.locator("#notes").fill("Gather records");
-  // Without script the browser POSTs every step's values in the body; nothing lands in the URL.
+  await page.locator('input[name="move"][value="Sell"]').check();
+  await page.locator("#area").fill("Canal District");
+  await page.locator("#budget").fill("500000");
+  await page.locator("#name").fill("Wren Halloway");
+  await page.locator("#email").fill("wren@example.com");
+  await page.locator("#consent").check();
   let request;
   await page.route("**/dashboard.html*", async (route) => {
     request = route.request();
     await route.fulfill({ contentType: "text/html", body: "<p>received</p>" });
   });
-  await page.getByRole("button", { name: "Open dashboard" }).click();
+  await page.getByRole("button", { name: "Send my request" }).click();
   await expect.poll(() => request?.method()).toBe("POST");
   expect(new URL(request.url()).search).toBe("");
   const body = new URLSearchParams(request.postData());
-  expect(body.get("stage")).toBe("Preparing an application");
-  expect(body.get("notes")).toBe("Gather records");
+  expect(body.get("move")).toBe("Sell");
+  expect(body.get("area")).toBe("Canal District");
 });

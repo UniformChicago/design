@@ -629,9 +629,33 @@ a.u-shell-icon svg,
   .u-combobox[data-state="error"] .u-combobox__message {
   color: var(--u-color-on-surface);
   }
+  .u-hero-action[data-state="leaving"] {
+  opacity: 0;
+  }
+  .u-dashboard__footer > .u-map-views {
+  margin: 0;
+  }
   .u-date-range__fields > :is(.u-hint, .u-field-error) {
   grid-column: 1 / -1;
   margin-block-start: 0;
+  }
+  .u-app:has(.u-intake) > .u-app-nav {
+  display: none;
+  }
+  .u-intake__segments :is([aria-current="step"], [data-complete="true"]) {
+  background: var(--u-color-primary);
+  }
+  @media (forced-colors: active) {
+    .u-intake__segments :is([aria-current="step"], [data-complete="true"]) {
+    background: Highlight;
+    }
+  }
+  .u-intake__saved[data-state="saved"] {
+  visibility: visible;
+  }
+  .u-intake__choices > :is(.u-hint, .u-field-error) {
+  grid-column: 1 / -1;
+  margin: 0;
   }
   .u-popover[data-state="placed"],
 .u-tooltip[data-state="placed"] {

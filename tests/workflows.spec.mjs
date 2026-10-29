@@ -41,34 +41,6 @@ async function chooseView(page, name) {
   await expect(radio).toBeChecked();
 }
 
-test("onboarding validates, saves, resumes and opens a matching dashboard", async ({ page }) => {
-  await page.goto(base);
-  await expect(page.locator("#onboarding")).toHaveAttribute("data-u-ready", "");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  // Same as a one-page form: the error summary takes focus and links to the field.
-  await expect(page.locator(".u-error-summary")).toBeFocused();
-  expect(await page.title()).toMatch(/^Error: /);
-  await expect(page.locator("#stage-error")).toBeVisible();
-  await page.locator(".u-error-summary a").click();
-  await expect(page.getByLabel("Where are you in your journey?")).toBeFocused();
-  await page.getByLabel("Where are you in your journey?").selectOption("Preparing an application");
-  await page.getByRole("button", { name: "Save draft" }).click();
-  await page.reload();
-  await expect(page.getByLabel("Where are you in your journey?")).toHaveValue("Preparing an application");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByLabel("What would help").fill("<script>example</script>");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await expect(page.locator("#review")).toContainText("<script>example</script>");
-  await page.getByRole("button", { name: "Back", exact: true }).click();
-  await expect(page.getByLabel("What would help")).toHaveValue("<script>example</script>");
-  await page.getByRole("button", { name: "Continue", exact: true }).click();
-  await page.getByRole("button", { name: "Open dashboard" }).click();
-  await expect(page.locator("#stage-display")).toHaveText("Preparing an application");
-  await page.getByLabel("Gather education records").check();
-  await page.getByLabel("Review questions with your firm").check();
-  await expect(page.getByRole("progressbar")).toHaveAttribute("value", "3");
-  await expect(page.getByRole("status")).toHaveText("All sample tasks complete.");
-});
 for (const path of ["", "dashboard.html", "workspace.html", "states.html", "map.html"])
   test(`${path || "onboarding"}: themes, accessibility and responsive layout`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("u-docs-theme", "light"));

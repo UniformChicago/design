@@ -174,26 +174,6 @@ for (const width of [390, 320]) {
   });
 }
 
-test("checklist progress: a label line says how many are done, with room around the bar", async ({
-  page,
-}) => {
-  await page.goto("/workflows/dashboard.html");
-  const label = page.locator("#task-progress");
-  const meter = page.locator("#tasks progress");
-  const list = page.locator("#tasks .u-task-list");
-  await expect(label).toHaveText("1 of 3 done");
-  const gaps = async () => {
-    const [l, m, t] = await Promise.all([label, meter, list].map((x) => x.boundingBox()));
-    return [m.y - (l.y + l.height), t.y - (m.y + m.height)];
-  };
-  const [above, below] = await gaps();
-  expect(above).toBeGreaterThanOrEqual(4);
-  expect(below).toBeGreaterThanOrEqual(12);
-  await expect(meter).toHaveAccessibleName("1 of 3 done");
-  await page.locator("[data-task]").nth(1).check();
-  await expect(label).toHaveText("2 of 3 done");
-});
-
 test("docs progress example: the bar keeps a gap above the checks that follow it", async ({ page }) => {
   await page.goto(SITE + "/#progress");
   const [meter, check] = await Promise.all(

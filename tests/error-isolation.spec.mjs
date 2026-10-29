@@ -45,7 +45,7 @@ test("a handler that throws in the stepper leaves the collection, context menu a
   await openKitPage(page, { body: body() });
   await page.evaluate(mountAll);
   await page.evaluate(() => {
-    HTMLSelectElement.prototype.checkValidity = () => {
+    HTMLInputElement.prototype.checkValidity = () => {
       throw new Error("injected stepper failure");
     };
   });
@@ -56,7 +56,7 @@ test("a handler that throws in the stepper leaves the collection, context menu a
   expect(await page.evaluate(() => UniformErrors.map((entry) => entry.component))).toEqual(["interactions"]);
   expect(pageErrors).toEqual([]);
   // The stepper itself stays where it was; nothing else is affected.
-  await expect(page.locator('#onboarding [data-u-step="0"]')).toBeVisible();
+  await expect(page.locator('#request-form [data-u-step="0"]')).toBeVisible();
   await expectOthersWork(page);
 });
 
@@ -77,7 +77,7 @@ test("a setup that throws leaves that component in its script-free state and the
   });
   await page.evaluate(mountAll);
   expect(reported(messages, "stepper")).toHaveLength(1);
-  const form = page.locator("#onboarding");
+  const form = page.locator("#request-form");
   // No data-u-ready: every step shows on one page, and what needs the script stays out of the page.
   await expect(form).not.toHaveAttribute("data-u-ready", /.*/);
   await expect(form).not.toHaveAttribute("novalidate", /.*/);

@@ -190,9 +190,9 @@ test("complete workflows are editable starters with working isolated previews", 
   await page.goto(PLAYGROUND + "#status-dashboard");
   await openSettings(page);
   const live = page.frameLocator("#live-preview");
-  await expect(live.locator("#task-count")).toHaveText("1 of 3");
-  await live.locator("[data-task]").nth(1).check();
-  await expect(live.locator("#task-count")).toHaveText("2 of 3");
+  await expect(live.locator("#kpi-review [data-u-review-count]")).toHaveText("3");
+  await live.getByRole("button", { name: "Approve", exact: true }).click();
+  await expect(live.locator("#kpi-review [data-u-review-count]")).toHaveText("2");
   await page.locator("#sample-title").fill("My transaction overview");
   await expect(page.locator("#preview")).toBeVisible();
   await expect(

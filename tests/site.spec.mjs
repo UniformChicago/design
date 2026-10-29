@@ -185,25 +185,6 @@ test("the dialog example opens, confirms and restores focus", async ({ page }) =
   await expect(page.locator("#example-dialog-status")).toContainText("Offer accepted");
 });
 
-test("dashboard task changes preserve panel positions", async ({ page }) => {
-  await page.goto(SITE + "/workflows/dashboard.html");
-  await page.evaluate(() => document.fonts.ready);
-  await page.locator("#tasks").scrollIntoViewIfNeeded();
-  const geometry = () =>
-    page.locator(".s-pattern-layout .u-panel").evaluateAll((panels) =>
-      panels.map((panel) => {
-        const rect = panel.getBoundingClientRect();
-        return [rect.x, rect.y + window.scrollY, rect.width, rect.height].map((value) => Math.round(value));
-      }),
-    );
-  const initial = await geometry();
-  const tasks = page.locator("[data-task]");
-  for (let mask = 0; mask < 8; mask++) {
-    for (let i = 0; i < 3; i++) await tasks.nth(i).setChecked(Boolean(mask & (1 << i)));
-    expect(await geometry()).toEqual(initial);
-  }
-});
-
 test("header switches between docs and Playground icons without changing button geometry", async ({
   page,
 }) => {

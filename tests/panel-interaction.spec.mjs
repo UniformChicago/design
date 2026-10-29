@@ -198,9 +198,15 @@ test.describe("stepper completion", () => {
     page,
   }) => {
     await page.goto(SITE + "/workflows/");
-    await page.locator("#stage").selectOption("Preparing an application");
+    await page.locator(".u-intake__choice:has(input[value=Buy])").click();
     const next = page.locator("#next");
     await next.click();
+    await page.locator("#area").fill("Canal District");
+    await page.locator("#budget").fill("500000");
+    await next.click();
+    await page.locator("#name").fill("Wren Halloway");
+    await page.locator("#email").fill("wren@example.com");
+    await page.locator("#consent").check();
     await next.click();
     await page.evaluate(() => {
       window.__errors = [];
