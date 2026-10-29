@@ -2,8 +2,9 @@
 // A static scan of an adopter project. It reads files and prints findings; it never sends anything anywhere.
 import { existsSync, realpathSync, statSync } from "node:fs";
 import { basename, dirname, relative, resolve } from "node:path";
-import { collect, ignored, isKitCopy, readText } from "./files.mjs";
+import { collect, displayPath, ignored, isKitCopy, readText } from "./files.mjs";
 import { prepare, rewrite } from "./rewrite.mjs";
+import { MARKUP_FILE, NEEDS_SCRIPT, tokenPattern } from "./triggers.mjs";
 import { catalog, entries, knownBlocks, knownClasses, parseDependency, pkg, renames } from "./kit.mjs";
 
 const MIGRATE = "npx @uniformchicago/design migrate --write";
@@ -190,8 +191,13 @@ export function scan(paths, { cwd, ignore = [] }) {
         } catch {
           continue;
         }
-        const rel = relative(cwd, real) || basename(real);
-        if (queued.has(real) || !/\.m?js$/i.test(real) || ignored(rel, ignore) || inKitCopy(real, cwd))
+        const rel = displayPath(cwd, real);
+        if (
+          queued.has(real) ||
+          !/\.m?js$/i.test(real) ||
+          ignored(relative(cwd, real), ignore) ||
+          inKitCopy(real, cwd)
+        )
           continue;
         queued.add(real);
         queue.push({ path: real, rel });
@@ -257,28 +263,39 @@ export function scan(paths, { cwd, ignore = [] }) {
   const usesBlock = (block) =>
     [...used].some((t) => t === block || t.startsWith(`${block}__`) || t.startsWith(`${block}--`));
   const firstUse = (entry) => {
-    for (const t of tokens)
-      if (
-        (entry.blocks || []).some(
-          (b) => t.token === b || t.token.startsWith(`${b}__`) || t.token.startsWith(`${b}--`),
+    if (entry.at) return entry.at;
+    if (entry.kind !== "pattern")
+      for (const t of tokens)
+        if (
+          (entry.blocks || []).some(
+            (b) => t.token === b || t.token.startsWith(`${b}__`) || t.token.startsWith(`${b}--`),
+          )
         )
-      )
-        return t;
+          return t;
     const marker = entry.integration?.global?.split(".")[0];
+    const markers = [entry.marker, marker].flat().filter(Boolean);
     for (const t of texts) {
-      const m = new RegExp(`data-u-${entry.id}\\b${marker ? `|\\b${marker}\\b` : ""}`).exec(t.text);
+      const m = (
+        markers.length
+          ? new RegExp(markers.map((x) => tokenPattern(x).source).join("|"))
+          : new RegExp(`data-u-${entry.id}\\b`)
+      ).exec(t.text);
       if (m) return { file: t.rel, line: lineOf(t.text, m.index) };
     }
     return null;
   };
   const isUsed = (entry) => {
+    if (entry.kind === "pattern") {
+      // A pattern is recognised only by what defines it: its marker (an attribute or element), or the
+      // global its integration calls. A class it shares with other entries (u-toolbar, u-form-footer)
+      // never makes a page that pattern. A pattern with a null marker is never attributed.
+      const markers = [entry.marker, entry.integration?.global?.split(".")[0]].flat().filter(Boolean);
+      return markers.some((m) => tokenPattern(m).test(all));
+    }
     if (entry.integration) {
       const marker = entry.integration.global?.split(".")[0];
       return new RegExp(`data-u-${entry.id}\\b${marker ? `|\\b${marker}\\b` : ""}`).test(all);
     }
-    // A pattern that names a defining attribute is used only where that attribute appears: a block it
-    // shares with other entries (u-toolbar) does not make a page that pattern.
-    if (entry.marker) return new RegExp(`(?<![\\w-])${entry.marker}(?![\\w-])`).test(all);
     return (entry.blocks || []).some(usesBlock);
   };
   const references = (file) => {
@@ -311,16 +328,32 @@ export function scan(paths, { cwd, ignore = [] }) {
           calls.set(dep.call, [...(calls.get(dep.call) || []), entry]);
       }
     }
+  // Markup that needs a script, keyed on the kit attribute: the part (or format.js) must be loaded, either
+  // on its own or through interactions.js, which holds every part. Entries already reported above are not
+  // repeated.
+  for (const row of NEEDS_SCRIPT) {
+    if (missing.has(row.file) || references(row.file)) continue;
+    const pattern = tokenPattern(row.attribute);
+    for (const t of texts) {
+      if (!MARKUP_FILE.test(t.rel)) continue;
+      const m = pattern.exec(t.text);
+      if (!m) continue;
+      missing.set(row.file, [
+        { id: row.attribute, hint: row.entry, at: { file: t.rel, line: lineOf(t.text, m.index) } },
+      ]);
+      break;
+    }
+  }
   for (const [file, users] of missing) {
     const at = firstUse(users[0]) || { file: ".", line: 1 };
-    const kind = file.endsWith(".css") ? "stylesheet" : "script";
+    const kind = file.endsWith(".css") ? "stylesheet" : file.endsWith(".svg") ? "icon sprite" : "script";
     add(
       "missing-include",
       "error",
       at.file,
       at.line,
       `${users.map((u) => u.id).join(", ")} need${users.length === 1 ? "s" : ""} the ${kind} ${file}, and nothing loads it`,
-      `load ${file} (npx @uniformchicago/design add ${users[0].id} prints the lines)`,
+      `load ${file} (npx @uniformchicago/design add ${users[0].hint || users[0].id} prints the lines)`,
     );
   }
   for (const [call, users] of calls) {
@@ -493,7 +526,9 @@ export function scan(paths, { cwd, ignore = [] }) {
   findings.sort((a, b) => a.kind.localeCompare(b.kind) || a.file.localeCompare(b.file) || a.line - b.line);
   const summary = { errors: 0, warnings: 0, notes: 0, files: texts.length };
   for (const f of findings) summary[`${f.severity}s`]++;
-  return { findings, summary };
+  // The patterns the pages are attributed to (by their markers only).
+  const patterns = usedEntries.filter((e) => e.kind === "pattern").map((e) => e.id);
+  return { findings, summary, patterns };
 }
 
 export function printFindings({ findings, summary }, io) {

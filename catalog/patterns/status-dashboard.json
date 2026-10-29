@@ -26,6 +26,7 @@
   "verification": ["npx playwright test tests/dashboard.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
+  "marker": "data-u-dashboard",
   "css": ["dashboard.css"],
   "blocks": ["u-dashboard", "u-hero-action"]
 }

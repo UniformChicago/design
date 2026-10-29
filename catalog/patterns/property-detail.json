@@ -36,6 +36,7 @@
   "verification": ["npx playwright test tests/property-detail.spec.mjs", "npm run test:contracts"],
   "introduced": "1.0.0",
   "module": "map",
+  "marker": "data-u-listing",
   "css": ["property-detail.css"],
   "blocks": ["u-listing", "u-plan"],
   "strings": ["listing.saved", "listing.unsaved", "listing.copied", "listing.shared", "listing.shareFailed"],

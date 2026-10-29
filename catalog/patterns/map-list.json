@@ -124,6 +124,7 @@
     "element": "<u-map-list data-u-renderer=\"maplibre\">…static markup…</u-map-list>; document.querySelector(\"u-map-list\").setData(items)"
   },
   "module": "map",
+  "marker": ["data-u-map-list", "u-map-list"],
   "css": [
     "map.css",
     "map-card.css",

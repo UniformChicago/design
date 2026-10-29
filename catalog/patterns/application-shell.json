@@ -17,6 +17,7 @@
   "verification": ["npx playwright test tests/brand-logo.spec.mjs"],
   "introduced": "1.0.0",
   "module": "app",
+  "marker": "u-app",
   "css": ["app.css", "workspace.css"],
   "blocks": ["u-app", "u-page-header", "u-workbench", "u-workspace"]
 }

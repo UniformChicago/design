@@ -19,11 +19,13 @@ npx --yes file:./uniformchicago-design-X.Y.Z.tgz --version
 
 # from a project that installed the Git tag
 npm install --save-exact github:UniformChicago/design#vX.Y.Z
-npx design --version
+node node_modules/@uniformchicago/design/cli/design.mjs --version
 
 # from a checkout of this repository
 node cli/design.mjs --version
 ```
+
+**Checking the files you wrote.** The package is not on npm yet. Until the package is published to npm, run them as `node <path-to-kit>/cli/design.mjs lint <files>` and `node <path-to-kit>/cli/design.mjs doctor <files>` (`<path-to-kit>` is the kit's folder, for example `node_modules/@uniformchicago/design`). After it is published, `npx @uniformchicago/design lint <files>` and `npx @uniformchicago/design doctor <files>` do the same. `npx design` is not a published name.
 
 ## Exit codes
 

@@ -35,6 +35,7 @@
   ],
   "introduced": "1.0.0",
   "module": "widgets",
+  "marker": "data-u-calculator",
   "css": ["calculator.css"],
   "blocks": ["u-calculator"],
   "strings": [
