@@ -392,3 +392,18 @@ html {
     min-inline-size: var(--u-target-coarse);
   }
 }
+
+/* One viewport-level return control, shared by every docs page. */
+.s-top {
+  position: fixed;
+  inset-inline-end: var(--u-space-4);
+  inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
+  z-index: var(--u-z-sticky);
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
+  padding-inline: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-sm);
+  background: var(--u-color-surface);
+}

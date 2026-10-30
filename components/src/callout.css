@@ -8,6 +8,7 @@
   position: relative;
   box-sizing: border-box;
   inline-size: 100%;
+  max-inline-size: none;
   padding: var(--u-space-4) var(--u-space-5);
   padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
   border: 1px solid var(--u-color-border);

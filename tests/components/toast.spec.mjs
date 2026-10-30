@@ -84,7 +84,7 @@ eachBundle(["toast"], () => {
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await openKit(page, markup, { head });
-    await toast(page, "Near.", { near: "#toast-archive", timeout: 0 });
+    await toast(page, "Near.", { placement: "near", near: "#toast-archive", timeout: 0 });
     // Measured once its entrance has finished.
     await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
     const [button, item] = await Promise.all([
@@ -94,7 +94,7 @@ eachBundle(["toast"], () => {
     expect(Math.abs(item.y - (button.y + button.height + 8))).toBeLessThan(2);
     expect(Math.abs(item.x - Math.max(16, button.x))).toBeLessThan(2); // kept 16px inside the viewport
     await page.setViewportSize({ width: 390, height: 800 });
-    await toast(page, "Phone.", { near: "#toast-archive", timeout: 0 });
+    await toast(page, "Phone.", { placement: "near", near: "#toast-archive", timeout: 0 });
     await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
     const phone = await toasts(page).last().boundingBox();
     expect(phone.y + phone.height).toBeGreaterThan(800 - 40);
@@ -102,7 +102,7 @@ eachBundle(["toast"], () => {
 
   test("focus inside a toast that leaves goes back to where the person acted", async ({ page }) => {
     await openKit(page, markup, { head });
-    await toast(page, "Archived.", { near: "#toast-archive", undo: true, timeout: 0 });
+    await toast(page, "Archived.", { placement: "near", near: "#toast-archive", undo: true, timeout: 0 });
     await page.getByRole("button", { name: "Undo" }).focus();
     await page.keyboard.press("Enter");
     await expect(page.locator("#toast-archive")).toBeFocused();
@@ -137,7 +137,8 @@ eachBundle(["toast"], () => {
     await openKit(page, '<p class="low"></p><button type="button" id="act">Archive</button>', {
       head: "<style>.low{height:700px;margin:0}</style>",
     });
-    for (const n of [1, 2, 3]) await toast(page, `Example notice ${n}.`, { near: "#act", undo: true });
+    for (const n of [1, 2, 3])
+      await toast(page, `Example notice ${n}.`, { placement: "near", near: "#act", undo: true });
     await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
     const button = await page.locator("#act").boundingBox();
     const boxes = await toasts(page).evaluateAll((all) => all.map((t) => t.getBoundingClientRect().toJSON()));
@@ -157,7 +158,7 @@ eachBundle(["toast"], () => {
       '<dialog id="d" aria-label="Example"><p>Example dialog</p><button type="button" id="b">Archive</button></dialog>',
     );
     await page.evaluate(() => document.getElementById("d").showModal());
-    await toast(page, "Example archived.", { near: "#b", undo: true });
+    await toast(page, "Example archived.", { placement: "near", near: "#b", undo: true });
     // A page without a region gets one; its first toast arrives a beat later.
     await expect.poll(() => page.locator(".u-toaster").evaluate((el) => el.parentElement.id)).toBe("d");
     await page.getByRole("button", { name: "Undo" }).click();
@@ -189,7 +190,7 @@ eachBundle(["toast"], () => {
     await openKit(page, `${markup}<p class="tall"></p>`, {
       head: `${head}<style>.tall{height:2000px}</style>`,
     });
-    await toast(page, "Follows.", { near: "#toast-archive", undo: true });
+    await toast(page, "Follows.", { placement: "near", near: "#toast-archive", undo: true });
     await page.waitForFunction(() => !document.getAnimations().some((a) => a.playState === "running"));
     const gap = async () => {
       const [button, item] = await Promise.all([
@@ -210,3 +211,33 @@ eachBundle(["toast"], () => {
     expect(await toasts(page).evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
   });
 });
+
+test("viewport placement defaults to bottom-center even when an action provides near", async ({ page }) => {
+  await openKit(page, markup, { head });
+  await toast(page, "Saved", { near: "#toast-archive", timeout: 0 });
+  await expect(page.locator(".u-toaster")).toHaveAttribute("data-u-toast-placement", "bottom-center");
+  await expect(page.locator(".u-toaster")).not.toHaveAttribute("data-u-state", "placed");
+});
+for (const placement of [
+  "bottom-start",
+  "bottom-center",
+  "bottom-end",
+  "top-start",
+  "top-center",
+  "top-end",
+]) {
+  test(`viewport toast supports ${placement}`, async ({ page }) => {
+    await openKit(page, markup, { head });
+    await toast(page, "Saved", { placement, timeout: 0 });
+    const region = page.locator(".u-toaster");
+    await expect(region).toHaveAttribute("data-u-toast-placement", placement);
+    const style = await region.evaluate((el) => ({
+      position: getComputedStyle(el).position,
+      align: getComputedStyle(el).alignItems,
+    }));
+    expect(style.position).toBe("fixed");
+    expect(style.align).toBe(
+      placement.endsWith("start") ? "flex-start" : placement.endsWith("end") ? "flex-end" : "center",
+    );
+  });
+}

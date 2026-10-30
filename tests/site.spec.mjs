@@ -458,3 +458,26 @@ test("the first screen has a live listing strip, three entries and a numbered St
     await expect(page.locator(`#${id} .s-next`)).toContainText("Next:");
   await expect(page.locator("#start-theme a[href='theme/']").first()).toBeVisible();
 });
+
+test("theme samples reskin only the listing preview", async ({ page }) => {
+  await page.goto(SITE + "/#start-theme");
+  for (const [name, id] of [
+    ["Lakeshore", "lakeshore"],
+    ["Prairie", "prairie"],
+    ["Brick", "brick"],
+  ]) {
+    const button = page.getByRole("button", { name, exact: true });
+    await button.click();
+    await expect(button).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("#s-theme-demo")).toHaveAttribute("data-u-brand", `demo-${id}`);
+    await expect(page.locator("#s-theme-demo .u-card__price")).toHaveText("$765,000");
+  }
+});
+test("callout variants fill the same example container", async ({ page }) => {
+  await page.goto(SITE + "/#callouts");
+  const widths = await page
+    .locator("#callouts .s-preview > .u-callout")
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+  expect(widths).toHaveLength(4);
+  expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
+});

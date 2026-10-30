@@ -49,12 +49,13 @@ test("every section has a purpose line and a use-when line", async ({ page }) =>
       top: !!s.querySelector(":scope > .s-top"),
     })),
   );
+  await expect(page.locator(".s-top")).toHaveCount(1);
   expect(rows.length).toBeGreaterThan(40);
   for (const row of rows) {
     expect(row.purpose.length, row.id).toBeGreaterThan(10);
     expect(row.use, row.id).toMatch(/^Use when .+Use instead .+/);
     expect(row.anchor, row.id).toBe("#" + row.id);
-    expect(row.top, row.id).toBe(true);
+    expect(row.top, row.id).toBe(false);
   }
 });
 

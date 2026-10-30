@@ -280,7 +280,7 @@ function workspaceNav(root, current = "lab") {
 function resourceFooter(root, here = "") {
   const link = (path, label) =>
     `<a href="${root}${path}"${path === here ? ' aria-current="page"' : ""}>${label}</a>`;
-  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}</footer>`;
+  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}<a class="s-top" href="#main">Back to top</a></footer>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -838,7 +838,7 @@ const renderSections = (source) => {
       return `${band}<section id="${id}" aria-labelledby="${hid}" class="s-section">
           <h2 id="${hid}" class="s-h2">${title}<a class="s-anchor" href="#${id}" aria-label="Link to ${esc(title)}">#</a></h2>
           <p class="s-purpose">${s.purpose}</p>
-          <p class="s-use"><strong>Use when</strong> ${s.useWhen}. <strong>Use instead</strong> ${s.useInstead}.</p>${fullReference(id)}${body}<a class="s-top" href="#main">Back to top</a>
+          <p class="s-use"><strong>Use when</strong> ${s.useWhen}. <strong>Use instead</strong> ${s.useInstead}.</p>${fullReference(id)}${body}
         </section>`;
     },
   );
@@ -870,7 +870,11 @@ const STACKED = new Set([
   "maps",
   "property",
 ]);
+const themeDemoSource = readFileSync(join(SITE, "index.html"), "utf8");
+const themeDemoCard =
+  themeDemoSource.match(/<article class="u-card u-card--horizontal">[\s\S]*?<\/article>/)?.[0] || "";
 let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
+  .replace("<!--theme-demo-card-->", themeDemoCard)
   .replaceAll("{{version}}", esc(version))
   .replace(/<!--code:(\w+)\n([\s\S]*?)\n\s*-->/g, (_, lang, code) => codeBlock(code, lang))
   .replace(/<!--example:([\w-]+)-->/g, (_, name) => {
@@ -906,6 +910,7 @@ for (const f of [
   "icons-page.css",
   "icons-page.js",
   "map-demo.js",
+  "theme-demo.js",
   "docs-page.css",
   "docs-search.js",
 ])

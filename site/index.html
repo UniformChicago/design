@@ -180,12 +180,43 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="start-theme" aria-labelledby="start-theme-h">
           <h2 id="start-theme-h" class="s-h2">Theme it</h2>
           <p class="s-step">Step 3 of 3</p>
-          <p>
-            Pages follow the device's light or dark setting. Make a brand of your own in the
-            <a href="theme/">Theme builder</a>, then add its stylesheet after
-            <code class="u-code">design.css</code>.
+          <p>One listing. Three identities. Try a brand, then make it yours.</p>
+          <div class="u-cluster" role="group" aria-label="Preview a brand">
+            <button
+              class="u-button u-button--quiet"
+              type="button"
+              data-s-demo-brand="lakeshore"
+              aria-pressed="true"
+              disabled
+            >
+              Lakeshore
+            </button>
+            <button
+              class="u-button u-button--quiet"
+              type="button"
+              data-s-demo-brand="prairie"
+              aria-pressed="false"
+              disabled
+            >
+              Prairie
+            </button>
+            <button
+              class="u-button u-button--quiet"
+              type="button"
+              data-s-demo-brand="brick"
+              aria-pressed="false"
+              disabled
+            >
+              Brick
+            </button>
+          </div>
+          <div id="s-theme-demo" class="u-panel u-stack" aria-label="Live listing preview">
+            <!--theme-demo-card-->
+          </div>
+          <p id="s-theme-demo-status" class="u-hint" role="status">
+            Open the builder to create your own theme.
           </p>
-          <p><a class="u-button" href="theme/">Open the Theme builder</a></p>
+          <p><a class="u-button" href="theme/">Make your theme</a></p>
           <p class="s-next">Next: <a href="#find">Find a component</a></p>
         </section>
 
@@ -536,6 +567,7 @@ gh attestation verify uniform-design-{{version}}.tgz -R UniformChicago/design
     <script type="module" src="shell.js"></script>
     <script src="dist/interactions.js" defer></script>
     <script type="module" src="docs.js"></script>
+    <script type="module" src="theme-demo.js"></script>
     <script src="dist/map-list.js" defer></script>
     <script src="dist/maplibre.js" defer></script>
     <script type="module" src="map-demo.js"></script>

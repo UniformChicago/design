@@ -122,11 +122,7 @@ html {
     opacity: 1;
   }
 }
-.s-top {
-  display: inline-block;
-  margin-top: var(--u-space-3);
-  font-size: var(--u-font-size-small);
-}
+
 /* A reserve for the demo, so late-mounting widgets do not push a deep-linked heading. */
 .s-example .s-preview {
   min-height: 9rem;

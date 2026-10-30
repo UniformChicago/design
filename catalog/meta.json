@@ -108,6 +108,9 @@
       "UniformDesignCatalog": "The component catalog as a script (dist/catalog.js)."
     },
     "attributes": {
+      "data-u-toast-placement": {
+        "description": "Toast stack placement: bottom-start, bottom-center (default), bottom-end, top-start, top-center, top-end, or near for opt-in element anchoring."
+      },
       "data-u-state": {
         "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card; loading and error on the photo viewer's content and on a gallery or carousel photo, dragging on the viewer's photo while a finger moves it, start on the photo the phone sheet opened at, and loading or offline on a tour embed."
       },

@@ -44,6 +44,7 @@ function place(region) {
     delete region.dataset.uState;
     region.style.removeProperty("top");
     region.style.removeProperty("left");
+    if (region.dataset.uToastPlacement?.startsWith("top-")) region.style.top = `${floor(region)}px`;
     return;
   }
   region.dataset.uState = "placed";
@@ -109,6 +110,19 @@ function toast(message, options = {}) {
   // A live region added in this same moment may miss its first message, so a new one waits a beat.
   const fresh = !doc.querySelector(".u-toaster");
   const region = toaster(doc);
+  const placements = [
+    "bottom-start",
+    "bottom-center",
+    "bottom-end",
+    "top-start",
+    "top-center",
+    "top-end",
+    "near",
+  ];
+  const placement = options.placement ?? region.dataset.uToastPlacement ?? "bottom-center";
+  if (!placements.includes(placement)) throw new TypeError("Invalid toast placement");
+  region.dataset.uToastPlacement = placement;
+  placedNear = placement === "near" ? near || null : null;
   const t = translate(near || region, options);
   const item = doc.createElement("div");
   item.className = "u-toast";
@@ -174,7 +188,7 @@ function toast(message, options = {}) {
   entry.close = close;
   toasts.push(entry);
   while (toasts.length > 3) toasts[0].close();
-  placedNear = near || null;
+
   const show = () => {
     if (!toasts.includes(entry)) return;
     host(region);

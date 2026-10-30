@@ -93,3 +93,15 @@
     border-color: CanvasText;
   }
 }
+
+/* Viewport anchoring is configurable; inline edges follow the document direction. */
+.u-toaster[data-u-toast-placement^="top-"] {
+  inset-block-end: auto;
+  inset-block-start: max(var(--u-space-4), env(safe-area-inset-top));
+}
+.u-toaster[data-u-toast-placement$="-start"] {
+  align-items: flex-start;
+}
+.u-toaster[data-u-toast-placement$="-end"] {
+  align-items: flex-end;
+}
