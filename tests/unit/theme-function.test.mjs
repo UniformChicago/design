@@ -76,7 +76,7 @@ const charts = (css) => declarations(css).filter((d) => /-color-chart-/.test(d))
 
 test("an ordinary brand keeps the kit's chart colors: it is solved alone against the build's plan", () => {
   const shipped = charts(neutralStage());
-  assert.equal(shipped.length, 24);
+  assert.equal(shipped.length, (system.dataviz.count + 1) * 4);
   assert.deepEqual(charts(read("dist/uniform.css")), shipped);
   for (const [name, colors] of Object.entries({
     red: { primary: "#d0021b" },
@@ -95,7 +95,7 @@ test("an ordinary brand keeps the kit's chart colors: it is solved alone against
   assert.ok(createWith({ name: "solo", colors: { primary: "#d0021b" } }, broken).report.pass);
   // Without the build's chart plan there is nothing to solve against.
   const { dataviz, ...noPlan } = data;
-  assert.ok(dataviz.plan.light.length === 5 && dataviz.plan.dark.length === 5);
+  assert.ok(dataviz.plan.light.length === 8 && dataviz.plan.dark.length === 8);
   assert.throws(() => createWith(harbor, noPlan), /chart plan/);
 });
 

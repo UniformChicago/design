@@ -55,12 +55,11 @@ test("the engine reports the chart-versus-status distance under every simulated 
   }
 });
 
-test("the floor sits just under the smallest shipped value, so it holds the palette where it is", () => {
+test("the status CVD floor cannot decrease when the shipped palette improves", () => {
   const smallest = Math.min(...model.report.dataviz.combos.map((r) => r.minStatusCvdDifference));
   const floor = system.dataviz.minStatusCvdDifference;
-  assert.ok(smallest >= floor);
-  // Within a factor of two of the real minimum: a regression guard, not a wish.
-  assert.ok(smallest < floor * 2, `the floor ${floor} is far below the current minimum ${smallest}`);
+  assert.ok(floor >= 0.005, "the published status CVD no-regression floor must not decrease");
+  assert.ok(smallest >= floor, `the measured minimum ${smallest} must meet the declared floor ${floor}`);
 });
 
 test("the theme function reports the figure without letting a brand fail on a distance it cannot change", async () => {

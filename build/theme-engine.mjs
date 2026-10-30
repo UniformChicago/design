@@ -374,7 +374,7 @@ export const minPairwise = (colors) => {
 
 // Choose the hue set jointly for both modes: the best light-mode sets from a greedy search, each paired
 // with its best dark-mode lightness per hue, keeping the pair whose smaller minimum difference is largest.
-function searchDataviz(sources, statuses, surfaces, others) {
+function searchDataviz(sources, statuses, surfaces, others, statusCvd) {
   const { dataviz } = sources.system;
   // Candidates already meet the strictest non-text policy, so the solver never moves a chart color and
   // every contrast level draws the same, equally distinct series.
@@ -403,6 +403,48 @@ function searchDataviz(sources, statuses, surfaces, others) {
       for (let j = i + 1; j < set.length; j++) score = Math.min(score, d[set[i]][set[j]]);
     return score;
   };
+  // A reviewed system plan avoids repeating the combinatorial search. It must use configured
+  // candidates and pass the same rendered-color floors; malformed or inaccessible plans fail loudly.
+  if (dataviz.count > 5 && dataviz.plan === undefined)
+    throw new Error("Data visualization: larger palettes require a validated system plan");
+  if (dataviz.plan !== undefined) {
+    const fail = (reason) => {
+      throw new Error(`Data visualization: invalid system plan: ${reason}`);
+    };
+    if (!dataviz.plan || typeof dataviz.plan !== "object") fail("expected a light/dark plan");
+    const selected = {};
+    for (const mode of MODES) {
+      const plan = dataviz.plan[mode];
+      if (!Array.isArray(plan) || plan.length !== dataviz.count)
+        fail(`${mode} needs ${dataviz.count} colors`);
+      selected[mode] = plan.map((lch) => {
+        if (!Array.isArray(lch) || lch.length !== 3 || !lch.every(Number.isFinite))
+          fail(`${mode} coordinates must be finite OKLCH triples`);
+        const [L, C, h] = lch;
+        if (C !== dataviz.chroma || !dataviz.hues.includes(h) || !dataviz.lightness[mode].includes(L))
+          fail(`${mode} color is outside configured candidates`);
+        return render(L, C, h);
+      });
+      const colors = selected[mode];
+      if (colors.some((c) => surfaces[mode].some((bg) => contrast(c, bg) < policy)))
+        fail(`${mode} surface contrast is below ${policy}:1`);
+      if (minPairwise(colors) < dataviz.minDifference) fail(`${mode} series difference is below its floor`);
+      if (minPairwise([...colors, ...others[mode]]) < dataviz.minDifferenceWithOther)
+        fail(`${mode} other-series difference is below its floor`);
+      if (colors.some((c) => statuses[mode].some((st) => deltaE(c, st) < dataviz.minStatusDifference)))
+        fail(`${mode} status difference is below its floor`);
+      if (
+        colors.some((c) => statusCvd[mode].some((st) => cvdDistance(c, st) < dataviz.minStatusCvdDifference))
+      )
+        fail(`${mode} simulated status difference is below its floor`);
+    }
+    const hues = dataviz.plan.light.map((lch) => lch[2]);
+    if (dataviz.plan.dark.some((lch, i) => lch[2] !== hues[i]))
+      fail("modes must keep series hues in the same order");
+    if (hues.some((h, i) => hues.slice(i + 1).some((other) => gap(h, other) < dataviz.minHueGap)))
+      fail("hues are too close for the configured search heuristic");
+    return { hues, plan: dataviz.plan };
+  }
   const light = prepare("light");
   const dark = prepare("dark");
   const n = light.cands.length;
@@ -554,7 +596,10 @@ export function resolveTheme(sources) {
   );
   const statuses = Object.fromEntries(MODES.map((m) => [m, per(m, (s) => statusNames.map((n) => s[n].rgb))]));
   const others = Object.fromEntries(MODES.map((m) => [m, [otherPreference(system, m).rgb]]));
-  const dataviz = sources.dataviz || searchDataviz(sources, statuses, surfaces, others);
+  const statusCvd = Object.fromEntries(
+    MODES.map((m) => [m, per(m, (s) => statusNames.slice(0, 4).map((n) => s[n].rgb))]),
+  );
+  const dataviz = sources.dataviz || searchDataviz(sources, statuses, surfaces, others, statusCvd);
   const datavizReport = [];
   for (const b of brandNames)
     for (const mode of MODES)

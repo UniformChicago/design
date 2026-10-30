@@ -376,6 +376,51 @@
       },
       "description": "Fifth categorical data series"
     },
+    "color.chart-6": {
+      "css": "--u-color-chart-6",
+      "category": "color",
+      "role": "chart",
+      "variant": "6",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Sixth categorical data series"
+    },
+    "color.chart-7": {
+      "css": "--u-color-chart-7",
+      "category": "color",
+      "role": "chart",
+      "variant": "7",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Seventh categorical data series"
+    },
+    "color.chart-8": {
+      "css": "--u-color-chart-8",
+      "category": "color",
+      "role": "chart",
+      "variant": "8",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Eighth categorical data series"
+    },
     "color.chart-other": {
       "css": "--u-color-chart-other",
       "category": "color",

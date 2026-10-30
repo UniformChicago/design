@@ -34,24 +34,50 @@
     "pressed-opacity": { "light": 0.12, "dark": 0.16 }
   },
   "dataviz": {
-    "$description": "Categorical chart colors. The engine searches these hue candidates for the set whose smallest pairwise difference, with and without simulated color-vision deficiency, is largest, keeps hues at least minHueGap degrees apart and each color at least minStatusDifference away from every status role, and solves each color's lightness against the surfaces it is drawn on. minStatusCvdDifference is a no-regression floor on the same distance under normal vision and each simulated deficiency (the smallest of the four views); it sits just under the smallest value the shipped palette has today (about 0.0075, a light-mode increased-contrast chart color against the success role), so it records that gap rather than closing it. Charts never draw a status color in a plot area and never rely on color alone. The \"other\" series is a system gray, OKLCH [lightness, chroma, hue] per mode, the same for every brand.",
-    "count": 5,
+    "$description": "Eight categorical chart colors with a precomputed, validated light/dark plan. The bounded threshold-graph search expands the lightness range and uses minHueGap only as a hue-search heuristic. The engine verifies surface contrast, all pairwise differences under normal vision and three simulated color-vision deficiencies, distance from the neutral other series, and status separation. Accessibility floors remain unchanged; minStatusCvdDifference is a no-regression floor, not a guarantee of comfortable status separation. Charts never draw status colors in a plot area or rely on color alone. The other series is a system gray per mode, shared by every brand. Reproduce the plan checks with tests/unit/chart-eight.test.mjs.",
+    "count": 8,
     "chroma": 0.15,
     "hues": [
       0, 15, 30, 45, 60, 75, 90, 105, 120, 135, 150, 165, 180, 195, 210, 225, 240, 255, 270, 285, 300, 315,
       330, 345
     ],
-    "minHueGap": 40,
-    "shortlist": 120,
+    "minHueGap": 15,
     "lightness": {
-      "light": [0.38, 0.4, 0.43, 0.46, 0.49, 0.52, 0.55, 0.58, 0.61],
-      "dark": [0.62, 0.65, 0.68, 0.71, 0.74, 0.77, 0.8, 0.83, 0.86]
+      "light": [
+        0.14, 0.17, 0.2, 0.23, 0.26, 0.29, 0.32, 0.35, 0.38, 0.4, 0.43, 0.46, 0.49, 0.52, 0.55, 0.58, 0.61
+      ],
+      "dark": [0.62, 0.65, 0.68, 0.71, 0.74, 0.77, 0.8, 0.83, 0.86, 0.89, 0.92, 0.95]
     },
     "minDifference": 0.075,
     "minDifferenceWithOther": 0.07,
     "minStatusDifference": 0.05,
     "minStatusCvdDifference": 0.005,
-    "other": { "light": [0.5, 0, 0], "dark": [0.75, 0, 0] }
+    "other": {
+      "light": [0.5, 0, 0],
+      "dark": [0.75, 0, 0]
+    },
+    "plan": {
+      "light": [
+        [0.55, 0.15, 60],
+        [0.43, 0.15, 105],
+        [0.52, 0.15, 225],
+        [0.46, 0.15, 270],
+        [0.43, 0.15, 345],
+        [0.32, 0.15, 90],
+        [0.14, 0.15, 15],
+        [0.32, 0.15, 285]
+      ],
+      "dark": [
+        [0.74, 0.15, 60],
+        [0.92, 0.15, 105],
+        [0.95, 0.15, 225],
+        [0.62, 0.15, 270],
+        [0.86, 0.15, 345],
+        [0.62, 0.15, 90],
+        [0.65, 0.15, 15],
+        [0.71, 0.15, 285]
+      ]
+    }
   },
   "glass": {
     "$description": "Glass materials: a tint over any backdrop, with a white sheen (glass.tint-sheen in base.tokens.json). Each material lists the text roles allowed on it: both carry primary text only, so both solve to the same tint opacity, and they differ by blur (components/src/glass.css). Muted and accent-colored text never sit on glass. Solid is opaque.",

@@ -209,7 +209,7 @@ test("the neutral default carries no Uniform color, and the Uniform brand keeps 
   assert.equal(light.brand.adjusted, false);
 });
 
-test("data visualization: five series plus other stay apart under three simulated deficiencies", () => {
+test("data visualization: eight series plus other stay apart under three simulated deficiencies", () => {
   // The simulation itself: white is preserved; red and green collapse onto one hue for protanopia and
   // deuteranopia but keep distinct hues for tritanopia.
   const [red, green] = [
@@ -232,7 +232,7 @@ test("data visualization: five series plus other stay apart under three simulate
   for (const combo of combos) {
     const s = solved(combo);
     const series = Array.from({ length: dataviz.count }, (_, i) => s[`chart-${i + 1}`].rgb);
-    assert.ok(series.length <= 5);
+    assert.equal(series.length, 8);
     const label = `${combo.brand}/${combo.mode}/${combo.level}`;
     assert.ok(minPairwise(series) >= dataviz.minDifference, `${label}: ${minPairwise(series)}`);
     assert.ok(

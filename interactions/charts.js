@@ -11,6 +11,7 @@
     "chart.title": "Chart data",
     "chart.table": "Data table",
     "chart.category": "Category",
+    "chart.other": "Other",
   };
   root.UniformStrings?.define(EN);
   const words = (locale, own = {}) => {
@@ -79,7 +80,7 @@
     ],
   ];
   function layout(o) {
-    const { type = "bar", labels: L = [], series: R = [], locale = "en", format: F = {} } = o,
+    const { type = "bar", labels: L = [], series: input = [], locale = "en", format: F = {} } = o,
       s = words(locale, o.strings),
       stack = type == "stacked",
       line = type == "line",
@@ -88,13 +89,29 @@
       fmt = new Intl.NumberFormat(locale, { ...F, roundingMode: "trunc" }).format,
       N = L.length;
     if (
-      R.length > 3 ||
-      R.some(
+      input.some(
         (r) =>
           r.values.length != N ||
           r.values.some((v) => (v === null ? stack : !Number.isFinite(v) || (!line && v < 0))),
       )
     )
+      throw new RangeError("Invalid chart data");
+    // Keep eight named series; the remainder is one explicit neutral series, never a reused color.
+    const R =
+      input.length <= 8
+        ? input
+        : [
+            ...input.slice(0, 8),
+            {
+              label: s("other"),
+              values: L.map((_, i) =>
+                input.slice(8).some((r) => r.values[i] === null)
+                  ? null
+                  : input.slice(8).reduce((total, r) => total + r.values[i], 0),
+              ),
+            },
+          ];
+    if (R.some((r) => r.values.some((v) => v !== null && !Number.isFinite(v))))
       throw new RangeError("Invalid chart data");
     const [W, H, x0, x1, y0, y1] = spark ? [240, 56, 20, 220, 22, 46] : [320, 180, 8, 312, 18, 156],
       all = R.flatMap((r) => r.values).filter((v) => v !== null),

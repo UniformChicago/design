@@ -490,18 +490,46 @@ test("a sparkline of several series labels each series by its own extremes, with
   assert.doesNotMatch(render(specs.visits), /NaN|Infinity|undefined/);
 });
 
-test("more series than the palette supports throw instead of reusing a color", () => {
+test("eight named series have dedicated colors and extra series aggregate as Other", () => {
   const many = (count, type) => ({
     type,
     labels: ["a", "b"],
-    series: Array.from({ length: count }, (_, i) => ({ label: `S${i}`, values: [1, 2] })),
+    table: true,
+    series: Array.from({ length: count }, (_, i) => ({ label: `S${i}`, values: [i + 1, i + 2] })),
   });
   for (const type of ["bar", "stacked", "line"]) {
-    assert.doesNotThrow(() => layout(many(3, type)));
-    assert.throws(() => layout(many(4, type)), RangeError, type);
-    assert.throws(() => render(many(5, type)), RangeError, type);
+    const eight = many(8, type);
+    assert.doesNotThrow(() => layout(eight));
+    const legend = all(eight).find((node) => node[0] === "ul" && node[1].class === "u-legend");
+    assert.deepEqual(
+      legend.slice(2).map((li) => li.at(-1)),
+      eight.series.map((r) => r.label),
+    );
+    for (let n = 1; n <= 8; n++) assert.match(render(eight), new RegExp(`data-u-series="${n}"`));
+    const ten = many(10, type);
+    const extras = marks(ten).filter((node) => node[1]["data-u-series"] === 9);
+    assert.deepEqual(
+      extras.map((node) => node[1]["data-u-value"]),
+      [19, 21],
+    );
+    assert.match(render(ten), /Other/);
+    assert.doesNotMatch(render(ten), /data-u-series="10"/);
+    assert.deepEqual(lintDesign(render(ten), catalog), []);
   }
-  assert.throws(() => layout({ ...many(4, "line"), spark: true }), RangeError);
+  const missing = many(10, "line");
+  missing.series[9].values[0] = null;
+  assert.match(render(missing), /Unknown/);
+  assert.deepEqual(
+    marks(missing)
+      .filter((n) => n[1]["data-u-series"] === 9)
+      .map((n) => n[1]["data-u-value"]),
+    [21],
+  );
+  const localized = { ...many(10, "bar"), strings: { other: "Remaining" } };
+  assert.match(render(localized), /Remaining/);
+  const invalid = many(10, "bar");
+  invalid.series[9].values[0] = Infinity;
+  assert.throws(() => layout(invalid), RangeError);
 });
 
 // Compact labels never read higher than the value.
