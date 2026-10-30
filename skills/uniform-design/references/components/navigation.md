@@ -12,6 +12,10 @@ People move between the pages of a site or app.
 
 - `tabs` when the views share one page.
 
+## Used inside
+
+`application-shell`
+
 ## States
 
 - default

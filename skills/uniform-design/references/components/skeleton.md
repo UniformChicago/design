@@ -12,6 +12,10 @@ Content takes more than a moment to arrive.
 
 - `progress` when you know how far along it is.
 
+## Used inside
+
+`component-states`, `status-dashboard`
+
 ## States
 
 - loading

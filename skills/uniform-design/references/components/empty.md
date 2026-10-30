@@ -14,7 +14,7 @@ There are no records, results or notifications.
 
 ## Used inside
 
-`map-list`
+`component-states`, `map-list`, `searchable-collection`, `status-dashboard`
 
 ## States
 

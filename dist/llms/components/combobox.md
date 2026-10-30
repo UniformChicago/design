@@ -12,6 +12,10 @@ People type an area or address and pick a suggestion.
 
 - `select` when the list is short and fixed.
 
+## Used inside
+
+`multi-step-intake`
+
 ## States
 
 - closed

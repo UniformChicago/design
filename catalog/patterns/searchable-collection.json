@@ -25,14 +25,32 @@
   "marker": "data-u-collection",
   "strings": ["collection.count", "collection.sortedAscending", "collection.sortedDescending"],
   "behavior": ["interactions/parts/collection.js"],
-  "useWhen": "People search and filter a list of records and see the count.",
+  "useWhen": "People search and filter a list of records and want to see how many match.",
   "useInstead": [
     {
       "id": "table",
-      "when": "the records need no filtering"
+      "when": "the records need no filtering, only a fixed table"
+    },
+    {
+      "id": "map-list",
+      "when": "the records are homes found by place on a map"
     }
   ],
   "docs": {
     "keywords": "search, filter, status filter, result count, clear, records"
-  }
+  },
+  "context": "The deals table in the agent portal, the saved-homes list, the contacts book: a search box and a status filter above a list that updates as people type.",
+  "forces": [
+    "People need to narrow a long list fast, but must always see how many results remain.",
+    "Clearing filters should return to the full list and put the cursor back in the search box.",
+    "Filters over data the page loaded are quick, but a very large list needs a server."
+  ],
+  "relationships": {
+    "contains": ["search", "field", "select", "button", "table", "empty", "status", "identity"]
+  },
+  "whenNotToUse": [
+    "For a short list: filters add work and no value.",
+    "For records far too many for the browser to hold: filter on the server instead.",
+    "When location matters: pair the list with a map."
+  ]
 }

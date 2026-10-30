@@ -12,6 +12,10 @@ A listing has a tour or walkthrough hosted elsewhere.
 
 - `gallery` when you have photos only.
 
+## Used inside
+
+`property-detail`
+
 ## States
 
 - poster

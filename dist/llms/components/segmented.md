@@ -14,7 +14,7 @@ People pick one of two to five views or modes.
 
 ## Used inside
 
-`map-list`
+`map-list`, `multi-step-intake`
 
 ## States
 

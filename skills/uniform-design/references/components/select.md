@@ -14,7 +14,7 @@ A person picks one option from a longer list.
 
 ## Used inside
 
-`map-list`
+`calculator`, `map-list`, `searchable-collection`
 
 ## States
 

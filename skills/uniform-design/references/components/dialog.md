@@ -28,6 +28,10 @@ Confirming a tour request, removing a saved search, withdrawing an offer or disc
 
 `button`
 
+## Used inside
+
+`component-states`, `property-detail`
+
 ## When not to use it
 
 - For routine, easily undone actions: do it and offer an undo in a toast.

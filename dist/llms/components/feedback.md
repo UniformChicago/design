@@ -12,6 +12,10 @@ A note, warning or result must not be missed.
 
 - `toast` when you confirm an action that just happened.
 
+## Used inside
+
+`component-states`
+
 ## States
 
 - informational

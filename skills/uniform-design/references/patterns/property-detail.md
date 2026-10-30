@@ -6,11 +6,32 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
 ## Use when
 
-One home gets its own page with photos, facts and actions.
+One home gets its own page, with photos, price, facts, actions and every section a buyer needs to decide.
 
 ## Use instead
 
-- `card` when the home is one of many.
+- `card` when the home is one of many in a results list.
+- `map-preview` when you only need the location, not the whole page.
+
+## Where it lives
+
+A broker site's listing page, opened from a card or a map: photos first, then price and status, the buttons to request a showing, then facts, floor plan, location, costs, listing agent and similar homes.
+
+## What it balances
+
+- Buyers scan for photos and price first, yet the page must hold deep detail for the few who want it.
+- A long page needs an in-page menu so no section is lost.
+- The data is a listing, so facts and costs must be labeled with what is sample and what is real.
+
+## Contains
+
+`gallery`, `viewer`, `facts`, `dialog`, `field`, `card`, `status`, `tour`, `identity`, `button`, `table`, `icon`
+
+## When not to use it
+
+- For a list of homes: show cards and open this page from one.
+- For a quick look on a map: use the card on the map.
+- Without real photos and facts: a thin page misleads more than it helps.
 
 ## Components
 

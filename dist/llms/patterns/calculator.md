@@ -6,7 +6,32 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Use when
 
-People estimate a monthly payment and see every assumption.
+People estimate a monthly payment and need to see each part and the assumption behind it.
+
+## Use instead
+
+- `field` when you only collect a number and do not compute anything.
+- `table` when you list fixed figures that never change with inputs.
+
+## Where it lives
+
+A listing page or buyer tools page: a buyer tries a price, a down payment and a rate, and sees principal and interest, tax, insurance and the total.
+
+## What it balances
+
+- A buyer wants one number fast, yet every part of it must be visible so it is not a promise.
+- Example rates and taxes are only estimates, so the page must say so beside the result.
+- A wrong entry should not blank the whole result, only the parts that depend on it.
+
+## Contains
+
+`field`, `select`, `choice`, `slider`, `table`, `status`, `panel`
+
+## When not to use it
+
+- To quote a loan or approve a buyer: it is an estimate with example values.
+- When rates and taxes are not yours to supply: replace the fixtures with your own source first.
+- To collect an application: use the multi-step intake.
 
 ## Components
 

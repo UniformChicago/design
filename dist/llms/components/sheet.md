@@ -14,7 +14,7 @@ A task or detail should open without leaving the page.
 
 ## Used inside
 
-`map-list`
+`map-list`, `status-dashboard`
 
 ## States
 

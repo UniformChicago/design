@@ -6,11 +6,32 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-Task counts and progress sit together on one page.
+Task counts, progress and what needs attention sit together on one overview page.
 
 ## Use instead
 
-- `progress` when you track a single task.
+- `progress` when you track a single task, not a whole day of work.
+- `stats` when you need only a few figures, not the whole overview.
+
+## Where it lives
+
+The first screen of the agent portal: the one decision waiting, then open deals and showings today, the ranked list of what is overdue, the next dates and what happened since yesterday.
+
+## What it balances
+
+- The one decision that cannot wait must come before the numbers.
+- Figures must come from the records and say when they were computed, never be typed in.
+- Empty, first-day, loading and failed views are all real and each needs a design.
+
+## Contains
+
+`stats`, `review`, `activity`, `skeleton`, `empty`, `status`, `identity`, `sheet`
+
+## When not to use it
+
+- For a public page: dashboards are for signed-in people with their own data.
+- When there is nothing to decide: a plain list of figures needs less.
+- As a place for charts alone: use charts, where the data is the point.
 
 ## Components
 

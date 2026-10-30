@@ -12,6 +12,10 @@ A person picks from a few options or turns a setting on or off.
 
 - `select` when the list is long.
 
+## Used inside
+
+`calculator`, `multi-step-intake`
+
 ## States
 
 - default

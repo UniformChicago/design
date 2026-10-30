@@ -4,16 +4,16 @@ import { gzipSync } from "node:zlib";
 // room of the rest and a failure names the entry. The two largest entries carry their own, documented limits.
 export const ENTRY_CEILING = 3100;
 export const ENTRY_LIMITS = {
-  "patterns/searchable-collection": 3450,
+  "patterns/searchable-collection": 3950, // measured 3612 + 10%: pattern-language fields
   "patterns/map-list": 11750,
-  "patterns/multi-step-intake": 4750,
-  "patterns/property-detail": 4500,
-  "patterns/status-dashboard": 5050,
+  "patterns/multi-step-intake": 5300, // measured 4832 + 10%: likewise
+  "patterns/property-detail": 5350, // measured 4868 + 10%: likewise
+  "patterns/status-dashboard": 5550, // measured 5061 + 10%: likewise
   "components/charts": 5600, // measured 5068 + 10%: the pattern-language fields
   "components/card": 3750, // measured 3387 + 10%: the first fully written pattern-language entry
   "components/field": 3500, // measured 3157 + 10%: likewise
   "components/review": 3550, // measured 3212 + 10%: use-when and use-instead moved in from the docs guide
-  "patterns/calculator": 3400, // measured 3104 + 10%: likewise
+  "patterns/calculator": 3850, // measured 3517 + 10%: pattern-language fields
 };
 export function entryWeights(catalog) {
   return ["foundations", "components", "patterns"].flatMap((kind) =>

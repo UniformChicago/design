@@ -12,6 +12,10 @@ An approximate value on a scale is enough.
 
 - `field` when the exact value matters.
 
+## Used inside
+
+`calculator`
+
 ## States
 
 - default

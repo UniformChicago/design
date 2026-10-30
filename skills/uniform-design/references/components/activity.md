@@ -12,6 +12,10 @@ People follow what happened or what is left to do.
 
 - `table` when the records need sorting.
 
+## Used inside
+
+`status-dashboard`
+
 ## States
 
 - populated

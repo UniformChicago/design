@@ -8,6 +8,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 A label or control wants a glyph in the current text color.
 
+## Used inside
+
+`application-shell`, `property-detail`
+
 ## States
 
 - decorative

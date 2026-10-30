@@ -6,11 +6,32 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A long form is split into steps with validation and Back.
+A long form is split into a few steps, with a review and a confirmation at the end.
 
 ## Use instead
 
-- `field` when the form fits one screen.
+- `field` when the form fits one screen and needs no steps.
+- `calculator` when the person wants an instant estimate, not to send answers.
+
+## Where it lives
+
+A buyer or seller inquiry on a broker site: what are you looking for, your budget and timing, and your contact details, then review and a reply time.
+
+## What it balances
+
+- Short steps feel easy on a phone, but people still want to go back and fix an answer.
+- Progress should be said in words first, with the bar only as decoration.
+- The form must still send without script, so steps cannot depend on JavaScript to work.
+
+## Contains
+
+`field`, `combobox`, `segmented`, `choice`, `button`, `facts`, `status`
+
+## When not to use it
+
+- For a form with five or fewer fields: one page is quicker.
+- When the answers must be saved on the server as people type: the pattern keeps only a quiet local draft, so add that in your product.
+- For sensitive data in a URL: always send with POST.
 
 ## Components
 

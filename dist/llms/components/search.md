@@ -12,6 +12,10 @@ People look up an area, address or record.
 
 - `select` when the options are few and fixed.
 
+## Used inside
+
+`searchable-collection`
+
 ## States
 
 - empty
