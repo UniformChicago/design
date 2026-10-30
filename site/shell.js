@@ -68,3 +68,17 @@ if (returnLink) {
   window.addEventListener("scroll", updateReturn, { passive: true });
   window.addEventListener("resize", updateReturn);
 }
+
+// A short, single reveal; the content and palette remain visible without scripting.
+const themeInvite = document.querySelector(".s-theme-invite");
+if (themeInvite && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      themeInvite.dataset.sReveal = "";
+      reveal.disconnect();
+    },
+    { threshold: 0.3 },
+  );
+  reveal.observe(themeInvite);
+}

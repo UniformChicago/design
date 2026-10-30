@@ -179,3 +179,17 @@ test("long labels and details wrap in the legend and the card", async ({ page })
   const fits = await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
   expect(fits).toBe(true);
 });
+
+for (const width of [320, 390]) {
+  test(`whole floor plan fits at ${width}px without losing its hotspots`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 844 });
+    await openMedia(page, markup);
+    const plan = page.locator(".u-hotspots");
+    const image = plan.locator(".u-hotspots__media img");
+    const bounds = await plan.boundingBox(),
+      picture = await image.boundingBox();
+    expect(picture.width).toBeLessThanOrEqual(bounds.width);
+    expect(picture.x + picture.width).toBeLessThanOrEqual(width);
+    await expect(plan.locator(".u-hotspots__marker")).toHaveCount(5);
+  });
+}

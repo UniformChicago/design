@@ -1120,24 +1120,52 @@ html {
   max-inline-size: 22rem;
   align-self: center;
 }
-.s-theme-invite__sheet {
-  fill: var(--u-color-surface-raised);
-  stroke: var(--u-color-border-strong);
+.s-theme-invite .u-stack {
+  --u-stack-space: var(--u-space-3);
 }
-.s-theme-invite__accent {
-  fill: var(--u-color-primary);
+.s-theme-invite p {
+  margin: 0;
 }
-.s-theme-invite__line {
-  fill: var(--u-color-on-surface-muted);
+.s-theme-invite__art {
+  max-inline-size: 15rem;
+  justify-self: center;
 }
-.s-theme-invite__swatch {
+.s-theme-invite__swatch-group {
+  transform-origin: 120px 55px;
+  /* lint-allow physical: the decorative palette fans symmetrically, independent of reading direction */
+  transform: translateX(var(--s-fan-x)) rotate(var(--s-fan-turn));
+}
+.s-theme-invite__swatch-group:nth-child(1) {
+  --s-fan-x: -52px;
+  --s-fan-turn: -12deg;
   fill: var(--u-color-chart-1);
 }
-.s-theme-invite__swatch:nth-last-child(2) {
+.s-theme-invite__swatch-group:nth-child(2) {
+  --s-fan-x: 0px;
+  --s-fan-turn: 0deg;
   fill: var(--u-color-chart-2);
 }
-.s-theme-invite__swatch:last-child {
+.s-theme-invite__swatch-group:nth-child(3) {
+  --s-fan-x: 52px;
+  --s-fan-turn: 12deg;
   fill: var(--u-color-chart-3);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .s-theme-invite[data-s-reveal] .s-theme-invite__swatch-group {
+    animation: s-theme-fan 1400ms var(--u-motion-easing-enter) both;
+  }
+}
+@keyframes s-theme-fan {
+  from {
+    /* lint-allow physical: the decorative palette starts at its shared center in either direction */
+    transform: translateX(0) rotate(0);
+    opacity: 0.6;
+  }
+  to {
+    /* lint-allow physical: the decorative palette fans symmetrically, independent of reading direction */
+    transform: translateX(var(--s-fan-x)) rotate(var(--s-fan-turn));
+    opacity: 1;
+  }
 }
 
 /* A compact navigation entry, rather than a standalone action button. */
@@ -1172,4 +1200,19 @@ html {
 }
 .s-contents__nav .u-nav a {
   padding-inline: var(--u-space-2);
+}
+
+/* A phone directory reads down the page; uneven groups never share a grid row. */
+@media (max-width: 47.99em) {
+  .s-contents__nav {
+    display: block;
+  }
+  .s-contents__nav .s-navgroup + .s-navgroup {
+    margin-block-start: var(--u-space-4);
+    padding-block-start: var(--u-space-4);
+    border-block-start: 1px solid var(--u-color-border);
+  }
+  .s-contents__nav .u-nav {
+    margin-block-start: var(--u-space-1);
+  }
 }

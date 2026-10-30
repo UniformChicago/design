@@ -14,6 +14,8 @@
 /* A size container has no width from its content, so the figure takes its container's full width. */
 .u-hotspots {
   container: u-hotspots / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   inline-size: 100%;
   display: grid;
   gap: var(--u-space-4);
@@ -21,6 +23,7 @@
 }
 
 .u-hotspots__media {
+  min-inline-size: 0;
   position: relative;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);

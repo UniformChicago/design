@@ -167,7 +167,7 @@ test("filters, clear, the / shortcut and the empty state", async ({ page }) => {
   await expect(page.locator("#ip-q")).toBeFocused();
   await expect(page).not.toHaveURL(/q=/);
 
-  await page.getByLabel("Uniform custom", { exact: false }).first().check({ force: true });
+  await page.getByLabel("Custom", { exact: false }).first().check({ force: true });
   await expect(page.locator("#lucide")).toBeHidden();
   await expect(page.locator("#ip-count")).toHaveText(`${custom.length} of ${names.length} icons`);
   await page.getByLabel("Lucide", { exact: false }).first().check({ force: true });

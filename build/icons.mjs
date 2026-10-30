@@ -270,7 +270,7 @@ ${shell.header}
 <form class="u-search" id="ip-search" role="search">
 <label class="u-sr" for="ip-q">Search icons</label>
 <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="${sprite}#u-icon-search"/></svg>
-<input class="u-search__input" id="ip-q" type="search" placeholder="Search ${total} icons: bed, HOA, open house" autocomplete="off" aria-keyshortcuts="/" />
+<input class="u-search__input" id="ip-q" type="search" placeholder="Search icons" autocomplete="off" aria-keyshortcuts="/" />
 <button class="u-icon-button u-search__clear" id="ip-clear" type="button" aria-label="Clear search" hidden>${closeIcon}</button>
 </form>
 <p class="ip-count" id="ip-count" role="status" aria-live="polite">${total} of ${total} icons</p>
@@ -279,7 +279,7 @@ ${shell.header}
 <fieldset class="u-segmented ip-source"><legend class="u-sr">Source</legend>
 <div class="u-segmented__track">
 ${radio("all", "All", total, true)}
-${radio("custom", SOURCES.custom, custom.length)}
+${radio("custom", "Custom", custom.length)}
 ${radio("lucide", SOURCES.lucide, lucide.length)}
 </div>
 </fieldset>
