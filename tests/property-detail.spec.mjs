@@ -154,7 +154,11 @@ test("the tour starts only when asked and the clip is the property's own", async
   await expect(page.locator("#tour iframe")).toHaveCount(0);
   await page.locator("#tour .u-tour__load").first().click();
   const frame = page.locator("#tour iframe").first();
-  await expect(frame).toHaveAttribute("src", new RegExp(`${bungalow.media.tour[0].video.split("/").pop()}$`));
+  const base = bungalow.media.tour[0].video
+    .split("/")
+    .pop()
+    .replace(/\.mp4$/, "");
+  await expect(frame).toHaveAttribute("src", new RegExp(`${base}(?:-light)?\\.mp4$`));
 });
 
 test("the actions are a bar at the bottom of a phone and a sticky rail from 1280", async ({ page }) => {

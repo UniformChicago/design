@@ -3689,7 +3689,7 @@ table[data-u-sortable] th[data-u-sort] {
 .u-card__tools {
   position: absolute;
   inset-block-start: var(--u-space-2);
-  inset-inline-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   z-index: var(--u-z-raised);
   display: flex;
   gap: var(--u-space-2);
@@ -4474,7 +4474,7 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 
 .u-intake__progress {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--u-space-2) var(--u-space-3);
   margin-block-end: var(--u-space-5);
@@ -4681,6 +4681,32 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 
 .u-intake__note {
   margin-block-start: var(--u-space-5);
+}
+
+.u-intake__count {
+  grid-column: 2;
+  grid-row: 1;
+}
+.u-intake__progress [data-u-back] {
+  grid-column: 1;
+  grid-row: 1;
+}
+.u-intake__saved {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+.u-intake__progress:has([data-u-back]:disabled) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.u-intake__progress:has([data-u-back]:disabled) .u-intake__count {
+  grid-column: 1;
+}
+.u-intake__progress:has([data-u-back]:disabled) .u-intake__saved {
+  grid-column: 2;
+}
+.u-intake__progress [data-u-back]:disabled {
+  display: none;
 }
 .u-pagination {
   container-type: inline-size;
@@ -6327,6 +6353,8 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 .u-hotspots {
   container: u-hotspots / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   inline-size: 100%;
   display: grid;
   gap: var(--u-space-4);
@@ -6334,6 +6362,7 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 
 .u-hotspots__media {
+  min-inline-size: 0;
   position: relative;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
@@ -6696,8 +6725,10 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 .u-panorama__strip img {
   display: block;
   inline-size: auto;
+  min-inline-size: 140%;
   max-inline-size: none;
   block-size: clamp(16rem, 45vw, 28rem);
+  object-fit: cover;
 }
 .u-panorama__view {
   display: block;

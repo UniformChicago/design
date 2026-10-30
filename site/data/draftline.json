@@ -394,6 +394,10 @@
             "id": "bungalow-pano-living",
             "room": "Living room",
             "planRoom": "living",
+            "mode": "dark",
+            "modes": ["dark", "light"],
+            "dimensions": { "width": 4096, "height": 2048 },
+            "aiGenerated": true,
             "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the open living and dining room",
             "caption": "360° equirectangular panorama: Living & Dining Room",
             "focal": {
@@ -412,6 +416,10 @@
             "id": "bungalow-pano-kitchen",
             "room": "Kitchen",
             "planRoom": "kitchen",
+            "mode": "dark",
+            "modes": ["dark", "light"],
+            "dimensions": { "width": 4096, "height": 2048 },
+            "aiGenerated": true,
             "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the renovated kitchen",
             "caption": "360° equirectangular panorama: Kitchen",
             "focal": {
@@ -430,6 +438,10 @@
             "id": "bungalow-pano-primary-bedroom",
             "room": "Primary bedroom",
             "planRoom": "primary-bedroom",
+            "mode": "dark",
+            "modes": ["dark", "light"],
+            "dimensions": { "width": 4096, "height": 2048 },
+            "aiGenerated": true,
             "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the rear primary suite",
             "caption": "360° equirectangular panorama: Primary Bedroom",
             "focal": {
@@ -447,153 +459,96 @@
         ],
         "tour": [
           {
-            "id": "bungalow-01-porch-to-entry",
-            "room": "Front porch",
-            "planRoom": "porch",
-            "video": "media/bungalow/tour/01-porch-to-entry.mp4",
-            "caption": "Stop 1: Front Porch to Entry (3D Panoramic Rotation)",
-            "alt": "3D panoramic rotation walkthrough video from the front porch into the living room entry",
-            "poster": {
-              "id": "bungalow-01-porch-to-entry",
-              "room": "Front porch",
-              "planRoom": "porch",
-              "alt": "Poster frame for Stop 1 walkthrough clip at the front porch entry",
-              "caption": "Stop 1 Poster: Front Porch to Entry",
-              "focal": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "webp": {
-                "480": "media/bungalow/tour/01-porch-to-entry-480.webp",
-                "960": "media/bungalow/tour/01-porch-to-entry-960.webp",
-                "1600": "media/bungalow/tour/01-porch-to-entry-1600.webp"
-              },
-              "fallback": "media/bungalow/tour/01-porch-to-entry-960.jpg"
-            }
-          },
-          {
-            "id": "bungalow-02-living-to-dining",
+            "id": "bungalow-living",
             "room": "Living room",
             "planRoom": "living",
-            "video": "media/bungalow/tour/02-living-to-dining.mp4",
-            "caption": "Stop 2: Living Room to Dining Room (3D Panoramic Rotation)",
-            "alt": "3D panoramic rotation walkthrough video sweeping from the front living bay to the dining room",
+            "mode": "dark",
+            "modes": ["dark", "light"],
+            "dimensions": { "width": 1280, "height": 720 },
+            "masterDimensions": { "width": 1920, "height": 1080 },
+            "duration": 14.0,
+            "aiGenerated": true,
+            "video": "media/bungalow/tour/living.mp4",
+            "caption": "Stop 1: Living room (360° Spherical Walkthrough)",
+            "alt": "360-degree spherical perspective walkthrough video of the living room",
             "poster": {
-              "id": "bungalow-02-living-to-dining",
+              "id": "bungalow-living",
               "room": "Living room",
               "planRoom": "living",
-              "alt": "Poster frame for Stop 2 walkthrough clip in the living and dining room",
-              "caption": "Stop 2 Poster: Living Room to Dining Room",
+              "alt": "Poster frame for the living room spherical walkthrough clip",
+              "caption": "Stop 1 Poster: Living room",
               "focal": {
                 "x": 0.5,
                 "y": 0.5
               },
               "webp": {
-                "480": "media/bungalow/tour/02-living-to-dining-480.webp",
-                "960": "media/bungalow/tour/02-living-to-dining-960.webp",
-                "1600": "media/bungalow/tour/02-living-to-dining-1600.webp"
+                "480": "media/bungalow/tour/living-480.webp",
+                "960": "media/bungalow/tour/living-960.webp",
+                "1600": "media/bungalow/tour/living-1600.webp"
               },
-              "fallback": "media/bungalow/tour/02-living-to-dining-960.jpg"
+              "fallback": "media/bungalow/tour/living-960.jpg"
             }
           },
           {
-            "id": "bungalow-03-kitchen",
+            "id": "bungalow-kitchen",
             "room": "Kitchen",
             "planRoom": "kitchen",
-            "video": "media/bungalow/tour/03-kitchen.mp4",
-            "caption": "Stop 3: Kitchen (3D Panoramic Rotation)",
-            "alt": "3D panoramic rotation walkthrough video across the kitchen island and cabinetry",
+            "mode": "dark",
+            "modes": ["dark", "light"],
+            "dimensions": { "width": 1280, "height": 720 },
+            "masterDimensions": { "width": 1920, "height": 1080 },
+            "duration": 14.0,
+            "aiGenerated": true,
+            "video": "media/bungalow/tour/kitchen.mp4",
+            "caption": "Stop 2: Kitchen (360° Spherical Walkthrough)",
+            "alt": "360-degree spherical perspective walkthrough video of the kitchen",
             "poster": {
-              "id": "bungalow-03-kitchen",
+              "id": "bungalow-kitchen",
               "room": "Kitchen",
               "planRoom": "kitchen",
-              "alt": "Poster frame for Stop 3 walkthrough clip in the kitchen",
-              "caption": "Stop 3 Poster: Kitchen",
+              "alt": "Poster frame for the kitchen spherical walkthrough clip",
+              "caption": "Stop 2 Poster: Kitchen",
               "focal": {
                 "x": 0.5,
                 "y": 0.5
               },
               "webp": {
-                "480": "media/bungalow/tour/03-kitchen-480.webp",
-                "960": "media/bungalow/tour/03-kitchen-960.webp",
-                "1600": "media/bungalow/tour/03-kitchen-1600.webp"
+                "480": "media/bungalow/tour/kitchen-480.webp",
+                "960": "media/bungalow/tour/kitchen-960.webp",
+                "1600": "media/bungalow/tour/kitchen-1600.webp"
               },
-              "fallback": "media/bungalow/tour/03-kitchen-960.jpg"
+              "fallback": "media/bungalow/tour/kitchen-960.jpg"
             }
           },
           {
-            "id": "bungalow-04-hall-to-primary-bedroom",
+            "id": "bungalow-primary-bedroom",
             "room": "Primary bedroom",
             "planRoom": "primary-bedroom",
-            "video": "media/bungalow/tour/04-hall-to-primary-bedroom.mp4",
-            "caption": "Stop 4: Hallway to Primary Bedroom (3D Panoramic Rotation)",
-            "alt": "3D panoramic rotation walkthrough video entering the rear primary bedroom suite",
+            "mode": "dark",
+            "modes": ["dark", "light"],
+            "dimensions": { "width": 1280, "height": 720 },
+            "masterDimensions": { "width": 1920, "height": 1080 },
+            "duration": 14.0,
+            "aiGenerated": true,
+            "video": "media/bungalow/tour/primary-bedroom.mp4",
+            "caption": "Stop 3: Primary bedroom (360° Spherical Walkthrough)",
+            "alt": "360-degree spherical perspective walkthrough video of the primary bedroom",
             "poster": {
-              "id": "bungalow-04-hall-to-primary-bedroom",
+              "id": "bungalow-primary-bedroom",
               "room": "Primary bedroom",
               "planRoom": "primary-bedroom",
-              "alt": "Poster frame for Stop 4 walkthrough clip in the primary bedroom",
-              "caption": "Stop 4 Poster: Hallway to Primary Bedroom",
+              "alt": "Poster frame for the primary bedroom spherical walkthrough clip",
+              "caption": "Stop 3 Poster: Primary bedroom",
               "focal": {
                 "x": 0.5,
                 "y": 0.5
               },
               "webp": {
-                "480": "media/bungalow/tour/04-hall-to-primary-bedroom-480.webp",
-                "960": "media/bungalow/tour/04-hall-to-primary-bedroom-960.webp",
-                "1600": "media/bungalow/tour/04-hall-to-primary-bedroom-1600.webp"
+                "480": "media/bungalow/tour/primary-bedroom-480.webp",
+                "960": "media/bungalow/tour/primary-bedroom-960.webp",
+                "1600": "media/bungalow/tour/primary-bedroom-1600.webp"
               },
-              "fallback": "media/bungalow/tour/04-hall-to-primary-bedroom-960.jpg"
-            }
-          },
-          {
-            "id": "bungalow-05-primary-bath",
-            "room": "Primary bath",
-            "planRoom": "primary-bath",
-            "video": "media/bungalow/tour/05-primary-bath.mp4",
-            "caption": "Stop 5: Primary Bath (3D Panoramic Rotation)",
-            "alt": "3D panoramic rotation walkthrough video inside the en-suite primary bathroom",
-            "poster": {
-              "id": "bungalow-05-primary-bath",
-              "room": "Primary bath",
-              "planRoom": "primary-bath",
-              "alt": "Poster frame for Stop 5 walkthrough clip in the primary bathroom",
-              "caption": "Stop 5 Poster: Primary Bath",
-              "focal": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "webp": {
-                "480": "media/bungalow/tour/05-primary-bath-480.webp",
-                "960": "media/bungalow/tour/05-primary-bath-960.webp",
-                "1600": "media/bungalow/tour/05-primary-bath-1600.webp"
-              },
-              "fallback": "media/bungalow/tour/05-primary-bath-960.jpg"
-            }
-          },
-          {
-            "id": "bungalow-06-back-door-to-patio",
-            "room": "Laundry",
-            "planRoom": "laundry",
-            "video": "media/bungalow/tour/06-back-door-to-patio.mp4",
-            "caption": "Stop 6: Back Door to Rear Patio (3D Panoramic Rotation)",
-            "alt": "3D panoramic rotation walkthrough video stepping out the back door to the rear yard and patio",
-            "poster": {
-              "id": "bungalow-06-back-door-to-patio",
-              "room": "Laundry",
-              "planRoom": "laundry",
-              "alt": "Poster frame for Stop 6 walkthrough clip of the rear yard and patio",
-              "caption": "Stop 6 Poster: Back Door to Rear Patio",
-              "focal": {
-                "x": 0.5,
-                "y": 0.5
-              },
-              "webp": {
-                "480": "media/bungalow/tour/06-back-door-to-patio-480.webp",
-                "960": "media/bungalow/tour/06-back-door-to-patio-960.webp",
-                "1600": "media/bungalow/tour/06-back-door-to-patio-1600.webp"
-              },
-              "fallback": "media/bungalow/tour/06-back-door-to-patio-960.jpg"
+              "fallback": "media/bungalow/tour/primary-bedroom-960.jpg"
             }
           }
         ],

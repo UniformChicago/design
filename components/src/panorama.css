@@ -35,8 +35,10 @@
 .u-panorama__strip img {
   display: block;
   inline-size: auto;
+  min-inline-size: 140%;
   max-inline-size: none;
   block-size: clamp(16rem, 45vw, 28rem);
+  object-fit: cover;
 }
 .u-panorama__view {
   display: block;

@@ -6,6 +6,34 @@ import { eachBundle } from "../support/bundles.mjs";
 const markup = example("panorama").replaceAll("/design/media/", "/site/media/");
 const view = (page) => page.locator(".u-panorama__view");
 const component = (page) => page.locator(".u-panorama");
+// The share of pixels that changed between two screenshots of the view. GPU sampling can move a few pixels by a
+// shade between two draws of the same angle, so "the same view" means almost nothing changed.
+const changed = (page, a, b) =>
+  page.evaluate(
+    async ([a, b]) => {
+      const read = async (bytes) => {
+        const raw = Uint8Array.from(atob(bytes), (c) => c.charCodeAt(0));
+        const bitmap = await createImageBitmap(new Blob([raw], { type: "image/png" }));
+        const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+        const context = canvas.getContext("2d");
+        context.drawImage(bitmap, 0, 0);
+        return context.getImageData(0, 0, bitmap.width, bitmap.height).data;
+      };
+      const [x, y] = await Promise.all([read(a), read(b)]);
+      if (x.length !== y.length) return 1;
+      let count = 0;
+      for (let i = 0; i < x.length; i += 4)
+        if (
+          Math.abs(x[i] - y[i]) > 24 ||
+          Math.abs(x[i + 1] - y[i + 1]) > 24 ||
+          Math.abs(x[i + 2] - y[i + 2]) > 24
+        )
+          count++;
+      return count / (x.length / 4);
+    },
+    [a.toString("base64"), b.toString("base64")],
+  );
+const same = async (page, a, b) => (await changed(page, a, b)) < 0.002;
 
 for (const theme of ["dark", "light"]) {
   test(`panorama: accessible room strips in ${theme}`, async ({ page }) => {
@@ -26,14 +54,15 @@ eachBundle(["panorama"], () => {
     await openMedia(page, markup);
     await expect(component(page)).toHaveAttribute("data-u-state", "interactive");
     await expect(view(page)).toHaveAccessibleName(/Living room/);
-    const initial = await view(page).screenshot();
     await view(page).focus();
-    await page.keyboard.press("ArrowRight");
-    expect((await view(page).screenshot()).equals(initial)).toBe(false);
     await page.keyboard.press("Home");
-    expect((await view(page).screenshot()).equals(initial)).toBe(true);
+    const initial = await view(page).screenshot();
+    await page.keyboard.press("ArrowRight");
+    expect(await same(page, await view(page).screenshot(), initial)).toBe(false);
+    await page.keyboard.press("Home");
+    expect(await same(page, await view(page).screenshot(), initial)).toBe(true);
     await page.getByRole("button", { name: "Look left", exact: true }).click();
-    expect((await view(page).screenshot()).equals(initial)).toBe(false);
+    expect(await same(page, await view(page).screenshot(), initial)).toBe(false);
     const box = await view(page).boundingBox();
     await page.mouse.move(box.x + 80, box.y + 80);
     await page.mouse.down();
@@ -45,7 +74,7 @@ eachBundle(["panorama"], () => {
       "aria-current",
       "true",
     );
-    expect((await view(page).screenshot()).equals(initial)).toBe(false);
+    expect(await same(page, await view(page).screenshot(), initial)).toBe(false);
     for (const control of await page.locator(".u-panorama button, .u-panorama__rooms a").all()) {
       const size = await control.boundingBox();
       expect(size.width).toBeGreaterThanOrEqual(44);

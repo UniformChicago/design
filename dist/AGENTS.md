@@ -5219,7 +5219,8 @@ Integration:
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Northfield Brick Bungalow"
@@ -5326,7 +5327,8 @@ Integration:
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Cedar &amp; Glass Courtyard Residence"
@@ -5415,7 +5417,8 @@ Integration:
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Lakeshore Mid-Rise Residence"
@@ -5504,7 +5507,8 @@ Integration:
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Limestone Two-Flat Greystone"
@@ -5593,7 +5597,8 @@ Integration:
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Charcoal &amp; Brick Rowhouse"
@@ -5762,7 +5767,19 @@ Integration:
         >
           <header class="u-overlay__header">
             <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
-            <button type="button" class="u-button u-button--quiet" data-u-map-back>Show map</button>
+            <button type="button" class="u-icon-button" data-u-map-back aria-label="Show map">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
             <button
               type="button"
               class="u-icon-button u-overlay__close u-map__dismiss"
@@ -5786,7 +5803,14 @@ Integration:
           </header>
           <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
           <p class="u-hint" data-u-selection-empty>Select a home to explore its photos and facts.</p>
-          <div class="u-map__detail" data-u-selection-facts hidden>
+          <div
+            class="u-map__detail"
+            data-u-selection-facts
+            tabindex="0"
+            role="region"
+            aria-label="Property photos and details"
+            hidden
+          >
             <div class="u-gallery u-map__photos" data-u-viewer="gallery-modal">
               <div
                 class="u-gallery__photos"
@@ -5808,7 +5832,7 @@ Integration:
               <p class="u-hint" data-u-selection-area></p>
             </div>
           </div>
-          <footer class="u-overlay__footer" data-u-selection-actions hidden>
+          <footer class="u-overlay__footer u-glass" data-u-material="glass" data-u-selection-actions hidden>
             <button type="button" class="u-button u-button--quiet" data-u-selection-save aria-pressed="false">
               Save property
             </button>
@@ -5818,7 +5842,7 @@ Integration:
       </section>
     </div>
     <fieldset class="u-segmented u-map__views">
-      <legend>View</legend>
+      <legend class="u-sr">View</legend>
       <div class="u-segmented__track">
         <label class="u-segmented__option"
           ><input

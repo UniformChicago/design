@@ -487,6 +487,8 @@
 }
 .u-hotspots {
   container: u-hotspots / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
   inline-size: 100%;
   display: grid;
   gap: var(--u-space-4);
@@ -494,6 +496,7 @@
 }
 
 .u-hotspots__media {
+  min-inline-size: 0;
   position: relative;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
@@ -856,8 +859,10 @@
 .u-panorama__strip img {
   display: block;
   inline-size: auto;
+  min-inline-size: 140%;
   max-inline-size: none;
   block-size: clamp(16rem, 45vw, 28rem);
+  object-fit: cover;
 }
 .u-panorama__view {
   display: block;
