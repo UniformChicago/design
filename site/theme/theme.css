@@ -182,7 +182,7 @@
 /* A hint and its error share one cell, so an error replaces the hint without moving anything below it. */
 .t-msg {
   display: grid;
-  min-block-size: 3rem;
+  min-block-size: 4.25rem;
   align-content: start;
 }
 .t-msg > * {
