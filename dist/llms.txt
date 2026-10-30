@@ -155,7 +155,9 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Base](https://design.uniformrealestate.com/dist/llms/foundations/base.md): Element defaults scoped to .u-root: text, links, focus and form cursors.
 - [Brand dot](https://design.uniformrealestate.com/dist/llms/foundations/brand-dot.md): The brand dot: a drawn circle, never a typed period.
 - [Glass material](https://design.uniformrealestate.com/dist/llms/foundations/glass.md): A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.
+- [Group label](https://design.uniformrealestate.com/dist/llms/foundations/group-label.md): The quiet name over a group of links or rows: sentence case, muted, no fill.
 - [Layout primitives](https://design.uniformrealestate.com/dist/llms/foundations/layout.md): Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.
+- [Media object](https://design.uniformrealestate.com/dist/llms/foundations/media-object.md): An icon beside a title and description: the one rule for every icon and text row.
 - [Reset](https://design.uniformrealestate.com/dist/llms/foundations/reset.md): Box sizing, the hidden attribute and reduced motion inside .u-root.
 - [Site shell](https://design.uniformrealestate.com/dist/llms/foundations/site-shell.md): Sticky site header, page width and main spacing for documentation-style sites.
 - [Theme roles](https://design.uniformrealestate.com/dist/llms/foundations/theme.md): Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.

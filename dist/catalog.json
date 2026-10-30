@@ -748,6 +748,63 @@
       "dependencies": []
     },
     {
+      "id": "group-label",
+      "title": "Group label",
+      "purpose": "The quiet name over a group of links or rows: sentence case, muted, no fill.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
+      "layer": "blocks",
+      "module": "core",
+      "css": [
+        "group-label.css"
+      ],
+      "blocks": [
+        "u-group-label"
+      ],
+      "useWhen": "A sidebar, menu or list names its groups of links or rows.",
+      "requirements": [
+        "Load design.css only; the block is in the core module and needs no script.",
+        "u-group-label: one text element (p, or h2 to h6 when it belongs in the outline) placed before the group it names. It is the same size, weight, case and colour in every nav and list.",
+        "It has no fill and no monospace and is never uppercase, so it cannot be mistaken for selected text or code. Use u-eyebrow only for the line above a page title."
+      ],
+      "recipes": [
+        {
+          "title": "A named group of links",
+          "markup": "<nav aria-label=\"Components\">\n  <p class=\"u-group-label\">Actions</p>\n  <ul class=\"u-nav\"><li><a href=\"#buttons\">Buttons</a></li><li><a href=\"#menus\">Context menus</a></li></ul>\n  <p class=\"u-group-label\">Forms</p>\n  <ul class=\"u-nav\"><li><a href=\"#fields\">Fields</a></li></ul>\n</nav>"
+        }
+      ],
+      "useInstead": [
+        {
+          "id": "type",
+          "when": "the line sits above a page title (u-eyebrow) or is a heading in the outline"
+        },
+        {
+          "id": "navigation",
+          "when": "you need the list of links itself, with its current marker"
+        }
+      ],
+      "docs": {
+        "section": "type",
+        "keywords": "group label, nav label, list label, sidebar group, section label, eyebrow"
+      },
+      "context": "The names over the groups in a docs sidebar (Actions, Forms, Media) and over the two lists in a picker (Full pages, Parts).",
+      "forces": [
+        "A group needs a name so people find their way, but the name must not compete with the links under it.",
+        "Uppercase monospace on a highlight reads like selected text or code and adds a nav level.",
+        "Every nav and list should name its groups the same way."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "Above a page title: that is the eyebrow.",
+        "As a heading that belongs in the page outline without a heading element.",
+        "As a button or link: it is a name, not an action."
+      ],
+      "dependencies": []
+    },
+    {
       "id": "layout",
       "title": "Layout primitives",
       "purpose": "Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.",
@@ -830,6 +887,78 @@
         "To style a block: layout only arranges its children, so put the surface on the child.",
         "For one-off spacing inside a component: the component already spaces itself.",
         "For the page frame: the site shell or the application shell does that."
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "media-object",
+      "title": "Media object",
+      "purpose": "An icon beside a title and description: the one rule for every icon and text row.",
+      "maturity": "preview",
+      "introduced": "1.0.0",
+      "layer": "blocks",
+      "module": "core",
+      "css": [
+        "media.css"
+      ],
+      "blocks": [
+        "u-media"
+      ],
+      "useWhen": "A row, card or list item pairs an icon with a title and, often, a short description.",
+      "requirements": [
+        "Load design.css only; the block is in the core module and needs no script.",
+        "u-media (grid): children are the icon (u-media__icon, an svg.u-icon) and the body (u-media__body) holding u-media__title and, optionally, u-media__text. Put it on a link, a card body wrapper, a list item or a div.",
+        "The icon is top-aligned to the title's first line, never centred against the whole block: its margin is the optical offset, (title line height - icon height) / 2, so the icon centre is the first line centre at any size.",
+        "The icon column is exactly --u-media-icon (default 1.5rem), then one space step (--u-media-gap, default space 3) before the body; the description sits under the title at the title's start.",
+        "u-media--small (a dense list) and u-media--large (an entry card) change the title size, and the icon offset follows it; a picture that is not square sets --u-media-icon-block to its height.",
+        "Mark the icon aria-hidden when the title says the same thing."
+      ],
+      "customization": [
+        "--u-media-icon (icon width and the icon column, default 1.5rem)",
+        "--u-media-icon-block (icon height, default the icon width)",
+        "--u-media-gap (space between the icon column and the body, default space 3)",
+        "u-media--small (small title, label description) and u-media--large (heading-size title)"
+      ],
+      "recipes": [
+        {
+          "title": "Icon, title and description",
+          "markup": "<div class=\"u-media\">\n  <svg class=\"u-icon u-media__icon\" aria-hidden=\"true\"><use href=\"icons.svg#u-icon-house\" /></svg>\n  <div class=\"u-media__body\">\n    <p class=\"u-media__title\">Open houses</p>\n    <p class=\"u-media__text\">Saturday and Sunday tours, with sign-in.</p>\n  </div>\n</div>"
+        },
+        {
+          "title": "A link row",
+          "markup": "<a class=\"u-media\" href=\"/saved\">\n  <svg class=\"u-icon u-media__icon\" aria-hidden=\"true\"><use href=\"icons.svg#u-icon-bookmark\" /></svg>\n  <span class=\"u-media__body\"><strong class=\"u-media__title\">Saved homes</strong></span>\n</a>"
+        }
+      ],
+      "useInstead": [
+        {
+          "id": "empty",
+          "when": "the icon sits above a centred message because nothing is there yet"
+        },
+        {
+          "id": "icon",
+          "when": "you only need the symbol inline with a line of text"
+        }
+      ],
+      "docs": {
+        "section": "spacing",
+        "keywords": "media object, icon row, icon and text, feature row, list item with icon, title and description"
+      },
+      "context": "The list of starter pages beside the Playground, the entry cards on a docs home page and a row of features, each with a small icon, a name and a line about it.",
+      "forces": [
+        "An icon belongs to the title it names, so it must line up with the title's first line even when the description runs long.",
+        "The icon column should cost as little width as the icon needs, or titles wrap.",
+        "Every icon row in the kit should look the same, so one rule owns it."
+      ],
+      "relationships": {
+        "contains": [
+          "icon"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For an icon above a centred message: the empty state draws its own.",
+        "For an icon inside a button or a tag: those place their own icon.",
+        "For a numbered step: the step list draws its marker."
       ],
       "dependencies": []
     },
@@ -3033,6 +3162,7 @@
         "containedBy": [
           "application-shell",
           "empty",
+          "media-object",
           "property-detail",
           "search",
           "viewer"
@@ -7689,6 +7819,11 @@
     "--u-line-height-tight",
     "--u-map-height",
     "--u-map-panel",
+    "--u-media-gap",
+    "--u-media-icon",
+    "--u-media-icon-block",
+    "--u-media-title-leading",
+    "--u-media-title-size",
     "--u-motion-duration-base",
     "--u-motion-duration-fast",
     "--u-motion-duration-instant",
@@ -7905,6 +8040,7 @@
     "u-glass",
     "u-grid",
     "u-grid--fixed",
+    "u-group-label",
     "u-heading",
     "u-hero-action",
     "u-hero-action__head",
@@ -8047,6 +8183,13 @@
     "u-matrix__note",
     "u-matrix__track",
     "u-matrix__value",
+    "u-media",
+    "u-media--large",
+    "u-media--small",
+    "u-media__body",
+    "u-media__icon",
+    "u-media__text",
+    "u-media__title",
     "u-meta",
     "u-meter",
     "u-nav",

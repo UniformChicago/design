@@ -381,3 +381,14 @@ html {
     background: var(--u-state-hover-layer);
   }
 }
+
+/* Touch: every shell link and control is a full-size target on a coarse pointer, without changing how it reads. */
+@media (pointer: coarse) {
+  .s-brand,
+  .s-resource-footer > a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--u-target-coarse);
+    min-inline-size: var(--u-target-coarse);
+  }
+}

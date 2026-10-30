@@ -7,11 +7,11 @@ import { entryProblems } from "./budget-entries.mjs";
 // runtime latency.
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
-  "core.css": 13700, // measured 12439 + 10%, under the 15 KB published target
+  "core.css": 15100, // measured 13736 + 10% (media object and group label)
   "app.css": 9750, // measured 8840
   "site.css": 4700,
-  "design.css": 26600,
-  "design.embed.css": 26700,
+  "design.css": 26950, // measured 24504 + 10%
+  "design.embed.css": 27100, // measured 24635 + 10%
   "widgets.css": 4500,
   "map.css": 6400, // measured 5788 + 10%: the search layout and the property detail page (property-detail.css)
   // Token CSS carries every role for both modes and both contrast levels (three axes, see docs/tokens.md).

@@ -16,6 +16,8 @@ const TYPES = {
   ".json": "application/json",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".mp4": "video/mp4",
 };
 const port = Number(process.argv[2] ?? 4400);
 createServer(async (req, res) => {

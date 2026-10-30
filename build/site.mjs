@@ -275,7 +275,7 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
 
 // Both exploration modes use one library, with full workflows remaining ordinary links.
 function workspaceNav(root, current = "lab") {
-  return `<p class="u-eyebrow">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
+  return `<p class="u-group-label">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
 function resourceFooter(root, here = "") {
   const link = (path, label) =>
@@ -780,22 +780,24 @@ const NAV_GROUPS = [
 const buildNav = (order) => {
   const item = ({ id, title }) =>
     `<li data-s-keys="${esc(`${title} ${KEYWORDS[id]}`.toLowerCase())}"><a href="#${id}">${title}</a></li>`;
-  const groups = NAV_GROUPS.map(([key, label]) => {
+  // One flat level of named groups: the component sub-groups sit beside Start and Foundations, each under a
+  // quiet group label, so the sidebar has no indented third tier.
+  const group = (label, items) =>
+    `<div class="s-navgroup"><p class="u-group-label s-group">${label}</p><ul class="u-nav">${items.map(item).join("")}</ul></div>`;
+  const groups = NAV_GROUPS.flatMap(([key, label]) => {
     const own = order.filter((o) => SECTIONS[o.id].group === key);
-    if (!own.length) return "";
-    let body;
-    if (key === "components") {
-      body = Object.keys(SUBGROUPS)
-        .map((sub) => {
-          const inSub = own.filter((o) => subOf(o.id) === sub);
-          return `<div class="s-navsub"><p class="u-eyebrow s-subgroup">${sub}</p><ul class="u-nav">${inSub.map(item).join("")}</ul></div>`;
-        })
-        .join("");
-    } else body = `<ul class="u-nav">${own.map(item).join("")}</ul>`;
-    return `<div class="s-navgroup"><p class="s-group"><a href="#${own[0].id}">${label}</a></p>${body}</div>`;
+    if (!own.length) return [];
+    if (key === "components")
+      return Object.keys(SUBGROUPS).map((sub) =>
+        group(
+          sub,
+          own.filter((o) => subOf(o.id) === sub),
+        ),
+      );
+    return [group(label, own)];
   });
   groups.push(
-    `<div class="s-navgroup"><p class="s-group"><a href="docs/">Reference</a></p><ul class="u-nav"><li data-s-keys="reference all components patterns pages every page full reference"><a href="docs/">All components and patterns</a></li></ul></div>`,
+    `<div class="s-navgroup"><p class="u-group-label s-group">Reference</p><ul class="u-nav"><li data-s-keys="reference all components patterns pages every page full reference"><a href="docs/">All components and patterns</a></li></ul></div>`,
   );
   return groups.join("");
 };
@@ -1015,13 +1017,13 @@ const GLYPHS = {
   auth: '<rect x="12" y="3" width="24" height="26" rx="3"/><path d="M17 10h14M17 16h14"/><rect x="17" y="22" width="14" height="3" rx="1.5"/>',
 };
 const glyph = (id) =>
-  `<svg class="g-glyph" viewBox="0 0 48 32" width="48" height="32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[id] ?? ""}</svg>`;
+  `<svg class="g-glyph u-media__icon" viewBox="0 0 48 32" width="32" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${GLYPHS[id] ?? ""}</svg>`;
 const PICKER_GROUPS = [
   ["Full pages", true],
   ["Parts", false],
 ];
 const presetLink = (preset, current) =>
-  `<a href="preview/${esc(preset.id)}.html" data-preset="${esc(preset.id)}"${current ? ' aria-current="page"' : ""}>${glyph(preset.id)}<span class="g-preset-text"><strong>${esc(preset.name)}</strong><span>${esc(preset.description)}</span></span></a>`;
+  `<a href="preview/${esc(preset.id)}.html" data-preset="${esc(preset.id)}"${current ? ' aria-current="page"' : ""} class="u-media u-media--small">${glyph(preset.id)}<span class="u-media__body"><strong class="u-media__title">${esc(preset.name)}</strong><span class="u-media__text">${esc(preset.description)}</span></span></a>`;
 
 // No-JavaScript pattern pages: the pattern, then its HTML in a plain code block.
 mkdirSync(join(OUT, "playground/preview"), { recursive: true });
@@ -1079,7 +1081,7 @@ for (const p of ["playground/index.html"]) {
       "<!--component-presets-->",
       PICKER_GROUPS.map(
         ([label, live]) =>
-          `<p class="g-group-label u-eyebrow">${label}</p><div class="g-group">${presets
+          `<p class="u-group-label">${label}</p><div class="g-group">${presets
             .filter((preset) => Boolean(preset.live) === live)
             .map((preset) => presetLink(preset, preset === initialPreset))
             .join("")}</div>`,

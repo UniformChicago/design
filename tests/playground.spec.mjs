@@ -420,7 +420,7 @@ test("the first screen states the value and the three steps", async ({ page }) =
     "2Preview it your way",
     "3Copy the HTML",
   ]);
-  await expect(page.locator(".g-group-label")).toHaveText(
+  await expect(page.locator(".g-library .u-group-label")).toHaveText(
     ["Full pages", "Parts"].map((t) => new RegExp(t, "i")),
   );
   expect(await page.locator("[data-preset] .g-glyph").count()).toBe(

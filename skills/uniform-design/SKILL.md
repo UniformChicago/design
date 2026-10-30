@@ -181,7 +181,9 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`base`](references/foundations/base.md): Element defaults scoped to .u-root: text, links, focus and form cursors.
 - [`brand-dot`](references/foundations/brand-dot.md): The brand dot: a drawn circle, never a typed period.
 - [`glass`](references/foundations/glass.md): A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.
+- [`group-label`](references/foundations/group-label.md): The quiet name over a group of links or rows: sentence case, muted, no fill.
 - [`layout`](references/foundations/layout.md): Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.
+- [`media-object`](references/foundations/media-object.md): An icon beside a title and description: the one rule for every icon and text row.
 - [`reset`](references/foundations/reset.md): Box sizing, the hidden attribute and reduced motion inside .u-root.
 - [`site-shell`](references/foundations/site-shell.md): Sticky site header, page width and main spacing for documentation-style sites.
 - [`theme`](references/foundations/theme.md): Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.

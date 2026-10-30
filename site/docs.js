@@ -80,25 +80,15 @@ const links = new Map(
 // Mark the active section and its group. The sidebar's item is the kit's current marker (aria-current), and
 // it is kept in view inside the scrolling sidebar.
 const side = document.querySelector(".s-side");
-const groupOf = new Map(
-  [...links].map(([id, a]) => [id, a.closest(".s-navgroup")?.querySelector(":scope > .s-group a")]),
-);
 const sections = [...links.keys()].map((id) => document.getElementById(id)).filter(Boolean);
 if ("IntersectionObserver" in window && sections.length) {
   const visible = new Set();
-  let group;
   const mark = () => {
     const current = sections.find((s) => visible.has(s.id));
     if (!current) return; // between observations: keep the last mark
     for (const [id, a] of links) {
       if (id === current.id) a.setAttribute("aria-current", "location");
       else a.removeAttribute("aria-current");
-    }
-    const next = groupOf.get(current.id);
-    if (next && next !== group) {
-      group?.removeAttribute("aria-current");
-      next.setAttribute("aria-current", "true");
-      group = next;
     }
     const activeLink = links.get(current.id);
     if (activeLink && side.offsetParent && !activeLink.closest("[hidden]")) {
@@ -149,7 +139,7 @@ const applyFilter = (query) => {
     item.hidden = !(n > 0 && n === best);
     if (!item.hidden) shown++;
   }
-  for (const box of document.querySelectorAll(".s-navsub, .s-navgroup"))
+  for (const box of document.querySelectorAll(".s-navgroup"))
     box.hidden = !box.querySelector("li:not([hidden])");
   for (const note of document.querySelectorAll("[data-s-nomatch]")) note.hidden = shown > 0 || !words.length;
   if (words.length) say(shown ? `${shown} ${shown === 1 ? "match" : "matches"}` : "No matches");

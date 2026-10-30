@@ -1416,6 +1416,16 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     border-inline-start-color: Highlight;
   }
 }
+.u-root .u-group-label {
+  margin: 0 0 var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+  font-family: var(--u-font-sans);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  letter-spacing: var(--u-letter-spacing-normal);
+  text-transform: none;
+}
 .u-root .u-icon {
   --u-icon-size: 1.5rem;
   --u-icon-stroke: 2;
@@ -1463,6 +1473,57 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-icon:dir(rtl):has(use[href$="#u-icon-undo-2"]) {
 
   transform: scaleX(-1);
+}
+.u-root .u-media {
+  --u-media-icon: 1.5rem;
+  --u-media-icon-block: var(--u-media-icon);
+  --u-media-gap: var(--u-space-3);
+  --u-media-title-size: var(--u-font-size-body);
+  --u-media-title-leading: var(--u-line-height-snug);
+  display: grid;
+  grid-template-columns: var(--u-media-icon) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--u-media-gap);
+}
+.u-root .u-media--small {
+  --u-media-title-size: var(--u-font-size-small);
+}
+.u-root .u-media--large {
+  --u-media-title-size: var(--u-font-size-heading);
+}
+.u-root .u-media > .u-media__icon {
+  --u-icon-size: var(--u-media-icon);
+  inline-size: var(--u-media-icon);
+  block-size: var(--u-media-icon-block);
+  margin-block-start: calc(
+    (var(--u-media-title-size) * var(--u-media-title-leading) - var(--u-media-icon-block)) / 2
+  );
+}
+.u-root .u-media__body {
+  display: grid;
+  min-inline-size: 0;
+}
+.u-root .u-media__title {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  overflow-wrap: break-word;
+}
+.u-root .u-media--small .u-media__title {
+  font-size: var(--u-font-size-small);
+}
+.u-root .u-media--large .u-media__title {
+  font-size: var(--u-font-size-heading);
+}
+.u-root .u-media__text {
+  margin: 0;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-snug);
+}
+.u-root .u-media--small .u-media__text {
+  font-size: var(--u-font-size-label);
 }
 .u-root .u-nav {
   font-size: var(--u-font-size-body);

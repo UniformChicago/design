@@ -1,0 +1,71 @@
+/* Media object: an icon beside a title and, optionally, a description. The one rule for every icon + text row.
+     <div class="u-media">
+       <svg class="u-icon u-media__icon" aria-hidden="true"><use href="icons.svg#u-icon-house" /></svg>
+       <div class="u-media__body"><p class="u-media__title">Title</p><p class="u-media__text">Description</p></div>
+     </div>
+   The icon is top-aligned to the title's first line, not centred against the whole block: its margin is the
+   optical offset, (title line height - icon height) / 2, so the icon's centre is the first line's centre at any
+   icon size, title size and root size. The icon column is exactly the icon size, one space step before the
+   body, and the description sits under the title at the title's start. The row sits on a link, a card body, a
+   list item or a plain div. Sizes are roles: the default title is the body size, --small the small size (a
+   dense list) and --large the heading size (an entry card); each sets its own title size for the offset. */
+.u-media {
+  --u-media-icon: 1.5rem;
+  --u-media-icon-block: var(--u-media-icon);
+  --u-media-gap: var(--u-space-3);
+  --u-media-title-size: var(--u-font-size-body);
+  --u-media-title-leading: var(--u-line-height-snug);
+  display: grid;
+  grid-template-columns: var(--u-media-icon) minmax(0, 1fr);
+  align-items: start;
+  column-gap: var(--u-media-gap);
+}
+
+.u-media--small {
+  --u-media-title-size: var(--u-font-size-small);
+}
+
+.u-media--large {
+  --u-media-title-size: var(--u-font-size-heading);
+}
+
+.u-media > .u-media__icon {
+  --u-icon-size: var(--u-media-icon);
+  inline-size: var(--u-media-icon);
+  block-size: var(--u-media-icon-block);
+  margin-block-start: calc(
+    (var(--u-media-title-size) * var(--u-media-title-leading) - var(--u-media-icon-block)) / 2
+  );
+}
+
+.u-media__body {
+  display: grid;
+  min-inline-size: 0;
+}
+
+.u-media__title {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  overflow-wrap: break-word;
+}
+
+.u-media--small .u-media__title {
+  font-size: var(--u-font-size-small);
+}
+
+.u-media--large .u-media__title {
+  font-size: var(--u-font-size-heading);
+}
+
+.u-media__text {
+  margin: 0;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-snug);
+}
+
+.u-media--small .u-media__text {
+  font-size: var(--u-font-size-label);
+}

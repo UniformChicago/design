@@ -48,15 +48,6 @@ html {
   padding: 0;
   list-style: none;
 }
-.s-group {
-  margin: 0 0 var(--u-space-2);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
-}
-.u-root .s-group a {
-  color: var(--u-color-on-surface);
-  text-decoration: none;
-}
 .s-main {
   min-width: 0;
   padding: 0 0 var(--u-space-7);
@@ -449,18 +440,13 @@ html {
   align-self: flex-start;
 }
 
-/* Sidebar: groups, sub-groups and the filter. The current item is the kit's own marker (.u-nav). */
-.s-side .s-group {
-  margin-top: var(--u-space-4);
+/* Sidebar: one flat level of named groups (u-group-label) and the filter. The current item is the kit's own
+   marker (.u-nav). */
+.s-navgroup {
+  margin-block-start: var(--u-space-4);
 }
-.s-subgroup {
-  margin: var(--u-space-3) 0 var(--u-space-1);
-  padding-inline-start: var(--u-space-3);
-  color: var(--u-color-on-surface-muted);
-  font: 500 var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-mono);
-}
-.s-navsub ul {
-  margin-bottom: var(--u-space-2);
+.s-side ul {
+  margin-bottom: 0;
 }
 .s-filter {
   margin-bottom: var(--u-space-3);
@@ -477,8 +463,8 @@ html {
   padding-block: 0 var(--u-space-3);
   background: var(--u-color-surface);
 }
-.s-contents .s-navgroup:first-of-type .s-group {
-  margin-top: 0;
+.s-contents .s-navgroup:first-of-type {
+  margin-block-start: 0;
 }
 .s-side-search {
   display: flex;
@@ -810,8 +796,8 @@ html {
   padding: 0;
   list-style: none;
 }
-.s-entry .u-card__title {
-  margin: 0 0 var(--u-space-1);
+.s-entry .u-media {
+  row-gap: var(--u-space-1);
 }
 .s-example-note {
   margin: var(--u-space-4) 0 0;
@@ -1099,4 +1085,18 @@ html {
   align-items: center;
   min-height: var(--u-target-coarse);
   margin-inline-end: var(--u-space-3);
+}
+
+/* Touch: reference-page links and copy buttons reach the coarse target on a phone. */
+@media (pointer: coarse) {
+  .dp-list a,
+  .dp-tests a,
+  .dp-related a,
+  .s-copy {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--u-target-coarse);
+    min-inline-size: var(--u-target-coarse);
+  }
 }
