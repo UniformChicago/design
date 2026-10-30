@@ -84,3 +84,25 @@ test("search index: reuses the sidebar keywords, so 'listing status' reaches the
     "guides without a page stay findable",
   );
 });
+
+test("no generated page prints a stringified object or an undefined value", async () => {
+  const { readdirSync, statSync } = await import("node:fs");
+  const root = new URL("../../_site/", import.meta.url);
+  const bad = [];
+  const walk = (dir) => {
+    for (const name of readdirSync(new URL(dir, root))) {
+      const rel = `${dir}${name}`;
+      if (statSync(new URL(rel, root)).isDirectory()) walk(`${rel}/`);
+      else if (name.endsWith(".html")) {
+        // Visible text only: scripts, styles and code samples may legitimately mention these words.
+        const text = readFileSync(new URL(rel, root), "utf8")
+          .replace(/<(script|style|pre|code|textarea)\b[\s\S]*?<\/\1>/gi, "")
+          .replace(/<[^>]+>/g, " ");
+        if (/\[object Object\]|\bundefined\b|\bNaN\b/.test(text)) bad.push(rel);
+      }
+    }
+  };
+  for (const dir of ["docs/", "workflows/", "agent/", "icons/", "theme/", "playground/"])
+    if (existsSync(new URL(dir, root))) walk(dir);
+  assert.deepEqual(bad, []);
+});

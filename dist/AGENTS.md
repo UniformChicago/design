@@ -386,7 +386,7 @@ Limitations: The kit does not save, select or load anything: the state attribute
     <article class="u-card" data-u-state="selected">
       <div class="u-card__media">
         <img
-          src="/design/media/bungalow/exterior-960.jpg"
+          src="/design/media/bungalow/exterior-front-960.jpg"
           alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
           width="960"
           height="720"
