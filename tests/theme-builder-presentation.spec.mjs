@@ -196,9 +196,37 @@ test("the locked panel shows the status colors and the focus ring with a lock", 
   await expect(items).toHaveCount(5);
   await expect(items.locator("svg use[href$='u-icon-lock']")).toHaveCount(5);
   await expect(page.locator("#t-locked-text")).toHaveText(
-    "Status colors never change with your brand, so a red 'Sold' is never confused with your logo color.",
+    "Your brand never changes these, so a red 'Sold' is never mistaken for your logo color.",
   );
-  await expect(page.locator("#t-locked-focus")).toContainText("focus ring is locked too");
+  await expect(page.locator("#t-locked-focus")).toHaveText("Shows where the keyboard is");
+  for (const role of ["success", "warning", "danger", "info"]) {
+    const row = items.filter({ has: page.locator(`.t-locked__text--${role}`) });
+    await expect(row.locator(".t-locked__ratio")).toHaveText(
+      /Text: \d+\.\d:1 in light, \d+\.\d:1 in dark\. Passes AA for text \(4\.5:1\)\./,
+    );
+    const colors = await row.locator(".t-locked__text").evaluate((el) => {
+      const style = getComputedStyle(el);
+      return {
+        ink: style.color,
+        surface: style.backgroundColor,
+        neutral: getComputedStyle(document.body).color,
+      };
+    });
+    expect(colors.ink).not.toBe(colors.neutral);
+    expect(colors.ink).not.toBe(colors.surface);
+  }
+  const focus = page.getByRole("button", { name: "Try focus", exact: true });
+  await focus.focus();
+  await expect(focus).toBeFocused();
+  expect(await focus.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth))).toBeGreaterThan(0);
+  await expect(items.last().locator(".t-locked__ratio")).toContainText("Passes AA for controls (3:1).");
+  const width = page.viewportSize().width;
+  if (width >= 1280) {
+    const positions = await items
+      .locator(".t-locked__sample")
+      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+    expect(new Set(positions).size).toBe(1);
+  }
 });
 
 test("the downloads lead with brand.css and keep the developer choices closed", async ({ page }) => {

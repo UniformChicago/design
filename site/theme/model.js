@@ -85,6 +85,19 @@ export function solvedColors(css) {
   return out;
 }
 
+// WCAG 2 contrast of two #rrggbb colors.
+export function contrastRatio(a, b) {
+  const lum = (hex) => {
+    const [r, g, bl] = [1, 3, 5].map((i) => {
+      const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * bl;
+  };
+  const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
 // The lines that put a brand on a page. `source` says where the kit's own design.css comes from; the brand
 // file is always the one you host yourself. cdn: { url, integrity } for jsDelivr.
 export function installSnippet(name, file, source = "hosted", cdn = {}) {

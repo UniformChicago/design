@@ -12,6 +12,8 @@ import {
   SAMPLES,
   toInput,
   DEFAULTS,
+  solvedColors,
+  contrastRatio,
   failingItems,
   failingVision,
   brandAdjustments,
@@ -117,4 +119,18 @@ test("install snippets for each source", () => {
   });
   assert.match(cdn, /href="https:\/\/x\/y\.css" integrity="sha384-abc" crossorigin="anonymous"/);
   assert.match(cdn, /href="\/harbor\.css"/);
+});
+
+test("locked samples measure their actual text backgrounds and the focus surface", () => {
+  assert.equal(contrastRatio("#000000", "#ffffff"), 21);
+  assert.equal(contrastRatio("#ffffff", "#000000"), 21);
+  assert.equal(contrastRatio("#123456", "#123456"), 1);
+  const colors = solvedColors(createTheme(toInput(DEFAULTS)).css);
+  for (const mode of Object.values(colors)) {
+    for (const role of ["success", "warning", "danger", "info"]) {
+      const measured = contrastRatio(mode[role], mode[`${role}-container`]);
+      assert.ok(Number.isFinite(measured) && measured >= 4.5, `${role}: ${measured}`);
+    }
+    assert.ok(contrastRatio(mode.focus, mode["surface-raised"]) >= 3);
+  }
 });

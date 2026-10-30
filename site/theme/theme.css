@@ -103,25 +103,26 @@
 }
 .t-group > legend {
   padding: 0;
-  margin-bottom: var(--u-space-3);
-  font-weight: 600;
+  margin-bottom: var(--u-space-2);
 }
 .u-choice-group.t-group {
   padding: var(--u-density-pad);
   border: 1px solid var(--u-color-border);
 }
 .t-samples__row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
   gap: var(--u-space-2);
 }
 .t-sample {
+  justify-content: flex-start;
   gap: var(--u-space-2);
   border: 1px solid var(--u-color-border-strong);
 }
 .t-sample[aria-pressed="true"] {
-  border-color: var(--u-color-primary);
-  box-shadow: inset 0 0 0 1px var(--u-color-primary);
+  border-color: var(--u-color-on-surface);
+  box-shadow: inset 0 0 0 1px var(--u-color-on-surface);
+  font-weight: 600;
 }
 .t-sample__dots {
   display: inline-flex;
@@ -167,9 +168,6 @@
     min-height: var(--u-target-coarse, 44px);
   }
 }
-.t-slot[data-slot="primary"] > label {
-  padding-inline-start: calc(18px + var(--u-space-2));
-}
 .u-field .t-use input[type="checkbox"] {
   display: inline-block;
   flex: none;
@@ -182,7 +180,7 @@
 /* A hint and its error share one cell, so an error replaces the hint without moving anything below it. */
 .t-msg {
   display: grid;
-  min-block-size: 4.25rem;
+  min-block-size: 3rem;
   align-content: start;
 }
 .t-msg > * {
@@ -194,6 +192,9 @@
 }
 .t-msg:has(.u-field__error:not([hidden])) > .u-hint {
   visibility: hidden;
+}
+.t-msg--none {
+  min-block-size: 1.5rem;
 }
 .t-later {
   margin-bottom: 0;
@@ -244,23 +245,26 @@
 /* Preview */
 .t-preview {
   position: relative;
+  container-type: inline-size;
 }
 .t-head {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "title actions" "badge badge";
   align-items: center;
   gap: var(--u-space-2) var(--u-space-4);
   margin-bottom: var(--u-space-3);
 }
 .t-head > .u-section-heading {
+  grid-area: title;
   margin: 0;
 }
 .t-head__badge {
-  flex: 1 1 18rem;
+  grid-area: badge;
   min-width: 0;
 }
 .t-result {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--u-space-2) var(--u-space-3);
@@ -273,9 +277,30 @@
   color: var(--u-color-on-surface-muted);
 }
 .t-head__actions {
+  grid-area: actions;
   display: flex;
-  flex-wrap: wrap;
   gap: var(--u-space-2);
+}
+.t-head > .u-section-heading {
+  white-space: nowrap;
+}
+@container (max-width: 34em) {
+  .t-head {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "title" "actions" "badge";
+  }
+  .t-head__actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  }
+  .t-head__actions .u-button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 47.99em) {
+  .t-head {
+    grid-template-areas: "title" "actions";
+  }
 }
 .t-toolbar {
   position: sticky;
@@ -514,45 +539,120 @@
   margin-block: var(--u-space-3);
 }
 
-/* What we changed, and the locked colors */
-.t-changes__list,
-.t-locked__list {
+/* What we changed: your colour beside the one used, then one sentence. */
+.t-changes__list {
   display: grid;
-  gap: var(--u-space-3);
-  margin: 0 0 var(--u-space-3);
+  margin: var(--u-space-3) 0 0;
   padding: 0;
   list-style: none;
 }
 .t-change {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2) var(--u-space-5);
   align-items: center;
-  gap: var(--u-space-2) var(--u-space-4);
+  padding-block: var(--u-space-3);
+  border-block-start: 1px solid var(--u-color-border);
+}
+@media (min-width: 40em) {
+  .t-change {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
 }
 .t-change > p {
-  flex: 1 1 14rem;
   margin: 0;
 }
 .t-pairs {
   display: flex;
-  gap: var(--u-space-3);
+  gap: var(--u-space-4);
 }
 .t-pair {
   display: grid;
   justify-items: start;
   gap: var(--u-space-1);
 }
+.t-pair .t-swatch--lg {
+  width: 6.5rem;
+}
+
+/* Locked for safety: the second thing the eye reaches, after your own colors. A quiet name, one sentence of
+   why, then aligned rows: what it is for, the real tag (or a real control wearing the ring), and the measured
+   contrast. The icon pairs with the row's first line through u-media. */
+.t-locked {
+  container-type: inline-size;
+}
+.t-locked__why {
+  margin: 0 0 var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  max-inline-size: var(--s-measure, 40rem);
+}
 .t-locked__list {
-  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 .t-locked__item {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2) var(--u-space-5);
   align-items: center;
-  gap: var(--u-space-2);
+  padding-block: var(--u-space-3);
+  border-block-start: 1px solid var(--u-color-border);
 }
-.t-locked__item .u-icon {
-  margin-inline-start: auto;
+.t-locked__item .u-media__icon {
   color: var(--u-color-on-surface-muted);
+}
+.t-locked__sample,
+.t-locked__ratio {
+  margin: 0;
+  padding-inline-start: calc(1.5rem + var(--u-space-3));
+}
+.t-locked__sample {
+  padding-block: var(--u-space-1);
+}
+.t-locked__ratio {
+  font-size: var(--u-font-size-small);
+  color: var(--u-color-on-surface-muted);
+  text-wrap: pretty;
+}
+.t-locked__ratio strong {
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+}
+/* The sample text and its status marker share the locked ink on its matching locked background. */
+.t-locked__text--success {
+  color: var(--u-color-success);
+  background: var(--u-color-success-container);
+}
+.t-locked__text--warning {
+  color: var(--u-color-warning);
+  background: var(--u-color-warning-container);
+}
+.t-locked__text--danger {
+  color: var(--u-color-danger);
+  background: var(--u-color-danger-container);
+}
+.t-locked__text--info {
+  color: var(--u-color-info);
+  background: var(--u-color-info-container);
+}
+/* The ring is drawn on a real button, in the locked focus color, so it is the ring a keyboard user gets. */
+.t-locked__ring {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+@container (min-width: 40em) {
+  .t-locked__item {
+    grid-template-columns: minmax(12rem, 1.1fr) 9rem minmax(0, 1.3fr);
+  }
+  .t-locked__sample,
+  .t-locked__ratio {
+    padding-inline-start: 0;
+  }
+  .t-locked__sample {
+    padding-inline-start: var(--u-space-1);
+  }
 }
 
 /* Technical details */
@@ -617,6 +717,11 @@
   justify-items: start;
   margin-bottom: var(--u-space-5);
 }
+/* The copy control sits in the same corner of every code block: above it, at the end. */
+.t-snippet > .u-button {
+  order: -1;
+  justify-self: end;
+}
 .t-snippet pre {
   width: 100%;
   margin: 0;
@@ -649,6 +754,9 @@
   .t-snippet {
     justify-items: stretch;
   }
+  .t-snippet > .u-button {
+    justify-self: stretch;
+  }
 }
 .t-card {
   margin: 0;
@@ -659,4 +767,9 @@
   height: auto;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
+}
+
+/* The shell holds prose to one measure; a ruled list of rows runs the full width of its panel instead. */
+.u-root .t-main ul:is(.t-locked__list, .t-changes__list) {
+  max-inline-size: none;
 }

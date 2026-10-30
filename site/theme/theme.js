@@ -12,6 +12,7 @@ import {
   fromInput,
   classify,
   solvedColors,
+  contrastRatio,
   installSnippet,
   shortInstall,
   groupPairs,
@@ -726,29 +727,73 @@ function renderChanges({ brand, css, report }) {
   );
 }
 
-// "Locked for safety": the meaning colors and the focus ring, which no brand can set.
+// "Locked for safety": the meaning colors and the focus ring, which no brand can set. Each row shows the
+// locked text/background pair (or a control wearing the focus ring) and its measured contrast.
+const LOCKED = [
+  { role: "success", tag: "ok", need: 4.5 },
+  { role: "warning", tag: "warn", need: 4.5 },
+  { role: "danger", tag: "danger", need: 4.5 },
+  { role: "info", tag: "info", need: 4.5 },
+  { role: "focus", need: 3 },
+];
 function renderLocked(css) {
-  const colors = solvedColors(css).light;
-  const entries = ["success", "warning", "danger", "info", "focus"];
+  const { light, dark } = solvedColors(css);
+  const measure = (mode, role) =>
+    contrastRatio(mode[role], mode[role === "focus" ? "surface-raised" : `${role}-container`]);
+  const short = (value) => number(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ":1";
   $("t-locked-list").replaceChildren(
-    ...entries.map((role) =>
-      h(
+    ...LOCKED.map(({ role, tag, need }) => {
+      const l = measure(light, role);
+      const d = measure(dark, role);
+      const pass = Math.min(l, d) >= need;
+      const sample = tag
+        ? h("span", {
+            class: `u-tag u-tag--${tag} t-locked__text t-locked__text--${role}`,
+            text: t(`theme.locked.${role}.sample`),
+          })
+        : h("button", {
+            type: "button",
+            class: "u-button u-button--quiet t-locked__ring",
+            text: t("theme.locked.focus.sample"),
+          });
+      const lock = icon("lock");
+      lock.setAttribute("class", "u-icon u-media__icon");
+      const name = t(role === "focus" ? "theme.locked.focusLabel" : `theme.locked.${role}`);
+      return h(
         "li",
         { class: "t-locked__item", "data-role": role },
-        paint(
-          h("span", {
-            class: role === "focus" ? "t-swatch t-swatch--ring" : "t-swatch t-swatch--lg",
-            "aria-hidden": "true",
-          }),
-          colors[role],
+        h(
+          "div",
+          { class: "u-media u-media--small" },
+          lock,
+          h(
+            "div",
+            { class: "u-media__body" },
+            h("p", { class: "u-media__title", text: name }),
+            h("p", {
+              class: "u-media__text",
+              id: role === "focus" ? "t-locked-focus" : null,
+              text: t(`theme.locked.${role}.use`),
+            }),
+          ),
         ),
-        h("span", { text: t(role === "focus" ? "theme.locked.focusLabel" : `theme.locked.${role}`) }),
-        icon("lock"),
-      ),
-    ),
+        h("div", { class: "t-locked__sample" }, sample),
+        h(
+          "p",
+          { class: "t-locked__ratio" },
+          h("strong", {
+            text: t(role === "focus" ? "theme.locked.ringRatio" : "theme.locked.ratio", {
+              light: short(l),
+              dark: short(d),
+            }),
+          }),
+          " ",
+          t(pass ? (role === "focus" ? "theme.locked.ringPass" : "theme.locked.pass") : "theme.locked.fail"),
+        ),
+      );
+    }),
   );
   $("t-locked-text").textContent = t("theme.locked.text");
-  $("t-locked-focus").textContent = t("theme.locked.focus");
 }
 
 function renderChecks({ brand, css, report }) {

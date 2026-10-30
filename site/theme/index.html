@@ -83,7 +83,7 @@
             <h2 class="u-section-heading" id="t-colors-title">Your brand</h2>
 
             <fieldset class="t-group t-samples" id="t-samples">
-              <legend>Try a sample brand</legend>
+              <legend class="u-group-label">Try a sample brand</legend>
               <div class="t-samples__row"></div>
             </fieldset>
 
@@ -97,11 +97,13 @@
                 spellcheck="false"
                 aria-describedby="t-name-error"
               />
-              <div class="t-msg"><span class="u-field__error" id="t-name-error" hidden></span></div>
+              <div class="t-msg t-msg--none">
+                <span class="u-field__error" id="t-name-error" hidden></span>
+              </div>
             </div>
 
             <fieldset class="t-group">
-              <legend>Brand colors</legend>
+              <legend class="u-group-label">Brand colors</legend>
               <div class="u-field t-slot" data-slot="primary">
                 <label for="t-primary-hex">Primary</label>
                 <div class="t-color">
@@ -345,10 +347,9 @@
             </section>
 
             <section class="u-panel t-locked" aria-labelledby="t-locked-title">
-              <h2 class="u-section-heading" id="t-locked-title">Locked for safety</h2>
+              <h2 class="u-group-label" id="t-locked-title">Locked for safety</h2>
+              <p class="t-locked__why" id="t-locked-text"></p>
               <ul class="t-locked__list" id="t-locked-list"></ul>
-              <p id="t-locked-text"></p>
-              <p class="u-hint" id="t-locked-focus"></p>
             </section>
 
             <details class="u-panel t-tech" id="t-tech">
