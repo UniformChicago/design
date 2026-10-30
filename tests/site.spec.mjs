@@ -459,20 +459,17 @@ test("the first screen has a live listing strip, three entries and a numbered St
   await expect(page.locator("#start-theme a[href='theme/']").first()).toBeVisible();
 });
 
-test("theme samples reskin only the listing preview", async ({ page }) => {
+test("the theming section invites people into the builder", async ({ page }) => {
   await page.goto(SITE + "/#start-theme");
-  for (const [name, id] of [
-    ["Lakeshore", "lakeshore"],
-    ["Prairie", "prairie"],
-    ["Brick", "brick"],
-  ]) {
-    const button = page.getByRole("button", { name, exact: true });
-    await button.click();
-    await expect(button).toHaveAttribute("aria-pressed", "true");
-    await expect(page.locator("#s-theme-demo")).toHaveAttribute("data-u-brand", `demo-${id}`);
-    await expect(page.locator("#s-theme-demo .u-card__price")).toHaveText("$765,000");
-  }
+  const section = page.locator("#start-theme");
+  await expect(section.getByRole("link", { name: /Make it unmistakably yours/ })).toHaveAttribute(
+    "href",
+    "theme/",
+  );
+  await expect(section.locator("button")).toHaveCount(0);
+  await expect(section.locator(".u-card")).toHaveCount(0);
 });
+
 test("callout variants fill the same example container", async ({ page }) => {
   await page.goto(SITE + "/#callouts");
   const widths = await page

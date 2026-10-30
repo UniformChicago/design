@@ -86,7 +86,7 @@ html {
    whole column. */
 .u-root
   :is(.s-main, .t-main, .s-agent-main, .ip-main)
-  :is(p:not(.u-lede), :is(ul, ol):not(.u-nav, .u-grid, .u-stack), h2, h3) {
+  :is(p:not(.u-lede, .u-callout), :is(ul, ol):not(.u-nav, .u-grid, .u-stack), h2, h3) {
   max-inline-size: var(--s-measure);
 }
 .u-shell-header {

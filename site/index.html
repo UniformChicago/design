@@ -180,43 +180,28 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="start-theme" aria-labelledby="start-theme-h">
           <h2 id="start-theme-h" class="s-h2">Theme it</h2>
           <p class="s-step">Step 3 of 3</p>
-          <p>One listing. Three identities. Try a brand, then make it yours.</p>
-          <div class="u-cluster" role="group" aria-label="Preview a brand">
-            <button
-              class="u-button u-button--quiet"
-              type="button"
-              data-s-demo-brand="lakeshore"
-              aria-pressed="true"
-              disabled
-            >
-              Lakeshore
-            </button>
-            <button
-              class="u-button u-button--quiet"
-              type="button"
-              data-s-demo-brand="prairie"
-              aria-pressed="false"
-              disabled
-            >
-              Prairie
-            </button>
-            <button
-              class="u-button u-button--quiet"
-              type="button"
-              data-s-demo-brand="brick"
-              aria-pressed="false"
-              disabled
-            >
-              Brick
-            </button>
-          </div>
-          <div id="s-theme-demo" class="u-panel u-stack" aria-label="Live listing preview">
-            <!--theme-demo-card-->
-          </div>
-          <p id="s-theme-demo-status" class="u-hint" role="status">
-            Open the builder to create your own theme.
-          </p>
-          <p><a class="u-button" href="theme/">Make your theme</a></p>
+          <a class="s-theme-invite u-panel u-sidebar" href="theme/">
+            <div class="u-stack">
+              <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
+              <p>Bring your colors. Leave with a complete theme for light and dark.</p>
+              <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
+            </div>
+            <svg class="s-theme-invite__art" viewBox="0 0 320 200" aria-hidden="true" focusable="false">
+              <g transform="translate(34 24) rotate(-9 110 70)">
+                <rect class="s-theme-invite__sheet" width="220" height="140" rx="12" />
+                <rect class="s-theme-invite__accent" x="16" y="16" width="188" height="44" rx="6" />
+              </g>
+              <g transform="translate(66 44) rotate(6 110 70)">
+                <rect class="s-theme-invite__sheet" width="220" height="140" rx="12" />
+                <circle class="s-theme-invite__accent" cx="36" cy="36" r="16" />
+                <rect class="s-theme-invite__line" x="64" y="26" width="132" height="9" rx="4" />
+                <rect class="s-theme-invite__line" x="64" y="42" width="88" height="6" rx="3" />
+                <rect class="s-theme-invite__swatch" x="20" y="76" width="52" height="44" rx="6" />
+                <rect class="s-theme-invite__swatch" x="84" y="76" width="52" height="44" rx="6" />
+                <rect class="s-theme-invite__swatch" x="148" y="76" width="52" height="44" rx="6" />
+              </g>
+            </svg>
+          </a>
           <p class="s-next">Next: <a href="#find">Find a component</a></p>
         </section>
 
@@ -571,7 +556,6 @@ gh attestation verify uniform-design-{{version}}.tgz -R UniformChicago/design
     <script type="module" src="shell.js"></script>
     <script src="dist/interactions.js" defer></script>
     <script type="module" src="docs.js"></script>
-    <script type="module" src="theme-demo.js"></script>
     <script src="dist/map-list.js" defer></script>
     <script src="dist/maplibre.js" defer></script>
     <script type="module" src="map-demo.js"></script>

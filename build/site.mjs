@@ -880,11 +880,7 @@ const STACKED = new Set([
   "maps",
   "property",
 ]);
-const themeDemoSource = readFileSync(join(SITE, "index.html"), "utf8");
-const themeDemoCard =
-  themeDemoSource.match(/<article class="u-card u-card--horizontal">[\s\S]*?<\/article>/)?.[0] || "";
 let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
-  .replace("<!--theme-demo-card-->", themeDemoCard)
   .replaceAll("{{version}}", esc(version))
   .replace(/<!--code:(\w+)\n([\s\S]*?)\n\s*-->/g, (_, lang, code) => codeBlock(code, lang))
   .replace(/<!--example:([\w-]+)-->/g, (_, name) => {
@@ -920,7 +916,6 @@ for (const f of [
   "icons-page.css",
   "icons-page.js",
   "map-demo.js",
-  "theme-demo.js",
   "docs-page.css",
   "docs-search.js",
 ])

@@ -1096,3 +1096,46 @@ html {
     min-inline-size: var(--u-target-coarse);
   }
 }
+
+/* The homepage invites people into the builder; editing lives on the builder page. */
+.s-theme-invite {
+  --u-sidebar-width: 18rem;
+  --u-sidebar-content-min: 30%;
+  --u-sidebar-space: var(--u-space-5);
+  padding: var(--u-space-5);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+  overflow: hidden;
+}
+.s-theme-invite__title {
+  margin: 0;
+  font-size: var(--u-font-size-heading);
+}
+.s-theme-invite .u-button {
+  inline-size: fit-content;
+  gap: var(--u-space-3);
+}
+.s-theme-invite__art {
+  inline-size: 100%;
+  max-inline-size: 22rem;
+  align-self: center;
+}
+.s-theme-invite__sheet {
+  fill: var(--u-color-surface-raised);
+  stroke: var(--u-color-border-strong);
+}
+.s-theme-invite__accent {
+  fill: var(--u-color-primary);
+}
+.s-theme-invite__line {
+  fill: var(--u-color-on-surface-muted);
+}
+.s-theme-invite__swatch {
+  fill: var(--u-color-chart-1);
+}
+.s-theme-invite__swatch:nth-last-child(2) {
+  fill: var(--u-color-chart-2);
+}
+.s-theme-invite__swatch:last-child {
+  fill: var(--u-color-chart-3);
+}
