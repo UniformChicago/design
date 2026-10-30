@@ -30,5 +30,12 @@
   "css": ["toast.css"],
   "blocks": ["u-toast", "u-toaster"],
   "behavior": ["interactions/parts/toast.js"],
-  "strings": ["toast.undo", "toast.close"]
+  "strings": ["toast.undo", "toast.close"],
+  "useWhen": "An action finished and can be undone.",
+  "useInstead": [
+    {
+      "id": "feedback",
+      "when": "the message must stay on the page"
+    }
+  ]
 }

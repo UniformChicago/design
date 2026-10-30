@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+## Use when
+
+A trend or comparison reads faster as a picture.
+
+## Use instead
+
+- `table` when people need exact values.
+
 ## States
 
 - default

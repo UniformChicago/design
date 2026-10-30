@@ -20,5 +20,12 @@
   "introduced": "1.0.0",
   "module": "app",
   "css": ["activity.css", "task-list.css"],
-  "blocks": ["u-activity", "u-task-list"]
+  "blocks": ["u-activity", "u-task-list"],
+  "useWhen": "People follow what happened or what is left to do.",
+  "useInstead": [
+    {
+      "id": "table",
+      "when": "the records need sorting"
+    }
+  ]
 }

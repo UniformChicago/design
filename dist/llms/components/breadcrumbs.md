@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+Pages sit several levels deep.
+
+## Use instead
+
+- `navigation` when the site has only one level.
+
 ## States
 
 - default

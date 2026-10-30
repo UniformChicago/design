@@ -4,6 +4,10 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+You check how components look when empty, loading, failed or done.
+
 ## Components
 
 - `button`

@@ -25,5 +25,12 @@
   "module": "core",
   "css": ["search.css"],
   "blocks": ["u-search"],
-  "behavior": ["interactions/parts/search.js"]
+  "behavior": ["interactions/parts/search.js"],
+  "useWhen": "People look up an area, address or record.",
+  "useInstead": [
+    {
+      "id": "select",
+      "when": "the options are few and fixed"
+    }
+  ]
 }

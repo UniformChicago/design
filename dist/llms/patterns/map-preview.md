@@ -4,6 +4,14 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
+## Use when
+
+One property location is shown read-only.
+
+## Use instead
+
+- `map-list` when people browse many results.
+
 ## Components
 
 

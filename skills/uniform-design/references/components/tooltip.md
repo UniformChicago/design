@@ -4,6 +4,10 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A control needs a few words of description on hover and focus.
+
 ## States
 
 - hidden

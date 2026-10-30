@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+You show a few details about one thing.
+
+## Use instead
+
+- `table` when you compare many records.
+
 ## States
 
 - known

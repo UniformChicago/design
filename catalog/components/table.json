@@ -52,5 +52,15 @@
   "module": "core",
   "css": ["table.css"],
   "behavior": ["interactions/parts/table.js"],
-  "blocks": ["u-sort", "u-table"]
+  "blocks": ["u-sort", "u-table"],
+  "useWhen": "Records are compared by column and may need sorting.",
+  "useInstead": [
+    {
+      "id": "card",
+      "when": "each record is read on its own"
+    }
+  ],
+  "docs": {
+    "section": "tables"
+  }
 }

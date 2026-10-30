@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+People type an area or address and pick a suggestion.
+
+## Use instead
+
+- `select` when the list is short and fixed.
+
 ## States
 
 - closed

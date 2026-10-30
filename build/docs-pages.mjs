@@ -1,9 +1,8 @@
 // Generated reference pages: one page per catalog entry at /docs/<id>/, an index at /docs/, and the
-// search index. The catalog is the single source; GUIDE (build/docs-guide.mjs) supplies the words the
-// catalog does not carry. Pure functions: build/site.mjs passes in the site shell and writes the files.
+// search index. The catalog is the single source: its fragments carry the guidance (use when, use instead,
+// context, forces, relationships, when not to use) and a `docs` object with the placement. Pure functions: build/site.mjs passes in the site shell and writes the files.
 import { readFileSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
-import { GUIDE } from "./docs-guide.mjs";
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -22,7 +21,7 @@ const present = (v) =>
   Array.isArray(v) ? true : typeof v === "object" && v !== null ? true : !!v?.toString().trim();
 
 // Returns the list of problems for one catalog entry (empty when it is complete).
-export function entryProblems(entry, kind, guide = GUIDE[entry.id] ?? {}, sectionInfo = {}) {
+export function entryProblems(entry, kind, sectionInfo = {}) {
   const problems = [];
   for (const field of REQUIRED[kind]) {
     const v = entry[field];
@@ -36,11 +35,9 @@ export function entryProblems(entry, kind, guide = GUIDE[entry.id] ?? {}, sectio
   }
   if (entry.weight && !(Number.isFinite(entry.weight.css) && Number.isFinite(entry.weight.js)))
     problems.push("weight needs css and js byte counts");
-  const useWhen = guide.useWhen ?? sectionInfo.useWhen;
-  const useInstead = guide.useInstead ?? sectionInfo.useInstead;
-  const keywords = guide.keywords ?? sectionInfo.keywords;
-  if (!useWhen?.trim()) problems.push("missing useWhen");
-  if (!useInstead?.trim()) problems.push("missing useInstead");
+  const keywords = entry.docs?.keywords ?? sectionInfo.keywords;
+  if (!entry.useWhen?.trim()) problems.push("missing useWhen");
+  if (!Array.isArray(entry.useInstead)) problems.push("missing useInstead");
   if (!keywords?.trim()) problems.push("missing keywords");
   return problems;
 }
@@ -52,19 +49,15 @@ export function buildModels(catalog, ctx) {
   const add = (entry, kind) => {
     if (seen.has(entry.id)) throw new Error(`docs page "${entry.id}": duplicate id`);
     seen.add(entry.id);
-    const guide = GUIDE[entry.id] ?? {};
+    const guide = entry.docs ?? {};
     const stem = entry.source ? basename(entry.source, ".html") : "";
     const section =
       guide.section ??
       [stem, entry.id].find((s) => s && ctx.sections[s] && kind !== "pattern" && kind !== "foundation");
     const sec = section ? ctx.sections[section] : undefined;
     if (guide.section && !sec) throw new Error(`docs page "${entry.id}": unknown section ${guide.section}`);
-    const info = {
-      useWhen: sec?.useWhen,
-      useInstead: sec?.useInstead,
-      keywords: section ? ctx.keywords[section] : undefined,
-    };
-    const problems = entryProblems(entry, kind, guide, info);
+    const info = { keywords: section ? ctx.keywords[section] : undefined };
+    const problems = entryProblems(entry, kind, info);
     if (problems.length) throw new Error(`docs page "${entry.id}" (${kind}): ${problems.join(", ")}`);
     let navGroup;
     if (kind === "foundation") navGroup = "Foundations";
@@ -79,8 +72,6 @@ export function buildModels(catalog, ctx) {
       kind,
       section,
       navGroup,
-      useWhen: guide.useWhen ?? info.useWhen,
-      useInstead: guide.useInstead ?? info.useInstead,
       keywords: [guide.keywords, section && ctx.keywords[section]].filter(Boolean).join(", "),
       live: guide.live,
       example: guide.example,
@@ -170,6 +161,41 @@ const testItem = (cmd) => {
     : `<li><code>${esc(cmd)}</code></li>`;
 };
 
+// The pattern-language fields as one section, written as a kit facts list. A field an entry does not carry
+// yet (it is on catalog/pattern-language-todo.json) is left out.
+const sentence = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
+export function guidanceSection(model, models, root) {
+  const byId = new Map(models.map((m) => [m.id, m]));
+  const link = (id) => {
+    const m = byId.get(id);
+    return m ? `<a href="${pageUrl(root, id)}">${esc(m.title)}</a>` : esc(id);
+  };
+  const lines = (items) => `<ul class="dp-list">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  const rows = [];
+  const row = (term, body) => rows.push(`<dt>${term}</dt><dd>${body}</dd>`);
+  if (model.useWhen) row("Use when", esc(sentence(model.useWhen)));
+  if (model.useInstead?.length)
+    row(
+      "Use instead",
+      `<ul class="dp-list dp-instead">${model.useInstead.map((a) => `<li>${link(a.id)} when ${esc(a.when)}.</li>`).join("")}</ul>`,
+    );
+  if (model.context) row("Where it lives", esc(sentence(model.context)));
+  if (model.forces?.length) row("What it balances", lines(model.forces));
+  if (model.relationships?.contains?.length)
+    row(
+      "Contains",
+      `<ul class="dp-related">${model.relationships.contains.map((id) => `<li>${link(id)}</li>`).join("")}</ul>`,
+    );
+  if (model.relationships?.containedBy?.length)
+    row(
+      "Used inside",
+      `<ul class="dp-related">${model.relationships.containedBy.map((id) => `<li>${link(id)}</li>`).join("")}</ul>`,
+    );
+  if (model.whenNotToUse?.length) row("When not to use it", lines(model.whenNotToUse));
+  if (!rows.length) return "";
+  return `<section id="dp-guide" class="dp-sec dp-guide" aria-labelledby="dp-guide-h"><h2 id="dp-guide-h" class="s-h2">When to use it</h2><dl class="u-facts u-facts--stacked">${rows.join("")}</dl></section>`;
+}
+
 function related(model, models) {
   const ids = new Set();
   const byId = new Map(models.map((m) => [m.id, m]));
@@ -255,7 +281,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           <header class="dp-head">
             <h1 class="u-page-title">${esc(model.title)}<span class="u-dot" aria-hidden="true"></span></h1>
             <p class="u-lede">${esc(model.purpose)}</p>
-            <p class="s-use"><strong>Use when</strong> ${esc(model.useWhen)}. <strong>Use instead</strong> ${esc(model.useInstead)}.</p>
+            <p class="s-use"><strong>Use when</strong> ${esc(sentence(model.useWhen))}</p>
             <dl class="dp-meta">
               <div><dt>Maturity</dt><dd><span class="u-tag">${esc(model.maturity)}</span></dd></div>
               <div><dt>Added in</dt><dd>${esc(model.introduced)}</dd></div>
@@ -264,6 +290,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
             </dl>
             ${model.section ? `<p class="dp-home"><a href="${root}#${model.section}">See it on the overview page</a></p>` : ""}
           </header>
+          ${guidanceSection(model, models, root)}
           <section class="dp-sec" aria-labelledby="dp-demo">
             <h2 id="dp-demo" class="s-h2">${model.kind === "foundation" ? "What it provides" : "Demo"}</h2>
             ${demo}

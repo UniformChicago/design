@@ -7,5 +7,10 @@
   "layer": "base",
   "module": "core",
   "css": ["base.css"],
-  "blocks": ["u-root"]
+  "blocks": ["u-root"],
+  "useWhen": "You put u-root on the body so text, links and focus follow the brand.",
+  "useInstead": [],
+  "docs": {
+    "keywords": "root, body, defaults, links, focus, cursor, u-root"
+  }
 }

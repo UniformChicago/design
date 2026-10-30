@@ -6,7 +6,12 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-you group a few related lines into a readable surface: a checklist, a note, a status message. For one record shown as a listing use the card; for a repeated set of records use a table or a grid of cards.
+Content belongs together and needs a visible edge.
+
+## Use instead
+
+- `card` when you show one record as a listing.
+- `table` when you show a repeated set of records.
 
 ## States
 

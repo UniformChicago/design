@@ -52,5 +52,12 @@
     "chart.title",
     "chart.table",
     "chart.category"
+  ],
+  "useWhen": "A trend or comparison reads faster as a picture.",
+  "useInstead": [
+    {
+      "id": "table",
+      "when": "people need exact values"
+    }
   ]
 }

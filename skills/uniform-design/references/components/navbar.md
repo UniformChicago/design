@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+## Use when
+
+The top of every page lists its main destinations.
+
+## Use instead
+
+- `navigation` when a long list needs side navigation.
+
 ## States
 
 - no-script

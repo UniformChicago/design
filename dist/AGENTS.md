@@ -1,6 +1,6 @@
 # Uniform Design agent contract
 
-Package version: 0.3.3. Schema: 1.0.0.
+Package version: 0.3.3. Schema: 1.1.0.
 
 Read catalog.json for machine-readable contracts and exact markup. These are preview contracts.
 
@@ -82,6 +82,14 @@ UniformInteractions.mount(document);
 
 Display a sequence of labeled events.
 
+### Use when
+
+People follow what happened or what is left to do.
+
+### Use instead
+
+- `table` when the records need sorting.
+
 Maturity: preview. States: populated, empty.
 
 - Use real timestamps in applications and distinguish them from due dates.
@@ -130,6 +138,14 @@ Limitations: Events appear in the order the markup gives them; the kit does not 
 
 Show where a page sits as links up its path, compact to one back link on a narrow screen.
 
+### Use when
+
+Pages sit several levels deep.
+
+### Use instead
+
+- `navigation` when the site has only one level.
+
 Maturity: preview. States: default, current, compact, long-content, right-to-left.
 
 - Use <nav class="u-breadcrumbs" aria-label="Breadcrumb"> around an <ol> of links; the last item is the current page with aria-current="page".
@@ -156,6 +172,10 @@ Limitations: The trail is written by the page; the kit does not read the URL. Sc
 ## button: Actions
 
 Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
+
+### Use when
+
+A person takes one clear action or moves to another page.
 
 Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabled, busy, long label.
 
@@ -194,6 +214,40 @@ Limitations: CSS styles the busy state but cannot stop repeat activations; ignor
 ## card: Card and listing card
 
 Group one record on a surface, and show a property listing with its photo, price, facts and status.
+
+### Use when
+
+You show one home or one record as a tile that people scan in a list and open with a single tap.
+
+### Use instead
+
+- `facts` when the home is already open and its details need a plain list, not a tile.
+- `table` when people compare many records by column and sort them.
+- `panel` when you group a few lines of text that are not a record, such as a note or a checklist.
+
+### Where it lives
+
+The search results, the saved homes list, the map's result list and the similar-homes strip on a listing page: anywhere a buyer scans many homes quickly.
+
+### What it balances
+
+- The photo sells the home, but the price and status must still read when the photo is missing.
+- The whole tile is one target, yet save and menu buttons must keep their own taps.
+- Every tile in a row should look alike, while listings differ in how much they have to say.
+
+### Contains
+
+`status`
+
+### Used inside
+
+`layout`, `map-list`, `property-detail`
+
+### When not to use it
+
+- For a home that is already open: use its detail page and a facts list.
+- For comparing numbers across many homes: a table reads faster.
+- As a button: a card with no link or action is just a panel.
 
 Maturity: preview. States: default, selected, saved, unavailable, loading, image-failed, long-content, horizontal.
 
@@ -352,6 +406,14 @@ Limitations: The kit does not save, select or load anything: the state attribute
 
 Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.
 
+### Use when
+
+Space is tight and photos are browsed in order.
+
+### Use instead
+
+- `gallery` when many photos should show at once.
+
 Maturity: preview. States: first, middle, last, single photo, failed photo, right to left.
 
 - The plain form is a figure.u-carousel with the images directly inside it, for a listing card.
@@ -433,6 +495,14 @@ Limitations: It never advances by itself. No screen-reader (VoiceOver, NVDA) or 
 ## charts: Charts
 
 Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
+
+### Use when
+
+A trend or comparison reads faster as a picture.
+
+### Use instead
+
+- `table` when people need exact values.
 
 Maturity: preview. States: default, empty, thinned-labels, data-table, forced-colors, long-labels.
 
@@ -937,6 +1007,14 @@ Limitations: At most three series (more throws a RangeError) and about a dozen c
 
 Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.
 
+### Use when
+
+A person picks from a few options or turns a setting on or off.
+
+### Use instead
+
+- `select` when the list is long.
+
 Maturity: preview. States: default, checked, indeterminate, focus, disabled, invalid, long labels.
 
 - Wrap each native input in a label (u-choice) so the words are part of the hit area.
@@ -969,6 +1047,14 @@ Limitations: The box and circle are the browser's own, tinted with accent-color;
 ## combobox: Combobox
 
 Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
+
+### Use when
+
+People type an area or address and pick a suggestion.
+
+### Use instead
+
+- `select` when the list is short and fixed.
 
 Maturity: preview. States: closed, suggestions, active option, loading, no matches, error, offline.
 
@@ -1022,6 +1108,14 @@ Limitations: Shows at most ten datalist suggestions; an asynchronous source deci
 
 Offer contextual actions through a native popover.
 
+### Use when
+
+An item has several secondary actions.
+
+### Use instead
+
+- `button` when the action is the main one.
+
 Maturity: preview. States: closed, open, disabled, held, keyboard, right-to-left.
 
 - Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).
@@ -1050,6 +1144,14 @@ Limitations: Screen reader (VoiceOver, NVDA) and real-device passes are not reco
 ## date: Date and range
 
 Enter a date, time or date range with the browser's native inputs, styled as fields.
+
+### Use when
+
+A person picks a day or a span of days.
+
+### Use instead
+
+- `select` when only a month or year is needed.
 
 Maturity: preview. States: empty, filled, invalid, disabled, range out of order, narrow container.
 
@@ -1087,6 +1189,40 @@ Limitations: Values are calendar dates (yyyy-mm-dd) without a time zone; a time 
 ## dialog: Confirmation dialog
 
 Review a consequential action in a native modal dialog.
+
+### Use when
+
+A person must confirm, cancel or answer one question before anything else on the page can go on.
+
+### Use instead
+
+- `sheet` when the task is longer than a question, such as filling a short form beside the page.
+- `toast` when you only report a result, such as a saved search, and nothing is asked.
+- `feedback` when the message belongs in the page and should stay while people read on.
+
+### Where it lives
+
+Confirming a tour request, removing a saved search, withdrawing an offer or discarding an unsent message: moments where a mistaken tap costs the buyer or agent something.
+
+### What it balances
+
+- Stopping people protects them from a costly mistake, but every stop slows the normal path.
+- The question must make sense without reading the page behind it.
+- Cancel has to be as easy to reach as the confirming button.
+
+### Contains
+
+`button`
+
+### Used inside
+
+`component-states`, `property-detail`
+
+### When not to use it
+
+- For routine, easily undone actions: do it and offer an undo in a toast.
+- For long forms or browsing a list: use a sheet, which keeps the page in view.
+- For a message that needs no answer: use a note in the page.
 
 Maturity: preview. States: closed, open, cancelled, confirmed, long-content, narrow.
 
@@ -1150,6 +1286,14 @@ Limitations: Opening a dialog calls showModal, so it needs UniformInteractions (
 
 Explain why a collection has no content and how to proceed.
 
+### Use when
+
+There are no records, results or notifications.
+
+### Use instead
+
+- `feedback` when the situation is an error.
+
 Maturity: preview. States: initial, filtered-empty, error, long-content.
 
 - Distinguish no data from no matching results and failed requests.
@@ -1178,6 +1322,14 @@ Limitations: The kit chooses no copy or action for you: the heading, explanation
 ## facts: Labeled facts
 
 Display stable details including financial and property information, with the four kinds of empty value kept apart.
+
+### Use when
+
+You show a few details about one thing.
+
+### Use instead
+
+- `table` when you compare many records.
 
 Maturity: preview. States: known, unknown, not-applicable, zero, withheld, estimated, long-content, stacked.
 
@@ -1221,6 +1373,14 @@ Limitations: Values are shown as written; the kit does not convert units or curr
 
 Explain an outcome or recovery action in a static message whose status never rests on color alone.
 
+### Use when
+
+A note, warning or result must not be missed.
+
+### Use instead
+
+- `toast` when you confirm an action that just happened.
+
 Maturity: preview. States: informational, success, warning, error, long-content, narrow.
 
 - Describe what happened and what the user can do next.
@@ -1247,6 +1407,37 @@ Limitations: A callout is static: it cannot be dismissed and announces itself on
 ## field: Fields
 
 Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
+
+### Use when
+
+You ask a person for one labeled value, such as a name, an email address, a budget or an offer price.
+
+### Use instead
+
+- `select` when the answer is one choice from a longer fixed list.
+- `choice` when the answer is one of a few options, or several can be ticked.
+- `search` when the person is looking something up, not filling in a record.
+- `slider` when an approximate value on a scale is enough.
+
+### Where it lives
+
+Tour requests, contact forms, offer and intake forms, price-range filters and the loan inputs on a payment calculator.
+
+### What it balances
+
+- A visible label and hint help the person get it right, but long forms must stay short to look at.
+- Errors should appear when they can be fixed, not while someone is still typing.
+- People type prices and phone numbers in many ways, and the field must accept the honest ones.
+
+### Used inside
+
+`layout`, `map-list`, `multi-step-intake`, `property-detail`
+
+### When not to use it
+
+- When a short list of options exists: pick from it instead of typing.
+- For a placeholder used as the only label: the label disappears as soon as someone types.
+- For secrets the page does not need to ask for, such as a full card number on a tour request.
 
 Maturity: preview. States: default, required, invalid, disabled, readonly, error summary, busy submit, long label.
 
@@ -1320,6 +1511,10 @@ Limitations: Validation reads the browser's constraint validation and the number
 
 Inspect a locally selected document before application upload.
 
+### Use when
+
+A person attaches documents or photos.
+
 Maturity: preview. States: empty, selected, invalid, disabled.
 
 - This controller validates metadata only, never file contents.
@@ -1349,6 +1544,14 @@ Limitations: The controller checks only the first selected file, and accepts onl
 ## gallery: Gallery
 
 Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.
+
+### Use when
+
+A listing has more than a few photos.
+
+### Use instead
+
+- `carousel` when one photo at a time is enough.
 
 Maturity: preview. States: hero, strip (narrow container), room groups, loading, failed photo, long captions, right to left.
 
@@ -1530,6 +1733,14 @@ Limitations: The hero layout is drawn for three photos; more take further rows. 
 
 Mark numbered points on a floor or site plan, each opening a labelled detail, with the list of points as the plan's legend.
 
+### Use when
+
+Details belong to places on a plan.
+
+### Use instead
+
+- `facts` when the places need no drawing.
+
 Maturity: preview. States: closed, point open, near an edge, long labels, no script (list only), right to left.
 
 - A figure.u-hotspots marked data-u-hotspots holds the plan in u-hotspots__media (an img with alt text, width and height) and an ol.u-hotspots__list of u-hotspots__item points, each with a u-hotspots__label and an optional u-hotspots__detail.
@@ -1584,6 +1795,10 @@ Limitations: Markers do not avoid each other; points closer than the marker size
 
 Draw a Lucide or custom real estate glyph from the icon sprite in the current text color, at 16, 20 or 24.
 
+### Use when
+
+A label or control wants a glyph in the current text color.
+
 Maturity: preview. States: decorative, labeled, status.
 
 - Use an svg with <use href> to a symbol in icons.svg, served from your own origin. The ids are u-icon-<name>; a custom glyph also has u-icon-<name>-20 and u-icon-<name>-16, drawn for those sizes.
@@ -1633,6 +1848,10 @@ Limitations: Custom glyphs ship at 16, 20 and 24; Lucide and status symbols ship
 
 Summarize a person or organization and their relationship.
 
+### Use when
+
+You show who an item belongs to.
+
 Maturity: preview. States: known, pending, long-content.
 
 - Use placeholder identity data in fixtures.
@@ -1651,6 +1870,14 @@ Limitations: Shows only the data it is given; it does not verify a person or org
 ## matrix: Comparison matrix
 
 Compare two to four records across rows of attributes, with every row drawn on one shared scale and the best value named in words.
+
+### Use when
+
+Two to four records are compared on shared attributes.
+
+### Use instead
+
+- `table` when there is one list of records to sort.
 
 Maturity: preview. States: default, best-marked, partial, unknown-cell, long-content, narrow.
 
@@ -1921,6 +2148,14 @@ Limitations: At most four records and no negative values; a bar is not drawn for
 
 Put a site's or app's main destinations in its header, with a disclosure menu on a narrow header.
 
+### Use when
+
+The top of every page lists its main destinations.
+
+### Use instead
+
+- `navigation` when a long list needs side navigation.
+
 Maturity: preview. States: no-script, wide, collapsed, expanded, current, long-content.
 
 - Use <nav class="u-navbar" aria-label> holding a button.u-navbar__toggle (aria-expanded="false", aria-controls, hidden) and a ul.u-navbar__list of links; mark the current one with aria-current="page" (the shared current-item marker).
@@ -1954,6 +2189,14 @@ Limitations: One level: no nested menus or mega menus. Screen reader (VoiceOver,
 
 Locate the current view in a side rail and let a keyboard skip past repeated navigation.
 
+### Use when
+
+People move between the pages of a site or app.
+
+### Use instead
+
+- `tabs` when the views share one page.
+
 Maturity: preview. States: default, current, pressed, long-content, right-to-left.
 
 - Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The current item carries the kit's one current-item marker (a 3px brand edge, the same thickness as the tabs, navbar and pagination marker, never a status color) and, in forced colors, a Highlight edge.
@@ -1977,6 +2220,10 @@ Limitations: The current item is set in markup with aria-current; the kit does n
 ## pagination: Pagination
 
 Link to the pages of a long result, with the current page marked and a compact form on phones.
+
+### Use when
+
+A long list is split across pages.
 
 Maturity: preview. States: first, middle, last, compact, right-to-left.
 
@@ -2011,6 +2258,15 @@ Limitations: The kit does not compute which pages to show; the server writes the
 
 Group related content into a readable surface.
 
+### Use when
+
+Content belongs together and needs a visible edge.
+
+### Use instead
+
+- `card` when you show one record as a listing.
+- `table` when you show a repeated set of records.
+
 Maturity: preview. States: default, info, success, warning, danger, long-content.
 
 - Provide a heading for meaningful sections: a p.u-heading for a small group, or a real h2 (u-section-heading) when the panel starts a section of the page.
@@ -2039,6 +2295,10 @@ Limitations: A static surface: it does not collapse, drag or resize. Screen read
 
 Open a small non-modal panel from a button with the native popover attribute, placed next to its button.
 
+### Use when
+
+A small extra panel or hint belongs next to its control.
+
 Maturity: preview. States: closed, open, light-dismissed, no-popover-support, flipped.
 
 - Use <button popovertarget="id"> and div.u-popover with that id and popover. The browser opens, closes and light-dismisses it without a script; a browser without popover support shows the content inline.
@@ -2066,6 +2326,14 @@ Limitations: Non-modal only; for a decision use the dialog. Screen reader (Voice
 ## progress: Progress
 
 Show task completion without relying on color.
+
+### Use when
+
+A task has measurable steps or a known share complete.
+
+### Use instead
+
+- `skeleton` when only the wait is unknown.
 
 Maturity: preview. States: incomplete, complete, indeterminate, reduced-motion.
 
@@ -2115,6 +2383,14 @@ Limitations: Fill animation needs UniformInteractions.setProgress; without scrip
 
 Present property information without assuming listing or map services.
 
+### Use when
+
+You list homes or other properties people compare.
+
+### Use instead
+
+- `facts` when one property is already open.
+
 Maturity: preview. States: known, partial.
 
 - Use explicit units and missing-value labels.
@@ -2151,6 +2427,14 @@ Limitations: Shows the facts it is given; it does not look up, geocode or verify
 ## review: Agent review
 
 Review work an AI agent did on someone's behalf: approve, edit or reject with the effect stated first, see what changed, see who produced it, and undo an approval.
+
+### Use when
+
+An AI agent did work for someone and they approve, edit or reject it.
+
+### Use instead
+
+- `dialog` when there is no work to compare.
 
 Maturity: preview. States: pending, applying, approved, rejected, needs-review, inline, split, stacked, long-content.
 
@@ -2273,6 +2557,14 @@ Limitations: The kit does not apply, send, queue or undo anything: the adopter's
 
 A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
 
+### Use when
+
+People look up an area, address or record.
+
+### Use instead
+
+- `select` when the options are few and fixed.
+
 Maturity: preview. States: empty, filled, focus, on glass, right-to-left.
 
 - Use a form with role=search, a label (visible or u-sr) and an input type=search (u-search__input).
@@ -2307,6 +2599,14 @@ Limitations: Without the script the browser's own clear control shows where the 
 ## segmented: Segmented control
 
 Pick one of two to five views or modes from a single track of segments, built from native radio buttons.
+
+### Use when
+
+People pick one of two to five views or modes.
+
+### Use instead
+
+- `tabs` when each choice shows a different panel.
 
 Maturity: preview. States: default, selected, hover, pressed, focus, disabled, long labels, on glass.
 
@@ -2380,6 +2680,14 @@ Limitations: Segments wrap onto a second line when their labels do not fit; keep
 
 Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.
 
+### Use when
+
+A person picks one option from a longer list.
+
+### Use instead
+
+- `choice` when there are only a few options.
+
 Maturity: preview. States: default, required, invalid, disabled, long option, customizable picker.
 
 - Wrap the select in u-select within u-field.
@@ -2418,6 +2726,14 @@ Limitations: The styled picker needs appearance: base-select; other browsers sho
 
 Slide a panel over the page: a draggable bottom sheet on a phone, a drawer on a wider screen, inline content without a script.
 
+### Use when
+
+A task or detail should open without leaving the page.
+
+### Use instead
+
+- `dialog` when a person must decide before going on.
+
 Maturity: preview. States: no-script, closed, peek, expanded, dragging, drawer, glass, right-to-left.
 
 - Write the content as a section.u-sheet with an id and aria-labelledby, and an opener that links to it with data-u-sheet-open="id" (a link to #id works without a script). Close buttons inside carry data-u-sheet-close and hidden; the script shows them.
@@ -2451,6 +2767,14 @@ Limitations: Opening adds one history entry so Back closes the sheet; a page tha
 
 Hold the layout of content on its way with placeholder shapes, and time loading indicators so fast answers never flash.
 
+### Use when
+
+Content takes more than a moment to arrive.
+
+### Use instead
+
+- `progress` when you know how far along it is.
+
 Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow.
 
 - Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy="true".
@@ -2478,6 +2802,14 @@ Limitations: The caller swaps the content in; the kit does not fetch. Screen rea
 
 Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 
+### Use when
+
+An approximate value on a scale is enough.
+
+### Use instead
+
+- `field` when the exact value matters.
+
 Maturity: preview. States: default, hover, pressed, focus, disabled, right-to-left.
 
 - Use a native input type=range inside a labelled u-field.
@@ -2504,6 +2836,14 @@ Limitations: The filled track needs interactions.js; without it the track shows 
 ## stats: Stats
 
 Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
+
+### Use when
+
+A few headline numbers need their change and period.
+
+### Use instead
+
+- `charts` when the shape over time matters.
 
 Maturity: preview. States: known, unknown, not-applicable, zero, withheld, loading, trend-up, trend-down, trend-flat.
 
@@ -2563,6 +2903,36 @@ Limitations: The kit computes no change or trend; the number and its period are 
 
 Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.
 
+### Use when
+
+You label a home or record with a short state, such as Active, Pending or Sold.
+
+### Use instead
+
+- `feedback` when the message needs a full sentence or an action.
+- `facts` when the state is one fact among many in a list of details.
+- `progress` when the state is a share of a task done, not a label.
+
+### Where it lives
+
+The corner of a listing card, a row in a deals table, a line in the activity feed and the header of a listing page.
+
+### What it balances
+
+- Color catches the eye fast, yet no one should depend on color alone.
+- Agents want many statuses; buyers only need a few they can tell apart.
+- A tag must be quiet enough to sit beside a price without competing with it.
+
+### Used inside
+
+`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+
+### When not to use it
+
+- For a sentence: use a note.
+- For a button: a tag is not clickable.
+- To decorate: a tag that tells nothing new is noise.
+
 Maturity: preview. States: neutral, success, warning, danger, info, long-content.
 
 - Do not infer verification or authorization from a status color.
@@ -2591,6 +2961,14 @@ Limitations: A static marker: it does not update itself, and its color or wordin
 ## switch: Switch
 
 Turn a setting on or off at once with a native checkbox exposed as a switch.
+
+### Use when
+
+A setting takes effect the moment it is flipped.
+
+### Use instead
+
+- `choice` when the choice is saved with a form.
 
 Maturity: preview. States: off, on, hover, pressed, focus, disabled, long label.
 
@@ -2633,6 +3011,14 @@ Limitations: The words do not change with the state; the thumb's position and fi
 ## table: Data table
 
 Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
+
+### Use when
+
+Records are compared by column and may need sorting.
+
+### Use instead
+
+- `card` when each record is read on its own.
 
 Maturity: preview. States: populated, loading, empty, error, partial, offline, filtered-empty, sorted, long-content, stacked.
 
@@ -2787,6 +3173,14 @@ Limitations: Pagination, column resizing, row selection and virtualization are n
 
 Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
 
+### Use when
+
+Related views share one page and one shows at a time.
+
+### Use instead
+
+- `navigation` when each view needs its own link.
+
 Maturity: preview. States: no-script, selected, keyboard, narrow, long-content, right-to-left.
 
 - Write a .u-tabs holding .u-tabs__panel sections, each with an id and a .u-tabs__heading. Without a script every panel shows under its heading.
@@ -2821,6 +3215,14 @@ Limitations: Horizontal tabs only; the selection is not written to the address. 
 
 Confirm an action in a short polite notice near where it happened, with a real Undo button.
 
+### Use when
+
+An action finished and can be undone.
+
+### Use instead
+
+- `feedback` when the message must stay on the page.
+
 Maturity: preview. States: shown, with-undo, paused, stacked, dismissed, long-content.
 
 - Call UniformInteractions.toast(message, { undo, action: { label, run }, near, timeout }). It writes into the page's one toast region (div.u-toaster role="status" aria-live="polite"; the script adds one if missing), so it is announced politely and never takes focus.
@@ -2846,6 +3248,10 @@ Limitations: Needs the script; a message the server renders is a callout. Screen
 
 Describe a control in a few words on hover and keyboard focus, without ever holding information a person needs.
 
+### Use when
+
+A control needs a few words of description on hover and focus.
+
 Maturity: preview. States: hidden, hover, focus, dismissed, long-content.
 
 - Write span.u-tooltip with an id, role="tooltip" and popover="manual", and point the control's aria-describedby at it: assistive technology reads the description whether or not it shows.
@@ -2868,6 +3274,14 @@ Limitations: Never the only place for essential information: touch screens do no
 ## tour: Tour embed
 
 Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
+
+### Use when
+
+A listing has a tour or walkthrough hosted elsewhere.
+
+### Use instead
+
+- `gallery` when you have photos only.
 
 Maturity: preview. States: poster, loading, loaded, slow, offline, no script (link).
 
@@ -2915,6 +3329,14 @@ Limitations: A frame's load errors are not visible to the page, so a tour that f
 ## viewer: Photo viewer
 
 Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.
+
+### Use when
+
+Photos should open one at a time, full screen.
+
+### Use instead
+
+- `gallery` when there is no full-screen view.
 
 Maturity: preview. States: closed, open, first, last, loading, failed photo, phone sheet, dismissing, right to left.
 
@@ -2976,6 +3398,14 @@ Limitations: Dismissing past the snap threshold closes the dialog with a short e
 ## application-shell: Application Shell
 
 Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.
+
+### Use when
+
+You lay out a signed-in app with navigation and a workspace.
+
+### Use instead
+
+- `site-shell` when you build a documentation-style site.
 
 Maturity: preview. States: initial.
 
@@ -3066,6 +3496,10 @@ Limitations: Theme toggle requires client-side JavaScript (e.g. theme.js) for lo
 ## calculator: Payment calculator
 
 Estimate a monthly payment from price, down payment, rate and term, with a table of every part and the assumption behind it.
+
+### Use when
+
+People estimate a monthly payment and see every assumption.
 
 Maturity: preview. States: default, adjusted, invalid, incomplete.
 
@@ -3327,6 +3761,10 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
 
 State examples are fixtures; only labeled interactions perform local actions.
 
+### Use when
+
+You check how components look when empty, loading, failed or done.
+
 Maturity: preview. States: invalid, disabled, readonly, busy, empty, error, confirmation.
 
 - State examples are fixtures; only labeled interactions perform local actions.
@@ -3505,6 +3943,37 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 ## map-list: Map and list
 
 Keep property selection and filtering consistent between an accessible list and a map.
+
+### Use when
+
+Homes are found by place, so a map and a list of the same results must stay in step as people search.
+
+### Use instead
+
+- `property` when location does not matter and a plain list of homes is enough.
+- `map-preview` when you show where one home is and nothing else.
+- `searchable-collection` when the records are not homes on a map, only items to search and filter.
+
+### Where it lives
+
+The home search page of a brokerage site: a filter bar, a map of pins and a list of listing cards, with a details sheet on a phone.
+
+### What it balances
+
+- The map shows where homes are; the list shows what they are. Each must stay in step with the other.
+- On a phone there is room for only one at a time, so the switch between them must be easy.
+- Moving the map should refresh results, but never so often that the list jumps while someone reads it.
+- The map is a picture; everything it says must also be available as text.
+
+### Contains
+
+`button`, `card`, `context-menu`, `empty`, `field`, `segmented`, `select`, `sheet`, `status`
+
+### When not to use it
+
+- When the area is already chosen: a list with filters is simpler and loads faster.
+- For a single home: use the map preview.
+- Where a map provider cannot load, without the list: the list must work alone.
 
 Maturity: preview. States: populated, selected, filtered, empty, location-unavailable, map-loading, map-unavailable, retry, clustered, cluster-members, shortlisted, both, list-only, map-only, gallery, compact-gallery, price-range-cluster, count-cluster, status-markers, placeholder, provider-fallback, layers, layers-hidden, area-drawn, area-radius, area-view, area-cleared.
 
@@ -4354,6 +4823,14 @@ Integration:
 
 A simple, read-only map embed for displaying a single property location.
 
+### Use when
+
+One property location is shown read-only.
+
+### Use instead
+
+- `map-list` when people browse many results.
+
 Maturity: preview. States: ready, loading, error.
 
 - Provide data-lat and data-lng attributes on the canvas.
@@ -4382,6 +4859,14 @@ Limitations: Does not include clustering or linked list filtering.
 ## multi-step-intake: Multi-step intake
 
 Ask a short series of questions, one step at a time, with a review and an in-page confirmation.
+
+### Use when
+
+A long form is split into steps with validation and Back.
+
+### Use instead
+
+- `field` when the form fits one screen.
 
 Maturity: preview. States: initial, invalid, saved, review, sending, confirmed.
 
@@ -4622,6 +5107,14 @@ Limitations: Example controllers are examples; application backend, authorizatio
 ## property-detail: Property detail
 
 One home on one page: photos, price and facts, the actions a buyer takes, and every section a decision needs, each reachable from an in-page navigation.
+
+### Use when
+
+One home gets its own page with photos, facts and actions.
+
+### Use instead
+
+- `card` when the home is one of many.
 
 Maturity: preview. States: default, saved, request-confirmed, no-floor-plan, no-tour, sold, coming-soon.
 
@@ -4940,6 +5433,14 @@ Limitations: The forms send nothing: the page confirms locally and says so. Cost
 
 Combine search and status filters; announce result count; Clear restores all records and focuses search.
 
+### Use when
+
+People search and filter a list of records and see the count.
+
+### Use instead
+
+- `table` when the records need no filtering.
+
 Maturity: preview. States: populated, filtered, filtered-empty.
 
 - Combine search and status filters; announce result count; Clear restores all records and focuses search.
@@ -5233,6 +5734,14 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 ## status-dashboard: Status dashboard
 
 Lead with the one decision that cannot wait, then the figures, a ranked attention list, the next dates and who did what.
+
+### Use when
+
+Task counts and progress sit together on one page.
+
+### Use instead
+
+- `progress` when you track a single task.
 
 Maturity: preview. States: today, all-clear, first-day, loading, error, approved, rejected.
 

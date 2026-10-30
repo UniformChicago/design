@@ -7,6 +7,7 @@
 import { readFileSync } from "node:fs";
 import { designTools } from "../agent/api.mjs";
 import { startMarkdown, verifyMarkdown } from "./agent-guide.mjs";
+import { guidanceMarkdown } from "./pattern-language.mjs";
 
 export const SITE_URL = "https://design.uniformrealestate.com";
 const SHADCN_SCHEMA = "https://ui.shadcn.com/schema";
@@ -238,7 +239,7 @@ function entryMarkdown(item, kind, depth = 1) {
     `${h(1)} ${item.title} (${item.id})`,
     `> ${item.purpose}`,
     `${kind}. Maturity: ${item.maturity}. Introduced: ${item.introduced}. Module: ${item.module}.`,
-    ...(item.useWhen ? [`${h(2)} Use when\n\n${item.useWhen}`] : []),
+    ...guidanceMarkdown(item, h),
     ...(item.components ? [`${h(2)} Components\n\n${list(item.components.map((id) => `\`${id}\``))}`] : []),
     `${h(2)} States\n\n${list(item.states)}`,
     `${h(2)} Requirements\n\n${list(item.requirements)}`,
@@ -279,7 +280,7 @@ function llms({ catalog }) {
         `# ${item.title} (${item.id})`,
         `> ${item.purpose}`,
         `Foundation. Maturity: ${item.maturity}. Introduced: ${item.introduced}.`,
-        ...(item.useWhen ? [`## Use when\n\n${item.useWhen}`] : []),
+        ...guidanceMarkdown(item, (n) => "#".repeat(n)),
         ...(item.blocks?.length ? [`## Classes\n\n${list(item.blocks.map((c) => `\`${c}\``))}`] : []),
         ...(item.requirements?.length ? [`## Requirements\n\n${list(item.requirements)}`] : []),
         ...(item.limitations?.length ? [`## Limitations\n\n${list(item.limitations)}`] : []),

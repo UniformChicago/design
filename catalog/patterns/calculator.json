@@ -62,5 +62,10 @@
     "calculator.field.taxRate",
     "calculator.field.insurance",
     "calculator.field.pmiRate"
-  ]
+  ],
+  "useWhen": "People estimate a monthly payment and see every assumption.",
+  "useInstead": [],
+  "docs": {
+    "keywords": "mortgage, payment, loan, down payment, rate, term, estimate"
+  }
 }

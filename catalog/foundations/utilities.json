@@ -7,5 +7,10 @@
   "layer": "utilities",
   "module": "core",
   "css": ["utilities.css"],
-  "blocks": ["u-flow", "u-sr"]
+  "blocks": ["u-flow", "u-sr"],
+  "useWhen": "You need a flow of spaced children or screen-reader-only text.",
+  "useInstead": [],
+  "docs": {
+    "keywords": "utility, sr-only, visually hidden, flow, spacing helper"
+  }
 }

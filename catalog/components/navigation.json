@@ -21,5 +21,12 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["nav.css", "skip.css"],
-  "blocks": ["u-nav", "u-skip"]
+  "blocks": ["u-nav", "u-skip"],
+  "useWhen": "People move between the pages of a site or app.",
+  "useInstead": [
+    {
+      "id": "tabs",
+      "when": "the views share one page"
+    }
+  ]
 }

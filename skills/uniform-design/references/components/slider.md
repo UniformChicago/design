@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+## Use when
+
+An approximate value on a scale is enough.
+
+## Use instead
+
+- `field` when the exact value matters.
+
 ## States
 
 - default

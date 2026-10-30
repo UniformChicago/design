@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+## Use when
+
+A listing has a tour or walkthrough hosted elsewhere.
+
+## Use instead
+
+- `gallery` when you have photos only.
+
 ## States
 
 - poster

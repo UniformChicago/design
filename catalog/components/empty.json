@@ -21,5 +21,12 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["empty.css"],
-  "blocks": ["u-empty"]
+  "blocks": ["u-empty"],
+  "useWhen": "There are no records, results or notifications.",
+  "useInstead": [
+    {
+      "id": "feedback",
+      "when": "the situation is an error"
+    }
+  ]
 }

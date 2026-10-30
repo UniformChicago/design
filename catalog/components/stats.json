@@ -37,5 +37,15 @@
   "introduced": "1.0.0",
   "module": "app",
   "css": ["stats.css"],
-  "blocks": ["u-stat", "u-stats"]
+  "blocks": ["u-stat", "u-stats"],
+  "useWhen": "A few headline numbers need their change and period.",
+  "useInstead": [
+    {
+      "id": "charts",
+      "when": "the shape over time matters"
+    }
+  ],
+  "docs": {
+    "section": "charts"
+  }
 }

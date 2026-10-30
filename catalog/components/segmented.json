@@ -25,5 +25,15 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["segmented.css"],
-  "blocks": ["u-segmented"]
+  "blocks": ["u-segmented"],
+  "useWhen": "People pick one of two to five views or modes.",
+  "useInstead": [
+    {
+      "id": "tabs",
+      "when": "each choice shows a different panel"
+    }
+  ],
+  "docs": {
+    "section": "choices"
+  }
 }

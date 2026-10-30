@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+## Use when
+
+An item has several secondary actions.
+
+## Use instead
+
+- `button` when the action is the main one.
+
 ## States
 
 - closed

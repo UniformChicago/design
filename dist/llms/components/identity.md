@@ -4,6 +4,10 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+You show who an item belongs to.
+
 ## States
 
 - known

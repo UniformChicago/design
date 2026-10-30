@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { startMarkdown } from "./agent-guide.mjs";
+import { guidanceMarkdown, loadTodo, patternLanguageProblems } from "./pattern-language.mjs";
 
 export const LAYERS = ["reset", "tokens", "base", "composition", "blocks", "utilities"];
 export const MODULES = ["core", "app", "site", "widgets", "map"];
@@ -101,7 +102,7 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
     if (ids.has(item.id)) throw new Error(`Duplicate catalog id: ${item.id}`);
     ids.add(item.id);
   }
-  const problems = catalogProblems(source);
+  const problems = [...catalogProblems(source), ...patternLanguageProblems(source, loadTodo(root))];
   if (problems.length) throw new Error(`Catalog problems:\n  ${problems.join("\n  ")}`);
   for (const item of entries) {
     for (const key of [
@@ -194,7 +195,13 @@ export function catalogMarkdown(catalog) {
     [...catalog.components, ...catalog.patterns]
       .map(
         (item) =>
-          `## ${item.id}: ${item.title}\n\n${item.purpose}\n\nMaturity: ${item.maturity}. States: ${item.states.join(", ")}.\n\n${item.requirements.map((x) => `- ${x}`).join("\n")}\n\nDependencies: ${item.dependencies.join(", ")}.\n\nCustomization: ${item.customization.join(", ")}.\n\nLimitations: ${item.limitations.join(" ")}\n\n${item.integration ? "Integration:\n\n```json\n" + JSON.stringify(item.integration, null, 2) + "\n```\n\n" : ""}\`\`\`html\n${item.markup}\`\`\`\n`,
+          `## ${item.id}: ${item.title}\n\n${item.purpose}\n\n${guidanceMarkdown(item, (n) =>
+            "#".repeat(n + 1),
+          )
+            .map((x) => x + "\n\n")
+            .join(
+              "",
+            )}Maturity: ${item.maturity}. States: ${item.states.join(", ")}.\n\n${item.requirements.map((x) => `- ${x}`).join("\n")}\n\nDependencies: ${item.dependencies.join(", ")}.\n\nCustomization: ${item.customization.join(", ")}.\n\nLimitations: ${item.limitations.join(" ")}\n\n${item.integration ? "Integration:\n\n```json\n" + JSON.stringify(item.integration, null, 2) + "\n```\n\n" : ""}\`\`\`html\n${item.markup}\`\`\`\n`,
       )
       .join("\n")
   );

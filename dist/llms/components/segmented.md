@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+People pick one of two to five views or modes.
+
+## Use instead
+
+- `tabs` when each choice shows a different panel.
+
 ## States
 
 - default

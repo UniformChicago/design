@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A person picks a day or a span of days.
+
+## Use instead
+
+- `select` when only a month or year is needed.
+
 ## States
 
 - empty

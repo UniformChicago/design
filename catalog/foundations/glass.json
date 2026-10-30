@@ -17,5 +17,16 @@
     "--u-glass-saturation: backdrop saturation, default 1.6",
     "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
     "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
-  ]
+  ],
+  "useWhen": "A bar, sheet or section sits over content and may blur it.",
+  "useInstead": [
+    {
+      "id": "panel",
+      "when": "the page must not depend on backdrop blur"
+    }
+  ],
+  "docs": {
+    "section": "theme",
+    "keywords": "glass, blur, frosted, translucent, backdrop, sticky bar"
+  }
 }

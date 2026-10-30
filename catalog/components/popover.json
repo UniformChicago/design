@@ -26,5 +26,7 @@
   "module": "app",
   "css": ["popover.css"],
   "blocks": ["u-popover"],
-  "behavior": ["interactions/parts/popover.js"]
+  "behavior": ["interactions/parts/popover.js"],
+  "useWhen": "A small extra panel or hint belongs next to its control.",
+  "useInstead": []
 }

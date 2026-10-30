@@ -4,6 +4,10 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+## Use when
+
+People estimate a monthly payment and see every assumption.
+
 ## Components
 
 - `field`

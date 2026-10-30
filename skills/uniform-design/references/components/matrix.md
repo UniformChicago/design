@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+## Use when
+
+Two to four records are compared on shared attributes.
+
+## Use instead
+
+- `table` when there is one list of records to sort.
+
 ## States
 
 - default

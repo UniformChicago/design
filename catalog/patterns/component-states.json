@@ -20,5 +20,10 @@
   "introduced": "1.0.0",
   "module": "core",
   "marker": null,
-  "css": []
+  "css": [],
+  "useWhen": "You check how components look when empty, loading, failed or done.",
+  "useInstead": [],
+  "docs": {
+    "keywords": "states, empty, error, loading, success, fixtures"
+  }
 }

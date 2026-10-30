@@ -4,6 +4,10 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A long list is split across pages.
+
 ## States
 
 - first

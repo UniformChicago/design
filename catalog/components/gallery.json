@@ -45,5 +45,12 @@
   "css": ["gallery.css"],
   "blocks": ["u-gallery"],
   "strings": ["gallery.error"],
-  "behavior": ["interactions/parts/gallery.js"]
+  "behavior": ["interactions/parts/gallery.js"],
+  "useWhen": "A listing has more than a few photos.",
+  "useInstead": [
+    {
+      "id": "carousel",
+      "when": "one photo at a time is enough"
+    }
+  ]
 }

@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+People move between the pages of a site or app.
+
+## Use instead
+
+- `tabs` when the views share one page.
+
 ## States
 
 - default

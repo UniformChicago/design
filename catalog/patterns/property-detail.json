@@ -40,5 +40,17 @@
   "css": ["property-detail.css"],
   "blocks": ["u-listing", "u-plan"],
   "strings": ["listing.saved", "listing.unsaved", "listing.copied", "listing.shared", "listing.shareFailed"],
-  "behavior": ["interactions/parts/listing.js"]
+  "behavior": ["interactions/parts/listing.js"],
+  "useWhen": "One home gets its own page with photos, facts and actions.",
+  "useInstead": [
+    {
+      "id": "card",
+      "when": "the home is one of many"
+    }
+  ],
+  "docs": {
+    "section": "maps",
+    "keywords": "listing page, detail page, home, photos, plan, actions",
+    "live": "workflows/map.html"
+  }
 }

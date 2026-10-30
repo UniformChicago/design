@@ -4,6 +4,14 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+Task counts and progress sit together on one page.
+
+## Use instead
+
+- `progress` when you track a single task.
+
 ## Components
 
 - `review`

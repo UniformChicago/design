@@ -4,6 +4,14 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
+## Use when
+
+One home gets its own page with photos, facts and actions.
+
+## Use instead
+
+- `card` when the home is one of many.
+
 ## Components
 
 - `card`

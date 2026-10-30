@@ -33,5 +33,15 @@
   "css": ["combobox.css"],
   "blocks": ["u-combobox"],
   "strings": ["combobox.loading", "combobox.empty", "combobox.error", "combobox.offline", "combobox.count"],
-  "behavior": ["interactions/parts/combobox.js"]
+  "behavior": ["interactions/parts/combobox.js"],
+  "useWhen": "People type an area or address and pick a suggestion.",
+  "useInstead": [
+    {
+      "id": "select",
+      "when": "the list is short and fixed"
+    }
+  ],
+  "docs": {
+    "section": "search"
+  }
 }

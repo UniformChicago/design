@@ -18,5 +18,17 @@
   "introduced": "1.0.0",
   "module": "map",
   "marker": null,
-  "css": []
+  "css": [],
+  "useWhen": "One property location is shown read-only.",
+  "useInstead": [
+    {
+      "id": "map-list",
+      "when": "people browse many results"
+    }
+  ],
+  "docs": {
+    "section": "maps",
+    "keywords": "single location, embed, read only map, address pin",
+    "live": "workflows/map.html"
+  }
 }

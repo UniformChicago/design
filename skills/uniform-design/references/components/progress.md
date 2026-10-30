@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A task has measurable steps or a known share complete.
+
+## Use instead
+
+- `skeleton` when only the wait is unknown.
+
 ## States
 
 - incomplete

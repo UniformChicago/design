@@ -30,5 +30,12 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["facts.css"],
-  "blocks": ["u-facts"]
+  "blocks": ["u-facts"],
+  "useWhen": "You show a few details about one thing.",
+  "useInstead": [
+    {
+      "id": "table",
+      "when": "you compare many records"
+    }
+  ]
 }

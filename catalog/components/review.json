@@ -42,5 +42,16 @@
   "css": ["review.css", "diff.css", "provenance.css"],
   "blocks": ["u-review", "u-review-mark", "u-diff", "u-provenance"],
   "behavior": ["interactions/parts/review.js"],
-  "strings": ["review.applied", "review.rejected", "review.undone", "review.applying", "review.failed"]
+  "strings": ["review.applied", "review.rejected", "review.undone", "review.applying", "review.failed"],
+  "useWhen": "An AI agent did work for someone and they approve, edit or reject it.",
+  "useInstead": [
+    {
+      "id": "dialog",
+      "when": "there is no work to compare"
+    }
+  ],
+  "docs": {
+    "sub": "Display",
+    "keywords": "agent, ai, approve, reject, review, changes, diff, human in the loop"
+  }
 }

@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+## Use when
+
+You list homes or other properties people compare.
+
+## Use instead
+
+- `facts` when one property is already open.
+
 ## States
 
 - known

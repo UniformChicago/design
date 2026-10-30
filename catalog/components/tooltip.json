@@ -21,5 +21,10 @@
   "introduced": "1.0.0",
   "module": "app",
   "css": ["tooltip.css"],
-  "blocks": ["u-tooltip"]
+  "blocks": ["u-tooltip"],
+  "useWhen": "A control needs a few words of description on hover and focus.",
+  "useInstead": [],
+  "docs": {
+    "section": "popover"
+  }
 }

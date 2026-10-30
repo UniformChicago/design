@@ -20,5 +20,12 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["callout.css"],
-  "blocks": ["u-callout"]
+  "blocks": ["u-callout"],
+  "useWhen": "A note, warning or result must not be missed.",
+  "useInstead": [
+    {
+      "id": "toast",
+      "when": "you confirm an action that just happened"
+    }
+  ]
 }

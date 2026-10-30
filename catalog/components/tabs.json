@@ -29,5 +29,12 @@
   "module": "app",
   "css": ["tabs.css"],
   "blocks": ["u-tabs"],
-  "behavior": ["interactions/parts/tabs.js"]
+  "behavior": ["interactions/parts/tabs.js"],
+  "useWhen": "Related views share one page and one shows at a time.",
+  "useInstead": [
+    {
+      "id": "navigation",
+      "when": "each view needs its own link"
+    }
+  ]
 }

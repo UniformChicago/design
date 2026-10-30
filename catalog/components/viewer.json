@@ -41,5 +41,15 @@
   "css": ["viewer.css"],
   "blocks": ["u-viewer"],
   "behavior": ["interactions/parts/viewer.js"],
-  "strings": ["viewer.count", "viewer.countGroup", "viewer.caption", "viewer.error"]
+  "strings": ["viewer.count", "viewer.countGroup", "viewer.caption", "viewer.error"],
+  "useWhen": "Photos should open one at a time, full screen.",
+  "useInstead": [
+    {
+      "id": "gallery",
+      "when": "there is no full-screen view"
+    }
+  ],
+  "docs": {
+    "section": "gallery"
+  }
 }

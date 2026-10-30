@@ -7,5 +7,11 @@
   "layer": "blocks",
   "module": "core",
   "css": ["dot.css"],
-  "blocks": ["u-dot"]
+  "blocks": ["u-dot"],
+  "useWhen": "A title or wordmark ends in the brand dot.",
+  "useInstead": [],
+  "docs": {
+    "section": "typography",
+    "keywords": "dot, period, brand dot, circle, title punctuation"
+  }
 }

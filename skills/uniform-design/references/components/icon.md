@@ -4,6 +4,10 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A label or control wants a glyph in the current text color.
+
 ## States
 
 - decorative

@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+## Use when
+
+A listing has more than a few photos.
+
+## Use instead
+
+- `carousel` when one photo at a time is enough.
+
 ## States
 
 - hero

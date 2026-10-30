@@ -6,7 +6,11 @@ Foundation. Maturity: preview. Introduced: 1.0.0.
 
 ## Use when
 
-you build a documentation-style or marketing site with a sticky header above a page-width main area. For a signed-in application use the application-shell pattern instead.
+You build a documentation-style site with a sticky header.
+
+## Use instead
+
+- `application-shell` when you build a signed-in app.
 
 ## Classes
 

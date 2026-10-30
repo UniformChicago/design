@@ -20,5 +20,12 @@
   "introduced": "1.0.0",
   "module": "widgets",
   "css": ["context-menu.css"],
-  "blocks": ["u-context-menu", "u-context-trigger"]
+  "blocks": ["u-context-menu", "u-context-trigger"],
+  "useWhen": "An item has several secondary actions.",
+  "useInstead": [
+    {
+      "id": "button",
+      "when": "the action is the main one"
+    }
+  ]
 }

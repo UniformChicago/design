@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+An action finished and can be undone.
+
+## Use instead
+
+- `feedback` when the message must stay on the page.
+
 ## States
 
 - shown
