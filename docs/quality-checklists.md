@@ -43,6 +43,23 @@ Every component is held to these before it is called stable. Each item is a test
 - [ ] It sits in the site's shell with a way back, and its demo content uses the shared example dataset.
 - [ ] A product review covers it, page by page, at the end of every build stage.
 
+## Craft: how it looks rendered
+
+Judged on screenshots at 390, 768 and 1440 px in both themes (`docs/visual-gate.md`). Each line is a rule id the critic cites.
+
+- [ ] **align**: block edges sit on the page grid and share left and right edges with their neighbours; no element is offset by a stray margin or a page-local grid.
+- [ ] **rhythm**: vertical gaps come from one spacing scale; sibling blocks have equal gaps, and nothing is cramped against a border or sprawls with dead space.
+- [ ] **density**: a card, row or panel carries only what its job needs; repeated items share one compact size, and a screen is neither a wall of controls nor mostly empty.
+- [ ] **hierarchy**: the first, second and third things the eye reaches are the intended ones; one primary action per view; headings step down in size and weight without skipping.
+- [ ] **finish-rows**: card and list rows end flush (no ragged last row, no 3 + 2 rows of different widths), and equal items have equal heights.
+- [ ] **finish-media**: images fill their frame (no letterboxing, gray bands or a plan used as a photo) and keep one aspect ratio per row.
+- [ ] **finish-text**: no mid-word wraps, orphaned single words, truncated labels without a reason, or doubled gaps in "3 bd" style runs; identifiers stay on one line.
+- [ ] **finish-icons**: an icon centers on its title's first line, icon columns are one width, and copy buttons sit in the same corner of every code block.
+- [ ] **finish-anchoring**: tags, badges and floating controls attach to an edge of their container; sticky bars have an opaque background and never show content through them.
+- [ ] **presentation**: the language fits the audience (no token names, file paths or build notes for a buyer or agent), the result comes first as one plain sentence, and evidence sits behind a disclosure.
+- [ ] **mobile-reach**: primary actions are in thumb reach, tap targets are at least 44 px, sticky bars and sheets leave the content readable, and the page never scrolls sideways.
+- [ ] **theme**: dark and light both keep text readable, borders visible and images from glaring; nothing is invisible in one theme.
+
 ## Accessibility
 
 - [ ] axe clean in both themes, forced colors and increased contrast.
