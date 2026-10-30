@@ -135,7 +135,10 @@ function harness() {
     Map: FakeMap,
     Marker,
     LngLatBounds: class {
-      extend() {}
+      points = [];
+      extend(point) {
+        this.points.push(point);
+      }
       getCenter() {
         return { lng: -87.05, lat: 41.05 };
       }
@@ -352,19 +355,35 @@ test("same-location group opens member choices and filtering recalculates counts
   }
 });
 
-test("separated cluster zooms just far enough to split on activation and clustering can be disabled", () => {
-  const items = [records[0], { ...records[0], id: "c", location: [41.1, -87.1] }];
+test("separated cluster fits every member inside the canvas with marker padding; clustering can be disabled", () => {
+  const items = [
+    records[0],
+    { ...records[0], id: "c", location: [41.1, -87.1] },
+    { ...records[0], id: "d", location: [41.2, -87.2] },
+  ];
   const h = harness();
   const api = h.adapter.mount(h.root, { maplibre: h.M, records: items });
   try {
     assert.equal(h.markers.length, 1);
+    h.maps[0].getBearing = () => 23;
+    h.maps[0].getPitch = () => 12;
     h.markers[0].button.dispatchEvent(new Event("click"));
-    // 10px apart on both axes: the 52px-tall hit area needs 5.2x, i.e. log2(5.2) levels, plus a margin.
-    const { zoom, center, duration } = h.maps[0].easeOptions;
-    assert.ok(Math.abs(zoom - (7 + Math.log2(5.2) + 0.1)) < 1e-9);
-    assert.ok(10 * 2 ** (zoom - 7 - 1) < 52, "one level back regroups the members");
-    assert.deepEqual(center, { lng: -87.05, lat: 41.05 });
+    const { padding, maxZoom, duration } = h.maps[0].fitOptions;
+    assert.deepEqual(
+      Array.from(h.maps[0].bounds.points, (point) => Array.from(point)),
+      [
+        [-87, 41],
+        [-87.1, 41.1],
+        [-87.2, 41.2],
+      ],
+    );
+    assert.deepEqual({ ...padding }, { top: 42, bottom: 42, left: 74, right: 74 });
+    assert.ok(padding.left > h.grammar.width / 2 && padding.top > h.grammar.height / 2);
+    assert.equal(maxZoom, h.maps[0].getMaxZoom());
     assert.equal(duration, 0);
+    assert.equal(h.maps[0].fitOptions.bearing, 23);
+    assert.equal(h.maps[0].fitOptions.pitch, 12);
+    assert.equal(h.maps[0].easeOptions, undefined, "cluster framing must not use a fixed center/zoom");
     assert.equal(h.root.parentElement.children.length, 0);
   } finally {
     api.destroy();
@@ -376,9 +395,26 @@ test("separated cluster zooms just far enough to split on activation and cluster
     clustering: false,
   });
   try {
-    assert.equal(other.markers.length, 2);
+    assert.equal(other.markers.length, 3);
   } finally {
     unclustered.destroy();
+  }
+});
+
+test("a separated group at maximum zoom offers accessible member choices", () => {
+  const h = harness();
+  const items = [records[0], { ...records[0], id: "c", title: "Second", location: [41.1, -87.1] }];
+  const api = h.adapter.mount(h.root, { maplibre: h.M, records: items });
+  try {
+    h.maps[0].getZoom = () => 22;
+    h.markers[0].button.dispatchEvent(new Event("click"));
+    const dialog = h.root.parentElement.children[0];
+    assert.equal(dialog.open, true);
+    assert.ok(dialog.attrs["aria-label"]);
+    assert.equal(dialog.children[2].children.length, 2);
+    assert.equal(h.maps[0].easeOptions, undefined);
+  } finally {
+    api.destroy();
   }
 });
 

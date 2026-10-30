@@ -285,9 +285,15 @@
         },
         atMaxZoom: () => map.getZoom() >= map.getMaxZoom() - 0.1,
         expand(locations, factor, instant) {
-          map.easeTo({
-            center: extent(locations).getCenter(),
-            zoom: Math.min(map.getMaxZoom(), map.getZoom() + Math.log2(factor) + 0.1),
+          // Fit the whole group to the actual canvas, including the marker's half-width/height and a
+          // little edge clearance. A fixed zoom around the center can throw the outer members offscreen.
+          const inline = kit.width / 2 + 16;
+          const block = kit.height / 2 + 16;
+          map.fitBounds(extent(locations), {
+            padding: { top: block, bottom: block, left: inline, right: inline },
+            maxZoom: map.getMaxZoom(),
+            bearing: map.getBearing(),
+            pitch: map.getPitch(),
             duration: instant ? 0 : 300,
           });
         },
