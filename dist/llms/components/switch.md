@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A setting takes effect the moment it is flipped.
+A setting turns on or off at once, with no save button.
 
 ## Use instead
 
-- `choice` when the choice is saved with a form.
+- `choice` when the answer is submitted later with a form, or several options may apply.
+- `segmented` when the person picks between two named modes.
+- `button` when the press is an action, not a state.
+
+## Where it lives
+
+Alerts for new listings, show sold homes on the map, email me about price drops.
+
+## What it balances
+
+- Immediate effect is clear, but a mistaken tap changes something at once.
+- The words stay the same, so the thumb must show the state.
+- It must work as a checkbox without a script.
+
+## When not to use it
+
+- In a form sent later: use a checkbox.
+- For an action such as Save: use a button.
+- For choosing between two named modes: use a segmented control.
 
 ## States
 

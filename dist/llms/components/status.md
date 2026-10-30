@@ -26,7 +26,7 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ## Used inside
 
-`calculator`, `card`, `component-states`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `searchable-collection`, `status-dashboard`
+`calculator`, `card`, `component-states`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `searchable-collection`, `status-dashboard`, `table`
 
 ## When not to use it
 

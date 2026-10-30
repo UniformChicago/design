@@ -1273,7 +1273,10 @@
           "search",
           "searchable-collection",
           "sheet",
-          "site-shell"
+          "site-shell",
+          "table",
+          "toast",
+          "viewer"
         ]
       },
       "markup": "<div class=\"u-cluster\">\n  <a class=\"u-button\" href=\"#buttons\">Request a tour</a>\n  <button class=\"u-button u-button--quiet\" type=\"button\">Share listing</button>\n  <button class=\"u-button u-button--danger\" type=\"button\">Delete draft</button>\n  <button class=\"u-icon-button\" type=\"button\" aria-label=\"Save to favorites\">\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-heart\" /></svg>\n  </button>\n</div>\n<div class=\"u-cluster\">\n  <button class=\"u-button\" type=\"button\" aria-busy=\"true\" aria-disabled=\"true\" aria-describedby=\"buttons-status\">\n    Saving…\n  </button>\n  <span class=\"u-hint\" id=\"buttons-status\" role=\"status\">Saving your changes.</span>\n  <button class=\"u-button\" type=\"button\" disabled>Submit</button>\n  <span class=\"u-hint\">Submit is available once every section is complete.</span>\n</div>\n",
@@ -2677,7 +2680,8 @@
         "containedBy": [
           "application-shell",
           "property-detail",
-          "search"
+          "search",
+          "viewer"
         ]
       },
       "markup": "<p class=\"u-cluster\">\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    Home\n  </span>\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-16\" />\n    </svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-20\" />\n    </svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold\" />\n    </svg>\n    Sold\n  </span>\n</p>\n<p class=\"u-cluster\">\n  <svg class=\"u-icon\" role=\"img\" aria-label=\"Homeowners association\">\n    <use href=\"/design/icons.svg#u-icon-hoa\" />\n  </svg>\n  <span>\n    <svg class=\"u-icon u-icon--20\" data-u-status=\"danger\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-status-danger\" /></svg\n    >Payment failed\n  </span>\n</p>\n",
@@ -4002,23 +4006,42 @@
       "strings": [
         "loading.busy"
       ],
-      "useWhen": "Content takes more than a moment to arrive.",
+      "useWhen": "Content is on its way and you hold its place so the page does not jump.",
       "useInstead": [
         {
           "id": "progress",
-          "when": "you know how far along it is"
+          "when": "a task has a known or ongoing amount of work to report"
+        },
+        {
+          "id": "empty",
+          "when": "the content arrived and there is nothing in it"
+        },
+        {
+          "id": "status",
+          "when": "loading is one state among others, such as offline"
         }
       ],
-      "weight": {
-        "css": 621,
-        "js": 741
-      },
+      "context": "A results list while it loads, a listing page before its photos arrive, a table fetching rows.",
+      "forces": [
+        "Placeholder shapes calm the wait, but a fast answer should never flash them.",
+        "They must match the real content, or the page still jumps.",
+        "They are decoration, so the wait is also told in words."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "component-states",
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "For work with a count or steps: use progress.",
+        "For content that has loaded and is empty.",
+        "For a wait that lasts a moment: show nothing."
+      ],
+      "weight": {
+        "css": 621,
+        "js": 741
       },
       "markup": "<section class=\"u-panel\" aria-labelledby=\"skeleton-title\" aria-busy=\"true\">\n  <h3 id=\"skeleton-title\" class=\"u-section-heading\">Recent activity</h3>\n  <p class=\"u-hint\" role=\"status\">Loading…</p>\n  <div class=\"u-stack\" data-u-loading aria-hidden=\"true\">\n    <div class=\"u-skeleton u-skeleton--block\"></div>\n    <div class=\"u-skeleton u-skeleton--text\"><span></span><span></span><span></span></div>\n  </div>\n</section>\n",
       "classes": [
@@ -4078,22 +4101,41 @@
       "blocks": [
         "u-slider"
       ],
-      "useWhen": "An approximate value on a scale is enough.",
+      "useWhen": "People choose one value along a range and an approximate value is good enough.",
       "useInstead": [
         {
           "id": "field",
-          "when": "the exact value matters"
+          "when": "people must type an exact number, such as a price range"
+        },
+        {
+          "id": "select",
+          "when": "the values are a short list of fixed steps"
+        },
+        {
+          "id": "calculator",
+          "when": "the sliders feed a result you want to show whole"
         }
       ],
-      "weight": {
-        "css": 708,
-        "js": 274
-      },
+      "context": "A mortgage down-payment share, a commute time, the search radius around a place.",
+      "forces": [
+        "Dragging is quick, but it cannot give an exact number.",
+        "A thumb is small, so touch screens get a larger hit area.",
+        "The chosen value must be written beside it, not only drawn."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "calculator"
         ]
+      },
+      "whenNotToUse": [
+        "For a price range: use two number fields.",
+        "For an exact amount: use a field.",
+        "For a choice among named options: use a select or choice."
+      ],
+      "weight": {
+        "css": 708,
+        "js": 274
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"slider-demo\">Estimated amount</label>\n  <input type=\"range\" id=\"slider-demo\" class=\"u-slider\" min=\"0\" max=\"100\" value=\"50\" />\n</div>\n<div class=\"u-field\">\n  <label for=\"slider-disabled\">Down payment (locked)</label>\n  <input type=\"range\" id=\"slider-disabled\" class=\"u-slider\" min=\"0\" max=\"100\" value=\"20\" disabled />\n</div>\n",
       "classes": [
@@ -4152,25 +4194,48 @@
         "u-stat",
         "u-stats"
       ],
-      "useWhen": "A few headline numbers need their change and period.",
+      "useWhen": "You show a few headline numbers with their change and the period they compare.",
       "useInstead": [
         {
+          "id": "facts",
+          "when": "the labels and values describe one record and nothing changes"
+        },
+        {
+          "id": "table",
+          "when": "people compare many records by column"
+        },
+        {
           "id": "charts",
-          "when": "the shape over time matters"
+          "when": "the trend over time is the point"
+        },
+        {
+          "id": "status-dashboard",
+          "when": "you want the full dashboard with its states"
         }
       ],
       "docs": {
         "section": "charts"
       },
-      "weight": {
-        "css": 684,
-        "js": 0
-      },
+      "context": "A listing agent's views and saves this week, a market summary with median price, days on market.",
+      "forces": [
+        "A big number is easy to read, but it is empty without its period.",
+        "An unknown, a zero and a withheld value are different and must read differently.",
+        "Up is not always good, so the trend is said in words."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "For details of one home: use facts.",
+        "For more than a handful of numbers: use a table.",
+        "For a trend: use a chart."
+      ],
+      "weight": {
+        "css": 684,
+        "js": 0
       },
       "markup": "<dl class=\"u-stats\">\n  <div class=\"u-stat\">\n    <dt>Active listings</dt>\n    <dd>128</dd>\n    <dd class=\"u-stat__delta\" data-u-trend=\"up\" data-u-tone=\"positive\">\n      <span><span class=\"u-sr\">Up </span>+4.2% since last month</span>\n    </dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Days on market</dt>\n    <dd>41</dd>\n    <dd class=\"u-stat__delta\" data-u-trend=\"down\">\n      <span><span class=\"u-sr\">Down </span>−3 days since last month</span>\n    </dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Closed this quarter</dt>\n    <dd data-u-state=\"unknown\">Unknown</dd>\n    <dd class=\"u-stat__note\">Counts arrive after month end</dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Pending fees</dt>\n    <dd data-u-state=\"zero\"><span aria-hidden=\"true\">$0</span><span class=\"u-sr\">$0, none</span></dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Referral volume</dt>\n    <dd data-u-state=\"not-applicable\">Not applicable</dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Wire reference</dt>\n    <dd data-u-state=\"withheld\">Withheld</dd>\n  </div>\n  <div class=\"u-stat\" aria-busy=\"true\">\n    <dt>Saved searches</dt>\n    <dd>Loading</dd>\n  </div>\n</dl>\n",
       "classes": [
@@ -4260,7 +4325,8 @@
           "property-detail",
           "review",
           "searchable-collection",
-          "status-dashboard"
+          "status-dashboard",
+          "table"
         ]
       },
       "whenNotToUse": [
@@ -4325,16 +4391,39 @@
       "blocks": [
         "u-switch"
       ],
-      "useWhen": "A setting takes effect the moment it is flipped.",
+      "useWhen": "A setting turns on or off at once, with no save button.",
       "useInstead": [
         {
           "id": "choice",
-          "when": "the choice is saved with a form"
+          "when": "the answer is submitted later with a form, or several options may apply"
+        },
+        {
+          "id": "segmented",
+          "when": "the person picks between two named modes"
+        },
+        {
+          "id": "button",
+          "when": "the press is an action, not a state"
         }
       ],
       "docs": {
         "section": "choices"
       },
+      "context": "Alerts for new listings, show sold homes on the map, email me about price drops.",
+      "forces": [
+        "Immediate effect is clear, but a mistaken tap changes something at once.",
+        "The words stay the same, so the thumb must show the state.",
+        "It must work as a checkbox without a script."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "In a form sent later: use a checkbox.",
+        "For an action such as Save: use a button.",
+        "For choosing between two named modes: use a segmented control."
+      ],
       "weight": {
         "css": 926,
         "js": 0
@@ -4410,27 +4499,53 @@
         "u-sort",
         "u-table"
       ],
-      "useWhen": "Records are compared by column and may need sorting.",
+      "useWhen": "People compare many records of the same kind by column and sort them.",
       "useInstead": [
         {
+          "id": "matrix",
+          "when": "the cells are a grid of yes, no or levels across options"
+        },
+        {
           "id": "card",
-          "when": "each record is read on its own"
+          "when": "each record is a tile with a photo that people scan"
+        },
+        {
+          "id": "stats",
+          "when": "you show only a few headline numbers"
+        },
+        {
+          "id": "facts",
+          "when": "the details belong to one record"
         }
       ],
       "docs": {
         "section": "tables"
       },
-      "weight": {
-        "css": 1993,
-        "js": 866
-      },
+      "context": "Comparable sales, a pipeline of offers, a rent roll, the agent's own listings.",
+      "forces": [
+        "Columns compare well, but a phone is narrow, so each table picks scroll or stack.",
+        "Sorting helps, but it reorders only the rows in the page.",
+        "A missing value must say why, not leave a blank."
+      ],
       "relationships": {
-        "contains": [],
+        "contains": [
+          "button",
+          "status"
+        ],
         "containedBy": [
           "calculator",
           "property-detail",
           "searchable-collection"
         ]
+      },
+      "whenNotToUse": [
+        "For one record: use facts.",
+        "For layout: use layout classes, not a table.",
+        "For thousands of rows: paging and selection are not included."
+      ],
+      "weight": {
+        "css": 1993,
+        "js": 866
       },
       "markup": "<div class=\"u-stack\">\n  <div\n    class=\"u-table u-table--sticky-col\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Example registry, scrolls sideways\"\n  >\n    <table data-u-sortable>\n      <thead>\n        <tr>\n          <th scope=\"col\" data-u-sort aria-sort=\"ascending\">Name</th>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\" class=\"u-table__num\" data-u-sort>Open files</th>\n          <th scope=\"col\" class=\"u-table__num\" data-u-sort>Balance</th>\n          <th scope=\"col\">Status</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Alex Morgan</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">27</td>\n          <td class=\"u-table__num\" data-u-value=\"0\">$0.00<span class=\"u-sr\">, none</span></td>\n          <td><span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Jordan Rivera</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">12</td>\n          <td class=\"u-table__num\" data-u-value=\"1250\">$1,250.00</td>\n          <td><span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Sam Lee</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">3</td>\n          <td class=\"u-table__num\" data-u-state=\"unknown\">\n            <span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span>\n          </td>\n          <td><span class=\"u-status\" data-u-status=\"warning\" aria-hidden=\"true\"></span> Pending</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div\n    class=\"u-table u-table--stack\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Example registry, stacks when narrow\"\n  >\n    <table role=\"table\">\n      <thead role=\"rowgroup\">\n        <tr role=\"row\">\n          <th role=\"columnheader\" scope=\"col\">Name</th>\n          <th role=\"columnheader\" scope=\"col\">Role</th>\n          <th role=\"columnheader\" scope=\"col\" class=\"u-table__num\">Open files</th>\n          <th role=\"columnheader\" scope=\"col\">Status</th>\n        </tr>\n      </thead>\n      <tbody role=\"rowgroup\">\n        <tr role=\"row\">\n          <th role=\"rowheader\" scope=\"row\">Jordan Rivera</th>\n          <td role=\"cell\" data-u-label=\"Role\">Example role</td>\n          <td role=\"cell\" data-u-label=\"Open files\" class=\"u-table__num\">12</td>\n          <td role=\"cell\" data-u-label=\"Status\">\n            <span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active\n          </td>\n        </tr>\n        <tr role=\"row\">\n          <th role=\"rowheader\" scope=\"row\">Sam Lee</th>\n          <td role=\"cell\" data-u-label=\"Role\">Example role</td>\n          <td role=\"cell\" data-u-label=\"Open files\" class=\"u-table__num\">3</td>\n          <td role=\"cell\" data-u-label=\"Status\">\n            <span class=\"u-status\" data-u-status=\"warning\" aria-hidden=\"true\"></span> Pending\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Loading example\">\n    <table aria-busy=\"true\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"loading\">\n          <td colspan=\"2\">\n            <div role=\"status\">Loading the registry</div>\n            <span class=\"u-table__skeleton\" aria-hidden=\"true\"></span>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Empty example\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"empty\">\n          <td colspan=\"2\">No records match these filters.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Error example\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"error\">\n          <td colspan=\"2\">\n            The registry could not be loaded. Nothing was changed.\n            <button type=\"button\" class=\"u-button u-button--quiet\">Try again</button>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n",
       "classes": [
@@ -4496,12 +4611,35 @@
       "blocks": [
         "u-tabs"
       ],
-      "useWhen": "Related views share one page and one shows at a time.",
+      "useWhen": "One of several related panels shows at a time, each named by a tab.",
       "useInstead": [
         {
+          "id": "segmented",
+          "when": "the choice is a mode of one view, not separate panels"
+        },
+        {
           "id": "navigation",
-          "when": "each view needs its own link"
+          "when": "each choice is a different page"
+        },
+        {
+          "id": "panel",
+          "when": "the sections are short and everyone should see them all"
         }
+      ],
+      "context": "Overview, photos, schools and history on a listing page, or the steps of an account area.",
+      "forces": [
+        "Hiding panels saves space, but people may miss what they cannot see.",
+        "Without a script every panel still reads in order.",
+        "Many tabs scroll sideways on a narrow screen."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "When people need to compare panels side by side.",
+        "For going to other pages: use navigation.",
+        "For one or two short sections: show both."
       ],
       "weight": {
         "css": 774,
@@ -4571,12 +4709,37 @@
         "toast.undo",
         "toast.close"
       ],
-      "useWhen": "An action finished and can be undone.",
+      "useWhen": "A short notice confirms an action that just happened, often with Undo.",
       "useInstead": [
         {
           "id": "feedback",
-          "when": "the message must stay on the page"
+          "when": "the message must stay on the page, or the server writes it"
+        },
+        {
+          "id": "dialog",
+          "when": "people must answer before going on"
+        },
+        {
+          "id": "review",
+          "when": "someone must approve or reject work before it takes effect"
         }
+      ],
+      "context": "Home saved, search saved, message sent, listing removed with a chance to undo.",
+      "forces": [
+        "It does not interrupt, yet it can vanish before it is read, so a toast with a button stays.",
+        "Placed near the action, it is easy to link to what happened.",
+        "Several at once become noise, so only three show."
+      ],
+      "relationships": {
+        "contains": [
+          "button"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For an error people must fix: use feedback in the form.",
+        "For anything they must not miss.",
+        "Without a script: use a callout."
       ],
       "weight": {
         "css": 679,
@@ -4631,11 +4794,39 @@
       "blocks": [
         "u-tooltip"
       ],
-      "useWhen": "A control needs a few words of description on hover and focus.",
-      "useInstead": [],
+      "useWhen": "You describe a control in a few plain words on hover and keyboard focus.",
+      "useInstead": [
+        {
+          "id": "popover",
+          "when": "the content has links, controls or more than a short phrase"
+        },
+        {
+          "id": "feedback",
+          "when": "people need the information to continue"
+        },
+        {
+          "id": "icon",
+          "when": "a visible label would do the work"
+        }
+      ],
       "docs": {
         "section": "popover"
       },
+      "context": "Naming an icon-only button on a map, spelling out an abbreviation in a facts row.",
+      "forces": [
+        "It adds help without taking space, but touch screens do not show it.",
+        "It appears after a short delay so passing the pointer does not flash it.",
+        "Assistive technology reads it whether or not it shows."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For anything people need to know: write it on the page.",
+        "For links or buttons: use a popover.",
+        "For long text."
+      ],
       "weight": {
         "css": 477,
         "js": 2155
@@ -4699,22 +4890,41 @@
         "tour.slow",
         "tour.title"
       ],
-      "useWhen": "A listing has a tour or walkthrough hosted elsewhere.",
+      "useWhen": "You embed a 3D tour or walkthrough from another site and want nothing loaded until asked.",
       "useInstead": [
         {
           "id": "gallery",
-          "when": "you have photos only"
+          "when": "the photos are your own stills"
+        },
+        {
+          "id": "carousel",
+          "when": "people swipe through a few photos"
+        },
+        {
+          "id": "viewer",
+          "when": "people open photos full screen"
         }
       ],
-      "weight": {
-        "css": 981,
-        "js": 1027
-      },
+      "context": "A listing page's walkthrough, shown behind a poster photo with a note on where it comes from.",
+      "forces": [
+        "The poster keeps the page fast and private, but the tour needs one more tap.",
+        "The tour comes from another site, so your policy must allow it.",
+        "A slow tour must say so, because the page cannot see its errors."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "property-detail"
         ]
+      },
+      "whenNotToUse": [
+        "For your own photos: use a gallery.",
+        "For a video you host.",
+        "When the tour's site cannot be named in your security policy."
+      ],
+      "weight": {
+        "css": 981,
+        "js": 1027
       },
       "markup": "<figure class=\"u-tour\">\n  <div class=\"u-tour__frame\">\n    <img\n      class=\"u-tour__poster\"\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <a\n      class=\"u-tour__load\"\n      href=\"/design/gallery/img/sample_tour.html\"\n      data-u-tour=\"/design/gallery/img/sample_tour.html\"\n      data-u-tour-title=\"Sample walkthrough of the house\"\n    >\n      <span class=\"u-tour__label\"\n        ><span class=\"u-tour__play\" aria-hidden=\"true\"\n          ><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">\n            <path d=\"M7 4l13 8-13 8z\" /></svg></span\n        >Start the walkthrough</span\n      >\n    </a>\n  </div>\n  <figcaption class=\"u-tour__note\">\n    The walkthrough loads only when you start it.\n    <a href=\"/design/gallery/img/sample_tour.html\">Open it on its own page</a>.\n  </figcaption>\n</figure>\n",
       "classes": [
@@ -4785,25 +4995,47 @@
         "viewer.caption",
         "viewer.error"
       ],
-      "useWhen": "Photos should open one at a time, full screen.",
+      "useWhen": "People open a listing's photos full screen, one at a time or as a sheet on a phone.",
       "useInstead": [
         {
           "id": "gallery",
-          "when": "there is no full-screen view"
+          "when": "the photos are shown on the page and need no full-screen view"
+        },
+        {
+          "id": "carousel",
+          "when": "people swipe a few photos in place"
+        },
+        {
+          "id": "dialog",
+          "when": "the full-screen content is not photos"
         }
       ],
       "docs": {
         "section": "gallery"
       },
-      "weight": {
-        "css": 1725,
-        "js": 3596
-      },
+      "context": "The photos of a listing opened from its gallery, grouped by room, with a count.",
+      "forces": [
+        "Big photos sell the home, but they cover the page and need an easy way out.",
+        "A swipe feels natural, and arrow keys and buttons must do the same.",
+        "On a phone a list of every photo beats paging one at a time."
+      ],
       "relationships": {
-        "contains": [],
+        "contains": [
+          "icon",
+          "button"
+        ],
         "containedBy": [
           "property-detail"
         ]
+      },
+      "whenNotToUse": [
+        "For one small image: leave it on the page.",
+        "For video or a tour: use the tour.",
+        "For non-photo content: use a dialog."
+      ],
+      "weight": {
+        "css": 1725,
+        "js": 3596
       },
       "markup": "<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button\n      type=\"button\"\n      data-u-dialog-close\n      class=\"u-icon-button u-icon-button--overlay u-viewer__close\"\n      aria-label=\"Close photos\"\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev\"\n      aria-label=\"Previous photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with tall windows\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next\"\n      aria-label=\"Next photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
       "classes": [

@@ -6,15 +6,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A few headline numbers need their change and period.
+You show a few headline numbers with their change and the period they compare.
 
 ## Use instead
 
-- `charts` when the shape over time matters.
+- `facts` when the labels and values describe one record and nothing changes.
+- `table` when people compare many records by column.
+- `charts` when the trend over time is the point.
+- `status-dashboard` when you want the full dashboard with its states.
+
+## Where it lives
+
+A listing agent's views and saves this week, a market summary with median price, days on market.
+
+## What it balances
+
+- A big number is easy to read, but it is empty without its period.
+- An unknown, a zero and a withheld value are different and must read differently.
+- Up is not always good, so the trend is said in words.
 
 ## Used inside
 
 `status-dashboard`
+
+## When not to use it
+
+- For details of one home: use facts.
+- For more than a handful of numbers: use a table.
+- For a trend: use a chart.
 
 ## States
 

@@ -23,11 +23,33 @@
   "blocks": ["u-skeleton"],
   "behavior": ["interactions/parts/loading.js"],
   "strings": ["loading.busy"],
-  "useWhen": "Content takes more than a moment to arrive.",
+  "useWhen": "Content is on its way and you hold its place so the page does not jump.",
   "useInstead": [
     {
       "id": "progress",
-      "when": "you know how far along it is"
+      "when": "a task has a known or ongoing amount of work to report"
+    },
+    {
+      "id": "empty",
+      "when": "the content arrived and there is nothing in it"
+    },
+    {
+      "id": "status",
+      "when": "loading is one state among others, such as offline"
     }
+  ],
+  "context": "A results list while it loads, a listing page before its photos arrive, a table fetching rows.",
+  "forces": [
+    "Placeholder shapes calm the wait, but a fast answer should never flash them.",
+    "They must match the real content, or the page still jumps.",
+    "They are decoration, so the wait is also told in words."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For work with a count or steps: use progress.",
+    "For content that has loaded and is empty.",
+    "For a wait that lasts a moment: show nothing."
   ]
 }

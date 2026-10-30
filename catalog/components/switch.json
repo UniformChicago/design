@@ -21,14 +21,36 @@
   "module": "core",
   "css": ["switch.css"],
   "blocks": ["u-switch"],
-  "useWhen": "A setting takes effect the moment it is flipped.",
+  "useWhen": "A setting turns on or off at once, with no save button.",
   "useInstead": [
     {
       "id": "choice",
-      "when": "the choice is saved with a form"
+      "when": "the answer is submitted later with a form, or several options may apply"
+    },
+    {
+      "id": "segmented",
+      "when": "the person picks between two named modes"
+    },
+    {
+      "id": "button",
+      "when": "the press is an action, not a state"
     }
   ],
   "docs": {
     "section": "choices"
-  }
+  },
+  "context": "Alerts for new listings, show sold homes on the map, email me about price drops.",
+  "forces": [
+    "Immediate effect is clear, but a mistaken tap changes something at once.",
+    "The words stay the same, so the thumb must show the state.",
+    "It must work as a checkbox without a script."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "In a form sent later: use a checkbox.",
+    "For an action such as Save: use a button.",
+    "For choosing between two named modes: use a segmented control."
+  ]
 }

@@ -183,7 +183,7 @@ A person takes one clear action or moves to another page.
 
 ### Used inside
 
-`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`
+`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`, `table`, `toast`, `viewer`
 
 Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabled, busy, long label.
 
@@ -1841,7 +1841,7 @@ A label or control wants a glyph in the current text color.
 
 ### Used inside
 
-`application-shell`, `property-detail`, `search`
+`application-shell`, `property-detail`, `search`, `viewer`
 
 Maturity: preview. States: decorative, labeled, status.
 
@@ -3049,15 +3049,33 @@ Hold the layout of content on its way with placeholder shapes, and time loading 
 
 ### Use when
 
-Content takes more than a moment to arrive.
+Content is on its way and you hold its place so the page does not jump.
 
 ### Use instead
 
-- `progress` when you know how far along it is.
+- `progress` when a task has a known or ongoing amount of work to report.
+- `empty` when the content arrived and there is nothing in it.
+- `status` when loading is one state among others, such as offline.
+
+### Where it lives
+
+A results list while it loads, a listing page before its photos arrive, a table fetching rows.
+
+### What it balances
+
+- Placeholder shapes calm the wait, but a fast answer should never flash them.
+- They must match the real content, or the page still jumps.
+- They are decoration, so the wait is also told in words.
 
 ### Used inside
 
 `component-states`, `status-dashboard`
+
+### When not to use it
+
+- For work with a count or steps: use progress.
+- For content that has loaded and is empty.
+- For a wait that lasts a moment: show nothing.
 
 Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow.
 
@@ -3088,15 +3106,33 @@ Choose a value in a range with a native range input, with a 44px hit area on tou
 
 ### Use when
 
-An approximate value on a scale is enough.
+People choose one value along a range and an approximate value is good enough.
 
 ### Use instead
 
-- `field` when the exact value matters.
+- `field` when people must type an exact number, such as a price range.
+- `select` when the values are a short list of fixed steps.
+- `calculator` when the sliders feed a result you want to show whole.
+
+### Where it lives
+
+A mortgage down-payment share, a commute time, the search radius around a place.
+
+### What it balances
+
+- Dragging is quick, but it cannot give an exact number.
+- A thumb is small, so touch screens get a larger hit area.
+- The chosen value must be written beside it, not only drawn.
 
 ### Used inside
 
 `calculator`
+
+### When not to use it
+
+- For a price range: use two number fields.
+- For an exact amount: use a field.
+- For a choice among named options: use a select or choice.
 
 Maturity: preview. States: default, hover, pressed, focus, disabled, right-to-left.
 
@@ -3127,15 +3163,34 @@ Show a few headline numbers with their change and the period it compares, includ
 
 ### Use when
 
-A few headline numbers need their change and period.
+You show a few headline numbers with their change and the period they compare.
 
 ### Use instead
 
-- `charts` when the shape over time matters.
+- `facts` when the labels and values describe one record and nothing changes.
+- `table` when people compare many records by column.
+- `charts` when the trend over time is the point.
+- `status-dashboard` when you want the full dashboard with its states.
+
+### Where it lives
+
+A listing agent's views and saves this week, a market summary with median price, days on market.
+
+### What it balances
+
+- A big number is easy to read, but it is empty without its period.
+- An unknown, a zero and a withheld value are different and must read differently.
+- Up is not always good, so the trend is said in words.
 
 ### Used inside
 
 `status-dashboard`
+
+### When not to use it
+
+- For details of one home: use facts.
+- For more than a handful of numbers: use a table.
+- For a trend: use a chart.
 
 Maturity: preview. States: known, unknown, not-applicable, zero, withheld, loading, trend-up, trend-down, trend-flat.
 
@@ -3217,7 +3272,7 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ### Used inside
 
-`calculator`, `card`, `component-states`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `searchable-collection`, `status-dashboard`
+`calculator`, `card`, `component-states`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `searchable-collection`, `status-dashboard`, `table`
 
 ### When not to use it
 
@@ -3256,11 +3311,29 @@ Turn a setting on or off at once with a native checkbox exposed as a switch.
 
 ### Use when
 
-A setting takes effect the moment it is flipped.
+A setting turns on or off at once, with no save button.
 
 ### Use instead
 
-- `choice` when the choice is saved with a form.
+- `choice` when the answer is submitted later with a form, or several options may apply.
+- `segmented` when the person picks between two named modes.
+- `button` when the press is an action, not a state.
+
+### Where it lives
+
+Alerts for new listings, show sold homes on the map, email me about price drops.
+
+### What it balances
+
+- Immediate effect is clear, but a mistaken tap changes something at once.
+- The words stay the same, so the thumb must show the state.
+- It must work as a checkbox without a script.
+
+### When not to use it
+
+- In a form sent later: use a checkbox.
+- For an action such as Save: use a button.
+- For choosing between two named modes: use a segmented control.
 
 Maturity: preview. States: off, on, hover, pressed, focus, disabled, long label.
 
@@ -3306,15 +3379,38 @@ Display comparable records with column and row semantics, and fit them to a narr
 
 ### Use when
 
-Records are compared by column and may need sorting.
+People compare many records of the same kind by column and sort them.
 
 ### Use instead
 
-- `card` when each record is read on its own.
+- `matrix` when the cells are a grid of yes, no or levels across options.
+- `card` when each record is a tile with a photo that people scan.
+- `stats` when you show only a few headline numbers.
+- `facts` when the details belong to one record.
+
+### Where it lives
+
+Comparable sales, a pipeline of offers, a rent roll, the agent's own listings.
+
+### What it balances
+
+- Columns compare well, but a phone is narrow, so each table picks scroll or stack.
+- Sorting helps, but it reorders only the rows in the page.
+- A missing value must say why, not leave a blank.
+
+### Contains
+
+`button`, `status`
 
 ### Used inside
 
 `calculator`, `property-detail`, `searchable-collection`
+
+### When not to use it
+
+- For one record: use facts.
+- For layout: use layout classes, not a table.
+- For thousands of rows: paging and selection are not included.
 
 Maturity: preview. States: populated, loading, empty, error, partial, offline, filtered-empty, sorted, long-content, stacked.
 
@@ -3471,11 +3567,29 @@ Show one of several related panels at a time, named by tabs, with every panel re
 
 ### Use when
 
-Related views share one page and one shows at a time.
+One of several related panels shows at a time, each named by a tab.
 
 ### Use instead
 
-- `navigation` when each view needs its own link.
+- `segmented` when the choice is a mode of one view, not separate panels.
+- `navigation` when each choice is a different page.
+- `panel` when the sections are short and everyone should see them all.
+
+### Where it lives
+
+Overview, photos, schools and history on a listing page, or the steps of an account area.
+
+### What it balances
+
+- Hiding panels saves space, but people may miss what they cannot see.
+- Without a script every panel still reads in order.
+- Many tabs scroll sideways on a narrow screen.
+
+### When not to use it
+
+- When people need to compare panels side by side.
+- For going to other pages: use navigation.
+- For one or two short sections: show both.
 
 Maturity: preview. States: no-script, selected, keyboard, narrow, long-content, right-to-left.
 
@@ -3513,11 +3627,33 @@ Confirm an action in a short polite notice near where it happened, with a real U
 
 ### Use when
 
-An action finished and can be undone.
+A short notice confirms an action that just happened, often with Undo.
 
 ### Use instead
 
-- `feedback` when the message must stay on the page.
+- `feedback` when the message must stay on the page, or the server writes it.
+- `dialog` when people must answer before going on.
+- `review` when someone must approve or reject work before it takes effect.
+
+### Where it lives
+
+Home saved, search saved, message sent, listing removed with a chance to undo.
+
+### What it balances
+
+- It does not interrupt, yet it can vanish before it is read, so a toast with a button stays.
+- Placed near the action, it is easy to link to what happened.
+- Several at once become noise, so only three show.
+
+### Contains
+
+`button`
+
+### When not to use it
+
+- For an error people must fix: use feedback in the form.
+- For anything they must not miss.
+- Without a script: use a callout.
 
 Maturity: preview. States: shown, with-undo, paused, stacked, dismissed, long-content.
 
@@ -3546,7 +3682,29 @@ Describe a control in a few words on hover and keyboard focus, without ever hold
 
 ### Use when
 
-A control needs a few words of description on hover and focus.
+You describe a control in a few plain words on hover and keyboard focus.
+
+### Use instead
+
+- `popover` when the content has links, controls or more than a short phrase.
+- `feedback` when people need the information to continue.
+- `icon` when a visible label would do the work.
+
+### Where it lives
+
+Naming an icon-only button on a map, spelling out an abbreviation in a facts row.
+
+### What it balances
+
+- It adds help without taking space, but touch screens do not show it.
+- It appears after a short delay so passing the pointer does not flash it.
+- Assistive technology reads it whether or not it shows.
+
+### When not to use it
+
+- For anything people need to know: write it on the page.
+- For links or buttons: use a popover.
+- For long text.
 
 Maturity: preview. States: hidden, hover, focus, dismissed, long-content.
 
@@ -3573,15 +3731,33 @@ Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site 
 
 ### Use when
 
-A listing has a tour or walkthrough hosted elsewhere.
+You embed a 3D tour or walkthrough from another site and want nothing loaded until asked.
 
 ### Use instead
 
-- `gallery` when you have photos only.
+- `gallery` when the photos are your own stills.
+- `carousel` when people swipe through a few photos.
+- `viewer` when people open photos full screen.
+
+### Where it lives
+
+A listing page's walkthrough, shown behind a poster photo with a note on where it comes from.
+
+### What it balances
+
+- The poster keeps the page fast and private, but the tour needs one more tap.
+- The tour comes from another site, so your policy must allow it.
+- A slow tour must say so, because the page cannot see its errors.
 
 ### Used inside
 
 `property-detail`
+
+### When not to use it
+
+- For your own photos: use a gallery.
+- For a video you host.
+- When the tour's site cannot be named in your security policy.
 
 Maturity: preview. States: poster, loading, loaded, slow, offline, no script (link).
 
@@ -3632,15 +3808,37 @@ Full-screen photo viewer in a native modal dialog: one photo at a time with a co
 
 ### Use when
 
-Photos should open one at a time, full screen.
+People open a listing's photos full screen, one at a time or as a sheet on a phone.
 
 ### Use instead
 
-- `gallery` when there is no full-screen view.
+- `gallery` when the photos are shown on the page and need no full-screen view.
+- `carousel` when people swipe a few photos in place.
+- `dialog` when the full-screen content is not photos.
+
+### Where it lives
+
+The photos of a listing opened from its gallery, grouped by room, with a count.
+
+### What it balances
+
+- Big photos sell the home, but they cover the page and need an easy way out.
+- A swipe feels natural, and arrow keys and buttons must do the same.
+- On a phone a list of every photo beats paging one at a time.
+
+### Contains
+
+`icon`, `button`
 
 ### Used inside
 
 `property-detail`
+
+### When not to use it
+
+- For one small image: leave it on the page.
+- For video or a tour: use the tour.
+- For non-photo content: use a dialog.
 
 Maturity: preview. States: closed, open, first, last, loading, failed photo, phone sheet, dismissing, right to left.
 

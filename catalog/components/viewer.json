@@ -42,14 +42,36 @@
   "blocks": ["u-viewer"],
   "behavior": ["interactions/parts/viewer.js"],
   "strings": ["viewer.count", "viewer.countGroup", "viewer.caption", "viewer.error"],
-  "useWhen": "Photos should open one at a time, full screen.",
+  "useWhen": "People open a listing's photos full screen, one at a time or as a sheet on a phone.",
   "useInstead": [
     {
       "id": "gallery",
-      "when": "there is no full-screen view"
+      "when": "the photos are shown on the page and need no full-screen view"
+    },
+    {
+      "id": "carousel",
+      "when": "people swipe a few photos in place"
+    },
+    {
+      "id": "dialog",
+      "when": "the full-screen content is not photos"
     }
   ],
   "docs": {
     "section": "gallery"
-  }
+  },
+  "context": "The photos of a listing opened from its gallery, grouped by room, with a count.",
+  "forces": [
+    "Big photos sell the home, but they cover the page and need an easy way out.",
+    "A swipe feels natural, and arrow keys and buttons must do the same.",
+    "On a phone a list of every photo beats paging one at a time."
+  ],
+  "relationships": {
+    "contains": ["icon", "button"]
+  },
+  "whenNotToUse": [
+    "For one small image: leave it on the page.",
+    "For video or a tour: use the tour.",
+    "For non-photo content: use a dialog."
+  ]
 }

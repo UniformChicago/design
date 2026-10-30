@@ -6,15 +6,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Use when
 
-Photos should open one at a time, full screen.
+People open a listing's photos full screen, one at a time or as a sheet on a phone.
 
 ## Use instead
 
-- `gallery` when there is no full-screen view.
+- `gallery` when the photos are shown on the page and need no full-screen view.
+- `carousel` when people swipe a few photos in place.
+- `dialog` when the full-screen content is not photos.
+
+## Where it lives
+
+The photos of a listing opened from its gallery, grouped by room, with a count.
+
+## What it balances
+
+- Big photos sell the home, but they cover the page and need an easy way out.
+- A swipe feels natural, and arrow keys and buttons must do the same.
+- On a phone a list of every photo beats paging one at a time.
+
+## Contains
+
+`icon`, `button`
 
 ## Used inside
 
 `property-detail`
+
+## When not to use it
+
+- For one small image: leave it on the page.
+- For video or a tour: use the tour.
+- For non-photo content: use a dialog.
 
 ## States
 

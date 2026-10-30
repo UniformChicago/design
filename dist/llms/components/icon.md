@@ -10,7 +10,7 @@ A label or control wants a glyph in the current text color.
 
 ## Used inside
 
-`application-shell`, `property-detail`, `search`
+`application-shell`, `property-detail`, `search`, `viewer`
 
 ## States
 
