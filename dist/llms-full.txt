@@ -636,7 +636,7 @@ The search results, the saved homes list, the map's result list and the similar-
     <article class="u-card" data-u-state="selected">
       <div class="u-card__media">
         <img
-          src="/design/media/bungalow/exterior-960.jpg"
+          src="/design/media/bungalow/exterior-front-960.jpg"
           alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
           width="960"
           height="720"
@@ -5221,16 +5221,17 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 ### Classes
 
 - `u-tag`
+- `u-tag--info`
 - `u-tag--neutral`
 - `u-tag--ok`
 - `u-tag--warn`
 - `u-tag--danger`
-- `u-tag--info`
 
 ### Markup
 
 ```html
-<span class="u-tag">Coming soon</span>
+<span class="u-tag u-tag--info">Coming soon</span>
+<span class="u-tag">Corner lot</span>
 <span class="u-tag u-tag--neutral">Sold</span>
 <span class="u-tag u-tag--ok">Active</span>
 <span class="u-tag u-tag--warn">Pending</span>
@@ -6706,6 +6707,7 @@ Any screen in the agent portal or a buyer flow: a saved-homes list with nothing 
 - `u-empty`
 - `u-callout`
 - `u-callout--danger`
+- `u-tag--neutral`
 - `u-tag--warn`
 - `u-tag--ok`
 - `u-facts`
@@ -6833,7 +6835,7 @@ Any screen in the agent portal or a buyer flow: a saved-homes list with nothing 
     <section class="u-panel">
       <h2 class="u-section-heading">Status &amp; provenance</h2>
       <div class="u-actions">
-        <span class="u-tag">Draft</span><span class="u-tag u-tag--warn">Needs review</span
+        <span class="u-tag u-tag--neutral">Draft</span><span class="u-tag u-tag--warn">Needs review</span
         ><span class="u-tag u-tag--ok">Complete</span>
       </div>
       <dl class="u-facts u-facts--stacked">
@@ -7048,6 +7050,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 - `u-card__link`
 - `u-card__meta`
 - `u-tag--info`
+- `u-tag--neutral`
 - `u-tag--ok`
 - `u-empty`
 - `u-section-heading`
@@ -7360,7 +7363,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         <div class="u-card__body">
           <div class="u-card__head">
             <p class="u-card__price">$1,180,000</p>
-            <span class="u-tag u-card__status">Coming soon</span>
+            <span class="u-tag u-card__status u-tag--info">Coming soon</span>
           </div>
           <ul class="u-card__facts">
             <li>3 <abbr title="bedrooms">bd</abbr></li>
@@ -7538,7 +7541,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         <div class="u-card__body">
           <div class="u-card__head">
             <p class="u-card__price">$890,000</p>
-            <span class="u-tag u-card__status">Sold</span>
+            <span class="u-tag u-card__status u-tag--neutral">Sold</span>
           </div>
           <ul class="u-card__facts">
             <li>4 <abbr title="bedrooms">bd</abbr></li>
@@ -9086,10 +9089,10 @@ The deals table in the agent portal, the saved-homes list, the contacts book: a 
               <span class="u-avatar" aria-hidden="true">F</span>
               <div>
                 <strong>Sample firm</strong>
-                <p class="u-hint">Organization · Relationship pending</p>
+                <p class="u-hint">Firm · Awaiting reply</p>
               </div>
             </div>
-            <span class="u-tag">Pending</span>
+            <span class="u-tag u-tag--warn">Pending</span>
           </li>
         </ul>
       </section>

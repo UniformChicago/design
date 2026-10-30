@@ -386,7 +386,7 @@ Limitations: The kit does not save, select or load anything: the state attribute
     <article class="u-card" data-u-state="selected">
       <div class="u-card__media">
         <img
-          src="/design/media/bungalow/exterior-960.jpg"
+          src="/design/media/bungalow/exterior-front-960.jpg"
           alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
           width="960"
           height="720"
@@ -3692,7 +3692,8 @@ Customization: Text, Status variants (ok, warn, danger, info).
 Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization. A tag wider than its container wraps onto more lines; keep tags to a word or two. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
 ```html
-<span class="u-tag">Coming soon</span>
+<span class="u-tag u-tag--info">Coming soon</span>
+<span class="u-tag">Corner lot</span>
 <span class="u-tag u-tag--neutral">Sold</span>
 <span class="u-tag u-tag--ok">Active</span>
 <span class="u-tag u-tag--warn">Pending</span>
@@ -4865,7 +4866,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
     <section class="u-panel">
       <h2 class="u-section-heading">Status &amp; provenance</h2>
       <div class="u-actions">
-        <span class="u-tag">Draft</span><span class="u-tag u-tag--warn">Needs review</span
+        <span class="u-tag u-tag--neutral">Draft</span><span class="u-tag u-tag--warn">Needs review</span
         ><span class="u-tag u-tag--ok">Complete</span>
       </div>
       <dl class="u-facts u-facts--stacked">
@@ -5240,7 +5241,7 @@ Integration:
         <div class="u-card__body">
           <div class="u-card__head">
             <p class="u-card__price">$1,180,000</p>
-            <span class="u-tag u-card__status">Coming soon</span>
+            <span class="u-tag u-card__status u-tag--info">Coming soon</span>
           </div>
           <ul class="u-card__facts">
             <li>3 <abbr title="bedrooms">bd</abbr></li>
@@ -5418,7 +5419,7 @@ Integration:
         <div class="u-card__body">
           <div class="u-card__head">
             <p class="u-card__price">$890,000</p>
-            <span class="u-tag u-card__status">Sold</span>
+            <span class="u-tag u-card__status u-tag--neutral">Sold</span>
           </div>
           <ul class="u-card__facts">
             <li>4 <abbr title="bedrooms">bd</abbr></li>
@@ -6673,10 +6674,10 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
               <span class="u-avatar" aria-hidden="true">F</span>
               <div>
                 <strong>Sample firm</strong>
-                <p class="u-hint">Organization · Relationship pending</p>
+                <p class="u-hint">Firm · Awaiting reply</p>
               </div>
             </div>
-            <span class="u-tag">Pending</span>
+            <span class="u-tag u-tag--warn">Pending</span>
           </li>
         </ul>
       </section>

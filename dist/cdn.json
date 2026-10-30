@@ -181,8 +181,8 @@
     "catalog.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js",
-      "integrity": "sha384-IHEVZX1NHPPCvqUjdOg4OIGgnINo7ZAtDKv06/Rl4biyPUHB8O+j4ag0i+mZ5V+Z",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-IHEVZX1NHPPCvqUjdOg4OIGgnINo7ZAtDKv06/Rl4biyPUHB8O+j4ag0i+mZ5V+Z\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-X5/QdAiEeSc31OnIhIr6vN6SQ/G5x62M6OHeDLtUob2oCyMWNjWZz9YMhMUAHF95",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-X5/QdAiEeSc31OnIhIr6vN6SQ/G5x62M6OHeDLtUob2oCyMWNjWZz9YMhMUAHF95\" crossorigin=\"anonymous\"></script>"
     },
     "charts.js": {
       "type": "script",

@@ -163,7 +163,18 @@ const testItem = (cmd) => {
 
 // The pattern-language fields as one section, written as a kit facts list. A field an entry does not carry
 // yet (it is on catalog/pattern-language-todo.json) is left out.
-const sentence = (t) => (/[.!?]$/.test(t) ? t : `${t}.`);
+// A pattern-language field is a string, a list or a list of { id, when }: flatten any of them to words, never
+// to "[object Object]".
+export function fieldText(v) {
+  if (v == null) return "";
+  if (Array.isArray(v)) return v.map(fieldText).filter(Boolean).join("; ");
+  if (typeof v === "object") return [v.id, v.when ?? v.text ?? v.title].filter(Boolean).join(" when ");
+  return String(v);
+}
+const sentence = (t) => {
+  const text = fieldText(t).trim();
+  return /[.!?]$/.test(text) ? text : `${text}.`;
+};
 export function guidanceSection(model, models, root) {
   const byId = new Map(models.map((m) => [m.id, m]));
   const link = (id) => {
@@ -209,10 +220,17 @@ function related(model, models) {
   return [...ids].slice(0, 6).map((id) => byId.get(id));
 }
 
-// Relative references in a docs-home example are written for the site root; this page is two levels down.
+// Examples are written for an adopter who copied dist/ to /design/. The docs site serves the kit files
+// (design.css, icons.svg, ...) from its dist/ folder and the photos from gallery/ and media/, so a
+// /design/ reference to a file directly inside dist/ points there; `root` is the path back to the site root
+// from the page, so the result is right at every page depth.
+const DIST_FILE = /^[\w.-]+\.(css|js|svg|json)(#|$)/;
 export function rewriteRefs(html, root) {
   return html.replace(/\b(src|href|poster)="([^"]*)"/g, (all, attr, value) => {
-    if (value.startsWith("/design/")) return `${attr}="${root}${value.slice(8)}"`;
+    if (value.startsWith("/design/")) {
+      const rest = value.slice(8);
+      return `${attr}="${root}${DIST_FILE.test(rest) ? "dist/" : ""}${rest}"`;
+    }
     if (!value || /^(#|\/|[a-z][a-z0-9+.-]*:)/i.test(value)) return all;
     return `${attr}="${root}${value}"`;
   });
@@ -297,7 +315,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           </section>
           ${
             model.states
-              ? `<section class="dp-sec" aria-labelledby="dp-states"><h2 id="dp-states" class="s-h2">States</h2><ul class="dp-states u-cluster">${model.states.map((s) => `<li><span class="u-tag">${esc(s)}</span></li>`).join("")}</ul></section>`
+              ? `<section class="dp-sec" aria-labelledby="dp-states"><h2 id="dp-states" class="s-h2">States</h2><ul class="dp-states u-cluster">${model.states.map((s) => `<li><code class="u-code">${esc(s)}</code></li>`).join("")}</ul></section>`
               : ""
           }
           <section class="dp-sec" aria-labelledby="dp-add">
