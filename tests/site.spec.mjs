@@ -438,6 +438,17 @@ test("the first screen has a live listing strip, three entries and a numbered St
     "Find a component",
     "Theme it",
   ]);
+  // The three entry cards read alike: every description fits one line wherever the cards sit three across.
+  if ((page.viewportSize()?.width ?? 0) >= 1024) {
+    const lines = await page
+      .locator(".s-entries .u-media__text")
+      .evaluateAll((texts) =>
+        texts.map((t) =>
+          Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)),
+        ),
+      );
+    expect(lines).toEqual([1, 1, 1]);
+  }
   expect(await page.locator(".s-step").allTextContents()).toEqual([
     "Step 1 of 3",
     "Step 2 of 3",
