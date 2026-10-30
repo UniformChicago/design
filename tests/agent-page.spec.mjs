@@ -112,7 +112,7 @@ for (const width of [320, 390]) {
   });
 }
 
-test("two columns with a sticky panel at 1280px, one column below", async ({ page }) => {
+test("two columns with a sticky panel at 1280px, one column below 60em", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(`${SITE}/agent/`);
   const box = (selector) => page.locator(selector).first().boundingBox();
@@ -120,7 +120,7 @@ test("two columns with a sticky panel at 1280px, one column below", async ({ pag
   expect(aside.x).toBeGreaterThan(journey.x + journey.width - 1);
   expect(Math.abs(aside.y - journey.y)).toBeLessThan(4);
   expect(await page.locator(".a-aside").evaluate((el) => getComputedStyle(el).position)).toBe("sticky");
-  await page.setViewportSize({ width: 1000, height: 900 });
+  await page.setViewportSize({ width: 900, height: 900 });
   const [j2, a2] = [await box(".a-journey"), await box(".a-aside")];
   expect(a2.y).toBeGreaterThan(j2.y + j2.height - 1);
 });
