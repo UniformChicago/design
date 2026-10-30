@@ -201,6 +201,36 @@ function tour(property) {
   };
 }
 
+// Panorama rooms use the same image src convention as the theme media switcher.
+function panorama(property) {
+  const rooms = property.media.panoramas;
+  if (!rooms?.length) return { nav: "", section: "" };
+  const links = rooms
+    .map((room) => `<a class="u-button u-button--quiet" href="#look-${esc(room.id)}">${esc(room.room)}</a>`)
+    .join("\n");
+  const strips = rooms
+    .map(
+      (room) => `<figure class="u-panorama__room" id="look-${esc(room.id)}">
+      <div class="u-panorama__strip" role="region" aria-label="${esc(room.room)} panorama; scroll horizontally" tabindex="0">
+        <img src="${media(room.webp["2048"] ?? room.fallback)}" alt="${esc(room.alt)}" width="2048" height="1024" />
+      </div>
+      <figcaption>${esc(room.room)}</figcaption>
+    </figure>`,
+    )
+    .join("\n");
+  return {
+    nav: '<li><a href="#look-around">Look around</a></li>',
+    section: `<section class="u-listing__section" id="look-around" aria-labelledby="look-around-title">
+    <h2 class="u-section-heading" id="look-around-title">Look around</h2>
+    <figure class="u-panorama" aria-label="Look around ${esc(property.name)}">
+      <nav class="u-panorama__rooms" aria-label="Choose a room">${links}</nav>
+      ${strips}
+      <figcaption class="u-hint">Drag to look around or use the arrow keys; Home resets the view. Without the interactive view, scroll each room image horizontally.</figcaption>
+    </figure>
+  </section>`,
+  };
+}
+
 // A drawing of the neighborhood, not a map: blocks, a waterway and one pin, shifted per record.
 function drawnMap(property, index) {
   const shift = (index * 37) % 60;
@@ -300,6 +330,7 @@ export function propertyPages(root, siteUrl) {
     const agent = data.people.find((person) => person.id === deal.agentId);
     const floor = plan(property, root);
     const walkthrough = tour(property);
+    const lookAround = panorama(property);
     const f = property.facts;
     const slots = {
       mosaic: mosaic(property),
@@ -307,8 +338,10 @@ export function propertyPages(root, siteUrl) {
       facts: facts(property, KIND[property.id]),
       "nav-plan": floor.nav,
       "nav-tour": walkthrough.nav,
+      "nav-panorama": lookAround.nav,
       plan: floor.section,
       tour: walkthrough.section,
+      panorama: lookAround.section,
       map: drawnMap(property, index),
       costs: costs(property),
       history: history(property, deal),
