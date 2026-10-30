@@ -505,3 +505,12 @@ test("sidebar search keeps its focus outline inside the scroll container", async
   expect(geometry.left).toBeGreaterThanOrEqual(geometry.railLeft);
   expect(geometry.right).toBeLessThanOrEqual(geometry.railRight);
 });
+
+test("the introductory listing stacks its landscape photo on a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE + "/");
+  const photo = await page.locator(".s-strip .u-card__media").boundingBox();
+  const body = await page.locator(".s-strip .u-card__body").boundingBox();
+  expect(photo.y + photo.height).toBeLessThanOrEqual(body.y + 1);
+  expect(Math.abs(photo.width / photo.height - 16 / 9)).toBeLessThan(0.02);
+});

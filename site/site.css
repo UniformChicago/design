@@ -1216,3 +1216,24 @@ html {
     margin-block-start: var(--u-space-1);
   }
 }
+
+/* The introductory listing is a full card on a phone, not a squeezed desktop row. */
+@media (max-width: 47.99em) {
+  .s-strip .u-card--horizontal {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+  .s-strip .u-card--horizontal > .u-card__media {
+    flex: none;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+  }
+  .s-strip .u-card--horizontal > .u-card__body {
+    flex: none;
+  }
+  .s-strip .u-button {
+    align-self: stretch;
+    justify-content: center;
+  }
+}

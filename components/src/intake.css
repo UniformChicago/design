@@ -20,7 +20,7 @@
 
 .u-intake__progress {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--u-space-2) var(--u-space-3);
   margin-block-end: var(--u-space-5);
@@ -227,4 +227,31 @@
 
 .u-intake__note {
   margin-block-start: var(--u-space-5);
+}
+
+/* Progress, Back and saved status share the same page edges as the form actions. */
+.u-intake__count {
+  grid-column: 2;
+  grid-row: 1;
+}
+.u-intake__progress [data-u-back] {
+  grid-column: 1;
+  grid-row: 1;
+}
+.u-intake__saved {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: end;
+}
+.u-intake__progress:has([data-u-back]:disabled) {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.u-intake__progress:has([data-u-back]:disabled) .u-intake__count {
+  grid-column: 1;
+}
+.u-intake__progress:has([data-u-back]:disabled) .u-intake__saved {
+  grid-column: 2;
+}
+.u-intake__progress [data-u-back]:disabled {
+  display: none;
 }

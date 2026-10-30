@@ -39,7 +39,7 @@
 .u-card__tools {
   position: absolute;
   inset-block-start: var(--u-space-2);
-  inset-inline-end: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
   z-index: var(--u-z-raised);
   display: flex;
   gap: var(--u-space-2);

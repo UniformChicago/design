@@ -93,3 +93,40 @@ test("phone map previews use a compact image column and readable text", async ({
   expect(layout.imageEnd).toBeLessThanOrEqual(layout.bodyStart + 1);
   expect(layout.imageWidth / layout.width).toBeLessThan(0.4);
 });
+
+test("details have a visible icon close and two deliberate snap panels", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(map);
+  await page.locator(".u-map__results [data-u-select]").first().click();
+  const close = page.getByRole("button", { name: "Show map", exact: true });
+  await expect(close).toBeVisible();
+  await expect(close.locator("svg")).toHaveCount(1);
+  const viewport = page.locator(".u-map__detail");
+  expect(await viewport.evaluate((el) => getComputedStyle(el).scrollSnapType)).toBe("y mandatory");
+  const photo = await viewport.locator(".u-map__photos").boundingBox();
+  const frame = await viewport.boundingBox();
+  expect(Math.abs(photo.height - frame.height)).toBeLessThan(2);
+  await viewport.evaluate((el) => el.scrollTo({ top: el.clientHeight, behavior: "instant" }));
+  await expect(viewport.locator(".u-map__summary")).toBeInViewport();
+  await expect(close).toBeInViewport();
+  const aligned = await viewport.locator(".u-map__summary").boundingBox();
+  expect(Math.abs(aligned.y - frame.y)).toBeLessThan(2);
+  await viewport.evaluate((el) => el.scrollTo({ top: 0, behavior: "instant" }));
+  await expect(viewport.locator(".u-map__photos")).toBeInViewport();
+});
+
+test("mobile list-only results can open and close the details sheet", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(map);
+  await page.locator('[data-u-map-view="list"]').check({ force: true });
+  const layout = page.locator(".u-map__layout");
+  await expect(layout).toHaveAttribute("data-u-view", "list");
+  await page.locator(".u-map__results [data-u-select]").first().click();
+  const sheet = page.locator(".u-map__selection .u-sheet__dialog");
+  await expect(sheet).toBeVisible();
+  await expect(sheet).toHaveAttribute("open", "");
+  await expect(page.locator(".u-map__surface")).toBeHidden();
+  await sheet.locator("[data-u-map-dismiss]").click();
+  await expect(sheet).toBeHidden();
+  await expect(layout).toHaveAttribute("data-u-view", "list");
+});

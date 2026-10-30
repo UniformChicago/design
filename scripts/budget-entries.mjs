@@ -5,7 +5,7 @@ import { gzipSync } from "node:zlib";
 export const ENTRY_CEILING = 3100;
 export const ENTRY_LIMITS = {
   "patterns/searchable-collection": 3950, // measured 3612 + 10%: pattern-language fields
-  "patterns/map-list": 11750,
+  "patterns/map-list": 13000, // measured 11787 + 10%: full snap views and accessible close
   "patterns/multi-step-intake": 5300, // measured 4832 + 10%: likewise
   "patterns/property-detail": 5350, // measured 4868 + 10%: likewise
   "patterns/status-dashboard": 5550, // measured 5061 + 10%: likewise

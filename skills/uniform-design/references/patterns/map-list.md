@@ -154,7 +154,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 - `u-card__media`
 - `u-card__tools`
 - `u-icon-button`
-- `u-icon-button--overlay`
+- `u-glass`
 - `u-context-trigger`
 - `u-card__body`
 - `u-card__head`
@@ -214,6 +214,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 - `u-map__note`
 - `u-viewer`
 - `u-viewer__content`
+- `u-icon-button--overlay`
 - `u-viewer__close`
 - `u-viewer__nav`
 - `u-viewer__nav--prev`
@@ -345,7 +346,8 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Northfield Brick Bungalow"
@@ -452,7 +454,8 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Cedar &amp; Glass Courtyard Residence"
@@ -541,7 +544,8 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Lakeshore Mid-Rise Residence"
@@ -630,7 +634,8 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Limestone Two-Flat Greystone"
@@ -719,7 +724,8 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           <div class="u-card__tools">
             <button
               type="button"
-              class="u-icon-button u-icon-button--overlay u-context-trigger"
+              class="u-icon-button u-glass u-context-trigger"
+              data-u-material="glass"
               data-u-context-menu="property-context"
               data-u-context-open
               aria-label="Actions for The Charcoal &amp; Brick Rowhouse"
@@ -924,7 +930,14 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           </header>
           <p class="u-sr" data-u-map-selection role="status">Select a marker or result to inspect it.</p>
           <p class="u-hint" data-u-selection-empty>Select a home to explore its photos and facts.</p>
-          <div class="u-map__detail" data-u-selection-facts hidden>
+          <div
+            class="u-map__detail"
+            data-u-selection-facts
+            tabindex="0"
+            role="region"
+            aria-label="Property photos and details"
+            hidden
+          >
             <div class="u-gallery u-map__photos" data-u-viewer="gallery-modal">
               <div
                 class="u-gallery__photos"
