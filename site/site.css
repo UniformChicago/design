@@ -70,29 +70,56 @@ html {
   margin-top: var(--u-space-6);
 }
 
-/* Group opener bands */
+/* Group openers: a chapter divider, not a card. A strong rule across the column, the chapter number in the
+   brand color, the title at display size with the section count at the far end, and the purpose under it. */
 .s-band {
   display: grid;
-  gap: var(--u-space-2);
+  grid-template-columns: auto 1fr auto;
+  grid-template-areas:
+    "number title count"
+    ". purpose purpose";
+  align-items: baseline;
+  gap: var(--u-space-1) var(--u-space-4);
   margin-top: var(--u-space-7);
-  padding: var(--u-space-5) var(--u-space-6);
-  border: 1px solid var(--u-color-border);
-  border-inline-start: 4px solid var(--u-color-brand);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface-raised);
+  padding-top: var(--u-space-5);
+  border-top: 2px solid var(--u-color-border-strong);
+}
+.s-band__number {
+  grid-area: number;
+  color: var(--u-color-brand);
+  font-size: var(--u-font-size-display-1);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--u-line-height-tight);
 }
 .s-band__title {
+  grid-area: title;
   margin: 0;
   font-size: var(--u-font-size-display-1);
   font-weight: 700;
+  line-height: var(--u-line-height-tight);
 }
-.s-band__purpose,
-.s-band__count {
+.s-band__purpose {
+  grid-area: purpose;
+  max-inline-size: 60ch;
   margin: 0;
+  color: var(--u-color-on-surface-muted);
 }
 .s-band__count {
+  grid-area: count;
+  margin: 0;
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 30em) {
+  .s-band {
+    grid-template-columns: auto 1fr;
+    grid-template-areas:
+      "number title"
+      ". purpose"
+      ". count";
+  }
 }
 
 /* Section template: purpose, use-when, demo, closed HTML, back to top */
@@ -503,7 +530,7 @@ html {
 }
 .s-code--single .s-copy {
   margin-inline-start: auto;
-  min-height: 0;
+  min-height: var(--u-target-coarse);
   height: auto;
   align-self: stretch;
 }
@@ -1235,5 +1262,97 @@ html {
   .s-strip .u-button {
     align-self: stretch;
     justify-content: center;
+  }
+}
+
+/* Licensing: one panel per kind of asset, the license name as the answer, what it allows in a sentence. */
+.s-licenses {
+  margin: var(--u-space-4) 0 var(--u-space-3);
+  padding: 0;
+  list-style: none;
+}
+.s-license {
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-space-2);
+}
+.s-license > * {
+  margin: 0;
+}
+.s-license__name {
+  font-size: var(--u-font-size-section);
+  font-weight: 700;
+}
+.s-license__link {
+  margin-top: auto;
+}
+
+/* The toast demo's placement picker: a small window with the six spots a toast can take, each a 44px target
+   drawn as a short bar (the toast) at that spot; the chosen one fills with the brand color. */
+.s-toast-demo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--u-space-5);
+}
+.s-toast-demo__act {
+  flex: 1 1 16rem;
+  --u-stack-space: var(--u-space-3);
+}
+.s-toast-demo__act > .u-button {
+  justify-self: start;
+  align-self: flex-start;
+}
+.s-placement {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.s-placement > legend {
+  margin-bottom: var(--u-space-2);
+  padding: 0;
+}
+.s-placement__window {
+  display: grid;
+  grid-template-columns: repeat(3, var(--u-target-coarse));
+  grid-template-rows: repeat(2, var(--u-target-coarse));
+  row-gap: var(--u-space-5);
+  padding: var(--u-space-1);
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface);
+}
+.s-placement__spot {
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.s-placement__spot:nth-child(-n + 3) {
+  align-items: start;
+}
+.s-placement__spot:nth-child(n + 4) {
+  align-items: end;
+}
+.s-placement__spot input {
+  appearance: none;
+  inline-size: 28px;
+  block-size: 10px;
+  margin: 0;
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-sm);
+  background: transparent;
+  cursor: pointer;
+}
+.s-placement__spot input:checked {
+  border-color: var(--u-color-brand);
+  background: var(--u-color-brand);
+}
+.s-placement__spot input:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-width);
+}
+@media (forced-colors: active) {
+  .s-placement__spot input:checked {
+    background: Highlight;
   }
 }

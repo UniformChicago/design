@@ -67,6 +67,18 @@ if (returnLink) {
   updateReturn();
   window.addEventListener("scroll", updateReturn, { passive: true });
   window.addEventListener("resize", updateReturn);
+  // A page's own fixed bottom bar (marked data-s-bottom-bar) keeps its controls: the return control rises above
+  // it by the bar's height, and settles back when the bar is hidden.
+  const bar = document.querySelector("[data-s-bottom-bar]");
+  if (bar && "ResizeObserver" in window) {
+    const clear = () =>
+      document.documentElement.style.setProperty(
+        "--s-bottom-clearance",
+        `${bar.getBoundingClientRect().height}px`,
+      );
+    new ResizeObserver(clear).observe(bar);
+    clear();
+  }
 }
 
 // A short, single reveal; the content and palette remain visible without scripting.

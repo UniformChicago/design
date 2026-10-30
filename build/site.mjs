@@ -559,7 +559,7 @@ const SECTIONS = {
   },
   toast: {
     group: "components",
-    purpose: "A viewport-anchored confirmation with configurable placement and Undo.",
+    purpose: "A short confirmation after an action, with Undo, where you choose in the window.",
     useWhen: "an action finished and can be undone",
     useInstead: "a callout when the message must stay on the page",
   },
@@ -843,7 +843,8 @@ const renderSections = (source) => {
       if (group && !seenGroups.has(s.group)) {
         seenGroups.add(s.group);
         const n = sectionCount(s.group);
-        band = `<div class="s-band" id="${s.group}" role="group" aria-labelledby="${s.group}-h"><h2 class="s-band__title" id="${s.group}-h">${group.title}</h2><p class="s-band__purpose">${group.purpose}</p><p class="s-band__count">${n} ${n === 1 ? "section" : "sections"}</p></div>\n        `;
+        const number = String(seenGroups.size).padStart(2, "0");
+        band = `<div class="s-band" id="${s.group}" role="group" aria-labelledby="${s.group}-h"><span class="s-band__number" aria-hidden="true">${number}</span><h2 class="s-band__title" id="${s.group}-h">${group.title}</h2><p class="s-band__count">${n} ${n === 1 ? "section" : "sections"}</p><p class="s-band__purpose">${group.purpose}</p></div>\n        `;
       }
       return `${band}<section id="${id}" aria-labelledby="${hid}" class="s-section">
           <h2 id="${hid}" class="s-h2">${title}<a class="s-anchor" href="#${id}" aria-label="Link to ${esc(title)}">#</a></h2>

@@ -84,6 +84,10 @@ export async function inPage({ enabled, width }) {
       // Sheets may be translucent at peek, but their title bars must still hide scrolling media.
       if (el.closest(".u-sheet") && !el.matches(".u-overlay__header")) continue;
       if (!el.textContent.trim() && !el.querySelector("img, svg, input, button, a, canvas")) continue;
+      // The kit's frosted material is translucent on purpose: it blurs what passes beneath, and the color engine
+      // solves its tint for contrast. Any other translucent fixed or sticky surface lets content show through.
+      const blur = `${cs.backdropFilter} ${cs.webkitBackdropFilter ?? ""}`;
+      if (/blur\(\s*[1-9]/.test(blur)) continue;
       const a = alpha(cs.backgroundColor);
       const o = Number(cs.opacity);
       if (a < 1) add("opaque", el, `background ${cs.backgroundColor} alpha ${r1(a)}`);

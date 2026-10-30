@@ -83,9 +83,10 @@ test("light, dark, more contrast, material and color-vision controls change the 
   await openTech(page);
   await page.locator('input[name="t-contrast"][value="more"]').check();
   await expect(page.locator("#t-stage-dark")).toHaveAttribute("data-u-contrast", "more");
-  // the material choice sits beside the glass banner of the preview that shows
-  await expect(page.locator("#t-stage-dark #t-material")).toHaveCount(1);
-  await page.locator('input[name="t-material"][value="glass"]').check();
+  // the material choice is one control under the previews, so neither preview carries it and both line up
+  await expect(page.locator(".t-stage #t-material")).toHaveCount(0);
+  await expect(page.locator("#t-material")).toBeVisible();
+  await page.locator('#t-material label:has(input[value="glass"])').click();
   await ready(page);
   await expect(page.locator("#t-stage-dark .u-glass")).toHaveAttribute("data-u-material", "glass");
   await page.locator("#t-vision-select").selectOption("protanopia");

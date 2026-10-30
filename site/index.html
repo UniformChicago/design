@@ -447,8 +447,9 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <section id="toast" aria-labelledby="toast-h">
           <h2 id="toast-h" class="s-h2">Toasts</h2>
           <p>
-            <code class="u-code">UniformInteractions.toast(message, { undo })</code> confirms an action
-            politely at the bottom of the window, with a real Undo button. It never takes focus.
+            <code class="u-code">UniformInteractions.toast(message, { undo, placement })</code> confirms an
+            action politely, with a real Undo button, in one of six spots in the window: no position math of
+            your own. It never takes focus.
           </p>
           <!--example:toast-->
         </section>
@@ -538,12 +539,47 @@ gh attestation verify uniform-design-{{version}}.tgz -R UniformChicago/design
 
         <section id="licensing" aria-labelledby="licensing-h">
           <h2 id="licensing-h" class="s-h2">Licensing</h2>
-          <p class="u-callout">
-            Code is <a href="https://github.com/UniformChicago/design/blob/main/LICENSE">Apache-2.0</a>.
-            Uniform names, logos, wordmarks and icons are all rights reserved (<a
-              href="https://github.com/UniformChicago/design/blob/main/LICENSE-BRAND"
-              >LICENSE-BRAND</a
-            >). Fonts are under the SIL Open Font License.
+          <ul class="u-grid u-grid--fixed s-licenses" role="list">
+            <li class="u-panel s-license">
+              <h3 class="u-group-label">Code</h3>
+              <p class="s-license__name">Apache-2.0</p>
+              <p>
+                Use, change and ship the CSS, scripts and tokens in any product, commercial too. Keep the
+                notice.
+              </p>
+              <a class="s-license__link" href="https://github.com/UniformChicago/design/blob/main/LICENSE"
+                >Read the license</a
+              >
+            </li>
+            <li class="u-panel s-license">
+              <h3 class="u-group-label">Brand marks</h3>
+              <p class="s-license__name">All rights reserved</p>
+              <p>
+                The Uniform names, logos, wordmarks and icons are not part of the open license. Ship your own
+                brand instead.
+              </p>
+              <a
+                class="s-license__link"
+                href="https://github.com/UniformChicago/design/blob/main/LICENSE-BRAND"
+                >Read LICENSE-BRAND</a
+              >
+            </li>
+            <li class="u-panel s-license">
+              <h3 class="u-group-label">Fonts</h3>
+              <p class="s-license__name">SIL Open Font License</p>
+              <p>
+                Public Sans and IBM Plex Mono ship with the kit and can be used, embedded and redistributed.
+              </p>
+              <a
+                class="s-license__link"
+                href="https://github.com/UniformChicago/design/blob/main/brand/fonts/OFL-PublicSans.txt"
+                >Read the font license</a
+              >
+            </li>
+          </ul>
+          <p class="u-hint">
+            The bundled map and icon libraries keep their own licenses, shipped beside them in
+            <code class="u-code">dist/vendor/</code>.
           </p>
         </section>
 

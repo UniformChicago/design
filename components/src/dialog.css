@@ -72,7 +72,8 @@
   margin-inline: calc(var(--u-overlay-pad) * -1);
   margin-block-end: calc(var(--u-overlay-pad) * -1);
   padding: var(--u-space-3) var(--u-overlay-pad) max(var(--u-space-3), env(safe-area-inset-bottom));
-  background: inherit;
+  /* The same surface as the overlay header, never inherited: inside a form it would inherit transparent. */
+  background: var(--u-overlay-surface);
 }
 
 @media (max-width: 30em) {

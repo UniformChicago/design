@@ -180,7 +180,8 @@
 /* A hint and its error share one cell, so an error replaces the hint without moving anything below it. */
 .t-msg {
   display: grid;
-  min-block-size: 3rem;
+  /* Room for a two-line error (it wraps in the narrow colors column), so showing one moves nothing below. */
+  min-block-size: 4.25rem;
   align-content: start;
 }
 .t-msg > * {
@@ -318,6 +319,10 @@
 }
 .t-toolbar .u-segmented {
   margin: 0;
+}
+/* The hero material applies to every preview showing, so it is one control under them, not inside one. */
+.t-material {
+  margin: var(--u-space-4) 0 0;
 }
 /* Always in the flow, so showing it moves nothing. */
 .t-stale[aria-hidden="true"] {
@@ -492,17 +497,6 @@
 }
 .t-glass__badge {
   margin: 0;
-}
-.t-material {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.t-material > legend {
-  padding: 0;
-  margin-bottom: var(--u-space-1);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
 }
 .t-cards {
   display: grid;

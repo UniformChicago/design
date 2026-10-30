@@ -499,19 +499,11 @@ function applyPreview(theme) {
   $("t-bar-swatch").style.setProperty("--t-swatch", solvedColors(theme.css).light.primary);
 }
 
-// The material choice is one control; it sits beside the glass banner of the first preview showing.
-function placeMaterial() {
-  const first = mode === "dark" ? stages.dark : stages.light;
-  const slot = first.querySelector('[data-t="material-slot"]');
-  if (slot && $("t-material").parentNode !== slot) slot.append($("t-material"));
-}
-
 function applyView() {
   stages.light.hidden = mode === "dark";
   stages.dark.hidden = mode === "light";
   $("t-stages").dataset.mode = mode;
   for (const stage of Object.values(stages)) stage.dataset.uContrast = contrast;
-  placeMaterial();
   if (current) applyPreview(current.theme);
 }
 for (const radio of document.querySelectorAll('input[name="t-mode"]'))

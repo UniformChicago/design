@@ -1146,7 +1146,8 @@ a.u-icon-button svg,
   margin-inline: calc(var(--u-overlay-pad) * -1);
   margin-block-end: calc(var(--u-overlay-pad) * -1);
   padding: var(--u-space-3) var(--u-overlay-pad) max(var(--u-space-3), env(safe-area-inset-bottom));
-  background: inherit;
+
+  background: var(--u-overlay-surface);
 }
 
 @media (max-width: 30em) {

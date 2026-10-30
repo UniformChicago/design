@@ -208,11 +208,12 @@ const mountExamples = () => globalThis.UniformInteractions?.mount(document);
 if (globalThis.UniformInteractions || document.readyState === "complete") mountExamples();
 else document.addEventListener("DOMContentLoaded", mountExamples, { once: true });
 // The toast example: archiving shows a toast with Undo next to the button; nothing is changed.
-document
-  .getElementById("toast-archive")
-  ?.addEventListener("click", (event) =>
-    globalThis.UniformInteractions?.toast("Listing archived.", { undo() {}, near: event.currentTarget }),
-  );
+document.getElementById("toast-archive")?.addEventListener("click", (event) =>
+  globalThis.UniformInteractions?.toast("Listing archived.", {
+    undo() {},
+    placement: document.querySelector('input[name="toast-placement"]:checked')?.value,
+  }),
+);
 document.addEventListener("uniform:dialog-close", (event) => {
   if (event.target.dataset.uDialogOpen !== "example-dialog") return;
   document.getElementById("example-dialog-status").textContent =

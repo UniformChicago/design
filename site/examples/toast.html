@@ -1,2 +1,17 @@
-<button type="button" class="u-button" id="toast-archive">Archive listing</button>
-<p class="u-hint">Archiving shows a toast at the bottom of the window, with Undo. Nothing is changed.</p>
+<div class="s-toast-demo">
+  <fieldset class="s-placement">
+    <legend class="u-group-label">Where it appears</legend>
+    <div class="s-placement__window">
+      <label class="s-placement__spot"><input type="radio" name="toast-placement" value="top-start" /><span class="u-sr">Top start</span></label>
+      <label class="s-placement__spot"><input type="radio" name="toast-placement" value="top-center" /><span class="u-sr">Top center</span></label>
+      <label class="s-placement__spot"><input type="radio" name="toast-placement" value="top-end" /><span class="u-sr">Top end</span></label>
+      <label class="s-placement__spot"><input type="radio" name="toast-placement" value="bottom-start" /><span class="u-sr">Bottom start</span></label>
+      <label class="s-placement__spot"><input type="radio" name="toast-placement" value="bottom-center" checked /><span class="u-sr">Bottom center (default)</span></label>
+      <label class="s-placement__spot"><input type="radio" name="toast-placement" value="bottom-end" /><span class="u-sr">Bottom end</span></label>
+    </div>
+  </fieldset>
+  <div class="u-stack s-toast-demo__act">
+    <button type="button" class="u-button" id="toast-archive">Archive listing</button>
+    <p class="u-hint">Pick a spot in the window, then archive: the toast appears there, with Undo. Nothing is changed.</p>
+  </div>
+</div>

@@ -307,6 +307,7 @@
                     >
                   </div>
                 </fieldset>
+
                 <span class="u-tag u-tag--warn t-stale" id="t-stale">Preview out of date</span>
               </div>
               <div class="t-vision" id="t-vision" data-vision="none" aria-busy="true">
@@ -327,18 +328,38 @@
                   ></div>
                 </div>
               </div>
+              <fieldset class="u-segmented t-material" id="t-material">
+                <legend>Hero material</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="t-material"
+                      value="frosted"
+                      checked
+                    /><span class="u-segmented__label">Frosted</span></label
+                  >
+                  <label class="u-segmented__option"
+                    ><input class="u-segmented__input" type="radio" name="t-material" value="glass" /><span
+                      class="u-segmented__label"
+                      >Glass</span
+                    ></label
+                  >
+                  <label class="u-segmented__option"
+                    ><input class="u-segmented__input" type="radio" name="t-material" value="solid" /><span
+                      class="u-segmented__label"
+                      >Solid</span
+                    ></label
+                  >
+                </div>
+              </fieldset>
               <p class="u-hint" id="t-vision-note" hidden>
                 The simulation changes only how the preview looks to you. It does not change the brand.
               </p>
               <p class="u-hint t-honesty">
                 Example data: Draftline Realty is fictional and the photos are AI-generated samples.
               </p>
-              <fieldset class="u-choice-group t-material" id="t-material">
-                <legend>Hero material</legend>
-                <label><input type="radio" name="t-material" value="frosted" checked /> Frosted</label>
-                <label><input type="radio" name="t-material" value="glass" /> Glass</label>
-                <label><input type="radio" name="t-material" value="solid" /> Solid</label>
-              </fieldset>
             </section>
 
             <section class="u-panel t-changes" aria-labelledby="t-changes-title">
@@ -468,7 +489,7 @@
       </div>
     </main>
 
-    <aside class="t-bar" id="t-bar" aria-label="Your brand colors" hidden>
+    <aside class="t-bar" id="t-bar" aria-label="Your brand colors" data-s-bottom-bar hidden>
       <span class="t-swatch t-bar__swatch" id="t-bar-swatch" role="img" aria-label="Primary color"></span>
       <span class="t-bar__badge" id="t-bar-badge"></span>
       <button type="button" class="u-button" id="t-bar-colors" data-u-sheet-open="t-form">Colors</button>
@@ -521,8 +542,6 @@
             <span class="u-tag u-tag--ok t-glass__badge" data-t="readable">Text readable over the photo</span>
           </div>
         </div>
-
-        <div data-t="material-slot"></div>
 
         <div class="u-stack">
           <h3 class="u-section-heading">Featured homes</h3>

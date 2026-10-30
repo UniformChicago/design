@@ -393,24 +393,21 @@ html {
   }
 }
 
-/* One viewport-level return control, shared by every docs page. */
+/* One viewport-level return control, shared by every docs page. It sits above a page's own fixed bottom bar
+   (shell.js sets --s-bottom-clearance to the bar's height). */
 .s-top[data-s-floating] {
   position: fixed;
   inset-inline-end: var(--u-space-4);
-  inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
+  inset-block-end: calc(var(--s-bottom-clearance, 0px) + max(var(--u-space-4), env(safe-area-inset-bottom)));
   z-index: var(--u-z-sticky);
   display: inline-flex;
   align-items: center;
+  gap: var(--u-space-2);
   min-block-size: var(--u-target-coarse);
   padding-inline: var(--u-space-3);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
-  background: var(--u-color-surface);
-}
-
-.s-top[data-s-floating] {
-  gap: var(--u-space-2);
   border-radius: var(--u-radius-full);
+  background: var(--u-color-surface);
   box-shadow: var(--u-elevation-2);
   color: var(--u-color-on-surface);
   font-weight: 600;
