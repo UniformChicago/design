@@ -35,7 +35,11 @@ test("Start a page appears in the catalog, llms.txt, llms-full.txt and SKILL.md"
 test("the minimal page passes the kit's lint and doctor, with its mount call in main.js", async () => {
   const { start } = catalog;
   assert.deepEqual(lintDesign(start.html, catalog), []);
-  const cwd = files(temp(), { "index.html": start.html, "main.js": start.script });
+  // The page links the kit files an adopter copies to uniform/; they exist here so doctor finds nothing missing.
+  const kit = Object.fromEntries(
+    [...start.html.matchAll(/(?:src|href)="(uniform\/[^"]+)"/g)].map((m) => [m[1], ""]),
+  );
+  const cwd = files(temp(), { ...kit, "index.html": start.html, "main.js": start.script });
   const result = await run(["doctor", "index.html", "--json"], cwd);
   assert.equal(result.code, 0, result.out);
   assert.deepEqual(

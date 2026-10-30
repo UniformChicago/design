@@ -242,6 +242,10 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
   "workers": [
     "vendor/maplibre/maplibre-gl-worker.mjs"
   ],
+  "assets": [
+    "media"
+  ],
+  "pageLinks": "property-*.html",
   "global": "UniformMapList.connect",
   "options": {
     "maplibre": "import * as maplibre from the packaged vendor/maplibre/maplibre-gl.mjs module",
@@ -252,7 +256,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
     "overlays": "Optional Array<{id:string,label:string,data:GeoJSON,visible?:boolean,series?:number}>. Drawn by both adapters in the chart roles; listed in a legend with a toggle each.",
     "draw": "Optional boolean (data-u-draw on the element). Adds the area tools; map-draw.js loads on first use. Needs an adapter with geo()."
   },
-  "initialization": "maplibre.setWorkerUrl(new URL(\"./vendor/maplibre/maplibre-gl-worker.mjs\", import.meta.url).href); const connection = UniformMapList.connect(root, {maplibre, records});",
+  "initialization": "maplibre.setWorkerUrl(new URL(\"./vendor/maplibre/maplibre-gl-worker.mjs\", import.meta.url).href); const connection = UniformMapList.connect(root, {maplibre});",
   "lifecycle": "connection.reload(); connection.destroy();",
   "csp": "script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self' https://tiles.openfreemap.org; img-src 'self' blob: https://tiles.openfreemap.org",
   "notes": [
