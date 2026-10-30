@@ -21,7 +21,13 @@ const KIND = {
   greystone: "Two-flat",
   townhouse: "Townhouse",
 };
-const TONE = { Active: "ok", Pending: "warn", "Under contract": "info" };
+const TONE = {
+  Active: "ok",
+  Pending: "warn",
+  "Under contract": "info",
+  "Coming soon": "info",
+  Sold: "neutral",
+};
 const AVAILABILITY = {
   Active: "https://schema.org/InStock",
   "Coming soon": "https://schema.org/PreOrder",

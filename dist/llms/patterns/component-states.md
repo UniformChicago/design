@@ -98,6 +98,7 @@ Any screen in the agent portal or a buyer flow: a saved-homes list with nothing 
 - `u-empty`
 - `u-callout`
 - `u-callout--danger`
+- `u-tag--neutral`
 - `u-tag--warn`
 - `u-tag--ok`
 - `u-facts`
@@ -225,7 +226,7 @@ Any screen in the agent portal or a buyer flow: a saved-homes list with nothing 
     <section class="u-panel">
       <h2 class="u-section-heading">Status &amp; provenance</h2>
       <div class="u-actions">
-        <span class="u-tag">Draft</span><span class="u-tag u-tag--warn">Needs review</span
+        <span class="u-tag u-tag--neutral">Draft</span><span class="u-tag u-tag--warn">Needs review</span
         ><span class="u-tag u-tag--ok">Complete</span>
       </div>
       <dl class="u-facts u-facts--stacked">

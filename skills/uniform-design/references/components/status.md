@@ -71,16 +71,17 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 ## Classes
 
 - `u-tag`
+- `u-tag--info`
 - `u-tag--neutral`
 - `u-tag--ok`
 - `u-tag--warn`
 - `u-tag--danger`
-- `u-tag--info`
 
 ## Markup
 
 ```html
-<span class="u-tag">Coming soon</span>
+<span class="u-tag u-tag--info">Coming soon</span>
+<span class="u-tag">Corner lot</span>
 <span class="u-tag u-tag--neutral">Sold</span>
 <span class="u-tag u-tag--ok">Active</span>
 <span class="u-tag u-tag--warn">Pending</span>

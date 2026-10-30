@@ -289,7 +289,7 @@ The deals table in the agent portal, the saved-homes list, the contacts book: a 
                 <p class="u-hint">Organization · Relationship pending</p>
               </div>
             </div>
-            <span class="u-tag">Pending</span>
+            <span class="u-tag u-tag--warn">Pending</span>
           </li>
         </ul>
       </section>

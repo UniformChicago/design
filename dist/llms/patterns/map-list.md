@@ -167,6 +167,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 - `u-card__link`
 - `u-card__meta`
 - `u-tag--info`
+- `u-tag--neutral`
 - `u-tag--ok`
 - `u-empty`
 - `u-section-heading`
@@ -479,7 +480,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         <div class="u-card__body">
           <div class="u-card__head">
             <p class="u-card__price">$1,180,000</p>
-            <span class="u-tag u-card__status">Coming soon</span>
+            <span class="u-tag u-card__status u-tag--info">Coming soon</span>
           </div>
           <ul class="u-card__facts">
             <li>3 <abbr title="bedrooms">bd</abbr></li>
@@ -657,7 +658,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         <div class="u-card__body">
           <div class="u-card__head">
             <p class="u-card__price">$890,000</p>
-            <span class="u-tag u-card__status">Sold</span>
+            <span class="u-tag u-card__status u-tag--neutral">Sold</span>
           </div>
           <ul class="u-card__facts">
             <li>4 <abbr title="bedrooms">bd</abbr></li>
