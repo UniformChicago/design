@@ -1691,6 +1691,11 @@
           (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8, measured: true }),
         );
         listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
+        if (root.ResizeObserver) {
+          const sized = new root.ResizeObserver(guard("popover", follow));
+          sized.observe(pop);
+          cleanups.push(() => sized.disconnect());
+        }
         listen(root, "resize", follow);
         listen(doc, "scroll", follow, { capture: true, passive: true });
         const outside = (target) => !pop.contains(target) && !openers.some((button) => button.contains(target));
@@ -2483,7 +2488,7 @@
       else if (options.action)
         button(String(options.action.label), "u-button u-button--quiet", options.action.run);
       button(t("toast.close"), "u-toast__close");
-      const wait = options.timeout ?? 6000;
+      const wait = options.timeout ?? (run ? 0 : 6000);
       let timer = 0;
       const entry = {
         hold: () => root.clearTimeout(timer),

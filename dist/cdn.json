@@ -103,8 +103,8 @@
     "behaviors/popover.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/behaviors/popover.js",
-      "integrity": "sha384-WgUnP3ZnoekBh9zHSVRyqygS5iUzJB9axDpl/JEl9iUYL85FuKwijBcoAIkVr5SN",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/behaviors/popover.js\" integrity=\"sha384-WgUnP3ZnoekBh9zHSVRyqygS5iUzJB9axDpl/JEl9iUYL85FuKwijBcoAIkVr5SN\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-Dy6PI+Q7+j/A35vI+lTmhIH2MJ8owQ6dzcxZtmCztAiw82pirAnpHHAMWCWqFr0N",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/behaviors/popover.js\" integrity=\"sha384-Dy6PI+Q7+j/A35vI+lTmhIH2MJ8owQ6dzcxZtmCztAiw82pirAnpHHAMWCWqFr0N\" crossorigin=\"anonymous\"></script>"
     },
     "behaviors/progress.js": {
       "type": "script",
@@ -157,8 +157,8 @@
     "behaviors/toast.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/behaviors/toast.js",
-      "integrity": "sha384-FVnAj4zkECh7zIKWUvv21MC5aRVqa70adtulFao9EKX86tGGjdYCIvNGdhkQ6qzy",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/behaviors/toast.js\" integrity=\"sha384-FVnAj4zkECh7zIKWUvv21MC5aRVqa70adtulFao9EKX86tGGjdYCIvNGdhkQ6qzy\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-u6tB8qq/RBGwXW8iS1joDhdMswz7A7EA5OgujRol0QIn8wJgTBE0wr6wqZrAQ/77",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/behaviors/toast.js\" integrity=\"sha384-u6tB8qq/RBGwXW8iS1joDhdMswz7A7EA5OgujRol0QIn8wJgTBE0wr6wqZrAQ/77\" crossorigin=\"anonymous\"></script>"
     },
     "behaviors/tour.js": {
       "type": "script",
@@ -187,8 +187,8 @@
     "catalog.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js",
-      "integrity": "sha384-8mZsunCy3cRHO6yWQW5265OgmzQ7zkDFhfJugxn4N9IH6pm8p7q0s1cled+pmvx5",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-8mZsunCy3cRHO6yWQW5265OgmzQ7zkDFhfJugxn4N9IH6pm8p7q0s1cled+pmvx5\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-ixGhOZxYxrRHrh3bF7elB26MfFdWigwy3T9HU7UFlIq9cOO2IPAG0bkyhg1BFCfc",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-ixGhOZxYxrRHrh3bF7elB26MfFdWigwy3T9HU7UFlIq9cOO2IPAG0bkyhg1BFCfc\" crossorigin=\"anonymous\"></script>"
     },
     "charts.js": {
       "type": "script",
@@ -247,8 +247,8 @@
     "interactions.js": {
       "type": "script",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/interactions.js",
-      "integrity": "sha384-89sjPNzXNPVgMdOGMWtF4uD2e76Un6MzOs2mKQEN5xlWCwdlVcYJjoqhM2i+tIGR",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/interactions.js\" integrity=\"sha384-89sjPNzXNPVgMdOGMWtF4uD2e76Un6MzOs2mKQEN5xlWCwdlVcYJjoqhM2i+tIGR\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-L/mKSUgEZF6qwKCSNXlv7UcN8TWldY0I1EjuafuryvW1jVfwluupLM7/QkV7M9hL",
+      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/interactions.js\" integrity=\"sha384-L/mKSUgEZF6qwKCSNXlv7UcN8TWldY0I1EjuafuryvW1jVfwluupLM7/QkV7M9hL\" crossorigin=\"anonymous\"></script>"
     },
     "leaflet.css": {
       "type": "stylesheet",

@@ -2,9 +2,10 @@
    UniformInteractions.toast(message, { undo, action, near, timeout }) writes it into the page's one toast
    region (.u-toaster, role="status"; the script adds one if the page has none), so it is announced once and
    never takes focus. It waits while the pointer is over it or focus is in it, shows at most three at a time
-   (the oldest leaves first) and follows one placement rule: next to the element named by near from 40em, never
-   under a sticky header (the script keeps it below .u-shell-header and below --u-overlay-offset-block-start, a
-   length in px a page sets for any other sticky bar), and bottom-center above the safe area on a phone. A toast needs the script; a message the
+   (the oldest leaves first) and is anchored to the window: bottom-center above the safe area by default, or the
+   corner a placement names. A top placement, or the opt-in placement "near" (beside the element that acted, from
+   40em), stays below a sticky header (.u-shell-header, or --u-overlay-offset-block-start, a length in px a page
+   sets for any other sticky bar). A toast needs the script; a message the
    server renders is a callout. */
 .u-toaster {
   position: fixed;

@@ -145,7 +145,7 @@
       else if (options.action)
         button(String(options.action.label), "u-button u-button--quiet", options.action.run);
       button(t("toast.close"), "u-toast__close");
-      const wait = options.timeout ?? 6000;
+      const wait = options.timeout ?? (run ? 0 : 6000);
       let timer = 0;
       const entry = {
         hold: () => root.clearTimeout(timer),

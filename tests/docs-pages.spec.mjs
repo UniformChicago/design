@@ -141,7 +141,7 @@ for (const id of COMPLETE) {
 
 test("every reference page shows the full pattern language", async ({ page }) => {
   // The allowlist is empty: every entry carries every field, so every page shows them.
-  expect(ids).toHaveLength(65);
+  expect(ids).toHaveLength(66);
   for (const id of ids) {
     await page.goto(`${SITE}/docs/${id}/`);
     const guide = page.locator("#dp-guide");
