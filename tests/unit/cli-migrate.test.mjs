@@ -261,6 +261,7 @@ test("migrate: dry run prints a diff and writes nothing; --write applies; a seco
       '<div class="u-map-layout">\n  <p class="u-field-error">x</p>\n</div>\n<link rel="stylesheet" href="kit/design.css" />\n',
     "src/app.ts": 'el.classList.add("u-app-nav");\nconst s = "var(--u-bg)";\n',
     "package.json": '{ "dependencies": { "@uniform/design": "github:UniformChicago/design#v0.3.0" } }\n',
+    "kit/design.css": "/* the adopter's copy of the stylesheet */\n",
     "page.html": '<html lang="en" data-theme="dark"></html>\n',
     "node_modules/x/index.html": '<div class="u-map-layout"></div>\n',
     "dist/a.css": ".u-map-layout{}\n",

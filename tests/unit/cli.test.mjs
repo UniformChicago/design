@@ -141,7 +141,7 @@ test("init --map writes the pattern, a boot module and a policy that allows the 
   for (const m of page.matchAll(/src="(uniform\/[^"]+)"/g))
     assert.ok(existsSync(join(cwd, "map", m[1])), m[1]);
   const boot = readFileSync(join(cwd, "map/app.js"), "utf8");
-  assert.match(boot, /UniformMapList\.connect\(root, \{ maplibre, records \}\)/);
+  assert.match(boot, /UniformMapList\.connect\(root, \{ maplibre \}\)/);
   assert.ok(existsSync(join(cwd, "map/uniform/vendor/maplibre/LICENSE.txt")));
   // doctor finds nothing wrong with what init wrote.
   const doctor = await run(["doctor", "map", "--json"], cwd);

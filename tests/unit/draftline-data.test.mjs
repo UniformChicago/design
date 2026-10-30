@@ -158,10 +158,21 @@ test("the media folder stays out of the npm package", () => {
   });
   const files = JSON.parse(out)[0].files.map((f) => f.path);
   assert.ok(files.length > 0);
+  // The one exception is the small set of photos a pattern's integration.assets declares, so that
+  // `design init --map` can copy a working page: they ship under dist/media, within a size ceiling.
+  const shipped = files.filter((f) => /^dist\/media\//.test(f));
   assert.deepEqual(
-    files.filter((f) => /^site\/|^media\/|\.(webp|mp4)$/.test(f)),
+    files.filter((f) => /^site\/|^media\/|\.(webp|mp4)$/.test(f) && !shipped.includes(f)),
     [],
   );
+  assert.ok(
+    shipped.every((f) => /\.(webp|jpg)$/.test(f)),
+    "only still photos",
+  );
+  const bytes = JSON.parse(out)[0]
+    .files.filter((f) => shipped.includes(f.path))
+    .reduce((n, f) => n + f.size, 0);
+  assert.ok(bytes <= 4_000_000, `declared photos weigh ${bytes} bytes`);
 });
 
 test("the import script is a dev tool, not part of the build", () => {

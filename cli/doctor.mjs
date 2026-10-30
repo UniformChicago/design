@@ -90,6 +90,38 @@ function inKitCopy(file, cwd) {
   return false;
 }
 
+// The local files a page or stylesheet refers to: { ref, index } for src, srcset, poster, <link href>,
+// <a href> to a file with an extension, and url() in CSS. Absolute, root-relative, protocol-relative,
+// fragment-only, template and data/blob/mailto references belong to the server or the network, so they are
+// not followed.
+export function localResources(text, file) {
+  const found = [];
+  const add = (ref, index) => {
+    ref = ref.trim().replace(/[?#].*$/, "");
+    if (!ref || ref.startsWith("/") || /^[a-z][a-z0-9+.-]*:/i.test(ref) || /[{}<>$]/.test(ref)) return;
+    if (ref.endsWith("/")) return;
+    found.push({ ref, index });
+  };
+  if (/\.html?$/i.test(file)) {
+    for (const m of text.matchAll(/<([a-z][a-z0-9-]*)\b[^>]*>/gi)) {
+      const tag = m[1].toLowerCase();
+      for (const a of m[0].matchAll(/\s(src|href|poster|srcset)\s*=\s*(?:"([^"]*)"|'([^']*)')/gi)) {
+        const name = a[1].toLowerCase();
+        const value = a[2] ?? a[3];
+        const at = m.index + a.index;
+        if (name === "srcset")
+          for (const part of value.split(",")) add(part.trim().split(/\s+/)[0] || "", at);
+        else if (name === "href" && tag === "a") {
+          if (/\.[a-z0-9]{1,6}(?:[?#]|$)/i.test(value)) add(value, at);
+        } else add(value, at);
+      }
+    }
+  }
+  if (/\.(html?|css)$/i.test(file))
+    for (const m of text.matchAll(/url\(\s*(["']?)([^"')]+)\1\s*\)/g)) add(m[2], m.index);
+  return found;
+}
+
 const lineOf = (text, index) => text.slice(0, index).split("\n").length;
 
 const newer = (a, b) => {
@@ -180,6 +212,23 @@ export function scan(paths, { cwd, ignore = [] }) {
       continue;
     }
     texts.push({ ...file, text });
+    for (const { ref, index } of localResources(text, file.path)) {
+      let target;
+      try {
+        target = resolve(dirname(file.path), decodeURI(ref));
+      } catch {
+        continue;
+      }
+      if (!existsSync(target))
+        add(
+          "missing-resource",
+          "error",
+          file.rel,
+          lineOf(text, index),
+          `${ref} does not exist (resolved from ${displayPath(cwd, dirname(file.path))})`,
+          "restore the file, fix the path, or remove the reference",
+        );
+    }
     if (/\.html?$/i.test(file.path))
       for (const src of localScripts(text)) {
         const abs = resolve(dirname(file.path), src);

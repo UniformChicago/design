@@ -350,6 +350,17 @@ for (const name of [
   "sample_tour.html",
 ])
   put(`gallery/img/${name}`, readFileSync(join(ROOT, "gallery/img", name)));
+// A pattern's integration.assets names the folders (under site/) whose files its markup references; the ones
+// it references ship in dist/ so the CLI can copy them next to the page it writes.
+for (const item of catalogSource.patterns) {
+  for (const folder of item.integration?.assets || []) {
+    const refs = new Set(
+      [...item.markup.matchAll(new RegExp(`(?:\\.\\./|/)${folder}/([\\w./-]+)`, "g"))].map((m) => m[1]),
+    );
+    for (const ref of [...refs].sort())
+      put(`${folder}/${ref}`, readFileSync(join(ROOT, "site", folder, ref)));
+  }
+}
 put("vendor/leaflet.js", readFileSync(join(ROOT, "node_modules/leaflet/dist/leaflet.js")));
 put("vendor/leaflet.css", readFileSync(join(ROOT, "node_modules/leaflet/dist/leaflet.css")));
 put("vendor/LEAFLET-LICENSE", readFileSync(join(ROOT, "node_modules/leaflet/LICENSE")));
