@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Use when
 
-An approximate value on a scale is enough.
+People choose one value along a range and an approximate value is good enough.
 
 ## Use instead
 
-- `field` when the exact value matters.
+- `field` when people must type an exact number, such as a price range.
+- `select` when the values are a short list of fixed steps.
+- `calculator` when the sliders feed a result you want to show whole.
+
+## Where it lives
+
+A mortgage down-payment share, a commute time, the search radius around a place.
+
+## What it balances
+
+- Dragging is quick, but it cannot give an exact number.
+- A thumb is small, so touch screens get a larger hit area.
+- The chosen value must be written beside it, not only drawn.
 
 ## Used inside
 
 `calculator`
+
+## When not to use it
+
+- For a price range: use two number fields.
+- For an exact amount: use a field.
+- For a choice among named options: use a select or choice.
 
 ## States
 

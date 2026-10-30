@@ -12,7 +12,7 @@ export const ENTRY_LIMITS = {
   "components/charts": 5600, // measured 5068 + 10%: the pattern-language fields
   "components/card": 3750, // measured 3387 + 10%: the first fully written pattern-language entry
   "components/field": 3500, // measured 3157 + 10%: likewise
-  "components/review": 3550, // measured 3212 + 10%: use-when and use-instead moved in from the docs guide
+  "components/review": 3950, // measured 3606 + 10%: the full pattern-language fields
   "patterns/calculator": 3850, // measured 3517 + 10%: pattern-language fields
 };
 export function entryWeights(catalog) {

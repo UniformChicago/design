@@ -6,7 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A long list is split across pages.
+A result list is too long for one page and people move through it page by page.
+
+## Use instead
+
+- `searchable-collection` when people also filter, sort and search the same results and you want the whole pattern.
+- `table` when the records fit on one screen and need only sorting.
+- `navigation` when the links lead to different sections of the site, not pages of one list.
+
+## Where it lives
+
+The foot of search results, the sold-homes history and the agent directory: any list too long to scroll in one go.
+
+## What it balances
+
+- Page links give people a place and a count, but every click is a new load.
+- A full row of page numbers does not fit a phone, so it gives way to "Page 3 of 12".
+- The server knows which pages exist; the kit only draws what it is given.
+
+## When not to use it
+
+- For a short list: show it all.
+- For an endless feed where position does not matter.
+- To move between steps of a form: use the step pattern.
 
 ## States
 

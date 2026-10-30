@@ -24,6 +24,10 @@ The photo strip on a listing card in search results, and the photo reel at the t
 - Photos should be large, yet the next one must hint that it is there.
 - Buttons help mouse and keyboard users, but clutter a small card.
 
+## Used inside
+
+`property`
+
 ## When not to use it
 
 - For a full set of photos grouped by room: use a gallery.

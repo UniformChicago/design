@@ -6,16 +6,32 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-Content belongs together and needs a visible edge.
+You group a few related lines of content on one readable surface.
 
 ## Use instead
 
-- `card` when you show one record as a listing.
+- `card` when the group is one record that people scan in a list and open.
 - `table` when you show a repeated set of records.
+- `facts` when the group is only labels and values.
+
+## Where it lives
+
+A saved-search summary, a note beside a listing, a notice about a deadline, a calculator's result box.
+
+## What it balances
+
+- A surface helps the eye group things, but too many boxes make a page noisy.
+- A meaning color helps scanning, yet the words must still say it alone.
 
 ## Used inside
 
 `calculator`
+
+## When not to use it
+
+- Inside another panel: a divider is enough.
+- For one record in a list: use a card.
+- To lay out the page: arrange panels with layout classes instead.
 
 ## States
 

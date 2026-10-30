@@ -38,14 +38,40 @@
   "module": "app",
   "css": ["stats.css"],
   "blocks": ["u-stat", "u-stats"],
-  "useWhen": "A few headline numbers need their change and period.",
+  "useWhen": "You show a few headline numbers with their change and the period they compare.",
   "useInstead": [
     {
+      "id": "facts",
+      "when": "the labels and values describe one record and nothing changes"
+    },
+    {
+      "id": "table",
+      "when": "people compare many records by column"
+    },
+    {
       "id": "charts",
-      "when": "the shape over time matters"
+      "when": "the trend over time is the point"
+    },
+    {
+      "id": "status-dashboard",
+      "when": "you want the full dashboard with its states"
     }
   ],
   "docs": {
     "section": "charts"
-  }
+  },
+  "context": "A listing agent's views and saves this week, a market summary with median price, days on market.",
+  "forces": [
+    "A big number is easy to read, but it is empty without its period.",
+    "An unknown, a zero and a withheld value are different and must read differently.",
+    "Up is not always good, so the trend is said in words."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For details of one home: use facts.",
+    "For more than a handful of numbers: use a table.",
+    "For a trend: use a chart."
+  ]
 }

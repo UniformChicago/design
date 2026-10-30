@@ -6,15 +6,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A task or detail should open without leaving the page.
+Extra content slides over the page: a bottom sheet on a phone, a side drawer on a wider screen.
 
 ## Use instead
 
-- `dialog` when a person must decide before going on.
+- `dialog` when people must answer before going on, and the content is short.
+- `popover` when the content is small and sits next to its button.
+- `panel` when the content can simply stay on the page.
+
+## Where it lives
+
+Filters on a phone results page, a listing's details over the map, a saved-search editor.
+
+## What it balances
+
+- It keeps the page behind in view, but covers much of a small screen.
+- Dragging feels natural on a phone and needs a real button for everyone else.
+- The Back button should close it, which adds a history entry.
+
+## Contains
+
+`button`
 
 ## Used inside
 
 `map-list`, `status-dashboard`
+
+## When not to use it
+
+- For a short confirmation: use a dialog.
+- For a hint: use a tooltip or popover.
+- For content that belongs on the page: leave it inline.
 
 ## States
 

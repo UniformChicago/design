@@ -6,15 +6,38 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-Records are compared by column and may need sorting.
+People compare many records of the same kind by column and sort them.
 
 ## Use instead
 
-- `card` when each record is read on its own.
+- `matrix` when the cells are a grid of yes, no or levels across options.
+- `card` when each record is a tile with a photo that people scan.
+- `stats` when you show only a few headline numbers.
+- `facts` when the details belong to one record.
+
+## Where it lives
+
+Comparable sales, a pipeline of offers, a rent roll, the agent's own listings.
+
+## What it balances
+
+- Columns compare well, but a phone is narrow, so each table picks scroll or stack.
+- Sorting helps, but it reorders only the rows in the page.
+- A missing value must say why, not leave a blank.
+
+## Contains
+
+`button`, `status`
 
 ## Used inside
 
 `calculator`, `property-detail`, `searchable-collection`
+
+## When not to use it
+
+- For one record: use facts.
+- For layout: use layout classes, not a table.
+- For thousands of rows: paging and selection are not included.
 
 ## States
 

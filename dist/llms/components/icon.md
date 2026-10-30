@@ -25,7 +25,7 @@ Beside nav items and facts, inside buttons, and as the marker for a status.
 
 ## Used inside
 
-`application-shell`, `empty`, `property-detail`
+`application-shell`, `empty`, `property-detail`, `search`, `viewer`
 
 ## When not to use it
 

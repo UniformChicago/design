@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-Related views share one page and one shows at a time.
+One of several related panels shows at a time, each named by a tab.
 
 ## Use instead
 
-- `navigation` when each view needs its own link.
+- `segmented` when the choice is a mode of one view, not separate panels.
+- `navigation` when each choice is a different page.
+- `panel` when the sections are short and everyone should see them all.
+
+## Where it lives
+
+Overview, photos, schools and history on a listing page, or the steps of an account area.
+
+## What it balances
+
+- Hiding panels saves space, but people may miss what they cannot see.
+- Without a script every panel still reads in order.
+- Many tabs scroll sideways on a narrow screen.
+
+## When not to use it
+
+- When people need to compare panels side by side.
+- For going to other pages: use navigation.
+- For one or two short sections: show both.
 
 ## States
 

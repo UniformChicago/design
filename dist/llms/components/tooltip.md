@@ -6,7 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A control needs a few words of description on hover and focus.
+You describe a control in a few plain words on hover and keyboard focus.
+
+## Use instead
+
+- `popover` when the content has links, controls or more than a short phrase.
+- `feedback` when people need the information to continue.
+- `icon` when a visible label would do the work.
+
+## Where it lives
+
+Naming an icon-only button on a map, spelling out an abbreviation in a facts row.
+
+## What it balances
+
+- It adds help without taking space, but touch screens do not show it.
+- It appears after a short delay so passing the pointer does not flash it.
+- Assistive technology reads it whether or not it shows.
+
+## When not to use it
+
+- For anything people need to know: write it on the page.
+- For links or buttons: use a popover.
+- For long text.
 
 ## States
 

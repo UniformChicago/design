@@ -6,15 +6,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-People look up an area, address or record.
+People type words to find homes, places or records.
 
 ## Use instead
 
-- `select` when the options are few and fixed.
+- `combobox` when people pick from suggestions as they type.
+- `field` when you ask for a value in a form, not a search.
+- `searchable-collection` when search sits with filters and results and you want the whole pattern.
+
+## Where it lives
+
+The bar at the top of the site, the address box on the home page, a filter on a saved-homes list.
+
+## What it balances
+
+- One box is quick, but people expect it to find addresses, cities and codes alike.
+- The clear button helps, yet it must not take the place of the browser's own.
+- It must stay readable on a photo or glass.
+
+## Contains
+
+`icon`, `button`
 
 ## Used inside
 
 `combobox`, `searchable-collection`
+
+## When not to use it
+
+- For choosing from a short fixed list: use a select.
+- For form data such as a name: use a field.
+- When suggestions must be picked: use a combobox.
 
 ## States
 

@@ -1,25 +1,4 @@
 {
   "$comment": "Entries that do not carry every pattern-language field yet. The list can only shrink: the build fails for an incomplete entry that is not here and for a complete entry that still is.",
-  "incomplete": [
-    "pagination",
-    "panel",
-    "popover",
-    "progress",
-    "property",
-    "review",
-    "search",
-    "segmented",
-    "select",
-    "sheet",
-    "skeleton",
-    "slider",
-    "stats",
-    "switch",
-    "table",
-    "tabs",
-    "toast",
-    "tooltip",
-    "tour",
-    "viewer"
-  ]
+  "incomplete": []
 }

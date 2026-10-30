@@ -27,7 +27,7 @@ Save a search, request a showing, submit an offer, retry a failed load: every ac
 
 ## Used inside
 
-`component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+`component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`, `table`, `toast`, `viewer`
 
 ## When not to use it
 

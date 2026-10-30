@@ -31,11 +31,33 @@
   "css": ["sheet.css"],
   "blocks": ["u-sheet"],
   "behavior": ["interactions/parts/sheet.js"],
-  "useWhen": "A task or detail should open without leaving the page.",
+  "useWhen": "Extra content slides over the page: a bottom sheet on a phone, a side drawer on a wider screen.",
   "useInstead": [
     {
       "id": "dialog",
-      "when": "a person must decide before going on"
+      "when": "people must answer before going on, and the content is short"
+    },
+    {
+      "id": "popover",
+      "when": "the content is small and sits next to its button"
+    },
+    {
+      "id": "panel",
+      "when": "the content can simply stay on the page"
     }
+  ],
+  "context": "Filters on a phone results page, a listing's details over the map, a saved-search editor.",
+  "forces": [
+    "It keeps the page behind in view, but covers much of a small screen.",
+    "Dragging feels natural on a phone and needs a real button for everyone else.",
+    "The Back button should close it, which adds a history entry."
+  ],
+  "relationships": {
+    "contains": ["button"]
+  },
+  "whenNotToUse": [
+    "For a short confirmation: use a dialog.",
+    "For a hint: use a tooltip or popover.",
+    "For content that belongs on the page: leave it inline."
   ]
 }

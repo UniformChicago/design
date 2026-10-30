@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ## Use when
 
-A listing has a tour or walkthrough hosted elsewhere.
+You embed a 3D tour or walkthrough from another site and want nothing loaded until asked.
 
 ## Use instead
 
-- `gallery` when you have photos only.
+- `gallery` when the photos are your own stills.
+- `carousel` when people swipe through a few photos.
+- `viewer` when people open photos full screen.
+
+## Where it lives
+
+A listing page's walkthrough, shown behind a poster photo with a note on where it comes from.
+
+## What it balances
+
+- The poster keeps the page fast and private, but the tour needs one more tap.
+- The tour comes from another site, so your policy must allow it.
+- A slow tour must say so, because the page cannot see its errors.
 
 ## Used inside
 
 `property-detail`
+
+## When not to use it
+
+- For your own photos: use a gallery.
+- For a video you host.
+- When the tour's site cannot be named in your security policy.
 
 ## States
 

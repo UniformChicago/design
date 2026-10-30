@@ -53,14 +53,40 @@
   "css": ["table.css"],
   "behavior": ["interactions/parts/table.js"],
   "blocks": ["u-sort", "u-table"],
-  "useWhen": "Records are compared by column and may need sorting.",
+  "useWhen": "People compare many records of the same kind by column and sort them.",
   "useInstead": [
     {
+      "id": "matrix",
+      "when": "the cells are a grid of yes, no or levels across options"
+    },
+    {
       "id": "card",
-      "when": "each record is read on its own"
+      "when": "each record is a tile with a photo that people scan"
+    },
+    {
+      "id": "stats",
+      "when": "you show only a few headline numbers"
+    },
+    {
+      "id": "facts",
+      "when": "the details belong to one record"
     }
   ],
   "docs": {
     "section": "tables"
-  }
+  },
+  "context": "Comparable sales, a pipeline of offers, a rent roll, the agent's own listings.",
+  "forces": [
+    "Columns compare well, but a phone is narrow, so each table picks scroll or stack.",
+    "Sorting helps, but it reorders only the rows in the page.",
+    "A missing value must say why, not leave a blank."
+  ],
+  "relationships": {
+    "contains": ["button", "status"]
+  },
+  "whenNotToUse": [
+    "For one record: use facts.",
+    "For layout: use layout classes, not a table.",
+    "For thousands of rows: paging and selection are not included."
+  ]
 }

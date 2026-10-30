@@ -27,11 +27,33 @@
   "blocks": ["u-tour"],
   "strings": ["tour.loading", "tour.offline", "tour.slow", "tour.title"],
   "behavior": ["interactions/parts/tour.js"],
-  "useWhen": "A listing has a tour or walkthrough hosted elsewhere.",
+  "useWhen": "You embed a 3D tour or walkthrough from another site and want nothing loaded until asked.",
   "useInstead": [
     {
       "id": "gallery",
-      "when": "you have photos only"
+      "when": "the photos are your own stills"
+    },
+    {
+      "id": "carousel",
+      "when": "people swipe through a few photos"
+    },
+    {
+      "id": "viewer",
+      "when": "people open photos full screen"
     }
+  ],
+  "context": "A listing page's walkthrough, shown behind a poster photo with a note on where it comes from.",
+  "forces": [
+    "The poster keeps the page fast and private, but the tour needs one more tap.",
+    "The tour comes from another site, so your policy must allow it.",
+    "A slow tour must say so, because the page cannot see its errors."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For your own photos: use a gallery.",
+    "For a video you host.",
+    "When the tour's site cannot be named in your security policy."
   ]
 }

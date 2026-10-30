@@ -26,11 +26,33 @@
   "css": ["search.css"],
   "blocks": ["u-search"],
   "behavior": ["interactions/parts/search.js"],
-  "useWhen": "People look up an area, address or record.",
+  "useWhen": "People type words to find homes, places or records.",
   "useInstead": [
     {
-      "id": "select",
-      "when": "the options are few and fixed"
+      "id": "combobox",
+      "when": "people pick from suggestions as they type"
+    },
+    {
+      "id": "field",
+      "when": "you ask for a value in a form, not a search"
+    },
+    {
+      "id": "searchable-collection",
+      "when": "search sits with filters and results and you want the whole pattern"
     }
+  ],
+  "context": "The bar at the top of the site, the address box on the home page, a filter on a saved-homes list.",
+  "forces": [
+    "One box is quick, but people expect it to find addresses, cities and codes alike.",
+    "The clear button helps, yet it must not take the place of the browser's own.",
+    "It must stay readable on a photo or glass."
+  ],
+  "relationships": {
+    "contains": ["icon", "button"]
+  },
+  "whenNotToUse": [
+    "For choosing from a short fixed list: use a select.",
+    "For form data such as a name: use a field.",
+    "When suggestions must be picked: use a combobox."
   ]
 }

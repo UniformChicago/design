@@ -6,11 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-An action finished and can be undone.
+A short notice confirms an action that just happened, often with Undo.
 
 ## Use instead
 
-- `feedback` when the message must stay on the page.
+- `feedback` when the message must stay on the page, or the server writes it.
+- `dialog` when people must answer before going on.
+- `review` when someone must approve or reject work before it takes effect.
+
+## Where it lives
+
+Home saved, search saved, message sent, listing removed with a chance to undo.
+
+## What it balances
+
+- It does not interrupt, yet it can vanish before it is read, so a toast with a button stays.
+- Placed near the action, it is easy to link to what happened.
+- Several at once become noise, so only three show.
+
+## Contains
+
+`button`
+
+## When not to use it
+
+- For an error people must fix: use feedback in the form.
+- For anything they must not miss.
+- Without a script: use a callout.
 
 ## States
 

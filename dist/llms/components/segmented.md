@@ -6,15 +6,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-People pick one of two to five views or modes.
+People switch between two to five views or modes of the same content, and the choice is the value.
 
 ## Use instead
 
-- `tabs` when each choice shows a different panel.
+- `tabs` when each choice shows its own panel of content.
+- `select` when there are more than five options.
+- `choice` when the options need descriptions, or several may be chosen.
+- `button` when each press is an action, not a value.
+
+## Where it lives
+
+List or map on a results page, for sale or for rent, monthly or yearly on a calculator.
+
+## What it balances
+
+- All options show at once, so the track suits few, short labels.
+- It looks like buttons but behaves as radio buttons: one is always on.
+- Labels that do not fit wrap, which breaks the tidy track.
 
 ## Used inside
 
 `map-list`, `multi-step-intake`
+
+## When not to use it
+
+- For actions: use buttons.
+- For many or long options: use a select.
+- For content sections: use tabs.
 
 ## States
 

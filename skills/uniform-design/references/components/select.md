@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A person picks one option from a longer list.
+People pick one option from a known list, with the browser's own keyboard and form behavior.
 
 ## Use instead
 
-- `choice` when there are only a few options.
+- `combobox` when there are many options and people type to narrow them.
+- `choice` when there are few options and seeing them all helps.
+- `segmented` when two to five modes switch a view.
+
+## Where it lives
+
+State or county in an address form, sort order on a results list, property type in a filter.
+
+## What it balances
+
+- The native menu is dependable on every device, but it can be plain.
+- A styled picker is nicer where supported and falls back where it is not.
+- A long list is easy to scroll on a phone and hard to search.
 
 ## Used inside
 
 `calculator`, `map-list`, `searchable-collection`
+
+## When not to use it
+
+- For picking several: use choice checkboxes.
+- For search-as-you-type over many options: use a combobox.
+- For two or three options: show them with radio buttons.
 
 ## States
 

@@ -22,11 +22,33 @@
   "css": ["slider.css"],
   "blocks": ["u-slider"],
   "behavior": ["interactions/parts/slider.js"],
-  "useWhen": "An approximate value on a scale is enough.",
+  "useWhen": "People choose one value along a range and an approximate value is good enough.",
   "useInstead": [
     {
       "id": "field",
-      "when": "the exact value matters"
+      "when": "people must type an exact number, such as a price range"
+    },
+    {
+      "id": "select",
+      "when": "the values are a short list of fixed steps"
+    },
+    {
+      "id": "calculator",
+      "when": "the sliders feed a result you want to show whole"
     }
+  ],
+  "context": "A mortgage down-payment share, a commute time, the search radius around a place.",
+  "forces": [
+    "Dragging is quick, but it cannot give an exact number.",
+    "A thumb is small, so touch screens get a larger hit area.",
+    "The chosen value must be written beside it, not only drawn."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For a price range: use two number fields.",
+    "For an exact amount: use a field.",
+    "For a choice among named options: use a select or choice."
   ]
 }

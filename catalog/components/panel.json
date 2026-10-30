@@ -26,7 +26,7 @@
   "module": "core",
   "css": ["panel.css"],
   "blocks": ["u-panel"],
-  "useWhen": "Content belongs together and needs a visible edge.",
+  "useWhen": "You group a few related lines of content on one readable surface.",
   "recipes": [
     {
       "title": "A section panel with a meaning",
@@ -41,11 +41,28 @@
   "useInstead": [
     {
       "id": "card",
-      "when": "you show one record as a listing"
+      "when": "the group is one record that people scan in a list and open"
     },
     {
       "id": "table",
       "when": "you show a repeated set of records"
+    },
+    {
+      "id": "facts",
+      "when": "the group is only labels and values"
     }
+  ],
+  "context": "A saved-search summary, a note beside a listing, a notice about a deadline, a calculator's result box.",
+  "forces": [
+    "A surface helps the eye group things, but too many boxes make a page noisy.",
+    "A meaning color helps scanning, yet the words must still say it alone."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "Inside another panel: a divider is enough.",
+    "For one record in a list: use a card.",
+    "To lay out the page: arrange panels with layout classes instead."
   ]
 }
