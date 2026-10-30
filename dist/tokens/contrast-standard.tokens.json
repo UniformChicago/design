@@ -97,6 +97,18 @@
       "$type": "color",
       "$value": "{mode.standard.color.chart-5}"
     },
+    "chart-6": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-6}"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-7}"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "{mode.standard.color.chart-8}"
+    },
     "chart-other": {
       "$type": "color",
       "$value": "{mode.standard.color.chart-other}"

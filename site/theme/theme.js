@@ -652,7 +652,7 @@ function movedTable(label, rows) {
 
 function swatchRow(colors, label) {
   const list = h("ul", { class: "t-chart-colors", "aria-label": label });
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 8; i++) {
     const value = colors[`chart-${i}`];
     if (!value) continue;
     const swatch = h("span", { class: "t-swatch", role: "img", "aria-label": value });

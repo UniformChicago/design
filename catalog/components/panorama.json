@@ -17,7 +17,7 @@
     "No autoplay or inertia. Arrow keys pan, Home resets; drag and visible controls also pan.",
     "Device and screen-reader checks remain unverified."
   ],
-  "verification": ["tests/components/panorama.spec.mjs"],
+  "verification": ["npx playwright test tests/components/panorama.spec.mjs"],
   "introduced": "1.0.0",
   "module": "site",
   "css": ["panorama.css"],

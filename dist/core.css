@@ -146,26 +146,38 @@
   --u-light-more-color-info: #00494d;
   --u-dark-color-info: #2bb3b9;
   --u-dark-more-color-info: #5ad7dd;
-  --u-light-color-chart-1: #4b3d9d;
-  --u-light-more-color-chart-1: #4b3d9d;
-  --u-dark-color-chart-1: #cbcbff;
-  --u-dark-more-color-chart-1: #cbcbff;
-  --u-light-color-chart-2: #9a2a1e;
-  --u-light-more-color-chart-2: #9a2a1e;
-  --u-dark-color-chart-2: #db6656;
-  --u-dark-more-color-chart-2: #db6656;
-  --u-light-color-chart-3: #0070a6;
-  --u-light-more-color-chart-3: #0070a6;
-  --u-dark-color-chart-3: #39b5ff;
-  --u-dark-more-color-chart-3: #39b5ff;
-  --u-light-color-chart-4: #986600;
-  --u-light-more-color-chart-4: #986600;
-  --u-dark-color-chart-4: #e19b1b;
-  --u-dark-more-color-chart-4: #e19b1b;
-  --u-light-color-chart-5: #6b1667;
-  --u-light-more-color-chart-5: #6b1667;
-  --u-dark-color-chart-5: #c16aba;
-  --u-dark-more-color-chart-5: #c16aba;
+  --u-light-color-chart-1: #b64e10;
+  --u-light-more-color-chart-1: #b64e10;
+  --u-dark-color-chart-1: #ff9462;
+  --u-dark-more-color-chart-1: #ff9462;
+  --u-light-color-chart-2: #1f68bc;
+  --u-light-more-color-chart-2: #1f68bc;
+  --u-dark-color-chart-2: #e4f0ff;
+  --u-dark-more-color-chart-2: #e4f0ff;
+  --u-light-color-chart-3: #3d4900;
+  --u-light-more-color-chart-3: #3d4900;
+  --u-dark-color-chart-3: #7b9200;
+  --u-dark-more-color-chart-3: #7b9200;
+  --u-light-color-chart-4: #3245a1;
+  --u-light-more-color-chart-4: #3245a1;
+  --u-dark-color-chart-4: #97b0ff;
+  --u-dark-more-color-chart-4: #97b0ff;
+  --u-light-color-chart-5: #842162;
+  --u-light-more-color-chart-5: #842162;
+  --u-dark-color-chart-5: #ffb8df;
+  --u-dark-more-color-chart-5: #ffb8df;
+  --u-light-color-chart-6: #411172;
+  --u-light-more-color-chart-6: #411172;
+  --u-dark-color-chart-6: #a780e6;
+  --u-dark-more-color-chart-6: #a780e6;
+  --u-light-color-chart-7: #1b0003;
+  --u-light-more-color-chart-7: #1b0003;
+  --u-dark-color-chart-7: #db6371;
+  --u-dark-more-color-chart-7: #db6371;
+  --u-light-color-chart-8: #003239;
+  --u-light-more-color-chart-8: #003239;
+  --u-dark-color-chart-8: #0097aa;
+  --u-dark-more-color-chart-8: #0097aa;
   --u-light-color-chart-other: #636363;
   --u-light-more-color-chart-other: #636363;
   --u-dark-color-chart-other: #aeaeae;
@@ -268,6 +280,9 @@
   --u-color-chart-3: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-3)) var(--u-contrast-standard, var(--u-light-more-color-chart-3))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-3)) var(--u-contrast-standard, var(--u-dark-more-color-chart-3)));
   --u-color-chart-4: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-4)) var(--u-contrast-standard, var(--u-light-more-color-chart-4))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-4)) var(--u-contrast-standard, var(--u-dark-more-color-chart-4)));
   --u-color-chart-5: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-5)) var(--u-contrast-standard, var(--u-light-more-color-chart-5))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-5)) var(--u-contrast-standard, var(--u-dark-more-color-chart-5)));
+  --u-color-chart-6: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-6)) var(--u-contrast-standard, var(--u-light-more-color-chart-6))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-6)) var(--u-contrast-standard, var(--u-dark-more-color-chart-6)));
+  --u-color-chart-7: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-7)) var(--u-contrast-standard, var(--u-light-more-color-chart-7))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-7)) var(--u-contrast-standard, var(--u-dark-more-color-chart-7)));
+  --u-color-chart-8: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-8)) var(--u-contrast-standard, var(--u-light-more-color-chart-8))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-8)) var(--u-contrast-standard, var(--u-dark-more-color-chart-8)));
   --u-color-chart-other: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-other)) var(--u-contrast-standard, var(--u-light-more-color-chart-other))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-other)) var(--u-contrast-standard, var(--u-dark-more-color-chart-other)));
   --u-color-scheme: var(--u-mode-dark, light) var(--u-mode-light, dark);
   --u-state-hover-opacity: var(--u-mode-dark, 0.06) var(--u-mode-light, 0.08);
@@ -911,6 +926,7 @@ a.u-icon-button svg,
   position: relative;
   box-sizing: border-box;
   inline-size: 100%;
+  max-inline-size: none;
   padding: var(--u-space-4) var(--u-space-5);
   padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
   border: 1px solid var(--u-color-border);
@@ -1088,10 +1104,16 @@ a.u-icon-button svg,
 }
 
 .u-overlay__header {
+  position: sticky;
+  inset-block-start: calc(var(--u-overlay-pad) * -1);
+  z-index: var(--u-z-sticky);
+  padding: var(--u-space-3) var(--u-overlay-pad);
+  margin-inline: calc(var(--u-overlay-pad) * -1);
+  background: var(--u-overlay-surface);
   display: flex;
   align-items: center;
   gap: var(--u-space-3);
-  margin-block: 0 var(--u-space-3);
+  margin-block: calc(var(--u-space-3) * -1) var(--u-space-3);
 }
 
 .u-overlay__title {

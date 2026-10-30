@@ -24,7 +24,7 @@ export const budgets = {
   "icons.svg": 11850,
   "icons.json": 10450,
   // Every behavior in one file, for pages that want them all; generous, since each new part lands here too.
-  "interactions.js": 27200,
+  "interactions.js": 32000,
   // The same behaviors one file each (see docs/distribution.md): the core every part needs, held tight, and
   // each part at its measured size plus about 10%.
   "behaviors/core.js": 1550,
@@ -36,6 +36,7 @@ export const budgets = {
   "behaviors/file.js": 1050,
   "behaviors/loading.js": 1100,
   "behaviors/navbar.js": 850,
+  "behaviors/panorama.js": 3600,
   "behaviors/popover.js": 2700,
   "behaviors/gallery.js": 900,
   "behaviors/hotspots.js": 1950,
@@ -48,7 +49,7 @@ export const budgets = {
   "behaviors/table.js": 1250,
   "behaviors/listing.js": 1900, // measured 1721 + 10%
   "behaviors/tabs.js": 1800,
-  "behaviors/toast.js": 2550,
+  "behaviors/toast.js": 2900,
   "behaviors/tour.js": 1450,
   "behaviors/validation.js": 3950,
   "behaviors/viewer.js": 4300,

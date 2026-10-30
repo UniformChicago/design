@@ -284,3 +284,24 @@ eachBundle(["popover"], () => {
     });
   });
 });
+
+test("popover stays with its opener and dismisses when scrolling beneath a sticky header", async ({
+  page,
+}) => {
+  await openKit(
+    page,
+    `<header class="u-shell-header">Header</header><p class="spacer"></p>${popover}<p class="spacer"></p>`,
+    { head: "<style>.u-shell-header{position:sticky;top:0;height:64px}.spacer{height:300px}</style>" },
+  );
+  const trigger = page.getByRole("button", { name: "About this price", exact: true });
+  const panel = page.locator("#popover-price");
+  await expect(panel).not.toBeVisible();
+  await trigger.click();
+  await expect(panel).toBeVisible();
+  await expect(panel).toHaveAttribute("data-u-state", "placed");
+  const initial = await trigger.boundingBox();
+  const floating = await panel.boundingBox();
+  expect(Math.abs(floating.x - initial.x)).toBeLessThan(10);
+  await page.evaluate(() => window.scrollBy(0, 600));
+  await expect.poll(() => isOpen(panel)).toBe(false);
+});

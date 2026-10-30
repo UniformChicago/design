@@ -481,3 +481,13 @@ test("callout variants fill the same example container", async ({ page }) => {
   expect(widths).toHaveLength(4);
   expect(Math.max(...widths) - Math.min(...widths)).toBeLessThan(1);
 });
+
+test("return-to-top control appears only after leaving the first viewport", async ({ page }) => {
+  await page.goto(SITE + "/");
+  const back = page.locator(".s-top");
+  await expect(back).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, window.innerHeight + 100));
+  await expect(back).toBeVisible();
+  await back.click();
+  await expect(back).toBeHidden();
+});

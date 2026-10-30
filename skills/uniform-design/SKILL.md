@@ -143,6 +143,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`navigation`](references/components/navigation.md): Locate the current view in a side rail and let a keyboard skip past repeated navigation.
 - [`pagination`](references/components/pagination.md): Link to the pages of a long result, with the current page marked and a compact form on phones.
 - [`panel`](references/components/panel.md): Group related content into a readable surface.
+- [`panorama`](references/components/panorama.md): Look around a room in a spherical 360-degree view, with native scrolling room images as a fallback.
 - [`popover`](references/components/popover.md): Open a small non-modal panel from a button with the native popover attribute, placed next to its button.
 - [`progress`](references/components/progress.md): Show task completion without relying on color.
 - [`property`](references/components/property.md): Present property information without assuming listing or map services.

@@ -245,6 +245,7 @@ A broker site's listing page, opened from a card or a map: photos first, then pr
           <li><a href="#facts">Facts</a></li>
           <!--slot:nav-plan-->
           <!--slot:nav-tour-->
+          <!--slot:nav-panorama-->
           <li><a href="#location">Location</a></li>
           <li><a href="#costs">Costs</a></li>
           <li><a href="#listed-by">Listed by</a></li>
@@ -261,6 +262,7 @@ A broker site's listing page, opened from a card or a map: photos first, then pr
 
       <!--slot:plan-->
       <!--slot:tour-->
+      <!--slot:panorama-->
 
       <section class="u-listing__section" id="location" aria-labelledby="location-title">
         <h2 class="u-section-heading" id="location-title">Location</h2>

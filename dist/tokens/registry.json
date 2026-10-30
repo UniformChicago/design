@@ -574,6 +574,72 @@
       },
       "description": "Fifth categorical data series"
     },
+    "color.chart-6": {
+      "css": "--u-color-chart-6",
+      "category": "color",
+      "role": "chart",
+      "variant": "6",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": [
+          "color.surface",
+          "color.surface-raised"
+        ]
+      },
+      "description": "Sixth categorical data series"
+    },
+    "color.chart-7": {
+      "css": "--u-color-chart-7",
+      "category": "color",
+      "role": "chart",
+      "variant": "7",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": [
+          "color.surface",
+          "color.surface-raised"
+        ]
+      },
+      "description": "Seventh categorical data series"
+    },
+    "color.chart-8": {
+      "css": "--u-color-chart-8",
+      "category": "color",
+      "role": "chart",
+      "variant": "8",
+      "tier": "sys",
+      "type": "color",
+      "axes": [
+        "brand",
+        "mode",
+        "contrast"
+      ],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": [
+          "color.surface",
+          "color.surface-raised"
+        ]
+      },
+      "description": "Eighth categorical data series"
+    },
     "color.chart-other": {
       "css": "--u-color-chart-other",
       "category": "color",
@@ -1498,6 +1564,9 @@
       "--u-dark-color-chart-3",
       "--u-dark-color-chart-4",
       "--u-dark-color-chart-5",
+      "--u-dark-color-chart-6",
+      "--u-dark-color-chart-7",
+      "--u-dark-color-chart-8",
       "--u-dark-color-chart-other",
       "--u-dark-color-danger",
       "--u-dark-color-danger-container",
@@ -1531,6 +1600,9 @@
       "--u-dark-more-color-chart-3",
       "--u-dark-more-color-chart-4",
       "--u-dark-more-color-chart-5",
+      "--u-dark-more-color-chart-6",
+      "--u-dark-more-color-chart-7",
+      "--u-dark-more-color-chart-8",
       "--u-dark-more-color-chart-other",
       "--u-dark-more-color-danger",
       "--u-dark-more-color-danger-container",
@@ -1564,6 +1636,9 @@
       "--u-light-color-chart-3",
       "--u-light-color-chart-4",
       "--u-light-color-chart-5",
+      "--u-light-color-chart-6",
+      "--u-light-color-chart-7",
+      "--u-light-color-chart-8",
       "--u-light-color-chart-other",
       "--u-light-color-danger",
       "--u-light-color-danger-container",
@@ -1597,6 +1672,9 @@
       "--u-light-more-color-chart-3",
       "--u-light-more-color-chart-4",
       "--u-light-more-color-chart-5",
+      "--u-light-more-color-chart-6",
+      "--u-light-more-color-chart-7",
+      "--u-light-more-color-chart-8",
       "--u-light-more-color-chart-other",
       "--u-light-more-color-danger",
       "--u-light-more-color-danger-container",

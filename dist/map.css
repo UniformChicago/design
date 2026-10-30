@@ -946,7 +946,8 @@ u-map-list {
 }
 
 @media (min-width: 48em) {
-  .u-map__views {
+  .u-map__views,
+  .u-map__dismiss {
     display: none;
   }
 
@@ -957,47 +958,44 @@ u-map-list {
   }
   .u-map__selection {
     position: absolute;
-    inset-block: var(--u-space-3);
-    inset-inline-end: var(--u-space-3);
-    z-index: var(--u-z-raised);
-    inline-size: min(22rem, calc(100% - var(--u-space-6)));
+    inset: 0;
+    min-inline-size: 0;
     display: flex;
   }
-  .u-map__selection[data-u-open="false"] {
+  .u-map__selection:not([data-u-open="true"]) {
     display: none;
   }
 
-  .u-map__stage:has(> .u-map__selection[data-u-open="true"]) {
-    --u-map-panel: calc(22rem + var(--u-space-3) * 2);
-  }
-  .u-map__surface .maplibregl-ctrl-top-right {
-
-    inset-inline-end: var(--u-map-panel, 0px) !important;
+  .u-map__stage:has(> .u-map__selection[data-u-open="true"]) > .u-map__surface {
+    visibility: hidden;
   }
   .u-map__selection > .u-map__sheet {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-inline-size: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
+    min-block-size: 0;
+    overflow: hidden;
     box-sizing: border-box;
-    padding: var(--u-space-4) var(--u-space-5) 0;
+    padding: var(--u-space-4) var(--u-space-5) var(--u-space-5);
     border: 1px solid var(--u-color-border);
     border-radius: var(--u-radius-lg);
     background: var(--u-color-surface-raised);
-    box-shadow: var(--u-elevation-3);
+  }
+  .u-map__sheet > .u-map__detail {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
   }
   .u-map__sheet > * {
     flex-shrink: 0;
   }
   .u-map__sheet > .u-overlay__header {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: var(--u-z-sticky);
-    margin-block: calc(var(--u-space-4) * -1) var(--u-space-2);
-    padding-block: var(--u-space-4) var(--u-space-2);
-    background: inherit;
+    flex: none;
+    margin-block: 0 var(--u-space-4);
+    background: var(--u-overlay-surface);
   }
   .u-map__sheet > .u-overlay__footer {
     margin-block-start: auto;
@@ -1005,6 +1003,9 @@ u-map-list {
 }
 
 @media (max-width: 47.99em) {
+  [data-u-map-back] {
+    display: none;
+  }
   .u-map__selection:has(> .u-sheet__dialog) {
     display: contents;
   }

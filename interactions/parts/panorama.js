@@ -201,6 +201,29 @@ register("panorama", ".u-panorama", (element, { options, listen, cleanups }) => 
       load();
     }),
   );
+  listen(doc, "click", (event) => {
+    if (
+      event.defaultPrevented ||
+      unavailable ||
+      lost ||
+      motion.matches ||
+      event.button ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || element.contains(link)) return;
+    const at = rooms.findIndex((room) => link.getAttribute("href") === `#${room.id}`);
+    if (at < 0) return;
+    event.preventDefault();
+    selected = at;
+    yaw = pitch = 0;
+    load();
+    element.scrollIntoView({ block: "start" });
+  });
   listen(canvas, "keydown", (event) => {
     const actions = {
       ArrowLeft: () => pan(-0.15),

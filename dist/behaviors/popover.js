@@ -26,7 +26,10 @@
       if (!within) {
         floating.dataset.uState = "placed";
         floating.style.left = "0px";
-        if (point || measured) floating.style.top = "0px";
+        if (point || measured) {
+          floating.style.top = "0px";
+          floating.style.removeProperty("position-anchor");
+        }
       }
       if (fit) floating.style.maxBlockSize = "";
       const a = point
@@ -42,12 +45,21 @@
       const view = fit && root.visualViewport;
       const page = floating.ownerDocument.documentElement;
       const [dx, dy] = origin ? [origin.left + within.clientLeft, origin.top + within.clientTop] : [0, 0];
+      const headerFloor = within
+        ? 0
+        : Math.max(
+            0,
+            ...[...floating.ownerDocument.querySelectorAll(".u-shell-header")].map((bar) => {
+              const position = root.getComputedStyle(bar).position;
+              return position === "sticky" || position === "fixed" ? bar.getBoundingClientRect().bottom : 0;
+            }),
+          );
       const [x0, y0, x1, y1] =
         contain && origin
           ? [dx, dy, dx + within.clientWidth, dy + within.clientHeight]
           : [
               0,
-              view ? view.offsetTop : 0,
+              Math.max(headerFloor, view ? view.offsetTop : 0),
               page.clientWidth,
               view ? view.offsetTop + view.height : root.innerHeight,
             ];
@@ -84,17 +96,25 @@
         const openers = [...scope.querySelectorAll(`[popovertarget="${CSS.escape(pop.id)}"]`)];
         let opener = openers[0];
         for (const button of openers) listen(button, "click", () => (opener = button));
-        const follow = () => opener && pop.matches(":popover-open") && place(pop, opener, false, { gap: 8 });
+        const follow = () => {
+          if (!opener || !pop.matches(":popover-open")) return;
+          const box = opener.getBoundingClientRect();
+          const covered = [...doc.querySelectorAll(".u-shell-header")].some((header) => {
+            const position = root.getComputedStyle(header).position;
+            const edge = header.getBoundingClientRect().bottom;
+            return (position === "sticky" || position === "fixed") && edge > 0 && box.top < edge;
+          });
+          if (covered || box.bottom <= 0 || box.top >= root.innerHeight) return pop.hidePopover();
+          place(pop, opener, false, { gap: 8, measured: true });
+        };
         listen(
           pop,
           "beforetoggle",
-          (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8 }),
+          (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8, measured: true }),
         );
         listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
-        if (!anchored) {
-          listen(root, "resize", follow);
-          listen(root, "scroll", follow);
-        }
+        listen(root, "resize", follow);
+        listen(doc, "scroll", follow, { capture: true, passive: true });
         const outside = (target) => !pop.contains(target) && !openers.some((button) => button.contains(target));
         let pressed = false;
         listen(doc, "pointerdown", (event) => (pressed = outside(event.target)));
@@ -107,6 +127,7 @@
           pressed = false;
         });
         cleanups.push(() => {
+          if (pop.matches(":popover-open")) pop.hidePopover();
           unplace(pop);
           delete pop.dataset.uReady;
         });

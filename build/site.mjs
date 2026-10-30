@@ -161,6 +161,9 @@ const COLOR_ROWS = [
       ["chart-3", "Series 3"],
       ["chart-4", "Series 4"],
       ["chart-5", "Series 5"],
+      ["chart-6", "Series 6"],
+      ["chart-7", "Series 7"],
+      ["chart-8", "Series 8"],
       ["chart-other", "All other series"],
     ],
   ],
@@ -280,7 +283,7 @@ function workspaceNav(root, current = "lab") {
 function resourceFooter(root, here = "") {
   const link = (path, label) =>
     `<a href="${root}${path}"${path === here ? ' aria-current="page"' : ""}>${label}</a>`;
-  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}<a class="s-top" href="#main">Back to top</a></footer>`;
+  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></footer>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -556,7 +559,7 @@ const SECTIONS = {
   },
   toast: {
     group: "components",
-    purpose: "A polite confirmation next to where an action happened, with Undo.",
+    purpose: "A viewport-anchored confirmation with configurable placement and Undo.",
     useWhen: "an action finished and can be undone",
     useInstead: "a callout when the message must stay on the page",
   },
@@ -656,6 +659,12 @@ const SECTIONS = {
     useWhen: "a listing has a tour or walkthrough hosted elsewhere",
     useInstead: "a gallery when you have photos only",
   },
+  panorama: {
+    group: "visualizations",
+    purpose: "Look around rooms in 360 degrees using self-hosted panoramas.",
+    useWhen: "a room has an equirectangular image",
+    useInstead: "a gallery for ordinary photos or a tour for a walkthrough",
+  },
   releases: {
     group: "project",
     purpose: "How releases are published and verified.",
@@ -736,6 +745,7 @@ const KEYWORDS = {
   carousel: "carousel, slider of photos, swipe, slideshow, photo strip",
   hotspots: "floor plan, plan, hotspots, site plan, rooms, numbered points",
   tour: "3D tour, walkthrough, virtual tour, video, embed, matterport",
+  panorama: "360, panorama, rooms, spherical view, look around",
   releases: "release, version, changelog, verify download, checksum, upgrade, attestation",
   licensing: "license, apache, fonts license, brand use, legal, open source",
 };

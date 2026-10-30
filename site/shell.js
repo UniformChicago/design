@@ -56,3 +56,15 @@ playground?.addEventListener("click", (event) => {
   if (destination.origin === location.origin && destination.pathname === location.pathname)
     event.preventDefault();
 });
+
+// One quiet return control, shown only once the first viewport is behind the reader.
+const returnLink = document.querySelector(".s-top");
+if (returnLink) {
+  returnLink.dataset.sFloating = "";
+  const updateReturn = () => {
+    returnLink.hidden = window.scrollY < window.innerHeight;
+  };
+  updateReturn();
+  window.addEventListener("scroll", updateReturn, { passive: true });
+  window.addEventListener("resize", updateReturn);
+}

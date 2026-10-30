@@ -201,6 +201,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 - `u-map__photos`
 - `u-gallery__photos`
 - `u-map__summary`
+- `u-group-label`
 - `u-map__layout-line`
 - `u-overlay__footer`
 - `u-segmented`
@@ -887,6 +888,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         >
           <header class="u-overlay__header">
             <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+            <button type="button" class="u-button u-button--quiet" data-u-map-back>Show map</button>
             <button
               type="button"
               class="u-icon-button u-overlay__close u-map__dismiss"
@@ -921,7 +923,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
               ></div>
             </div>
             <div class="u-map__summary">
-              <span class="u-eyebrow" data-u-selection-kind></span>
+              <span class="u-group-label" data-u-selection-kind></span>
               <div class="u-card__head">
                 <p class="u-card__price" data-u-selection-price></p>
                 <span class="u-tag u-card__status" data-u-selection-status></span>

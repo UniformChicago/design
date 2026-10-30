@@ -40,7 +40,7 @@
    end, or both, and it never shrinks below its minimum width to squeeze into the space beside the opener.
    The 8px margin on the far side of the opener keeps it off the viewport edge; a flip moves that margin too. */
 @supports (position-area: block-end) {
-  .u-popover {
+  .u-popover:not([data-u-state="placed"]) {
     inset: auto;
     margin-block: var(--u-overlay-gap);
     margin-inline: 0 8px;

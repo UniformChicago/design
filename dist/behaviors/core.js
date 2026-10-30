@@ -66,10 +66,10 @@
   function mount(scope = document, options = {}) {
     if (mounted.has(scope)) return mounted.get(scope)[1];
     const cleanups = [];
-    const listen = (target, event, fn) => {
+    const listen = (target, event, fn, listenerOptions) => {
       const handler = guard("interactions", fn);
-      target.addEventListener(event, handler);
-      cleanups.push(() => target.removeEventListener(event, handler));
+      target.addEventListener(event, handler, listenerOptions);
+      cleanups.push(() => target.removeEventListener(event, handler, listenerOptions));
     };
     const context = { scope, options, listen, cleanups };
     const dispose = () => {

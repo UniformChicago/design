@@ -55,7 +55,7 @@
       one: "{count} home",
       other: "{count} homes",
     },
-    "mapList.cardSelected": "Selected",
+    "mapList.showMap": "Show map",
     "mapList.viewDetails": "View full details",
     "mapList.loadingTitle": "Bringing the map into view",
     "mapList.loadingCopy": "Keep exploring your results while the map loads.",
@@ -619,8 +619,8 @@
     let trigger = null;
     const summary = root.querySelector("[data-u-map-selection]");
     // The details are a real u-sheet (parts/sheet.js, u-sheet--inline): a side panel from 48em, a sheet
-    // below it. The sheet script owns the snap positions, the handle, the dismissal and the inert page; this
-    // file only opens and closes it with the selection.
+    // below it. The sheet script owns the snap positions, the handle, the dismissal and the inert page;
+    // desktop swaps this pane with the map and keeps the selection when returning to the map.
     const sheet = root.querySelector(".u-map__sheet");
     const phone = matchMedia("(max-width: 47.99em)");
     const showSheet = (open) => sheet && globalThis.UniformInteractions?.sheet?.(sheet, open);
@@ -667,7 +667,8 @@
     function revealDetails(keyboard = false) {
       // An open phone sheet took focus when it opened.
       if (sheetOpen()) return;
-      if (keyboard || phone.matches) details.focus({ preventScroll: true });
+      if (keyboard || phone.matches || trigger?.closest(".u-map__surface"))
+        details.focus({ preventScroll: true });
     }
     function syncLocationView() {
       const card = cards.find((item) => item.dataset.uRecord === selected);
@@ -743,16 +744,9 @@
       cards.forEach((card) => {
         const active = card.dataset.uRecord === id;
         card.dataset.uSelected = String(active);
-        // The listing card's own selected state: data-u-state and a word, never color alone.
+        // The edge and the control's current/pressed state carry selection without adding copy.
         if (active) card.dataset.uState = "selected";
         else if (card.dataset.uState === "selected") delete card.dataset.uState;
-        const marker = card.querySelector(".u-card__selected");
-        if (active && !marker && card.querySelector(".u-card__body")) {
-          const word = document.createElement("span");
-          word.className = "u-card__selected";
-          word.textContent = t("mapList.cardSelected");
-          card.querySelector(".u-card__body").append(word);
-        } else if (!active) marker?.remove();
         const pick = pickOf(card);
         if (pick?.localName === "button") pick.setAttribute("aria-pressed", String(active));
         else if (active) pick?.setAttribute("aria-current", "true");
@@ -1292,11 +1286,20 @@
       (first ? pickOf(first) : (search ?? filter))?.focus({ preventScroll: true });
     });
     function dismiss() {
-      select(null);
+      // Desktop returns to the same map and keeps the selected card and pin. Phone dismissal keeps the
+      // existing sheet contract: closing the sheet clears its selection.
+      if (phone.matches) select(null);
+      else {
+        details.dataset.uOpen = "false";
+        showSheet(false);
+      }
       if (trigger && trigger.getClientRects().length) trigger.focus({ preventScroll: true });
       else (search ?? filter)?.focus({ preventScroll: true });
     }
     listen(root.querySelector("[data-u-map-dismiss]"), "click", dismiss);
+    const back = root.querySelector("[data-u-map-back]");
+    if (back) back.textContent = t("mapList.showMap");
+    listen(back, "click", dismiss);
     const details = root.querySelector(".u-map__selection");
     // A sheet dragged down, closed with its button or with Escape reports it; the selection follows.
     listen(sheet, "uniform:sheet-close", () => {
@@ -1304,7 +1307,7 @@
     });
     listen(root, "keydown", (event) => {
       if (event.target.closest("dialog[open]")) return;
-      if (event.key === "Escape" && selected) {
+      if (event.key === "Escape" && selected && details.dataset.uOpen === "true") {
         event.preventDefault();
         dismiss();
       }
@@ -1449,15 +1452,9 @@
           trigger = control;
           const id = control.dataset.uSelect || control.dataset.uPin;
           const keyboard = event.detail === 0;
-          travel(
-            control,
-            () => {
-              select(id);
-              revealResult(cards.find((card) => card.dataset.uRecord === id));
-              revealDetails(keyboard);
-            },
-            detailPhoto,
-          );
+          select(id);
+          revealResult(cards.find((card) => card.dataset.uRecord === id));
+          revealDetails(keyboard);
         }),
       );
       [...cards, ...pins].forEach((item) => {
@@ -1506,9 +1503,8 @@
           revealResult(card);
           if (card && origin) revealDetails(false);
         };
-        // A marker pressed on the map: its pin is where the photo starts.
-        if (origin && card) travel(origin, apply, detailPhoto);
-        else apply();
+        // Selection leaves the card's photo untouched; only opening the viewer moves a photo.
+        apply();
       },
       setState: setMapState,
       refresh: update,

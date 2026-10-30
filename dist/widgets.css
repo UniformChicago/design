@@ -6,6 +6,12 @@
   --u-series-1: var(--u-color-chart-1);
   --u-series-2: var(--u-color-chart-2);
   --u-series-3: var(--u-color-chart-3);
+  --u-series-4: var(--u-color-chart-4);
+  --u-series-5: var(--u-color-chart-5);
+  --u-series-6: var(--u-color-chart-6);
+  --u-series-7: var(--u-color-chart-7);
+  --u-series-8: var(--u-color-chart-8);
+  --u-series-other: var(--u-color-chart-other);
   display: block;
   inline-size: 100%;
   max-inline-size: var(--u-chart-width);
@@ -62,7 +68,67 @@
   transform: translateY(-0.33em);
 }
 
+.u-bar-chart__bar[data-u-series="4"] {
+  fill: var(--u-series-4);
+}
+
+.u-bar-chart__bar[data-u-series="5"] {
+  fill: var(--u-series-5);
+}
+
+.u-bar-chart__bar[data-u-series="6"] {
+  fill: var(--u-series-6);
+}
+
+.u-bar-chart__bar[data-u-series="7"] {
+  fill: var(--u-series-7);
+}
+
+.u-bar-chart__bar[data-u-series="8"] {
+  fill: var(--u-series-8);
+}
+
+.u-bar-chart__bar[data-u-series="9"] {
+  fill: var(--u-series-other);
+}
+
 @media (forced-colors: active) {
+  .u-bar-chart__bar[data-u-series="4"] {
+    fill: CanvasText;
+    stroke: Canvas;
+    stroke-dasharray: 8 3;
+  }
+
+  .u-bar-chart__bar[data-u-series="5"] {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-dasharray: 8 3 2 3;
+  }
+
+  .u-bar-chart__bar[data-u-series="6"] {
+    fill: CanvasText;
+    stroke: Canvas;
+    stroke-dasharray: 1 3;
+  }
+
+  .u-bar-chart__bar[data-u-series="7"] {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-dasharray: 12 3 2 3;
+  }
+
+  .u-bar-chart__bar[data-u-series="8"] {
+    fill: CanvasText;
+    stroke: Canvas;
+    stroke-dasharray: 4 3 1 3;
+  }
+
+  .u-bar-chart__bar[data-u-series="9"] {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-dasharray: 12 4;
+  }
+
   .u-bar-chart__axis {
     stroke: CanvasText;
   }
@@ -308,6 +374,12 @@
   --u-series-1: var(--u-color-chart-1);
   --u-series-2: var(--u-color-chart-2);
   --u-series-3: var(--u-color-chart-3);
+  --u-series-4: var(--u-color-chart-4);
+  --u-series-5: var(--u-color-chart-5);
+  --u-series-6: var(--u-color-chart-6);
+  --u-series-7: var(--u-color-chart-7);
+  --u-series-8: var(--u-color-chart-8);
+  --u-series-other: var(--u-color-chart-other);
   width: 100%;
   list-style: none;
   padding: 0;
@@ -351,7 +423,61 @@
   opacity: 0.5;
 }
 
+.u-legend__swatch[data-u-series="4"] {
+  background: var(--u-series-4);
+}
+
+.u-legend__swatch[data-u-series="5"] {
+  background: var(--u-series-5);
+}
+
+.u-legend__swatch[data-u-series="6"] {
+  background: var(--u-series-6);
+}
+
+.u-legend__swatch[data-u-series="7"] {
+  background: var(--u-series-7);
+}
+
+.u-legend__swatch[data-u-series="8"] {
+  background: var(--u-series-8);
+}
+
+.u-legend__swatch[data-u-series="9"] {
+  background: var(--u-series-other);
+}
+
 @media (forced-colors: active) {
+  .u-legend__swatch[data-u-series="4"] {
+    background: CanvasText;
+    border: 2px dashed Canvas;
+  }
+
+  .u-legend__swatch[data-u-series="5"] {
+    background: Canvas;
+    border: 2px dashed CanvasText;
+  }
+
+  .u-legend__swatch[data-u-series="6"] {
+    background: CanvasText;
+    border: 2px dashed Canvas;
+  }
+
+  .u-legend__swatch[data-u-series="7"] {
+    background: Canvas;
+    border: 2px dotted CanvasText;
+  }
+
+  .u-legend__swatch[data-u-series="8"] {
+    background: CanvasText;
+    border: 2px dotted Canvas;
+  }
+
+  .u-legend__swatch[data-u-series="9"] {
+    background: Canvas;
+    border: 2px dotted CanvasText;
+  }
+
   .u-legend__swatch,
   .u-legend__swatch[data-u-series="1"] {
     background: Highlight;
@@ -603,6 +729,12 @@
   --u-series-1: var(--u-color-chart-1);
   --u-series-2: var(--u-color-chart-2);
   --u-series-3: var(--u-color-chart-3);
+  --u-series-4: var(--u-color-chart-4);
+  --u-series-5: var(--u-color-chart-5);
+  --u-series-6: var(--u-color-chart-6);
+  --u-series-7: var(--u-color-chart-7);
+  --u-series-8: var(--u-color-chart-8);
+  --u-series-other: var(--u-color-chart-other);
   display: block;
   inline-size: 100%;
   max-inline-size: var(--u-chart-width);
@@ -673,7 +805,67 @@
   stroke-width: 3px;
 }
 
+.u-sparkline__line[data-u-series="4"],
+.u-sparkline__point[data-u-series="4"] {
+  stroke: var(--u-series-4);
+}
+
+.u-sparkline__line[data-u-series="5"],
+.u-sparkline__point[data-u-series="5"] {
+  stroke: var(--u-series-5);
+}
+
+.u-sparkline__line[data-u-series="6"],
+.u-sparkline__point[data-u-series="6"] {
+  stroke: var(--u-series-6);
+}
+
+.u-sparkline__line[data-u-series="7"],
+.u-sparkline__point[data-u-series="7"] {
+  stroke: var(--u-series-7);
+}
+
+.u-sparkline__line[data-u-series="8"],
+.u-sparkline__point[data-u-series="8"] {
+  stroke: var(--u-series-8);
+}
+
+.u-sparkline__line[data-u-series="9"],
+.u-sparkline__point[data-u-series="9"] {
+  stroke: var(--u-series-other);
+}
+
 @media (forced-colors: active) {
+  .u-sparkline__line[data-u-series="4"] {
+    stroke: CanvasText;
+    stroke-dasharray: 8 3;
+  }
+
+  .u-sparkline__line[data-u-series="5"] {
+    stroke: CanvasText;
+    stroke-dasharray: 8 3 2 3;
+  }
+
+  .u-sparkline__line[data-u-series="6"] {
+    stroke: CanvasText;
+    stroke-dasharray: 1 3;
+  }
+
+  .u-sparkline__line[data-u-series="7"] {
+    stroke: CanvasText;
+    stroke-dasharray: 12 3 2 3;
+  }
+
+  .u-sparkline__line[data-u-series="8"] {
+    stroke: CanvasText;
+    stroke-dasharray: 4 3 1 3;
+  }
+
+  .u-sparkline__line[data-u-series="9"] {
+    stroke: CanvasText;
+    stroke-dasharray: 12 4;
+  }
+
   .u-sparkline__axis {
     stroke: CanvasText;
   }

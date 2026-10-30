@@ -820,6 +820,82 @@
     border-block-end: var(--u-current-size) solid Highlight;
   }
 }
+.u-panorama {
+  display: grid;
+  gap: var(--u-space-3);
+  min-inline-size: 0;
+  margin: 0;
+}
+.u-panorama__rooms,
+.u-panorama__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+}
+.u-panorama__rooms a,
+.u-panorama__controls button {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+}
+.u-panorama__rooms [aria-current="true"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.u-panorama__room {
+  min-inline-size: 0;
+  margin: 0;
+  scroll-margin-block-start: var(--u-space-6);
+}
+.u-panorama__strip {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+}
+.u-panorama__strip img {
+  display: block;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: clamp(16rem, 45vw, 28rem);
+}
+.u-panorama__view {
+  display: block;
+  inline-size: 100%;
+  block-size: clamp(18rem, 50vw, 32rem);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.u-panorama__view:active {
+  cursor: grabbing;
+}
+.u-panorama__view:focus-visible,
+.u-panorama__strip:focus-visible {
+  outline: 2px solid var(--u-color-focus);
+  outline-offset: 2px;
+}
+.u-panorama__view[hidden],
+.u-panorama__controls[hidden],
+.u-panorama[data-u-state="interactive"] .u-panorama__room {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .u-panorama[data-u-state="interactive"] .u-panorama__room {
+    display: block;
+  }
+  .u-panorama__view,
+  .u-panorama__controls {
+    display: none;
+  }
+}
+@media (forced-colors: active) {
+  .u-panorama__strip,
+  .u-panorama__view {
+    border-color: CanvasText;
+  }
+}
 .u-property__facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

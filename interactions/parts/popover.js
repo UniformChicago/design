@@ -38,7 +38,10 @@ function place(floating, anchor, tooltip, options = {}) {
     floating.dataset.uState = "placed";
     // Measured at the start edge, where it has the whole width: its size must not depend on where it was.
     floating.style.left = "0px";
-    if (point || measured) floating.style.top = "0px";
+    if (point || measured) {
+      floating.style.top = "0px";
+      floating.style.removeProperty("position-anchor");
+    }
   }
   if (fit) floating.style.maxBlockSize = "";
   const a = point
@@ -122,7 +125,7 @@ register(
     listen(
       pop,
       "beforetoggle",
-      (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8 }),
+      (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8, measured: true }),
     );
     listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
     listen(root, "resize", follow);
@@ -139,6 +142,7 @@ register(
       pressed = false;
     });
     cleanups.push(() => {
+      if (pop.matches(":popover-open")) pop.hidePopover();
       unplace(pop);
       delete pop.dataset.uReady;
     });

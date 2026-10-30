@@ -9,8 +9,7 @@
 //             (an element with no box, such as a hidden button, counts as absent: its nearest visible
 //             ancestor stands in)
 //   onclose   a function called when the toast leaves, however it left
-//   timeout   milliseconds before it leaves (default 6000); a toast with a button stays until it is
-//             dismissed (default 0), so a keyboard user can always reach its Undo
+//   timeout   milliseconds before it leaves (default 6000, including Undo); 0 opts into persistence
 // The time stops while the pointer is over the region or focus is in it, and starts again in full after.
 // At most three toasts show; a fourth sends the oldest away. While a modal dialog is open the region moves
 // into it (the rest of the page is inert), and back to the page when it closes. Returns { close }.
@@ -160,7 +159,7 @@ function toast(message, options = {}) {
   else if (options.action)
     button(String(options.action.label), "u-button u-button--quiet", options.action.run);
   button(t("toast.close"), "u-toast__close");
-  const wait = options.timeout ?? (run ? 0 : 6000);
+  const wait = options.timeout ?? 6000;
   let timer = 0;
   const entry = {
     hold: () => root.clearTimeout(timer),

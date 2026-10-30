@@ -610,27 +610,27 @@ Price history of a home, median price by month for a neighborhood, a small trend
 
 - For one figure with its change: use stats.
 - For exact lookup or sorting: use a table.
-- For more than three series: split it into several charts.
+- For more than eight named series: split it into several charts to preserve individual names.
 
 Maturity: preview. States: default, empty, thinned-labels, data-table, forced-colors, long-labels.
 
 - Draw from data with charts.js: UniformCharts.draw(element, { type, title, labels, series }) for live data, or UniformCharts.render(spec) to write static SVG at build time. The rendered markup works without JavaScript.
-- Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Up to three series (a fourth throws a RangeError rather than reusing a color); bars start at zero and take no negative values.
+- Types are bar, stacked and line; add spark: true to a line for a compact sparkline with its first, last, highest and lowest points labeled. Eight named series; additional series are summed into a neutral Other series (unknown inputs remain unknown); bars start at zero and take no negative values.
 - A value of null is unknown, never zero: a line breaks with no vertex, a bar is not drawn, and a dash labeled Unknown (a title inside the text) stands where the mark would be; the aria-label and the data table say Unknown, and the scale comes from the known values. A stacked chart refuses null, since its total would be invented. With no known value at all the chart shows its No data state.
 - The chart declares its scale in data-u-domain and data-u-range, and every value text carries data-u-states, the number it states. The lint (lintDesign, rule chart-honesty) checks these and nothing else: every rect and circle carries a numeric data-u-value inside the domain; each bar is as tall as its value, starts at zero and ends where its value puts it (a stacked bar on the sum of the segments below it); each point is at the y its value gives; every line vertex lies inside the plot and each point sits on a vertex of its own line; each value text states the value of the mark under it (a stack's total) and its digits read as that number to within one unit of the last digit; a mark may be missing only where a value text states data-u-states="unknown" (null). It does not check axis labels, colors, legends or the text alternative.
 - Marks are scaled with the chart; text is drawn outside the scaled plot, so labels and values stay at the label type size at every width. Numbers are truncated to the digits shown, never rounded up, so a compact label reads 1.9K for 1,999.
 - Labels never overlap. Each value or category text that would touch a more important one at a narrow width carries data-u-min, the chart's own width in rem (12 to 48, or 99 for never) below which the stylesheet does not draw it; the most important text (the largest value, the ends) is always drawn, and the rest thin out evenly as the chart narrows. The thinning is decided from the data when the chart is drawn, so it is the same in static markup and with scripts off. The aria-label states every value, and so does the data table.
 - Add table: true to the spec for a data table in a native disclosure (details.u-chart__data) after the chart: the same numbers in a named, keyboard-reachable region, readable by table navigation. The summary is the control; it is focusable without scripts.
-- Forced colors: the three series keep apart without color (fill, outline and, for lines, dash pattern), and the legend carries the series name in text. Series colors are the chart roles, which the color engine keeps apart from each other and from the status roles under simulated color-vision deficiencies at the floors in tokens/system.json; a plot area never uses a status color.
+- Forced colors: series retain fill/outline or line-dash cues alongside the named legend and optional data table, and the legend carries the series name in text. Series colors are the chart roles, which the color engine keeps apart from each other and from the status roles under simulated color-vision deficiencies at the floors in tokens/system.json; a plot area never uses a status color.
 - The svg is role img with an aria-label that states every value. Give each chart a visible caption that names the unit and the period.
-- Label series with a legend; color is never the only cue. Series colors are tokens, never status colors; to change them set --u-series-1 to --u-series-3 on the chart and on its legend.
+- Label series with a legend; color is never the only cue. Series colors are tokens, never status colors; to change them set --u-series-1 to --u-series-8 and --u-series-other on the chart and on its legend.
 - Format numbers with the spec format option (Intl.NumberFormat options); the locale comes from the nearest lang attribute. Override the built-in words with the strings option.
 
 Dependencies: design.css, widgets.css, charts.js (only to draw from live data).
 
-Customization: Data, Labels, Number format, --u-series-1, --u-series-2, --u-series-3, --u-chart-width.
+Customization: Data, Labels, Number format, --u-series-1, --u-series-2, --u-series-3, --u-series-4, --u-series-5, --u-series-6, --u-series-7, --u-series-8, --u-series-other, --u-chart-width.
 
-Limitations: At most three series (more throws a RangeError) and about a dozen categories; stacked bars label the total, not each segment. Hover details and zoom are not provided; every value is in the aria-label and, with table: true, in the data table. Thinning hides text by the chart's width, not by what is beside it on the page; at 12rem or narrower a chart keeps only its most important labels. The status-versus-chart color distance under simulated color-vision deficiencies has a no-regression floor, not a comfortable margin: a light-mode increased-contrast chart color sits very close to the info role for some deficiencies. Charts therefore never draw status colors and never rely on color alone. Plots are drawn left to right in every writing direction, as time axes usually are; the surrounding text, the data table and the comparison matrix follow the page direction.
+Limitations: Eight named series plus Other and about a dozen categories; stacked bars label the total, not each segment. Hover details and zoom are not provided; every value is in the aria-label and, with table: true, in the data table. Thinning hides text by the chart's width, not by what is beside it on the page; at 12rem or narrower a chart keeps only its most important labels. The status-versus-chart color distance under simulated color-vision deficiencies has a no-regression floor, not a comfortable margin: the minimum measured chart/status gap exceeds the declared floor but can still look close for some deficiencies. Charts therefore never draw status colors and never rely on color alone. Plots are drawn left to right in every writing direction, as time axes usually are; the surrounding text, the data table and the comparison matrix follow the page direction.
 
 ```html
 <div class="u-stack">
@@ -2780,6 +2780,107 @@ Limitations: A static surface: it does not collapse, drag or resize. Screen read
 </div>
 ```
 
+## panorama: Panorama
+
+Look around a room in a spherical 360-degree view, with native scrolling room images as a fallback.
+
+### Use when
+
+People need to look around rooms captured as equirectangular 360-degree images.
+
+### Use instead
+
+- `gallery` when the images are ordinary photographs.
+- `tour` when the walkthrough is an embedded tour or video.
+
+### Where it lives
+
+A property detail page with a room selector and self-hosted panoramic images.
+
+### What it balances
+
+- Spherical projection needs WebGL; native horizontal strips keep every room available.
+- Explicit gestures avoid automatic movement and continuous rendering.
+
+### When not to use it
+
+- For ordinary perspective photographs.
+- When the images are not equirectangular.
+
+Maturity: preview. States: native strips, loading, interactive, image error, context loss, reduced motion.
+
+- A labelled .u-panorama figure, a .u-panorama__rooms navigation with one anchor per .u-panorama__room, and a same-origin equirectangular image per room.
+- Each room needs a stable id, descriptive image alt, and a labelled keyboard-focusable .u-panorama__strip.
+- Load behaviors/core.js and behaviors/panorama.js, then call UniformInteractions.mount().
+
+Dependencies: design.css, behaviors/core.js, behaviors/panorama.js.
+
+Customization: Uses shared space, color and radius tokens; no component-specific custom properties..
+
+Limitations: WebGL support is optional; no JavaScript, reduced motion, texture errors and context loss retain native horizontal strips. No autoplay or inertia. Arrow keys pan, Home resets; drag and visible controls also pan. Device and screen-reader checks remain unverified.
+
+```html
+<figure class="u-panorama" aria-label="Look around the Bungalow">
+  <nav class="u-panorama__rooms" aria-label="Choose a room">
+    <a class="u-button u-button--quiet" href="#look-living">Living room</a>
+    <a class="u-button u-button--quiet" href="#look-kitchen">Kitchen</a>
+    <a class="u-button u-button--quiet" href="#look-primary-bedroom">Primary bedroom</a>
+  </nav>
+  <figure class="u-panorama__room" id="look-living">
+    <div
+      class="u-panorama__strip"
+      role="region"
+      aria-label="Living room panorama; scroll horizontally"
+      tabindex="0"
+    >
+      <img
+        src="/design/media/bungalow/pano-living-2048.webp"
+        alt="Seamless 360-degree equirectangular architectural blueprint panorama of the open living and dining room"
+        width="2048"
+        height="1024"
+      />
+    </div>
+    <figcaption>Living room</figcaption>
+  </figure>
+  <figure class="u-panorama__room" id="look-kitchen">
+    <div
+      class="u-panorama__strip"
+      role="region"
+      aria-label="Kitchen panorama; scroll horizontally"
+      tabindex="0"
+    >
+      <img
+        src="/design/media/bungalow/pano-kitchen-2048.webp"
+        alt="Seamless 360-degree equirectangular architectural blueprint panorama of the renovated kitchen"
+        width="2048"
+        height="1024"
+      />
+    </div>
+    <figcaption>Kitchen</figcaption>
+  </figure>
+  <figure class="u-panorama__room" id="look-primary-bedroom">
+    <div
+      class="u-panorama__strip"
+      role="region"
+      aria-label="Primary bedroom panorama; scroll horizontally"
+      tabindex="0"
+    >
+      <img
+        src="/design/media/bungalow/pano-primary-bedroom-2048.webp"
+        alt="Seamless 360-degree equirectangular architectural blueprint panorama of the rear primary suite"
+        width="2048"
+        height="1024"
+      />
+    </div>
+    <figcaption>Primary bedroom</figcaption>
+  </figure>
+  <figcaption class="u-hint">
+    AI-generated sample. Drag to look around or use the arrow keys; Home resets the view. Without the
+    interactive view, scroll each room image horizontally.
+  </figcaption>
+</figure>
+```
+
 ## popover: Popover
 
 Open a small non-modal panel from a button with the native popover attribute, placed next to its button.
@@ -4054,15 +4155,15 @@ Home saved, search saved, message sent, listing removed with a chance to undo.
 Maturity: preview. States: shown, with-undo, paused, stacked, dismissed, long-content.
 
 - Call UniformInteractions.toast(message, { undo, action: { label, run }, near, timeout }). It writes into the page's one toast region (div.u-toaster role="status" aria-live="polite"; the script adds one if missing), so it is announced politely and never takes focus.
-- undo adds an Undo button (a real button) that calls it and closes the toast. A toast with a button stays until it is dismissed (timeout 0), so a keyboard user can always reach Undo; a plain one leaves after 6 s (timeout sets it). The time stops while the pointer is over the region or focus is in it.
-- At most three show; a fourth sends the oldest away. On a phone toasts sit at the bottom, by the thumb; from 40em the stack appears next to the element passed as near, below it or above it where it would not fit, always inside the viewport. While a modal dialog is open the region moves into it, so Undo is reachable.
+- undo adds an Undo button (a real button) that calls it and closes the toast. All toasts leave after 6 s by default, including Undo notices; timeout sets another duration and timeout: 0 explicitly makes a notice persistent. The time stops while the pointer is over the region or focus is in it.
+- At most three show; a fourth sends the oldest away. Placement is configurable and viewport-anchored by default. While a modal dialog is open the region moves into it, so Undo is reachable.
 - A toast floats above the page: a raised surface lifted one step, a visible edge, the elevation-3 shadow and a short rise-and-fade on enter (transform and opacity only; none under reduced motion), so it never reads as part of the layout beneath it.
 - Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close).
-- One placement rule: from 40em next to the element passed as near, never under a sticky header (the script keeps it below .u-shell-header and below the px length --u-overlay-offset-block-start set on .u-toaster); on a phone, or with no near, bottom-center above the safe area. The Undo button is a quiet button with primary text, a strong edge and weight 600, so it never reads as disabled.
+- Toasts anchor to the viewport at bottom-center by default. Set placement per call or data-u-toast-placement on the region for top/bottom and logical start/center/end positions. Element-relative placement requires placement: near and near: element.
 
 Dependencies: design.css, behaviors/core.js, behaviors/toast.js.
 
-Customization: Message, Undo or one action, near, timeout, Strings toast.undo and toast.close.
+Customization: Message, Undo or one action, near, timeout, Strings toast.undo and toast.close, placement: bottom-start, bottom-center, bottom-end, top-start, top-center, top-end, near.
 
 Limitations: Needs the script; a message the server renders is a callout. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
@@ -5661,6 +5762,7 @@ Integration:
         >
           <header class="u-overlay__header">
             <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+            <button type="button" class="u-button u-button--quiet" data-u-map-back>Show map</button>
             <button
               type="button"
               class="u-icon-button u-overlay__close u-map__dismiss"
@@ -5695,7 +5797,7 @@ Integration:
               ></div>
             </div>
             <div class="u-map__summary">
-              <span class="u-eyebrow" data-u-selection-kind></span>
+              <span class="u-group-label" data-u-selection-kind></span>
               <div class="u-card__head">
                 <p class="u-card__price" data-u-selection-price></p>
                 <span class="u-tag u-card__status" data-u-selection-status></span>
@@ -6261,6 +6363,7 @@ Limitations: The forms send nothing: the page confirms locally and says so. Cost
           <li><a href="#facts">Facts</a></li>
           <!--slot:nav-plan-->
           <!--slot:nav-tour-->
+          <!--slot:nav-panorama-->
           <li><a href="#location">Location</a></li>
           <li><a href="#costs">Costs</a></li>
           <li><a href="#listed-by">Listed by</a></li>
@@ -6277,6 +6380,7 @@ Limitations: The forms send nothing: the page confirms locally and says so. Cost
 
       <!--slot:plan-->
       <!--slot:tour-->
+      <!--slot:panorama-->
 
       <section class="u-listing__section" id="location" aria-labelledby="location-title">
         <h2 class="u-section-heading" id="location-title">Location</h2>

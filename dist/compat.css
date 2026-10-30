@@ -615,7 +615,7 @@ a.u-shell-icon svg,
   }
   .u-card[data-state="selected"] .u-card__selected {
   display: inline-block;
-  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
   }
   .u-card[data-state="unavailable"] .u-card__media > img {
   opacity: 0.55;
@@ -659,6 +659,19 @@ a.u-shell-icon svg,
   position: fixed;
   inset: auto;
   margin: 0;
+  }
+  @supports (position-area: block-end) {
+    .u-popover:not([data-state="placed"]) {
+    inset: auto;
+    margin-block: var(--u-overlay-gap);
+    margin-inline: 0 8px;
+    min-inline-size: min(16rem, calc(100vw - 16px));
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+    }
   }
   .u-review:is([data-state="approved"], [data-state="rejected"], [data-state="applying"]) .u-review__actions {
   display: none;
@@ -908,6 +921,14 @@ a.u-shell-icon svg,
     border-color: var(--u-color-border-strong);
     }
   }
+  .u-panorama[data-state="interactive"] .u-panorama__room {
+  display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .u-panorama[data-state="interactive"] .u-panorama__room {
+    display: block;
+    }
+  }
   .u-property-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1107,7 +1128,49 @@ a.u-shell-icon svg,
   .u-legend .u-legend-item--excluded {
   opacity: 0.5;
   }
+  .u-legend-color[data-u-series="4"] {
+  background: var(--u-series-4);
+  }
+  .u-legend-color[data-u-series="5"] {
+  background: var(--u-series-5);
+  }
+  .u-legend-color[data-u-series="6"] {
+  background: var(--u-series-6);
+  }
+  .u-legend-color[data-u-series="7"] {
+  background: var(--u-series-7);
+  }
+  .u-legend-color[data-u-series="8"] {
+  background: var(--u-series-8);
+  }
+  .u-legend-color[data-u-series="9"] {
+  background: var(--u-series-other);
+  }
   @media (forced-colors: active) {
+    .u-legend-color[data-u-series="4"] {
+    background: CanvasText;
+    border: 2px dashed Canvas;
+    }
+    .u-legend-color[data-u-series="5"] {
+    background: Canvas;
+    border: 2px dashed CanvasText;
+    }
+    .u-legend-color[data-u-series="6"] {
+    background: CanvasText;
+    border: 2px dashed Canvas;
+    }
+    .u-legend-color[data-u-series="7"] {
+    background: Canvas;
+    border: 2px dotted CanvasText;
+    }
+    .u-legend-color[data-u-series="8"] {
+    background: CanvasText;
+    border: 2px dotted Canvas;
+    }
+    .u-legend-color[data-u-series="9"] {
+    background: Canvas;
+    border: 2px dotted CanvasText;
+    }
     .u-legend-color,
 .u-legend-color.u-legend-color--pi {
     background: Highlight;
@@ -1837,6 +1900,9 @@ a.u-shell-icon svg,
   object-fit: cover;
   }
   @media (min-width: 48em) {
+    .u-property-dismiss {
+    display: none;
+    }
     .u-map-results .u-card--horizontal > .u-card__media {
     align-self: stretch;
     aspect-ratio: auto;
@@ -1844,38 +1910,34 @@ a.u-shell-icon svg,
     }
     .u-map-selection {
     position: absolute;
-    inset-block: var(--u-space-3);
-    inset-inline-end: var(--u-space-3);
-    z-index: var(--u-z-raised);
-    inline-size: min(22rem, calc(100% - var(--u-space-6)));
+    inset: 0;
+    min-inline-size: 0;
     display: flex;
     }
-    .u-map-selection[data-u-open="false"] {
+    .u-map-selection:not([data-u-open="true"]) {
     display: none;
     }
-    .u-map__stage:has(> .u-map-selection[data-u-open="true"]) {
-    --u-map-panel: calc(22rem + var(--u-space-3) * 2);
-    }
-    .u-map-surface .maplibregl-ctrl-top-right {
-
-    inset-inline-end: var(--u-map-panel, 0px) !important;
+    .u-map__stage:has(> .u-map-selection[data-u-open="true"]) > .u-map-surface {
+    visibility: hidden;
     }
     .u-map-selection > .u-map__sheet {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-inline-size: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
+    min-block-size: 0;
+    overflow: hidden;
     box-sizing: border-box;
-    padding: var(--u-space-4) var(--u-space-5) 0;
+    padding: var(--u-space-4) var(--u-space-5) var(--u-space-5);
     border: 1px solid var(--u-color-border);
     border-radius: var(--u-radius-lg);
     background: var(--u-color-surface-raised);
-    box-shadow: var(--u-elevation-3);
     }
   }
   @media (max-width: 47.99em) {
+    [data-map-back] {
+    display: none;
+    }
     .u-map-selection:has(> .u-sheet__dialog) {
     display: contents;
     }
@@ -2004,6 +2066,9 @@ a.u-shell-icon svg,
   --u-color-chart-3: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-3)) var(--u-contrast-standard, var(--u-light-more-color-chart-3))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-3)) var(--u-contrast-standard, var(--u-dark-more-color-chart-3)));
   --u-color-chart-4: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-4)) var(--u-contrast-standard, var(--u-light-more-color-chart-4))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-4)) var(--u-contrast-standard, var(--u-dark-more-color-chart-4)));
   --u-color-chart-5: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-5)) var(--u-contrast-standard, var(--u-light-more-color-chart-5))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-5)) var(--u-contrast-standard, var(--u-dark-more-color-chart-5)));
+  --u-color-chart-6: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-6)) var(--u-contrast-standard, var(--u-light-more-color-chart-6))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-6)) var(--u-contrast-standard, var(--u-dark-more-color-chart-6)));
+  --u-color-chart-7: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-7)) var(--u-contrast-standard, var(--u-light-more-color-chart-7))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-7)) var(--u-contrast-standard, var(--u-dark-more-color-chart-7)));
+  --u-color-chart-8: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-8)) var(--u-contrast-standard, var(--u-light-more-color-chart-8))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-8)) var(--u-contrast-standard, var(--u-dark-more-color-chart-8)));
   --u-color-chart-other: var(--u-mode-dark, var(--u-contrast-more, var(--u-light-color-chart-other)) var(--u-contrast-standard, var(--u-light-more-color-chart-other))) var(--u-mode-light, var(--u-contrast-more, var(--u-dark-color-chart-other)) var(--u-contrast-standard, var(--u-dark-more-color-chart-other)));
   --u-color-scheme: var(--u-mode-dark, light) var(--u-mode-light, dark);
   --u-state-hover-opacity: var(--u-mode-dark, 0.06) var(--u-mode-light, 0.08);

@@ -450,3 +450,23 @@ test("a fragment's interactions.js line becomes the exact core and part files, w
   for (const item of [...catalog.components, ...catalog.patterns])
     assert.ok(!item.dependencies.some((d) => d.startsWith("interactions.js")), item.id);
 });
+
+test("listeners preserve capture options and remove the exact subscription on disposal", () => {
+  const { api, scope, context } = harness({
+    capture: `register("capture", ".boom", (element, {listen}) => { listen(target, "scroll", () => {}, {capture:true, passive:true}); });`,
+  });
+  const added = [],
+    removed = [];
+  context.target = {
+    addEventListener: (...args) => added.push(args),
+    removeEventListener: (...args) => removed.push(args),
+  };
+  const dispose = api.mount(scope);
+  assert.equal(added.length, 1);
+  assert.equal(added[0][2].capture, true);
+  assert.equal(added[0][2].passive, true);
+  dispose();
+  assert.equal(removed.length, 1);
+  assert.equal(removed[0][1], added[0][1]);
+  assert.equal(removed[0][2], added[0][2]);
+});

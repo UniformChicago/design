@@ -152,7 +152,7 @@ function plan(property, root) {
   const legend = linked
     .map(
       (room) =>
-        `<li><a href="${media(byRoom.get(room)[0].webp["1600"])}" data-u-plan-room="${room}">${esc(ROOM_NAMES[room] ?? room)} <span class="u-gallery__count">${plural(byRoom.get(room).length, "photo")}</span></a></li>`,
+        `<li><a href="${media(byRoom.get(room)[0].webp["1600"])}" data-u-plan-room="${room}">${esc(ROOM_NAMES[room] ?? room)} <span class="u-gallery__count">${plural(byRoom.get(room).length, "photo")}</span></a>${property.media.panoramas?.some((p) => p.id.endsWith(`-${room}`)) ? ` <a href="#look-${esc(property.media.panoramas.find((p) => p.id.endsWith(`-${room}`)).id)}">Look around ${esc(ROOM_NAMES[room] ?? room)}</a>` : ""}</li>`,
     )
     .join("\n          ");
   return {

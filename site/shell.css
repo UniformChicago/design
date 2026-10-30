@@ -394,7 +394,7 @@ html {
 }
 
 /* One viewport-level return control, shared by every docs page. */
-.s-top {
+.s-top[data-s-floating] {
   position: fixed;
   inset-inline-end: var(--u-space-4);
   inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
@@ -406,4 +406,16 @@ html {
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-sm);
   background: var(--u-color-surface);
+}
+
+.s-top[data-s-floating] {
+  gap: var(--u-space-2);
+  border-radius: var(--u-radius-full);
+  box-shadow: var(--u-elevation-2);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+.s-top[hidden] {
+  display: none;
 }

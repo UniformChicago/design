@@ -34,6 +34,7 @@
         delete region.dataset.uState;
         region.style.removeProperty("top");
         region.style.removeProperty("left");
+        if (region.dataset.uToastPlacement?.startsWith("top-")) region.style.top = `${floor(region)}px`;
         return;
       }
       region.dataset.uState = "placed";
@@ -95,6 +96,19 @@
       const doc = near?.ownerDocument || root.document;
       const fresh = !doc.querySelector(".u-toaster");
       const region = toaster(doc);
+      const placements = [
+        "bottom-start",
+        "bottom-center",
+        "bottom-end",
+        "top-start",
+        "top-center",
+        "top-end",
+        "near",
+      ];
+      const placement = options.placement ?? region.dataset.uToastPlacement ?? "bottom-center";
+      if (!placements.includes(placement)) throw new TypeError("Invalid toast placement");
+      region.dataset.uToastPlacement = placement;
+      placedNear = placement === "near" ? near || null : null;
       const t = translate(near || region, options);
       const item = doc.createElement("div");
       item.className = "u-toast";
@@ -131,7 +145,7 @@
       else if (options.action)
         button(String(options.action.label), "u-button u-button--quiet", options.action.run);
       button(t("toast.close"), "u-toast__close");
-      const wait = options.timeout ?? (run ? 0 : 6000);
+      const wait = options.timeout ?? 6000;
       let timer = 0;
       const entry = {
         hold: () => root.clearTimeout(timer),
@@ -158,7 +172,7 @@
       entry.close = close;
       toasts.push(entry);
       while (toasts.length > 3) toasts[0].close();
-      placedNear = near || null;
+
       const show = () => {
         if (!toasts.includes(entry)) return;
         host(region);

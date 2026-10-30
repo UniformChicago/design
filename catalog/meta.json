@@ -108,6 +108,9 @@
       "UniformDesignCatalog": "The component catalog as a script (dist/catalog.js)."
     },
     "attributes": {
+      "data-u-map-back": {
+        "description": "Returns from desktop listing details to the map, keeping selection."
+      },
       "data-u-toast-placement": {
         "description": "Toast stack placement: bottom-start, bottom-center (default), bottom-end, top-start, top-center, top-end, or near for opt-in element anchoring."
       },

@@ -24,7 +24,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## color
 
-`--u-color-border`, `--u-color-border-strong`, `--u-color-brand`, `--u-color-chart-1`, `--u-color-chart-2`, `--u-color-chart-3`, `--u-color-chart-4`, `--u-color-chart-5`, `--u-color-chart-other`, `--u-color-danger`, `--u-color-danger-container`, `--u-color-focus`, `--u-color-info`, `--u-color-info-container`, `--u-color-inverse-surface`, `--u-color-link`, `--u-color-neutral-container`, `--u-color-on-inverse-surface`, `--u-color-on-primary`, `--u-color-on-surface`, `--u-color-on-surface-muted`, `--u-color-primary`, `--u-color-scheme`, `--u-color-scrim`, `--u-color-success`, `--u-color-success-container`, `--u-color-surface`, `--u-color-surface-raised`, `--u-color-track`, `--u-color-warning`, `--u-color-warning-container`
+`--u-color-border`, `--u-color-border-strong`, `--u-color-brand`, `--u-color-chart-1`, `--u-color-chart-2`, `--u-color-chart-3`, `--u-color-chart-4`, `--u-color-chart-5`, `--u-color-chart-6`, `--u-color-chart-7`, `--u-color-chart-8`, `--u-color-chart-other`, `--u-color-danger`, `--u-color-danger-container`, `--u-color-focus`, `--u-color-info`, `--u-color-info-container`, `--u-color-inverse-surface`, `--u-color-link`, `--u-color-neutral-container`, `--u-color-on-inverse-surface`, `--u-color-on-primary`, `--u-color-on-surface`, `--u-color-on-surface-muted`, `--u-color-primary`, `--u-color-scheme`, `--u-color-scrim`, `--u-color-success`, `--u-color-success-container`, `--u-color-surface`, `--u-color-surface-raised`, `--u-color-track`, `--u-color-warning`, `--u-color-warning-container`
 
 ## current
 
@@ -84,7 +84,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## map
 
-`--u-map-height`, `--u-map-panel`
+`--u-map-height`
 
 ## media
 
@@ -112,7 +112,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## series
 
-`--u-series-1`, `--u-series-2`, `--u-series-3`
+`--u-series-1`, `--u-series-2`, `--u-series-3`, `--u-series-4`, `--u-series-5`, `--u-series-6`, `--u-series-7`, `--u-series-8`, `--u-series-other`
 
 ## sheet
 

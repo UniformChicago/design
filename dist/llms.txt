@@ -117,6 +117,7 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Navigation](https://design.uniformrealestate.com/dist/llms/components/navigation.md): Locate the current view in a side rail and let a keyboard skip past repeated navigation.
 - [Pagination](https://design.uniformrealestate.com/dist/llms/components/pagination.md): Link to the pages of a long result, with the current page marked and a compact form on phones.
 - [Panel](https://design.uniformrealestate.com/dist/llms/components/panel.md): Group related content into a readable surface.
+- [Panorama](https://design.uniformrealestate.com/dist/llms/components/panorama.md): Look around a room in a spherical 360-degree view, with native scrolling room images as a fallback.
 - [Popover](https://design.uniformrealestate.com/dist/llms/components/popover.md): Open a small non-modal panel from a button with the native popover attribute, placed next to its button.
 - [Progress](https://design.uniformrealestate.com/dist/llms/components/progress.md): Show task completion without relying on color.
 - [Property facts](https://design.uniformrealestate.com/dist/llms/components/property.md): Present property information without assuming listing or map services.

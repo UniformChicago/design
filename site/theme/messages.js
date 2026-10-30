@@ -174,7 +174,7 @@ export const EN = {
   "theme.checks.colFrosted": "Frosted",
   "theme.checks.colGlass": "Glass",
   "theme.checks.colSolid": "Solid",
-  "theme.checks.cvdIntro": "The five chart colors and the status colors stay apart under {types}.",
+  "theme.checks.cvdIntro": "The eight chart colors and the status colors stay apart under {types}.",
   "theme.checks.cvdTypes": "normal vision, protanopia, deuteranopia and tritanopia",
   "theme.checks.colSmallest": "Smallest difference",
   "theme.checks.colWithOther": "Against the other color",

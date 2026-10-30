@@ -56,14 +56,14 @@ Desktop map results use a details pane in place of the map, with **Show map** re
 
 A destructive dialog labels its primary with the verb and the object (`Delete sample`), uses `u-button--danger`, and leaves the quiet cancel as the first focus.
 
-A toast has one placement rule: next to the element that acted from 40em, never under a sticky header, and bottom-center above the safe area on a phone. Set `--u-overlay-offset-block-start` (px) on `.u-toaster` if a sticky bar other than `.u-shell-header` sits at the top.
+Toasts anchor to the viewport at bottom-center by default. Configure `placement` per call or `data-u-toast-placement` on the region: `top-start`, `top-center`, `top-end`, `bottom-start`, `bottom-center`, or `bottom-end`. Logical start/end follow the page direction. Element-relative placement is an explicit `placement: "near"` option with `near: element`. Set `--u-overlay-offset-block-start` (px) on `.u-toaster` if a sticky bar other than `.u-shell-header` sits at the top.
 
 ## Overlays and layering
 
 - Popovers, menus and tooltips never lock page scroll and never trap focus. Only a modal dialog and an expanded sheet (or the drawer) keep focus in themselves; the rest of the page is inert while they are open.
 - An expanded sheet leaves dialogs, scripts, other sheets and the toast region out of what it makes inert, so a confirmation opened from the sheet, a second sheet over it and an Undo stay usable. Back closes only the topmost sheet.
-- While a modal dialog is open the toast region moves into it, so Undo is reachable, and returns to the page when it closes. A toast with a button stays until it is dismissed; a stack placed next to an element follows it as the page scrolls.
-- Placement uses CSS anchor positioning under `@supports`; elsewhere the popover part measures. `UniformInteractions.place(floating, anchor)` is that helper.
+- While a modal dialog is open the toast region moves into it, so Undo is reachable, and returns to the page when it closes. Every toast dismisses after 6 seconds by default, including Undo notices; hover and keyboard focus pause the timer. Set `timeout: 0` to opt into persistence. A stack explicitly placed near an element follows it as the page scrolls.
+- Script-enhanced popovers use measured positioning consistently, with CSS anchor placement as the declarative fallback; the two paths never apply simultaneously. `UniformInteractions.place(floating, anchor)` is that helper.
 - iOS before 18.3 does not light-dismiss a popover on a tap outside it. The popover part closes one that a press outside left open, detected by behavior; the spec tests it with untrusted pointer events, which the browser's own light dismiss ignores.
 - Stacking uses the `--u-z-*` tokens only: sticky bars `--u-z-sticky`, sheets and the open header menu `--u-z-overlay`, the toast region and the skip link `--u-z-modal`.
 

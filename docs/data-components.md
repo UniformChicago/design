@@ -32,9 +32,9 @@ Gzip size of each stylesheet source with its comments removed, rounded up to 50 
 | stats.css     | 700 B  |
 | card.css      | 1350 B |
 | matrix.css    | 600 B  |
-| bar-chart.css | 750 B  |
-| sparkline.css | 650 B  |
-| legend.css    | 450 B  |
+| bar-chart.css | 900 B  |
+| sparkline.css | 800 B  |
+| legend.css    | 600 B  |
 
 `charts.js` holds the chart renderer, label thinning and the data table; `matrix.js` holds the comparison matrix. Both are optional; the table sort is a part of `interactions.js` (about 0.5 KB of its total).
 
