@@ -21,11 +21,37 @@
   "module": "core",
   "css": ["callout.css"],
   "blocks": ["u-callout"],
-  "useWhen": "A note, warning or result must not be missed.",
+  "useWhen": "You tell the person what happened or what to do next in a message that stays on the page.",
   "useInstead": [
     {
       "id": "toast",
-      "when": "you confirm an action that just happened"
+      "when": "a short note after an action may fade away"
+    },
+    {
+      "id": "dialog",
+      "when": "the person must decide before going on"
+    },
+    {
+      "id": "empty",
+      "when": "a whole area has nothing to show"
+    },
+    {
+      "id": "status",
+      "when": "you label one record with a small word"
     }
+  ],
+  "context": "A saved search confirmation, a warning that a listing changed, an error above a form.",
+  "forces": [
+    "The message must be seen, yet it should not block the work.",
+    "The kind of message must not rest on color alone.",
+    "A message needs a next step, or it only worries people."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For a message that disappears by itself: use a toast.",
+    "For a choice that must be made: use a dialog.",
+    "For a label on one record: use status."
   ]
 }

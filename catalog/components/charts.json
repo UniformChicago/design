@@ -53,11 +53,38 @@
     "chart.table",
     "chart.category"
   ],
-  "useWhen": "A trend or comparison reads faster as a picture.",
+  "useWhen": "You show how a few numbers compare or change over time, and people read the shape before the digits.",
   "useInstead": [
     {
       "id": "table",
-      "when": "people need exact values"
+      "when": "exact values matter more than the shape"
+    },
+    {
+      "id": "stats",
+      "when": "one number and its change tell the whole story"
+    },
+    {
+      "id": "matrix",
+      "when": "you compare two to four homes across several attributes"
+    },
+    {
+      "id": "progress",
+      "when": "you show one task moving toward a finish"
     }
+  ],
+  "context": "Price history of a home, median price by month for a neighborhood, a small trend beside a market number.",
+  "forces": [
+    "A chart shows the shape at a glance, but cannot say each value as clearly as text.",
+    "Color separates series, yet it can never be the only cue.",
+    "A missing value must show as unknown, never as zero.",
+    "Labels need room, so at a narrow width some must give way."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For one figure with its change: use stats.",
+    "For exact lookup or sorting: use a table.",
+    "For more than three series: split it into several charts."
   ]
 }

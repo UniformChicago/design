@@ -26,14 +26,36 @@
   "css": ["navbar.css"],
   "blocks": ["u-navbar"],
   "behavior": ["interactions/parts/navbar.js"],
-  "useWhen": "The top of every page lists its main destinations.",
+  "useWhen": "A site or app has a handful of main destinations to show in its header.",
   "useInstead": [
     {
       "id": "navigation",
-      "when": "a long list needs side navigation"
+      "when": "you need a side rail that shows where you are in a large app"
+    },
+    {
+      "id": "breadcrumbs",
+      "when": "the page sits deep in a path and people want to climb up"
+    },
+    {
+      "id": "tabs",
+      "when": "the choices are views of one page"
     }
   ],
   "docs": {
     "section": "header-nav"
-  }
+  },
+  "context": "The header of the public site and of the app: Buy, Sell, Saved homes, Account.",
+  "forces": [
+    "Every destination in view helps, but a phone has no room for them.",
+    "The current page must be clear.",
+    "A menu hides destinations, so keep the list short."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For menus with sub-menus: the navbar has one level only.",
+    "For switching views on one page: use tabs.",
+    "For many app sections: use navigation, the side rail."
+  ]
 }

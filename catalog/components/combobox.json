@@ -34,14 +34,36 @@
   "blocks": ["u-combobox"],
   "strings": ["combobox.loading", "combobox.empty", "combobox.error", "combobox.offline", "combobox.count"],
   "behavior": ["interactions/parts/combobox.js"],
-  "useWhen": "People type an area or address and pick a suggestion.",
+  "useWhen": "People type to find an area or address and pick a suggestion, or keep what they typed.",
   "useInstead": [
     {
+      "id": "search",
+      "when": "people look for results across the product, not fill in one value"
+    },
+    {
       "id": "select",
-      "when": "the list is short and fixed"
+      "when": "the list is short and fixed, and people should only pick from it"
+    },
+    {
+      "id": "field",
+      "when": "people type free text and nothing needs suggesting"
     }
   ],
   "docs": {
     "section": "search"
-  }
+  },
+  "context": "The location box on a search, an address on a form, a neighborhood filter.",
+  "forces": [
+    "Suggestions save typing, yet people must still be able to enter what they mean.",
+    "Keyboard and screen reader users need the same picking as a mouse.",
+    "Asking a server on every key press is slow, so requests wait for a pause."
+  ],
+  "relationships": {
+    "contains": ["search"]
+  },
+  "whenNotToUse": [
+    "For a short fixed list: use a select.",
+    "For searching a whole site: use search.",
+    "For a value that must come only from a list: check it on the server, because typed text is allowed."
+  ]
 }
