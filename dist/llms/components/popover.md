@@ -6,7 +6,30 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A small extra panel or hint belongs next to its control.
+A button opens a small extra panel that people read or use and then dismiss without leaving the page.
+
+## Use instead
+
+- `tooltip` when you only name or describe a control in a few plain words.
+- `dialog` when people must decide or finish something before going on.
+- `sheet` when the content is long or needs the whole phone screen.
+- `context-menu` when the panel is a list of actions.
+
+## Where it lives
+
+A "how is this estimated?" note beside a price, a short filter group on a results bar, a quick share panel.
+
+## What it balances
+
+- It stays near the button, so people keep their place, but it has little room.
+- It never locks the page, so it cannot demand an answer.
+- The browser does the opening and closing, so it still works without a script.
+
+## When not to use it
+
+- For a decision people must make: use a dialog.
+- For a hint that touch screens must also see: write it on the page.
+- For a long form: use a sheet or its own page.
 
 ## States
 

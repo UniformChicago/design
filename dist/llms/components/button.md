@@ -10,7 +10,7 @@ A person takes one clear action or moves to another page.
 
 ## Used inside
 
-`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`
 
 ## States
 

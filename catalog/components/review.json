@@ -43,15 +43,37 @@
   "blocks": ["u-review", "u-review-mark", "u-diff", "u-provenance"],
   "behavior": ["interactions/parts/review.js"],
   "strings": ["review.applied", "review.rejected", "review.undone", "review.applying", "review.failed"],
-  "useWhen": "An AI agent did work for someone and they approve, edit or reject it.",
+  "useWhen": "An AI agent did work for someone and they approve, edit or reject it, seeing what changed.",
   "useInstead": [
     {
       "id": "dialog",
-      "when": "there is no work to compare"
+      "when": "there is no work to compare, only a question to answer"
+    },
+    {
+      "id": "feedback",
+      "when": "you only tell people something happened"
+    },
+    {
+      "id": "toast",
+      "when": "a small action is confirmed and needs only an Undo"
     }
   ],
   "docs": {
     "sub": "Display",
     "keywords": "agent, ai, approve, reject, review, changes, diff, human in the loop"
-  }
+  },
+  "context": "A drafted email to a buyer, an updated listing description, a batch of data fixes an agent proposes.",
+  "forces": [
+    "One tap should be enough, but people must read the effect before they tap.",
+    "Undo makes approving safe, yet the real send waits until the window ends.",
+    "Showing every change is honest, and a long diff is tiring."
+  ],
+  "relationships": {
+    "contains": ["button", "status"]
+  },
+  "whenNotToUse": [
+    "For work a person did themselves: there is nothing to review.",
+    "For a plain yes-or-no question: use a dialog.",
+    "When the effect cannot be stated first or undone, and nothing is queued."
+  ]
 }

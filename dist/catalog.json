@@ -1269,7 +1269,10 @@
           "map-list",
           "multi-step-intake",
           "property-detail",
+          "review",
+          "search",
           "searchable-collection",
+          "sheet",
           "site-shell"
         ]
       },
@@ -1472,6 +1475,12 @@
       "weight": {
         "css": 1009,
         "js": 4526
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "property"
+        ]
       },
       "markup": "<section\n  class=\"u-carousel\"\n  data-u-carousel\n  data-u-viewer=\"photo-viewer\"\n  aria-label=\"Photos of the sample house\"\n>\n  <div class=\"u-carousel__track\" tabindex=\"0\">\n    <figure class=\"u-carousel__slide\">\n      <a class=\"u-carousel__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n        ><img\n          src=\"/design/gallery/img/house_exterior.jpg\"\n          alt=\"Front of a modern house at dusk\"\n          width=\"800\"\n          height=\"446\"\n      /></a>\n      <figcaption>Exterior</figcaption>\n    </figure>\n    <figure class=\"u-carousel__slide\">\n      <a class=\"u-carousel__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n        ><img\n          src=\"/design/gallery/img/modern_interior.jpg\"\n          alt=\"Living room with tall windows\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Living room</figcaption>\n    </figure>\n    <figure class=\"u-carousel__slide\">\n      <a class=\"u-carousel__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n        ><img\n          src=\"/design/gallery/img/outdoor_space.jpg\"\n          alt=\"Covered patio beside a lawn\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Outdoor space</figcaption>\n    </figure>\n  </div>\n  <button\n    type=\"button\"\n    class=\"u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--prev\"\n    aria-label=\"Previous photo\"\n    hidden\n  >\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n      <path d=\"M15 18l-6-6 6-6\" />\n    </svg>\n  </button>\n  <button\n    type=\"button\"\n    class=\"u-icon-button u-icon-button--overlay u-carousel__nav u-carousel__nav--next\"\n    aria-label=\"Next photo\"\n    hidden\n  >\n    <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n      <path d=\"M9 18l6-6-6-6\" />\n    </svg>\n  </button>\n  <p class=\"u-carousel__count\" hidden></p>\n</section>\n",
       "classes": [
@@ -2667,7 +2676,8 @@
         "contains": [],
         "containedBy": [
           "application-shell",
-          "property-detail"
+          "property-detail",
+          "search"
         ]
       },
       "markup": "<p class=\"u-cluster\">\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    Home\n  </span>\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-16\" />\n    </svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-20\" />\n    </svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold\" />\n    </svg>\n    Sold\n  </span>\n</p>\n<p class=\"u-cluster\">\n  <svg class=\"u-icon\" role=\"img\" aria-label=\"Homeowners association\">\n    <use href=\"/design/icons.svg#u-icon-hoa\" />\n  </svg>\n  <span>\n    <svg class=\"u-icon u-icon--20\" data-u-status=\"danger\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-status-danger\" /></svg\n    >Payment failed\n  </span>\n</p>\n",
@@ -3005,8 +3015,36 @@
       "blocks": [
         "u-pagination"
       ],
-      "useWhen": "A long list is split across pages.",
-      "useInstead": [],
+      "useWhen": "A result list is too long for one page and people move through it page by page.",
+      "useInstead": [
+        {
+          "id": "searchable-collection",
+          "when": "people also filter, sort and search the same results and you want the whole pattern"
+        },
+        {
+          "id": "table",
+          "when": "the records fit on one screen and need only sorting"
+        },
+        {
+          "id": "navigation",
+          "when": "the links lead to different sections of the site, not pages of one list"
+        }
+      ],
+      "context": "The foot of search results, the sold-homes history and the agent directory: any list too long to scroll in one go.",
+      "forces": [
+        "Page links give people a place and a count, but every click is a new load.",
+        "A full row of page numbers does not fit a phone, so it gives way to \"Page 3 of 12\".",
+        "The server knows which pages exist; the kit only draws what it is given."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a short list: show it all.",
+        "For an endless feed where position does not matter.",
+        "To move between steps of a form: use the step pattern."
+      ],
       "weight": {
         "css": 844,
         "js": 0
@@ -3065,7 +3103,7 @@
       "blocks": [
         "u-panel"
       ],
-      "useWhen": "Content belongs together and needs a visible edge.",
+      "useWhen": "You group a few related lines of content on one readable surface.",
       "recipes": [
         {
           "title": "A section panel with a meaning",
@@ -3075,22 +3113,36 @@
       "useInstead": [
         {
           "id": "card",
-          "when": "you show one record as a listing"
+          "when": "the group is one record that people scan in a list and open"
         },
         {
           "id": "table",
           "when": "you show a repeated set of records"
+        },
+        {
+          "id": "facts",
+          "when": "the group is only labels and values"
         }
       ],
-      "weight": {
-        "css": 415,
-        "js": 0
-      },
+      "context": "A saved-search summary, a note beside a listing, a notice about a deadline, a calculator's result box.",
+      "forces": [
+        "A surface helps the eye group things, but too many boxes make a page noisy.",
+        "A meaning color helps scanning, yet the words must still say it alone."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "calculator"
         ]
+      },
+      "whenNotToUse": [
+        "Inside another panel: a divider is enough.",
+        "For one record in a list: use a card.",
+        "To lay out the page: arrange panels with layout classes instead."
+      ],
+      "weight": {
+        "css": 415,
+        "js": 0
       },
       "markup": "<div class=\"u-panel\">\n  <p class=\"u-heading\">Closing checklist</p>\n  <p>Four documents are tracked for The Northfield Brick Bungalow.</p>\n</div>\n<div class=\"u-panel u-panel--warning\">\n  <p class=\"u-heading\">Inspection report needed</p>\n  <p>Order it before the November 25 closing.</p>\n</div>\n",
       "classes": [
@@ -3143,8 +3195,40 @@
       "blocks": [
         "u-popover"
       ],
-      "useWhen": "A small extra panel or hint belongs next to its control.",
-      "useInstead": [],
+      "useWhen": "A button opens a small extra panel that people read or use and then dismiss without leaving the page.",
+      "useInstead": [
+        {
+          "id": "tooltip",
+          "when": "you only name or describe a control in a few plain words"
+        },
+        {
+          "id": "dialog",
+          "when": "people must decide or finish something before going on"
+        },
+        {
+          "id": "sheet",
+          "when": "the content is long or needs the whole phone screen"
+        },
+        {
+          "id": "context-menu",
+          "when": "the panel is a list of actions"
+        }
+      ],
+      "context": "A \"how is this estimated?\" note beside a price, a short filter group on a results bar, a quick share panel.",
+      "forces": [
+        "It stays near the button, so people keep their place, but it has little room.",
+        "It never locks the page, so it cannot demand an answer.",
+        "The browser does the opening and closing, so it still works without a script."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a decision people must make: use a dialog.",
+        "For a hint that touch screens must also see: write it on the page.",
+        "For a long form: use a sheet or its own page."
+      ],
       "weight": {
         "css": 468,
         "js": 2155
@@ -3208,12 +3292,35 @@
         "u-meter",
         "u-progress"
       ],
-      "useWhen": "A task has measurable steps or a known share complete.",
+      "useWhen": "You show how far a task the person started has come, or that it is still working.",
       "useInstead": [
         {
           "id": "skeleton",
-          "when": "only the wait is unknown"
+          "when": "content is on its way and you hold its layout, not report a count"
+        },
+        {
+          "id": "status",
+          "when": "you name the state of a record, such as Active or Pending"
+        },
+        {
+          "id": "stats",
+          "when": "you show a measured number, not the progress of a task"
         }
+      ],
+      "context": "A listing photo upload, a multi-step intake, a report being prepared, a file import.",
+      "forces": [
+        "A bar gives comfort, but a wrong estimate is worse than none, so use the indeterminate form when you do not know.",
+        "Motion shows life, yet it stops for people who ask for less motion.",
+        "Color alone is not enough: the value is always written."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For approval or a decision: progress only states the person's own task.",
+        "For content that is merely loading: use a skeleton.",
+        "For a score or a rating: it is not a task."
       ],
       "weight": {
         "css": 957,
@@ -3270,12 +3377,37 @@
       "blocks": [
         "u-property"
       ],
-      "useWhen": "You list homes or other properties people compare.",
+      "useWhen": "You present one home's information on its own page, with units and clear words for missing values.",
       "useInstead": [
         {
+          "id": "card",
+          "when": "the home is one tile among many in a list"
+        },
+        {
           "id": "facts",
-          "when": "one property is already open"
+          "when": "you need only the plain list of details"
+        },
+        {
+          "id": "property-detail",
+          "when": "you want the whole listing page, not one block"
         }
+      ],
+      "context": "The top of a listing page: photos, price, address, size and the neighborhood around it.",
+      "forces": [
+        "People want the facts fast, but a missing value must say so, never read as zero.",
+        "A sample photo helps the layout, yet a real listing must show its own photos.",
+        "No map or listing service is bundled, so your data decides what is shown."
+      ],
+      "relationships": {
+        "contains": [
+          "carousel"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a list of homes: use cards.",
+        "To look up or verify an address: the kit does neither.",
+        "For a record that is not a property."
       ],
       "weight": {
         "css": 623,
@@ -3357,26 +3489,48 @@
         "review.applying",
         "review.failed"
       ],
-      "useWhen": "An AI agent did work for someone and they approve, edit or reject it.",
+      "useWhen": "An AI agent did work for someone and they approve, edit or reject it, seeing what changed.",
       "useInstead": [
         {
           "id": "dialog",
-          "when": "there is no work to compare"
+          "when": "there is no work to compare, only a question to answer"
+        },
+        {
+          "id": "feedback",
+          "when": "you only tell people something happened"
+        },
+        {
+          "id": "toast",
+          "when": "a small action is confirmed and needs only an Undo"
         }
       ],
       "docs": {
         "sub": "Display",
         "keywords": "agent, ai, approve, reject, review, changes, diff, human in the loop"
       },
-      "weight": {
-        "css": 1167,
-        "js": 3737
-      },
+      "context": "A drafted email to a buyer, an updated listing description, a batch of data fixes an agent proposes.",
+      "forces": [
+        "One tap should be enough, but people must read the effect before they tap.",
+        "Undo makes approving safe, yet the real send waits until the window ends.",
+        "Showing every change is honest, and a long diff is tiring."
+      ],
       "relationships": {
-        "contains": [],
+        "contains": [
+          "button",
+          "status"
+        ],
         "containedBy": [
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "For work a person did themselves: there is nothing to review.",
+        "For a plain yes-or-no question: use a dialog.",
+        "When the effect cannot be stated first or undone, and nothing is queued."
+      ],
+      "weight": {
+        "css": 1167,
+        "js": 3737
       },
       "markup": "<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds\n     (10000 is 10 seconds) and the applied sentence must say the same time. Sending email: the server queues the\n     message in an outbox and waits at least the Undo window so undo works; the event fires at once, the send\n     does not. A listener that must confirm first calls event.detail.waitUntil(promise). -->\n<section\n  class=\"u-review\"\n  aria-labelledby=\"review-title\"\n  data-u-undo=\"10000\"\n  data-u-applied=\"Approved. The email waits 10 seconds before it sends, so you can undo it.\"\n>\n  <h2 class=\"u-review__title\" id=\"review-title\">Reply drafted by the agent</h2>\n  <p class=\"u-provenance\" data-u-source=\"agent\">\n    <span class=\"u-provenance__who\">Drafted by agent</span>\n    <span class=\"u-provenance__source\">Inbox thread</span>\n    <time class=\"u-provenance__time\" datetime=\"2026-10-26T14:05:00Z\">Oct 26, 2026, 14:05 UTC</time>\n  </p>\n  <div class=\"u-review__actions\" role=\"group\" aria-label=\"Review actions\">\n    <div class=\"u-review__action\">\n      <button type=\"button\" class=\"u-button\" data-u-review=\"approve\" aria-describedby=\"review-approve\">\n        Approve\n      </button>\n      <p class=\"u-review__effect\" id=\"review-approve\">Approve: sends the email to 3 recipients</p>\n    </div>\n    <div class=\"u-review__action\">\n      <button\n        type=\"button\"\n        class=\"u-button u-button--quiet\"\n        data-u-review=\"edit\"\n        aria-describedby=\"review-edit\"\n      >\n        Edit\n      </button>\n      <p class=\"u-review__effect\" id=\"review-edit\">Edit: opens the draft; nothing is sent</p>\n    </div>\n    <div class=\"u-review__action\">\n      <button\n        type=\"button\"\n        class=\"u-button u-button--danger\"\n        data-u-review=\"reject\"\n        aria-describedby=\"review-reject\"\n      >\n        Reject\n      </button>\n      <p class=\"u-review__effect\" id=\"review-reject\">Reject: discards the draft; nothing is sent</p>\n    </div>\n  </div>\n  <p class=\"u-review__status\" role=\"status\"></p>\n</section>\n\n<!-- Needs review on a row and a field: the opt-in attribute is data-u-needs-review, the marker carries the glyph and the words. -->\n<ul>\n  <li class=\"u-review__item\" data-u-needs-review>\n    <span class=\"u-tag u-tag--warn u-review-mark\">Needs review</span>\n    Price changed on 12 Elm Street\n    <span class=\"u-provenance\" data-u-source=\"you\">\n      <span class=\"u-provenance__who\">Edited by you</span>\n      <time class=\"u-provenance__time\" datetime=\"2026-10-26T09:30:00Z\">Oct 26, 2026, 09:30 UTC</time>\n    </span>\n  </li>\n</ul>\n\n<!-- Inline diff of text, then side by side, then field changes. -->\n<div class=\"u-diff\" role=\"group\" aria-label=\"Changes to the subject line\">\n  <p class=\"u-diff__text\">\n    Offer for\n    <del class=\"u-diff__del\"><span class=\"u-sr\">Removed: </span>14 Oak Avenue</del>\n    <ins class=\"u-diff__ins\"><span class=\"u-sr\">Added: </span>12 Elm Street</ins>\n    is attached\n  </p>\n</div>\n\n<div class=\"u-diff u-diff--split\" role=\"group\" aria-label=\"Changes to the listing description\">\n  <div class=\"u-diff__side\">\n    <p class=\"u-diff__label\">Before</p>\n    <p class=\"u-diff__text\">\n      Bright two-bedroom with\n      <del class=\"u-diff__del\"><span class=\"u-sr\">Removed: </span>a small yard</del>.\n    </p>\n  </div>\n  <div class=\"u-diff__side\">\n    <p class=\"u-diff__label\">After</p>\n    <p class=\"u-diff__text\">\n      Bright two-bedroom with\n      <ins class=\"u-diff__ins\"><span class=\"u-sr\">Added: </span>a fenced yard</ins>.\n    </p>\n  </div>\n</div>\n\n<div class=\"u-diff\" role=\"group\" aria-label=\"Changes to listing fields\">\n  <div class=\"u-diff__field\" data-u-needs-review>\n    <p class=\"u-diff__name\">List price <span class=\"u-tag u-tag--warn u-review-mark\">Needs review</span></p>\n    <p class=\"u-diff__before\">\n      <del class=\"u-diff__del\"><span class=\"u-sr\">Removed: </span>$425,000</del>\n    </p>\n    <p class=\"u-diff__after\">\n      <ins class=\"u-diff__ins\"><span class=\"u-sr\">Added: </span>$415,000</ins>\n    </p>\n  </div>\n</div>\n",
       "classes": [
@@ -3456,22 +3610,44 @@
       "blocks": [
         "u-search"
       ],
-      "useWhen": "People look up an area, address or record.",
+      "useWhen": "People type words to find homes, places or records.",
       "useInstead": [
         {
-          "id": "select",
-          "when": "the options are few and fixed"
+          "id": "combobox",
+          "when": "people pick from suggestions as they type"
+        },
+        {
+          "id": "field",
+          "when": "you ask for a value in a form, not a search"
+        },
+        {
+          "id": "searchable-collection",
+          "when": "search sits with filters and results and you want the whole pattern"
         }
+      ],
+      "context": "The bar at the top of the site, the address box on the home page, a filter on a saved-homes list.",
+      "forces": [
+        "One box is quick, but people expect it to find addresses, cities and codes alike.",
+        "The clear button helps, yet it must not take the place of the browser's own.",
+        "It must stay readable on a photo or glass."
+      ],
+      "relationships": {
+        "contains": [
+          "icon",
+          "button"
+        ],
+        "containedBy": [
+          "searchable-collection"
+        ]
+      },
+      "whenNotToUse": [
+        "For choosing from a short fixed list: use a select.",
+        "For form data such as a name: use a field.",
+        "When suggestions must be picked: use a combobox."
       ],
       "weight": {
         "css": 703,
         "js": 435
-      },
-      "relationships": {
-        "contains": [],
-        "containedBy": [
-          "searchable-collection"
-        ]
       },
       "markup": "<form class=\"u-search\" role=\"search\" action=\"#search\">\n  <label class=\"u-sr\" for=\"search-listings\">Search listings</label>\n  <svg class=\"u-icon u-icon--20 u-search__icon\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-search\" /></svg>\n  <input\n    class=\"u-search__input\"\n    id=\"search-listings\"\n    name=\"q\"\n    type=\"search\"\n    placeholder=\"City, ZIP or address\"\n    autocomplete=\"off\"\n  />\n  <button class=\"u-icon-button u-search__clear\" type=\"button\" aria-label=\"Clear search\" disabled>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-x\" /></svg>\n  </button>\n  <button class=\"u-button\" type=\"submit\">Search</button>\n</form>\n",
       "classes": [
@@ -3532,26 +3708,49 @@
       "blocks": [
         "u-segmented"
       ],
-      "useWhen": "People pick one of two to five views or modes.",
+      "useWhen": "People switch between two to five views or modes of the same content, and the choice is the value.",
       "useInstead": [
         {
           "id": "tabs",
-          "when": "each choice shows a different panel"
+          "when": "each choice shows its own panel of content"
+        },
+        {
+          "id": "select",
+          "when": "there are more than five options"
+        },
+        {
+          "id": "choice",
+          "when": "the options need descriptions, or several may be chosen"
+        },
+        {
+          "id": "button",
+          "when": "each press is an action, not a value"
         }
       ],
       "docs": {
         "section": "choices"
       },
-      "weight": {
-        "css": 941,
-        "js": 0
-      },
+      "context": "List or map on a results page, for sale or for rent, monthly or yearly on a calculator.",
+      "forces": [
+        "All options show at once, so the track suits few, short labels.",
+        "It looks like buttons but behaves as radio buttons: one is always on.",
+        "Labels that do not fit wrap, which breaks the tidy track."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "map-list",
           "multi-step-intake"
         ]
+      },
+      "whenNotToUse": [
+        "For actions: use buttons.",
+        "For many or long options: use a select.",
+        "For content sections: use tabs."
+      ],
+      "weight": {
+        "css": 941,
+        "js": 0
       },
       "markup": "<fieldset class=\"u-segmented\">\n  <legend>View</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"list\" checked /><span\n        class=\"u-segmented__label\"\n        >List</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"gallery\" /><span\n        class=\"u-segmented__label\"\n        >Gallery</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"map\" /><span\n        class=\"u-segmented__label\"\n        >Map</span\n      ></label\n    >\n  </div>\n</fieldset>\n<fieldset class=\"u-segmented u-segmented--block\">\n  <legend>Bedrooms</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"any\" checked /><span\n        class=\"u-segmented__label\"\n        >Any</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"1\" /><span\n        class=\"u-segmented__label\"\n        >1+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"2\" /><span\n        class=\"u-segmented__label\"\n        >2+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"3\" disabled /><span\n        class=\"u-segmented__label\"\n        >3+</span\n      ></label\n    >\n  </div>\n</fieldset>\n",
       "classes": [
@@ -3607,17 +3806,27 @@
       "blocks": [
         "u-select"
       ],
-      "useWhen": "A person picks one option from a longer list.",
+      "useWhen": "People pick one option from a known list, with the browser's own keyboard and form behavior.",
       "useInstead": [
         {
+          "id": "combobox",
+          "when": "there are many options and people type to narrow them"
+        },
+        {
           "id": "choice",
-          "when": "there are only a few options"
+          "when": "there are few options and seeing them all helps"
+        },
+        {
+          "id": "segmented",
+          "when": "two to five modes switch a view"
         }
       ],
-      "weight": {
-        "css": 678,
-        "js": 0
-      },
+      "context": "State or county in an address form, sort order on a results list, property type in a filter.",
+      "forces": [
+        "The native menu is dependable on every device, but it can be plain.",
+        "A styled picker is nicer where supported and falls back where it is not.",
+        "A long list is easy to scroll on a phone and hard to search."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
@@ -3625,6 +3834,15 @@
           "map-list",
           "searchable-collection"
         ]
+      },
+      "whenNotToUse": [
+        "For picking several: use choice checkboxes.",
+        "For search-as-you-type over many options: use a combobox.",
+        "For two or three options: show them with radio buttons."
+      ],
+      "weight": {
+        "css": 678,
+        "js": 0
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"example-status\">Status</label>\n  <span class=\"u-select\"\n    ><select id=\"example-status\" name=\"status\">\n      <option>Coming soon</option>\n      <option>Active</option>\n      <option>Under contract</option>\n      <option>Withdrawn after the inspection period and returned to the seller</option>\n    </select></span\n  >\n</div>\n<div class=\"u-field\">\n  <label for=\"example-county\">County</label>\n  <span class=\"u-select\"\n    ><select id=\"example-county\" name=\"county\" disabled>\n      <option>Choose a state first</option>\n    </select></span\n  >\n</div>\n",
       "classes": [
@@ -3686,23 +3904,44 @@
       "blocks": [
         "u-sheet"
       ],
-      "useWhen": "A task or detail should open without leaving the page.",
+      "useWhen": "Extra content slides over the page: a bottom sheet on a phone, a side drawer on a wider screen.",
       "useInstead": [
         {
           "id": "dialog",
-          "when": "a person must decide before going on"
+          "when": "people must answer before going on, and the content is short"
+        },
+        {
+          "id": "popover",
+          "when": "the content is small and sits next to its button"
+        },
+        {
+          "id": "panel",
+          "when": "the content can simply stay on the page"
         }
       ],
-      "weight": {
-        "css": 1349,
-        "js": 2508
-      },
+      "context": "Filters on a phone results page, a listing's details over the map, a saved-search editor.",
+      "forces": [
+        "It keeps the page behind in view, but covers much of a small screen.",
+        "Dragging feels natural on a phone and needs a real button for everyone else.",
+        "The Back button should close it, which adds a history entry."
+      ],
       "relationships": {
-        "contains": [],
+        "contains": [
+          "button"
+        ],
         "containedBy": [
           "map-list",
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "For a short confirmation: use a dialog.",
+        "For a hint: use a tooltip or popover.",
+        "For content that belongs on the page: leave it inline."
+      ],
+      "weight": {
+        "css": 1349,
+        "js": 2508
       },
       "markup": "<a class=\"u-button\" href=\"#sheet-filters\" data-u-sheet-open=\"sheet-filters\">Filters</a>\n<section class=\"u-sheet\" id=\"sheet-filters\" aria-labelledby=\"sheet-filters-title\">\n  <header class=\"u-overlay__header\">\n    <h2 id=\"sheet-filters-title\" class=\"u-overlay__title\">Filters</h2>\n  </header>\n  <p>Narrow the example results by price and size.</p>\n  <footer class=\"u-overlay__footer\">\n    <button type=\"button\" class=\"u-button\" data-u-sheet-close hidden>Show results</button>\n  </footer>\n</section>\n",
       "classes": [
@@ -4019,6 +4258,7 @@
           "map-list",
           "multi-step-intake",
           "property-detail",
+          "review",
           "searchable-collection",
           "status-dashboard"
         ]

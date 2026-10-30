@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A task has measurable steps or a known share complete.
+You show how far a task the person started has come, or that it is still working.
 
 ## Use instead
 
-- `skeleton` when only the wait is unknown.
+- `skeleton` when content is on its way and you hold its layout, not report a count.
+- `status` when you name the state of a record, such as Active or Pending.
+- `stats` when you show a measured number, not the progress of a task.
+
+## Where it lives
+
+A listing photo upload, a multi-step intake, a report being prepared, a file import.
+
+## What it balances
+
+- A bar gives comfort, but a wrong estimate is worse than none, so use the indeterminate form when you do not know.
+- Motion shows life, yet it stops for people who ask for less motion.
+- Color alone is not enough: the value is always written.
+
+## When not to use it
+
+- For approval or a decision: progress only states the person's own task.
+- For content that is merely loading: use a skeleton.
+- For a score or a rating: it is not a task.
 
 ## States
 

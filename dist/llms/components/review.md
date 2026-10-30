@@ -6,15 +6,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-An AI agent did work for someone and they approve, edit or reject it.
+An AI agent did work for someone and they approve, edit or reject it, seeing what changed.
 
 ## Use instead
 
-- `dialog` when there is no work to compare.
+- `dialog` when there is no work to compare, only a question to answer.
+- `feedback` when you only tell people something happened.
+- `toast` when a small action is confirmed and needs only an Undo.
+
+## Where it lives
+
+A drafted email to a buyer, an updated listing description, a batch of data fixes an agent proposes.
+
+## What it balances
+
+- One tap should be enough, but people must read the effect before they tap.
+- Undo makes approving safe, yet the real send waits until the window ends.
+- Showing every change is honest, and a long diff is tiring.
+
+## Contains
+
+`button`, `status`
 
 ## Used inside
 
 `status-dashboard`
+
+## When not to use it
+
+- For work a person did themselves: there is nothing to review.
+- For a plain yes-or-no question: use a dialog.
+- When the effect cannot be stated first or undone, and nothing is queued.
 
 ## States
 
