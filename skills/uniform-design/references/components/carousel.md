@@ -12,6 +12,10 @@ Space is tight and photos are browsed in order.
 
 - `gallery` when many photos should show at once.
 
+## Used inside
+
+`property`
+
 ## States
 
 - first

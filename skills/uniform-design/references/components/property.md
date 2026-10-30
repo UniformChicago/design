@@ -6,11 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ## Use when
 
-You list homes or other properties people compare.
+You present one home's information on its own page, with units and clear words for missing values.
 
 ## Use instead
 
-- `facts` when one property is already open.
+- `card` when the home is one tile among many in a list.
+- `facts` when you need only the plain list of details.
+- `property-detail` when you want the whole listing page, not one block.
+
+## Where it lives
+
+The top of a listing page: photos, price, address, size and the neighborhood around it.
+
+## What it balances
+
+- People want the facts fast, but a missing value must say so, never read as zero.
+- A sample photo helps the layout, yet a real listing must show its own photos.
+- No map or listing service is bundled, so your data decides what is shown.
+
+## Contains
+
+`carousel`
+
+## When not to use it
+
+- For a list of homes: use cards.
+- To look up or verify an address: the kit does neither.
+- For a record that is not a property.
 
 ## States
 

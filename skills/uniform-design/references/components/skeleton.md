@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-Content takes more than a moment to arrive.
+Content is on its way and you hold its place so the page does not jump.
 
 ## Use instead
 
-- `progress` when you know how far along it is.
+- `progress` when a task has a known or ongoing amount of work to report.
+- `empty` when the content arrived and there is nothing in it.
+- `status` when loading is one state among others, such as offline.
+
+## Where it lives
+
+A results list while it loads, a listing page before its photos arrive, a table fetching rows.
+
+## What it balances
+
+- Placeholder shapes calm the wait, but a fast answer should never flash them.
+- They must match the real content, or the page still jumps.
+- They are decoration, so the wait is also told in words.
 
 ## Used inside
 
 `component-states`, `status-dashboard`
+
+## When not to use it
+
+- For work with a count or steps: use progress.
+- For content that has loaded and is empty.
+- For a wait that lasts a moment: show nothing.
 
 ## States
 
