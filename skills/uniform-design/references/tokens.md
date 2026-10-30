@@ -60,7 +60,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## grid
 
-`--u-grid-min`, `--u-grid-space`
+`--u-grid-cols`, `--u-grid-min`, `--u-grid-space`
 
 ## halo
 

@@ -595,6 +595,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-grid {
   --u-grid-min: 240px;
   --u-grid-space: var(--u-space-5);
+  --u-grid-cols: 3;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(var(--u-grid-min), 100%), 1fr));
   gap: var(--u-grid-space);
@@ -605,7 +606,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 }
 @media (min-width: 36em) {
   .u-grid--fixed {
-    grid-template-columns: repeat(var(--u-grid-cols, 3), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--u-grid-cols), minmax(0, 1fr));
   }
 }
 

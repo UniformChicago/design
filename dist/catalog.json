@@ -5493,6 +5493,7 @@
     "--u-glass-tint-alpha-glass",
     "--u-glass-tint-sheen",
     "--u-glass-tint-sheen-fill",
+    "--u-grid-cols",
     "--u-grid-min",
     "--u-grid-space",
     "--u-halo-opacity",
