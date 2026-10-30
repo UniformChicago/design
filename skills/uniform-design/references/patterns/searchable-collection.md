@@ -286,7 +286,7 @@ The deals table in the agent portal, the saved-homes list, the contacts book: a 
               <span class="u-avatar" aria-hidden="true">F</span>
               <div>
                 <strong>Sample firm</strong>
-                <p class="u-hint">Organization · Relationship pending</p>
+                <p class="u-hint">Firm · Awaiting reply</p>
               </div>
             </div>
             <span class="u-tag u-tag--warn">Pending</span>
