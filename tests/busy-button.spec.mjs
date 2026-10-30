@@ -35,7 +35,7 @@ test("the stepper submit stays focused, ignores repeats and clears when done", a
       (event) => {
         event.stopPropagation();
         window.__completions++;
-        event.detail.wait(new Promise((resolve) => (window.__finish = resolve)));
+        event.detail.waitUntil(new Promise((resolve) => (window.__finish = resolve)));
       },
       true,
     );

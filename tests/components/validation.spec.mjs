@@ -161,7 +161,7 @@ eachBundle(["validation"], () => {
     await page.locator("#ex-terms").check();
     await page.locator("#ex-price").fill("450.000");
     await page.evaluate(() =>
-      document.addEventListener("uniform:submit", (e) => e.detail.wait(new Promise(() => {}))),
+      document.addEventListener("uniform:submit", (e) => e.detail.waitUntil(new Promise(() => {}))),
     );
     await submit(page).click();
     await expect(summary(page)).toBeHidden();
@@ -177,7 +177,7 @@ eachBundle(["validation"], () => {
       window.__submits = [];
       document.addEventListener("uniform:submit", (event) => {
         window.__submits.push(event.detail.key);
-        event.detail.wait(new Promise((resolve) => (window.__finish = resolve)));
+        event.detail.waitUntil(new Promise((resolve) => (window.__finish = resolve)));
       });
     });
     await fillValid(page);
@@ -208,7 +208,7 @@ eachBundle(["validation"], () => {
     await open(page);
     await page.evaluate(() => {
       document.addEventListener("uniform:submit", (event) =>
-        event.detail.wait(Promise.reject(new Error("503"))),
+        event.detail.waitUntil(Promise.reject(new Error("503"))),
       );
       document.addEventListener(
         "uniform:submit-error",
@@ -223,6 +223,91 @@ eachBundle(["validation"], () => {
     await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
     // The same attempt is retried with the same key.
     expect(await page.locator("[data-u-attempt-key]").inputValue()).toBe(key);
+  });
+
+  test("wait() is the deprecated name for waitUntil() and behaves the same", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+      window.__submits = 0;
+      document.addEventListener("uniform:submit", (event) => {
+        window.__submits++;
+        event.detail.wait(new Promise((resolve) => (window.__finish = resolve)));
+      });
+    });
+    await fillValid(page);
+    await submit(page).click();
+    await expect(submit(page)).toHaveAttribute("aria-busy", "true");
+    await submit(page).click({ force: true });
+    expect(await page.evaluate(() => window.__submits)).toBe(1);
+    await page.evaluate(() => window.__finish());
+    await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
+  });
+
+  test("every promise handed to waitUntil() is waited for; one rejection fails the submit", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.evaluate(() => {
+      document.addEventListener("uniform:submit", (event) => {
+        event.detail.waitUntil(new Promise((resolve) => (window.__a = resolve)));
+        event.detail.waitUntil(new Promise((resolve, reject) => (window.__b = { resolve, reject })));
+      });
+    });
+    await fillValid(page);
+    await submit(page).click();
+    await page.evaluate(() => window.__a());
+    await page.waitForTimeout(50);
+    await expect(submit(page)).toHaveAttribute("aria-busy", "true");
+    await page.evaluate(() => window.__b.reject(new Error("late")));
+    await expect(page.locator("form [role='status']")).toHaveText("Something went wrong. Try again.");
+    await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
+  });
+
+  test("Escape does not cancel a pending submit; the button stays busy until it settles", async ({
+    page,
+  }) => {
+    await open(page);
+    await page.evaluate(() =>
+      document.addEventListener("uniform:submit", (event) =>
+        event.detail.waitUntil(new Promise((resolve) => (window.__finish = resolve))),
+      ),
+    );
+    await fillValid(page);
+    await submit(page).click();
+    await page.keyboard.press("Escape");
+    await expect(submit(page)).toHaveAttribute("aria-busy", "true");
+    await page.evaluate(() => window.__finish());
+    await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
+  });
+
+  test("dispose while pending releases the button; a late result changes nothing and tells nobody", async ({
+    page,
+  }) => {
+    for (const outcome of ["resolve", "reject"]) {
+      await open(page);
+      await page.evaluate(() => {
+        window.__errors = 0;
+        document.addEventListener("uniform:submit-error", () => window.__errors++);
+        document.addEventListener("uniform:submit", (event) =>
+          event.detail.waitUntil(new Promise((resolve, reject) => (window.__settle = { resolve, reject }))),
+        );
+      });
+      await fillValid(page);
+      const key = await page.locator("[data-u-attempt-key]").inputValue();
+      await submit(page).click();
+      await expect(submit(page)).toHaveAttribute("aria-busy", "true");
+      await page.evaluate(() => window.__dispose());
+      await expect(submit(page)).not.toHaveAttribute("aria-busy", /./);
+      await expect(page.locator("form [role='status']")).toHaveText("");
+      await page.evaluate(
+        (how) => (how === "resolve" ? window.__settle.resolve() : window.__settle.reject(new Error("x"))),
+        outcome,
+      );
+      await page.waitForTimeout(80);
+      await expect(page.locator("form [role='status']")).toHaveText("");
+      expect(await page.evaluate(() => window.__errors)).toBe(0);
+      expect(await page.locator("[data-u-attempt-key]").inputValue()).toBe(key);
+    }
   });
 
   test("a page the server rendered with errors focuses its summary, and the errors clear live", async ({
@@ -393,7 +478,7 @@ eachBundle(["validation", "stepper"], () => {
     await expect(page.locator("[data-u-step-count]")).toHaveText("Step 1 of 2");
   });
 
-  test("the last step fires uniform:submit with wait(), busy like a one-page form, and rotates nothing else", async ({
+  test("the last step fires uniform:submit with waitUntil(), busy like a one-page form, and rotates nothing else", async ({
     page,
   }) => {
     await open(page);
@@ -401,7 +486,7 @@ eachBundle(["validation", "stepper"], () => {
       window.__events = [];
       document.addEventListener("uniform:submit", (event) => {
         window.__events.push(Object.keys(event.detail).sort().join());
-        event.detail.wait(new Promise((resolve) => (window.__finish = resolve)));
+        event.detail.waitUntil(new Promise((resolve) => (window.__finish = resolve)));
       });
     });
     await page.locator("#s-name").fill("Ada");
@@ -409,7 +494,7 @@ eachBundle(["validation", "stepper"], () => {
     expect(await page.evaluate(() => window.__events.length)).toBe(0); // advancing is not a submit
     await page.locator("#s-mail").fill("ada@example.com");
     await next(page).click();
-    expect(await page.evaluate(() => window.__events)).toEqual(["key,wait"]);
+    expect(await page.evaluate(() => window.__events)).toEqual(["key,wait,waitUntil"]);
     await expect(next(page)).toHaveAttribute("aria-busy", "true");
     await expect(next(page)).toHaveAttribute("aria-disabled", "true");
     await expect(page.locator("[role=status]")).toHaveText("Sending now");
@@ -420,12 +505,16 @@ eachBundle(["validation", "stepper"], () => {
     await expect(page.locator("[role=status]")).toHaveText("");
   });
 
-  test("a rejected wait dispatches uniform:submit-error and shows the failed string", async ({ page }) => {
+  test("a rejected waitUntil dispatches uniform:submit-error and shows the failed string", async ({
+    page,
+  }) => {
     await open(page);
     await page.evaluate(() => {
       window.__errors = [];
       document.addEventListener("uniform:submit-error", (e) => window.__errors.push(String(e.detail.error)));
-      document.addEventListener("uniform:submit", (e) => e.detail.wait(Promise.reject(new Error("offline"))));
+      document.addEventListener("uniform:submit", (e) =>
+        e.detail.waitUntil(Promise.reject(new Error("offline"))),
+      );
     });
     await page.locator("#s-name").fill("Ada");
     await next(page).click();
@@ -435,7 +524,7 @@ eachBundle(["validation", "stepper"], () => {
     expect(await page.evaluate(() => window.__errors)).toEqual(["Error: offline"]);
   });
 
-  test("without wait() the browser submits with POST and no data lands in the URL", async ({ page }) => {
+  test("without waitUntil() the browser submits with POST and no data lands in the URL", async ({ page }) => {
     const requests = [];
     await page.route("**/intake-post*", async (route) => {
       requests.push({ method: route.request().method(), url: route.request().url() });

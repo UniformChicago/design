@@ -186,6 +186,8 @@
         });
 
         let submitted = false,
+          gone = false,
+          attempts = 0,
           busy = false,
           button = null;
         const setBusy = (on, by = button) => {
@@ -228,22 +230,27 @@
             return "invalid";
           }
           if (!last) return (event.preventDefault(), "next");
-          let wait;
+          const waits = [];
+          const hook = (promise) => waits.push(Promise.resolve(promise));
           form.dispatchEvent(
             new CustomEvent("uniform:submit", {
               bubbles: true,
-              detail: { key: key?.value, wait: (promise) => (wait = promise) },
+              detail: { key: key?.value, waitUntil: hook, wait: hook },
             }),
           );
           setBusy(true, event.submitter || form.querySelector("[type='submit']"));
-          if (!wait) return "sent";
+          if (!waits.length) return "sent";
           event.preventDefault();
-          Promise.resolve(wait).then(
+          const attempt = ++attempts;
+          const live = () => !gone && attempt === attempts && busy;
+          Promise.all(waits).then(
             () => {
+              if (!live()) return;
               setBusy(false);
               if (key) key.value = newKey();
             },
             (error) => {
+              if (!live()) return;
               setBusy(false);
               if (status) status.textContent = t("validation.failed");
               form.dispatchEvent(new CustomEvent("uniform:submit-error", { bubbles: true, detail: { error } }));
@@ -280,6 +287,8 @@
           if (error?.hidden) describe(el, error, false);
         }
         cleanups.push(() => {
+          gone = true;
+          if (busy) setBusy(false);
           title(false);
           for (const [error, { nodes, hidden }] of authored) {
             error.replaceChildren(...nodes);

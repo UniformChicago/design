@@ -251,7 +251,7 @@ function setUpIntake(form) {
 
   // The send is simulated: nothing leaves the page. The confirmation takes the form's place.
   form.addEventListener("uniform:submit", (event) => {
-    event.detail.wait(
+    event.detail.waitUntil(
       new Promise((resolve) => {
         setTimeout(() => {
           const code = String(event.detail.key || Math.random().toString(36).slice(2))

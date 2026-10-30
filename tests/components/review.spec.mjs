@@ -234,6 +234,112 @@ eachBundle(["toast", "review"], () => {
     expect(keys[1]).toBe(keys[0]);
   });
 
+  // A listener that confirms each decision with a promise the test settles by hand.
+  const confirm = (page, only) =>
+    page.evaluate((only) => {
+      globalThis.keys = [];
+      globalThis.calls = [];
+      document.addEventListener("uniform:review", (e) => {
+        if (only && !only.includes(e.detail.decision)) return;
+        globalThis.keys.push(e.detail.key);
+        globalThis.calls.push(e.detail.decision);
+        e.detail.waitUntil(
+          new Promise((resolve, reject) => {
+            globalThis.settle = { resolve, reject };
+          }),
+        );
+      });
+    }, only);
+  const approved = async (page) => {
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await page.evaluate(() => globalThis.settle.resolve());
+    await expect(page.locator(".u-review")).toHaveAttribute("data-u-state", "approved");
+  };
+
+  test("async Undo keeps the decision until the app confirms, then returns to pending", async ({ page }) => {
+    await openKit(page, markup);
+    await confirm(page);
+    const bar = page.locator(".u-review");
+    await approved(page);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(bar).toHaveAttribute("data-u-state", "applying");
+    await expect(bar).toHaveAttribute("aria-busy", "true");
+    await expect(page.locator(".u-review__status")).toHaveText("Undoing…");
+    await expect(page.locator(".u-review__status")).not.toContainText("undone");
+    // A repeat press while pending sends nothing.
+    await page.locator('[data-u-review="approve"]').evaluate((el) => el.click());
+    expect(await page.evaluate(() => globalThis.calls)).toEqual(["approve", "undo"]);
+    await page.evaluate(() => globalThis.settle.resolve());
+    await expect(bar).toHaveAttribute("data-u-state", "pending");
+    await expect(bar).not.toHaveAttribute("aria-busy", /./);
+    await expect(page.locator(".u-review__status")).toHaveText("Decision undone.");
+    await expect(page.getByRole("button", { name: "Approve", exact: true })).toBeFocused();
+  });
+
+  test("a failed async Undo returns to the decided state, says so, and offers Undo again with the same key", async ({
+    page,
+  }) => {
+    await openKit(page, markup);
+    await confirm(page);
+    const bar = page.locator(".u-review");
+    await approved(page);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(bar).toHaveAttribute("data-u-state", "applying");
+    await page.evaluate(() => globalThis.settle.reject(new Error("offline")));
+    await expect(bar).toHaveAttribute("data-u-state", "approved");
+    await expect(bar).not.toHaveAttribute("aria-busy", /./);
+    await expect(page.locator(".u-toast")).toContainText("Could not undo that. The decision stands.");
+    await expect(page.locator(".u-review__status")).toBeFocused();
+    await page.getByRole("button", { name: "Undo" }).click();
+    await page.evaluate(() => globalThis.settle.resolve());
+    await expect(bar).toHaveAttribute("data-u-state", "pending");
+    const keys = await page.evaluate(() => globalThis.keys);
+    expect(keys[2]).toBe(keys[1]); // the retried Undo repeats the key of the failed one
+  });
+
+  test("a repeat press while applying sends nothing, and Escape does not cancel it", async ({ page }) => {
+    await openKit(page, markup);
+    await confirm(page);
+    const bar = page.locator(".u-review");
+    await page.getByRole("button", { name: "Approve", exact: true }).click();
+    await page.locator('[data-u-review="reject"]').evaluate((el) => el.click());
+    await page.locator('[data-u-review="approve"]').evaluate((el) => el.click());
+    await page.keyboard.press("Escape");
+    await expect(bar).toHaveAttribute("data-u-state", "applying");
+    expect(await page.evaluate(() => globalThis.calls)).toEqual(["approve"]);
+  });
+
+  test("dispose while applying restores the bar, and a late settle changes nothing", async ({ page }) => {
+    for (const how of ["resolve", "reject"]) {
+      await openKit(page, markup);
+      await confirm(page);
+      const bar = page.locator(".u-review");
+      await page.getByRole("button", { name: "Approve", exact: true }).click();
+      await expect(bar).toHaveAttribute("data-u-state", "applying");
+      await page.evaluate(() => globalThis.dispose());
+      await expect(bar).toHaveAttribute("data-u-state", "pending");
+      await expect(bar).not.toHaveAttribute("aria-busy", /./);
+      await page.evaluate((how) => globalThis.settle[how](new Error("x")), how);
+      await page.waitForTimeout(80);
+      await expect(bar).toHaveAttribute("data-u-state", "pending");
+      await expect(page.locator(".u-toast")).toHaveCount(0);
+    }
+  });
+
+  test("dispose while an Undo is pending puts the decision back", async ({ page }) => {
+    await openKit(page, markup);
+    await confirm(page);
+    const bar = page.locator(".u-review");
+    await approved(page);
+    await page.getByRole("button", { name: "Undo" }).click();
+    await expect(bar).toHaveAttribute("data-u-state", "applying");
+    await page.evaluate(() => globalThis.dispose());
+    await expect(bar).toHaveAttribute("data-u-state", "approved");
+    await page.evaluate(() => globalThis.settle.resolve());
+    await page.waitForTimeout(80);
+    await expect(bar).toHaveAttribute("data-u-state", "approved");
+  });
+
   test("the status line is not live while the toast announces, and drops Undo when the window closes", async ({
     page,
   }) => {

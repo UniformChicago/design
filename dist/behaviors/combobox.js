@@ -236,6 +236,7 @@
         } else if (event.key === "Escape") {
           if (open) {
             event.preventDefault();
+            stop();
             show(false);
           } else if (input.value) {
             event.preventDefault();

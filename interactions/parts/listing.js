@@ -46,7 +46,7 @@ register("listing", "[data-u-listing]", (page, { options, listen, cleanups }) =>
     if (!done) continue;
     listen(form, "uniform:submit", (event) => {
       // The sample sends nothing: keep the browser from navigating and say so on the dialog itself.
-      event.detail.wait(Promise.resolve());
+      event.detail.waitUntil(Promise.resolve());
       form.hidden = true;
       done.hidden = false;
       done.focus({ preventScroll: true });
