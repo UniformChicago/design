@@ -196,9 +196,9 @@ const chip = ([k, name, on, onLabel]) => {
 const colors = [
   ...COLOR_ROWS.map(
     ([title, items]) =>
-      `<div class="s-roles"><h3 class="u-section-heading">${title}</h3><ul class="s-role-list">${items.map(chip).join("")}</ul></div>`,
+      `<div class="s-roles"><h3 class="u-section-heading">${title}</h3><ul class="u-grid s-role-list">${items.map(chip).join("")}</ul></div>`,
   ),
-  `<details class="s-advanced"><summary>Advanced roles</summary><ul class="s-role-list">${COLOR_ADVANCED.map(chip).join("")}</ul></details>`,
+  `<details class="s-advanced"><summary>Advanced roles</summary><ul class="u-grid s-role-list">${COLOR_ADVANCED.map(chip).join("")}</ul></details>`,
 ].join("\n");
 // State layers, focus and glass: the tokens components use for interaction and materials.
 const STATES = [
@@ -280,7 +280,7 @@ function workspaceNav(root, current = "lab") {
 function resourceFooter(root, here = "") {
   const link = (path, label) =>
     `<a href="${root}${path}"${path === here ? ' aria-current="page"' : ""}>${label}</a>`;
-  return `<footer class="s-resource-footer" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}</footer>`;
+  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}</footer>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.

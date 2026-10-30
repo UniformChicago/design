@@ -1,10 +1,8 @@
 /* Theme builder page. Layout and the preview stage only: every component in the preview is the kit's own. */
 .t-main {
-  max-width: 1280px;
   padding-block-end: var(--u-space-8);
 }
 .t-main > .u-lede {
-  max-width: 68ch;
   margin-bottom: var(--u-space-6);
 }
 .t-main .u-page-title {
@@ -17,7 +15,7 @@
   letter-spacing: var(--u-letter-spacing-tight);
 }
 .t-nojs {
-  max-width: 68ch;
+  max-inline-size: var(--s-measure);
 }
 .t-summary,
 .t-notice {
@@ -30,21 +28,14 @@
 /* One column on a phone: preview first in the flow, colors in a sheet behind the bottom bar. From 48em the
    colors are a sticky column beside the preview, so the controls stay on screen while you look. */
 .t-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-5);
-  align-items: start;
+  --u-sidebar-width: var(--s-rail);
+  --u-sidebar-space: var(--s-gap);
 }
 .t-main-col {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-5);
+  --u-stack-space: var(--u-space-5);
   min-width: 0;
 }
 @media (min-width: 48em) {
-  .t-layout {
-    grid-template-columns: minmax(17rem, 21rem) minmax(0, 1fr);
-  }
   .t-colors {
     position: sticky;
     top: calc(var(--s-header-height, 64px) + var(--u-space-4));
@@ -63,10 +54,6 @@
 @media (max-width: 47.99em) {
   .t-head__badge {
     display: none; /* the verdict badge sits in the bottom bar here */
-  }
-  .t-layout {
-    /* the colors sheet lives in a dialog below this width; the preview is the page */
-    grid-template-columns: minmax(0, 1fr);
   }
   .t-main {
     padding-block-end: calc(var(--u-space-8) + 4.5rem);
@@ -195,7 +182,7 @@
 /* A hint and its error share one cell, so an error replaces the hint without moving anything below it. */
 .t-msg {
   display: grid;
-  min-block-size: 3rem;
+  min-block-size: 4.25rem;
   align-content: start;
 }
 .t-msg > * {

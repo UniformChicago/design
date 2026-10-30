@@ -1,23 +1,19 @@
 /* Generated reference pages (/docs/<id>/, /docs/) and the site search. Layout and the example frame come from
    site.css; colors, spacing and type are kit tokens. */
 .dp-page {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-6);
+  --u-stack-space: var(--u-space-6);
   min-width: 0;
   padding-block: var(--u-space-5) var(--u-space-6);
 }
 .dp-head {
-  display: grid;
-  gap: var(--u-space-3);
+  --u-stack-space: var(--u-space-3);
 }
 .dp-head > * {
   margin: 0;
 }
 .dp-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-3) var(--u-space-6);
+  --u-cluster-space: var(--u-space-3) var(--u-space-6);
+  align-items: stretch;
   margin: 0;
 }
 .dp-meta div {
@@ -56,16 +52,14 @@
 .dp-related,
 .dp-blocks,
 .dp-tests {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-2) var(--u-space-4);
+  --u-cluster-space: var(--u-space-2) var(--u-space-4);
+  align-items: flex-start;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .dp-tests {
-  display: grid;
-  gap: var(--u-space-2);
+  --u-stack-space: var(--u-space-2);
 }
 .dp-tests li {
   display: flex;
@@ -111,15 +105,10 @@
 
 /* The index */
 .dp-wide {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: var(--u-space-5) var(--u-space-5) var(--u-space-7);
-}
-.dp-wide > * + * {
-  margin-top: var(--u-space-4);
+  --u-stack-space: var(--u-space-4);
 }
 .dp-wide .dp-sec {
-  margin-top: var(--u-space-6);
+  margin-top: var(--u-space-2);
 }
 .dp-count {
   color: var(--u-color-on-surface-muted);
@@ -132,9 +121,8 @@
   font: 500 var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-mono);
 }
 .dp-index {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-  gap: var(--u-space-2) var(--u-space-5);
+  --u-grid-min: 18rem;
+  --u-grid-space: var(--u-space-2) var(--u-space-5);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -151,14 +139,6 @@
 .dp-index__purpose {
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-small);
-}
-@media (max-width: 60em) {
-  .dp-page {
-    padding-inline: var(--u-space-4);
-  }
-  .dp-wide {
-    padding-inline: var(--u-space-4);
-  }
 }
 
 /* Search: a field in the header on wide screens, in the Contents sheet (or on the index page) on phones. */
@@ -181,7 +161,7 @@
   margin: 0 var(--u-space-4) var(--u-space-3);
 }
 .s-search--page {
-  max-width: 32rem;
+  max-inline-size: var(--s-measure);
 }
 .s-results {
   z-index: var(--u-z-float);

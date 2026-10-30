@@ -5,6 +5,7 @@
 .u-stack {
   --u-stack-space: var(--u-space-5);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--u-stack-space);
 }
 
@@ -29,9 +30,21 @@
 .u-grid {
   --u-grid-min: 240px;
   --u-grid-space: var(--u-space-5);
+  --u-grid-cols: 3;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(var(--u-grid-min), 100%), 1fr));
   gap: var(--u-grid-space);
+}
+
+/* Fixed grid: --u-grid-cols equal columns (default 3) from 36em up and one column below, so a row of like
+   cards is never three and then two. */
+.u-grid--fixed {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 36em) {
+  .u-grid--fixed {
+    grid-template-columns: repeat(var(--u-grid-cols), minmax(0, 1fr));
+  }
 }
 
 /* Sidebar: the first child keeps --u-sidebar-width; the last takes the rest and the pair wraps when the
@@ -52,6 +65,36 @@
   flex-basis: 0;
   flex-grow: 999;
   min-inline-size: var(--u-sidebar-content-min);
+}
+
+/* Fixed sidebar: the rail is exactly --u-sidebar-width on every page, beside content that takes the rest, so a
+   page's column lines are the same wherever it uses one. The pair is one column below 48em (--roomy: below
+   60em, for a rail beside wide content). --end puts the rail last, for an aside that follows its content.
+   Source order stays the reading order: on one column the rail comes first, or last with --end. */
+.u-sidebar--fixed {
+  display: grid;
+  grid-template-columns: minmax(0, var(--u-sidebar-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--u-sidebar-space);
+}
+.u-sidebar--fixed > :first-child,
+.u-sidebar--fixed > :last-child {
+  min-inline-size: 0;
+}
+.u-sidebar--fixed.u-sidebar--end {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--u-sidebar-width));
+}
+@media (max-width: 47.99em) {
+  .u-sidebar--fixed,
+  .u-sidebar--fixed.u-sidebar--end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 59.99em) {
+  .u-sidebar--fixed.u-sidebar--roomy,
+  .u-sidebar--fixed.u-sidebar--roomy.u-sidebar--end {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 /* Switcher: children sit in one row until the container is narrower than --u-switcher-threshold, then
