@@ -52,21 +52,22 @@
   padding: var(--u-space-4);
   border-inline-end: 1px solid var(--u-color-border);
 }
-.g-group-label {
-  margin: var(--u-space-4) 0 var(--u-space-2);
+.g-library .u-group-label {
+  padding-inline: var(--u-space-3);
 }
-.g-group-label:first-child {
-  margin-top: 0;
+.g-group + .u-group-label {
+  margin-block-start: var(--u-space-4);
 }
 .g-group {
   display: grid;
   gap: var(--u-space-1);
 }
+/* A starter is the kit's media object: the pictogram is the icon, the name its title. */
 .g-group a {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: var(--u-space-3);
+  --u-media-icon: 2rem;
+  --u-media-icon-block: calc(var(--u-media-icon) * 2 / 3);
+  --u-media-title-size: var(--u-font-size-small);
+  --u-media-text-size: var(--u-font-size-label);
   padding: var(--u-space-2) var(--u-space-3);
   border-radius: var(--u-radius-sm);
   color: var(--u-color-on-surface);
@@ -80,24 +81,11 @@
     background: var(--u-state-hover-layer);
   }
 }
-.g-glyph {
+.g-group a .g-glyph {
   color: var(--u-color-on-surface-muted);
-  flex: none;
 }
 .g-group a[aria-current="page"] .g-glyph {
   color: var(--u-color-primary);
-}
-.g-preset-text {
-  display: grid;
-  min-width: 0;
-}
-.g-preset-text strong {
-  font-weight: 600;
-  font-size: var(--u-font-size-small);
-}
-.g-preset-text span {
-  font-size: var(--u-font-size-label);
-  color: var(--u-color-on-surface-muted);
 }
 .g-customize {
   border-top: 1px solid var(--u-color-border);
@@ -360,7 +348,7 @@
     border-inline-end: 0;
     border-bottom: 1px solid var(--u-color-border);
   }
-  .g-group-label {
+  .g-library .u-group-label {
     display: none;
   }
   .g-group {

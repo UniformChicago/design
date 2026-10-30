@@ -86,6 +86,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-map-height`, `--u-map-panel`
 
+## media
+
+`--u-media-gap`, `--u-media-icon`, `--u-media-icon-block`, `--u-media-text-size`, `--u-media-title-leading`, `--u-media-title-size`
+
 ## motion
 
 `--u-motion-duration-base`, `--u-motion-duration-fast`, `--u-motion-duration-instant`, `--u-motion-duration-loop`, `--u-motion-duration-slow`, `--u-motion-easing-enter`, `--u-motion-easing-exit`, `--u-motion-easing-loop`, `--u-motion-easing-standard`

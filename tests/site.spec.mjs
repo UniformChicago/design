@@ -282,8 +282,10 @@ test("the sidebar filter: / focuses it, 'status' finds Tags, a sentence lands on
       getComputedStyle(a).borderInlineStartStyle,
     ]);
   expect(edge).toEqual(["3px", "solid"]);
-  // Every component belongs to one of the five sub-groups.
-  await expect(page.locator(".s-side .s-subgroup")).toHaveText([
+  // Every component belongs to one of the five component groups, named in the one flat level of the nav.
+  await expect(page.locator(".s-side .u-group-label")).toContainText([
+    "Start",
+    "Foundations",
     "Actions",
     "Display",
     "Forms",
@@ -304,7 +306,7 @@ test("on a phone, Contents opens a grouped sheet with the same filter and replac
   const sheet = page.getByRole("dialog", { name: "Contents" });
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".u-overlay__header")).toBeVisible();
-  await expect(sheet.locator(".s-group")).toHaveCount(6); // five groups and Reference
+  await expect(sheet.locator(".u-group-label")).toHaveCount(10); // the flat groups and Reference
   const filter = sheet.locator("[data-s-filter-input]");
   await filter.fill("status");
   await expect(sheet.locator('li:not([hidden]) a[href="#tags"]')).toBeVisible();

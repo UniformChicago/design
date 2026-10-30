@@ -1,0 +1,14 @@
+/* Group label: the quiet name over a group of links or rows (a sidebar group, a list's section). Sentence
+   case, the small size of the type scale at 600, muted, no fill and no monospace, so it never reads as
+   selected text or code and never adds a nav level of its own. One role for every nav and list; an eyebrow
+   (u-eyebrow) is only for the line above a page title. */
+.u-group-label {
+  margin: 0 0 var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+  font-family: var(--u-font-sans);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  letter-spacing: var(--u-letter-spacing-normal);
+  text-transform: none;
+}

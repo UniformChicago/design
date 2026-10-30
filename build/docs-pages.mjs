@@ -121,19 +121,15 @@ export const pageUrl = (root, id) => `${root}docs/${id}/`;
 function navHtml(tree, root, currentId) {
   const item = (m) =>
     `<li><a href="${pageUrl(root, m.id)}"${m.id === currentId ? ' aria-current="page"' : ""}>${esc(m.title)}</a></li>`;
+  // One flat level of named groups: component sub-groups sit beside the other groups, each under a quiet label.
+  const group = (label, items) =>
+    `<div class="s-navgroup"><p class="u-group-label s-group">${label}</p><ul class="u-nav">${items.map(item).join("")}</ul></div>`;
   return tree
-    .map((g) => {
-      const body = g.subs
-        ? g.subs
-            .filter((s) => s.items.length)
-            .map(
-              (s) =>
-                `<div class="s-navsub"><p class="u-eyebrow s-subgroup">${s.label}</p><ul class="u-nav">${s.items.map(item).join("")}</ul></div>`,
-            )
-            .join("")
-        : `<ul class="u-nav">${g.items.map(item).join("")}</ul>`;
-      return `<div class="s-navgroup"><p class="s-group">${g.label}</p>${body}</div>`;
-    })
+    .flatMap((g) =>
+      g.subs
+        ? g.subs.filter((s) => s.items.length).map((s) => group(s.label, s.items))
+        : [group(g.label, g.items)],
+    )
     .join("");
 }
 
