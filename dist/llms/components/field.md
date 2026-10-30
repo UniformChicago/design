@@ -27,7 +27,7 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 
 ## Used inside
 
-`layout`, `map-list`, `multi-step-intake`, `property-detail`
+`layout`, `map-list`
 
 ## When not to use it
 

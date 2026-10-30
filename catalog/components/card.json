@@ -63,8 +63,7 @@
     "Every tile in a row should look alike, while listings differ in how much they have to say."
   ],
   "relationships": {
-    "contains": ["status"],
-    "containedBy": ["layout", "map-list", "property-detail"]
+    "contains": ["status"]
   },
   "whenNotToUse": [
     "For a home that is already open: use its detail page and a facts list.",

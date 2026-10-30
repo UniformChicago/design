@@ -48,8 +48,7 @@
     "A tag must be quiet enough to sit beside a price without competing with it."
   ],
   "relationships": {
-    "contains": [],
-    "containedBy": ["card", "map-list", "multi-step-intake", "status-dashboard"]
+    "contains": []
   },
   "whenNotToUse": [
     "For a sentence: use a note.",

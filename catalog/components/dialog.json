@@ -77,8 +77,7 @@
     "Cancel has to be as easy to reach as the confirming button."
   ],
   "relationships": {
-    "contains": ["button"],
-    "containedBy": ["component-states", "property-detail"]
+    "contains": ["button"]
   },
   "whenNotToUse": [
     "For routine, easily undone actions: do it and offer an undo in a toast.",

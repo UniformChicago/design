@@ -177,6 +177,10 @@ Trigger an action or navigate using a correctly typed element: primary, quiet, d
 
 A person takes one clear action or moves to another page.
 
+### Used inside
+
+`dialog`, `map-list`
+
 Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabled, busy, long label.
 
 - Use a button for actions and an anchor for navigation.
@@ -241,7 +245,7 @@ The search results, the saved homes list, the map's result list and the similar-
 
 ### Used inside
 
-`layout`, `map-list`, `property-detail`
+`layout`, `map-list`
 
 ### When not to use it
 
@@ -1116,6 +1120,10 @@ An item has several secondary actions.
 
 - `button` when the action is the main one.
 
+### Used inside
+
+`map-list`
+
 Maturity: preview. States: closed, open, disabled, held, keyboard, right-to-left.
 
 - Load widgets.css and context-menu.js; call UniformContextMenu.mount(root).
@@ -1214,10 +1222,6 @@ Confirming a tour request, removing a saved search, withdrawing an offer or disc
 
 `button`
 
-### Used inside
-
-`component-states`, `property-detail`
-
 ### When not to use it
 
 - For routine, easily undone actions: do it and offer an undo in a toast.
@@ -1293,6 +1297,10 @@ There are no records, results or notifications.
 ### Use instead
 
 - `feedback` when the situation is an error.
+
+### Used inside
+
+`map-list`
 
 Maturity: preview. States: initial, filtered-empty, error, long-content.
 
@@ -1431,7 +1439,7 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 
 ### Used inside
 
-`layout`, `map-list`, `multi-step-intake`, `property-detail`
+`layout`, `map-list`
 
 ### When not to use it
 
@@ -2608,6 +2616,10 @@ People pick one of two to five views or modes.
 
 - `tabs` when each choice shows a different panel.
 
+### Used inside
+
+`map-list`
+
 Maturity: preview. States: default, selected, hover, pressed, focus, disabled, long labels, on glass.
 
 - Use a fieldset with a legend (visible or u-sr) and one native input type=radio per segment, sharing a name, each inside its u-segmented__option label.
@@ -2688,6 +2700,10 @@ A person picks one option from a longer list.
 
 - `choice` when there are only a few options.
 
+### Used inside
+
+`map-list`
+
 Maturity: preview. States: default, required, invalid, disabled, long option, customizable picker.
 
 - Wrap the select in u-select within u-field.
@@ -2733,6 +2749,10 @@ A task or detail should open without leaving the page.
 ### Use instead
 
 - `dialog` when a person must decide before going on.
+
+### Used inside
+
+`map-list`
 
 Maturity: preview. States: no-script, closed, peek, expanded, dragging, drawer, glass, right-to-left.
 
@@ -2925,7 +2945,7 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ### Used inside
 
-`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+`card`, `map-list`
 
 ### When not to use it
 

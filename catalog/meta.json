@@ -538,7 +538,7 @@
     "useInstead": "A list of { id, when }: another entry, and when to pick it instead.",
     "context": "Where this lives in a real-estate product, in plain words.",
     "forces": "A list of short lines: the trade-offs the piece balances.",
-    "relationships": "{ contains: [ids], containedBy: [ids] }: the entries it holds and the entries that hold it. The two lists mirror each other across entries.",
+    "relationships": "{ contains: [ids] }: the entries it holds. A fragment stores only contains; the build derives containedBy, the entries that hold it, and publishes both.",
     "whenNotToUse": "A list of short lines: the cases it does not fit."
   }
 }

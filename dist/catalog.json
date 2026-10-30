@@ -551,7 +551,7 @@
     "useInstead": "A list of { id, when }: another entry, and when to pick it instead.",
     "context": "Where this lives in a real-estate product, in plain words.",
     "forces": "A list of short lines: the trade-offs the piece balances.",
-    "relationships": "{ contains: [ids], containedBy: [ids] }: the entries it holds and the entries that hold it. The two lists mirror each other across entries.",
+    "relationships": "{ contains: [ids] }: the entries it holds. A fragment stores only contains; the build derives containedBy, the entries that hold it, and publishes both.",
     "whenNotToUse": "A list of short lines: the cases it does not fit."
   },
   "foundations": [
@@ -1059,6 +1059,13 @@
         "css": 1147,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "dialog",
+          "map-list"
+        ]
+      },
       "markup": "<div class=\"u-cluster\">\n  <a class=\"u-button\" href=\"#buttons\">Request a tour</a>\n  <button class=\"u-button u-button--quiet\" type=\"button\">Share listing</button>\n  <button class=\"u-button u-button--danger\" type=\"button\">Delete draft</button>\n  <button class=\"u-icon-button\" type=\"button\" aria-label=\"Save to favorites\">\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-heart\" /></svg>\n  </button>\n</div>\n<div class=\"u-cluster\">\n  <button class=\"u-button\" type=\"button\" aria-busy=\"true\" aria-disabled=\"true\" aria-describedby=\"buttons-status\">\n    Saving…\n  </button>\n  <span class=\"u-hint\" id=\"buttons-status\" role=\"status\">Saving your changes.</span>\n  <button class=\"u-button\" type=\"button\" disabled>Submit</button>\n  <span class=\"u-hint\">Submit is available once every section is complete.</span>\n</div>\n",
       "classes": [
         "u-cluster",
@@ -1151,8 +1158,7 @@
         ],
         "containedBy": [
           "layout",
-          "map-list",
-          "property-detail"
+          "map-list"
         ]
       },
       "whenNotToUse": [
@@ -1597,6 +1603,12 @@
         "css": 688,
         "js": 3843
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list"
+        ]
+      },
       "markup": "<button type=\"button\" class=\"u-button\" data-u-context-menu=\"example-context\" data-u-context-open>Open actions</button>\n<div id=\"example-context\" class=\"u-context-menu\" popover=\"manual\" role=\"menu\" aria-label=\"Listing actions\">\n  <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-u-context-action=\"review\">Review offer</button>\n  <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" disabled>Withdraw listing</button>\n</div>\n<p class=\"u-hint\">Right-click the button, use Shift+F10, or open its actions directly.</p>\n<p class=\"u-hint\" id=\"example-context-status\" role=\"status\">No action taken.</p>\n",
       "classes": [
         "u-button",
@@ -1760,10 +1772,7 @@
         "contains": [
           "button"
         ],
-        "containedBy": [
-          "component-states",
-          "property-detail"
-        ]
+        "containedBy": []
       },
       "whenNotToUse": [
         "For routine, easily undone actions: do it and offer an undo in a toast.",
@@ -1846,6 +1855,12 @@
       "weight": {
         "css": 406,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list"
+        ]
       },
       "markup": "<div class=\"u-empty\">\n  <p class=\"u-heading\">No documents yet</p>\n  <p>Upload the pre-approval letter to start.</p>\n</div>\n\n<div class=\"u-empty u-empty--failure\">\n  <p class=\"u-heading\">Documents could not be loaded</p>\n  <p>The request did not finish. Check your connection and try again.</p>\n  <button class=\"u-button\" type=\"button\">Try again</button>\n</div>\n",
       "classes": [
@@ -2096,9 +2111,7 @@
         "contains": [],
         "containedBy": [
           "layout",
-          "map-list",
-          "multi-step-intake",
-          "property-detail"
+          "map-list"
         ]
       },
       "whenNotToUse": [
@@ -3243,6 +3256,12 @@
         "css": 941,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list"
+        ]
+      },
       "markup": "<fieldset class=\"u-segmented\">\n  <legend>View</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"list\" checked /><span\n        class=\"u-segmented__label\"\n        >List</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"gallery\" /><span\n        class=\"u-segmented__label\"\n        >Gallery</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"map\" /><span\n        class=\"u-segmented__label\"\n        >Map</span\n      ></label\n    >\n  </div>\n</fieldset>\n<fieldset class=\"u-segmented u-segmented--block\">\n  <legend>Bedrooms</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"any\" checked /><span\n        class=\"u-segmented__label\"\n        >Any</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"1\" /><span\n        class=\"u-segmented__label\"\n        >1+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"2\" /><span\n        class=\"u-segmented__label\"\n        >2+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"3\" disabled /><span\n        class=\"u-segmented__label\"\n        >3+</span\n      ></label\n    >\n  </div>\n</fieldset>\n",
       "classes": [
         "u-segmented",
@@ -3307,6 +3326,12 @@
       "weight": {
         "css": 678,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list"
+        ]
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"example-status\">Status</label>\n  <span class=\"u-select\"\n    ><select id=\"example-status\" name=\"status\">\n      <option>Coming soon</option>\n      <option>Active</option>\n      <option>Under contract</option>\n      <option>Withdrawn after the inspection period and returned to the seller</option>\n    </select></span\n  >\n</div>\n<div class=\"u-field\">\n  <label for=\"example-county\">County</label>\n  <span class=\"u-select\"\n    ><select id=\"example-county\" name=\"county\" disabled>\n      <option>Choose a state first</option>\n    </select></span\n  >\n</div>\n",
       "classes": [
@@ -3378,6 +3403,12 @@
       "weight": {
         "css": 1349,
         "js": 2508
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list"
+        ]
       },
       "markup": "<a class=\"u-button\" href=\"#sheet-filters\" data-u-sheet-open=\"sheet-filters\">Filters</a>\n<section class=\"u-sheet\" id=\"sheet-filters\" aria-labelledby=\"sheet-filters-title\">\n  <header class=\"u-overlay__header\">\n    <h2 id=\"sheet-filters-title\" class=\"u-overlay__title\">Filters</h2>\n  </header>\n  <p>Narrow the example results by price and size.</p>\n  <footer class=\"u-overlay__footer\">\n    <button type=\"button\" class=\"u-button\" data-u-sheet-close hidden>Show results</button>\n  </footer>\n</section>\n",
       "classes": [
@@ -3670,9 +3701,7 @@
         "contains": [],
         "containedBy": [
           "card",
-          "map-list",
-          "multi-step-intake",
-          "status-dashboard"
+          "map-list"
         ]
       },
       "whenNotToUse": [

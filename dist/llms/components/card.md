@@ -30,7 +30,7 @@ The search results, the saved homes list, the map's result list and the similar-
 
 ## Used inside
 
-`layout`, `map-list`, `property-detail`
+`layout`, `map-list`
 
 ## When not to use it
 

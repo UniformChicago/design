@@ -300,18 +300,7 @@
     "The map is a picture; everything it says must also be available as text."
   ],
   "relationships": {
-    "contains": [
-      "button",
-      "card",
-      "context-menu",
-      "empty",
-      "field",
-      "segmented",
-      "select",
-      "sheet",
-      "status"
-    ],
-    "containedBy": []
+    "contains": ["button", "card", "context-menu", "empty", "field", "segmented", "select", "sheet", "status"]
   },
   "whenNotToUse": [
     "When the area is already chosen: a list with filters is simpler and loads faster.",

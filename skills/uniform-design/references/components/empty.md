@@ -12,6 +12,10 @@ There are no records, results or notifications.
 
 - `feedback` when the situation is an error.
 
+## Used inside
+
+`map-list`
+
 ## States
 
 - initial

@@ -14,7 +14,8 @@ export const FIELD_HELP = {
   useInstead: "A list of { id, when }: another entry, and when to pick it instead.",
   context: "Where this lives in a real-estate product, in plain words.",
   forces: "A list of short lines: the trade-offs the piece balances.",
-  relationships: "{ contains: [ids], containedBy: [ids] }: the entries it holds and the ones that hold it.",
+  relationships:
+    "{ contains: [ids] }: the entries it holds. The build derives containedBy, the entries that hold it.",
   whenNotToUse: "A list of short lines: the cases it does not fit.",
 };
 
@@ -31,7 +32,7 @@ export function incompleteFields(entry) {
   if (!isText(entry.context)) missing.push("context");
   if (!isLines(entry.forces)) missing.push("forces");
   const r = entry.relationships;
-  if (!r || !isIdList(r.contains) || !isIdList(r.containedBy)) missing.push("relationships");
+  if (!r || !isIdList(r.contains)) missing.push("relationships");
   if (!isLines(entry.whenNotToUse)) missing.push("whenNotToUse");
   return missing;
 }
@@ -64,23 +65,32 @@ export function patternLanguageProblems(source, todo) {
     }
     const rel = item.relationships;
     if (!rel) continue;
-    for (const [side, other] of [
-      ["contains", "containedBy"],
-      ["containedBy", "contains"],
-    ])
-      for (const id of rel[side] ?? []) {
-        const target = byId.get(id);
-        if (!target) {
-          problems.push(`${where}: relationships.${side} names unknown entry "${id}"`);
-          continue;
-        }
-        if (id === item.id) problems.push(`${where}: relationships.${side} names the entry itself`);
-        // The other side is checked once it has relationships of its own (an entry still on the todo list has none).
-        else if (target.relationships && !(target.relationships[other] ?? []).includes(item.id))
-          problems.push(`${where}: ${side} "${id}", but ${id} does not list "${item.id}" under ${other}`);
-      }
+    // containedBy is derived from the other entries' contains; a fragment never stores it.
+    if ("containedBy" in rel)
+      problems.push(
+        `${where}: relationships.containedBy is derived by the build; remove it from the fragment`,
+      );
+    for (const id of rel.contains ?? []) {
+      if (!byId.has(id)) problems.push(`${where}: relationships.contains names unknown entry "${id}"`);
+      else if (id === item.id) problems.push(`${where}: relationships.contains names the entry itself`);
+    }
   }
   return problems;
+}
+
+// Fills relationships.containedBy on every entry from the other entries' contains, so a relationship is
+// written once. Mutates the entries; an entry nothing contains and that has no relationships stays as it is.
+export function deriveContainedBy(source) {
+  const entries = KINDS.flatMap((k) => source[k]);
+  const holders = new Map();
+  for (const e of entries)
+    for (const id of e.relationships?.contains ?? []) holders.set(id, [...(holders.get(id) ?? []), e.id]);
+  for (const e of entries) {
+    const by = [...new Set(holders.get(e.id) ?? [])].sort();
+    if (e.relationships || by.length)
+      e.relationships = { contains: e.relationships?.contains ?? [], containedBy: by };
+  }
+  return source;
 }
 
 // The same fields as markdown sections, for llms.txt, llms-full.txt and the skill references. h(n) gives the

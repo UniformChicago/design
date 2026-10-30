@@ -26,7 +26,7 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ## Used inside
 
-`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+`card`, `map-list`
 
 ## When not to use it
 

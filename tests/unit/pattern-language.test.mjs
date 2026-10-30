@@ -9,6 +9,7 @@ import {
   incompleteFields,
   loadTodo,
   patternLanguageProblems,
+  deriveContainedBy,
   guidanceMarkdown,
 } from "../../build/pattern-language.mjs";
 
@@ -68,33 +69,32 @@ test("every useInstead and relationships id exists", () => {
       assert.notEqual(a.id, e.id);
       assert.ok(a.when?.trim(), `${e.id}: useInstead ${a.id} says when`);
     }
-    for (const id of [...(e.relationships?.contains ?? []), ...(e.relationships?.containedBy ?? [])])
-      assert.ok(ids.has(id), `${e.id}: relationship ${id}`);
+    for (const id of e.relationships?.contains ?? []) assert.ok(ids.has(id), `${e.id}: relationship ${id}`);
   }
 });
 
-test("contains and containedBy are symmetric wherever both entries carry relationships", () => {
-  const byId = new Map(entries.map((e) => [e.id, e]));
+test("fragments store only contains; the build derives containedBy for every entry", () => {
+  for (const e of entries)
+    assert.ok(!("containedBy" in (e.relationships ?? {})), `${e.id} stores containedBy`);
+  const derived = deriveContainedBy(structuredClone(source));
+  const all = KINDS.flatMap((k) => derived[k]);
+  const byId = new Map(all.map((e) => [e.id, e]));
   let checked = 0;
-  for (const e of entries)
+  for (const e of all)
     for (const id of e.relationships?.contains ?? []) {
-      const other = byId.get(id).relationships;
-      if (other) {
-        assert.ok(other.containedBy.includes(e.id), `${e.id} contains ${id}, which does not list it`);
-        checked++;
-      }
+      assert.ok(byId.get(id).relationships.containedBy.includes(e.id), `${e.id} contains ${id}`);
+      checked++;
     }
-  for (const e of entries)
-    for (const id of e.relationships?.containedBy ?? []) {
-      const other = byId.get(id).relationships;
-      if (other) assert.ok(other.contains.includes(e.id), `${e.id} is in ${id}, which does not list it`);
-    }
+  for (const e of all)
+    for (const id of e.relationships?.containedBy ?? [])
+      assert.ok(byId.get(id).relationships.contains.includes(e.id), `${e.id} is held by ${id}`);
   assert.ok(checked > 0);
-  // And the check itself catches a one-sided pair.
-  const broken = structuredClone(source);
-  broken.components.find((c) => c.id === "card").relationships.containedBy = ["layout"];
+  assert.ok(byId.get("card").relationships.containedBy.includes("map-list"));
+  // And a stored containedBy is rejected.
+  const stored = structuredClone(source);
+  stored.components.find((c) => c.id === "card").relationships.containedBy = ["layout"];
   assert.ok(
-    patternLanguageProblems(broken, todo).some((p) => p.includes("map-list") && p.includes("does not list")),
+    patternLanguageProblems(stored, todo).some((p) => p.includes("card.json") && p.includes("derived")),
   );
 });
 
@@ -121,7 +121,8 @@ test("the schema is documented in the contract and the version moved", () => {
 
 test("llms files, the agent contract and the skill references carry the fields", () => {
   const card = entries.find((e) => e.id === "card");
-  const md = guidanceMarkdown(card, (n) => "#".repeat(n)).join("\n");
+  const held = deriveContainedBy(structuredClone(source)).components.find((e) => e.id === "card");
+  const md = guidanceMarkdown(held, (n) => "#".repeat(n)).join("\n");
   for (const heading of [
     "Use when",
     "Use instead",

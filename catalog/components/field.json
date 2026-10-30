@@ -125,8 +125,7 @@
     "People type prices and phone numbers in many ways, and the field must accept the honest ones."
   ],
   "relationships": {
-    "contains": [],
-    "containedBy": ["layout", "map-list", "multi-step-intake", "property-detail"]
+    "contains": []
   },
   "whenNotToUse": [
     "When a short list of options exists: pick from it instead of typing.",

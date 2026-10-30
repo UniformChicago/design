@@ -335,6 +335,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 A person takes one clear action or moves to another page.
 
+### Used inside
+
+`dialog`, `map-list`
+
 ### States
 
 - default
@@ -437,7 +441,7 @@ The search results, the saved homes list, the map's result list and the similar-
 
 ### Used inside
 
-`layout`, `map-list`, `property-detail`
+`layout`, `map-list`
 
 ### When not to use it
 
@@ -1545,6 +1549,10 @@ An item has several secondary actions.
 
 - `button` when the action is the main one.
 
+### Used inside
+
+`map-list`
+
 ### States
 
 - closed
@@ -1708,10 +1716,6 @@ Confirming a tour request, removing a saved search, withdrawing an offer or disc
 
 `button`
 
-### Used inside
-
-`component-states`, `property-detail`
-
 ### When not to use it
 
 - For routine, easily undone actions: do it and offer an undo in a toast.
@@ -1857,6 +1861,10 @@ There are no records, results or notifications.
 ### Use instead
 
 - `feedback` when the situation is an error.
+
+### Used inside
+
+`map-list`
 
 ### States
 
@@ -2096,7 +2104,7 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 
 ### Used inside
 
-`layout`, `map-list`, `multi-step-intake`, `property-detail`
+`layout`, `map-list`
 
 ### When not to use it
 
@@ -3906,6 +3914,10 @@ People pick one of two to five views or modes.
 
 - `tabs` when each choice shows a different panel.
 
+### Used inside
+
+`map-list`
+
 ### States
 
 - default
@@ -4021,6 +4033,10 @@ A person picks one option from a longer list.
 
 - `choice` when there are only a few options.
 
+### Used inside
+
+`map-list`
+
 ### States
 
 - default
@@ -4096,6 +4112,10 @@ A task or detail should open without leaving the page.
 ### Use instead
 
 - `dialog` when a person must decide before going on.
+
+### Used inside
+
+`map-list`
 
 ### States
 
@@ -4434,7 +4454,7 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ### Used inside
 
-`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+`card`, `map-list`
 
 ### When not to use it
 
