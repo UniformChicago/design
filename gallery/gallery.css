@@ -66,8 +66,6 @@
 .g-group a {
   --u-media-icon: 2rem;
   --u-media-icon-block: calc(var(--u-media-icon) * 2 / 3);
-  --u-media-title-size: var(--u-font-size-small);
-  --u-media-text-size: var(--u-font-size-label);
   padding: var(--u-space-2) var(--u-space-3);
   border-radius: var(--u-radius-sm);
   color: var(--u-color-on-surface);

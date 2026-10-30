@@ -797,12 +797,7 @@ html {
   list-style: none;
 }
 .s-entry .u-media {
-  --u-media-title-size: var(--u-font-size-heading);
-  --u-media-title-leading: var(--u-line-height-snug);
   row-gap: var(--u-space-1);
-}
-.s-entry .u-media__title {
-  font-size: var(--u-media-title-size);
 }
 .s-example-note {
   margin: var(--u-space-4) 0 0;

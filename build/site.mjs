@@ -1023,7 +1023,7 @@ const PICKER_GROUPS = [
   ["Parts", false],
 ];
 const presetLink = (preset, current) =>
-  `<a href="preview/${esc(preset.id)}.html" data-preset="${esc(preset.id)}"${current ? ' aria-current="page"' : ""} class="u-media">${glyph(preset.id)}<span class="u-media__body"><strong class="u-media__title">${esc(preset.name)}</strong><span class="u-media__text">${esc(preset.description)}</span></span></a>`;
+  `<a href="preview/${esc(preset.id)}.html" data-preset="${esc(preset.id)}"${current ? ' aria-current="page"' : ""} class="u-media u-media--small">${glyph(preset.id)}<span class="u-media__body"><strong class="u-media__title">${esc(preset.name)}</strong><span class="u-media__text">${esc(preset.description)}</span></span></a>`;
 
 // No-JavaScript pattern pages: the pattern, then its HTML in a plain code block.
 mkdirSync(join(OUT, "playground/preview"), { recursive: true });

@@ -43,7 +43,7 @@ The list of starter pages beside the Playground, the entry cards on a docs home 
 - u-media (grid): children are the icon (u-media__icon, an svg.u-icon) and the body (u-media__body) holding u-media__title and, optionally, u-media__text. Put it on a link, a card body wrapper, a list item or a div.
 - The icon is top-aligned to the title's first line, never centred against the whole block: its margin is the optical offset, (title line height - icon height) / 2, so the icon centre is the first line centre at any size.
 - The icon column is exactly --u-media-icon (default 1.5rem), then one space step (--u-media-gap, default space 3) before the body; the description sits under the title at the title's start.
-- A title that is larger or smaller than the default sets --u-media-title-size and --u-media-title-leading on the row so the offset follows it; a picture that is not square sets --u-media-icon-block to its height.
+- u-media--small (a dense list) and u-media--large (an entry card) change the title size, and the icon offset follows it; a picture that is not square sets --u-media-icon-block to its height.
 - Mark the icon aria-hidden when the title says the same thing.
 
 ## Recipe: Icon, title and description

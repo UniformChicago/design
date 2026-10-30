@@ -70,8 +70,8 @@ function expectRule(found) {
   }
 }
 
-const FIXTURE = (size, title, text) => `
-  <div class="u-media" style="${size}">
+const FIXTURE = (size, title, text, modifier = "") => `
+  <div class="u-media ${modifier}" style="${size}">
     <svg class="u-icon u-media__icon" aria-hidden="true"><use href="/dist/icons.svg#u-icon-house" /></svg>
     <div class="u-media__body"><p class="u-media__title">${title}</p>${
       text ? `<p class="u-media__text">${text}</p>` : ""
@@ -95,10 +95,12 @@ for (const scheme of SCHEMES)
           FIXTURE("--u-media-icon: 1rem", "Small icon", long),
           FIXTURE("--u-media-icon: 1.25rem", "Twenty pixel icon", "Short"),
           FIXTURE("--u-media-icon: 2rem", "Large icon, one line", ""),
+          FIXTURE("", "A small title in a dense list", "Label-size description", "u-media--small"),
           FIXTURE(
-            "--u-media-title-size: var(--u-font-size-heading)",
+            "",
             "A larger title that is long enough to wrap onto a second line inside a narrow phone column",
             long,
+            "u-media--large",
           ),
           FIXTURE("--u-media-icon: 2rem; --u-media-icon-block: 1.5rem", "Wide picture", "Not square"),
         ].join(""),

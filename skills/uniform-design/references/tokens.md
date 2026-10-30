@@ -88,7 +88,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## media
 
-`--u-media-gap`, `--u-media-icon`, `--u-media-icon-block`, `--u-media-text-size`, `--u-media-title-leading`, `--u-media-title-size`
+`--u-media-gap`, `--u-media-icon`, `--u-media-icon-block`, `--u-media-title-leading`, `--u-media-title-size`
 
 ## motion
 
