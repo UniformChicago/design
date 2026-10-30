@@ -281,13 +281,8 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           <header class="dp-head u-stack">
             <h1 class="u-page-title">${esc(model.title)}<span class="u-dot" aria-hidden="true"></span></h1>
             <p class="u-lede">${esc(model.purpose)}</p>
-<<<<<<< HEAD
             <p class="s-use"><strong>Use when</strong> ${esc(sentence(model.useWhen))}</p>
-            <dl class="dp-meta">
-=======
-            <p class="s-use"><strong>Use when</strong> ${esc(model.useWhen)}. <strong>Use instead</strong> ${esc(model.useInstead)}.</p>
             <dl class="dp-meta u-cluster">
->>>>>>> stage-6-of-8/page-grid
               <div><dt>Maturity</dt><dd><span class="u-tag">${esc(model.maturity)}</span></dd></div>
               <div><dt>Added in</dt><dd>${esc(model.introduced)}</dd></div>
               <div><dt>Weight, gzip</dt><dd>${weight}</dd></div>
