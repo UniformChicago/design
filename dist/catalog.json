@@ -1118,22 +1118,37 @@
         "u-activity",
         "u-task-list"
       ],
-      "useWhen": "People follow what happened or what is left to do.",
+      "useWhen": "You show what happened to a deal or a task in the order it happened, each with its time.",
       "useInstead": [
         {
           "id": "table",
-          "when": "the records need sorting"
+          "when": "people need to sort, filter or compare many events by column"
+        },
+        {
+          "id": "status",
+          "when": "you show only the present state, not the history that led to it"
         }
       ],
-      "weight": {
-        "css": 648,
-        "js": 0
-      },
+      "context": "The history on a listing or an offer (price changes, showings, status moves) and the to-do list of a transaction.",
+      "forces": [
+        "A long history is useful, but the newest or most important event must be easy to find.",
+        "A timestamp says when it happened; a due date says when it must happen, and mixing them misleads.",
+        "Every event needs a label that makes sense without the others around it."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "For a state that holds now: show a status instead.",
+        "For records people sort or filter: a table reads faster.",
+        "For a feed that needs paging or grouping: the kit does not sort or page, so your code must."
+      ],
+      "weight": {
+        "css": 648,
+        "js": 0
       },
       "markup": "<h3 class=\"u-section-heading\">Timelines</h3>\n<ol class=\"u-activity\">\n  <li>\n    <strong>Event completed</strong>\n    <p>Uploaded the necessary forms</p>\n    <small>Today, 9:00 AM</small>\n  </li>\n  <li>\n    <strong>Event started</strong>\n    <p>Initial processing</p>\n    <small>Yesterday</small>\n  </li>\n</ol>\n\n<h3 class=\"u-section-heading\">Task Lists</h3>\n<ul class=\"u-task-list\">\n  <li>\n    <div>\n      <strong>Complete application</strong>\n      <p class=\"u-hint\">Required before next steps</p>\n    </div>\n    <span class=\"u-tag u-tag--ok\">Done</span>\n  </li>\n  <li>\n    <div>\n      <strong>Sign agreements</strong>\n      <p class=\"u-hint\">Awaiting signature</p>\n    </div>\n    <span class=\"u-tag u-tag--warn\">Pending</span>\n  </li>\n</ul>\n",
       "classes": [
@@ -1187,12 +1202,35 @@
       "blocks": [
         "u-breadcrumbs"
       ],
-      "useWhen": "Pages sit several levels deep.",
+      "useWhen": "People are several levels deep and need to see the path and climb back up one level.",
       "useInstead": [
         {
           "id": "navigation",
-          "when": "the site has only one level"
+          "when": "the destinations are the app's main sections, shown as a side rail"
+        },
+        {
+          "id": "navbar",
+          "when": "the destinations are the site's top-level pages in the header"
+        },
+        {
+          "id": "tabs",
+          "when": "the choices are views of the same page, not places above it"
         }
+      ],
+      "context": "A listing page under its city and neighborhood, or a document inside a transaction folder.",
+      "forces": [
+        "The whole path helps orientation, but a phone has room for one step up.",
+        "The last item names where you are, so the page heading must say the same thing.",
+        "The trail is written by the page, not read from where the person came from."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For switching between sections of an app: use navigation or a navbar.",
+        "For a flat site with one level: a plain back link is enough.",
+        "For steps in a flow: a progress indicator shows order better."
       ],
       "weight": {
         "css": 633,
@@ -1255,23 +1293,52 @@
         "u-button",
         "u-icon-button"
       ],
-      "useWhen": "A person takes one clear action or moves to another page.",
-      "useInstead": [],
-      "weight": {
-        "css": 1147,
-        "js": 0
-      },
+      "useWhen": "Someone needs to do something now, such as save, send or confirm, or to follow a clear call to action.",
+      "useInstead": [
+        {
+          "id": "switch",
+          "when": "it turns one setting on or off and stays that way"
+        },
+        {
+          "id": "segmented",
+          "when": "it picks one view out of a few"
+        },
+        {
+          "id": "navbar",
+          "when": "it only moves to another page: use a link, as the header navigation does"
+        },
+        {
+          "id": "context-menu",
+          "when": "there are several secondary actions for one item and no room for each"
+        }
+      ],
+      "context": "Save a search, request a showing, submit an offer, retry a failed load: every action a person takes in the product.",
+      "forces": [
+        "One main action per view must stand out, yet every action must stay reachable.",
+        "A busy or blocked button should say why, but stay focusable so people can find out.",
+        "An icon alone saves space but hides the meaning from anyone who cannot guess it."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "component-states",
           "dialog",
+          "empty",
           "map-list",
           "multi-step-intake",
           "property-detail",
           "searchable-collection",
           "site-shell"
         ]
+      },
+      "whenNotToUse": [
+        "For going to another page: use a link, not a button.",
+        "For a setting that stays on or off: use a switch.",
+        "For a destructive action with no confirmation: pair it with a dialog first."
+      ],
+      "weight": {
+        "css": 1147,
+        "js": 0
       },
       "markup": "<div class=\"u-cluster\">\n  <a class=\"u-button\" href=\"#buttons\">Request a tour</a>\n  <button class=\"u-button u-button--quiet\" type=\"button\">Share listing</button>\n  <button class=\"u-button u-button--danger\" type=\"button\">Delete draft</button>\n  <button class=\"u-icon-button\" type=\"button\" aria-label=\"Save to favorites\">\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-heart\" /></svg>\n  </button>\n</div>\n<div class=\"u-cluster\">\n  <button class=\"u-button\" type=\"button\" aria-busy=\"true\" aria-disabled=\"true\" aria-describedby=\"buttons-status\">\n    Saving…\n  </button>\n  <span class=\"u-hint\" id=\"buttons-status\" role=\"status\">Saving your changes.</span>\n  <button class=\"u-button\" type=\"button\" disabled>Submit</button>\n  <span class=\"u-hint\">Submit is available once every section is complete.</span>\n</div>\n",
       "classes": [
@@ -1462,12 +1529,35 @@
       "strings": [
         "carousel.slide"
       ],
-      "useWhen": "Space is tight and photos are browsed in order.",
+      "useWhen": "You show a few photos one at a time in a small space and people swipe or step through them.",
       "useInstead": [
         {
           "id": "gallery",
-          "when": "many photos should show at once"
+          "when": "the photos should be seen together, with a lead photo and the rest in a grid"
+        },
+        {
+          "id": "viewer",
+          "when": "one photo should fill the screen with zoom and a count"
+        },
+        {
+          "id": "card",
+          "when": "the photos are only the cover of a listing in a list"
         }
+      ],
+      "context": "The photo strip on a listing card in search results, and the photo reel at the top of a listing page.",
+      "forces": [
+        "Swiping is quick, but nothing says how many photos there are unless a count is shown.",
+        "Photos should be large, yet the next one must hint that it is there.",
+        "Buttons help mouse and keyboard users, but clutter a small card."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a full set of photos grouped by room: use a gallery.",
+        "For content that is not photos: use tabs or a list, since a carousel hides the rest.",
+        "For anything that must be read: do not hide it in a slide."
       ],
       "weight": {
         "css": 1009,
@@ -1562,12 +1652,40 @@
         "chart.table",
         "chart.category"
       ],
-      "useWhen": "A trend or comparison reads faster as a picture.",
+      "useWhen": "You show how a few numbers compare or change over time, and people read the shape before the digits.",
       "useInstead": [
         {
           "id": "table",
-          "when": "people need exact values"
+          "when": "exact values matter more than the shape"
+        },
+        {
+          "id": "stats",
+          "when": "one number and its change tell the whole story"
+        },
+        {
+          "id": "matrix",
+          "when": "you compare two to four homes across several attributes"
+        },
+        {
+          "id": "progress",
+          "when": "you show one task moving toward a finish"
         }
+      ],
+      "context": "Price history of a home, median price by month for a neighborhood, a small trend beside a market number.",
+      "forces": [
+        "A chart shows the shape at a glance, but cannot say each value as clearly as text.",
+        "Color separates series, yet it can never be the only cue.",
+        "A missing value must show as unknown, never as zero.",
+        "Labels need room, so at a narrow width some must give way."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For one figure with its change: use stats.",
+        "For exact lookup or sorting: use a table.",
+        "For more than three series: split it into several charts."
       ],
       "weight": {
         "css": 1272,
@@ -1644,26 +1762,45 @@
         "u-choice",
         "u-choice-group"
       ],
-      "useWhen": "A person picks from a few options or turns a setting on or off.",
+      "useWhen": "People pick any number of options from a short list, or exactly one from a few, and all options should stay in view.",
       "useInstead": [
         {
+          "id": "segmented",
+          "when": "one choice switches the view or the sort of what is on screen"
+        },
+        {
           "id": "select",
-          "when": "the list is long"
+          "when": "there are many options and showing them all would crowd the form"
+        },
+        {
+          "id": "switch",
+          "when": "one setting turns on or off right away"
         }
       ],
       "docs": {
         "section": "choices"
       },
-      "weight": {
-        "css": 562,
-        "js": 0
-      },
+      "context": "Filters such as property types or must-have features, and answers on an intake form such as how you want to be contacted.",
+      "forces": [
+        "Showing every option helps people compare, but a long list takes over the page.",
+        "A big tappable label is easier to hit than a small box.",
+        "Several options are one question, so the group needs one name and one error."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "calculator",
           "multi-step-intake"
         ]
+      },
+      "whenNotToUse": [
+        "For more than about seven options: use a select or a combobox.",
+        "For an immediate on or off setting: use a switch.",
+        "For a view or sort that changes the page at once: segmented reads better."
+      ],
+      "weight": {
+        "css": 562,
+        "js": 0
       },
       "markup": "<fieldset class=\"u-choice-group\">\n  <legend>Property type</legend>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"house\" checked /> House</label>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"condo\" /> Condo</label>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"townhouse\" /> Townhouse</label>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"land\" disabled /> Land</label>\n</fieldset>\n<fieldset class=\"u-choice-group u-choice-group--stack\">\n  <legend>Financing</legend>\n  <label class=\"u-choice\"><input type=\"radio\" name=\"choice-financing\" value=\"mortgage\" checked /> Mortgage</label>\n  <span class=\"u-choice__hint\">Pre-approval letter attached.</span>\n  <label class=\"u-choice\"><input type=\"radio\" name=\"choice-financing\" value=\"cash\" /> Cash</label>\n  <label class=\"u-choice\"><input type=\"radio\" name=\"choice-financing\" value=\"other\" /> Something else</label>\n</fieldset>\n",
       "classes": [
@@ -1732,25 +1869,46 @@
         "combobox.offline",
         "combobox.count"
       ],
-      "useWhen": "People type an area or address and pick a suggestion.",
+      "useWhen": "People type to find an area or address and pick a suggestion, or keep what they typed.",
       "useInstead": [
         {
+          "id": "search",
+          "when": "people look for results across the product, not fill in one value"
+        },
+        {
           "id": "select",
-          "when": "the list is short and fixed"
+          "when": "the list is short and fixed, and people should only pick from it"
+        },
+        {
+          "id": "field",
+          "when": "people type free text and nothing needs suggesting"
         }
       ],
       "docs": {
         "section": "search"
       },
-      "weight": {
-        "css": 763,
-        "js": 4588
-      },
+      "context": "The location box on a search, an address on a form, a neighborhood filter.",
+      "forces": [
+        "Suggestions save typing, yet people must still be able to enter what they mean.",
+        "Keyboard and screen reader users need the same picking as a mouse.",
+        "Asking a server on every key press is slow, so requests wait for a pause."
+      ],
       "relationships": {
-        "contains": [],
+        "contains": [
+          "search"
+        ],
         "containedBy": [
           "multi-step-intake"
         ]
+      },
+      "whenNotToUse": [
+        "For a short fixed list: use a select.",
+        "For searching a whole site: use search.",
+        "For a value that must come only from a list: check it on the server, because typed text is allowed."
+      ],
+      "weight": {
+        "css": 763,
+        "js": 4588
       },
       "markup": "<form class=\"u-combobox\" data-u-combobox action=\"#select\">\n  <label for=\"combobox-area\">Area or address</label>\n  <div class=\"u-search\">\n    <svg class=\"u-icon u-icon--20 u-search__icon\" aria-hidden=\"true\">\n      <use href=\"dist/icons.svg#u-icon-map-pin\" />\n    </svg>\n    <input\n      class=\"u-search__input\"\n      id=\"combobox-area\"\n      name=\"area\"\n      type=\"search\"\n      list=\"combobox-area-list\"\n      autocomplete=\"off\"\n      aria-describedby=\"combobox-area-hint\"\n    />\n    <button class=\"u-icon-button u-search__clear\" type=\"button\" aria-label=\"Clear area\" disabled>\n      <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-x\" /></svg>\n    </button>\n    <button class=\"u-button\" type=\"submit\">Search</button>\n  </div>\n  <input type=\"hidden\" name=\"area-id\" data-u-combobox-value />\n  <datalist id=\"combobox-area-list\">\n    <option value=\"Maple Grove Park\">Neighborhood</option>\n    <option value=\"Canal District\">Neighborhood</option>\n    <option value=\"Harbor Commons\">Neighborhood</option>\n    <option value=\"Founders Square\">Neighborhood</option>\n    <option value=\"60614\">ZIP code</option>\n    <option value=\"412 Cedar Lane\">Address</option>\n  </datalist>\n  <span class=\"u-hint\" id=\"combobox-area-hint\">A neighborhood, city, ZIP code or street address.</span>\n</form>\n",
       "classes": [
@@ -1813,22 +1971,45 @@
         "u-context-menu",
         "u-context-trigger"
       ],
-      "useWhen": "An item has several secondary actions.",
+      "useWhen": "Actions apply to one item and you want them one press away without crowding the row.",
       "useInstead": [
         {
+          "id": "popover",
+          "when": "you show information or a small form, not a list of actions"
+        },
+        {
           "id": "button",
-          "when": "the action is the main one"
+          "when": "there are one or two actions that deserve to be always visible"
+        },
+        {
+          "id": "dialog",
+          "when": "the action needs a decision, explanation or confirmation"
+        },
+        {
+          "id": "select",
+          "when": "the person picks a value for a field, not an action"
         }
       ],
-      "weight": {
-        "css": 688,
-        "js": 3843
-      },
+      "context": "A saved home or a document row: share, save to a list, hide, report.",
+      "forces": [
+        "Hiding actions keeps rows clean, but hidden actions are harder to find.",
+        "Press and hold and right-click are quick for some, unknown to others, so a visible opener must always exist.",
+        "Menu items must be large enough to hit on touch."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "map-list"
         ]
+      },
+      "whenNotToUse": [
+        "For the main action of a row: show a button.",
+        "For actions that exist only in the menu: add a visible opener and an ordinary way to do each.",
+        "For a long or nested set of choices: use a page or a sheet."
+      ],
+      "weight": {
+        "css": 688,
+        "js": 3843
       },
       "markup": "<button type=\"button\" class=\"u-button\" data-u-context-menu=\"example-context\" data-u-context-open>Open actions</button>\n<div id=\"example-context\" class=\"u-context-menu\" popover=\"manual\" role=\"menu\" aria-label=\"Listing actions\">\n  <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-u-context-action=\"review\">Review offer</button>\n  <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" disabled>Withdraw listing</button>\n</div>\n<p class=\"u-hint\">Right-click the button, use Shift+F10, or open its actions directly.</p>\n<p class=\"u-hint\" id=\"example-context-status\" role=\"status\">No action taken.</p>\n",
       "classes": [
@@ -1884,16 +2065,41 @@
       "blocks": [
         "u-date-range"
       ],
-      "useWhen": "A person picks a day or a span of days.",
+      "useWhen": "People enter a date, a time, or a start and end date, and the browser's picker is enough.",
       "useInstead": [
         {
+          "id": "slider",
+          "when": "people pick a number in a range, not a date"
+        },
+        {
           "id": "select",
-          "when": "only a month or year is needed"
+          "when": "a few fixed dates are offered"
+        },
+        {
+          "id": "field",
+          "when": "the date is free text, such as a rough year"
         }
       ],
       "docs": {
         "section": "dates"
       },
+      "context": "Move-in date, showing time, tour dates and the open-house window.",
+      "forces": [
+        "The native picker is familiar and accessible, but looks different in each browser.",
+        "A range must refuse an end before the start without nagging.",
+        "A date has no time zone, so a time with a zone needs your own handling."
+      ],
+      "relationships": {
+        "contains": [
+          "field"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For choosing from a few fixed times: use a select or choice.",
+        "For an approximate or unknown date: use a text field and explain the format.",
+        "For a calendar of availability: this is only a field, not a booking grid."
+      ],
       "weight": {
         "css": 482,
         "js": 422
@@ -2069,25 +2275,47 @@
       "blocks": [
         "u-empty"
       ],
-      "useWhen": "There are no records, results or notifications.",
+      "useWhen": "A list or area has nothing to show and the person needs to know why and what to do next.",
       "useInstead": [
         {
+          "id": "skeleton",
+          "when": "the content is still loading and will appear"
+        },
+        {
           "id": "feedback",
-          "when": "the situation is an error"
+          "when": "the page has a result or a problem, but the area is not empty"
+        },
+        {
+          "id": "toast",
+          "when": "a quick message after an action is enough"
         }
       ],
-      "weight": {
-        "css": 406,
-        "js": 0
-      },
+      "context": "A saved homes list with no homes, a search with no matching listings, or a list that failed to load.",
+      "forces": [
+        "No data, no matching results and a failed request are different, and each needs its own words.",
+        "An empty area should help, but must not scold.",
+        "A failure needs a retry; an empty list may need a way to begin."
+      ],
       "relationships": {
-        "contains": [],
+        "contains": [
+          "button",
+          "icon"
+        ],
         "containedBy": [
           "component-states",
           "map-list",
           "searchable-collection",
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "For content that is loading: use a skeleton.",
+        "For a notice above content that exists: use feedback.",
+        "When a page is only slightly empty: show the content that there is."
+      ],
+      "weight": {
+        "css": 406,
+        "js": 0
       },
       "markup": "<div class=\"u-empty\">\n  <p class=\"u-heading\">No documents yet</p>\n  <p>Upload the pre-approval letter to start.</p>\n</div>\n\n<div class=\"u-empty u-empty--failure\">\n  <p class=\"u-heading\">Documents could not be loaded</p>\n  <p>The request did not finish. Check your connection and try again.</p>\n  <button class=\"u-button\" type=\"button\">Try again</button>\n</div>\n",
       "classes": [
@@ -2145,23 +2373,46 @@
       "blocks": [
         "u-facts"
       ],
-      "useWhen": "You show a few details about one thing.",
+      "useWhen": "You list stable details of one home or deal as label and value pairs.",
       "useInstead": [
         {
           "id": "table",
-          "when": "you compare many records"
+          "when": "you compare the same facts across many homes"
+        },
+        {
+          "id": "stats",
+          "when": "one or two figures lead the page and need emphasis"
+        },
+        {
+          "id": "property",
+          "when": "you describe a property as a whole block on a page"
+        },
+        {
+          "id": "card",
+          "when": "the home appears as a tile in a list"
         }
       ],
-      "weight": {
-        "css": 621,
-        "js": 0
-      },
+      "context": "The details on a listing page (beds, baths, year built, taxes) and the terms of an offer.",
+      "forces": [
+        "Every blank means something different: unknown, not applicable, withheld or zero.",
+        "Short pairs scan fast, but a value often needs a unit or an estimate note.",
+        "Two columns use width well, yet a narrow screen needs one."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "multi-step-intake",
           "property-detail"
         ]
+      },
+      "whenNotToUse": [
+        "For many homes side by side: use a table or a matrix.",
+        "For a figure that changes over time: use a chart.",
+        "For prose about the home: write text, not pairs."
+      ],
+      "weight": {
+        "css": 621,
+        "js": 0
       },
       "markup": "<dl class=\"u-facts\">\n  <dt>Property type</dt>\n  <dd>Brick bungalow</dd>\n  <dt>Lot</dt>\n  <dd>3,750 sq ft</dd>\n  <dt>Estimated value</dt>\n  <dd>$640,000<span class=\"u-facts__note\">Estimated, not an appraisal</span></dd>\n  <dt>Roof replaced</dt>\n  <dd data-u-state=\"unknown\"><span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span></dd>\n  <dt>HOA fee</dt>\n  <dd data-u-state=\"not-applicable\">Not applicable</dd>\n  <dt>Back taxes</dt>\n  <dd data-u-state=\"zero\"><span aria-hidden=\"true\">$0</span><span class=\"u-sr\">$0, none</span></dd>\n  <dt>Seller's reserve</dt>\n  <dd data-u-state=\"withheld\">Withheld</dd>\n</dl>\n<dl class=\"u-facts u-facts--stacked\">\n  <dt>Listing agent</dt>\n  <dd>Imogen Tallowby</dd>\n  <dt>Brokerage</dt>\n  <dd>Draftline Realty</dd>\n</dl>\n",
       "classes": [
@@ -2214,22 +2465,45 @@
       "blocks": [
         "u-callout"
       ],
-      "useWhen": "A note, warning or result must not be missed.",
+      "useWhen": "You tell the person what happened or what to do next in a message that stays on the page.",
       "useInstead": [
         {
           "id": "toast",
-          "when": "you confirm an action that just happened"
+          "when": "a short note after an action may fade away"
+        },
+        {
+          "id": "dialog",
+          "when": "the person must decide before going on"
+        },
+        {
+          "id": "empty",
+          "when": "a whole area has nothing to show"
+        },
+        {
+          "id": "status",
+          "when": "you label one record with a small word"
         }
       ],
-      "weight": {
-        "css": 446,
-        "js": 0
-      },
+      "context": "A saved search confirmation, a warning that a listing changed, an error above a form.",
+      "forces": [
+        "The message must be seen, yet it should not block the work.",
+        "The kind of message must not rest on color alone.",
+        "A message needs a next step, or it only worries people."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "component-states"
         ]
+      },
+      "whenNotToUse": [
+        "For a message that disappears by itself: use a toast.",
+        "For a choice that must be made: use a dialog.",
+        "For a label on one record: use status."
+      ],
+      "weight": {
+        "css": 446,
+        "js": 0
       },
       "markup": "<p class=\"u-callout\">Showings start Saturday at 10:00 AM.</p>\n<p class=\"u-callout u-callout--success\">Offer saved for The Northfield Brick Bungalow.</p>\n<div class=\"u-callout u-callout--warning\">\n  <strong class=\"u-callout__lead\">Two documents expire this week.</strong>\n  <p>Renew them before the closing date.</p>\n  <div class=\"u-callout__action\"><a class=\"u-button u-button--quiet\" href=\"#\">Review documents</a></div>\n</div>\n<p class=\"u-callout u-callout--danger\">The inspection report could not be attached.</p>\n",
       "classes": [
@@ -2352,6 +2626,8 @@
         "containedBy": [
           "calculator",
           "component-states",
+          "date",
+          "file",
           "layout",
           "map-list",
           "multi-step-intake",
@@ -2429,8 +2705,34 @@
         "file.selected",
         "file.rejected"
       ],
-      "useWhen": "A person attaches documents or photos.",
-      "useInstead": [],
+      "useWhen": "People choose a file from their device and you check its name, type and size before it is sent.",
+      "useInstead": [
+        {
+          "id": "field",
+          "when": "the answer is typed text, not a document"
+        },
+        {
+          "id": "button",
+          "when": "your page starts an upload or an action and does not read a chosen file"
+        }
+      ],
+      "context": "Uploading a signed document, a proof of funds or a photo to an offer or a profile.",
+      "forces": [
+        "Early checks save time, but only the server can truly trust a file.",
+        "Errors need to be announced, not only shown.",
+        "Files are large, so the page must not read them."
+      ],
+      "relationships": {
+        "contains": [
+          "field"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "As the only check: the server must validate and authorize the file.",
+        "For files that are not PDFs under 5 MB: the controller does not accept them.",
+        "For uploading many files: it checks only the first one."
+      ],
       "weight": {
         "css": 312,
         "js": 691
@@ -2496,22 +2798,41 @@
       "strings": [
         "gallery.error"
       ],
-      "useWhen": "A listing has more than a few photos.",
+      "useWhen": "You show the photos of one home together, with a lead photo, and let people open any of them full screen.",
       "useInstead": [
         {
           "id": "carousel",
-          "when": "one photo at a time is enough"
+          "when": "the photos live in a small space and are stepped through one by one"
+        },
+        {
+          "id": "viewer",
+          "when": "one photo already chosen should fill the screen"
+        },
+        {
+          "id": "card",
+          "when": "the photo is only the cover of a listing tile"
         }
       ],
-      "weight": {
-        "css": 1558,
-        "js": 3905
-      },
+      "context": "The photo area at the top of a listing page, grouped by room for a long listing.",
+      "forces": [
+        "The lead photo sells the home, but people want to see all of them quickly.",
+        "Many photos need grouping, or they become a wall.",
+        "Photos load slowly, so space must be kept for them."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "property-detail"
         ]
+      },
+      "whenNotToUse": [
+        "For one photo in a list tile: use a card.",
+        "For a handful of photos in a tight space: use a carousel.",
+        "For a floor plan with points: use hotspots."
+      ],
+      "weight": {
+        "css": 1558,
+        "js": 3905
       },
       "markup": "<div class=\"u-gallery\" data-u-viewer=\"photo-viewer\" role=\"group\" aria-label=\"Photos of the sample house\">\n  <div class=\"u-gallery__photos\">\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n        ><img\n          src=\"/design/gallery/img/house_exterior.jpg\"\n          alt=\"Front of a modern house at dusk\"\n          width=\"800\"\n          height=\"446\"\n          fetchpriority=\"high\"\n      /></a>\n      <figcaption>Exterior</figcaption>\n    </figure>\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n        ><img\n          src=\"/design/gallery/img/modern_interior.jpg\"\n          alt=\"Living room with tall windows\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Living room</figcaption>\n    </figure>\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n        ><img\n          src=\"/design/gallery/img/outdoor_space.jpg\"\n          alt=\"Covered patio beside a lawn\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Outdoor space</figcaption>\n    </figure>\n  </div>\n  <a class=\"u-button u-button--quiet u-gallery__all\" href=\"#gallery-rooms\">All 4 photos</a>\n</div>\n<div class=\"u-gallery u-gallery--rooms\" id=\"gallery-rooms\" data-u-viewer=\"photo-viewer\">\n  <nav aria-label=\"Rooms\">\n    <ul class=\"u-gallery__rooms\">\n      <li>\n        <a href=\"#room-exterior\">Exterior <span class=\"u-gallery__count\">2</span></a>\n      </li>\n      <li>\n        <a href=\"#room-living\">Living room <span class=\"u-gallery__count\">1</span></a>\n      </li>\n      <li>\n        <a href=\"#room-outdoor\">Outdoor space <span class=\"u-gallery__count\">1</span></a>\n      </li>\n    </ul>\n  </nav>\n  <div class=\"u-gallery__group\" id=\"room-exterior\" role=\"group\" aria-labelledby=\"room-exterior-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-exterior-name\">Exterior</span> <span class=\"u-gallery__count\">2 photos</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n          ><img\n            src=\"/design/gallery/img/house_exterior.jpg\"\n            alt=\"Front of a modern house at dusk\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Front</figcaption>\n      </figure>\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/apartment_exterior.jpg\"\n          ><img\n            src=\"/design/gallery/img/apartment_exterior.jpg\"\n            alt=\"Side of the house with balconies\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Side</figcaption>\n      </figure>\n    </div>\n  </div>\n  <div class=\"u-gallery__group\" id=\"room-living\" role=\"group\" aria-labelledby=\"room-living-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-living-name\">Living room</span> <span class=\"u-gallery__count\">1 photo</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n          ><img\n            src=\"/design/gallery/img/modern_interior.jpg\"\n            alt=\"Living room with tall windows\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Toward the garden</figcaption>\n      </figure>\n    </div>\n  </div>\n  <div class=\"u-gallery__group\" id=\"room-outdoor\" role=\"group\" aria-labelledby=\"room-outdoor-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-outdoor-name\">Outdoor space</span> <span class=\"u-gallery__count\">1 photo</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n          ><img\n            src=\"/design/gallery/img/outdoor_space.jpg\"\n            alt=\"Covered patio beside a lawn\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Patio</figcaption>\n      </figure>\n    </div>\n  </div>\n</div>\n<p class=\"u-hint\">AI-generated sample photos of a fictional property.</p>\n<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button\n      type=\"button\"\n      data-u-dialog-close\n      class=\"u-icon-button u-icon-button--overlay u-viewer__close\"\n      aria-label=\"Close photos\"\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev\"\n      aria-label=\"Previous photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with tall windows\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next\"\n      aria-label=\"Next photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
       "classes": [
@@ -2588,12 +2909,35 @@
         "hotspots.marker",
         "hotspots.close"
       ],
-      "useWhen": "Details belong to places on a plan.",
+      "useWhen": "You mark points on a floor plan or site plan and each point has a short note.",
       "useInstead": [
         {
+          "id": "gallery",
+          "when": "you show photos, not a plan"
+        },
+        {
           "id": "facts",
-          "when": "the places need no drawing"
+          "when": "the details apply to the whole home, not to places on it"
+        },
+        {
+          "id": "tour",
+          "when": "you walk people through a page or feature in order"
         }
+      ],
+      "context": "A floor plan with rooms marked, a lot map with the garage and well, a site plan of a new build.",
+      "forces": [
+        "Markers need to be close to the spot, but not cover each other.",
+        "The list is the real content, and the markers are a help.",
+        "The plan is a picture, so the positions do not flip for right-to-left text."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a map of homes: use the map pattern.",
+        "For photos: use a gallery.",
+        "For many close points: they overlap, so group them in the list."
       ],
       "weight": {
         "css": 1208,
@@ -2652,23 +2996,44 @@
       "blocks": [
         "u-icon"
       ],
-      "useWhen": "A label or control wants a glyph in the current text color.",
-      "useInstead": [],
+      "useWhen": "A small picture supports a word or stands for a well-known action.",
+      "useInstead": [
+        {
+          "id": "status",
+          "when": "the icon would report a state, which needs a word and a shape"
+        },
+        {
+          "id": "button",
+          "when": "the icon starts an action and needs a name and a tap target"
+        }
+      ],
       "docs": {
         "section": "assets",
         "sub": "Display",
         "keywords": "icon, glyph, sprite, lucide, symbol, bed, bath, pin"
       },
-      "weight": {
-        "css": 356,
-        "js": 0
-      },
+      "context": "Beside nav items and facts, inside buttons, and as the marker for a status.",
+      "forces": [
+        "An icon is quick to read, but its meaning is not the same for everyone.",
+        "The same icon must look right at 16, 20 and 24.",
+        "A picture can imply a fact it does not prove."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "application-shell",
+          "empty",
           "property-detail"
         ]
+      },
+      "whenNotToUse": [
+        "On its own, if the meaning is not obvious: add a visible label.",
+        "To carry the only meaning of a status: pair it with words.",
+        "As a decoration: if it adds nothing, leave it out."
+      ],
+      "weight": {
+        "css": 356,
+        "js": 0
       },
       "markup": "<p class=\"u-cluster\">\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    Home\n  </span>\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-16\" />\n    </svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-20\" />\n    </svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold\" />\n    </svg>\n    Sold\n  </span>\n</p>\n<p class=\"u-cluster\">\n  <svg class=\"u-icon\" role=\"img\" aria-label=\"Homeowners association\">\n    <use href=\"/design/icons.svg#u-icon-hoa\" />\n  </svg>\n  <span>\n    <svg class=\"u-icon u-icon--20\" data-u-status=\"danger\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-status-danger\" /></svg\n    >Payment failed\n  </span>\n</p>\n",
       "classes": [
@@ -2719,12 +3084,27 @@
         "u-avatar",
         "u-identity"
       ],
-      "useWhen": "You show who an item belongs to.",
-      "useInstead": [],
-      "weight": {
-        "css": 346,
-        "js": 0
-      },
+      "useWhen": "You show who a person or organization is and how they relate to this deal or page.",
+      "useInstead": [
+        {
+          "id": "card",
+          "when": "the thing shown is a property, not a person"
+        },
+        {
+          "id": "facts",
+          "when": "you list details about a record, not who it is"
+        },
+        {
+          "id": "status",
+          "when": "you only need a small label such as Verified"
+        }
+      ],
+      "context": "The listing agent, the buyer on an offer, the lender or the title company on a transaction.",
+      "forces": [
+        "A name and photo are friendly, but the relationship is what matters.",
+        "Photos may be missing or fail, so the name has to stand alone.",
+        "Names can be very long."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
@@ -2732,6 +3112,15 @@
           "searchable-collection",
           "status-dashboard"
         ]
+      },
+      "whenNotToUse": [
+        "To prove identity: the kit shows what it is given and verifies nothing.",
+        "For a list of many people: use a table.",
+        "For a bare label such as a role: use status."
+      ],
+      "weight": {
+        "css": 346,
+        "js": 0
       },
       "markup": "<div class=\"u-identity\"><span class=\"u-avatar\" aria-hidden=\"true\">RA</span><div><strong>Rowan Ashgrove</strong><p class=\"u-hint\">Managing broker · Draftline Realty</p></div></div>\n",
       "classes": [
@@ -2797,16 +3186,39 @@
         "matrix.lower",
         "matrix.higher"
       ],
-      "useWhen": "Two to four records are compared on shared attributes.",
+      "useWhen": "You compare two to four homes across the same rows, and the best value in each row should be easy to see.",
       "useInstead": [
         {
           "id": "table",
-          "when": "there is one list of records to sort"
+          "when": "you have more records, or you need sorting and many columns"
+        },
+        {
+          "id": "charts",
+          "when": "you show one measure over time or by category"
+        },
+        {
+          "id": "facts",
+          "when": "you describe a single home"
         }
       ],
       "docs": {
         "section": "tables"
       },
+      "context": "Compare shortlisted homes by price, size, taxes and years since built before deciding.",
+      "forces": [
+        "Bars show size, but each row needs its own scale from zero.",
+        "The best value depends on the row: lower can win.",
+        "A missing value must not look like zero."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For more than four homes: use a table.",
+        "For values that can be negative: bars cannot show them.",
+        "For one home: use facts."
+      ],
       "weight": {
         "css": 596,
         "js": 2097
@@ -2874,16 +3286,39 @@
       "blocks": [
         "u-navbar"
       ],
-      "useWhen": "The top of every page lists its main destinations.",
+      "useWhen": "A site or app has a handful of main destinations to show in its header.",
       "useInstead": [
         {
           "id": "navigation",
-          "when": "a long list needs side navigation"
+          "when": "you need a side rail that shows where you are in a large app"
+        },
+        {
+          "id": "breadcrumbs",
+          "when": "the page sits deep in a path and people want to climb up"
+        },
+        {
+          "id": "tabs",
+          "when": "the choices are views of one page"
         }
       ],
       "docs": {
         "section": "header-nav"
       },
+      "context": "The header of the public site and of the app: Buy, Sell, Saved homes, Account.",
+      "forces": [
+        "Every destination in view helps, but a phone has no room for them.",
+        "The current page must be clear.",
+        "A menu hides destinations, so keep the list short."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For menus with sub-menus: the navbar has one level only.",
+        "For switching views on one page: use tabs.",
+        "For many app sections: use navigation, the side rail."
+      ],
       "weight": {
         "css": 1035,
         "js": 518
@@ -2940,22 +3375,41 @@
         "u-nav",
         "u-skip"
       ],
-      "useWhen": "People move between the pages of a site or app.",
+      "useWhen": "People work inside a large app and need to see where they are and to jump between its sections, or skip past repeated links.",
       "useInstead": [
         {
+          "id": "navbar",
+          "when": "the destinations are few and belong in the header"
+        },
+        {
+          "id": "breadcrumbs",
+          "when": "you show the path to a page"
+        },
+        {
           "id": "tabs",
-          "when": "the views share one page"
+          "when": "you switch between views of one page"
         }
       ],
-      "weight": {
-        "css": 706,
-        "js": 0
-      },
+      "context": "The side rail of the agent or investor workspace, with a skip link at the top of every page.",
+      "forces": [
+        "A rail stays visible for orientation but takes width from the work.",
+        "The current item must be unmistakable.",
+        "Keyboard users should not tab through the rail on every page."
+      ],
       "relationships": {
         "contains": [],
         "containedBy": [
           "application-shell"
         ]
+      },
+      "whenNotToUse": [
+        "For a few site pages in a header: use a navbar.",
+        "For nested menus: the kit has none; keep the rail flat.",
+        "For a path: use breadcrumbs."
+      ],
+      "weight": {
+        "css": 706,
+        "js": 0
       },
       "markup": "<nav class=\"u-nav\" aria-label=\"Draftline\">\n  <a href=\"#navigation\" aria-current=\"page\"><span>Overview</span></a>\n  <a href=\"#navigation\"><span>Listings</span></a>\n  <a href=\"#navigation\"><span>Deals</span></a>\n</nav>\n",
       "classes": [
@@ -3470,6 +3924,7 @@
       "relationships": {
         "contains": [],
         "containedBy": [
+          "combobox",
           "searchable-collection"
         ]
       },

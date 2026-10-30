@@ -6,11 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-A person picks a day or a span of days.
+People enter a date, a time, or a start and end date, and the browser's picker is enough.
 
 ## Use instead
 
-- `select` when only a month or year is needed.
+- `slider` when people pick a number in a range, not a date.
+- `select` when a few fixed dates are offered.
+- `field` when the date is free text, such as a rough year.
+
+## Where it lives
+
+Move-in date, showing time, tour dates and the open-house window.
+
+## What it balances
+
+- The native picker is familiar and accessible, but looks different in each browser.
+- A range must refuse an end before the start without nagging.
+- A date has no time zone, so a time with a zone needs your own handling.
+
+## Contains
+
+`field`
+
+## When not to use it
+
+- For choosing from a few fixed times: use a select or choice.
+- For an approximate or unknown date: use a text field and explain the format.
+- For a calendar of availability: this is only a field, not a booking grid.
 
 ## States
 

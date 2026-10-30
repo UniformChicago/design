@@ -6,7 +6,32 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A person attaches documents or photos.
+People choose a file from their device and you check its name, type and size before it is sent.
+
+## Use instead
+
+- `field` when the answer is typed text, not a document.
+- `button` when your page starts an upload or an action and does not read a chosen file.
+
+## Where it lives
+
+Uploading a signed document, a proof of funds or a photo to an offer or a profile.
+
+## What it balances
+
+- Early checks save time, but only the server can truly trust a file.
+- Errors need to be announced, not only shown.
+- Files are large, so the page must not read them.
+
+## Contains
+
+`field`
+
+## When not to use it
+
+- As the only check: the server must validate and authorize the file.
+- For files that are not PDFs under 5 MB: the controller does not accept them.
+- For uploading many files: it checks only the first one.
 
 ## States
 

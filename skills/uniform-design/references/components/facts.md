@@ -6,15 +6,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-You show a few details about one thing.
+You list stable details of one home or deal as label and value pairs.
 
 ## Use instead
 
-- `table` when you compare many records.
+- `table` when you compare the same facts across many homes.
+- `stats` when one or two figures lead the page and need emphasis.
+- `property` when you describe a property as a whole block on a page.
+- `card` when the home appears as a tile in a list.
+
+## Where it lives
+
+The details on a listing page (beds, baths, year built, taxes) and the terms of an offer.
+
+## What it balances
+
+- Every blank means something different: unknown, not applicable, withheld or zero.
+- Short pairs scan fast, but a value often needs a unit or an estimate note.
+- Two columns use width well, yet a narrow screen needs one.
 
 ## Used inside
 
 `multi-step-intake`, `property-detail`
+
+## When not to use it
+
+- For many homes side by side: use a table or a matrix.
+- For a figure that changes over time: use a chart.
+- For prose about the home: write text, not pairs.
 
 ## States
 

@@ -6,15 +6,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-People type an area or address and pick a suggestion.
+People type to find an area or address and pick a suggestion, or keep what they typed.
 
 ## Use instead
 
-- `select` when the list is short and fixed.
+- `search` when people look for results across the product, not fill in one value.
+- `select` when the list is short and fixed, and people should only pick from it.
+- `field` when people type free text and nothing needs suggesting.
+
+## Where it lives
+
+The location box on a search, an address on a form, a neighborhood filter.
+
+## What it balances
+
+- Suggestions save typing, yet people must still be able to enter what they mean.
+- Keyboard and screen reader users need the same picking as a mouse.
+- Asking a server on every key press is slow, so requests wait for a pause.
+
+## Contains
+
+`search`
 
 ## Used inside
 
 `multi-step-intake`
+
+## When not to use it
+
+- For a short fixed list: use a select.
+- For searching a whole site: use search.
+- For a value that must come only from a list: check it on the server, because typed text is allowed.
 
 ## States
 

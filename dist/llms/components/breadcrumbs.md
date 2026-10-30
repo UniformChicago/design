@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-Pages sit several levels deep.
+People are several levels deep and need to see the path and climb back up one level.
 
 ## Use instead
 
-- `navigation` when the site has only one level.
+- `navigation` when the destinations are the app's main sections, shown as a side rail.
+- `navbar` when the destinations are the site's top-level pages in the header.
+- `tabs` when the choices are views of the same page, not places above it.
+
+## Where it lives
+
+A listing page under its city and neighborhood, or a document inside a transaction folder.
+
+## What it balances
+
+- The whole path helps orientation, but a phone has room for one step up.
+- The last item names where you are, so the page heading must say the same thing.
+- The trail is written by the page, not read from where the person came from.
+
+## When not to use it
+
+- For switching between sections of an app: use navigation or a navbar.
+- For a flat site with one level: a plain back link is enough.
+- For steps in a flow: a progress indicator shows order better.
 
 ## States
 

@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ## Use when
 
-Space is tight and photos are browsed in order.
+You show a few photos one at a time in a small space and people swipe or step through them.
 
 ## Use instead
 
-- `gallery` when many photos should show at once.
+- `gallery` when the photos should be seen together, with a lead photo and the rest in a grid.
+- `viewer` when one photo should fill the screen with zoom and a count.
+- `card` when the photos are only the cover of a listing in a list.
+
+## Where it lives
+
+The photo strip on a listing card in search results, and the photo reel at the top of a listing page.
+
+## What it balances
+
+- Swiping is quick, but nothing says how many photos there are unless a count is shown.
+- Photos should be large, yet the next one must hint that it is there.
+- Buttons help mouse and keyboard users, but clutter a small card.
+
+## When not to use it
+
+- For a full set of photos grouped by room: use a gallery.
+- For content that is not photos: use tabs or a list, since a carousel hides the rest.
+- For anything that must be read: do not hide it in a slide.
 
 ## States
 

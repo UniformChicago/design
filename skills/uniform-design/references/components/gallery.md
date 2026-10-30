@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ## Use when
 
-A listing has more than a few photos.
+You show the photos of one home together, with a lead photo, and let people open any of them full screen.
 
 ## Use instead
 
-- `carousel` when one photo at a time is enough.
+- `carousel` when the photos live in a small space and are stepped through one by one.
+- `viewer` when one photo already chosen should fill the screen.
+- `card` when the photo is only the cover of a listing tile.
+
+## Where it lives
+
+The photo area at the top of a listing page, grouped by room for a long listing.
+
+## What it balances
+
+- The lead photo sells the home, but people want to see all of them quickly.
+- Many photos need grouping, or they become a wall.
+- Photos load slowly, so space must be kept for them.
 
 ## Used inside
 
 `property-detail`
+
+## When not to use it
+
+- For one photo in a list tile: use a card.
+- For a handful of photos in a tight space: use a carousel.
+- For a floor plan with points: use hotspots.
 
 ## States
 

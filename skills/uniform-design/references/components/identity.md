@@ -6,11 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-You show who an item belongs to.
+You show who a person or organization is and how they relate to this deal or page.
+
+## Use instead
+
+- `card` when the thing shown is a property, not a person.
+- `facts` when you list details about a record, not who it is.
+- `status` when you only need a small label such as Verified.
+
+## Where it lives
+
+The listing agent, the buyer on an offer, the lender or the title company on a transaction.
+
+## What it balances
+
+- A name and photo are friendly, but the relationship is what matters.
+- Photos may be missing or fail, so the name has to stand alone.
+- Names can be very long.
 
 ## Used inside
 
 `property-detail`, `searchable-collection`, `status-dashboard`
+
+## When not to use it
+
+- To prove identity: the kit shows what it is given and verifies nothing.
+- For a list of many people: use a table.
+- For a bare label such as a role: use status.
 
 ## States
 

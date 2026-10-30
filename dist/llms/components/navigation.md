@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-People move between the pages of a site or app.
+People work inside a large app and need to see where they are and to jump between its sections, or skip past repeated links.
 
 ## Use instead
 
-- `tabs` when the views share one page.
+- `navbar` when the destinations are few and belong in the header.
+- `breadcrumbs` when you show the path to a page.
+- `tabs` when you switch between views of one page.
+
+## Where it lives
+
+The side rail of the agent or investor workspace, with a skip link at the top of every page.
+
+## What it balances
+
+- A rail stays visible for orientation but takes width from the work.
+- The current item must be unmistakable.
+- Keyboard users should not tab through the rail on every page.
 
 ## Used inside
 
 `application-shell`
+
+## When not to use it
+
+- For a few site pages in a header: use a navbar.
+- For nested menus: the kit has none; keep the rail flat.
+- For a path: use breadcrumbs.
 
 ## States
 
