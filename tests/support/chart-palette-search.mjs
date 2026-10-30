@@ -1,8 +1,24 @@
 // Reproduce the bounded threshold-graph search that selected the authored eight-color system plan.
 // It preserves all accessibility floors, prunes partial cliques, and keeps hue identity across modes.
-import { loadSources, resolveTheme, cvdDistance } from "../../build/theme.mjs";
+import { loadSources, resolveTheme, cvdDistance, readBrand } from "../../build/theme.mjs";
+import { brandFromColors, normalizeInput } from "../../build/theme-api.mjs";
 import { gamutMap, quantize, contrast, deltaE, toHex } from "../../build/color.mjs";
 const data = loadSources(new URL("../..", import.meta.url).pathname);
+// Adopter surfaces can move system status roles, so include the existing awkward-brand cases
+// as search constraints rather than accepting a palette that only works on the shipped surfaces.
+for (const [name, colors] of Object.entries({
+  red: { primary: "#d0021b" },
+  sand: { primary: "#8a6d3b", neutral: "#c2b280" },
+  pale: { primary: "#fff2a8", secondary: "#e8f7ff", neutral: "#fffbe0" },
+  lime: { primary: "#a4ff00", neutral: "#b5ff3d" },
+  black: { primary: "#000000" },
+  white: { primary: "#ffffff" },
+  extreme: { primary: [1, 0.4, 359.9] },
+}))
+  data.brands[name] = brandFromColors(normalizeInput({ name, colors }, data));
+data.brands.butter = readBrand(new URL("../fixtures/brands/butter.json", import.meta.url).pathname);
+// Use the existing plan only to resolve role backgrounds; the threshold search below chooses afresh.
+data.dataviz = { hues: data.system.dataviz.plan.light.map((v) => v[2]), plan: data.system.dataviz.plan };
 const model = resolveTheme(data);
 const cfg = structuredClone(data.system.dataviz);
 let nodes = 0,

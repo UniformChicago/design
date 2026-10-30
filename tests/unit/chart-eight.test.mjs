@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { loadSources, resolveTheme, cvdDistance } from "../../build/theme.mjs";
+import { createTheme } from "../../build/theme-api.mjs";
+import { readThemeData } from "../../build/theme.mjs";
 import { contrast, deltaE } from "../../build/color.mjs";
 
 const sources = loadSources(new URL("../..", import.meta.url).pathname);
@@ -66,4 +68,21 @@ test("malformed or inaccessible authored chart plans fail with an explanation", 
   bad((c) => {
     c.minStatusCvdDifference = 0.5;
   }, /simulated status difference/);
+});
+
+test("eight chart colors also keep their distance when adopter surfaces move status roles", () => {
+  const data = readThemeData(new URL("../..", import.meta.url).pathname);
+  for (const [name, colors] of Object.entries({
+    sand: { primary: "#8a6d3b", neutral: "#c2b280" },
+    pale: { primary: "#fff2a8", secondary: "#e8f7ff", neutral: "#fffbe0" },
+    white: { primary: "#ffffff" },
+    extreme: { primary: [1, 0.4, 359.9] },
+  })) {
+    const theme = createTheme({ name, colors }, data);
+    assert.ok(theme.report.pass, `${name}: ${JSON.stringify(theme.report.cvd.combos)}`);
+    for (const combo of theme.report.cvd.combos) {
+      assert.ok(combo.pass, name);
+      assert.ok(combo.statusCvdAtFloor, name);
+    }
+  }
 });
