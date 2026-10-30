@@ -101,6 +101,11 @@ test("details have a visible icon close and two deliberate snap panels", async (
   const close = page.getByRole("button", { name: "Show map", exact: true });
   await expect(close).toBeVisible();
   await expect(close.locator("svg")).toHaveCount(1);
+  const titleBar = await page.locator(".u-map__sheet > .u-overlay__header").boundingBox();
+  expect(titleBar.height).toBeLessThanOrEqual(64);
+  expect(
+    await page.locator(".u-map__sheet > .u-overlay__footer").evaluate((el) => getComputedStyle(el).position),
+  ).toBe("absolute");
   const viewport = page.locator(".u-map__detail");
   expect(await viewport.evaluate((el) => getComputedStyle(el).scrollSnapType)).toBe("y mandatory");
   const photo = await viewport.locator(".u-map__photos").boundingBox();

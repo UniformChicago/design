@@ -972,7 +972,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
               <p class="u-hint" data-u-selection-area></p>
             </div>
           </div>
-          <footer class="u-overlay__footer" data-u-selection-actions hidden>
+          <footer class="u-overlay__footer u-glass" data-u-material="glass" data-u-selection-actions hidden>
             <button type="button" class="u-button u-button--quiet" data-u-selection-save aria-pressed="false">
               Save property
             </button>

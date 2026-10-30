@@ -2086,6 +2086,11 @@ a.u-shell-icon svg,
   inline-size: 16px;
   block-size: 16px;
   }
+  @media (min-width: 48em) {
+    .u-map-selection > .u-map__sheet {
+    padding: var(--u-space-3);
+    }
+  }
   @media (min-width: 80em) {
     .u-listing__buttons .u-shell-icon {
     flex: 0 0 auto;

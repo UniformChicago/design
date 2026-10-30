@@ -615,3 +615,40 @@ u-map-list {
   inline-size: 16px;
   block-size: 16px;
 }
+
+/* Reserve a compact title row; photo actions float instead of consuming another layout row. */
+@media (min-width: 48em) {
+  .u-map__selection > .u-map__sheet {
+    padding: var(--u-space-3);
+  }
+  .u-map__sheet > .u-overlay__header {
+    align-items: center;
+    padding: 0;
+    margin: 0 0 var(--u-space-2);
+    min-block-size: var(--u-target-coarse);
+  }
+  .u-map__sheet > .u-overlay__header .u-overlay__title {
+    font-size: var(--u-font-size-body);
+  }
+  .u-map__sheet > .u-overlay__footer {
+    position: absolute;
+    inset-block-end: var(--u-space-3);
+    inset-inline: auto var(--u-space-3);
+    z-index: var(--u-z-float);
+    max-inline-size: calc(100% - var(--u-space-3) * 2);
+    margin: 0;
+    padding: var(--u-space-2);
+    gap: var(--u-space-2);
+    border-radius: var(--u-radius-md);
+    box-sizing: border-box;
+    box-shadow: var(--u-elevation-2);
+  }
+  .u-map__sheet > .u-overlay__footer .u-button {
+    min-block-size: var(--u-target-coarse);
+    font-size: var(--u-font-size-small);
+    padding-inline: var(--u-space-3);
+  }
+  .u-map__detail > .u-map__summary {
+    padding-block-end: calc(var(--u-target-coarse) + var(--u-space-2) * 2 + var(--u-space-3) * 2);
+  }
+}
