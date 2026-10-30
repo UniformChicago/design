@@ -139,10 +139,15 @@ for (const id of COMPLETE) {
   });
 }
 
-test("an entry still on the allowlist shows the guidance it has", async ({ page }) => {
-  await page.goto(`${SITE}/docs/tabs/`);
-  const guide = page.locator("#dp-guide");
-  await expect(guide.locator("dt", { hasText: "Use when" })).toBeVisible();
-  await expect(guide.locator("dt", { hasText: "Use instead" })).toBeVisible();
-  await expect(guide.locator("dt", { hasText: "What it balances" })).toHaveCount(0);
+test("every reference page shows the full pattern language", async ({ page }) => {
+  // The allowlist is empty: every entry carries every field, so every page shows them.
+  const ids = JSON.parse(
+    readFileSync(new URL("../dist/catalog.json", import.meta.url), "utf8"),
+  ).components.map((entry) => entry.id);
+  for (const id of ids) {
+    await page.goto(`${SITE}/docs/${id}/`);
+    const guide = page.locator("#dp-guide");
+    for (const term of ["Use when", "What it balances", "When not to use"])
+      await expect(guide.locator("dt", { hasText: term }), `${id}: ${term}`).toBeVisible();
+  }
 });
