@@ -40,6 +40,11 @@
   font-size: var(--u-font-size-label);
 }
 
+/* The workspace is the kit's workbench on the page grid: its rail is the same --s-rail as every other page. */
+.g-workspace {
+  grid-template-columns: var(--s-rail, 17rem) minmax(0, 1fr);
+}
+
 /* Library */
 .g-library {
   min-width: 0;
@@ -349,7 +354,7 @@
 }
 @media (max-width: 56.25em) {
   .g-workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .g-library {
     border-inline-end: 0;

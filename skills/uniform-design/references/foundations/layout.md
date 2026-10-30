@@ -22,10 +22,12 @@ you arrange blocks on a page: u-stack for vertical rhythm, u-cluster or u-action
 ## Requirements
 
 - Load design.css only; the primitives are in the core module and need no script.
-- u-stack (grid, one column): the gap between direct children; tune it with --u-stack-space on one instance. Put the stack on the wrapper, never on the items.
+- u-stack (grid, one column that never grows past its container): the gap between direct children; tune it with --u-stack-space on one instance. Put the stack on the wrapper, never on the items.
 - u-cluster (flex, wrapping): tags, chips or links in a row; --u-cluster-space sets the gap. u-actions is the same for buttons, with a tighter row gap.
 - u-grid (auto-fit columns): children each at least --u-grid-min wide (default 240px) and equal; --u-grid-space sets the gap. Use it for a set of like cards, not for a form.
 - u-sidebar (flex): exactly two children. The first keeps --u-sidebar-width (default 240px); the last takes the rest; the pair wraps when the content would be narrower than --u-sidebar-content-min (default 50%). It reacts to its container, not the viewport.
+- u-sidebar--fixed: the same pair as a two-column grid with the rail exactly --u-sidebar-width (so every page's rail shares one column line) and one column below 48em; add u-sidebar--roomy to stay one column until 60em, and u-sidebar--end when the rail is the last child (an aside after its content). Set the gap with --u-sidebar-space.
+- u-grid--fixed: --u-grid-cols equal columns (default 3) from 36em up and one column below, so a row of like cards is never three and then two; u-grid stays the choice when the count may vary.
 - u-switcher (flex): children share one row until the container is narrower than --u-switcher-threshold (default 640px), then all stack at once. Use it for two to four peers such as a form beside a summary.
 - u-center: a centered column up to --u-center-max (default 1240px) with --u-center-gutter at the sides. Put it on <main> or on a wrapper inside the page, once per width level.
 - u-columns: two columns (main, then a narrower aside) that become one column below 900px; the aside comes second in source order.

@@ -548,6 +548,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
 .u-root .u-stack {
   --u-stack-space: var(--u-space-5);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--u-stack-space);
 }
 .u-root .u-cluster {
@@ -570,6 +571,14 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   grid-template-columns: repeat(auto-fit, minmax(min(var(--u-grid-min), 100%), 1fr));
   gap: var(--u-grid-space);
 }
+.u-root .u-grid--fixed {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 36em) {
+  .u-root .u-grid--fixed {
+    grid-template-columns: repeat(var(--u-grid-cols, 3), minmax(0, 1fr));
+  }
+}
 .u-root .u-sidebar {
   --u-sidebar-width: 240px;
   --u-sidebar-content-min: 50%;
@@ -586,6 +595,31 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   flex-basis: 0;
   flex-grow: 999;
   min-inline-size: var(--u-sidebar-content-min);
+}
+.u-root .u-sidebar--fixed {
+  display: grid;
+  grid-template-columns: minmax(0, var(--u-sidebar-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--u-sidebar-space);
+}
+.u-root .u-sidebar--fixed > :first-child,
+.u-root .u-sidebar--fixed > :last-child {
+  min-inline-size: 0;
+}
+.u-root .u-sidebar--fixed.u-sidebar--end {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--u-sidebar-width));
+}
+@media (max-width: 47.99em) {
+  .u-root .u-sidebar--fixed,
+.u-root .u-sidebar--fixed.u-sidebar--end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 59.99em) {
+  .u-root .u-sidebar--fixed.u-sidebar--roomy,
+.u-root .u-sidebar--fixed.u-sidebar--roomy.u-sidebar--end {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .u-root .u-switcher {
   --u-switcher-threshold: 640px;

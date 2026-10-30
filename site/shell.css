@@ -54,9 +54,40 @@
 }
 
 /* Page routes stay in the same place; each page owns its local navigation. */
+/* The page grid, one for every docs page and tool. The frame is .u-shell-layout (1320px, gutters of space-5, or
+   space-4 on a phone); inside it a page is a stack of blocks that all start and end on the frame's edges, with at
+   most one rail (u-sidebar--fixed, --s-rail wide, --s-gap from the content). Prose is held to --s-measure and
+   demos use the full column. Pages compose u-stack, u-cluster, u-grid, u-sidebar, u-switcher and u-center; they
+   declare no grid of their own. */
 html {
   --s-header-height: 64px;
+  --s-rail: 17rem;
+  --s-gap: var(--u-space-6);
+  --s-measure: 68ch;
+  --s-frame: 1320px;
+  --s-gutter: var(--u-space-5);
   scrollbar-gutter: stable;
+}
+@media (max-width: 50em) {
+  html {
+    --s-gutter: var(--u-space-4);
+  }
+}
+/* The header's logo and actions sit on the frame's edges, and the header is opaque like every other sticky
+   surface on the docs: nothing shows through it. */
+.u-root .u-shell-header {
+  padding-inline: max(var(--s-gutter), calc((100% - var(--s-frame)) / 2 + var(--s-gutter)));
+  background-color: var(--u-color-surface);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* One measure for prose: text blocks stop at --s-measure, while cards, tables, code and demo grids use the
+   whole column. */
+.u-root
+  :is(.s-main, .t-main, .s-agent-main, .ip-main)
+  :is(p:not(.u-lede), :is(ul, ol):not(.u-nav, .u-grid, .u-stack), h2, h3) {
+  max-inline-size: var(--s-measure);
 }
 .u-shell-header {
   height: var(--s-header-height);
@@ -93,11 +124,7 @@ html {
   background: var(--u-color-surface-raised);
   padding: var(--u-space-5) var(--u-space-4);
 }
-.s-agent-main {
-  max-width: 1080px;
-}
 .s-agent-main > .u-lede {
-  max-width: 68ch;
   margin-bottom: var(--u-space-7);
 }
 .s-agent-main pre {
@@ -256,12 +283,8 @@ html {
   order: 1;
 }
 .s-resource-footer {
-  max-width: 1320px;
-  margin-inline: auto;
-  padding: var(--u-space-4) var(--u-space-5) var(--u-space-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-5);
+  --u-cluster-space: var(--u-space-5);
+  padding-block: var(--u-space-4) var(--u-space-6);
   font-size: var(--u-font-size-small);
 }
 

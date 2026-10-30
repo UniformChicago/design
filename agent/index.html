@@ -24,9 +24,9 @@
       <p class="u-lede">
         Connect Claude Code, Cursor or any MCP client, and it builds pages from the kit's real components.
       </p>
-      <div class="a-layout">
+      <div class="a-layout u-sidebar u-sidebar--fixed u-sidebar--end u-sidebar--roomy">
         <div class="a-journey u-stack">
-          <ol class="a-steps">
+          <ol class="a-steps u-stack">
             <li class="u-panel" id="connect">
               <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">1</span> Connect</h2>
               <p>
@@ -36,7 +36,7 @@
               <div class="u-tabs" data-u-tabs-label="Your agent">
                 <section class="u-tabs__panel" id="agent-claude">
                   <h3 class="u-tabs__heading">Claude Code</h3>
-                  <div class="a-cmd">
+                  <div class="a-cmd u-stack">
                     <pre
                       class="u-code a-code"
                       id="cmd-claude"
@@ -56,7 +56,7 @@ claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
                     Save as <code class="u-code">.cursor/mcp.json</code> in your project, or
                     <code class="u-code">~/.cursor/mcp.json</code> for every project.
                   </p>
-                  <div class="a-cmd">
+                  <div class="a-cmd u-stack">
                     <pre
                       class="u-code a-code"
                       id="cmd-cursor"
@@ -84,7 +84,7 @@ claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
                     Any client that starts a local tool server takes the same command and arguments. Save as
                     <code class="u-code">.mcp.json</code> at your project root.
                   </p>
-                  <div class="a-cmd">
+                  <div class="a-cmd u-stack">
                     <pre
                       class="u-code a-code"
                       id="cmd-other"
@@ -117,7 +117,7 @@ claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
             <li class="u-panel" id="ask">
               <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">2</span> Ask</h2>
               <p>Paste this into your agent, and change the page to the one you need.</p>
-              <div class="a-cmd">
+              <div class="a-cmd u-stack">
                 <pre class="u-code a-code a-prose" id="cmd-prompt" tabindex="0" aria-label="Prompt">
 Build a Draftline Realty listings page with Uniform Design. Read llms.txt or the uniform-design skill first, use only catalog classes, and run the design lint before you answer.</pre>
                 <button type="button" class="u-button a-copy" data-a-copy="cmd-prompt" hidden>Copy</button>
@@ -129,12 +129,12 @@ Build a Draftline Realty listings page with Uniform Design. Read llms.txt or the
                 Run both checks on the page the agent wrote. Lint checks the page's markup; doctor checks the
                 project for classes, colors and files the kit does not know.
               </p>
-              <div class="a-cmd">
+              <div class="a-cmd u-stack">
                 <pre class="u-code a-code" id="cmd-lint" tabindex="0" aria-label="Lint command" data-command>
 node /path/to/design/cli/design.mjs lint page.html</pre>
                 <button type="button" class="u-button a-copy" data-a-copy="cmd-lint" hidden>Copy</button>
               </div>
-              <div class="a-cmd">
+              <div class="a-cmd u-stack">
                 <pre
                   class="u-code a-code"
                   id="cmd-doctor"
@@ -145,7 +145,7 @@ node /path/to/design/cli/design.mjs lint page.html</pre>
 node /path/to/design/cli/design.mjs doctor page.html</pre>
                 <button type="button" class="u-button a-copy" data-a-copy="cmd-doctor" hidden>Copy</button>
               </div>
-              <div class="a-results">
+              <div class="a-results u-grid u-grid--fixed">
                 <div>
                   <p><span class="u-tag u-tag--ok">All clear</span></p>
                   <pre class="u-code a-code a-prose" tabindex="0" aria-label="Sample passing result">
@@ -166,7 +166,7 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
 
           <section class="u-panel" aria-labelledby="limits-heading">
             <h2 class="u-section-heading" id="limits-heading">What the agent can and can't do</h2>
-            <div class="a-limits">
+            <div class="a-limits u-grid u-grid--fixed">
               <div>
                 <h3 class="u-heading">It can</h3>
                 <ul>
@@ -195,7 +195,7 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
 
           <section class="u-panel" aria-labelledby="files-heading">
             <h2 class="u-section-heading" id="files-heading">Files for agents</h2>
-            <ul class="a-files">
+            <ul class="a-files u-stack">
               <li>
                 <a href="../dist/catalog.json">Catalog</a>
                 <span class="u-tag">JSON</span>
@@ -214,7 +214,7 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
             </ul>
             <details class="a-more">
               <summary>More files</summary>
-              <ul class="a-files">
+              <ul class="a-files u-stack">
                 <li>
                   <a href="../llms-full.txt">llms-full.txt</a>
                   <span class="u-tag">Text</span>

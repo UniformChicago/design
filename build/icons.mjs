@@ -227,9 +227,9 @@ export function browserPage(icons, pkg, shell) {
   ).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   const total = icons.length;
   const shelf = (id, title, note, list) =>
-    `<section class="ip-shelf" id="${id}" aria-labelledby="${id}-title">
+    `<section class="ip-shelf u-stack" id="${id}" aria-labelledby="${id}-title">
 <header><h2 id="${id}-title">${title} <span class="ip-shelf__n">${list.length}</span></h2><p>${note}</p></header>
-<ul class="ip-grid">
+<ul class="ip-grid u-grid">
 ${list.map(tile).join("\n")}
 </ul>
 </section>`;
@@ -258,7 +258,7 @@ ${shell.header}
 <h1 class="ip-title">Icons</h1>
 <p class="ip-lede">${total} icons in one sprite: ${custom.length} drawn for real estate and ${lucide.length} from Lucide. Search, pick one, copy the snippet.</p>
 
-<section class="ip-use" id="use" data-copy-scope aria-labelledby="use-title">
+<section class="ip-use u-stack" id="use" data-copy-scope aria-labelledby="use-title">
 <h2 id="use-title">Use an icon</h2>
 <div class="ip-code"><pre tabindex="0"><code id="ip-quick">&lt;svg class="u-icon" aria-hidden="true"&gt;&lt;use href="icons.svg#u-icon-house"/&gt;&lt;/svg&gt;</code></pre>${copyButton("ip-quick", "the snippet", true)}</div>
 <p>An icon next to text is decorative: keep <code>aria-hidden="true"</code>. An abstract icon used alone needs a name, <code>role="img"</code> with an <code>aria-label</code>; its panel suggests one.</p>

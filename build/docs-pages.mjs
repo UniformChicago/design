@@ -250,13 +250,13 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
         <div class="s-contents-bar">
           <a class="u-button u-button--quiet" href="#s-contents" data-u-sheet-open="s-contents">Contents</a>
         </div>
-        <article class="dp-page">
+        <article class="dp-page u-stack">
           ${crumb}
-          <header class="dp-head">
+          <header class="dp-head u-stack">
             <h1 class="u-page-title">${esc(model.title)}<span class="u-dot" aria-hidden="true"></span></h1>
             <p class="u-lede">${esc(model.purpose)}</p>
             <p class="s-use"><strong>Use when</strong> ${esc(model.useWhen)}. <strong>Use instead</strong> ${esc(model.useInstead)}.</p>
-            <dl class="dp-meta">
+            <dl class="dp-meta u-cluster">
               <div><dt>Maturity</dt><dd><span class="u-tag">${esc(model.maturity)}</span></dd></div>
               <div><dt>Added in</dt><dd>${esc(model.introduced)}</dd></div>
               <div><dt>Weight, gzip</dt><dd>${weight}</dd></div>
@@ -270,7 +270,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           </section>
           ${
             model.states
-              ? `<section class="dp-sec" aria-labelledby="dp-states"><h2 id="dp-states" class="s-h2">States</h2><ul class="dp-states">${model.states.map((s) => `<li><span class="u-tag">${esc(s)}</span></li>`).join("")}</ul></section>`
+              ? `<section class="dp-sec" aria-labelledby="dp-states"><h2 id="dp-states" class="s-h2">States</h2><ul class="dp-states u-cluster">${model.states.map((s) => `<li><span class="u-tag">${esc(s)}</span></li>`).join("")}</ul></section>`
               : ""
           }
           <section class="dp-sec" aria-labelledby="dp-add">
@@ -291,12 +291,12 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           }
           ${
             model.verification
-              ? `<section class="dp-sec" aria-labelledby="dp-tests"><h2 id="dp-tests" class="s-h2">Tests</h2><p>The checks that cover this ${model.kind}:</p><ul class="dp-tests">${model.verification.map(testItem).join("")}</ul></section>`
+              ? `<section class="dp-sec" aria-labelledby="dp-tests"><h2 id="dp-tests" class="s-h2">Tests</h2><p>The checks that cover this ${model.kind}:</p><ul class="dp-tests u-stack">${model.verification.map(testItem).join("")}</ul></section>`
               : ""
           }
           ${
             rel.length
-              ? `<section class="dp-sec" aria-labelledby="dp-related"><h2 id="dp-related" class="s-h2">Related</h2><ul class="dp-related">${rel.map((r) => `<li><a href="${pageUrl(root, r.id)}">${esc(r.title)}</a></li>`).join("")}</ul></section>`
+              ? `<section class="dp-sec" aria-labelledby="dp-related"><h2 id="dp-related" class="s-h2">Related</h2><ul class="dp-related u-cluster">${rel.map((r) => `<li><a href="${pageUrl(root, r.id)}">${esc(r.title)}</a></li>`).join("")}</ul></section>`
               : ""
           }
         </article>
@@ -325,7 +325,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     ${shell.header(root)}
-    <div class="s-layout u-shell-layout">
+    <div class="s-layout u-shell-layout u-sidebar u-sidebar--fixed u-sidebar--roomy">
       <nav class="s-side" aria-label="Documentation pages">
         ${navHtml(tree, root, model.id)}
       </nav>
@@ -350,10 +350,10 @@ export function renderIndex(models, tree, shell) {
             .filter((s) => s.items.length)
             .map(
               (s) =>
-                `<h3 class="dp-index__sub">${s.label}</h3><ul class="dp-index">${s.items.map(li).join("")}</ul>`,
+                `<h3 class="dp-index__sub">${s.label}</h3><ul class="dp-index u-grid">${s.items.map(li).join("")}</ul>`,
             )
             .join("")
-        : `<ul class="dp-index">${g.items.map(li).join("")}</ul>`;
+        : `<ul class="dp-index u-grid">${g.items.map(li).join("")}</ul>`;
       const n = g.subs ? g.subs.reduce((a, s) => a + s.items.length, 0) : g.items.length;
       return `<section class="dp-sec" aria-labelledby="idx-${g.label.toLowerCase()}"><h2 id="idx-${g.label.toLowerCase()}" class="s-h2">${g.label} <span class="dp-count">${n}</span></h2>${body}</section>`;
     })
@@ -376,7 +376,7 @@ export function renderIndex(models, tree, shell) {
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     ${shell.header(root)}
-    <main id="main" class="dp-wide">
+    <main id="main" class="dp-wide u-shell-layout u-shell-main u-stack">
       <nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Docs</a></li><li><a aria-current="page">All components</a></li></ol></nav>
       <h1 class="u-page-title">All components and patterns<span class="u-dot" aria-hidden="true"></span></h1>
       <p class="u-lede">${models.length} reference pages. Each has a live demo, its HTML, how to add it, and the tests that cover it.</p>

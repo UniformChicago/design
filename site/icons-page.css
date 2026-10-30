@@ -23,10 +23,7 @@
 
 /* Use an icon */
 .ip-use {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-2);
-  max-inline-size: 52rem;
+  --u-stack-space: var(--u-space-2);
   margin-block-end: var(--u-space-6);
 }
 .ip-use h2,
@@ -75,8 +72,7 @@
   z-index: var(--u-z-sticky);
   display: grid;
   gap: var(--u-space-3);
-  margin-inline: calc(var(--u-space-5) * -1);
-  padding: var(--u-space-3) var(--u-space-5);
+  padding-block: var(--u-space-3);
   border-block-end: 1px solid var(--u-color-border);
   background: var(--u-color-surface);
 }
@@ -85,8 +81,6 @@
 }
 @media (max-width: 50em) {
   .ip-toolbar {
-    margin-inline: calc(var(--u-space-4) * -1);
-    padding-inline: var(--u-space-4);
     gap: var(--u-space-2);
   }
 }
@@ -202,9 +196,7 @@
 
 /* Shelves and tiles */
 .ip-shelf {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-3);
+  --u-stack-space: var(--u-space-3);
   margin-block-start: var(--u-space-6);
 }
 .ip-shelf[hidden],
@@ -223,21 +215,20 @@
   font-size: var(--u-font-size-small);
 }
 .ip-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr));
-  gap: var(--u-space-2);
+  --u-grid-min: 8.75rem;
+  --u-grid-space: var(--u-space-2);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 @media (max-width: 30em) {
   .ip-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    --u-grid-min: 6.5rem;
   }
 }
 @media (max-width: 23.5em) {
   .ip-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    --u-grid-min: 9rem;
   }
 }
 .ip-grid > li[hidden] {
