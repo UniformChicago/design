@@ -72,3 +72,24 @@ test("card facts use the single text space between the number and abbreviation",
   expect(spacing.text).toBe("3 bd");
   expect(Math.abs(spacing.gap)).toBeLessThan(1);
 });
+
+test("phone map previews use a compact image column and readable text", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/workflows/map.html");
+  const card = page.locator('.u-map__layout[data-u-view="both"] .u-map__results > .u-card').first();
+  await expect(card).toBeVisible();
+  const layout = await card.evaluate((el) => {
+    const image = el.querySelector(".u-card__media").getBoundingClientRect();
+    const body = el.querySelector(".u-card__body").getBoundingClientRect();
+    return {
+      display: getComputedStyle(el).display,
+      imageEnd: image.right,
+      bodyStart: body.left,
+      width: el.getBoundingClientRect().width,
+      imageWidth: image.width,
+    };
+  });
+  expect(layout.display).toBe("grid");
+  expect(layout.imageEnd).toBeLessThanOrEqual(layout.bodyStart + 1);
+  expect(layout.imageWidth / layout.width).toBeLessThan(0.4);
+});

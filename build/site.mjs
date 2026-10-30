@@ -859,7 +859,7 @@ const renderSections = (source) => {
     .replace("<!--filter:side-->", filterForm("s-filter", "Find in the sidebar"))
     .replace(
       "<!--filter:sheet-->",
-      searchForm("./", "sheet") + filterForm("s-filter-sheet", "Find in contents"),
+      filterForm("s-filter-sheet", "Find in contents").replaceAll("Find a component", "Find a section"),
     );
 };
 

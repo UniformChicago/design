@@ -307,6 +307,7 @@ test("on a phone, Contents opens a grouped sheet with the same filter and replac
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".u-overlay__header")).toBeVisible();
   await expect(sheet.locator(".u-group-label")).toHaveCount(10); // the flat groups and Reference
+  await expect(sheet.getByRole("searchbox")).toHaveCount(1);
   const filter = sheet.locator("[data-s-filter-input]");
   await filter.fill("status");
   await expect(sheet.locator('li:not([hidden]) a[href="#tags"]')).toBeVisible();
@@ -487,4 +488,20 @@ test("return-to-top control appears only after leaving the first viewport", asyn
   await expect(back).toBeVisible();
   await back.click();
   await expect(back).toBeHidden();
+});
+
+test("sidebar search keeps its focus outline inside the scroll container", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SITE + "/");
+  const input = page.locator("#s-filter");
+  await input.focus();
+  const geometry = await input.evaluate((el) => {
+    const input = el.getBoundingClientRect(),
+      rail = el.closest(".s-side").getBoundingClientRect();
+    const css = getComputedStyle(el),
+      ring = parseFloat(css.outlineWidth) + Math.max(0, parseFloat(css.outlineOffset));
+    return { left: input.left - ring, right: input.right + ring, railLeft: rail.left, railRight: rail.right };
+  });
+  expect(geometry.left).toBeGreaterThanOrEqual(geometry.railLeft);
+  expect(geometry.right).toBeLessThanOrEqual(geometry.railRight);
 });

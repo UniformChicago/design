@@ -32,7 +32,11 @@
 
       <main id="main" class="s-main">
         <div class="s-contents-bar">
-          <a class="u-button u-button--quiet" href="#s-contents" data-u-sheet-open="s-contents">Contents</a>
+          <a href="#s-contents" data-u-sheet-open="s-contents"
+            ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-list" /></svg
+            ><span>Contents</span
+            ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg
+          ></a>
         </div>
         <header class="s-intro s-hero">
           <h1 class="u-page-title">Uniform Design<span class="u-dot" aria-hidden="true"></span></h1>
@@ -128,7 +132,7 @@
             <h2 id="s-contents-h" class="u-overlay__title">Contents</h2>
           </header>
           <!--filter:sheet-->
-          <!--nav-->
+          <nav class="u-grid s-contents__nav" aria-label="Sections"><!--nav--></nav>
         </div>
 
         <div class="s-find" id="find" role="group" aria-labelledby="find-h">

@@ -23,7 +23,7 @@ html {
   align-self: start;
   max-height: calc(100svh - var(--s-header-height));
   overflow-y: auto;
-  padding: 0;
+  padding-inline: var(--u-space-2);
   background: var(--u-color-surface);
   font-size: var(--u-font-size-body);
 }
@@ -1138,4 +1138,38 @@ html {
 }
 .s-theme-invite__swatch:last-child {
   fill: var(--u-color-chart-3);
+}
+
+/* A compact navigation entry, rather than a standalone action button. */
+.s-contents-bar > a {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  inline-size: 100%;
+  min-block-size: var(--u-target-coarse);
+  padding-inline: var(--u-space-2);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+.s-contents-bar > a > :last-child {
+  margin-inline-start: auto;
+}
+.s-contents .s-filter {
+  margin-block: var(--u-space-2) var(--u-space-5);
+}
+.s-contents__nav {
+  --u-grid-min: 13rem;
+  --u-grid-space: var(--u-space-5);
+}
+.s-contents__nav .s-navgroup {
+  margin: 0;
+}
+.s-contents__nav .u-nav {
+  margin: var(--u-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.s-contents__nav .u-nav a {
+  padding-inline: var(--u-space-2);
 }

@@ -901,7 +901,19 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         >
           <header class="u-overlay__header">
             <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
-            <button type="button" class="u-button u-button--quiet" data-u-map-back>Show map</button>
+            <button type="button" class="u-icon-button" data-u-map-back aria-label="Show map">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
             <button
               type="button"
               class="u-icon-button u-overlay__close u-map__dismiss"
@@ -957,7 +969,7 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
       </section>
     </div>
     <fieldset class="u-segmented u-map__views">
-      <legend>View</legend>
+      <legend class="u-sr">View</legend>
       <div class="u-segmented__track">
         <label class="u-segmented__option"
           ><input
