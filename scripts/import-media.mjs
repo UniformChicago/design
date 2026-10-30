@@ -39,14 +39,14 @@ const sourceWidth = (file) =>
 
 let count = 0;
 
-function image(entry) {
-  const from = join(SRC, entry.file);
-  const dir = join(OUT, dirname(entry.file));
-  const stem = basename(entry.file, extname(entry.file));
+function writeImageSet(relFile, kind) {
+  const from = join(SRC, relFile);
+  const dir = join(OUT, dirname(relFile));
+  const stem = basename(relFile, extname(relFile));
   const natural = sourceWidth(from);
-  const widths = [...WIDTHS, ...(entry.kind === "pano" ? [PANO_EXTRA] : [])].filter((w) => w <= natural);
+  const widths = [...WIDTHS, ...(kind === "pano" ? [PANO_EXTRA] : [])].filter((w) => w <= natural);
   if (!widths.length) widths.push(natural);
-  if (dry) return console.log(`image ${entry.file} -> ${widths.join("/")}`);
+  if (dry) return console.log(`image ${relFile} -> ${widths.join("/")}`);
   mkdirSync(dir, { recursive: true });
   for (const w of widths) {
     const to = join(dir, `${stem}-${w}.webp`);
@@ -86,6 +86,13 @@ function image(entry) {
   count++;
 }
 
+function image(entry) {
+  writeImageSet(entry.file, entry.kind);
+  const ext = extname(entry.file);
+  const lightRel = entry.lightFile || `${entry.file.slice(0, -ext.length)}-light${ext}`;
+  if (existsSync(join(SRC, lightRel))) writeImageSet(lightRel, entry.kind);
+}
+
 function plan(entry) {
   const svg = readFileSync(join(SRC, entry.file), "utf8");
   const clean = svg.replace(/(fill|stroke|stop-color)="(#[0-9a-fA-F]{3,8})"/g, (m, attr, hex) =>
@@ -104,6 +111,13 @@ function video(entry) {
   mkdirSync(join(OUT, dirname(entry.file)), { recursive: true });
   cpSync(join(SRC, rel), join(OUT, entry.file));
   count++;
+  const ext = extname(entry.file);
+  const lightOut = entry.lightFile || `${entry.file.slice(0, -ext.length)}-light${ext}`;
+  const lightSrc = lightOut.replace("/tour/", "/tour-720p/");
+  if (existsSync(join(SRC, lightSrc))) {
+    cpSync(join(SRC, lightSrc), join(OUT, lightOut));
+    count++;
+  }
 }
 
 for (const entry of manifest.files) {

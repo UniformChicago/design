@@ -339,9 +339,13 @@ for (const name of ["LICENSE.txt", "provenance.json"])
 put("map.js", behaviorScript(ROOT, "map"));
 for (const name of [
   "house_exterior.jpg",
+  "house_exterior-light.jpg",
   "apartment_exterior.jpg",
+  "apartment_exterior-light.jpg",
   "modern_interior.jpg",
+  "modern_interior-light.jpg",
   "outdoor_space.jpg",
+  "outdoor_space-light.jpg",
   "floor_plan.svg",
   "sample_tour.html",
 ])

@@ -156,6 +156,42 @@
         });
         strip.addEventListener("scroll", show, { passive: true });
         if (window.top === window) document.querySelector(".tour-back").hidden = false;
+        const dark = matchMedia("(prefers-color-scheme: dark)");
+        const resolveTheme = () => {
+          try {
+            const parentTheme = window.parent?.document?.documentElement?.dataset?.uTheme;
+            if (parentTheme === "light" || parentTheme === "dark") return parentTheme;
+          } catch {}
+          try {
+            const saved = localStorage.getItem("u-docs-theme");
+            if (saved === "light" || saved === "dark") return saved;
+          } catch {}
+          return dark.matches ? "dark" : "light";
+        };
+        const applyTheme = () => {
+          const mode = resolveTheme();
+          document.documentElement.dataset.uTheme = mode;
+          const suffix = mode === "light" ? "-light" : "";
+          for (const img of strip.querySelectorAll("img")) {
+            const cur = img.getAttribute("src") || "";
+            const next = cur.replace(
+              /^(house_exterior|apartment_exterior|modern_interior|outdoor_space)(?:-light)?\.jpg$/,
+              `$1${suffix}.jpg`,
+            );
+            if (next !== cur) img.setAttribute("src", next);
+          }
+        };
+        applyTheme();
+        dark.addEventListener("change", applyTheme);
+        addEventListener("storage", applyTheme);
+        try {
+          if (window.parent && window.parent !== window && window.parent.document?.documentElement) {
+            new MutationObserver(applyTheme).observe(window.parent.document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-u-theme"],
+            });
+          }
+        } catch {}
         show();
       })();
     </script>

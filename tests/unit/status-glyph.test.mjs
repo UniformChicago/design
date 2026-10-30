@@ -129,36 +129,40 @@ test("a marker counts only in the same element, before or after its words", () =
   assert.deepEqual(rules(`${style}<div class="badge"><span class="badge">x ${marker}</span></div>`), []);
 });
 
-test("the status-glyph check stays linear on long inputs", () => {
-  // Growth, not wall time: eight times the input should cost about eight times as much (a quadratic pass
-  // costs about sixty-four), a gap wide enough that load on a busy machine cannot close it. The ratio holds on a loaded machine where a fixed time budget does not.
-  // Small and large runs are interleaved and each keeps its fastest of five, so a burst of load on a busy
-  // machine slows both sides alike instead of skewing the ratio.
-  const pair = (small, large) => {
-    const best = [Infinity, Infinity];
-    for (let i = 0; i < 5; i++)
-      [small, large].forEach((source, side) => {
-        const started = performance.now();
-        lintDesign(source, catalog);
-        best[side] = Math.min(best[side], performance.now() - started);
-      });
-    return best;
-  };
-  const cases = {
-    braces: (n) => "a{".repeat(n * 25),
-    "one long declaration run": (n) => `.x{${"color:var(--u-color-danger) ".repeat(n)}}`,
-    "many rules": (n) => ".x{color:var(--u-color-danger)}".repeat(n),
-    "many elements": (n) =>
-      `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x</span>'.repeat(n * 2)}`,
-    "unclosed elements": (n) =>
-      `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x'.repeat(n * 2)}`,
-  };
-  for (const [name, make] of Object.entries(cases)) {
-    const [measured, large] = pair(make(10000), make(80000));
-    const small = Math.max(measured, 5);
-    assert.ok(large / small < 24, `${name}: 8x the input took ${(large / small).toFixed(1)}x as long`);
-  }
-});
+test(
+  "the status-glyph check stays linear on long inputs",
+  { skip: process.env.UNIFORM_PERF !== "1" && "timing: runs alone in test:perf" },
+  () => {
+    // Growth, not wall time: eight times the input should cost about eight times as much (a quadratic pass
+    // costs about sixty-four), a gap wide enough that load on a busy machine cannot close it. The ratio holds on a loaded machine where a fixed time budget does not.
+    // Small and large runs are interleaved and each keeps its fastest of five, so a burst of load on a busy
+    // machine slows both sides alike instead of skewing the ratio.
+    const pair = (small, large) => {
+      const best = [Infinity, Infinity];
+      for (let i = 0; i < 5; i++)
+        [small, large].forEach((source, side) => {
+          const started = performance.now();
+          lintDesign(source, catalog);
+          best[side] = Math.min(best[side], performance.now() - started);
+        });
+      return best;
+    };
+    const cases = {
+      braces: (n) => "a{".repeat(n * 25),
+      "one long declaration run": (n) => `.x{${"color:var(--u-color-danger) ".repeat(n)}}`,
+      "many rules": (n) => ".x{color:var(--u-color-danger)}".repeat(n),
+      "many elements": (n) =>
+        `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x</span>'.repeat(n * 2)}`,
+      "unclosed elements": (n) =>
+        `<style>.b{color:var(--u-color-info)}</style>${'<span class="b">x'.repeat(n * 2)}`,
+    };
+    for (const [name, make] of Object.entries(cases)) {
+      const [measured, large] = pair(make(10000), make(80000));
+      const small = Math.max(measured, 5);
+      assert.ok(large / small < 24, `${name}: 8x the input took ${(large / small).toFixed(1)}x as long`);
+    }
+  },
+);
 
 test("no catalog example, docs page, docs example or pattern trips the status-glyph rule", () => {
   for (const file of ["site/site.css", "site/shell.css", "site/index.html"])

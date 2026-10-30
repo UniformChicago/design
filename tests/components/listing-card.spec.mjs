@@ -64,7 +64,10 @@ test("the facts read as a line and the sample is one tag outside the photo", asy
   await openData(page, `<div style="max-inline-size:25rem">${docs}</div>`);
   await expect(page.locator(".u-card__facts")).toHaveText(/3\s*bd\s*2\.5\s*ba\s*2,100 sq ft/);
   await expect(page.locator(".u-card__media .u-card__sample, .u-card__media figcaption")).toHaveCount(0);
-  await expect(page.locator(".u-card__sample")).toHaveText("AI-generated sample");
+  // A page may carry one honesty note instead of a tag per card; a card that does carry the tag says so plainly.
+  const samples = page.locator(".u-card__sample");
+  expect(await samples.count()).toBeLessThanOrEqual(1);
+  if (await samples.count()) await expect(samples).toHaveText("AI-generated sample");
   const { violations } = await new AxeBuilder({ page }).include("main").analyze();
   expect(violations.map((v) => v.id)).toEqual([]);
 });

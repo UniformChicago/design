@@ -233,17 +233,23 @@ function render(forceMarkup = true) {
   parsed.querySelectorAll("*").forEach((node) => {
     for (const attr of [...node.attributes]) {
       if (attr.name === "src" && node.localName === "img") {
+        const suffix = theme === "light" ? "-light" : "";
         const match = attr.value.match(
-          /(?:^|\/)gallery\/img\/(house_exterior|apartment_exterior|modern_interior|outdoor_space)\.jpg$/,
+          /(?:^|\/)gallery\/img\/(house_exterior|apartment_exterior|modern_interior|outdoor_space)(?:-light)?\.jpg$/,
         );
         if (match && !/^[a-z]+:/i.test(attr.value) && !attr.value.startsWith("//")) {
-          node.setAttribute("src", new URL(`../gallery/img/${match[1]}.jpg`, location.href).href);
+          node.setAttribute("src", new URL(`../gallery/img/${match[1]}${suffix}.jpg`, location.href).href);
           continue;
         }
         // The example dataset's own photos: a property folder and a file, nothing else.
-        const media = attr.value.match(/(?:^|\/)media\/([a-z-]+)\/([\w-]+\.(?:jpg|webp))$/);
+        const media = attr.value.match(
+          /(?:^|\/)media\/([a-z-]+)\/((?:tour\/)?(?:hero-interior-light|(?!hero-interior-light)[\w-]+?))(?:-light)?(-(?:480|960|1600|2048)\.(?:jpg|webp))$/,
+        );
         if (media && !/^[a-z]+:/i.test(attr.value) && !attr.value.startsWith("//")) {
-          node.setAttribute("src", new URL(`../media/${media[1]}/${media[2]}`, location.href).href);
+          node.setAttribute(
+            "src",
+            new URL(`../media/${media[1]}/${media[2]}${suffix}${media[3]}`, location.href).href,
+          );
           continue;
         }
       }

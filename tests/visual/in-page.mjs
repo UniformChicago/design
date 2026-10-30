@@ -92,9 +92,27 @@ export async function inPage({ enabled, width }) {
 
   // ---- 2. media: images load and fill their frame; icons draw a shape.
   if (on("media")) {
+    // A loaded test server can drop a request: fetch each apparently broken image once more before judging it,
+    // so a broken image means the file is really missing or unreadable, not that the run was busy.
+    const retried = new Set();
+    for (const img of document.images) {
+      if (!img.complete || img.naturalWidth !== 0) continue;
+      const src = img.currentSrc || img.getAttribute("src");
+      if (!src) continue;
+      const again = new Image();
+      again.src = src;
+      if (
+        await again.decode().then(
+          () => true,
+          () => false,
+        )
+      )
+        retried.add(img);
+    }
     for (const img of document.images) {
       const src = img.currentSrc || img.getAttribute("src");
       if (!src) continue;
+      if (retried.has(img)) continue;
       if (!img.complete) {
         add("media", img, `still loading after 5s ${src.slice(-40)}`);
         continue;

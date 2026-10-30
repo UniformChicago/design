@@ -99,16 +99,20 @@ test("an ordinary brand keeps the kit's chart colors: it is solved alone against
   assert.throws(() => createWith(harbor, noPlan), /chart plan/);
 });
 
-test("one brand solves fast: the shipped brands and the chart search are not part of a call", () => {
-  // The best of five calls, so a busy machine does not decide the result. Solving every shipped brand and
-  // searching the chart palette, as the build does, takes several times as long.
-  const times = [0, 1, 2, 3, 4].map((i) => {
-    const start = performance.now();
-    bundled.createTheme({ name: `speed-${i}`, colors: { primary: "#d0021b" } });
-    return performance.now() - start;
-  });
-  assert.ok(Math.min(...times) < 500, `${times.map((t) => t.toFixed(0)).join(", ")} ms`);
-});
+test(
+  "one brand solves fast: the shipped brands and the chart search are not part of a call",
+  { skip: process.env.UNIFORM_PERF !== "1" && "timing: runs alone in test:perf" },
+  () => {
+    // The best of five calls, so a busy machine does not decide the result. Solving every shipped brand and
+    // searching the chart palette, as the build does, takes several times as long.
+    const times = [0, 1, 2, 3, 4].map((i) => {
+      const start = performance.now();
+      bundled.createTheme({ name: `speed-${i}`, colors: { primary: "#d0021b" } });
+      return performance.now() - start;
+    });
+    assert.ok(Math.min(...times) < 500, `${times.map((t) => t.toFixed(0)).join(", ")} ms`);
+  },
+);
 
 test("scripts/brand.mjs writes the stylesheet createTheme returns", () => {
   const file = `${ROOT}tests/fixtures/brands/butter.json`;
