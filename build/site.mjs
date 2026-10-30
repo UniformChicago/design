@@ -811,8 +811,6 @@ const buildNav = (order) => {
   );
   return groups.join("");
 };
-const filterForm = (id, name) =>
-  `<form class="u-search s-filter" role="search" aria-label="${name}" data-s-filter hidden><label class="u-sr" for="${id}">Find a component</label><svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-search" /></svg><input class="u-search__input" id="${id}" type="search" placeholder="Find a component" aria-keyshortcuts="/" autocomplete="off" spellcheck="false" data-s-filter-input /><button class="u-icon-button u-search__clear" type="button" aria-label="Clear filter" disabled><svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg></button></form><p class="u-hint s-nomatch" data-s-nomatch hidden>Nothing matches. Try another word, such as status or photo.</p>`;
 
 // "Full reference →" under a section's heading: the generated page(s) behind it.
 const homeSections = [];
@@ -855,13 +853,12 @@ const renderSections = (source) => {
   );
   const missing = Object.keys(SECTIONS).filter((id) => !seen.has(id));
   if (missing.length) throw new Error(`section data without a section in site/index.html: ${missing}`);
-  return out
-    .replaceAll("<!--nav-->", buildNav(order))
-    .replace("<!--filter:side-->", filterForm("s-filter", "Find in the sidebar"))
-    .replace(
-      "<!--filter:sheet-->",
-      filterForm("s-filter-sheet", "Find in contents").replaceAll("Find a component", "Find a section"),
-    );
+  return (
+    out
+      .replaceAll("<!--nav-->", buildNav(order))
+      // One search: the header's on a wider screen, the same site search in the phone Contents sheet.
+      .replace("<!--filter:sheet-->", searchForm("", "sheet"))
+  );
 };
 
 // --- Page

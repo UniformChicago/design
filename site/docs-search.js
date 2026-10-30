@@ -150,7 +150,9 @@ for (const form of forms) {
       if (target) target.click();
     } else if (event.key === "Escape") {
       if (!list.hidden) {
+        // The results take this Escape: the sheet or dialog around the search stays open.
         event.preventDefault();
+        event.stopPropagation();
         close();
       } else input.value = "";
     }

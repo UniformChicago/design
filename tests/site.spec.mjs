@@ -252,26 +252,15 @@ test("the docs pin the package version and make no accessibility conformance cla
   expect(text).not.toMatch(/WCAG[^\n]{0,40}(compliant|conform|certified|axe-tested)/i);
 });
 
-test("the sidebar filter: / focuses it, 'status' finds Tags, a sentence lands on Tags, and its marker is the kit's", async ({
+test("one search: the sidebar has no filter, and its groups and current marker are the kit's", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(SITE + "/");
   await page.evaluate(() => document.fonts.ready);
-  // "/" now reaches the site search (tests/docs-pages.spec.mjs); the sidebar filter is a click away.
-  const filter = page.locator(".s-side [data-s-filter-input]");
-  await filter.click();
-  await expect(filter).toBeFocused();
-  await filter.fill("status");
-  await expect(page.locator('.s-side li:not([hidden]) a[href="#tags"]')).toBeVisible();
-  await filter.fill("how do I show a listing status");
-  const shown = await page
-    .locator(".s-side li:not([hidden]) a")
-    .evaluateAll((as) => as.map((a) => a.textContent));
-  expect(shown).toEqual(["Tags"]);
-  await filter.fill("zzzz");
-  await expect(page.locator(".s-side [data-s-nomatch]")).toBeVisible();
-  await filter.fill("");
+  // The header search is the one search ("/" reaches it: tests/docs-pages.spec.mjs).
+  await expect(page.locator(".s-side form, .s-side input")).toHaveCount(0);
+  await expect(page.locator("form.s-search").filter({ visible: true })).toHaveCount(1);
   await page.locator('.s-side a[href="#tags"]').click();
   await expect(page.locator('.s-side a[href="#tags"]')).toHaveAttribute("aria-current", "location");
   // The current item is the kit's marker, drawn by .u-nav at the shared thickness.
@@ -293,12 +282,12 @@ test("the sidebar filter: / focuses it, 'status' finds Tags, a sentence lands on
     "Media",
   ]);
 });
-
-test("on a phone, Contents opens a grouped sheet with the same filter and replaces the chip rail", async ({
+test("on a phone, Contents opens a grouped sheet with the site search and replaces the chip rail", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(SITE + "/");
+  await page.waitForFunction(() => document.documentElement.dataset.sSearch === "on");
   await expect(page.locator(".s-side")).toBeHidden();
   const button = page.getByRole("link", { name: "Contents", exact: true });
   await expect(button).toBeVisible();
@@ -307,11 +296,15 @@ test("on a phone, Contents opens a grouped sheet with the same filter and replac
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".u-overlay__header")).toBeVisible();
   await expect(sheet.locator(".u-group-label")).toHaveCount(10); // the flat groups and Reference
-  await expect(sheet.getByRole("searchbox")).toHaveCount(1);
-  const filter = sheet.locator("[data-s-filter-input]");
-  await filter.fill("status");
-  await expect(sheet.locator('li:not([hidden]) a[href="#tags"]')).toBeVisible();
-  await sheet.locator('li:not([hidden]) a[href="#tags"]').click();
+  // The one search: the same site search as the header, not a separate filter.
+  const search = sheet.locator("form.s-search input");
+  await expect(search).toHaveCount(1);
+  await search.fill("listing status");
+  await expect(sheet.locator("[role=option]").first()).toContainText("Tag and status");
+  // Escape closes the results; a section link still closes the sheet and lands on the section.
+  await search.press("Escape");
+  await expect(sheet.locator(".s-results")).toBeHidden();
+  await sheet.locator('a[href="#tags"]').click();
   await expect(sheet).not.toBeVisible();
   await expect
     .poll(() => page.locator("#tags > h2").evaluate((h) => h.getBoundingClientRect().top))
@@ -488,22 +481,6 @@ test("return-to-top control appears only after leaving the first viewport", asyn
   await expect(back).toBeVisible();
   await back.click();
   await expect(back).toBeHidden();
-});
-
-test("sidebar search keeps its focus outline inside the scroll container", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  const input = page.locator("#s-filter");
-  await input.focus();
-  const geometry = await input.evaluate((el) => {
-    const input = el.getBoundingClientRect(),
-      rail = el.closest(".s-side").getBoundingClientRect();
-    const css = getComputedStyle(el),
-      ring = parseFloat(css.outlineWidth) + Math.max(0, parseFloat(css.outlineOffset));
-    return { left: input.left - ring, right: input.right + ring, railLeft: rail.left, railRight: rail.right };
-  });
-  expect(geometry.left).toBeGreaterThanOrEqual(geometry.railLeft);
-  expect(geometry.right).toBeLessThanOrEqual(geometry.railRight);
 });
 
 test("the introductory listing stacks its landscape photo on a phone", async ({ page }) => {

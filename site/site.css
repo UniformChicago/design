@@ -463,28 +463,13 @@ html {
   align-self: flex-start;
 }
 
-/* Sidebar: one flat level of named groups (u-group-label) and the filter. The current item is the kit's own
-   marker (.u-nav). */
+/* Sidebar: one flat level of named groups (u-group-label). The current item is the kit's own marker (.u-nav).
+   Search is the header's (and the same site search in the phone Contents sheet). */
 .s-navgroup {
   margin-block-start: var(--u-space-4);
 }
 .s-side ul {
   margin-bottom: 0;
-}
-.s-filter {
-  margin-bottom: var(--u-space-3);
-}
-.s-filter[hidden],
-.s-nomatch[hidden] {
-  display: none;
-}
-.s-side .s-filter {
-  position: sticky;
-  top: var(--u-space-5);
-  z-index: var(--u-z-sticky);
-  margin: 0;
-  padding-block: 0 var(--u-space-3);
-  background: var(--u-color-surface);
 }
 .s-contents .s-navgroup:first-of-type {
   margin-block-start: 0;
@@ -1210,7 +1195,7 @@ html {
 .s-contents-bar > a > :last-child {
   margin-inline-start: auto;
 }
-.s-contents .s-filter {
+.s-contents .s-search--sheet {
   margin-block: var(--u-space-2) var(--u-space-5);
 }
 .s-contents__nav {

@@ -128,26 +128,6 @@ for (const [name, { path }] of Object.entries(PAGES)) {
   }
 }
 
-test("the sidebar filter has an opaque surface and clean edges", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  const filter = page.locator(".s-side .s-filter");
-  await expect(filter).toBeVisible();
-  const bg = await filter.evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(alpha(bg)).toBe(1);
-  // Scroll the rail: the filter stays and the cap above it stays opaque, so no link shows above or around it.
-  await page.locator(".s-side").evaluate((el) => (el.scrollTop = 400));
-  const probe = await page.evaluate(() => {
-    const side = document.querySelector(".s-side").getBoundingClientRect();
-    const f = document.querySelector(".s-side .s-filter").getBoundingClientRect();
-    const cap = getComputedStyle(document.querySelector(".s-side"), "::before");
-    return { gapAbove: f.top - side.top, capHeight: parseFloat(cap.height), capBg: cap.backgroundColor };
-  });
-  expect(probe.gapAbove).toBeGreaterThan(0);
-  expect(probe.capHeight).toBeGreaterThanOrEqual(probe.gapAbove - 1);
-  expect(alpha(probe.capBg)).toBe(1);
-});
-
 test("a row of cards is one grid, and the hero card shares its edges", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });

@@ -112,52 +112,6 @@ if ("IntersectionObserver" in window && sections.length) {
   sections.forEach((s) => io.observe(s));
 }
 
-// Find a component: the sidebar filter and the one in the phone Contents sheet are the same filter. It
-// matches each section's title and its keywords; filler words are ignored, and when several words match
-// the best matches stay. "/" focuses the filter, or opens Contents on a phone.
-const filters = [...document.querySelectorAll("[data-s-filter]")];
-const navItems = [...document.querySelectorAll("li[data-s-keys]")];
-const FILLER = new Set(
-  "a an and are at can do does for from get how i in is it make me my of on or show the to use want with".split(
-    " ",
-  ),
-);
-const matchWords = (query) =>
-  query
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter((w) => w && !FILLER.has(w));
-const applyFilter = (query) => {
-  const words = matchWords(query);
-  const score = (item) =>
-    words.filter((w) => item.dataset.sKeys.includes(w) || item.dataset.sKeys.includes(w.replace(/s$/, "")))
-      .length;
-  const scores = new Map(navItems.map((item) => [item, words.length ? score(item) : 1]));
-  const best = Math.max(0, ...scores.values());
-  let shown = 0;
-  for (const [item, n] of scores) {
-    item.hidden = !(n > 0 && n === best);
-    if (!item.hidden) shown++;
-  }
-  for (const box of document.querySelectorAll(".s-navgroup"))
-    box.hidden = !box.querySelector("li:not([hidden])");
-  for (const note of document.querySelectorAll("[data-s-nomatch]")) note.hidden = shown > 0 || !words.length;
-  if (words.length) say(shown ? `${shown} ${shown === 1 ? "match" : "matches"}` : "No matches");
-};
-const mounted = (form) => form.querySelector("[data-s-filter-input]");
-for (const form of filters) {
-  form.hidden = false;
-  const input = mounted(form);
-  input.addEventListener("input", () => {
-    for (const other of filters) if (mounted(other) !== input) mounted(other).value = input.value;
-    applyFilter(input.value);
-  });
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const first = navItems.find((item) => !item.hidden && form.parentElement.contains(item));
-    first?.querySelector("a")?.click();
-  });
-}
 const contents = document.getElementById("s-contents");
 const closeContents = () => globalThis.UniformInteractions?.sheet(contents, false);
 // A link in the Contents sheet closes it first, then goes to the section.
@@ -178,22 +132,6 @@ document.addEventListener("click", (event) => {
     { once: true },
   );
   closeContents();
-});
-document.addEventListener("keydown", (event) => {
-  if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
-  if (event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) return;
-  const input = filters.map(mounted).find((i) => i.offsetParent);
-  event.preventDefault();
-  if (input) return input.focus();
-  globalThis.UniformInteractions?.sheet(contents, true);
-  setTimeout(
-    () =>
-      filters
-        .map(mounted)
-        .find((i) => i.offsetParent)
-        ?.focus(),
-    80,
-  );
 });
 
 if (globalThis.UniformContextMenu) globalThis.UniformContextMenu.mount(document);
