@@ -47,6 +47,7 @@
     "build": "node build/build.mjs",
     "check": "node scripts/conflict-markers.mjs && prettier --check . && node build/build.mjs --check && node scripts/lint-api.mjs && npm run lint:sinks && node scripts/lint-css.mjs && node scripts/validate-tokens.mjs && node scripts/contrast.mjs && node scripts/forbidden.mjs && node scripts/svg-colors.mjs && node scripts/waves-guard.mjs && npm run check:docs && npm run test:contracts && npm run check:budgets && node build/site.mjs",
     "test:a11y": "playwright test",
+    "test:visual": "playwright test --project=visual --project=visual-iphone",
     "test:contracts": "node build/site.mjs && node --test tests/unit/*.test.mjs",
     "check:budgets": "node scripts/budgets.mjs",
     "design": "node scripts/design.mjs",

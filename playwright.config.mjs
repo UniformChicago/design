@@ -7,7 +7,7 @@ const port = Number(process.env.UNIFORM_TEST_PORT || 4600);
 process.env.UNIFORM_SITE_URL = `http://127.0.0.1:${port + 1}`;
 
 // Script-off specs run only in the no-js project; unit tests run under node --test.
-const withScripts = ["**/unit/**", "**/no-js/**"];
+const withScripts = ["**/unit/**", "**/no-js/**", "**/visual/**"];
 
 export default defineConfig({
   testDir: "tests",
@@ -24,6 +24,10 @@ export default defineConfig({
     // frame (status 0, nothing transferred) while a fresh fetch of the same URL is correct. Two retries keep
     // that browser cache race from failing the run; Playwright still reports such a test as flaky.
     { name: "firefox", testIgnore: withScripts, use: { ...devices["Desktop Firefox"] }, retries: 2 },
+    // The automated visual lints (tests/visual/): every page at 390, 768 and 1440 in both themes on Chromium,
+    // plus the phone width on WebKit as an iPhone.
+    { name: "visual", testMatch: "visual/**/*.spec.mjs", use: { ...devices["Desktop Chrome"] } },
+    { name: "visual-iphone", testMatch: "visual/**/*.spec.mjs", use: { ...devices["iPhone 15"] } },
     // The no-JavaScript contract: every page and pattern keeps working with scripts off.
     {
       name: "no-js",
