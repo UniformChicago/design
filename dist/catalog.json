@@ -569,16 +569,35 @@
       "blocks": [
         "u-atmosphere"
       ],
-      "useWhen": "A hero or landing section wants a quiet animated backdrop.",
+      "useWhen": "A landing page or hero wants a quiet, moving contour pattern behind its content.",
       "useInstead": [
         {
           "id": "panel",
-          "when": "the page must stay still or load nothing extra"
+          "when": "the page must stay still, load nothing extra or work in every brand"
+        },
+        {
+          "id": "glass",
+          "when": "you want depth from a blurred surface over a photo rather than a drawn backdrop"
         }
       ],
       "docs": {
         "keywords": "background, contour, canvas, animation, hero backdrop, decorative"
       },
+      "context": "The top of a broker site's home page or a campaign landing page, behind the headline and search box. Not used inside the agent portal.",
+      "forces": [
+        "A backdrop adds character, yet it must never compete with a price or a headline.",
+        "Motion is pleasant on a desktop and a cost on a slow phone.",
+        "It belongs to one brand, so every other brand must show nothing."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "In the agent portal or any screen people work in: a moving background distracts.",
+        "As a way to fill an empty page: add content instead.",
+        "When you need it in a brand other than Uniform: it draws only there and stays hidden elsewhere, in high-contrast mode and in print."
+      ],
       "dependencies": []
     },
     {
@@ -595,11 +614,30 @@
       "blocks": [
         "u-root"
       ],
-      "useWhen": "You put u-root on the body so text, links and focus follow the brand.",
-      "useInstead": [],
+      "useWhen": "You start any page and want text, links and focus rings to follow the brand without extra classes.",
+      "useInstead": [
+        {
+          "id": "reset",
+          "when": "you only need box sizing and reduced motion, without the text and link defaults"
+        }
+      ],
       "docs": {
         "keywords": "root, body, defaults, links, focus, cursor, u-root"
       },
+      "context": "The body of every page, on a broker site, in the agent portal and in a buyer flow, so that plain paragraphs and links already look right.",
+      "forces": [
+        "Plain HTML should look finished, but the kit must not restyle the host page it is dropped into.",
+        "Links and focus must be easy to see in every brand, mode and contrast level.",
+        "Defaults help until a block needs its own look, so they must be easy to override."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "On a page that is not yours, such as an embedded widget: scope the kit to a wrapper with u-root instead of the body.",
+        "To style one component: set that component's own properties rather than changing the defaults."
+      ],
       "dependencies": []
     },
     {
@@ -616,12 +654,34 @@
       "blocks": [
         "u-dot"
       ],
-      "useWhen": "A title or wordmark ends in the brand dot.",
-      "useInstead": [],
+      "useWhen": "A page title or wordmark ends in the brand's dot.",
+      "useInstead": [
+        {
+          "id": "type",
+          "when": "you only need a heading style and no dot"
+        }
+      ],
       "docs": {
         "section": "typography",
         "keywords": "dot, period, brand dot, circle, title punctuation"
       },
+      "context": "The end of the page title on a broker site, the portal header wordmark and the title of a buyer flow, always as a small drawn circle.",
+      "forces": [
+        "The dot is a signature, so it must look the same everywhere.",
+        "A typed period reads aloud and copies as text; a drawn circle must stay silent for screen readers.",
+        "It must match the brand color and still show in dark mode."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "type"
+        ]
+      },
+      "whenNotToUse": [
+        "As a bullet or a list marker: it is a signature, not a symbol.",
+        "As a real period at the end of a sentence: type that normally.",
+        "More than once on a page: one dot per title."
+      ],
       "dependencies": []
     },
     {
@@ -655,17 +715,36 @@
         "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
         "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
       ],
-      "useWhen": "A bar, sheet or section sits over content and may blur it.",
+      "useWhen": "A bar, sheet or section sits over a photo or other content and may let it show through, blurred.",
       "useInstead": [
         {
           "id": "panel",
-          "when": "the page must not depend on backdrop blur"
+          "when": "the surface must be plain and solid, or the page cannot depend on backdrop blur"
+        },
+        {
+          "id": "site-shell",
+          "when": "you need the sticky site header itself, which is already frosted"
         }
       ],
       "docs": {
         "section": "theme",
         "keywords": "glass, blur, frosted, translucent, backdrop, sticky bar"
       },
+      "context": "The sticky header over a listing photo, the sheet that slides up over a map on a phone and the bar over a photo viewer.",
+      "forces": [
+        "See-through surfaces feel light, yet text on them must stay readable over any photo.",
+        "Blur costs speed on older phones, so a solid fallback must always exist.",
+        "Glass should be the exception: a page that blurs everything has no depth."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "Under long text or forms: a solid panel reads better.",
+        "When high contrast, reduced transparency or print is on: it turns solid on its own, so do not rely on the blur.",
+        "Stacked on other glass: blur on blur muddies both."
+      ],
       "dependencies": []
     },
     {
@@ -741,7 +820,9 @@
           "card",
           "field"
         ],
-        "containedBy": []
+        "containedBy": [
+          "site-shell"
+        ]
       },
       "whenNotToUse": [
         "To style a block: layout only arranges its children, so put the surface on the child.",
@@ -761,11 +842,30 @@
       "css": [
         "reset.css"
       ],
-      "useWhen": "You need box sizing and reduced motion to behave inside u-root.",
-      "useInstead": [],
+      "useWhen": "You need boxes to size the same everywhere and animation to switch off for people who ask for less motion.",
+      "useInstead": [
+        {
+          "id": "base",
+          "when": "you also want the text, link and focus defaults, not only box sizing"
+        }
+      ],
       "docs": {
         "keywords": "reset, box sizing, hidden, reduced motion"
       },
+      "context": "Inside the page root on every screen, so a broker site, the portal and a buyer flow all measure widths and paddings the same way.",
+      "forces": [
+        "Every block assumes the same box model, but the host page may use another.",
+        "Reduced motion is a user choice that no single component should have to remember.",
+        "It must stay small so it never fights the host page."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "Outside u-root: it is scoped on purpose and does not touch the rest of the page.",
+        "As a place for look rules: colors and type belong to the base and the blocks."
+      ],
       "dependencies": []
     },
     {
@@ -784,7 +884,7 @@
         "u-shell-layout",
         "u-shell-main"
       ],
-      "useWhen": "You build a documentation-style site with a sticky header.",
+      "useWhen": "You build a public, documentation-style site with a sticky header and one main column.",
       "requirements": [
         "Load design.css only; the shell is in the site module and needs no script.",
         "u-shell-header: put it directly inside <body class=\"u-root\">, before the layout. It is sticky, 64px high and frosted; items sit in a row, and u-shell-header__actions pushes its buttons to the inline end. Put the skip link before it and the site's navigation (a navbar or links) inside it.",
@@ -800,12 +900,34 @@
       "useInstead": [
         {
           "id": "application-shell",
-          "when": "you build a signed-in app"
+          "when": "you build the signed-in agent portal, with a side menu and working screens"
+        },
+        {
+          "id": "layout",
+          "when": "you arrange content inside a page that already has its frame"
         }
       ],
       "docs": {
         "keywords": "header, page width, shell, documentation site, sticky header"
       },
+      "context": "A broker's public website, a neighborhood guide or a help center: a header with the brand and a contact button above reading pages.",
+      "forces": [
+        "The header should stay in reach while reading, but it must not eat a phone screen.",
+        "Pages should be wide enough to scan and narrow enough to read.",
+        "Every page needs one header and one main area so keyboards and screen readers can jump around."
+      ],
+      "relationships": {
+        "contains": [
+          "button",
+          "layout"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For the signed-in portal: use the application shell, which handles menus and work areas.",
+        "For a page with a full-bleed map: the map takes the whole screen and brings its own frame.",
+        "Twice on one page: there is one site header."
+      ],
       "dependencies": []
     },
     {
@@ -822,11 +944,35 @@
       "blocks": [
         "u-status"
       ],
-      "useWhen": "A color must follow the brand, mode and contrast level.",
-      "useInstead": [],
+      "useWhen": "A color, shape or status mark must follow the brand, the light or dark mode and the contrast level.",
+      "useInstead": [
+        {
+          "id": "status",
+          "when": "you want the small label itself, such as Active or Sold, rather than the color roles behind it"
+        },
+        {
+          "id": "glass",
+          "when": "you want a see-through surface rather than a color role"
+        }
+      ],
       "docs": {
         "section": "theme"
       },
+      "context": "Everywhere: the brand color on a broker site, the same page in dark mode at night, and the status colors on deal rows in the agent portal.",
+      "forces": [
+        "A broker wants their own brand, yet every text and background pair must stay readable.",
+        "Meaning colors such as success and danger must not change with the brand.",
+        "Color must never be the only signal, so every status also carries a shape and a glyph."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To pick a one-off color: add a role to the tokens instead of a hard-coded value.",
+        "To let a brand change warning, danger or success colors: those belong to the system.",
+        "As the only cue for a state: pair it with text or a glyph."
+      ],
       "dependencies": []
     },
     {
@@ -851,11 +997,37 @@
         "u-section-heading",
         "u-title"
       ],
-      "useWhen": "You set headings, lede, eyebrow, hints or code.",
-      "useInstead": [],
+      "useWhen": "You set page titles, section headings, intro text, small labels, hints or code.",
+      "useInstead": [
+        {
+          "id": "brand-dot",
+          "when": "you only need the signature dot after a title"
+        },
+        {
+          "id": "facts",
+          "when": "you list labelled values such as beds, baths and lot size, not running text"
+        }
+      ],
       "docs": {
         "section": "type"
       },
+      "context": "Page titles on a listing, a heading above search results, the gray hint under a form field and the small meta line on a card.",
+      "forces": [
+        "Headings need a clear order, but a heading's size must not decide its level.",
+        "Prices and facts must be easy to scan next to calm body text.",
+        "Type must stay readable at large text sizes and on small phones."
+      ],
+      "relationships": {
+        "contains": [
+          "brand-dot"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To make text bigger for looks: pick the class for its role, not its size.",
+        "To skip heading levels: keep one title, then sections in order.",
+        "For labels of form controls: the field already styles its label and hint."
+      ],
       "dependencies": []
     },
     {
@@ -873,11 +1045,35 @@
         "u-flow",
         "u-sr"
       ],
-      "useWhen": "You need a flow of spaced children or screen-reader-only text.",
-      "useInstead": [],
+      "useWhen": "You need a small spaced flow of children, or text only a screen reader should hear.",
+      "useInstead": [
+        {
+          "id": "layout",
+          "when": "you arrange blocks in stacks, rows or grids"
+        },
+        {
+          "id": "type",
+          "when": "you want to style text rather than space it or hide it"
+        }
+      ],
       "docs": {
         "keywords": "utility, sr-only, visually hidden, flow, spacing helper"
       },
+      "context": "A paragraph and a list spaced evenly in an article, and the hidden text that names an icon-only button in the portal.",
+      "forces": [
+        "A few helpers are handy, but a long utility list turns pages into style sheets.",
+        "Hidden text must stay available to screen readers and nothing more.",
+        "Each helper does one job, so it never fights a block."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To restyle a block: use its own modifiers.",
+        "To hide content from everyone: use the hidden attribute.",
+        "For page layout: use the layout primitives."
+      ],
       "dependencies": []
     }
   ],
@@ -1063,7 +1259,8 @@
         "contains": [],
         "containedBy": [
           "dialog",
-          "map-list"
+          "map-list",
+          "site-shell"
         ]
       },
       "markup": "<div class=\"u-cluster\">\n  <a class=\"u-button\" href=\"#buttons\">Request a tour</a>\n  <button class=\"u-button u-button--quiet\" type=\"button\">Share listing</button>\n  <button class=\"u-button u-button--danger\" type=\"button\">Delete draft</button>\n  <button class=\"u-icon-button\" type=\"button\" aria-label=\"Save to favorites\">\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-heart\" /></svg>\n  </button>\n</div>\n<div class=\"u-cluster\">\n  <button class=\"u-button\" type=\"button\" aria-busy=\"true\" aria-disabled=\"true\" aria-describedby=\"buttons-status\">\n    Saving…\n  </button>\n  <span class=\"u-hint\" id=\"buttons-status\" role=\"status\">Saving your changes.</span>\n  <button class=\"u-button\" type=\"button\" disabled>Submit</button>\n  <span class=\"u-hint\">Submit is available once every section is complete.</span>\n</div>\n",

@@ -6,11 +6,32 @@ Foundation. Maturity: preview. Introduced: 1.0.0.
 
 ## Use when
 
-You build a documentation-style site with a sticky header.
+You build a public, documentation-style site with a sticky header and one main column.
 
 ## Use instead
 
-- `application-shell` when you build a signed-in app.
+- `application-shell` when you build the signed-in agent portal, with a side menu and working screens.
+- `layout` when you arrange content inside a page that already has its frame.
+
+## Where it lives
+
+A broker's public website, a neighborhood guide or a help center: a header with the brand and a contact button above reading pages.
+
+## What it balances
+
+- The header should stay in reach while reading, but it must not eat a phone screen.
+- Pages should be wide enough to scan and narrow enough to read.
+- Every page needs one header and one main area so keyboards and screen readers can jump around.
+
+## Contains
+
+`button`, `layout`
+
+## When not to use it
+
+- For the signed-in portal: use the application shell, which handles menus and work areas.
+- For a page with a full-bleed map: the map takes the whole screen and brings its own frame.
+- Twice on one page: there is one site header.
 
 ## Classes
 

@@ -18,15 +18,33 @@
     "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
     "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
   ],
-  "useWhen": "A bar, sheet or section sits over content and may blur it.",
+  "useWhen": "A bar, sheet or section sits over a photo or other content and may let it show through, blurred.",
   "useInstead": [
     {
       "id": "panel",
-      "when": "the page must not depend on backdrop blur"
+      "when": "the surface must be plain and solid, or the page cannot depend on backdrop blur"
+    },
+    {
+      "id": "site-shell",
+      "when": "you need the sticky site header itself, which is already frosted"
     }
   ],
   "docs": {
     "section": "theme",
     "keywords": "glass, blur, frosted, translucent, backdrop, sticky bar"
-  }
+  },
+  "context": "The sticky header over a listing photo, the sheet that slides up over a map on a phone and the bar over a photo viewer.",
+  "forces": [
+    "See-through surfaces feel light, yet text on them must stay readable over any photo.",
+    "Blur costs speed on older phones, so a solid fallback must always exist.",
+    "Glass should be the exception: a page that blurs everything has no depth."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "Under long text or forms: a solid panel reads better.",
+    "When high contrast, reduced transparency or print is on: it turns solid on its own, so do not rely on the blur.",
+    "Stacked on other glass: blur on blur muddies both."
+  ]
 }

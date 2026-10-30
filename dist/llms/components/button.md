@@ -10,7 +10,7 @@ A person takes one clear action or moves to another page.
 
 ## Used inside
 
-`dialog`, `map-list`
+`dialog`, `map-list`, `site-shell`
 
 ## States
 

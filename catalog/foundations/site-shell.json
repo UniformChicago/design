@@ -8,7 +8,7 @@
   "module": "site",
   "css": ["shell.css"],
   "blocks": ["u-shell-header", "u-shell-layout", "u-shell-main"],
-  "useWhen": "You build a documentation-style site with a sticky header.",
+  "useWhen": "You build a public, documentation-style site with a sticky header and one main column.",
   "requirements": [
     "Load design.css only; the shell is in the site module and needs no script.",
     "u-shell-header: put it directly inside <body class=\"u-root\">, before the layout. It is sticky, 64px high and frosted; items sit in a row, and u-shell-header__actions pushes its buttons to the inline end. Put the skip link before it and the site's navigation (a navbar or links) inside it.",
@@ -38,10 +38,28 @@
   "useInstead": [
     {
       "id": "application-shell",
-      "when": "you build a signed-in app"
+      "when": "you build the signed-in agent portal, with a side menu and working screens"
+    },
+    {
+      "id": "layout",
+      "when": "you arrange content inside a page that already has its frame"
     }
   ],
   "docs": {
     "keywords": "header, page width, shell, documentation site, sticky header"
-  }
+  },
+  "context": "A broker's public website, a neighborhood guide or a help center: a header with the brand and a contact button above reading pages.",
+  "forces": [
+    "The header should stay in reach while reading, but it must not eat a phone screen.",
+    "Pages should be wide enough to scan and narrow enough to read.",
+    "Every page needs one header and one main area so keyboards and screen readers can jump around."
+  ],
+  "relationships": {
+    "contains": ["button", "layout"]
+  },
+  "whenNotToUse": [
+    "For the signed-in portal: use the application shell, which handles menus and work areas.",
+    "For a page with a full-bleed map: the map takes the whole screen and brings its own frame.",
+    "Twice on one page: there is one site header."
+  ]
 }

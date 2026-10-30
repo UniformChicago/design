@@ -179,7 +179,7 @@ A person takes one clear action or moves to another page.
 
 ### Used inside
 
-`dialog`, `map-list`
+`dialog`, `map-list`, `site-shell`
 
 Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabled, busy, long label.
 
