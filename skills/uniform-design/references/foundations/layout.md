@@ -27,6 +27,10 @@ Every page: a results page is a stack of a search bar and a grid of listing card
 
 `card`, `field`
 
+## Used inside
+
+`site-shell`
+
 ## When not to use it
 
 - To style a block: layout only arranges its children, so put the surface on the child.

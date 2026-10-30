@@ -12,6 +12,10 @@ You show a few details about one thing.
 
 - `table` when you compare many records.
 
+## Used inside
+
+`multi-step-intake`, `property-detail`
+
 ## States
 
 - known

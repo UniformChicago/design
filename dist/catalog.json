@@ -551,7 +551,7 @@
     "useInstead": "A list of { id, when }: another entry, and when to pick it instead.",
     "context": "Where this lives in a real-estate product, in plain words.",
     "forces": "A list of short lines: the trade-offs the piece balances.",
-    "relationships": "{ contains: [ids], containedBy: [ids] }: the entries it holds and the entries that hold it. The two lists mirror each other across entries.",
+    "relationships": "{ contains: [ids] }: the entries it holds. A fragment stores only contains; the build derives containedBy, the entries that hold it, and publishes both.",
     "whenNotToUse": "A list of short lines: the cases it does not fit."
   },
   "foundations": [
@@ -569,16 +569,35 @@
       "blocks": [
         "u-atmosphere"
       ],
-      "useWhen": "A hero or landing section wants a quiet animated backdrop.",
+      "useWhen": "A landing page or hero wants a quiet, moving contour pattern behind its content.",
       "useInstead": [
         {
           "id": "panel",
-          "when": "the page must stay still or load nothing extra"
+          "when": "the page must stay still, load nothing extra or work in every brand"
+        },
+        {
+          "id": "glass",
+          "when": "you want depth from a blurred surface over a photo rather than a drawn backdrop"
         }
       ],
       "docs": {
         "keywords": "background, contour, canvas, animation, hero backdrop, decorative"
       },
+      "context": "The top of a broker site's home page or a campaign landing page, behind the headline and search box. Not used inside the agent portal.",
+      "forces": [
+        "A backdrop adds character, yet it must never compete with a price or a headline.",
+        "Motion is pleasant on a desktop and a cost on a slow phone.",
+        "It belongs to one brand, so every other brand must show nothing."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "In the agent portal or any screen people work in: a moving background distracts.",
+        "As a way to fill an empty page: add content instead.",
+        "When you need it in a brand other than Uniform: it draws only there and stays hidden elsewhere, in high-contrast mode and in print."
+      ],
       "dependencies": []
     },
     {
@@ -595,11 +614,30 @@
       "blocks": [
         "u-root"
       ],
-      "useWhen": "You put u-root on the body so text, links and focus follow the brand.",
-      "useInstead": [],
+      "useWhen": "You start any page and want text, links and focus rings to follow the brand without extra classes.",
+      "useInstead": [
+        {
+          "id": "reset",
+          "when": "you only need box sizing and reduced motion, without the text and link defaults"
+        }
+      ],
       "docs": {
         "keywords": "root, body, defaults, links, focus, cursor, u-root"
       },
+      "context": "The body of every page, on a broker site, in the agent portal and in a buyer flow, so that plain paragraphs and links already look right.",
+      "forces": [
+        "Plain HTML should look finished, but the kit must not restyle the host page it is dropped into.",
+        "Links and focus must be easy to see in every brand, mode and contrast level.",
+        "Defaults help until a block needs its own look, so they must be easy to override."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "On a page that is not yours, such as an embedded widget: scope the kit to a wrapper with u-root instead of the body.",
+        "To style one component: set that component's own properties rather than changing the defaults."
+      ],
       "dependencies": []
     },
     {
@@ -616,12 +654,34 @@
       "blocks": [
         "u-dot"
       ],
-      "useWhen": "A title or wordmark ends in the brand dot.",
-      "useInstead": [],
+      "useWhen": "A page title or wordmark ends in the brand's dot.",
+      "useInstead": [
+        {
+          "id": "type",
+          "when": "you only need a heading style and no dot"
+        }
+      ],
       "docs": {
         "section": "typography",
         "keywords": "dot, period, brand dot, circle, title punctuation"
       },
+      "context": "The end of the page title on a broker site, the portal header wordmark and the title of a buyer flow, always as a small drawn circle.",
+      "forces": [
+        "The dot is a signature, so it must look the same everywhere.",
+        "A typed period reads aloud and copies as text; a drawn circle must stay silent for screen readers.",
+        "It must match the brand color and still show in dark mode."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "type"
+        ]
+      },
+      "whenNotToUse": [
+        "As a bullet or a list marker: it is a signature, not a symbol.",
+        "As a real period at the end of a sentence: type that normally.",
+        "More than once on a page: one dot per title."
+      ],
       "dependencies": []
     },
     {
@@ -655,17 +715,36 @@
         "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
         "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
       ],
-      "useWhen": "A bar, sheet or section sits over content and may blur it.",
+      "useWhen": "A bar, sheet or section sits over a photo or other content and may let it show through, blurred.",
       "useInstead": [
         {
           "id": "panel",
-          "when": "the page must not depend on backdrop blur"
+          "when": "the surface must be plain and solid, or the page cannot depend on backdrop blur"
+        },
+        {
+          "id": "site-shell",
+          "when": "you need the sticky site header itself, which is already frosted"
         }
       ],
       "docs": {
         "section": "theme",
         "keywords": "glass, blur, frosted, translucent, backdrop, sticky bar"
       },
+      "context": "The sticky header over a listing photo, the sheet that slides up over a map on a phone and the bar over a photo viewer.",
+      "forces": [
+        "See-through surfaces feel light, yet text on them must stay readable over any photo.",
+        "Blur costs speed on older phones, so a solid fallback must always exist.",
+        "Glass should be the exception: a page that blurs everything has no depth."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "Under long text or forms: a solid panel reads better.",
+        "When high contrast, reduced transparency or print is on: it turns solid on its own, so do not rely on the blur.",
+        "Stacked on other glass: blur on blur muddies both."
+      ],
       "dependencies": []
     },
     {
@@ -741,7 +820,9 @@
           "card",
           "field"
         ],
-        "containedBy": []
+        "containedBy": [
+          "site-shell"
+        ]
       },
       "whenNotToUse": [
         "To style a block: layout only arranges its children, so put the surface on the child.",
@@ -761,11 +842,30 @@
       "css": [
         "reset.css"
       ],
-      "useWhen": "You need box sizing and reduced motion to behave inside u-root.",
-      "useInstead": [],
+      "useWhen": "You need boxes to size the same everywhere and animation to switch off for people who ask for less motion.",
+      "useInstead": [
+        {
+          "id": "base",
+          "when": "you also want the text, link and focus defaults, not only box sizing"
+        }
+      ],
       "docs": {
         "keywords": "reset, box sizing, hidden, reduced motion"
       },
+      "context": "Inside the page root on every screen, so a broker site, the portal and a buyer flow all measure widths and paddings the same way.",
+      "forces": [
+        "Every block assumes the same box model, but the host page may use another.",
+        "Reduced motion is a user choice that no single component should have to remember.",
+        "It must stay small so it never fights the host page."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "Outside u-root: it is scoped on purpose and does not touch the rest of the page.",
+        "As a place for look rules: colors and type belong to the base and the blocks."
+      ],
       "dependencies": []
     },
     {
@@ -784,7 +884,7 @@
         "u-shell-layout",
         "u-shell-main"
       ],
-      "useWhen": "You build a documentation-style site with a sticky header.",
+      "useWhen": "You build a public, documentation-style site with a sticky header and one main column.",
       "requirements": [
         "Load design.css only; the shell is in the site module and needs no script.",
         "u-shell-header: put it directly inside <body class=\"u-root\">, before the layout. It is sticky, 64px high and frosted; items sit in a row, and u-shell-header__actions pushes its buttons to the inline end. Put the skip link before it and the site's navigation (a navbar or links) inside it.",
@@ -800,12 +900,34 @@
       "useInstead": [
         {
           "id": "application-shell",
-          "when": "you build a signed-in app"
+          "when": "you build the signed-in agent portal, with a side menu and working screens"
+        },
+        {
+          "id": "layout",
+          "when": "you arrange content inside a page that already has its frame"
         }
       ],
       "docs": {
         "keywords": "header, page width, shell, documentation site, sticky header"
       },
+      "context": "A broker's public website, a neighborhood guide or a help center: a header with the brand and a contact button above reading pages.",
+      "forces": [
+        "The header should stay in reach while reading, but it must not eat a phone screen.",
+        "Pages should be wide enough to scan and narrow enough to read.",
+        "Every page needs one header and one main area so keyboards and screen readers can jump around."
+      ],
+      "relationships": {
+        "contains": [
+          "button",
+          "layout"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For the signed-in portal: use the application shell, which handles menus and work areas.",
+        "For a page with a full-bleed map: the map takes the whole screen and brings its own frame.",
+        "Twice on one page: there is one site header."
+      ],
       "dependencies": []
     },
     {
@@ -822,11 +944,35 @@
       "blocks": [
         "u-status"
       ],
-      "useWhen": "A color must follow the brand, mode and contrast level.",
-      "useInstead": [],
+      "useWhen": "A color, shape or status mark must follow the brand, the light or dark mode and the contrast level.",
+      "useInstead": [
+        {
+          "id": "status",
+          "when": "you want the small label itself, such as Active or Sold, rather than the color roles behind it"
+        },
+        {
+          "id": "glass",
+          "when": "you want a see-through surface rather than a color role"
+        }
+      ],
       "docs": {
         "section": "theme"
       },
+      "context": "Everywhere: the brand color on a broker site, the same page in dark mode at night, and the status colors on deal rows in the agent portal.",
+      "forces": [
+        "A broker wants their own brand, yet every text and background pair must stay readable.",
+        "Meaning colors such as success and danger must not change with the brand.",
+        "Color must never be the only signal, so every status also carries a shape and a glyph."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To pick a one-off color: add a role to the tokens instead of a hard-coded value.",
+        "To let a brand change warning, danger or success colors: those belong to the system.",
+        "As the only cue for a state: pair it with text or a glyph."
+      ],
       "dependencies": []
     },
     {
@@ -851,11 +997,37 @@
         "u-section-heading",
         "u-title"
       ],
-      "useWhen": "You set headings, lede, eyebrow, hints or code.",
-      "useInstead": [],
+      "useWhen": "You set page titles, section headings, intro text, small labels, hints or code.",
+      "useInstead": [
+        {
+          "id": "brand-dot",
+          "when": "you only need the signature dot after a title"
+        },
+        {
+          "id": "facts",
+          "when": "you list labelled values such as beds, baths and lot size, not running text"
+        }
+      ],
       "docs": {
         "section": "type"
       },
+      "context": "Page titles on a listing, a heading above search results, the gray hint under a form field and the small meta line on a card.",
+      "forces": [
+        "Headings need a clear order, but a heading's size must not decide its level.",
+        "Prices and facts must be easy to scan next to calm body text.",
+        "Type must stay readable at large text sizes and on small phones."
+      ],
+      "relationships": {
+        "contains": [
+          "brand-dot"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To make text bigger for looks: pick the class for its role, not its size.",
+        "To skip heading levels: keep one title, then sections in order.",
+        "For labels of form controls: the field already styles its label and hint."
+      ],
       "dependencies": []
     },
     {
@@ -873,11 +1045,35 @@
         "u-flow",
         "u-sr"
       ],
-      "useWhen": "You need a flow of spaced children or screen-reader-only text.",
-      "useInstead": [],
+      "useWhen": "You need a small spaced flow of children, or text only a screen reader should hear.",
+      "useInstead": [
+        {
+          "id": "layout",
+          "when": "you arrange blocks in stacks, rows or grids"
+        },
+        {
+          "id": "type",
+          "when": "you want to style text rather than space it or hide it"
+        }
+      ],
       "docs": {
         "keywords": "utility, sr-only, visually hidden, flow, spacing helper"
       },
+      "context": "A paragraph and a list spaced evenly in an article, and the hidden text that names an icon-only button in the portal.",
+      "forces": [
+        "A few helpers are handy, but a long utility list turns pages into style sheets.",
+        "Hidden text must stay available to screen readers and nothing more.",
+        "Each helper does one job, so it never fights a block."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To restyle a block: use its own modifiers.",
+        "To hide content from everyone: use the hidden attribute.",
+        "For page layout: use the layout primitives."
+      ],
       "dependencies": []
     }
   ],
@@ -932,6 +1128,12 @@
       "weight": {
         "css": 648,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "status-dashboard"
+        ]
       },
       "markup": "<h3 class=\"u-section-heading\">Timelines</h3>\n<ol class=\"u-activity\">\n  <li>\n    <strong>Event completed</strong>\n    <p>Uploaded the necessary forms</p>\n    <small>Today, 9:00 AM</small>\n  </li>\n  <li>\n    <strong>Event started</strong>\n    <p>Initial processing</p>\n    <small>Yesterday</small>\n  </li>\n</ol>\n\n<h3 class=\"u-section-heading\">Task Lists</h3>\n<ul class=\"u-task-list\">\n  <li>\n    <div>\n      <strong>Complete application</strong>\n      <p class=\"u-hint\">Required before next steps</p>\n    </div>\n    <span class=\"u-tag u-tag--ok\">Done</span>\n  </li>\n  <li>\n    <div>\n      <strong>Sign agreements</strong>\n      <p class=\"u-hint\">Awaiting signature</p>\n    </div>\n    <span class=\"u-tag u-tag--warn\">Pending</span>\n  </li>\n</ul>\n",
       "classes": [
@@ -1058,6 +1260,18 @@
       "weight": {
         "css": 1147,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "component-states",
+          "dialog",
+          "map-list",
+          "multi-step-intake",
+          "property-detail",
+          "searchable-collection",
+          "site-shell"
+        ]
       },
       "markup": "<div class=\"u-cluster\">\n  <a class=\"u-button\" href=\"#buttons\">Request a tour</a>\n  <button class=\"u-button u-button--quiet\" type=\"button\">Share listing</button>\n  <button class=\"u-button u-button--danger\" type=\"button\">Delete draft</button>\n  <button class=\"u-icon-button\" type=\"button\" aria-label=\"Save to favorites\">\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-heart\" /></svg>\n  </button>\n</div>\n<div class=\"u-cluster\">\n  <button class=\"u-button\" type=\"button\" aria-busy=\"true\" aria-disabled=\"true\" aria-describedby=\"buttons-status\">\n    Saving…\n  </button>\n  <span class=\"u-hint\" id=\"buttons-status\" role=\"status\">Saving your changes.</span>\n  <button class=\"u-button\" type=\"button\" disabled>Submit</button>\n  <span class=\"u-hint\">Submit is available once every section is complete.</span>\n</div>\n",
       "classes": [
@@ -1444,6 +1658,13 @@
         "css": 562,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "calculator",
+          "multi-step-intake"
+        ]
+      },
       "markup": "<fieldset class=\"u-choice-group\">\n  <legend>Property type</legend>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"house\" checked /> House</label>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"condo\" /> Condo</label>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"townhouse\" /> Townhouse</label>\n  <label class=\"u-choice\"><input type=\"checkbox\" name=\"choice-type\" value=\"land\" disabled /> Land</label>\n</fieldset>\n<fieldset class=\"u-choice-group u-choice-group--stack\">\n  <legend>Financing</legend>\n  <label class=\"u-choice\"><input type=\"radio\" name=\"choice-financing\" value=\"mortgage\" checked /> Mortgage</label>\n  <span class=\"u-choice__hint\">Pre-approval letter attached.</span>\n  <label class=\"u-choice\"><input type=\"radio\" name=\"choice-financing\" value=\"cash\" /> Cash</label>\n  <label class=\"u-choice\"><input type=\"radio\" name=\"choice-financing\" value=\"other\" /> Something else</label>\n</fieldset>\n",
       "classes": [
         "u-choice-group",
@@ -1525,6 +1746,12 @@
         "css": 763,
         "js": 4588
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "multi-step-intake"
+        ]
+      },
       "markup": "<form class=\"u-combobox\" data-u-combobox action=\"#select\">\n  <label for=\"combobox-area\">Area or address</label>\n  <div class=\"u-search\">\n    <svg class=\"u-icon u-icon--20 u-search__icon\" aria-hidden=\"true\">\n      <use href=\"dist/icons.svg#u-icon-map-pin\" />\n    </svg>\n    <input\n      class=\"u-search__input\"\n      id=\"combobox-area\"\n      name=\"area\"\n      type=\"search\"\n      list=\"combobox-area-list\"\n      autocomplete=\"off\"\n      aria-describedby=\"combobox-area-hint\"\n    />\n    <button class=\"u-icon-button u-search__clear\" type=\"button\" aria-label=\"Clear area\" disabled>\n      <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-x\" /></svg>\n    </button>\n    <button class=\"u-button\" type=\"submit\">Search</button>\n  </div>\n  <input type=\"hidden\" name=\"area-id\" data-u-combobox-value />\n  <datalist id=\"combobox-area-list\">\n    <option value=\"Maple Grove Park\">Neighborhood</option>\n    <option value=\"Canal District\">Neighborhood</option>\n    <option value=\"Harbor Commons\">Neighborhood</option>\n    <option value=\"Founders Square\">Neighborhood</option>\n    <option value=\"60614\">ZIP code</option>\n    <option value=\"412 Cedar Lane\">Address</option>\n  </datalist>\n  <span class=\"u-hint\" id=\"combobox-area-hint\">A neighborhood, city, ZIP code or street address.</span>\n</form>\n",
       "classes": [
         "u-combobox",
@@ -1596,6 +1823,12 @@
       "weight": {
         "css": 688,
         "js": 3843
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list"
+        ]
       },
       "markup": "<button type=\"button\" class=\"u-button\" data-u-context-menu=\"example-context\" data-u-context-open>Open actions</button>\n<div id=\"example-context\" class=\"u-context-menu\" popover=\"manual\" role=\"menu\" aria-label=\"Listing actions\">\n  <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" data-u-context-action=\"review\">Review offer</button>\n  <button type=\"button\" role=\"menuitem\" tabindex=\"-1\" disabled>Withdraw listing</button>\n</div>\n<p class=\"u-hint\">Right-click the button, use Shift+F10, or open its actions directly.</p>\n<p class=\"u-hint\" id=\"example-context-status\" role=\"status\">No action taken.</p>\n",
       "classes": [
@@ -1847,6 +2080,15 @@
         "css": 406,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "component-states",
+          "map-list",
+          "searchable-collection",
+          "status-dashboard"
+        ]
+      },
       "markup": "<div class=\"u-empty\">\n  <p class=\"u-heading\">No documents yet</p>\n  <p>Upload the pre-approval letter to start.</p>\n</div>\n\n<div class=\"u-empty u-empty--failure\">\n  <p class=\"u-heading\">Documents could not be loaded</p>\n  <p>The request did not finish. Check your connection and try again.</p>\n  <button class=\"u-button\" type=\"button\">Try again</button>\n</div>\n",
       "classes": [
         "u-empty",
@@ -1914,6 +2156,13 @@
         "css": 621,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "multi-step-intake",
+          "property-detail"
+        ]
+      },
       "markup": "<dl class=\"u-facts\">\n  <dt>Property type</dt>\n  <dd>Brick bungalow</dd>\n  <dt>Lot</dt>\n  <dd>3,750 sq ft</dd>\n  <dt>Estimated value</dt>\n  <dd>$640,000<span class=\"u-facts__note\">Estimated, not an appraisal</span></dd>\n  <dt>Roof replaced</dt>\n  <dd data-u-state=\"unknown\"><span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span></dd>\n  <dt>HOA fee</dt>\n  <dd data-u-state=\"not-applicable\">Not applicable</dd>\n  <dt>Back taxes</dt>\n  <dd data-u-state=\"zero\"><span aria-hidden=\"true\">$0</span><span class=\"u-sr\">$0, none</span></dd>\n  <dt>Seller's reserve</dt>\n  <dd data-u-state=\"withheld\">Withheld</dd>\n</dl>\n<dl class=\"u-facts u-facts--stacked\">\n  <dt>Listing agent</dt>\n  <dd>Imogen Tallowby</dd>\n  <dt>Brokerage</dt>\n  <dd>Draftline Realty</dd>\n</dl>\n",
       "classes": [
         "u-facts",
@@ -1975,6 +2224,12 @@
       "weight": {
         "css": 446,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "component-states"
+        ]
       },
       "markup": "<p class=\"u-callout\">Showings start Saturday at 10:00 AM.</p>\n<p class=\"u-callout u-callout--success\">Offer saved for The Northfield Brick Bungalow.</p>\n<div class=\"u-callout u-callout--warning\">\n  <strong class=\"u-callout__lead\">Two documents expire this week.</strong>\n  <p>Renew them before the closing date.</p>\n  <div class=\"u-callout__action\"><a class=\"u-button u-button--quiet\" href=\"#\">Review documents</a></div>\n</div>\n<p class=\"u-callout u-callout--danger\">The inspection report could not be attached.</p>\n",
       "classes": [
@@ -2095,10 +2350,13 @@
       "relationships": {
         "contains": [],
         "containedBy": [
+          "calculator",
+          "component-states",
           "layout",
           "map-list",
           "multi-step-intake",
-          "property-detail"
+          "property-detail",
+          "searchable-collection"
         ]
       },
       "whenNotToUse": [
@@ -2248,6 +2506,12 @@
       "weight": {
         "css": 1558,
         "js": 3905
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "property-detail"
+        ]
       },
       "markup": "<div class=\"u-gallery\" data-u-viewer=\"photo-viewer\" role=\"group\" aria-label=\"Photos of the sample house\">\n  <div class=\"u-gallery__photos\">\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n        ><img\n          src=\"/design/gallery/img/house_exterior.jpg\"\n          alt=\"Front of a modern house at dusk\"\n          width=\"800\"\n          height=\"446\"\n          fetchpriority=\"high\"\n      /></a>\n      <figcaption>Exterior</figcaption>\n    </figure>\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n        ><img\n          src=\"/design/gallery/img/modern_interior.jpg\"\n          alt=\"Living room with tall windows\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Living room</figcaption>\n    </figure>\n    <figure>\n      <a class=\"u-gallery__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n        ><img\n          src=\"/design/gallery/img/outdoor_space.jpg\"\n          alt=\"Covered patio beside a lawn\"\n          width=\"800\"\n          height=\"446\"\n          loading=\"lazy\"\n      /></a>\n      <figcaption>Outdoor space</figcaption>\n    </figure>\n  </div>\n  <a class=\"u-button u-button--quiet u-gallery__all\" href=\"#gallery-rooms\">All 4 photos</a>\n</div>\n<div class=\"u-gallery u-gallery--rooms\" id=\"gallery-rooms\" data-u-viewer=\"photo-viewer\">\n  <nav aria-label=\"Rooms\">\n    <ul class=\"u-gallery__rooms\">\n      <li>\n        <a href=\"#room-exterior\">Exterior <span class=\"u-gallery__count\">2</span></a>\n      </li>\n      <li>\n        <a href=\"#room-living\">Living room <span class=\"u-gallery__count\">1</span></a>\n      </li>\n      <li>\n        <a href=\"#room-outdoor\">Outdoor space <span class=\"u-gallery__count\">1</span></a>\n      </li>\n    </ul>\n  </nav>\n  <div class=\"u-gallery__group\" id=\"room-exterior\" role=\"group\" aria-labelledby=\"room-exterior-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-exterior-name\">Exterior</span> <span class=\"u-gallery__count\">2 photos</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/house_exterior.jpg\"\n          ><img\n            src=\"/design/gallery/img/house_exterior.jpg\"\n            alt=\"Front of a modern house at dusk\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Front</figcaption>\n      </figure>\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/apartment_exterior.jpg\"\n          ><img\n            src=\"/design/gallery/img/apartment_exterior.jpg\"\n            alt=\"Side of the house with balconies\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Side</figcaption>\n      </figure>\n    </div>\n  </div>\n  <div class=\"u-gallery__group\" id=\"room-living\" role=\"group\" aria-labelledby=\"room-living-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-living-name\">Living room</span> <span class=\"u-gallery__count\">1 photo</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/modern_interior.jpg\"\n          ><img\n            src=\"/design/gallery/img/modern_interior.jpg\"\n            alt=\"Living room with tall windows\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Toward the garden</figcaption>\n      </figure>\n    </div>\n  </div>\n  <div class=\"u-gallery__group\" id=\"room-outdoor\" role=\"group\" aria-labelledby=\"room-outdoor-name\">\n    <h3 class=\"u-gallery__heading\">\n      <span id=\"room-outdoor-name\">Outdoor space</span> <span class=\"u-gallery__count\">1 photo</span>\n    </h3>\n    <div class=\"u-gallery__photos\">\n      <figure>\n        <a class=\"u-gallery__open\" href=\"/design/gallery/img/outdoor_space.jpg\"\n          ><img\n            src=\"/design/gallery/img/outdoor_space.jpg\"\n            alt=\"Covered patio beside a lawn\"\n            width=\"800\"\n            height=\"446\"\n            loading=\"lazy\"\n        /></a>\n        <figcaption>Patio</figcaption>\n      </figure>\n    </div>\n  </div>\n</div>\n<p class=\"u-hint\">AI-generated sample photos of a fictional property.</p>\n<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button\n      type=\"button\"\n      data-u-dialog-close\n      class=\"u-icon-button u-icon-button--overlay u-viewer__close\"\n      aria-label=\"Close photos\"\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev\"\n      aria-label=\"Previous photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with tall windows\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next\"\n      aria-label=\"Next photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
       "classes": [
@@ -2399,6 +2663,13 @@
         "css": 356,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "application-shell",
+          "property-detail"
+        ]
+      },
       "markup": "<p class=\"u-cluster\">\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\"><use href=\"/design/icons.svg#u-icon-house\" /></svg>\n    Home\n  </span>\n  <span class=\"u-cluster\">\n    <svg class=\"u-icon u-icon--16\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-16\" />\n    </svg>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold-20\" />\n    </svg>\n    <svg class=\"u-icon u-icon--24\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-listing-sold\" />\n    </svg>\n    Sold\n  </span>\n</p>\n<p class=\"u-cluster\">\n  <svg class=\"u-icon\" role=\"img\" aria-label=\"Homeowners association\">\n    <use href=\"/design/icons.svg#u-icon-hoa\" />\n  </svg>\n  <span>\n    <svg class=\"u-icon u-icon--20\" data-u-status=\"danger\" aria-hidden=\"true\">\n      <use href=\"/design/icons.svg#u-icon-status-danger\" /></svg\n    >Payment failed\n  </span>\n</p>\n",
       "classes": [
         "u-cluster",
@@ -2453,6 +2724,14 @@
       "weight": {
         "css": 346,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "property-detail",
+          "searchable-collection",
+          "status-dashboard"
+        ]
       },
       "markup": "<div class=\"u-identity\"><span class=\"u-avatar\" aria-hidden=\"true\">RA</span><div><strong>Rowan Ashgrove</strong><p class=\"u-hint\">Managing broker · Draftline Realty</p></div></div>\n",
       "classes": [
@@ -2672,6 +2951,12 @@
         "css": 706,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "application-shell"
+        ]
+      },
       "markup": "<nav class=\"u-nav\" aria-label=\"Draftline\">\n  <a href=\"#navigation\" aria-current=\"page\"><span>Overview</span></a>\n  <a href=\"#navigation\"><span>Listings</span></a>\n  <a href=\"#navigation\"><span>Deals</span></a>\n</nav>\n",
       "classes": [
         "u-nav"
@@ -2800,6 +3085,12 @@
       "weight": {
         "css": 415,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "calculator"
+        ]
       },
       "markup": "<div class=\"u-panel\">\n  <p class=\"u-heading\">Closing checklist</p>\n  <p>Four documents are tracked for The Northfield Brick Bungalow.</p>\n</div>\n<div class=\"u-panel u-panel--warning\">\n  <p class=\"u-heading\">Inspection report needed</p>\n  <p>Order it before the November 25 closing.</p>\n</div>\n",
       "classes": [
@@ -3081,6 +3372,12 @@
         "css": 1167,
         "js": 3737
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "status-dashboard"
+        ]
+      },
       "markup": "<!-- Review bar. The effect sentences are the adopter's own text. data-u-undo is the Undo window in milliseconds\n     (10000 is 10 seconds) and the applied sentence must say the same time. Sending email: the server queues the\n     message in an outbox and waits at least the Undo window so undo works; the event fires at once, the send\n     does not. A listener that must confirm first calls event.detail.waitUntil(promise). -->\n<section\n  class=\"u-review\"\n  aria-labelledby=\"review-title\"\n  data-u-undo=\"10000\"\n  data-u-applied=\"Approved. The email waits 10 seconds before it sends, so you can undo it.\"\n>\n  <h2 class=\"u-review__title\" id=\"review-title\">Reply drafted by the agent</h2>\n  <p class=\"u-provenance\" data-u-source=\"agent\">\n    <span class=\"u-provenance__who\">Drafted by agent</span>\n    <span class=\"u-provenance__source\">Inbox thread</span>\n    <time class=\"u-provenance__time\" datetime=\"2026-10-26T14:05:00Z\">Oct 26, 2026, 14:05 UTC</time>\n  </p>\n  <div class=\"u-review__actions\" role=\"group\" aria-label=\"Review actions\">\n    <div class=\"u-review__action\">\n      <button type=\"button\" class=\"u-button\" data-u-review=\"approve\" aria-describedby=\"review-approve\">\n        Approve\n      </button>\n      <p class=\"u-review__effect\" id=\"review-approve\">Approve: sends the email to 3 recipients</p>\n    </div>\n    <div class=\"u-review__action\">\n      <button\n        type=\"button\"\n        class=\"u-button u-button--quiet\"\n        data-u-review=\"edit\"\n        aria-describedby=\"review-edit\"\n      >\n        Edit\n      </button>\n      <p class=\"u-review__effect\" id=\"review-edit\">Edit: opens the draft; nothing is sent</p>\n    </div>\n    <div class=\"u-review__action\">\n      <button\n        type=\"button\"\n        class=\"u-button u-button--danger\"\n        data-u-review=\"reject\"\n        aria-describedby=\"review-reject\"\n      >\n        Reject\n      </button>\n      <p class=\"u-review__effect\" id=\"review-reject\">Reject: discards the draft; nothing is sent</p>\n    </div>\n  </div>\n  <p class=\"u-review__status\" role=\"status\"></p>\n</section>\n\n<!-- Needs review on a row and a field: the opt-in attribute is data-u-needs-review, the marker carries the glyph and the words. -->\n<ul>\n  <li class=\"u-review__item\" data-u-needs-review>\n    <span class=\"u-tag u-tag--warn u-review-mark\">Needs review</span>\n    Price changed on 12 Elm Street\n    <span class=\"u-provenance\" data-u-source=\"you\">\n      <span class=\"u-provenance__who\">Edited by you</span>\n      <time class=\"u-provenance__time\" datetime=\"2026-10-26T09:30:00Z\">Oct 26, 2026, 09:30 UTC</time>\n    </span>\n  </li>\n</ul>\n\n<!-- Inline diff of text, then side by side, then field changes. -->\n<div class=\"u-diff\" role=\"group\" aria-label=\"Changes to the subject line\">\n  <p class=\"u-diff__text\">\n    Offer for\n    <del class=\"u-diff__del\"><span class=\"u-sr\">Removed: </span>14 Oak Avenue</del>\n    <ins class=\"u-diff__ins\"><span class=\"u-sr\">Added: </span>12 Elm Street</ins>\n    is attached\n  </p>\n</div>\n\n<div class=\"u-diff u-diff--split\" role=\"group\" aria-label=\"Changes to the listing description\">\n  <div class=\"u-diff__side\">\n    <p class=\"u-diff__label\">Before</p>\n    <p class=\"u-diff__text\">\n      Bright two-bedroom with\n      <del class=\"u-diff__del\"><span class=\"u-sr\">Removed: </span>a small yard</del>.\n    </p>\n  </div>\n  <div class=\"u-diff__side\">\n    <p class=\"u-diff__label\">After</p>\n    <p class=\"u-diff__text\">\n      Bright two-bedroom with\n      <ins class=\"u-diff__ins\"><span class=\"u-sr\">Added: </span>a fenced yard</ins>.\n    </p>\n  </div>\n</div>\n\n<div class=\"u-diff\" role=\"group\" aria-label=\"Changes to listing fields\">\n  <div class=\"u-diff__field\" data-u-needs-review>\n    <p class=\"u-diff__name\">List price <span class=\"u-tag u-tag--warn u-review-mark\">Needs review</span></p>\n    <p class=\"u-diff__before\">\n      <del class=\"u-diff__del\"><span class=\"u-sr\">Removed: </span>$425,000</del>\n    </p>\n    <p class=\"u-diff__after\">\n      <ins class=\"u-diff__ins\"><span class=\"u-sr\">Added: </span>$415,000</ins>\n    </p>\n  </div>\n</div>\n",
       "classes": [
         "u-review",
@@ -3170,6 +3467,12 @@
         "css": 703,
         "js": 435
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "searchable-collection"
+        ]
+      },
       "markup": "<form class=\"u-search\" role=\"search\" action=\"#search\">\n  <label class=\"u-sr\" for=\"search-listings\">Search listings</label>\n  <svg class=\"u-icon u-icon--20 u-search__icon\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-search\" /></svg>\n  <input\n    class=\"u-search__input\"\n    id=\"search-listings\"\n    name=\"q\"\n    type=\"search\"\n    placeholder=\"City, ZIP or address\"\n    autocomplete=\"off\"\n  />\n  <button class=\"u-icon-button u-search__clear\" type=\"button\" aria-label=\"Clear search\" disabled>\n    <svg class=\"u-icon u-icon--20\" aria-hidden=\"true\"><use href=\"dist/icons.svg#u-icon-x\" /></svg>\n  </button>\n  <button class=\"u-button\" type=\"submit\">Search</button>\n</form>\n",
       "classes": [
         "u-search",
@@ -3243,6 +3546,13 @@
         "css": 941,
         "js": 0
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list",
+          "multi-step-intake"
+        ]
+      },
       "markup": "<fieldset class=\"u-segmented\">\n  <legend>View</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"list\" checked /><span\n        class=\"u-segmented__label\"\n        >List</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"gallery\" /><span\n        class=\"u-segmented__label\"\n        >Gallery</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-view\" value=\"map\" /><span\n        class=\"u-segmented__label\"\n        >Map</span\n      ></label\n    >\n  </div>\n</fieldset>\n<fieldset class=\"u-segmented u-segmented--block\">\n  <legend>Bedrooms</legend>\n  <div class=\"u-segmented__track\">\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"any\" checked /><span\n        class=\"u-segmented__label\"\n        >Any</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"1\" /><span\n        class=\"u-segmented__label\"\n        >1+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"2\" /><span\n        class=\"u-segmented__label\"\n        >2+</span\n      ></label\n    >\n    <label class=\"u-segmented__option\"\n      ><input class=\"u-segmented__input\" type=\"radio\" name=\"segmented-beds\" value=\"3\" disabled /><span\n        class=\"u-segmented__label\"\n        >3+</span\n      ></label\n    >\n  </div>\n</fieldset>\n",
       "classes": [
         "u-segmented",
@@ -3307,6 +3617,14 @@
       "weight": {
         "css": 678,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "calculator",
+          "map-list",
+          "searchable-collection"
+        ]
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"example-status\">Status</label>\n  <span class=\"u-select\"\n    ><select id=\"example-status\" name=\"status\">\n      <option>Coming soon</option>\n      <option>Active</option>\n      <option>Under contract</option>\n      <option>Withdrawn after the inspection period and returned to the seller</option>\n    </select></span\n  >\n</div>\n<div class=\"u-field\">\n  <label for=\"example-county\">County</label>\n  <span class=\"u-select\"\n    ><select id=\"example-county\" name=\"county\" disabled>\n      <option>Choose a state first</option>\n    </select></span\n  >\n</div>\n",
       "classes": [
@@ -3379,6 +3697,13 @@
         "css": 1349,
         "js": 2508
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "map-list",
+          "status-dashboard"
+        ]
+      },
       "markup": "<a class=\"u-button\" href=\"#sheet-filters\" data-u-sheet-open=\"sheet-filters\">Filters</a>\n<section class=\"u-sheet\" id=\"sheet-filters\" aria-labelledby=\"sheet-filters-title\">\n  <header class=\"u-overlay__header\">\n    <h2 id=\"sheet-filters-title\" class=\"u-overlay__title\">Filters</h2>\n  </header>\n  <p>Narrow the example results by price and size.</p>\n  <footer class=\"u-overlay__footer\">\n    <button type=\"button\" class=\"u-button\" data-u-sheet-close hidden>Show results</button>\n  </footer>\n</section>\n",
       "classes": [
         "u-button",
@@ -3449,6 +3774,13 @@
         "css": 621,
         "js": 741
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "component-states",
+          "status-dashboard"
+        ]
+      },
       "markup": "<section class=\"u-panel\" aria-labelledby=\"skeleton-title\" aria-busy=\"true\">\n  <h3 id=\"skeleton-title\" class=\"u-section-heading\">Recent activity</h3>\n  <p class=\"u-hint\" role=\"status\">Loading…</p>\n  <div class=\"u-stack\" data-u-loading aria-hidden=\"true\">\n    <div class=\"u-skeleton u-skeleton--block\"></div>\n    <div class=\"u-skeleton u-skeleton--text\"><span></span><span></span><span></span></div>\n  </div>\n</section>\n",
       "classes": [
         "u-panel",
@@ -3517,6 +3849,12 @@
       "weight": {
         "css": 708,
         "js": 274
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "calculator"
+        ]
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"slider-demo\">Estimated amount</label>\n  <input type=\"range\" id=\"slider-demo\" class=\"u-slider\" min=\"0\" max=\"100\" value=\"50\" />\n</div>\n<div class=\"u-field\">\n  <label for=\"slider-disabled\">Down payment (locked)</label>\n  <input type=\"range\" id=\"slider-disabled\" class=\"u-slider\" min=\"0\" max=\"100\" value=\"20\" disabled />\n</div>\n",
       "classes": [
@@ -3588,6 +3926,12 @@
       "weight": {
         "css": 684,
         "js": 0
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "status-dashboard"
+        ]
       },
       "markup": "<dl class=\"u-stats\">\n  <div class=\"u-stat\">\n    <dt>Active listings</dt>\n    <dd>128</dd>\n    <dd class=\"u-stat__delta\" data-u-trend=\"up\" data-u-tone=\"positive\">\n      <span><span class=\"u-sr\">Up </span>+4.2% since last month</span>\n    </dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Days on market</dt>\n    <dd>41</dd>\n    <dd class=\"u-stat__delta\" data-u-trend=\"down\">\n      <span><span class=\"u-sr\">Down </span>−3 days since last month</span>\n    </dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Closed this quarter</dt>\n    <dd data-u-state=\"unknown\">Unknown</dd>\n    <dd class=\"u-stat__note\">Counts arrive after month end</dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Pending fees</dt>\n    <dd data-u-state=\"zero\"><span aria-hidden=\"true\">$0</span><span class=\"u-sr\">$0, none</span></dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Referral volume</dt>\n    <dd data-u-state=\"not-applicable\">Not applicable</dd>\n  </div>\n  <div class=\"u-stat\">\n    <dt>Wire reference</dt>\n    <dd data-u-state=\"withheld\">Withheld</dd>\n  </div>\n  <div class=\"u-stat\" aria-busy=\"true\">\n    <dt>Saved searches</dt>\n    <dd>Loading</dd>\n  </div>\n</dl>\n",
       "classes": [
@@ -3669,9 +4013,13 @@
       "relationships": {
         "contains": [],
         "containedBy": [
+          "calculator",
           "card",
+          "component-states",
           "map-list",
           "multi-step-intake",
+          "property-detail",
+          "searchable-collection",
           "status-dashboard"
         ]
       },
@@ -3835,6 +4183,14 @@
       "weight": {
         "css": 1993,
         "js": 866
+      },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "calculator",
+          "property-detail",
+          "searchable-collection"
+        ]
       },
       "markup": "<div class=\"u-stack\">\n  <div\n    class=\"u-table u-table--sticky-col\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Example registry, scrolls sideways\"\n  >\n    <table data-u-sortable>\n      <thead>\n        <tr>\n          <th scope=\"col\" data-u-sort aria-sort=\"ascending\">Name</th>\n          <th scope=\"col\">Role</th>\n          <th scope=\"col\" class=\"u-table__num\" data-u-sort>Open files</th>\n          <th scope=\"col\" class=\"u-table__num\" data-u-sort>Balance</th>\n          <th scope=\"col\">Status</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Alex Morgan</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">27</td>\n          <td class=\"u-table__num\" data-u-value=\"0\">$0.00<span class=\"u-sr\">, none</span></td>\n          <td><span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Jordan Rivera</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">12</td>\n          <td class=\"u-table__num\" data-u-value=\"1250\">$1,250.00</td>\n          <td><span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Sam Lee</th>\n          <td>Example role</td>\n          <td class=\"u-table__num\">3</td>\n          <td class=\"u-table__num\" data-u-state=\"unknown\">\n            <span aria-hidden=\"true\">—</span><span class=\"u-sr\">Unknown</span>\n          </td>\n          <td><span class=\"u-status\" data-u-status=\"warning\" aria-hidden=\"true\"></span> Pending</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div\n    class=\"u-table u-table--stack\"\n    tabindex=\"0\"\n    role=\"region\"\n    aria-label=\"Example registry, stacks when narrow\"\n  >\n    <table role=\"table\">\n      <thead role=\"rowgroup\">\n        <tr role=\"row\">\n          <th role=\"columnheader\" scope=\"col\">Name</th>\n          <th role=\"columnheader\" scope=\"col\">Role</th>\n          <th role=\"columnheader\" scope=\"col\" class=\"u-table__num\">Open files</th>\n          <th role=\"columnheader\" scope=\"col\">Status</th>\n        </tr>\n      </thead>\n      <tbody role=\"rowgroup\">\n        <tr role=\"row\">\n          <th role=\"rowheader\" scope=\"row\">Jordan Rivera</th>\n          <td role=\"cell\" data-u-label=\"Role\">Example role</td>\n          <td role=\"cell\" data-u-label=\"Open files\" class=\"u-table__num\">12</td>\n          <td role=\"cell\" data-u-label=\"Status\">\n            <span class=\"u-status\" data-u-status=\"success\" aria-hidden=\"true\"></span> Active\n          </td>\n        </tr>\n        <tr role=\"row\">\n          <th role=\"rowheader\" scope=\"row\">Sam Lee</th>\n          <td role=\"cell\" data-u-label=\"Role\">Example role</td>\n          <td role=\"cell\" data-u-label=\"Open files\" class=\"u-table__num\">3</td>\n          <td role=\"cell\" data-u-label=\"Status\">\n            <span class=\"u-status\" data-u-status=\"warning\" aria-hidden=\"true\"></span> Pending\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Loading example\">\n    <table aria-busy=\"true\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"loading\">\n          <td colspan=\"2\">\n            <div role=\"status\">Loading the registry</div>\n            <span class=\"u-table__skeleton\" aria-hidden=\"true\"></span>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Empty example\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"empty\">\n          <td colspan=\"2\">No records match these filters.</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"u-table\" tabindex=\"0\" role=\"region\" aria-label=\"Error example\">\n    <table>\n      <thead>\n        <tr>\n          <th scope=\"col\">Name</th>\n          <th scope=\"col\">Role</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"u-table__status\" data-u-state=\"error\">\n          <td colspan=\"2\">\n            The registry could not be loaded. Nothing was changed.\n            <button type=\"button\" class=\"u-button u-button--quiet\">Try again</button>\n          </td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</div>\n",
       "classes": [
@@ -4114,6 +4470,12 @@
         "css": 981,
         "js": 1027
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "property-detail"
+        ]
+      },
       "markup": "<figure class=\"u-tour\">\n  <div class=\"u-tour__frame\">\n    <img\n      class=\"u-tour__poster\"\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <a\n      class=\"u-tour__load\"\n      href=\"/design/gallery/img/sample_tour.html\"\n      data-u-tour=\"/design/gallery/img/sample_tour.html\"\n      data-u-tour-title=\"Sample walkthrough of the house\"\n    >\n      <span class=\"u-tour__label\"\n        ><span class=\"u-tour__play\" aria-hidden=\"true\"\n          ><svg viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\">\n            <path d=\"M7 4l13 8-13 8z\" /></svg></span\n        >Start the walkthrough</span\n      >\n    </a>\n  </div>\n  <figcaption class=\"u-tour__note\">\n    The walkthrough loads only when you start it.\n    <a href=\"/design/gallery/img/sample_tour.html\">Open it on its own page</a>.\n  </figcaption>\n</figure>\n",
       "classes": [
         "u-tour",
@@ -4197,6 +4559,12 @@
         "css": 1725,
         "js": 3596
       },
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "property-detail"
+        ]
+      },
       "markup": "<dialog id=\"photo-viewer\" class=\"u-viewer\" aria-label=\"Photos\">\n  <div class=\"u-viewer__content\">\n    <button\n      type=\"button\"\n      data-u-dialog-close\n      class=\"u-icon-button u-icon-button--overlay u-viewer__close\"\n      aria-label=\"Close photos\"\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M18 6L6 18M6 6l12 12\" />\n      </svg>\n    </button>\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev\"\n      aria-label=\"Previous photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M15 18l-6-6 6-6\" />\n      </svg>\n    </button>\n    <img\n      src=\"/design/gallery/img/modern_interior.jpg\"\n      alt=\"Living room with tall windows\"\n      width=\"800\"\n      height=\"446\"\n    />\n    <button\n      type=\"button\"\n      class=\"u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next\"\n      aria-label=\"Next photo\"\n      hidden\n    >\n      <svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\">\n        <path d=\"M9 18l6-6-6-6\" />\n      </svg>\n    </button>\n    <div class=\"u-viewer__caption\">Living room · AI-generated sample photo</div>\n  </div>\n</dialog>\n",
       "classes": [
         "u-viewer",
@@ -4255,11 +4623,15 @@
         "u-workbench",
         "u-workspace"
       ],
-      "useWhen": "You lay out a signed-in app with navigation and a workspace.",
+      "useWhen": "You build a signed-in app with a menu and a working area, such as the agent portal.",
       "useInstead": [
         {
           "id": "site-shell",
-          "when": "you build a documentation-style site"
+          "when": "you build a public, reading-style site with a header and no side menu"
+        },
+        {
+          "id": "layout",
+          "when": "you arrange content inside a page that already has its frame"
         }
       ],
       "docs": {
@@ -4267,6 +4639,24 @@
         "keywords": "app layout, sidebar navigation, workspace, dashboard frame, mobile menu",
         "live": "workflows/index.html"
       },
+      "context": "The agent portal: a side menu with Listings, Showings, Leads and Documents, and a work area that holds whichever screen is open. On a phone the menu folds into one button.",
+      "forces": [
+        "People work in the app for hours, so the menu must stay put while the work area changes.",
+        "A phone has no room for a side menu, so it must fold away without losing any destination.",
+        "Light and dark brand marks both have to be present or the logo disappears in one mode."
+      ],
+      "relationships": {
+        "contains": [
+          "navigation",
+          "icon"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a public site that people read and leave: use the site shell.",
+        "For a single task page with no menu, such as a short buyer form: a focused flow needs no frame.",
+        "Nested inside another app frame: one shell per page."
+      ],
       "weight": {
         "css": 1428,
         "js": 0
@@ -4377,11 +4767,43 @@
         "calculator.field.insurance",
         "calculator.field.pmiRate"
       ],
-      "useWhen": "People estimate a monthly payment and see every assumption.",
-      "useInstead": [],
+      "useWhen": "People estimate a monthly payment and need to see each part and the assumption behind it.",
+      "useInstead": [
+        {
+          "id": "field",
+          "when": "you only collect a number and do not compute anything"
+        },
+        {
+          "id": "table",
+          "when": "you list fixed figures that never change with inputs"
+        }
+      ],
       "docs": {
         "keywords": "mortgage, payment, loan, down payment, rate, term, estimate"
       },
+      "context": "A listing page or buyer tools page: a buyer tries a price, a down payment and a rate, and sees principal and interest, tax, insurance and the total.",
+      "forces": [
+        "A buyer wants one number fast, yet every part of it must be visible so it is not a promise.",
+        "Example rates and taxes are only estimates, so the page must say so beside the result.",
+        "A wrong entry should not blank the whole result, only the parts that depend on it."
+      ],
+      "relationships": {
+        "contains": [
+          "field",
+          "select",
+          "choice",
+          "slider",
+          "table",
+          "status",
+          "panel"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To quote a loan or approve a buyer: it is an estimate with example values.",
+        "When rates and taxes are not yours to supply: replace the fixtures with your own source first.",
+        "To collect an application: use the multi-step intake."
+      ],
       "weight": {
         "css": 451,
         "js": 5429
@@ -4463,11 +4885,47 @@
       "module": "core",
       "marker": null,
       "css": [],
-      "useWhen": "You check how components look when empty, loading, failed or done.",
-      "useInstead": [],
+      "useWhen": "You check or design how a screen looks when it is empty, loading, failed or done.",
+      "useInstead": [
+        {
+          "id": "empty",
+          "when": "you only need the empty-list block"
+        },
+        {
+          "id": "skeleton",
+          "when": "you only need a placeholder shape while content loads"
+        },
+        {
+          "id": "feedback",
+          "when": "you need to show one message after an action"
+        }
+      ],
       "docs": {
         "keywords": "states, empty, error, loading, success, fixtures"
       },
+      "context": "Any screen in the agent portal or a buyer flow: a saved-homes list with nothing saved, a showing request that is sending, a failed upload and a confirmed booking.",
+      "forces": [
+        "Every list and form will sometimes be empty or broken, and a blank screen reads as a bug.",
+        "A busy button must stay reachable by keyboard while it waits.",
+        "These pages are examples: real copy, saving and rules belong to the product."
+      ],
+      "relationships": {
+        "contains": [
+          "empty",
+          "skeleton",
+          "feedback",
+          "button",
+          "field",
+          "dialog",
+          "status"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "As a source of real behavior: the examples run locally and send nothing.",
+        "For one-off messages: use feedback or a toast.",
+        "To hide a slow screen: show progress or a skeleton, not a state gallery."
+      ],
       "weight": {
         "css": 0,
         "js": 0
@@ -4976,11 +5434,15 @@
       "module": "map",
       "marker": null,
       "css": [],
-      "useWhen": "One property location is shown read-only.",
+      "useWhen": "One home's location is shown on a read-only map.",
       "useInstead": [
         {
           "id": "map-list",
-          "when": "people browse many results"
+          "when": "people browse many homes by place"
+        },
+        {
+          "id": "property-detail",
+          "when": "you want a whole home page, where the location is one section"
         }
       ],
       "docs": {
@@ -4988,6 +5450,21 @@
         "keywords": "single location, embed, read only map, address pin",
         "live": "workflows/map.html"
       },
+      "context": "The location section of a listing page, or a small map on a contact or open-house card that shows a single pin.",
+      "forces": [
+        "A pin helps a buyer judge the area, yet a map script is a heavy cost for one dot.",
+        "The exact point may be sensitive, so what the map shows must be a deliberate choice.",
+        "The map must fail quietly: the address still has to be readable as text."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "When people search or compare homes by place: use the map and list together.",
+        "When nobody needs the location: skip the map and keep the page light.",
+        "To publish an address a seller wants private: show the area as text instead."
+      ],
       "weight": {
         "css": 0,
         "js": 0
@@ -5078,16 +5555,43 @@
         "stepper.continue",
         "stepper.finish"
       ],
-      "useWhen": "A long form is split into steps with validation and Back.",
+      "useWhen": "A long form is split into a few steps, with a review and a confirmation at the end.",
       "useInstead": [
         {
           "id": "field",
-          "when": "the form fits one screen"
+          "when": "the form fits one screen and needs no steps"
+        },
+        {
+          "id": "calculator",
+          "when": "the person wants an instant estimate, not to send answers"
         }
       ],
       "docs": {
         "keywords": "wizard, steps, intake, offer form, stepper, save progress"
       },
+      "context": "A buyer or seller inquiry on a broker site: what are you looking for, your budget and timing, and your contact details, then review and a reply time.",
+      "forces": [
+        "Short steps feel easy on a phone, but people still want to go back and fix an answer.",
+        "Progress should be said in words first, with the bar only as decoration.",
+        "The form must still send without script, so steps cannot depend on JavaScript to work."
+      ],
+      "relationships": {
+        "contains": [
+          "field",
+          "combobox",
+          "segmented",
+          "choice",
+          "button",
+          "facts",
+          "status"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a form with five or fewer fields: one page is quicker.",
+        "When the answers must be saved on the server as people type: the pattern keeps only a quiet local draft, so add that in your product.",
+        "For sensitive data in a URL: always send with POST."
+      ],
       "weight": {
         "css": 1715,
         "js": 3835
@@ -5218,11 +5722,15 @@
         "listing.shared",
         "listing.shareFailed"
       ],
-      "useWhen": "One home gets its own page with photos, facts and actions.",
+      "useWhen": "One home gets its own page, with photos, price, facts, actions and every section a buyer needs to decide.",
       "useInstead": [
         {
           "id": "card",
-          "when": "the home is one of many"
+          "when": "the home is one of many in a results list"
+        },
+        {
+          "id": "map-preview",
+          "when": "you only need the location, not the whole page"
         }
       ],
       "docs": {
@@ -5230,6 +5738,34 @@
         "keywords": "listing page, detail page, home, photos, plan, actions",
         "live": "workflows/map.html"
       },
+      "context": "A broker site's listing page, opened from a card or a map: photos first, then price and status, the buttons to request a showing, then facts, floor plan, location, costs, listing agent and similar homes.",
+      "forces": [
+        "Buyers scan for photos and price first, yet the page must hold deep detail for the few who want it.",
+        "A long page needs an in-page menu so no section is lost.",
+        "The data is a listing, so facts and costs must be labeled with what is sample and what is real."
+      ],
+      "relationships": {
+        "contains": [
+          "gallery",
+          "viewer",
+          "facts",
+          "dialog",
+          "field",
+          "card",
+          "status",
+          "tour",
+          "identity",
+          "button",
+          "table",
+          "icon"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a list of homes: show cards and open this page from one.",
+        "For a quick look on a map: use the card on the map.",
+        "Without real photos and facts: a thin page misleads more than it helps."
+      ],
       "weight": {
         "css": 1884,
         "js": 3453
@@ -5352,16 +5888,44 @@
         "collection.sortedAscending",
         "collection.sortedDescending"
       ],
-      "useWhen": "People search and filter a list of records and see the count.",
+      "useWhen": "People search and filter a list of records and want to see how many match.",
       "useInstead": [
         {
           "id": "table",
-          "when": "the records need no filtering"
+          "when": "the records need no filtering, only a fixed table"
+        },
+        {
+          "id": "map-list",
+          "when": "the records are homes found by place on a map"
         }
       ],
       "docs": {
         "keywords": "search, filter, status filter, result count, clear, records"
       },
+      "context": "The deals table in the agent portal, the saved-homes list, the contacts book: a search box and a status filter above a list that updates as people type.",
+      "forces": [
+        "People need to narrow a long list fast, but must always see how many results remain.",
+        "Clearing filters should return to the full list and put the cursor back in the search box.",
+        "Filters over data the page loaded are quick, but a very large list needs a server."
+      ],
+      "relationships": {
+        "contains": [
+          "search",
+          "field",
+          "select",
+          "button",
+          "table",
+          "empty",
+          "status",
+          "identity"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a short list: filters add work and no value.",
+        "For records far too many for the browser to hold: filter on the server instead.",
+        "When location matters: pair the list with a map."
+      ],
       "weight": {
         "css": 149,
         "js": 829
@@ -5468,16 +6032,44 @@
         "u-dashboard",
         "u-hero-action"
       ],
-      "useWhen": "Task counts and progress sit together on one page.",
+      "useWhen": "Task counts, progress and what needs attention sit together on one overview page.",
       "useInstead": [
         {
           "id": "progress",
-          "when": "you track a single task"
+          "when": "you track a single task, not a whole day of work"
+        },
+        {
+          "id": "stats",
+          "when": "you need only a few figures, not the whole overview"
         }
       ],
       "docs": {
         "keywords": "dashboard, tasks, counts, progress, overview, deadlines"
       },
+      "context": "The first screen of the agent portal: the one decision waiting, then open deals and showings today, the ranked list of what is overdue, the next dates and what happened since yesterday.",
+      "forces": [
+        "The one decision that cannot wait must come before the numbers.",
+        "Figures must come from the records and say when they were computed, never be typed in.",
+        "Empty, first-day, loading and failed views are all real and each needs a design."
+      ],
+      "relationships": {
+        "contains": [
+          "stats",
+          "review",
+          "activity",
+          "skeleton",
+          "empty",
+          "status",
+          "identity",
+          "sheet"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "For a public page: dashboards are for signed-in people with their own data.",
+        "When there is nothing to decide: a plain list of figures needs less.",
+        "As a place for charts alone: use charts, where the data is the point."
+      ],
       "weight": {
         "css": 980,
         "js": 5711

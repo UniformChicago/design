@@ -8,6 +8,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 You show who an item belongs to.
 
+## Used inside
+
+`property-detail`, `searchable-collection`, `status-dashboard`
+
 ## States
 
 - known

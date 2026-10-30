@@ -12,6 +12,10 @@ Records are compared by column and may need sorting.
 
 - `card` when each record is read on its own.
 
+## Used inside
+
+`calculator`, `property-detail`, `searchable-collection`
+
 ## States
 
 - populated

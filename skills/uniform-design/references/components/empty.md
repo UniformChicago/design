@@ -12,6 +12,10 @@ There are no records, results or notifications.
 
 - `feedback` when the situation is an error.
 
+## Used inside
+
+`component-states`, `map-list`, `searchable-collection`, `status-dashboard`
+
 ## States
 
 - initial

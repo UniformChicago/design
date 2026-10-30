@@ -90,6 +90,10 @@ People follow what happened or what is left to do.
 
 - `table` when the records need sorting.
 
+### Used inside
+
+`status-dashboard`
+
 Maturity: preview. States: populated, empty.
 
 - Use real timestamps in applications and distinguish them from due dates.
@@ -176,6 +180,10 @@ Trigger an action or navigate using a correctly typed element: primary, quiet, d
 ### Use when
 
 A person takes one clear action or moves to another page.
+
+### Used inside
+
+`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
 
 Maturity: preview. States: default, hover, pressed, focus, quiet, danger, disabled, busy, long label.
 
@@ -1015,6 +1023,10 @@ A person picks from a few options or turns a setting on or off.
 
 - `select` when the list is long.
 
+### Used inside
+
+`calculator`, `multi-step-intake`
+
 Maturity: preview. States: default, checked, indeterminate, focus, disabled, invalid, long labels.
 
 - Wrap each native input in a label (u-choice) so the words are part of the hit area.
@@ -1055,6 +1067,10 @@ People type an area or address and pick a suggestion.
 ### Use instead
 
 - `select` when the list is short and fixed.
+
+### Used inside
+
+`multi-step-intake`
 
 Maturity: preview. States: closed, suggestions, active option, loading, no matches, error, offline.
 
@@ -1115,6 +1131,10 @@ An item has several secondary actions.
 ### Use instead
 
 - `button` when the action is the main one.
+
+### Used inside
+
+`map-list`
 
 Maturity: preview. States: closed, open, disabled, held, keyboard, right-to-left.
 
@@ -1294,6 +1314,10 @@ There are no records, results or notifications.
 
 - `feedback` when the situation is an error.
 
+### Used inside
+
+`component-states`, `map-list`, `searchable-collection`, `status-dashboard`
+
 Maturity: preview. States: initial, filtered-empty, error, long-content.
 
 - Distinguish no data from no matching results and failed requests.
@@ -1330,6 +1354,10 @@ You show a few details about one thing.
 ### Use instead
 
 - `table` when you compare many records.
+
+### Used inside
+
+`multi-step-intake`, `property-detail`
 
 Maturity: preview. States: known, unknown, not-applicable, zero, withheld, estimated, long-content, stacked.
 
@@ -1381,6 +1409,10 @@ A note, warning or result must not be missed.
 
 - `toast` when you confirm an action that just happened.
 
+### Used inside
+
+`component-states`
+
 Maturity: preview. States: informational, success, warning, error, long-content, narrow.
 
 - Describe what happened and what the user can do next.
@@ -1431,7 +1463,7 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 
 ### Used inside
 
-`layout`, `map-list`, `multi-step-intake`, `property-detail`
+`calculator`, `component-states`, `layout`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`
 
 ### When not to use it
 
@@ -1552,6 +1584,10 @@ A listing has more than a few photos.
 ### Use instead
 
 - `carousel` when one photo at a time is enough.
+
+### Used inside
+
+`property-detail`
 
 Maturity: preview. States: hero, strip (narrow container), room groups, loading, failed photo, long captions, right to left.
 
@@ -1799,6 +1835,10 @@ Draw a Lucide or custom real estate glyph from the icon sprite in the current te
 
 A label or control wants a glyph in the current text color.
 
+### Used inside
+
+`application-shell`, `property-detail`
+
 Maturity: preview. States: decorative, labeled, status.
 
 - Use an svg with <use href> to a symbol in icons.svg, served from your own origin. The ids are u-icon-<name>; a custom glyph also has u-icon-<name>-20 and u-icon-<name>-16, drawn for those sizes.
@@ -1851,6 +1891,10 @@ Summarize a person or organization and their relationship.
 ### Use when
 
 You show who an item belongs to.
+
+### Used inside
+
+`property-detail`, `searchable-collection`, `status-dashboard`
 
 Maturity: preview. States: known, pending, long-content.
 
@@ -2197,6 +2241,10 @@ People move between the pages of a site or app.
 
 - `tabs` when the views share one page.
 
+### Used inside
+
+`application-shell`
+
 Maturity: preview. States: default, current, pressed, long-content, right-to-left.
 
 - Use aria-current=page for the current route and aria-current=location for the current section; aria-pressed for buttons that select an in-page preview. The current item carries the kit's one current-item marker (a 3px brand edge, the same thickness as the tabs, navbar and pagination marker, never a status color) and, in forced colors, a Highlight edge.
@@ -2266,6 +2314,10 @@ Content belongs together and needs a visible edge.
 
 - `card` when you show one record as a listing.
 - `table` when you show a repeated set of records.
+
+### Used inside
+
+`calculator`
 
 Maturity: preview. States: default, info, success, warning, danger, long-content.
 
@@ -2436,6 +2488,10 @@ An AI agent did work for someone and they approve, edit or reject it.
 
 - `dialog` when there is no work to compare.
 
+### Used inside
+
+`status-dashboard`
+
 Maturity: preview. States: pending, applying, approved, rejected, needs-review, inline, split, stacked, long-content.
 
 - Review bar (u-review): Approve, Edit and Reject are real buttons marked data-u-review="approve|edit|reject"; each has a sentence under it (u-review__effect, from the adopter) that states its effect before the click, and the button names it with aria-describedby, for example "Approve: sends the email to 3 recipients". Without the script the buttons still submit nothing; the adopter wires them.
@@ -2565,6 +2621,10 @@ People look up an area, address or record.
 
 - `select` when the options are few and fixed.
 
+### Used inside
+
+`searchable-collection`
+
 Maturity: preview. States: empty, filled, focus, on glass, right-to-left.
 
 - Use a form with role=search, a label (visible or u-sr) and an input type=search (u-search__input).
@@ -2607,6 +2667,10 @@ People pick one of two to five views or modes.
 ### Use instead
 
 - `tabs` when each choice shows a different panel.
+
+### Used inside
+
+`map-list`, `multi-step-intake`
 
 Maturity: preview. States: default, selected, hover, pressed, focus, disabled, long labels, on glass.
 
@@ -2688,6 +2752,10 @@ A person picks one option from a longer list.
 
 - `choice` when there are only a few options.
 
+### Used inside
+
+`calculator`, `map-list`, `searchable-collection`
+
 Maturity: preview. States: default, required, invalid, disabled, long option, customizable picker.
 
 - Wrap the select in u-select within u-field.
@@ -2734,6 +2802,10 @@ A task or detail should open without leaving the page.
 
 - `dialog` when a person must decide before going on.
 
+### Used inside
+
+`map-list`, `status-dashboard`
+
 Maturity: preview. States: no-script, closed, peek, expanded, dragging, drawer, glass, right-to-left.
 
 - Write the content as a section.u-sheet with an id and aria-labelledby, and an opener that links to it with data-u-sheet-open="id" (a link to #id works without a script). Close buttons inside carry data-u-sheet-close and hidden; the script shows them.
@@ -2775,6 +2847,10 @@ Content takes more than a moment to arrive.
 
 - `progress` when you know how far along it is.
 
+### Used inside
+
+`component-states`, `status-dashboard`
+
 Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow.
 
 - Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy="true".
@@ -2810,6 +2886,10 @@ An approximate value on a scale is enough.
 
 - `field` when the exact value matters.
 
+### Used inside
+
+`calculator`
+
 Maturity: preview. States: default, hover, pressed, focus, disabled, right-to-left.
 
 - Use a native input type=range inside a labelled u-field.
@@ -2844,6 +2924,10 @@ A few headline numbers need their change and period.
 ### Use instead
 
 - `charts` when the shape over time matters.
+
+### Used inside
+
+`status-dashboard`
 
 Maturity: preview. States: known, unknown, not-applicable, zero, withheld, loading, trend-up, trend-down, trend-flat.
 
@@ -2925,7 +3009,7 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ### Used inside
 
-`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+`calculator`, `card`, `component-states`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `status-dashboard`
 
 ### When not to use it
 
@@ -3019,6 +3103,10 @@ Records are compared by column and may need sorting.
 ### Use instead
 
 - `card` when each record is read on its own.
+
+### Used inside
+
+`calculator`, `property-detail`, `searchable-collection`
 
 Maturity: preview. States: populated, loading, empty, error, partial, offline, filtered-empty, sorted, long-content, stacked.
 
@@ -3283,6 +3371,10 @@ A listing has a tour or walkthrough hosted elsewhere.
 
 - `gallery` when you have photos only.
 
+### Used inside
+
+`property-detail`
+
 Maturity: preview. States: poster, loading, loaded, slow, offline, no script (link).
 
 - A figure.u-tour holds a u-tour__frame with your own poster image (u-tour__poster, alt="" when the link names it) and a link, u-tour__load, to the tour's own page, marked data-u-tour="<embed URL>" and data-u-tour-title naming the frame. Without script the link opens the tour's page.
@@ -3337,6 +3429,10 @@ Photos should open one at a time, full screen.
 ### Use instead
 
 - `gallery` when there is no full-screen view.
+
+### Used inside
+
+`property-detail`
 
 Maturity: preview. States: closed, open, first, last, loading, failed photo, phone sheet, dismissing, right to left.
 
@@ -3401,11 +3497,32 @@ Standard layout framework for Uniform web applications, including responsive nav
 
 ### Use when
 
-You lay out a signed-in app with navigation and a workspace.
+You build a signed-in app with a menu and a working area, such as the agent portal.
 
 ### Use instead
 
-- `site-shell` when you build a documentation-style site.
+- `site-shell` when you build a public, reading-style site with a header and no side menu.
+- `layout` when you arrange content inside a page that already has its frame.
+
+### Where it lives
+
+The agent portal: a side menu with Listings, Showings, Leads and Documents, and a work area that holds whichever screen is open. On a phone the menu folds into one button.
+
+### What it balances
+
+- People work in the app for hours, so the menu must stay put while the work area changes.
+- A phone has no room for a side menu, so it must fold away without losing any destination.
+- Light and dark brand marks both have to be present or the logo disappears in one mode.
+
+### Contains
+
+`navigation`, `icon`
+
+### When not to use it
+
+- For a public site that people read and leave: use the site shell.
+- For a single task page with no menu, such as a short buyer form: a focused flow needs no frame.
+- Nested inside another app frame: one shell per page.
 
 Maturity: preview. States: initial.
 
@@ -3499,7 +3616,32 @@ Estimate a monthly payment from price, down payment, rate and term, with a table
 
 ### Use when
 
-People estimate a monthly payment and see every assumption.
+People estimate a monthly payment and need to see each part and the assumption behind it.
+
+### Use instead
+
+- `field` when you only collect a number and do not compute anything.
+- `table` when you list fixed figures that never change with inputs.
+
+### Where it lives
+
+A listing page or buyer tools page: a buyer tries a price, a down payment and a rate, and sees principal and interest, tax, insurance and the total.
+
+### What it balances
+
+- A buyer wants one number fast, yet every part of it must be visible so it is not a promise.
+- Example rates and taxes are only estimates, so the page must say so beside the result.
+- A wrong entry should not blank the whole result, only the parts that depend on it.
+
+### Contains
+
+`field`, `select`, `choice`, `slider`, `table`, `status`, `panel`
+
+### When not to use it
+
+- To quote a loan or approve a buyer: it is an estimate with example values.
+- When rates and taxes are not yours to supply: replace the fixtures with your own source first.
+- To collect an application: use the multi-step intake.
 
 Maturity: preview. States: default, adjusted, invalid, incomplete.
 
@@ -3763,7 +3905,33 @@ State examples are fixtures; only labeled interactions perform local actions.
 
 ### Use when
 
-You check how components look when empty, loading, failed or done.
+You check or design how a screen looks when it is empty, loading, failed or done.
+
+### Use instead
+
+- `empty` when you only need the empty-list block.
+- `skeleton` when you only need a placeholder shape while content loads.
+- `feedback` when you need to show one message after an action.
+
+### Where it lives
+
+Any screen in the agent portal or a buyer flow: a saved-homes list with nothing saved, a showing request that is sending, a failed upload and a confirmed booking.
+
+### What it balances
+
+- Every list and form will sometimes be empty or broken, and a blank screen reads as a bug.
+- A busy button must stay reachable by keyboard while it waits.
+- These pages are examples: real copy, saving and rules belong to the product.
+
+### Contains
+
+`empty`, `skeleton`, `feedback`, `button`, `field`, `dialog`, `status`
+
+### When not to use it
+
+- As a source of real behavior: the examples run locally and send nothing.
+- For one-off messages: use feedback or a toast.
+- To hide a slow screen: show progress or a skeleton, not a state gallery.
 
 Maturity: preview. States: invalid, disabled, readonly, busy, empty, error, confirmation.
 
@@ -4825,11 +4993,28 @@ A simple, read-only map embed for displaying a single property location.
 
 ### Use when
 
-One property location is shown read-only.
+One home's location is shown on a read-only map.
 
 ### Use instead
 
-- `map-list` when people browse many results.
+- `map-list` when people browse many homes by place.
+- `property-detail` when you want a whole home page, where the location is one section.
+
+### Where it lives
+
+The location section of a listing page, or a small map on a contact or open-house card that shows a single pin.
+
+### What it balances
+
+- A pin helps a buyer judge the area, yet a map script is a heavy cost for one dot.
+- The exact point may be sensitive, so what the map shows must be a deliberate choice.
+- The map must fail quietly: the address still has to be readable as text.
+
+### When not to use it
+
+- When people search or compare homes by place: use the map and list together.
+- When nobody needs the location: skip the map and keep the page light.
+- To publish an address a seller wants private: show the area as text instead.
 
 Maturity: preview. States: ready, loading, error.
 
@@ -4862,11 +5047,32 @@ Ask a short series of questions, one step at a time, with a review and an in-pag
 
 ### Use when
 
-A long form is split into steps with validation and Back.
+A long form is split into a few steps, with a review and a confirmation at the end.
 
 ### Use instead
 
-- `field` when the form fits one screen.
+- `field` when the form fits one screen and needs no steps.
+- `calculator` when the person wants an instant estimate, not to send answers.
+
+### Where it lives
+
+A buyer or seller inquiry on a broker site: what are you looking for, your budget and timing, and your contact details, then review and a reply time.
+
+### What it balances
+
+- Short steps feel easy on a phone, but people still want to go back and fix an answer.
+- Progress should be said in words first, with the bar only as decoration.
+- The form must still send without script, so steps cannot depend on JavaScript to work.
+
+### Contains
+
+`field`, `combobox`, `segmented`, `choice`, `button`, `facts`, `status`
+
+### When not to use it
+
+- For a form with five or fewer fields: one page is quicker.
+- When the answers must be saved on the server as people type: the pattern keeps only a quiet local draft, so add that in your product.
+- For sensitive data in a URL: always send with POST.
 
 Maturity: preview. States: initial, invalid, saved, review, sending, confirmed.
 
@@ -5110,11 +5316,32 @@ One home on one page: photos, price and facts, the actions a buyer takes, and ev
 
 ### Use when
 
-One home gets its own page with photos, facts and actions.
+One home gets its own page, with photos, price, facts, actions and every section a buyer needs to decide.
 
 ### Use instead
 
-- `card` when the home is one of many.
+- `card` when the home is one of many in a results list.
+- `map-preview` when you only need the location, not the whole page.
+
+### Where it lives
+
+A broker site's listing page, opened from a card or a map: photos first, then price and status, the buttons to request a showing, then facts, floor plan, location, costs, listing agent and similar homes.
+
+### What it balances
+
+- Buyers scan for photos and price first, yet the page must hold deep detail for the few who want it.
+- A long page needs an in-page menu so no section is lost.
+- The data is a listing, so facts and costs must be labeled with what is sample and what is real.
+
+### Contains
+
+`gallery`, `viewer`, `facts`, `dialog`, `field`, `card`, `status`, `tour`, `identity`, `button`, `table`, `icon`
+
+### When not to use it
+
+- For a list of homes: show cards and open this page from one.
+- For a quick look on a map: use the card on the map.
+- Without real photos and facts: a thin page misleads more than it helps.
 
 Maturity: preview. States: default, saved, request-confirmed, no-floor-plan, no-tour, sold, coming-soon.
 
@@ -5435,11 +5662,32 @@ Combine search and status filters; announce result count; Clear restores all rec
 
 ### Use when
 
-People search and filter a list of records and see the count.
+People search and filter a list of records and want to see how many match.
 
 ### Use instead
 
-- `table` when the records need no filtering.
+- `table` when the records need no filtering, only a fixed table.
+- `map-list` when the records are homes found by place on a map.
+
+### Where it lives
+
+The deals table in the agent portal, the saved-homes list, the contacts book: a search box and a status filter above a list that updates as people type.
+
+### What it balances
+
+- People need to narrow a long list fast, but must always see how many results remain.
+- Clearing filters should return to the full list and put the cursor back in the search box.
+- Filters over data the page loaded are quick, but a very large list needs a server.
+
+### Contains
+
+`search`, `field`, `select`, `button`, `table`, `empty`, `status`, `identity`
+
+### When not to use it
+
+- For a short list: filters add work and no value.
+- For records far too many for the browser to hold: filter on the server instead.
+- When location matters: pair the list with a map.
 
 Maturity: preview. States: populated, filtered, filtered-empty.
 
@@ -5737,11 +5985,32 @@ Lead with the one decision that cannot wait, then the figures, a ranked attentio
 
 ### Use when
 
-Task counts and progress sit together on one page.
+Task counts, progress and what needs attention sit together on one overview page.
 
 ### Use instead
 
-- `progress` when you track a single task.
+- `progress` when you track a single task, not a whole day of work.
+- `stats` when you need only a few figures, not the whole overview.
+
+### Where it lives
+
+The first screen of the agent portal: the one decision waiting, then open deals and showings today, the ranked list of what is overdue, the next dates and what happened since yesterday.
+
+### What it balances
+
+- The one decision that cannot wait must come before the numbers.
+- Figures must come from the records and say when they were computed, never be typed in.
+- Empty, first-day, loading and failed views are all real and each needs a design.
+
+### Contains
+
+`stats`, `review`, `activity`, `skeleton`, `empty`, `status`, `identity`, `sheet`
+
+### When not to use it
+
+- For a public page: dashboards are for signed-in people with their own data.
+- When there is nothing to decide: a plain list of figures needs less.
+- As a place for charts alone: use charts, where the data is the point.
 
 Maturity: preview. States: today, all-clear, first-day, loading, error, approved, rejected.
 

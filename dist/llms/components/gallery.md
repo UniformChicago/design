@@ -12,6 +12,10 @@ A listing has more than a few photos.
 
 - `carousel` when one photo at a time is enough.
 
+## Used inside
+
+`property-detail`
+
 ## States
 
 - hero

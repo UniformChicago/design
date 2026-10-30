@@ -6,11 +6,32 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ## Use when
 
-You lay out a signed-in app with navigation and a workspace.
+You build a signed-in app with a menu and a working area, such as the agent portal.
 
 ## Use instead
 
-- `site-shell` when you build a documentation-style site.
+- `site-shell` when you build a public, reading-style site with a header and no side menu.
+- `layout` when you arrange content inside a page that already has its frame.
+
+## Where it lives
+
+The agent portal: a side menu with Listings, Showings, Leads and Documents, and a work area that holds whichever screen is open. On a phone the menu folds into one button.
+
+## What it balances
+
+- People work in the app for hours, so the menu must stay put while the work area changes.
+- A phone has no room for a side menu, so it must fold away without losing any destination.
+- Light and dark brand marks both have to be present or the logo disappears in one mode.
+
+## Contains
+
+`navigation`, `icon`
+
+## When not to use it
+
+- For a public site that people read and leave: use the site shell.
+- For a single task page with no menu, such as a short buyer form: a focused flow needs no frame.
+- Nested inside another app frame: one shell per page.
 
 ## Components
 

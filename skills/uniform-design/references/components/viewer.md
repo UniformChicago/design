@@ -12,6 +12,10 @@ Photos should open one at a time, full screen.
 
 - `gallery` when there is no full-screen view.
 
+## Used inside
+
+`property-detail`
+
 ## States
 
 - closed

@@ -99,8 +99,7 @@
     "Spacing belongs to the arrangement, not to the blocks placed in it."
   ],
   "relationships": {
-    "contains": ["card", "field"],
-    "containedBy": []
+    "contains": ["card", "field"]
   },
   "whenNotToUse": [
     "To style a block: layout only arranges its children, so put the surface on the child.",

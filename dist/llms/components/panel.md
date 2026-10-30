@@ -13,6 +13,10 @@ Content belongs together and needs a visible edge.
 - `card` when you show one record as a listing.
 - `table` when you show a repeated set of records.
 
+## Used inside
+
+`calculator`
+
 ## States
 
 - default

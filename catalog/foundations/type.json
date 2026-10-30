@@ -18,9 +18,32 @@
     "u-section-heading",
     "u-title"
   ],
-  "useWhen": "You set headings, lede, eyebrow, hints or code.",
-  "useInstead": [],
+  "useWhen": "You set page titles, section headings, intro text, small labels, hints or code.",
+  "useInstead": [
+    {
+      "id": "brand-dot",
+      "when": "you only need the signature dot after a title"
+    },
+    {
+      "id": "facts",
+      "when": "you list labelled values such as beds, baths and lot size, not running text"
+    }
+  ],
   "docs": {
     "section": "type"
-  }
+  },
+  "context": "Page titles on a listing, a heading above search results, the gray hint under a form field and the small meta line on a card.",
+  "forces": [
+    "Headings need a clear order, but a heading's size must not decide its level.",
+    "Prices and facts must be easy to scan next to calm body text.",
+    "Type must stay readable at large text sizes and on small phones."
+  ],
+  "relationships": {
+    "contains": ["brand-dot"]
+  },
+  "whenNotToUse": [
+    "To make text bigger for looks: pick the class for its role, not its size.",
+    "To skip heading levels: keep one title, then sections in order.",
+    "For labels of form controls: the field already styles its label and hint."
+  ]
 }

@@ -12,6 +12,10 @@ A person picks one option from a longer list.
 
 - `choice` when there are only a few options.
 
+## Used inside
+
+`calculator`, `map-list`, `searchable-collection`
+
 ## States
 
 - default

@@ -12,6 +12,10 @@ People pick one of two to five views or modes.
 
 - `tabs` when each choice shows a different panel.
 
+## Used inside
+
+`map-list`, `multi-step-intake`
+
 ## States
 
 - default

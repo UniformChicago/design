@@ -12,6 +12,10 @@ An item has several secondary actions.
 
 - `button` when the action is the main one.
 
+## Used inside
+
+`map-list`
+
 ## States
 
 - closed

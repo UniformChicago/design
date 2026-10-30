@@ -12,6 +12,10 @@ An AI agent did work for someone and they approve, edit or reject it.
 
 - `dialog` when there is no work to compare.
 
+## Used inside
+
+`status-dashboard`
+
 ## States
 
 - pending

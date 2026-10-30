@@ -1,6 +1,11 @@
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { startMarkdown } from "./agent-guide.mjs";
-import { guidanceMarkdown, loadTodo, patternLanguageProblems } from "./pattern-language.mjs";
+import {
+  deriveContainedBy,
+  guidanceMarkdown,
+  loadTodo,
+  patternLanguageProblems,
+} from "./pattern-language.mjs";
 
 export const LAYERS = ["reset", "tokens", "base", "composition", "blocks", "utilities"];
 export const MODULES = ["core", "app", "site", "widgets", "map"];
@@ -104,6 +109,7 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
   }
   const problems = [...catalogProblems(source), ...patternLanguageProblems(source, loadTodo(root))];
   if (problems.length) throw new Error(`Catalog problems:\n  ${problems.join("\n  ")}`);
+  deriveContainedBy(source);
   for (const item of entries) {
     for (const key of [
       "title",

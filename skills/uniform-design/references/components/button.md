@@ -8,6 +8,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 A person takes one clear action or moves to another page.
 
+## Used inside
+
+`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+
 ## States
 
 - default

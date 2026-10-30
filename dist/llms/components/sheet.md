@@ -12,6 +12,10 @@ A task or detail should open without leaving the page.
 
 - `dialog` when a person must decide before going on.
 
+## Used inside
+
+`map-list`, `status-dashboard`
+
 ## States
 
 - no-script

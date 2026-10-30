@@ -12,6 +12,10 @@ A few headline numbers need their change and period.
 
 - `charts` when the shape over time matters.
 
+## Used inside
+
+`status-dashboard`
+
 ## States
 
 - known
