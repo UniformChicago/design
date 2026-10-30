@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A person picks from a few options or turns a setting on or off.
+
+## Use instead
+
+- `select` when the list is long.
+
 ## States
 
 - default

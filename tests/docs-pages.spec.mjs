@@ -102,3 +102,47 @@ test("on the docs home '/' reaches the site search", async ({ page, isMobile }) 
   await page.keyboard.press("/");
   await expect(page.locator(".s-search--header input")).toBeFocused();
 });
+
+// The pattern-language fields render on the page, from the fragment, for the six complete entries.
+const COMPLETE = ["card", "dialog", "field", "status", "map-list", "layout"];
+for (const id of COMPLETE) {
+  test(`the ${id} page renders every pattern-language field`, async ({ page }) => {
+    const entry = [...catalog.foundations, ...catalog.components, ...catalog.patterns].find(
+      (e) => e.id === id,
+    );
+    await page.goto(`${SITE}/docs/${id}/`);
+    const guide = page.locator("#dp-guide");
+    await expect(page.getByRole("heading", { name: "When to use it" })).toBeVisible();
+    await expect(guide.locator("dl.u-facts")).toBeVisible();
+    for (const term of [
+      "Use when",
+      "Use instead",
+      "Where it lives",
+      "What it balances",
+      "When not to use it",
+    ])
+      await expect(guide.locator("dt", { hasText: term })).toBeVisible();
+    await expect(guide).toContainText(entry.useWhen);
+    await expect(guide).toContainText(entry.context.replace(/\.$/, ""));
+    for (const line of [...entry.forces, ...entry.whenNotToUse]) await expect(guide).toContainText(line);
+    // Each alternative is a link to its page, with the reason to pick it.
+    for (const alt of entry.useInstead) {
+      await expect(guide.locator(`a[href$="/docs/${alt.id}/"]`).first()).toBeVisible();
+      await expect(guide).toContainText(alt.when);
+    }
+    const { contains, containedBy } = entry.relationships;
+    if (contains.length) await expect(guide.locator("dt", { hasText: /^Contains$/ })).toBeVisible();
+    if (containedBy.length) await expect(guide.locator("dt", { hasText: /^Used inside$/ })).toBeVisible();
+    for (const rid of [...contains, ...containedBy])
+      await expect(guide.locator(`a[href$="/docs/${rid}/"]`).first()).toBeVisible();
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+  });
+}
+
+test("an entry still on the allowlist shows the guidance it has", async ({ page }) => {
+  await page.goto(`${SITE}/docs/tabs/`);
+  const guide = page.locator("#dp-guide");
+  await expect(guide.locator("dt", { hasText: "Use when" })).toBeVisible();
+  await expect(guide.locator("dt", { hasText: "Use instead" })).toBeVisible();
+  await expect(guide.locator("dt", { hasText: "What it balances" })).toHaveCount(0);
+});

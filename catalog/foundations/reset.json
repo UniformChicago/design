@@ -6,5 +6,10 @@
   "introduced": "1.0.0",
   "layer": "reset",
   "module": "core",
-  "css": ["reset.css"]
+  "css": ["reset.css"],
+  "useWhen": "You need box sizing and reduced motion to behave inside u-root.",
+  "useInstead": [],
+  "docs": {
+    "keywords": "reset, box sizing, hidden, reduced motion"
+  }
 }

@@ -25,5 +25,15 @@
   "module": "site",
   "css": ["navbar.css"],
   "blocks": ["u-navbar"],
-  "behavior": ["interactions/parts/navbar.js"]
+  "behavior": ["interactions/parts/navbar.js"],
+  "useWhen": "The top of every page lists its main destinations.",
+  "useInstead": [
+    {
+      "id": "navigation",
+      "when": "a long list needs side navigation"
+    }
+  ],
+  "docs": {
+    "section": "header-nav"
+  }
 }

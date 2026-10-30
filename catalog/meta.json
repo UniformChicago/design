@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "rules": [
     "Use semantic --u-* variables and documented u-* classes.",
     "Use the native element that supplies the required semantics.",
@@ -531,5 +531,14 @@
     },
     "customProperties": ["--u-glass-blur", "--u-glass-saturation"],
     "readOnlyProperties": ["--u-glass-tint"]
+  },
+  "patternLanguage": {
+    "$comment": "Guidance fields on every catalog entry (components, patterns, foundations), written in the entry's fragment. Entries listed in catalog/pattern-language-todo.json do not carry all of them yet.",
+    "useWhen": "One plain sentence: the situation in which this is the right piece.",
+    "useInstead": "A list of { id, when }: another entry, and when to pick it instead.",
+    "context": "Where this lives in a real-estate product, in plain words.",
+    "forces": "A list of short lines: the trade-offs the piece balances.",
+    "relationships": "{ contains: [ids], containedBy: [ids] }: the entries it holds and the entries that hold it. The two lists mirror each other across entries.",
+    "whenNotToUse": "A list of short lines: the cases it does not fit."
   }
 }

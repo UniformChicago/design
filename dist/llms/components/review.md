@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+An AI agent did work for someone and they approve, edit or reject it.
+
+## Use instead
+
+- `dialog` when there is no work to compare.
+
 ## States
 
 - pending

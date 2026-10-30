@@ -1,5 +1,5 @@
 {
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "1.1.0",
   "rules": [
     "Use semantic --u-* variables and documented u-* classes.",
     "Use the native element that supplies the required semantics.",
@@ -545,6 +545,15 @@
       "--u-glass-tint"
     ]
   },
+  "patternLanguage": {
+    "$comment": "Guidance fields on every catalog entry (components, patterns, foundations), written in the entry's fragment. Entries listed in catalog/pattern-language-todo.json do not carry all of them yet.",
+    "useWhen": "One plain sentence: the situation in which this is the right piece.",
+    "useInstead": "A list of { id, when }: another entry, and when to pick it instead.",
+    "context": "Where this lives in a real-estate product, in plain words.",
+    "forces": "A list of short lines: the trade-offs the piece balances.",
+    "relationships": "{ contains: [ids], containedBy: [ids] }: the entries it holds and the entries that hold it. The two lists mirror each other across entries.",
+    "whenNotToUse": "A list of short lines: the cases it does not fit."
+  },
   "foundations": [
     {
       "id": "atmosphere",
@@ -560,6 +569,16 @@
       "blocks": [
         "u-atmosphere"
       ],
+      "useWhen": "A hero or landing section wants a quiet animated backdrop.",
+      "useInstead": [
+        {
+          "id": "panel",
+          "when": "the page must stay still or load nothing extra"
+        }
+      ],
+      "docs": {
+        "keywords": "background, contour, canvas, animation, hero backdrop, decorative"
+      },
       "dependencies": []
     },
     {
@@ -576,6 +595,11 @@
       "blocks": [
         "u-root"
       ],
+      "useWhen": "You put u-root on the body so text, links and focus follow the brand.",
+      "useInstead": [],
+      "docs": {
+        "keywords": "root, body, defaults, links, focus, cursor, u-root"
+      },
       "dependencies": []
     },
     {
@@ -592,6 +616,12 @@
       "blocks": [
         "u-dot"
       ],
+      "useWhen": "A title or wordmark ends in the brand dot.",
+      "useInstead": [],
+      "docs": {
+        "section": "typography",
+        "keywords": "dot, period, brand dot, circle, title punctuation"
+      },
       "dependencies": []
     },
     {
@@ -625,6 +655,17 @@
         "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
         "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
       ],
+      "useWhen": "A bar, sheet or section sits over content and may blur it.",
+      "useInstead": [
+        {
+          "id": "panel",
+          "when": "the page must not depend on backdrop blur"
+        }
+      ],
+      "docs": {
+        "section": "theme",
+        "keywords": "glass, blur, frosted, translucent, backdrop, sticky bar"
+      },
       "dependencies": []
     },
     {
@@ -648,7 +689,7 @@
         "u-stack",
         "u-switcher"
       ],
-      "useWhen": "you arrange blocks on a page: u-stack for vertical rhythm, u-cluster or u-actions for a wrapping row, u-grid for equal cards, u-sidebar for a rail beside content, u-switcher for a row that stacks all at once, u-center for the page width, u-columns for main content with an aside. They arrange children and never style them, so put the surface (u-panel, u-card) on the child.",
+      "useWhen": "You arrange blocks on a page into stacks, rows, grids, columns or a side rail.",
       "requirements": [
         "Load design.css only; the primitives are in the core module and need no script.",
         "u-stack (grid, one column): the gap between direct children; tune it with --u-stack-space on one instance. Put the stack on the wrapper, never on the items.",
@@ -675,6 +716,38 @@
           "markup": "<div class=\"u-toolbar\">\n  <div class=\"u-field\">\n    <label for=\"area\">Area</label>\n    <input id=\"area\" type=\"search\" />\n  </div>\n  <div class=\"u-field\">\n    <label for=\"status\">Status</label>\n    <span class=\"u-select\"><select id=\"status\"><option>Any status</option><option>Active</option></select></span>\n  </div>\n  <button type=\"button\" class=\"u-button u-button--quiet\">Clear filters</button>\n</div>"
         }
       ],
+      "useInstead": [
+        {
+          "id": "panel",
+          "when": "the group needs a visible edge and a surface, not only spacing"
+        },
+        {
+          "id": "site-shell",
+          "when": "you build the page frame, with its header and main area, not the arrangement inside it"
+        }
+      ],
+      "docs": {
+        "section": "spacing",
+        "keywords": "stack, cluster, grid, columns, sidebar, switcher, center, actions row, layout"
+      },
+      "context": "Every page: a results page is a stack of a search bar and a grid of listing cards; a listing page is a main column with a sidebar of facts and a contact panel.",
+      "forces": [
+        "A page should line up and breathe consistently, but each block sets its own look.",
+        "Rows that fit on a desktop must stack on a phone without extra rules.",
+        "Spacing belongs to the arrangement, not to the blocks placed in it."
+      ],
+      "relationships": {
+        "contains": [
+          "card",
+          "field"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "To style a block: layout only arranges its children, so put the surface on the child.",
+        "For one-off spacing inside a component: the component already spaces itself.",
+        "For the page frame: the site shell or the application shell does that."
+      ],
       "dependencies": []
     },
     {
@@ -688,6 +761,11 @@
       "css": [
         "reset.css"
       ],
+      "useWhen": "You need box sizing and reduced motion to behave inside u-root.",
+      "useInstead": [],
+      "docs": {
+        "keywords": "reset, box sizing, hidden, reduced motion"
+      },
       "dependencies": []
     },
     {
@@ -706,7 +784,7 @@
         "u-shell-layout",
         "u-shell-main"
       ],
-      "useWhen": "you build a documentation-style or marketing site with a sticky header above a page-width main area. For a signed-in application use the application-shell pattern instead.",
+      "useWhen": "You build a documentation-style site with a sticky header.",
       "requirements": [
         "Load design.css only; the shell is in the site module and needs no script.",
         "u-shell-header: put it directly inside <body class=\"u-root\">, before the layout. It is sticky, 64px high and frosted; items sit in a row, and u-shell-header__actions pushes its buttons to the inline end. Put the skip link before it and the site's navigation (a navbar or links) inside it.",
@@ -719,6 +797,15 @@
           "markup": "<a class=\"u-skip\" href=\"#main\">Skip to content</a>\n<header class=\"u-shell-header\">\n  <a href=\"/\">Draftline</a>\n  <div class=\"u-shell-header__actions\">\n    <a class=\"u-button\" href=\"/contact\">Contact</a>\n  </div>\n</header>\n<div class=\"u-shell-layout\">\n  <main id=\"main\" class=\"u-shell-main u-stack\">\n    <h1 class=\"u-page-title\">Welcome<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n    <p>Page content.</p>\n  </main>\n</div>"
         }
       ],
+      "useInstead": [
+        {
+          "id": "application-shell",
+          "when": "you build a signed-in app"
+        }
+      ],
+      "docs": {
+        "keywords": "header, page width, shell, documentation site, sticky header"
+      },
       "dependencies": []
     },
     {
@@ -735,6 +822,11 @@
       "blocks": [
         "u-status"
       ],
+      "useWhen": "A color must follow the brand, mode and contrast level.",
+      "useInstead": [],
+      "docs": {
+        "section": "theme"
+      },
       "dependencies": []
     },
     {
@@ -759,6 +851,11 @@
         "u-section-heading",
         "u-title"
       ],
+      "useWhen": "You set headings, lede, eyebrow, hints or code.",
+      "useInstead": [],
+      "docs": {
+        "section": "type"
+      },
       "dependencies": []
     },
     {
@@ -776,6 +873,11 @@
         "u-flow",
         "u-sr"
       ],
+      "useWhen": "You need a flow of spaced children or screen-reader-only text.",
+      "useInstead": [],
+      "docs": {
+        "keywords": "utility, sr-only, visually hidden, flow, spacing helper"
+      },
       "dependencies": []
     }
   ],
@@ -819,6 +921,13 @@
       "blocks": [
         "u-activity",
         "u-task-list"
+      ],
+      "useWhen": "People follow what happened or what is left to do.",
+      "useInstead": [
+        {
+          "id": "table",
+          "when": "the records need sorting"
+        }
       ],
       "weight": {
         "css": 648,
@@ -875,6 +984,13 @@
       ],
       "blocks": [
         "u-breadcrumbs"
+      ],
+      "useWhen": "Pages sit several levels deep.",
+      "useInstead": [
+        {
+          "id": "navigation",
+          "when": "the site has only one level"
+        }
       ],
       "weight": {
         "css": 633,
@@ -937,6 +1053,8 @@
         "u-button",
         "u-icon-button"
       ],
+      "useWhen": "A person takes one clear action or moves to another page.",
+      "useInstead": [],
       "weight": {
         "css": 1147,
         "js": 0
@@ -1002,6 +1120,45 @@
       ],
       "blocks": [
         "u-card"
+      ],
+      "useWhen": "You show one home or one record as a tile that people scan in a list and open with a single tap.",
+      "useInstead": [
+        {
+          "id": "facts",
+          "when": "the home is already open and its details need a plain list, not a tile"
+        },
+        {
+          "id": "table",
+          "when": "people compare many records by column and sort them"
+        },
+        {
+          "id": "panel",
+          "when": "you group a few lines of text that are not a record, such as a note or a checklist"
+        }
+      ],
+      "docs": {
+        "section": "property"
+      },
+      "context": "The search results, the saved homes list, the map's result list and the similar-homes strip on a listing page: anywhere a buyer scans many homes quickly.",
+      "forces": [
+        "The photo sells the home, but the price and status must still read when the photo is missing.",
+        "The whole tile is one target, yet save and menu buttons must keep their own taps.",
+        "Every tile in a row should look alike, while listings differ in how much they have to say."
+      ],
+      "relationships": {
+        "contains": [
+          "status"
+        ],
+        "containedBy": [
+          "layout",
+          "map-list",
+          "property-detail"
+        ]
+      },
+      "whenNotToUse": [
+        "For a home that is already open: use its detail page and a facts list.",
+        "For comparing numbers across many homes: a table reads faster.",
+        "As a button: a card with no link or action is just a panel."
       ],
       "weight": {
         "css": 1324,
@@ -1090,6 +1247,13 @@
       ],
       "strings": [
         "carousel.slide"
+      ],
+      "useWhen": "Space is tight and photos are browsed in order.",
+      "useInstead": [
+        {
+          "id": "gallery",
+          "when": "many photos should show at once"
+        }
       ],
       "weight": {
         "css": 1009,
@@ -1184,6 +1348,13 @@
         "chart.table",
         "chart.category"
       ],
+      "useWhen": "A trend or comparison reads faster as a picture.",
+      "useInstead": [
+        {
+          "id": "table",
+          "when": "people need exact values"
+        }
+      ],
       "weight": {
         "css": 1272,
         "js": 4102
@@ -1259,6 +1430,16 @@
         "u-choice",
         "u-choice-group"
       ],
+      "useWhen": "A person picks from a few options or turns a setting on or off.",
+      "useInstead": [
+        {
+          "id": "select",
+          "when": "the list is long"
+        }
+      ],
+      "docs": {
+        "section": "choices"
+      },
       "weight": {
         "css": 562,
         "js": 0
@@ -1330,6 +1511,16 @@
         "combobox.offline",
         "combobox.count"
       ],
+      "useWhen": "People type an area or address and pick a suggestion.",
+      "useInstead": [
+        {
+          "id": "select",
+          "when": "the list is short and fixed"
+        }
+      ],
+      "docs": {
+        "section": "search"
+      },
       "weight": {
         "css": 763,
         "js": 4588
@@ -1395,6 +1586,13 @@
         "u-context-menu",
         "u-context-trigger"
       ],
+      "useWhen": "An item has several secondary actions.",
+      "useInstead": [
+        {
+          "id": "button",
+          "when": "the action is the main one"
+        }
+      ],
       "weight": {
         "css": 688,
         "js": 3843
@@ -1453,6 +1651,16 @@
       "blocks": [
         "u-date-range"
       ],
+      "useWhen": "A person picks a day or a span of days.",
+      "useInstead": [
+        {
+          "id": "select",
+          "when": "only a month or year is needed"
+        }
+      ],
+      "docs": {
+        "section": "dates"
+      },
       "weight": {
         "css": 482,
         "js": 422
@@ -1527,6 +1735,41 @@
           "markup": "<section id=\"offer-details\" class=\"u-panel\">\n  <h2 class=\"u-section-heading\">Offer details</h2>\n  <p>Accepting the counter offer asks for confirmation first.</p>\n  <button type=\"button\" class=\"u-button\" data-u-dialog-open=\"offer-dialog\" hidden>Review offer</button>\n  <noscript><a class=\"u-button\" href=\"#offer-details\">Read the offer details</a></noscript>\n</section>\n<dialog id=\"offer-dialog\" class=\"u-dialog\" aria-labelledby=\"offer-dialog-title\">\n  <header class=\"u-overlay__header\">\n    <h2 id=\"offer-dialog-title\" class=\"u-overlay__title\">Accept this offer?</h2>\n  </header>\n  <p>The counter offer is final once you confirm.</p>\n  <footer class=\"u-overlay__footer\">\n    <button type=\"button\" class=\"u-button u-button--quiet\" data-u-dialog-close autofocus>Cancel</button>\n    <button type=\"button\" class=\"u-button\" data-u-dialog-close=\"confirmed\">Confirm</button>\n  </footer>\n</dialog>"
         }
       ],
+      "useWhen": "A person must confirm, cancel or answer one question before anything else on the page can go on.",
+      "useInstead": [
+        {
+          "id": "sheet",
+          "when": "the task is longer than a question, such as filling a short form beside the page"
+        },
+        {
+          "id": "toast",
+          "when": "you only report a result, such as a saved search, and nothing is asked"
+        },
+        {
+          "id": "feedback",
+          "when": "the message belongs in the page and should stay while people read on"
+        }
+      ],
+      "context": "Confirming a tour request, removing a saved search, withdrawing an offer or discarding an unsent message: moments where a mistaken tap costs the buyer or agent something.",
+      "forces": [
+        "Stopping people protects them from a costly mistake, but every stop slows the normal path.",
+        "The question must make sense without reading the page behind it.",
+        "Cancel has to be as easy to reach as the confirming button."
+      ],
+      "relationships": {
+        "contains": [
+          "button"
+        ],
+        "containedBy": [
+          "component-states",
+          "property-detail"
+        ]
+      },
+      "whenNotToUse": [
+        "For routine, easily undone actions: do it and offer an undo in a toast.",
+        "For long forms or browsing a list: use a sheet, which keeps the page in view.",
+        "For a message that needs no answer: use a note in the page."
+      ],
       "weight": {
         "css": 1015,
         "js": 407
@@ -1593,6 +1836,13 @@
       "blocks": [
         "u-empty"
       ],
+      "useWhen": "There are no records, results or notifications.",
+      "useInstead": [
+        {
+          "id": "feedback",
+          "when": "the situation is an error"
+        }
+      ],
       "weight": {
         "css": 406,
         "js": 0
@@ -1653,6 +1903,13 @@
       "blocks": [
         "u-facts"
       ],
+      "useWhen": "You show a few details about one thing.",
+      "useInstead": [
+        {
+          "id": "table",
+          "when": "you compare many records"
+        }
+      ],
       "weight": {
         "css": 621,
         "js": 0
@@ -1707,6 +1964,13 @@
       ],
       "blocks": [
         "u-callout"
+      ],
+      "useWhen": "A note, warning or result must not be missed.",
+      "useInstead": [
+        {
+          "id": "toast",
+          "when": "you confirm an action that just happened"
+        }
       ],
       "weight": {
         "css": 446,
@@ -1803,6 +2067,45 @@
           "markup": "<fieldset class=\"u-stack\">\n  <legend>Price</legend>\n  <div class=\"u-cluster\">\n    <div class=\"u-field\">\n      <label for=\"price-min\">Minimum</label>\n      <input id=\"price-min\" name=\"price-min\" type=\"text\" inputmode=\"numeric\" data-u-number=\"whole\" />\n    </div>\n    <div class=\"u-field\">\n      <label for=\"price-max\">Maximum</label>\n      <input id=\"price-max\" name=\"price-max\" type=\"text\" inputmode=\"numeric\" data-u-number=\"whole\" />\n    </div>\n  </div>\n</fieldset>"
         }
       ],
+      "useWhen": "You ask a person for one labeled value, such as a name, an email address, a budget or an offer price.",
+      "useInstead": [
+        {
+          "id": "select",
+          "when": "the answer is one choice from a longer fixed list"
+        },
+        {
+          "id": "choice",
+          "when": "the answer is one of a few options, or several can be ticked"
+        },
+        {
+          "id": "search",
+          "when": "the person is looking something up, not filling in a record"
+        },
+        {
+          "id": "slider",
+          "when": "an approximate value on a scale is enough"
+        }
+      ],
+      "context": "Tour requests, contact forms, offer and intake forms, price-range filters and the loan inputs on a payment calculator.",
+      "forces": [
+        "A visible label and hint help the person get it right, but long forms must stay short to look at.",
+        "Errors should appear when they can be fixed, not while someone is still typing.",
+        "People type prices and phone numbers in many ways, and the field must accept the honest ones."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "layout",
+          "map-list",
+          "multi-step-intake",
+          "property-detail"
+        ]
+      },
+      "whenNotToUse": [
+        "When a short list of options exists: pick from it instead of typing.",
+        "For a placeholder used as the only label: the label disappears as soon as someone types.",
+        "For secrets the page does not need to ask for, such as a full card number on a tour request."
+      ],
       "weight": {
         "css": 1067,
         "js": 3336
@@ -1868,6 +2171,8 @@
         "file.selected",
         "file.rejected"
       ],
+      "useWhen": "A person attaches documents or photos.",
+      "useInstead": [],
       "weight": {
         "css": 312,
         "js": 691
@@ -1932,6 +2237,13 @@
       ],
       "strings": [
         "gallery.error"
+      ],
+      "useWhen": "A listing has more than a few photos.",
+      "useInstead": [
+        {
+          "id": "carousel",
+          "when": "one photo at a time is enough"
+        }
       ],
       "weight": {
         "css": 1558,
@@ -2012,6 +2324,13 @@
         "hotspots.marker",
         "hotspots.close"
       ],
+      "useWhen": "Details belong to places on a plan.",
+      "useInstead": [
+        {
+          "id": "facts",
+          "when": "the places need no drawing"
+        }
+      ],
       "weight": {
         "css": 1208,
         "js": 3380
@@ -2069,6 +2388,13 @@
       "blocks": [
         "u-icon"
       ],
+      "useWhen": "A label or control wants a glyph in the current text color.",
+      "useInstead": [],
+      "docs": {
+        "section": "assets",
+        "sub": "Display",
+        "keywords": "icon, glyph, sprite, lucide, symbol, bed, bath, pin"
+      },
       "weight": {
         "css": 356,
         "js": 0
@@ -2122,6 +2448,8 @@
         "u-avatar",
         "u-identity"
       ],
+      "useWhen": "You show who an item belongs to.",
+      "useInstead": [],
       "weight": {
         "css": 346,
         "js": 0
@@ -2190,6 +2518,16 @@
         "matrix.lower",
         "matrix.higher"
       ],
+      "useWhen": "Two to four records are compared on shared attributes.",
+      "useInstead": [
+        {
+          "id": "table",
+          "when": "there is one list of records to sort"
+        }
+      ],
+      "docs": {
+        "section": "tables"
+      },
       "weight": {
         "css": 596,
         "js": 2097
@@ -2257,6 +2595,16 @@
       "blocks": [
         "u-navbar"
       ],
+      "useWhen": "The top of every page lists its main destinations.",
+      "useInstead": [
+        {
+          "id": "navigation",
+          "when": "a long list needs side navigation"
+        }
+      ],
+      "docs": {
+        "section": "header-nav"
+      },
       "weight": {
         "css": 1035,
         "js": 518
@@ -2313,6 +2661,13 @@
         "u-nav",
         "u-skip"
       ],
+      "useWhen": "People move between the pages of a site or app.",
+      "useInstead": [
+        {
+          "id": "tabs",
+          "when": "the views share one page"
+        }
+      ],
       "weight": {
         "css": 706,
         "js": 0
@@ -2365,6 +2720,8 @@
       "blocks": [
         "u-pagination"
       ],
+      "useWhen": "A long list is split across pages.",
+      "useInstead": [],
       "weight": {
         "css": 844,
         "js": 0
@@ -2423,11 +2780,21 @@
       "blocks": [
         "u-panel"
       ],
-      "useWhen": "you group a few related lines into a readable surface: a checklist, a note, a status message. For one record shown as a listing use the card; for a repeated set of records use a table or a grid of cards.",
+      "useWhen": "Content belongs together and needs a visible edge.",
       "recipes": [
         {
           "title": "A section panel with a meaning",
           "markup": "<section class=\"u-panel u-panel--warning\" aria-labelledby=\"inspection-title\">\n  <h2 id=\"inspection-title\" class=\"u-section-heading\">Inspection report needed</h2>\n  <p>Order it before the November 25 closing.</p>\n</section>"
+        }
+      ],
+      "useInstead": [
+        {
+          "id": "card",
+          "when": "you show one record as a listing"
+        },
+        {
+          "id": "table",
+          "when": "you show a repeated set of records"
         }
       ],
       "weight": {
@@ -2485,6 +2852,8 @@
       "blocks": [
         "u-popover"
       ],
+      "useWhen": "A small extra panel or hint belongs next to its control.",
+      "useInstead": [],
       "weight": {
         "css": 468,
         "js": 2155
@@ -2548,6 +2917,13 @@
         "u-meter",
         "u-progress"
       ],
+      "useWhen": "A task has measurable steps or a known share complete.",
+      "useInstead": [
+        {
+          "id": "skeleton",
+          "when": "only the wait is unknown"
+        }
+      ],
       "weight": {
         "css": 957,
         "js": 832
@@ -2602,6 +2978,13 @@
       ],
       "blocks": [
         "u-property"
+      ],
+      "useWhen": "You list homes or other properties people compare.",
+      "useInstead": [
+        {
+          "id": "facts",
+          "when": "one property is already open"
+        }
       ],
       "weight": {
         "css": 623,
@@ -2683,6 +3066,17 @@
         "review.applying",
         "review.failed"
       ],
+      "useWhen": "An AI agent did work for someone and they approve, edit or reject it.",
+      "useInstead": [
+        {
+          "id": "dialog",
+          "when": "there is no work to compare"
+        }
+      ],
+      "docs": {
+        "sub": "Display",
+        "keywords": "agent, ai, approve, reject, review, changes, diff, human in the loop"
+      },
       "weight": {
         "css": 1167,
         "js": 3737
@@ -2765,6 +3159,13 @@
       "blocks": [
         "u-search"
       ],
+      "useWhen": "People look up an area, address or record.",
+      "useInstead": [
+        {
+          "id": "select",
+          "when": "the options are few and fixed"
+        }
+      ],
       "weight": {
         "css": 703,
         "js": 435
@@ -2828,6 +3229,16 @@
       "blocks": [
         "u-segmented"
       ],
+      "useWhen": "People pick one of two to five views or modes.",
+      "useInstead": [
+        {
+          "id": "tabs",
+          "when": "each choice shows a different panel"
+        }
+      ],
+      "docs": {
+        "section": "choices"
+      },
       "weight": {
         "css": 941,
         "js": 0
@@ -2885,6 +3296,13 @@
       ],
       "blocks": [
         "u-select"
+      ],
+      "useWhen": "A person picks one option from a longer list.",
+      "useInstead": [
+        {
+          "id": "choice",
+          "when": "there are only a few options"
+        }
       ],
       "weight": {
         "css": 678,
@@ -2950,6 +3368,13 @@
       "blocks": [
         "u-sheet"
       ],
+      "useWhen": "A task or detail should open without leaving the page.",
+      "useInstead": [
+        {
+          "id": "dialog",
+          "when": "a person must decide before going on"
+        }
+      ],
       "weight": {
         "css": 1349,
         "js": 2508
@@ -3013,6 +3438,13 @@
       "strings": [
         "loading.busy"
       ],
+      "useWhen": "Content takes more than a moment to arrive.",
+      "useInstead": [
+        {
+          "id": "progress",
+          "when": "you know how far along it is"
+        }
+      ],
       "weight": {
         "css": 621,
         "js": 741
@@ -3075,6 +3507,13 @@
       "blocks": [
         "u-slider"
       ],
+      "useWhen": "An approximate value on a scale is enough.",
+      "useInstead": [
+        {
+          "id": "field",
+          "when": "the exact value matters"
+        }
+      ],
       "weight": {
         "css": 708,
         "js": 274
@@ -3136,6 +3575,16 @@
         "u-stat",
         "u-stats"
       ],
+      "useWhen": "A few headline numbers need their change and period.",
+      "useInstead": [
+        {
+          "id": "charts",
+          "when": "the shape over time matters"
+        }
+      ],
+      "docs": {
+        "section": "charts"
+      },
       "weight": {
         "css": 684,
         "js": 0
@@ -3196,6 +3645,41 @@
       "blocks": [
         "u-tag"
       ],
+      "useWhen": "You label a home or record with a short state, such as Active, Pending or Sold.",
+      "useInstead": [
+        {
+          "id": "feedback",
+          "when": "the message needs a full sentence or an action"
+        },
+        {
+          "id": "facts",
+          "when": "the state is one fact among many in a list of details"
+        },
+        {
+          "id": "progress",
+          "when": "the state is a share of a task done, not a label"
+        }
+      ],
+      "context": "The corner of a listing card, a row in a deals table, a line in the activity feed and the header of a listing page.",
+      "forces": [
+        "Color catches the eye fast, yet no one should depend on color alone.",
+        "Agents want many statuses; buyers only need a few they can tell apart.",
+        "A tag must be quiet enough to sit beside a price without competing with it."
+      ],
+      "relationships": {
+        "contains": [],
+        "containedBy": [
+          "card",
+          "map-list",
+          "multi-step-intake",
+          "status-dashboard"
+        ]
+      },
+      "whenNotToUse": [
+        "For a sentence: use a note.",
+        "For a button: a tag is not clickable.",
+        "To decorate: a tag that tells nothing new is noise."
+      ],
       "weight": {
         "css": 475,
         "js": 0
@@ -3253,6 +3737,16 @@
       "blocks": [
         "u-switch"
       ],
+      "useWhen": "A setting takes effect the moment it is flipped.",
+      "useInstead": [
+        {
+          "id": "choice",
+          "when": "the choice is saved with a form"
+        }
+      ],
+      "docs": {
+        "section": "choices"
+      },
       "weight": {
         "css": 926,
         "js": 0
@@ -3328,6 +3822,16 @@
         "u-sort",
         "u-table"
       ],
+      "useWhen": "Records are compared by column and may need sorting.",
+      "useInstead": [
+        {
+          "id": "card",
+          "when": "each record is read on its own"
+        }
+      ],
+      "docs": {
+        "section": "tables"
+      },
       "weight": {
         "css": 1993,
         "js": 866
@@ -3395,6 +3899,13 @@
       ],
       "blocks": [
         "u-tabs"
+      ],
+      "useWhen": "Related views share one page and one shows at a time.",
+      "useInstead": [
+        {
+          "id": "navigation",
+          "when": "each view needs its own link"
+        }
       ],
       "weight": {
         "css": 774,
@@ -3464,6 +3975,13 @@
         "toast.undo",
         "toast.close"
       ],
+      "useWhen": "An action finished and can be undone.",
+      "useInstead": [
+        {
+          "id": "feedback",
+          "when": "the message must stay on the page"
+        }
+      ],
       "weight": {
         "css": 679,
         "js": 2200
@@ -3517,6 +4035,11 @@
       "blocks": [
         "u-tooltip"
       ],
+      "useWhen": "A control needs a few words of description on hover and focus.",
+      "useInstead": [],
+      "docs": {
+        "section": "popover"
+      },
       "weight": {
         "css": 477,
         "js": 2155
@@ -3579,6 +4102,13 @@
         "tour.offline",
         "tour.slow",
         "tour.title"
+      ],
+      "useWhen": "A listing has a tour or walkthrough hosted elsewhere.",
+      "useInstead": [
+        {
+          "id": "gallery",
+          "when": "you have photos only"
+        }
       ],
       "weight": {
         "css": 981,
@@ -3653,6 +4183,16 @@
         "viewer.caption",
         "viewer.error"
       ],
+      "useWhen": "Photos should open one at a time, full screen.",
+      "useInstead": [
+        {
+          "id": "gallery",
+          "when": "there is no full-screen view"
+        }
+      ],
+      "docs": {
+        "section": "gallery"
+      },
       "weight": {
         "css": 1725,
         "js": 3596
@@ -3715,6 +4255,18 @@
         "u-workbench",
         "u-workspace"
       ],
+      "useWhen": "You lay out a signed-in app with navigation and a workspace.",
+      "useInstead": [
+        {
+          "id": "site-shell",
+          "when": "you build a documentation-style site"
+        }
+      ],
+      "docs": {
+        "sub": "Patterns",
+        "keywords": "app layout, sidebar navigation, workspace, dashboard frame, mobile menu",
+        "live": "workflows/index.html"
+      },
       "weight": {
         "css": 1428,
         "js": 0
@@ -3825,6 +4377,11 @@
         "calculator.field.insurance",
         "calculator.field.pmiRate"
       ],
+      "useWhen": "People estimate a monthly payment and see every assumption.",
+      "useInstead": [],
+      "docs": {
+        "keywords": "mortgage, payment, loan, down payment, rate, term, estimate"
+      },
       "weight": {
         "css": 451,
         "js": 5429
@@ -3906,6 +4463,11 @@
       "module": "core",
       "marker": null,
       "css": [],
+      "useWhen": "You check how components look when empty, loading, failed or done.",
+      "useInstead": [],
+      "docs": {
+        "keywords": "states, empty, error, loading, success, fixtures"
+      },
       "weight": {
         "css": 0,
         "js": 0
@@ -4245,6 +4807,50 @@
           "cssProperties": []
         }
       ],
+      "useWhen": "Homes are found by place, so a map and a list of the same results must stay in step as people search.",
+      "useInstead": [
+        {
+          "id": "property",
+          "when": "location does not matter and a plain list of homes is enough"
+        },
+        {
+          "id": "map-preview",
+          "when": "you show where one home is and nothing else"
+        },
+        {
+          "id": "searchable-collection",
+          "when": "the records are not homes on a map, only items to search and filter"
+        }
+      ],
+      "docs": {
+        "section": "maps"
+      },
+      "context": "The home search page of a brokerage site: a filter bar, a map of pins and a list of listing cards, with a details sheet on a phone.",
+      "forces": [
+        "The map shows where homes are; the list shows what they are. Each must stay in step with the other.",
+        "On a phone there is room for only one at a time, so the switch between them must be easy.",
+        "Moving the map should refresh results, but never so often that the list jumps while someone reads it.",
+        "The map is a picture; everything it says must also be available as text."
+      ],
+      "relationships": {
+        "contains": [
+          "button",
+          "card",
+          "context-menu",
+          "empty",
+          "field",
+          "segmented",
+          "select",
+          "sheet",
+          "status"
+        ],
+        "containedBy": []
+      },
+      "whenNotToUse": [
+        "When the area is already chosen: a list with filters is simpler and loads faster.",
+        "For a single home: use the map preview.",
+        "Where a map provider cannot load, without the list: the list must work alone."
+      ],
       "weight": {
         "css": 4628,
         "js": 28228
@@ -4370,6 +4976,18 @@
       "module": "map",
       "marker": null,
       "css": [],
+      "useWhen": "One property location is shown read-only.",
+      "useInstead": [
+        {
+          "id": "map-list",
+          "when": "people browse many results"
+        }
+      ],
+      "docs": {
+        "section": "maps",
+        "keywords": "single location, embed, read only map, address pin",
+        "live": "workflows/map.html"
+      },
       "weight": {
         "css": 0,
         "js": 0
@@ -4460,6 +5078,16 @@
         "stepper.continue",
         "stepper.finish"
       ],
+      "useWhen": "A long form is split into steps with validation and Back.",
+      "useInstead": [
+        {
+          "id": "field",
+          "when": "the form fits one screen"
+        }
+      ],
+      "docs": {
+        "keywords": "wizard, steps, intake, offer form, stepper, save progress"
+      },
       "weight": {
         "css": 1715,
         "js": 3835
@@ -4590,6 +5218,18 @@
         "listing.shared",
         "listing.shareFailed"
       ],
+      "useWhen": "One home gets its own page with photos, facts and actions.",
+      "useInstead": [
+        {
+          "id": "card",
+          "when": "the home is one of many"
+        }
+      ],
+      "docs": {
+        "section": "maps",
+        "keywords": "listing page, detail page, home, photos, plan, actions",
+        "live": "workflows/map.html"
+      },
       "weight": {
         "css": 1884,
         "js": 3453
@@ -4712,6 +5352,16 @@
         "collection.sortedAscending",
         "collection.sortedDescending"
       ],
+      "useWhen": "People search and filter a list of records and see the count.",
+      "useInstead": [
+        {
+          "id": "table",
+          "when": "the records need no filtering"
+        }
+      ],
+      "docs": {
+        "keywords": "search, filter, status filter, result count, clear, records"
+      },
       "weight": {
         "css": 149,
         "js": 829
@@ -4818,6 +5468,16 @@
         "u-dashboard",
         "u-hero-action"
       ],
+      "useWhen": "Task counts and progress sit together on one page.",
+      "useInstead": [
+        {
+          "id": "progress",
+          "when": "you track a single task"
+        }
+      ],
+      "docs": {
+        "keywords": "dashboard, tasks, counts, progress, overview, deadlines"
+      },
       "weight": {
         "css": 980,
         "js": 5711

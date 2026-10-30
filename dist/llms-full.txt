@@ -184,6 +184,14 @@ The kit ships English strings only; adopters override them through the string ca
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+People follow what happened or what is left to do.
+
+### Use instead
+
+- `table` when the records need sorting.
+
 ### States
 
 - populated
@@ -262,6 +270,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+Pages sit several levels deep.
+
+### Use instead
+
+- `navigation` when the site has only one level.
+
 ### States
 
 - default
@@ -314,6 +330,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Trigger an action or navigate using a correctly typed element: primary, quiet, danger, busy and icon-only.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+A person takes one clear action or moves to another page.
 
 ### States
 
@@ -390,6 +410,40 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Group one record on a surface, and show a property listing with its photo, price, facts and status.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+You show one home or one record as a tile that people scan in a list and open with a single tap.
+
+### Use instead
+
+- `facts` when the home is already open and its details need a plain list, not a tile.
+- `table` when people compare many records by column and sort them.
+- `panel` when you group a few lines of text that are not a record, such as a note or a checklist.
+
+### Where it lives
+
+The search results, the saved homes list, the map's result list and the similar-homes strip on a listing page: anywhere a buyer scans many homes quickly.
+
+### What it balances
+
+- The photo sells the home, but the price and status must still read when the photo is missing.
+- The whole tile is one target, yet save and menu buttons must keep their own taps.
+- Every tile in a row should look alike, while listings differ in how much they have to say.
+
+### Contains
+
+`status`
+
+### Used inside
+
+`layout`, `map-list`, `property-detail`
+
+### When not to use it
+
+- For a home that is already open: use its detail page and a facts list.
+- For comparing numbers across many homes: a table reads faster.
+- As a button: a card with no link or action is just a panel.
 
 ### States
 
@@ -606,6 +660,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+### Use when
+
+Space is tight and photos are browsed in order.
+
+### Use instead
+
+- `gallery` when many photos should show at once.
+
 ### States
 
 - first
@@ -729,6 +791,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 > Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
+
+### Use when
+
+A trend or comparison reads faster as a picture.
+
+### Use instead
+
+- `table` when people need exact values.
 
 ### States
 
@@ -1291,6 +1361,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+A person picks from a few options or turns a setting on or off.
+
+### Use instead
+
+- `select` when the list is long.
+
 ### States
 
 - default
@@ -1355,6 +1433,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+People type an area or address and pick a suggestion.
+
+### Use instead
+
+- `select` when the list is short and fixed.
 
 ### States
 
@@ -1451,6 +1537,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+### Use when
+
+An item has several secondary actions.
+
+### Use instead
+
+- `button` when the action is the main one.
+
 ### States
 
 - closed
@@ -1509,6 +1603,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 > Enter a date, time or date range with the browser's native inputs, styled as fields.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+A person picks a day or a span of days.
+
+### Use instead
+
+- `select` when only a month or year is needed.
 
 ### States
 
@@ -1581,6 +1683,40 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Review a consequential action in a native modal dialog.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+A person must confirm, cancel or answer one question before anything else on the page can go on.
+
+### Use instead
+
+- `sheet` when the task is longer than a question, such as filling a short form beside the page.
+- `toast` when you only report a result, such as a saved search, and nothing is asked.
+- `feedback` when the message belongs in the page and should stay while people read on.
+
+### Where it lives
+
+Confirming a tour request, removing a saved search, withdrawing an offer or discarding an unsent message: moments where a mistaken tap costs the buyer or agent something.
+
+### What it balances
+
+- Stopping people protects them from a costly mistake, but every stop slows the normal path.
+- The question must make sense without reading the page behind it.
+- Cancel has to be as easy to reach as the confirming button.
+
+### Contains
+
+`button`
+
+### Used inside
+
+`component-states`, `property-detail`
+
+### When not to use it
+
+- For routine, easily undone actions: do it and offer an undo in a toast.
+- For long forms or browsing a list: use a sheet, which keeps the page in view.
+- For a message that needs no answer: use a note in the page.
 
 ### States
 
@@ -1714,6 +1850,14 @@ The button is hidden in the markup and shown by UniformInteractions.mount; witho
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+There are no records, results or notifications.
+
+### Use instead
+
+- `feedback` when the situation is an error.
+
 ### States
 
 - initial
@@ -1773,6 +1917,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Display stable details including financial and property information, with the four kinds of empty value kept apart.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+You show a few details about one thing.
+
+### Use instead
+
+- `table` when you compare many records.
 
 ### States
 
@@ -1851,6 +2003,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+A note, warning or result must not be missed.
+
+### Use instead
+
+- `toast` when you confirm an action that just happened.
+
 ### States
 
 - informational
@@ -1912,6 +2072,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Collect a labeled value with hint and error text, and validate a form the GOV.UK way: an error summary on submit, errors that clear as they are fixed.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+You ask a person for one labeled value, such as a name, an email address, a budget or an offer price.
+
+### Use instead
+
+- `select` when the answer is one choice from a longer fixed list.
+- `choice` when the answer is one of a few options, or several can be ticked.
+- `search` when the person is looking something up, not filling in a record.
+- `slider` when an approximate value on a scale is enough.
+
+### Where it lives
+
+Tour requests, contact forms, offer and intake forms, price-range filters and the loan inputs on a payment calculator.
+
+### What it balances
+
+- A visible label and hint help the person get it right, but long forms must stay short to look at.
+- Errors should appear when they can be fixed, not while someone is still typing.
+- People type prices and phone numbers in many ways, and the field must accept the honest ones.
+
+### Used inside
+
+`layout`, `map-list`, `multi-step-intake`, `property-detail`
+
+### When not to use it
+
+- When a short list of options exists: pick from it instead of typing.
+- For a placeholder used as the only label: the label disappears as soon as someone types.
+- For secrets the page does not need to ask for, such as a full card number on a tour request.
 
 ### States
 
@@ -2065,6 +2256,10 @@ Recommended price filter: two whole-number fields under one legend. It is two te
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+A person attaches documents or photos.
+
 ### States
 
 - empty
@@ -2124,6 +2319,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Show a listing's photos: a hero of the lead photo beside the next two, a swipeable strip in narrow containers, or every photo grouped by room, each opening full screen in the photo viewer.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
+
+### Use when
+
+A listing has more than a few photos.
+
+### Use instead
+
+- `carousel` when one photo at a time is enough.
 
 ### States
 
@@ -2360,6 +2563,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+### Use when
+
+Details belong to places on a plan.
+
+### Use instead
+
+- `facts` when the places need no drawing.
+
 ### States
 
 - closed
@@ -2450,6 +2661,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+A label or control wants a glyph in the current text color.
+
 ### States
 
 - decorative
@@ -2530,6 +2745,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+You show who an item belongs to.
+
 ### States
 
 - known
@@ -2575,6 +2794,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Compare two to four records across rows of attributes, with every row drawn on one shared scale and the best value named in words.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
+
+### Use when
+
+Two to four records are compared on shared attributes.
+
+### Use instead
+
+- `table` when there is one list of records to sort.
 
 ### States
 
@@ -2891,6 +3118,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+### Use when
+
+The top of every page lists its main destinations.
+
+### Use instead
+
+- `navigation` when a long list needs side navigation.
+
 ### States
 
 - no-script
@@ -2956,6 +3191,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+People move between the pages of a site or app.
+
+### Use instead
+
+- `tabs` when the views share one page.
+
 ### States
 
 - default
@@ -3006,6 +3249,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Link to the pages of a long result, with the current page marked and a compact form on phones.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+A long list is split across pages.
 
 ### States
 
@@ -3073,7 +3320,12 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-you group a few related lines into a readable surface: a checklist, a note, a status message. For one record shown as a listing use the card; for a repeated set of records use a table or a grid of cards.
+Content belongs together and needs a visible edge.
+
+### Use instead
+
+- `card` when you show one record as a listing.
+- `table` when you show a repeated set of records.
 
 ### States
 
@@ -3142,6 +3394,10 @@ you group a few related lines into a readable surface: a checklist, a note, a st
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+A small extra panel or hint belongs next to its control.
+
 ### States
 
 - closed
@@ -3200,6 +3456,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Show task completion without relying on color.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+A task has measurable steps or a known share complete.
+
+### Use instead
+
+- `skeleton` when only the wait is unknown.
 
 ### States
 
@@ -3286,6 +3550,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+### Use when
+
+You list homes or other properties people compare.
+
+### Use instead
+
+- `facts` when one property is already open.
+
 ### States
 
 - known
@@ -3350,6 +3622,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 > Review work an AI agent did on someone's behalf: approve, edit or reject with the effect stated first, see what changed, see who produced it, and undo an approval.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+An AI agent did work for someone and they approve, edit or reject it.
+
+### Use instead
+
+- `dialog` when there is no work to compare.
 
 ### States
 
@@ -3537,6 +3817,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+People look up an area, address or record.
+
+### Use instead
+
+- `select` when the options are few and fixed.
+
 ### States
 
 - empty
@@ -3609,6 +3897,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Pick one of two to five views or modes from a single track of segments, built from native radio buttons.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+People pick one of two to five views or modes.
+
+### Use instead
+
+- `tabs` when each choice shows a different panel.
 
 ### States
 
@@ -3717,6 +4013,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+A person picks one option from a longer list.
+
+### Use instead
+
+- `choice` when there are only a few options.
+
 ### States
 
 - default
@@ -3784,6 +4088,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Slide a panel over the page: a draggable bottom sheet on a phone, a drawer on a wider screen, inline content without a script.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+A task or detail should open without leaving the page.
+
+### Use instead
+
+- `dialog` when a person must decide before going on.
 
 ### States
 
@@ -3856,6 +4168,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+Content takes more than a moment to arrive.
+
+### Use instead
+
+- `progress` when you know how far along it is.
+
 ### States
 
 - loading
@@ -3921,6 +4241,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+### Use when
+
+An approximate value on a scale is enough.
+
+### Use instead
+
+- `field` when the exact value matters.
+
 ### States
 
 - default
@@ -3980,6 +4308,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 > Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+A few headline numbers need their change and period.
+
+### Use instead
+
+- `charts` when the shape over time matters.
 
 ### States
 
@@ -4076,6 +4412,36 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+You label a home or record with a short state, such as Active, Pending or Sold.
+
+### Use instead
+
+- `feedback` when the message needs a full sentence or an action.
+- `facts` when the state is one fact among many in a list of details.
+- `progress` when the state is a share of a task done, not a label.
+
+### Where it lives
+
+The corner of a listing card, a row in a deals table, a line in the activity feed and the header of a listing page.
+
+### What it balances
+
+- Color catches the eye fast, yet no one should depend on color alone.
+- Agents want many statuses; buyers only need a few they can tell apart.
+- A tag must be quiet enough to sit beside a price without competing with it.
+
+### Used inside
+
+`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+
+### When not to use it
+
+- For a sentence: use a note.
+- For a button: a tag is not clickable.
+- To decorate: a tag that tells nothing new is noise.
+
 ### States
 
 - neutral
@@ -4137,6 +4503,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Turn a setting on or off at once with a native checkbox exposed as a switch.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+A setting takes effect the moment it is flipped.
+
+### Use instead
+
+- `choice` when the choice is saved with a form.
 
 ### States
 
@@ -4210,6 +4584,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
+
+### Use when
+
+Records are compared by column and may need sorting.
+
+### Use instead
+
+- `card` when each record is read on its own.
 
 ### States
 
@@ -4416,6 +4798,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+Related views share one page and one shows at a time.
+
+### Use instead
+
+- `navigation` when each view needs its own link.
+
 ### States
 
 - no-script
@@ -4485,6 +4875,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+An action finished and can be undone.
+
+### Use instead
+
+- `feedback` when the message must stay on the page.
+
 ### States
 
 - shown
@@ -4543,6 +4941,10 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+A control needs a few words of description on hover and focus.
+
 ### States
 
 - hidden
@@ -4595,6 +4997,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
+
+### Use when
+
+A listing has a tour or walkthrough hosted elsewhere.
+
+### Use instead
+
+- `gallery` when you have photos only.
 
 ### States
 
@@ -4678,6 +5088,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 > Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
+
+### Use when
+
+Photos should open one at a time, full screen.
+
+### Use instead
+
+- `gallery` when there is no full-screen view.
 
 ### States
 
@@ -4782,6 +5200,14 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 > Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+You lay out a signed-in app with navigation and a workspace.
+
+### Use instead
+
+- `site-shell` when you build a documentation-style site.
 
 ### Components
 
@@ -4913,6 +5339,10 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Estimate a monthly payment from price, down payment, rate and term, with a table of every part and the assumption behind it.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
+
+### Use when
+
+People estimate a monthly payment and see every assumption.
 
 ### Components
 
@@ -5239,6 +5669,10 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+### Use when
+
+You check how components look when empty, loading, failed or done.
+
 ### Components
 
 - `button`
@@ -5481,6 +5915,37 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: core.
 > Keep property selection and filtering consistent between an accessible list and a map.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
+
+### Use when
+
+Homes are found by place, so a map and a list of the same results must stay in step as people search.
+
+### Use instead
+
+- `property` when location does not matter and a plain list of homes is enough.
+- `map-preview` when you show where one home is and nothing else.
+- `searchable-collection` when the records are not homes on a map, only items to search and filter.
+
+### Where it lives
+
+The home search page of a brokerage site: a filter bar, a map of pins and a list of listing cards, with a details sheet on a phone.
+
+### What it balances
+
+- The map shows where homes are; the list shows what they are. Each must stay in step with the other.
+- On a phone there is room for only one at a time, so the switch between them must be easy.
+- Moving the map should refresh results, but never so often that the list jumps while someone reads it.
+- The map is a picture; everything it says must also be available as text.
+
+### Contains
+
+`button`, `card`, `context-menu`, `empty`, `field`, `segmented`, `select`, `sheet`, `status`
+
+### When not to use it
+
+- When the area is already chosen: a list with filters is simpler and loads faster.
+- For a single home: use the map preview.
+- Where a map provider cannot load, without the list: the list must work alone.
 
 ### Components
 
@@ -6482,6 +6947,14 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
+### Use when
+
+One property location is shown read-only.
+
+### Use instead
+
+- `map-list` when people browse many results.
+
 ### Components
 
 
@@ -6540,6 +7013,14 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 > Ask a short series of questions, one step at a time, with a review and an in-page confirmation.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+A long form is split into steps with validation and Back.
+
+### Use instead
+
+- `field` when the form fits one screen.
 
 ### Components
 
@@ -6869,6 +7350,14 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 > One home on one page: photos, price and facts, the actions a buyer takes, and every section a decision needs, each reachable from an in-page navigation.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
+
+### Use when
+
+One home gets its own page with photos, facts and actions.
+
+### Use instead
+
+- `card` when the home is one of many.
 
 ### Components
 
@@ -7287,6 +7776,14 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+### Use when
+
+People search and filter a list of records and see the count.
+
+### Use instead
+
+- `table` when the records need no filtering.
+
 ### Components
 
 - `table`
@@ -7654,6 +8151,14 @@ Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 > Lead with the one decision that cannot wait, then the figures, a ranked attention list, the next dates and who did what.
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
+
+### Use when
+
+Task counts and progress sit together on one page.
+
+### Use instead
+
+- `progress` when you track a single task.
 
 ### Components
 

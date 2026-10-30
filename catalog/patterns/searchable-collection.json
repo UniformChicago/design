@@ -24,5 +24,15 @@
   "blocks": ["u-toolbar"],
   "marker": "data-u-collection",
   "strings": ["collection.count", "collection.sortedAscending", "collection.sortedDescending"],
-  "behavior": ["interactions/parts/collection.js"]
+  "behavior": ["interactions/parts/collection.js"],
+  "useWhen": "People search and filter a list of records and see the count.",
+  "useInstead": [
+    {
+      "id": "table",
+      "when": "the records need no filtering"
+    }
+  ],
+  "docs": {
+    "keywords": "search, filter, status filter, result count, clear, records"
+  }
 }

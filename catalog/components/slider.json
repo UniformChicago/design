@@ -21,5 +21,12 @@
   "module": "widgets",
   "css": ["slider.css"],
   "blocks": ["u-slider"],
-  "behavior": ["interactions/parts/slider.js"]
+  "behavior": ["interactions/parts/slider.js"],
+  "useWhen": "An approximate value on a scale is enough.",
+  "useInstead": [
+    {
+      "id": "field",
+      "when": "the exact value matters"
+    }
+  ]
 }

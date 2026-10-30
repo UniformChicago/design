@@ -5,7 +5,7 @@
     {
       "name": "list_design",
       "title": "List design entries",
-      "description": "List component and pattern ids, titles and maturity, optionally filtered by a text query.",
+      "description": "List component and pattern ids, titles, maturity and when to use each, optionally filtered by a text query.",
       "inputSchema": {
         "type": "object",
         "properties": {

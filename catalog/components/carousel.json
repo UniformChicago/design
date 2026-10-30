@@ -32,5 +32,12 @@
   "css": ["carousel.css"],
   "blocks": ["u-carousel"],
   "strings": ["carousel.slide"],
-  "behavior": ["interactions/parts/carousel.js"]
+  "behavior": ["interactions/parts/carousel.js"],
+  "useWhen": "Space is tight and photos are browsed in order.",
+  "useInstead": [
+    {
+      "id": "gallery",
+      "when": "many photos should show at once"
+    }
+  ]
 }

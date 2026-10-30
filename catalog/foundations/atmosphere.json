@@ -7,5 +7,15 @@
   "layer": "blocks",
   "module": "site",
   "css": ["atmosphere.css"],
-  "blocks": ["u-atmosphere"]
+  "blocks": ["u-atmosphere"],
+  "useWhen": "A hero or landing section wants a quiet animated backdrop.",
+  "useInstead": [
+    {
+      "id": "panel",
+      "when": "the page must stay still or load nothing extra"
+    }
+  ],
+  "docs": {
+    "keywords": "background, contour, canvas, animation, hero backdrop, decorative"
+  }
 }

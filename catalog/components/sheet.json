@@ -30,5 +30,12 @@
   "module": "app",
   "css": ["sheet.css"],
   "blocks": ["u-sheet"],
-  "behavior": ["interactions/parts/sheet.js"]
+  "behavior": ["interactions/parts/sheet.js"],
+  "useWhen": "A task or detail should open without leaving the page.",
+  "useInstead": [
+    {
+      "id": "dialog",
+      "when": "a person must decide before going on"
+    }
+  ]
 }

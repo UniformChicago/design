@@ -6,7 +6,32 @@ Foundation. Maturity: preview. Introduced: 1.0.0.
 
 ## Use when
 
-you arrange blocks on a page: u-stack for vertical rhythm, u-cluster or u-actions for a wrapping row, u-grid for equal cards, u-sidebar for a rail beside content, u-switcher for a row that stacks all at once, u-center for the page width, u-columns for main content with an aside. They arrange children and never style them, so put the surface (u-panel, u-card) on the child.
+You arrange blocks on a page into stacks, rows, grids, columns or a side rail.
+
+## Use instead
+
+- `panel` when the group needs a visible edge and a surface, not only spacing.
+- `site-shell` when you build the page frame, with its header and main area, not the arrangement inside it.
+
+## Where it lives
+
+Every page: a results page is a stack of a search bar and a grid of listing cards; a listing page is a main column with a sidebar of facts and a contact panel.
+
+## What it balances
+
+- A page should line up and breathe consistently, but each block sets its own look.
+- Rows that fit on a desktop must stack on a phone without extra rules.
+- Spacing belongs to the arrangement, not to the blocks placed in it.
+
+## Contains
+
+`card`, `field`
+
+## When not to use it
+
+- To style a block: layout only arranges its children, so put the surface on the child.
+- For one-off spacing inside a component: the component already spaces itself.
+- For the page frame: the site shell or the application shell does that.
 
 ## Classes
 

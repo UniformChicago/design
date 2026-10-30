@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+There are no records, results or notifications.
+
+## Use instead
+
+- `feedback` when the situation is an error.
+
 ## States
 
 - initial

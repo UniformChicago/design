@@ -37,5 +37,15 @@
   "css": ["step-list.css", "form.css", "intake.css"],
   "blocks": ["u-form-footer", "u-form-grid", "u-step-list", "u-intake"],
   "strings": ["stepper.counter", "stepper.continue", "stepper.finish"],
-  "behavior": ["interactions/parts/stepper.js"]
+  "behavior": ["interactions/parts/stepper.js"],
+  "useWhen": "A long form is split into steps with validation and Back.",
+  "useInstead": [
+    {
+      "id": "field",
+      "when": "the form fits one screen"
+    }
+  ],
+  "docs": {
+    "keywords": "wizard, steps, intake, offer form, stepper, save progress"
+  }
 }

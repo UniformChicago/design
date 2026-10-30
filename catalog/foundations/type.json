@@ -17,5 +17,10 @@
     "u-page-title",
     "u-section-heading",
     "u-title"
-  ]
+  ],
+  "useWhen": "You set headings, lede, eyebrow, hints or code.",
+  "useInstead": [],
+  "docs": {
+    "section": "type"
+  }
 }

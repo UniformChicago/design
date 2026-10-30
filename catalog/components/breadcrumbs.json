@@ -20,5 +20,12 @@
   "introduced": "1.0.0",
   "module": "app",
   "css": ["breadcrumbs.css"],
-  "blocks": ["u-breadcrumbs"]
+  "blocks": ["u-breadcrumbs"],
+  "useWhen": "Pages sit several levels deep.",
+  "useInstead": [
+    {
+      "id": "navigation",
+      "when": "the site has only one level"
+    }
+  ]
 }

@@ -32,5 +32,7 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["button.css"],
-  "blocks": ["u-button", "u-icon-button"]
+  "blocks": ["u-button", "u-icon-button"],
+  "useWhen": "A person takes one clear action or moves to another page.",
+  "useInstead": []
 }

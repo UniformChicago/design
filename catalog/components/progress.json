@@ -29,5 +29,12 @@
   "module": "core",
   "css": ["progress.css", "check.css"],
   "blocks": ["u-check", "u-meter", "u-progress"],
-  "behavior": ["interactions/parts/progress.js"]
+  "behavior": ["interactions/parts/progress.js"],
+  "useWhen": "A task has measurable steps or a known share complete.",
+  "useInstead": [
+    {
+      "id": "skeleton",
+      "when": "only the wait is unknown"
+    }
+  ]
 }

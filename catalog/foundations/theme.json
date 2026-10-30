@@ -7,5 +7,10 @@
   "layer": "blocks",
   "module": "core",
   "css": ["theme.css"],
-  "blocks": ["u-status"]
+  "blocks": ["u-status"],
+  "useWhen": "A color must follow the brand, mode and contrast level.",
+  "useInstead": [],
+  "docs": {
+    "section": "theme"
+  }
 }

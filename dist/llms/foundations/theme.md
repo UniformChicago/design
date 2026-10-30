@@ -4,6 +4,10 @@
 
 Foundation. Maturity: preview. Introduced: 1.0.0.
 
+## Use when
+
+A color must follow the brand, mode and contrast level.
+
 ## Classes
 
 - `u-status`

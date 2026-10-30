@@ -24,5 +24,15 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["choice.css"],
-  "blocks": ["u-choice", "u-choice-group"]
+  "blocks": ["u-choice", "u-choice-group"],
+  "useWhen": "A person picks from a few options or turns a setting on or off.",
+  "useInstead": [
+    {
+      "id": "select",
+      "when": "the list is long"
+    }
+  ],
+  "docs": {
+    "section": "choices"
+  }
 }

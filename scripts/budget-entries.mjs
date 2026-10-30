@@ -9,7 +9,11 @@ export const ENTRY_LIMITS = {
   "patterns/multi-step-intake": 4750,
   "patterns/property-detail": 4500,
   "patterns/status-dashboard": 5050,
-  "components/charts": 5000,
+  "components/charts": 5600, // measured 5068 + 10%: the pattern-language fields
+  "components/card": 3750, // measured 3387 + 10%: the first fully written pattern-language entry
+  "components/field": 3500, // measured 3157 + 10%: likewise
+  "components/review": 3550, // measured 3212 + 10%: use-when and use-instead moved in from the docs guide
+  "patterns/calculator": 3400, // measured 3104 + 10%: likewise
 };
 export function entryWeights(catalog) {
   return ["foundations", "components", "patterns"].flatMap((kind) =>

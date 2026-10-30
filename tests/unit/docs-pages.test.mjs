@@ -23,7 +23,7 @@ test("every catalog entry has a generated page, and the index lists them all", (
 test("a page carries the template's fields, weight, maturity, Added in, tests and a CDN snippet", () => {
   const html = site("docs/tabs/index.html");
   const tabs = catalog.components.find((c) => c.id === "tabs");
-  for (const text of ["Use when", "Use instead", "Show HTML", "Added in", tabs.introduced, tabs.maturity])
+  for (const text of ["Use when", "Show HTML", "Added in", tabs.introduced, tabs.maturity])
     assert.ok(html.includes(text), text);
   assert.ok(html.includes(`${tabs.weight.css.toLocaleString("en-US")} B CSS`));
   assert.ok(html.includes("tests/components/tabs.spec.mjs"));
@@ -33,17 +33,20 @@ test("a page carries the template's fields, weight, maturity, Added in, tests an
 
 test("the build fails when an entry lacks a required field", () => {
   const tabs = catalog.components.find((c) => c.id === "tabs");
-  assert.deepEqual(entryProblems(tabs, "component", { useWhen: "x", useInstead: "y", keywords: "z" }), []);
+  assert.deepEqual(entryProblems(tabs, "component", { keywords: "z" }), []);
   for (const field of ["purpose", "verification", "weight", "markup", "states", "introduced"]) {
     const broken = { ...tabs, [field]: field === "verification" || field === "states" ? [] : undefined };
-    const problems = entryProblems(broken, "component", { useWhen: "x", useInstead: "y", keywords: "z" });
+    const problems = entryProblems(broken, "component", { keywords: "z" });
     assert.ok(
       problems.some((p) => p.includes(field)),
       field,
     );
   }
   // Guidance is required too.
-  assert.ok(entryProblems(tabs, "component", {}).some((p) => p.includes("useWhen")));
+  assert.ok(entryProblems({ ...tabs, useWhen: "" }, "component", {}).some((p) => p.includes("useWhen")));
+  assert.ok(
+    entryProblems({ ...tabs, useInstead: undefined }, "component", {}).some((p) => p.includes("useInstead")),
+  );
   const status = catalog.components.find((c) => c.id === "status");
   const broken = { ...catalog, foundations: [], patterns: [], components: [{ ...status, limitations: [] }] };
   assert.throws(() => buildModels(broken, ctx), /docs page "status".*missing limitations/);

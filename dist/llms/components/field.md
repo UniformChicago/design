@@ -4,6 +4,37 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+You ask a person for one labeled value, such as a name, an email address, a budget or an offer price.
+
+## Use instead
+
+- `select` when the answer is one choice from a longer fixed list.
+- `choice` when the answer is one of a few options, or several can be ticked.
+- `search` when the person is looking something up, not filling in a record.
+- `slider` when an approximate value on a scale is enough.
+
+## Where it lives
+
+Tour requests, contact forms, offer and intake forms, price-range filters and the loan inputs on a payment calculator.
+
+## What it balances
+
+- A visible label and hint help the person get it right, but long forms must stay short to look at.
+- Errors should appear when they can be fixed, not while someone is still typing.
+- People type prices and phone numbers in many ways, and the field must accept the honest ones.
+
+## Used inside
+
+`layout`, `map-list`, `multi-step-intake`, `property-detail`
+
+## When not to use it
+
+- When a short list of options exists: pick from it instead of typing.
+- For a placeholder used as the only label: the label disappears as soon as someone types.
+- For secrets the page does not need to ask for, such as a full card number on a tour request.
+
 ## States
 
 - default

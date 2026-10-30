@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+People follow what happened or what is left to do.
+
+## Use instead
+
+- `table` when the records need sorting.
+
 ## States
 
 - populated

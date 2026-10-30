@@ -21,5 +21,7 @@
   "introduced": "1.0.0",
   "module": "app",
   "css": ["pagination.css"],
-  "blocks": ["u-pagination"]
+  "blocks": ["u-pagination"],
+  "useWhen": "A long list is split across pages.",
+  "useInstead": []
 }

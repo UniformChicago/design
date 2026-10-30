@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+## Use when
+
+Details belong to places on a plan.
+
+## Use instead
+
+- `facts` when the places need no drawing.
+
 ## States
 
 - closed

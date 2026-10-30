@@ -15,24 +15,28 @@ test("every shipped catalog entry is inside its ceiling", () => {
 test("an oversized entry fails and the message names it", () => {
   const fat = structuredClone(catalog);
   fat.components
-    .find((c) => c.id === "card")
+    .find((c) => c.id === "tabs")
     .limitations.push(...Array.from({ length: 400 }, (_, i) => `padding ${i} ${Math.random()}`));
   const problems = entryProblems(fat);
   assert.equal(problems.length, 1);
-  assert.match(problems[0], /components\/card: \d+ gzip bytes \/ 3100/);
+  assert.match(problems[0], /components\/tabs: \d+ gzip bytes \/ 3100/);
 });
 
 test("the limits are the documented ones and the total keeps a backstop", () => {
   assert.equal(ENTRY_CEILING, 3100);
   assert.deepEqual(Object.keys(ENTRY_LIMITS).sort(), [
+    "components/card",
     "components/charts",
+    "components/field",
+    "components/review",
+    "patterns/calculator",
     "patterns/map-list",
     "patterns/multi-step-intake",
     "patterns/property-detail",
     "patterns/searchable-collection",
     "patterns/status-dashboard",
   ]);
-  assert.equal(budgets["catalog.json"], 100050);
+  assert.equal(budgets["catalog.json"], 106300);
 });
 
 // The behavior layer: every file in dist/behaviors/ has a budget (its own line, or the part ceiling for a part

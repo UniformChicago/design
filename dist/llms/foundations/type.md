@@ -4,6 +4,10 @@
 
 Foundation. Maturity: preview. Introduced: 1.0.0.
 
+## Use when
+
+You set headings, lede, eyebrow, hints or code.
+
 ## Classes
 
 - `u-code`

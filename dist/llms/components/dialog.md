@@ -4,6 +4,40 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A person must confirm, cancel or answer one question before anything else on the page can go on.
+
+## Use instead
+
+- `sheet` when the task is longer than a question, such as filling a short form beside the page.
+- `toast` when you only report a result, such as a saved search, and nothing is asked.
+- `feedback` when the message belongs in the page and should stay while people read on.
+
+## Where it lives
+
+Confirming a tour request, removing a saved search, withdrawing an offer or discarding an unsent message: moments where a mistaken tap costs the buyer or agent something.
+
+## What it balances
+
+- Stopping people protects them from a costly mistake, but every stop slows the normal path.
+- The question must make sense without reading the page behind it.
+- Cancel has to be as easy to reach as the confirming button.
+
+## Contains
+
+`button`
+
+## Used inside
+
+`component-states`, `property-detail`
+
+## When not to use it
+
+- For routine, easily undone actions: do it and offer an undo in a toast.
+- For long forms or browsing a list: use a sheet, which keeps the page in view.
+- For a message that needs no answer: use a note in the page.
+
 ## States
 
 - closed

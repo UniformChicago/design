@@ -23,5 +23,7 @@
   "css": ["file.css"],
   "blocks": ["u-file-row"],
   "strings": ["file.none", "file.invalid", "file.selected", "file.rejected"],
-  "behavior": ["interactions/parts/file.js"]
+  "behavior": ["interactions/parts/file.js"],
+  "useWhen": "A person attaches documents or photos.",
+  "useInstead": []
 }

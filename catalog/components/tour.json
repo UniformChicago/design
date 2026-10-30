@@ -26,5 +26,12 @@
   "css": ["tour.css"],
   "blocks": ["u-tour"],
   "strings": ["tour.loading", "tour.offline", "tour.slow", "tour.title"],
-  "behavior": ["interactions/parts/tour.js"]
+  "behavior": ["interactions/parts/tour.js"],
+  "useWhen": "A listing has a tour or walkthrough hosted elsewhere.",
+  "useInstead": [
+    {
+      "id": "gallery",
+      "when": "you have photos only"
+    }
+  ]
 }

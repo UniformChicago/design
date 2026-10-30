@@ -21,5 +21,12 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["select.css"],
-  "blocks": ["u-select"]
+  "blocks": ["u-select"],
+  "useWhen": "A person picks one option from a longer list.",
+  "useInstead": [
+    {
+      "id": "choice",
+      "when": "there are only a few options"
+    }
+  ]
 }

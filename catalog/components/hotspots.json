@@ -26,5 +26,12 @@
   "css": ["hotspots.css"],
   "blocks": ["u-hotspots"],
   "strings": ["hotspots.marker", "hotspots.close"],
-  "behavior": ["interactions/parts/hotspots.js"]
+  "behavior": ["interactions/parts/hotspots.js"],
+  "useWhen": "Details belong to places on a plan.",
+  "useInstead": [
+    {
+      "id": "facts",
+      "when": "the places need no drawing"
+    }
+  ]
 }

@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+Content takes more than a moment to arrive.
+
+## Use instead
+
+- `progress` when you know how far along it is.
+
 ## States
 
 - loading

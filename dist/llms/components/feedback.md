@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A note, warning or result must not be missed.
+
+## Use instead
+
+- `toast` when you confirm an action that just happened.
+
 ## States
 
 - informational

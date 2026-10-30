@@ -4,6 +4,14 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+People search and filter a list of records and see the count.
+
+## Use instead
+
+- `table` when the records need no filtering.
+
 ## Components
 
 - `table`

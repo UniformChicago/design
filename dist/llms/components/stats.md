@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A few headline numbers need their change and period.
+
+## Use instead
+
+- `charts` when the shape over time matters.
+
 ## States
 
 - known

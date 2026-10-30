@@ -4,6 +4,14 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+You lay out a signed-in app with navigation and a workspace.
+
+## Use instead
+
+- `site-shell` when you build a documentation-style site.
+
 ## Components
 
 - `button`

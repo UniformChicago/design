@@ -4,6 +4,36 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+You label a home or record with a short state, such as Active, Pending or Sold.
+
+## Use instead
+
+- `feedback` when the message needs a full sentence or an action.
+- `facts` when the state is one fact among many in a list of details.
+- `progress` when the state is a share of a task done, not a label.
+
+## Where it lives
+
+The corner of a listing card, a row in a deals table, a line in the activity feed and the header of a listing page.
+
+## What it balances
+
+- Color catches the eye fast, yet no one should depend on color alone.
+- Agents want many statuses; buyers only need a few they can tell apart.
+- A tag must be quiet enough to sit beside a price without competing with it.
+
+## Used inside
+
+`card`, `map-list`, `multi-step-intake`, `status-dashboard`
+
+## When not to use it
+
+- For a sentence: use a note.
+- For a button: a tag is not clickable.
+- To decorate: a tag that tells nothing new is noise.
+
 ## States
 
 - neutral

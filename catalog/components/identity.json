@@ -16,5 +16,7 @@
   "introduced": "1.0.0",
   "module": "app",
   "css": ["identity.css"],
-  "blocks": ["u-avatar", "u-identity"]
+  "blocks": ["u-avatar", "u-identity"],
+  "useWhen": "You show who an item belongs to.",
+  "useInstead": []
 }

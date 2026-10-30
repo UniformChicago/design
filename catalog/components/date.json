@@ -23,5 +23,15 @@
   "module": "app",
   "css": ["date.css"],
   "blocks": ["u-date-range"],
-  "behavior": ["interactions/parts/date.js"]
+  "behavior": ["interactions/parts/date.js"],
+  "useWhen": "A person picks a day or a span of days.",
+  "useInstead": [
+    {
+      "id": "select",
+      "when": "only a month or year is needed"
+    }
+  ],
+  "docs": {
+    "section": "dates"
+  }
 }

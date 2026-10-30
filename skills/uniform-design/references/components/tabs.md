@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+Related views share one page and one shows at a time.
+
+## Use instead
+
+- `navigation` when each view needs its own link.
+
 ## States
 
 - no-script

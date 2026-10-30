@@ -20,5 +20,15 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["switch.css"],
-  "blocks": ["u-switch"]
+  "blocks": ["u-switch"],
+  "useWhen": "A setting takes effect the moment it is flipped.",
+  "useInstead": [
+    {
+      "id": "choice",
+      "when": "the choice is saved with a form"
+    }
+  ],
+  "docs": {
+    "section": "choices"
+  }
 }

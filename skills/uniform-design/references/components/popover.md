@@ -4,6 +4,10 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A small extra panel or hint belongs next to its control.
+
 ## States
 
 - closed

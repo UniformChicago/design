@@ -4,6 +4,10 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A person takes one clear action or moves to another page.
+
 ## States
 
 - default

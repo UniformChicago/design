@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
+## Use when
+
+Space is tight and photos are browsed in order.
+
+## Use instead
+
+- `gallery` when many photos should show at once.
+
 ## States
 
 - first

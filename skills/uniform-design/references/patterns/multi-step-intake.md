@@ -4,6 +4,14 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A long form is split into steps with validation and Back.
+
+## Use instead
+
+- `field` when the form fits one screen.
+
 ## Components
 
 - `field`

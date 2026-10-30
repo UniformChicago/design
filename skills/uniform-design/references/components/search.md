@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+People look up an area, address or record.
+
+## Use instead
+
+- `select` when the options are few and fixed.
+
 ## States
 
 - empty

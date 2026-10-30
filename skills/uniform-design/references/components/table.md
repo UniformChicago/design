@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+Records are compared by column and may need sorting.
+
+## Use instead
+
+- `card` when each record is read on its own.
+
 ## States
 
 - populated

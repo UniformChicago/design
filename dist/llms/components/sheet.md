@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+A task or detail should open without leaving the page.
+
+## Use instead
+
+- `dialog` when a person must decide before going on.
+
 ## States
 
 - no-script

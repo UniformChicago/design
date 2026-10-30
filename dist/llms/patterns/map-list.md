@@ -4,6 +4,37 @@
 
 Pattern. Maturity: preview. Introduced: 1.0.0. Module: map.
 
+## Use when
+
+Homes are found by place, so a map and a list of the same results must stay in step as people search.
+
+## Use instead
+
+- `property` when location does not matter and a plain list of homes is enough.
+- `map-preview` when you show where one home is and nothing else.
+- `searchable-collection` when the records are not homes on a map, only items to search and filter.
+
+## Where it lives
+
+The home search page of a brokerage site: a filter bar, a map of pins and a list of listing cards, with a details sheet on a phone.
+
+## What it balances
+
+- The map shows where homes are; the list shows what they are. Each must stay in step with the other.
+- On a phone there is room for only one at a time, so the switch between them must be easy.
+- Moving the map should refresh results, but never so often that the list jumps while someone reads it.
+- The map is a picture; everything it says must also be available as text.
+
+## Contains
+
+`button`, `card`, `context-menu`, `empty`, `field`, `segmented`, `select`, `sheet`, `status`
+
+## When not to use it
+
+- When the area is already chosen: a list with filters is simpler and loads faster.
+- For a single home: use the map preview.
+- Where a map provider cannot load, without the list: the list must work alone.
+
 ## Components
 
 - `button`

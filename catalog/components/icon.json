@@ -25,5 +25,12 @@
   "introduced": "1.0.0",
   "module": "core",
   "css": ["icon.css"],
-  "blocks": ["u-icon"]
+  "blocks": ["u-icon"],
+  "useWhen": "A label or control wants a glyph in the current text color.",
+  "useInstead": [],
+  "docs": {
+    "section": "assets",
+    "sub": "Display",
+    "keywords": "icon, glyph, sprite, lucide, symbol, bed, bath, pin"
+  }
 }

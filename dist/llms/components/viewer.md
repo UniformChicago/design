@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
+## Use when
+
+Photos should open one at a time, full screen.
+
+## Use instead
+
+- `gallery` when there is no full-screen view.
+
 ## States
 
 - closed

@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A person picks one option from a longer list.
+
+## Use instead
+
+- `choice` when there are only a few options.
+
 ## States
 
 - default

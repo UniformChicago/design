@@ -28,5 +28,15 @@
   "module": "app",
   "marker": "data-u-dashboard",
   "css": ["dashboard.css"],
-  "blocks": ["u-dashboard", "u-hero-action"]
+  "blocks": ["u-dashboard", "u-hero-action"],
+  "useWhen": "Task counts and progress sit together on one page.",
+  "useInstead": [
+    {
+      "id": "progress",
+      "when": "you track a single task"
+    }
+  ],
+  "docs": {
+    "keywords": "dashboard, tasks, counts, progress, overview, deadlines"
+  }
 }

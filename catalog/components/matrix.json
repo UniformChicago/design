@@ -29,5 +29,15 @@
   "module": "widgets",
   "css": ["matrix.css"],
   "blocks": ["u-matrix"],
-  "strings": ["matrix.title", "matrix.attribute", "matrix.best", "matrix.lower", "matrix.higher"]
+  "strings": ["matrix.title", "matrix.attribute", "matrix.best", "matrix.lower", "matrix.higher"],
+  "useWhen": "Two to four records are compared on shared attributes.",
+  "useInstead": [
+    {
+      "id": "table",
+      "when": "there is one list of records to sort"
+    }
+  ],
+  "docs": {
+    "section": "tables"
+  }
 }

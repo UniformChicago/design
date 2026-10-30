@@ -4,6 +4,40 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
+## Use when
+
+You show one home or one record as a tile that people scan in a list and open with a single tap.
+
+## Use instead
+
+- `facts` when the home is already open and its details need a plain list, not a tile.
+- `table` when people compare many records by column and sort them.
+- `panel` when you group a few lines of text that are not a record, such as a note or a checklist.
+
+## Where it lives
+
+The search results, the saved homes list, the map's result list and the similar-homes strip on a listing page: anywhere a buyer scans many homes quickly.
+
+## What it balances
+
+- The photo sells the home, but the price and status must still read when the photo is missing.
+- The whole tile is one target, yet save and menu buttons must keep their own taps.
+- Every tile in a row should look alike, while listings differ in how much they have to say.
+
+## Contains
+
+`status`
+
+## Used inside
+
+`layout`, `map-list`, `property-detail`
+
+## When not to use it
+
+- For a home that is already open: use its detail page and a facts list.
+- For comparing numbers across many homes: a table reads faster.
+- As a button: a card with no link or action is just a panel.
+
 ## States
 
 - default

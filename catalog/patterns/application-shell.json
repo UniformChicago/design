@@ -19,5 +19,17 @@
   "module": "app",
   "marker": "u-app",
   "css": ["app.css", "workspace.css"],
-  "blocks": ["u-app", "u-page-header", "u-workbench", "u-workspace"]
+  "blocks": ["u-app", "u-page-header", "u-workbench", "u-workspace"],
+  "useWhen": "You lay out a signed-in app with navigation and a workspace.",
+  "useInstead": [
+    {
+      "id": "site-shell",
+      "when": "you build a documentation-style site"
+    }
+  ],
+  "docs": {
+    "sub": "Patterns",
+    "keywords": "app layout, sidebar navigation, workspace, dashboard frame, mobile menu",
+    "live": "workflows/index.html"
+  }
 }

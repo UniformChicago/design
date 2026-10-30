@@ -10,7 +10,7 @@ export const designTools = Object.freeze(
       name: "list_design",
       title: "List design entries",
       description:
-        "List component and pattern ids, titles and maturity, optionally filtered by a text query.",
+        "List component and pattern ids, titles, maturity and when to use each, optionally filtered by a text query.",
       inputSchema: { type: "object", properties: { query: { type: "string", maxLength: 500 } } },
     },
     {
@@ -73,10 +73,10 @@ export function createDesignApi(catalog) {
         version: catalog.version,
         components: catalog.components
           .filter((x) => `${x.id} ${x.title} ${x.purpose}`.toLowerCase().includes(query.toLowerCase()))
-          .map(({ id, title, maturity }) => ({ id, title, maturity })),
+          .map(({ id, title, maturity, useWhen }) => ({ id, title, maturity, ...(useWhen && { useWhen }) })),
         patterns: catalog.patterns
           .filter((x) => `${x.id} ${x.title} ${x.purpose}`.toLowerCase().includes(query.toLowerCase()))
-          .map(({ id, title, maturity }) => ({ id, title, maturity })),
+          .map(({ id, title, maturity, useWhen }) => ({ id, title, maturity, ...(useWhen && { useWhen }) })),
       };
     },
     get_component: ({ id }) => get("components", id),

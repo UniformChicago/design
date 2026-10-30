@@ -22,5 +22,12 @@
   "css": ["skeleton.css"],
   "blocks": ["u-skeleton"],
   "behavior": ["interactions/parts/loading.js"],
-  "strings": ["loading.busy"]
+  "strings": ["loading.busy"],
+  "useWhen": "Content takes more than a moment to arrive.",
+  "useInstead": [
+    {
+      "id": "progress",
+      "when": "you know how far along it is"
+    }
+  ]
 }

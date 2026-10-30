@@ -4,6 +4,14 @@
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
+## Use when
+
+A setting takes effect the moment it is flipped.
+
+## Use instead
+
+- `choice` when the choice is saved with a form.
+
 ## States
 
 - off

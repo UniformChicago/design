@@ -8,7 +8,7 @@
   "module": "site",
   "css": ["shell.css"],
   "blocks": ["u-shell-header", "u-shell-layout", "u-shell-main"],
-  "useWhen": "you build a documentation-style or marketing site with a sticky header above a page-width main area. For a signed-in application use the application-shell pattern instead.",
+  "useWhen": "You build a documentation-style site with a sticky header.",
   "requirements": [
     "Load design.css only; the shell is in the site module and needs no script.",
     "u-shell-header: put it directly inside <body class=\"u-root\">, before the layout. It is sticky, 64px high and frosted; items sit in a row, and u-shell-header__actions pushes its buttons to the inline end. Put the skip link before it and the site's navigation (a navbar or links) inside it.",
@@ -34,5 +34,14 @@
         "</div>"
       ]
     }
-  ]
+  ],
+  "useInstead": [
+    {
+      "id": "application-shell",
+      "when": "you build a signed-in app"
+    }
+  ],
+  "docs": {
+    "keywords": "header, page width, shell, documentation site, sticky header"
+  }
 }

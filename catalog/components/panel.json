@@ -26,7 +26,7 @@
   "module": "core",
   "css": ["panel.css"],
   "blocks": ["u-panel"],
-  "useWhen": "you group a few related lines into a readable surface: a checklist, a note, a status message. For one record shown as a listing use the card; for a repeated set of records use a table or a grid of cards.",
+  "useWhen": "Content belongs together and needs a visible edge.",
   "recipes": [
     {
       "title": "A section panel with a meaning",
@@ -36,6 +36,16 @@
         "  <p>Order it before the November 25 closing.</p>",
         "</section>"
       ]
+    }
+  ],
+  "useInstead": [
+    {
+      "id": "card",
+      "when": "you show one record as a listing"
+    },
+    {
+      "id": "table",
+      "when": "you show a repeated set of records"
     }
   ]
 }

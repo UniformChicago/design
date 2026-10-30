@@ -141,6 +141,28 @@ test("tools/list is designTools plus generate_theme and doctor, read-only and cl
   }
 });
 
+test("the catalog tools return the pattern-language fields", async () => {
+  const s = start();
+  s.send(call(1, "list_design", { query: "card" }));
+  s.send(call(2, "get_component", { id: "card" }));
+  s.send(call(3, "get_pattern", { id: "map-list" }));
+  s.send(call(4, "get_recipe", { id: "map-list" }));
+  s.send(call(5, "get_component", { id: "tabs" }));
+  const { messages } = await s.finish();
+  const [list, card, mapList, recipe, tabs] = messages.map(payload);
+  const listed = list.components.find((c) => c.id === "card");
+  assert.equal(listed.useWhen, catalog.components.find((c) => c.id === "card").useWhen);
+  for (const field of ["useWhen", "useInstead", "context", "forces", "relationships", "whenNotToUse"]) {
+    assert.ok(card[field], `get_component card: ${field}`);
+    assert.ok(mapList[field], `get_pattern map-list: ${field}`);
+    assert.ok(recipe.pattern[field], `get_recipe map-list: ${field}`);
+  }
+  assert.ok(card.useInstead.every((a) => a.id && a.when));
+  assert.ok(card.relationships.containedBy.includes("map-list"));
+  // An entry still on the allowlist answers with what it has: a use-when and its alternatives.
+  assert.ok(tabs.useWhen && Array.isArray(tabs.useInstead));
+});
+
 test("each catalog tool returns what the shared API returns", async () => {
   const api = createDesignApi(catalog);
   const s = start();
