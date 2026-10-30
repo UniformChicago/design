@@ -141,9 +141,7 @@ for (const id of COMPLETE) {
 
 test("every reference page shows the full pattern language", async ({ page }) => {
   // The allowlist is empty: every entry carries every field, so every page shows them.
-  const ids = JSON.parse(
-    readFileSync(new URL("../dist/catalog.json", import.meta.url), "utf8"),
-  ).components.map((entry) => entry.id);
+  expect(ids).toHaveLength(63);
   for (const id of ids) {
     await page.goto(`${SITE}/docs/${id}/`);
     const guide = page.locator("#dp-guide");
