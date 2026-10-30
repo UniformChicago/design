@@ -38,3 +38,17 @@ test("npx runs the packed tarball offline: --version and init", () => {
     rmSync(work, { recursive: true, force: true });
   }
 });
+
+test("the npm tarball ships no sample photos, panoramas or tour clips", () => {
+  const out = execFileSync("npm", ["pack", "--dry-run", "--json"], {
+    cwd: ROOT,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+  const files = JSON.parse(out)[0].files.map((f) => f.path);
+  assert.ok(files.length > 100, "the file list was read");
+  assert.deepEqual(
+    files.filter((f) => /(^|\/)(site|media)\//.test(f) || /\.(webp|jpe?g|mp4|webm|mov)$/i.test(f)),
+    [],
+  );
+});

@@ -2,7 +2,16 @@
 // project with zero missing local references and a map that reads its records with the kit's own reader.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readdirSync, readFileSync, rmSync, statSync, unlinkSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  writeFileSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  unlinkSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, relative, resolve, sep } from "node:path";
 import { run, temp } from "./cli-helpers.mjs";
@@ -114,14 +123,22 @@ test("doctor reports a deleted local image as a missing-resource finding", async
   const cwd = temp();
   assert.equal((await run(["init", "app", "--map"], cwd)).code, 0);
   const dir = join(cwd, "app");
-  const victim = "uniform/media/bungalow/exterior-front-960.jpg";
-  assert.ok(existsSync(join(dir, victim)), "the scaffold ships the photo");
-  unlinkSync(join(dir, victim));
+  // An adopter adds a photo, then deletes the file: doctor names it.
+  const photo = join(dir, "photos/kitchen.jpg");
+  mkdirSync(dirname(photo), { recursive: true });
+  writeFileSync(photo, "x");
+  const page = join(dir, "index.html");
+  writeFileSync(
+    page,
+    readFileSync(page, "utf8").replace("</main>", '<img src="photos/kitchen.jpg" alt="" /></main>'),
+  );
+  assert.deepEqual(missingRefs(dir), []);
+  unlinkSync(photo);
   const doctor = await run(["doctor", "app", "--json"], cwd);
   const report = JSON.parse(doctor.out);
   const found = report.findings.filter((f) => f.kind === "missing-resource");
   assert.ok(found.length >= 1, JSON.stringify(report.findings, null, 1));
-  assert.match(found[0].message, /exterior-front-960\.jpg/);
+  assert.match(found[0].message, /photos\/kitchen\.jpg/);
   assert.equal(found[0].severity, "error");
   assert.equal(doctor.code, 1);
   rmSync(cwd, { recursive: true, force: true });
@@ -191,4 +208,24 @@ test("plain init writes one coherent starter, not a state showcase", async () =>
   for (const [, id] of page.matchAll(/href="#([\w-]+)"/g)) assert.match(page, new RegExp(`id="${id}"`), id);
   assert.doesNotMatch(page, /<script/);
   assert.match(page, /<form[^>]*>[\s\S]*type="submit"/);
+});
+
+test("init --map ships no sample photos and every card carries one labelled placeholder", async () => {
+  const cwd = temp();
+  assert.equal((await run(["init", "app", "--map"], cwd)).code, 0);
+  const dir = join(cwd, "app");
+  assert.deepEqual(
+    walk(dir).filter((f) => /\.(webp|jpe?g|png|mp4)$/i.test(f)),
+    [],
+    "no photo files",
+  );
+  const page = readFileSync(join(dir, "index.html"), "utf8");
+  const cards = page.match(/<article[^>]*data-u-record/g).length;
+  for (const [card] of page.matchAll(/<article[\s\S]*?<\/article>/g))
+    assert.doesNotMatch(card, /<img\b/, "no card image until the adopter adds one");
+  assert.doesNotMatch(page, /data:|media\/|AI-generated/);
+  assert.equal(page.match(/<span>Add listing photo<\/span>/g).length, cards);
+  assert.equal(page.match(/<svg class="u-card__placeholder-art"[^>]*aria-hidden="true"/g).length, cards);
+  assert.match(page, /<!--[\s\S]*?data-u-photos[\s\S]*?-->/, "a comment shows where the image URLs go");
+  assert.match(page, /<!--[\s\S]*?\bsrc\b[\s\S]*?-->/);
 });

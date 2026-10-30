@@ -162,6 +162,39 @@ export function localize(markup, { base, folders, pageLinks, copy }) {
   });
 }
 
+// The kit ships no sample photos. Each card gets one labelled placeholder in place of its photo (an inline
+// svg in currentColor, so it follows the theme; the label is real text), the hidden photo lists go, and one
+// comment says where the adopter's image URLs belong.
+const PLACEHOLDER = `<div class="u-card__placeholder">
+  <svg class="u-card__placeholder-art" viewBox="0 0 96 72" aria-hidden="true" focusable="false">
+    <rect x="2" y="2" width="92" height="68" rx="2" />
+    <path d="M10 2v6M2 10h6M86 2v6M94 10h-6M10 70v-6M2 62h6M86 70v-6M94 62h-6" />
+    <path d="M26 54V36l22-14 22 14v18zM42 54V43h12v11M18 54h60" />
+  </svg>
+  <span>Add listing photo</span>
+</div>`;
+const PHOTO_COMMENT = `<!-- Photos: every card shows a placeholder. Put your image URL in the src attribute of an img element
+     (width 960, height 640, loading lazy) where the placeholder is, inside .u-card__media. For the photo
+     viewer, add a hidden ul with the data-u-photos attribute to the card: each li holds a link whose href is
+     the full-size URL (data-u-room names the room) around an img of the thumbnail. With live data, set the
+     image field of each item you pass to setData(). -->`;
+export function withoutPhotos(markup) {
+  const lines = (text, pad) =>
+    text
+      .split("\n")
+      .map((line, i) => (i ? pad + line : line))
+      .join("\n");
+  return markup
+    .replace(/\s*<ul data-u-photos hidden>[\s\S]*?<\/ul>/g, "")
+    .replace("Example data · AI-generated photos", "Example data")
+    .replace(/^([ \t]*)(<div class="u-card__media">\s*)<img\b[^>]*>/gm, (_, pad, open) => {
+      return `${pad}${open.trimEnd()}\n${pad}  ${lines(PLACEHOLDER, `${pad}  `)}`;
+    })
+    .replace(/^([ \t]*)(<div class="u-map__results"[^>]*>)/m, (_, pad, open) => {
+      return `${pad}${open}\n${pad}  ${lines(PHOTO_COMMENT, `${pad}  `)}`;
+    });
+}
+
 const markupOf = (id) =>
   entries()
     .find((e) => e.id === id)
@@ -248,9 +281,9 @@ export async function init(args, io) {
   if (map) {
     // Every local reference in the pattern (photos, the icon sprite, links to pages the adopter adds) is
     // copied next to the page and rewritten; the pattern's integration block says what it needs.
-    body = localize(markupOf("map-list"), {
+    body = localize(withoutPhotos(markupOf("map-list")), {
       base: assetsBase,
-      folders: ["gallery", ...(map.integration.assets || [])],
+      folders: map.integration.assets || [],
       pageLinks: map.integration.pageLinks,
       copy: (file) => {
         if (!writes.some((w) => w.path === join(assetsDir, file))) copy(file);
