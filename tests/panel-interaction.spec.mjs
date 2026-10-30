@@ -280,7 +280,7 @@ test.describe("right-to-left", () => {
     await page.locator('[data-u-select="courtyard"]').click();
     const card = page.locator('[data-u-record="courtyard"]');
     await expect(card).toHaveAttribute("data-u-state", "selected");
-    await expect(card.locator(".u-card__selected")).toBeVisible();
+    await expect(card.locator(".u-card__selected")).toHaveCount(0);
     await rtl(page);
     // Fresh elements with the kit classes, so the check does not depend on a closed dialog or a hidden state
     // having a box (a phone project hides the chevrons altogether).

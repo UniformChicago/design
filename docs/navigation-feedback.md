@@ -43,14 +43,16 @@ A status tag (`u-tag--ok`, `--warn`, `--danger`, `--info`), every callout varian
 
 Dialog, sheet, popover, menu and toast are one family: they differ in size and anchor, and share a surface, an elevation per size, a title role (`u-overlay__title`), a close control at the inline end (`u-overlay__close`, a `.u-icon-button`) and a footer with the primary action at the inline end (`u-overlay__footer`).
 
-| Use a...                | When                                    | Example                                   |
-| ----------------------- | --------------------------------------- | ----------------------------------------- |
-| Dialog (`u-dialog`)     | A blocking decision                     | Delete this listing? (`u-dialog--danger`) |
-| Sheet (`u-sheet`)       | A task with several fields              | Filters, an offer form                    |
-| Popover (`u-popover`)   | Extra information not needed to proceed | What "price" includes                     |
-| Menu (`u-context-menu`) | Actions on one item                     | Save, share, hide on a card               |
-| Toast (`toast()`)       | Confirms something done, with Undo      | "Listing archived." Undo                  |
-| Callout (`u-callout`)   | A persistent state                      | "Prices are from last week."              |
+| Use a...                | When                                         | Example                                   |
+| ----------------------- | -------------------------------------------- | ----------------------------------------- |
+| Dialog (`u-dialog`)     | A blocking decision                          | Delete this listing? (`u-dialog--danger`) |
+| Sheet (`u-sheet`)       | A task with several fields, or phone details | Filters, an offer form, selected home     |
+| Popover (`u-popover`)   | Extra information not needed to proceed      | What "price" includes                     |
+| Menu (`u-context-menu`) | Actions on one item                          | Save, share, hide on a card               |
+| Toast (`toast()`)       | Confirms something done, with Undo           | "Listing archived." Undo                  |
+| Callout (`u-callout`)   | A persistent state                           | "Prices are from last week."              |
+
+Desktop map results use a details pane in place of the map, with **Show map** returning to the same map and keeping the selected home. On phones the same details use a sheet. Overlay headers are opaque; the desktop details body scrolls below its title.
 
 A destructive dialog labels its primary with the verb and the object (`Delete sample`), uses `u-button--danger`, and leaves the quiet cancel as the first focus.
 

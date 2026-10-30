@@ -1,6 +1,6 @@
 /* Property search: the map-and-list layout. A compact app bar (search, filter chips, the result headline and the
    shortlist count) sits over a full-height layout. From 48em the list of listing cards (u-card--horizontal)
-   sits beside a map that stays in place, and the selected home opens in a panel at the map's inline end. On a
+   sits beside a map; selecting a home replaces that pane with its details. On a
    phone the map comes first with a peek row of cards under it, a pinned Map | List switch in thumb reach,
    and the details are the kit's sheet. */
 /* The custom element wraps the static markup and adds no box of its own. */
@@ -103,7 +103,7 @@ u-map-list {
   gap: var(--u-space-3);
 }
 
-/* The map and its details share one stage: the panel opens over the map's inline end. */
+/* The map and its details share one stage; desktop shows one pane at a time. */
 .u-map__stage {
   position: relative;
   min-inline-size: 0;
@@ -282,9 +282,10 @@ u-map-list {
   font-variant-numeric: tabular-nums;
 }
 
-/* From 48em the details are a panel of the page at the map's inline end, above the fold with the map. */
+/* From 48em the details replace the map pane; their body scrolls below the header. */
 @media (min-width: 48em) {
-  .u-map__views {
+  .u-map__views,
+  .u-map__dismiss {
     display: none;
   }
   /* A row's photo fills the card's height beside the details: no empty strip under it. */
@@ -295,47 +296,44 @@ u-map-list {
   }
   .u-map__selection {
     position: absolute;
-    inset-block: var(--u-space-3);
-    inset-inline-end: var(--u-space-3);
-    z-index: var(--u-z-raised);
-    inline-size: min(22rem, calc(100% - var(--u-space-6)));
+    inset: 0;
+    min-inline-size: 0;
     display: flex;
   }
-  .u-map__selection[data-u-open="false"] {
+  .u-map__selection:not([data-u-open="true"]) {
     display: none;
   }
-  /* The panel covers the map's inline end: the map's own controls stay clear of it. */
-  .u-map__stage:has(> .u-map__selection[data-u-open="true"]) {
-    --u-map-panel: calc(22rem + var(--u-space-3) * 2);
-  }
-  .u-map__surface .maplibregl-ctrl-top-right {
-    /* The renderer's own sheet sets right: 0; this wins only to clear the panel. */
-    inset-inline-end: var(--u-map-panel, 0px) !important;
+  /* Keep the renderer mounted at its original size, including its camera and selection. */
+  .u-map__stage:has(> .u-map__selection[data-u-open="true"]) > .u-map__surface {
+    visibility: hidden;
   }
   .u-map__selection > .u-map__sheet {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-inline-size: 0;
-    overflow: auto;
-    overscroll-behavior: contain;
+    min-block-size: 0;
+    overflow: hidden;
     box-sizing: border-box;
-    padding: var(--u-space-4) var(--u-space-5) 0;
+    padding: var(--u-space-4) var(--u-space-5) var(--u-space-5);
     border: 1px solid var(--u-color-border);
     border-radius: var(--u-radius-lg);
     background: var(--u-color-surface-raised);
-    box-shadow: var(--u-elevation-3);
+  }
+  .u-map__sheet > .u-map__detail {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
   }
   .u-map__sheet > * {
     flex-shrink: 0;
   }
   .u-map__sheet > .u-overlay__header {
-    position: sticky;
-    inset-block-start: 0;
-    z-index: var(--u-z-sticky);
-    margin-block: calc(var(--u-space-4) * -1) var(--u-space-2);
-    padding-block: var(--u-space-4) var(--u-space-2);
-    background: inherit;
+    flex: none;
+    margin-block: 0 var(--u-space-4);
+    background: var(--u-overlay-surface);
   }
   .u-map__sheet > .u-overlay__footer {
     margin-block-start: auto;
@@ -346,6 +344,9 @@ u-map-list {
    in its dialog where it is written, so the section is only its place-holder, and it brings the snap positions,
    the grab handle, the close button and the inert page. Only the look of the content is the map's. */
 @media (max-width: 47.99em) {
+  [data-u-map-back] {
+    display: none;
+  }
   .u-map__selection:has(> .u-sheet__dialog) {
     display: contents;
   }

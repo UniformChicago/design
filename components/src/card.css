@@ -130,15 +130,17 @@
 }
 
 .u-card__facts > li {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--u-space-2);
+  /* Plain text flow: the number and its unit are separated by the one real space in the markup. A flex gap
+     here made "3  bd" with a double gap, because flex drops the space and adds its own. */
+  display: block;
 }
 
 .u-card__facts svg {
-  flex: none;
+  display: inline-block;
+  vertical-align: -0.25em;
   inline-size: 1.25em;
   block-size: 1.25em;
+  margin-inline-end: var(--u-space-2);
   color: var(--u-color-on-surface-muted);
 }
 
@@ -208,7 +210,7 @@
   }
 }
 
-/* Selected: a heavier edge and a written mark, so selection does not rest on color. */
+/* Selected: a heavier inset edge, paired with current/pressed semantics on the card control. */
 .u-card__selected {
   display: none;
 }
@@ -220,7 +222,7 @@
 
 .u-card[data-u-state="selected"] .u-card__selected {
   display: inline-block;
-  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
 }
 
 /* No longer available: the photo is muted and the tag says so. */

@@ -80,8 +80,9 @@ export async function inPage({ enabled, width }) {
       const cs = getComputedStyle(el);
       if (cs.position !== "sticky" && cs.position !== "fixed") continue;
       if (cs.pointerEvents === "none" || !visible(el)) continue;
-      if (el.closest("dialog:not([open]), [hidden], .u-backdrop, .u-sheet") || el.matches(".u-backdrop"))
-        continue;
+      if (el.closest("dialog:not([open]), [hidden], .u-backdrop") || el.matches(".u-backdrop")) continue;
+      // Sheets may be translucent at peek, but their title bars must still hide scrolling media.
+      if (el.closest(".u-sheet") && !el.matches(".u-overlay__header")) continue;
       if (!el.textContent.trim() && !el.querySelector("img, svg, input, button, a, canvas")) continue;
       const a = alpha(cs.backgroundColor);
       const o = Number(cs.opacity);

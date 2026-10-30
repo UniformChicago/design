@@ -230,9 +230,11 @@ test.describe("icon buttons share one shape", () => {
       await page.locator("[data-u-map-dismiss]").waitFor({ state: "attached" });
       // The close control belongs to the details, which open with a selection.
       await page.locator('[data-u-select="courtyard"]').click();
-      await expect(page.locator("[data-u-map-dismiss]")).toBeVisible();
+      const phone = page.viewportSize().width < 768;
+      const control = page.locator(phone ? "[data-u-map-dismiss]" : "[data-u-map-back]");
+      await expect(control).toBeVisible();
       const buttons = await audit(page, path);
-      expect(buttons.some((b) => b.className.includes("u-map__dismiss"))).toBe(true);
+      expect(buttons.some((b) => b.className.includes("u-map__dismiss"))).toBe(phone);
     });
   }
 

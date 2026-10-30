@@ -11,7 +11,7 @@ const dismissSelection = async (page) => {
   if (page.viewportSize().width <= 700) {
     await page.locator("#map-sheet-title").focus();
     await page.keyboard.press("Escape");
-  } else await page.locator(".u-map__sheet .u-overlay__close").click();
+  } else await page.locator("[data-u-map-back]").click();
 };
 const leaveMobileDetails = async (page) => {
   if (page.viewportSize().width <= 700 && (await page.locator("[data-u-selection-facts]").isVisible()))
@@ -206,6 +206,7 @@ test("map failure and retry preserve filters and selection", async ({ page }) =>
   await setMapState(page, "error");
   await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-current", "true");
   await expect(page.locator(".u-map__canvas")).toBeHidden();
+  await page.locator("[data-u-map-back]").click();
   await page.getByRole("button", { name: "Retry map" }).click();
   await setMapState(page, "ready");
   await expect(page.locator(".u-map__canvas")).toBeVisible();
@@ -225,6 +226,7 @@ test("provider style failure retries the request and preserves selection", async
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(base + "map.html");
   await page.locator('[data-u-select="courtyard"]').click();
+  await page.locator("[data-u-map-back]").click();
   await expect(page.getByRole("heading", { name: "The map couldn’t load" })).toBeVisible();
   failed = false;
   await page.getByRole("button", { name: "Retry map" }).click();
@@ -484,7 +486,7 @@ test("property cards select from their photo or text and support keyboard activa
   await page.keyboard.press("Enter");
   await expect(link).toHaveAttribute("aria-current", "true");
   await expect(card).toHaveAttribute("data-u-state", "selected");
-  await expect(card.locator(".u-card__selected")).toHaveText("Selected");
+  await expect(card.locator(".u-card__selected")).toHaveCount(0);
 });
 
 test("property results scroll with hidden scrollbar chrome", async ({ page }) => {
@@ -536,6 +538,7 @@ test("selection without coordinates explains the unchanged map and still opens d
   });
   await page.locator('[data-u-select="townhouse"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("The Charcoal & Brick Rowhouse");
+  if (page.viewportSize().width >= 768) await page.locator("[data-u-map-back]").click();
   await expect(page.locator("[data-u-map-location-status]")).toBeVisible();
   await expect(page.locator("[data-u-map-location-status]")).toContainText("Location unknown");
   await expect(page.locator("[data-u-selection-price]")).toHaveText("$765,000");

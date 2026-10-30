@@ -91,12 +91,12 @@
   z-index: var(--u-z-sticky);
   margin-block: calc(var(--u-space-3) * -1) var(--u-space-2);
   padding-block: var(--u-space-3);
-  background: inherit;
+  background: var(--u-overlay-surface);
 }
 
 .u-sheet__dialog > .u-sheet.u-glass > .u-overlay__header {
   position: static;
-  background: transparent;
+  background: var(--u-overlay-surface);
 }
 
 .u-sheet__dialog > .u-sheet:has(> .u-overlay__footer) {
