@@ -6,15 +6,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A note, warning or result must not be missed.
+You tell the person what happened or what to do next in a message that stays on the page.
 
 ## Use instead
 
-- `toast` when you confirm an action that just happened.
+- `toast` when a short note after an action may fade away.
+- `dialog` when the person must decide before going on.
+- `empty` when a whole area has nothing to show.
+- `status` when you label one record with a small word.
+
+## Where it lives
+
+A saved search confirmation, a warning that a listing changed, an error above a form.
+
+## What it balances
+
+- The message must be seen, yet it should not block the work.
+- The kind of message must not rest on color alone.
+- A message needs a next step, or it only worries people.
 
 ## Used inside
 
 `component-states`
+
+## When not to use it
+
+- For a message that disappears by itself: use a toast.
+- For a choice that must be made: use a dialog.
+- For a label on one record: use status.
 
 ## States
 

@@ -27,7 +27,7 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 
 ## Used inside
 
-`calculator`, `component-states`, `layout`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`
+`calculator`, `component-states`, `date`, `file`, `layout`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`
 
 ## When not to use it
 

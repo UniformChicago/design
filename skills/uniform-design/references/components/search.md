@@ -14,7 +14,7 @@ People look up an area, address or record.
 
 ## Used inside
 
-`searchable-collection`
+`combobox`, `searchable-collection`
 
 ## States
 

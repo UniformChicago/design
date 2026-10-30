@@ -186,15 +186,32 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ### Use when
 
-People follow what happened or what is left to do.
+You show what happened to a deal or a task in the order it happened, each with its time.
 
 ### Use instead
 
-- `table` when the records need sorting.
+- `table` when people need to sort, filter or compare many events by column.
+- `status` when you show only the present state, not the history that led to it.
+
+### Where it lives
+
+The history on a listing or an offer (price changes, showings, status moves) and the to-do list of a transaction.
+
+### What it balances
+
+- A long history is useful, but the newest or most important event must be easy to find.
+- A timestamp says when it happened; a due date says when it must happen, and mixing them misleads.
+- Every event needs a label that makes sense without the others around it.
 
 ### Used inside
 
 `status-dashboard`
+
+### When not to use it
+
+- For a state that holds now: show a status instead.
+- For records people sort or filter: a table reads faster.
+- For a feed that needs paging or grouping: the kit does not sort or page, so your code must.
 
 ### States
 
@@ -276,11 +293,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ### Use when
 
-Pages sit several levels deep.
+People are several levels deep and need to see the path and climb back up one level.
 
 ### Use instead
 
-- `navigation` when the site has only one level.
+- `navigation` when the destinations are the app's main sections, shown as a side rail.
+- `navbar` when the destinations are the site's top-level pages in the header.
+- `tabs` when the choices are views of the same page, not places above it.
+
+### Where it lives
+
+A listing page under its city and neighborhood, or a document inside a transaction folder.
+
+### What it balances
+
+- The whole path helps orientation, but a phone has room for one step up.
+- The last item names where you are, so the page heading must say the same thing.
+- The trail is written by the page, not read from where the person came from.
+
+### When not to use it
+
+- For switching between sections of an app: use navigation or a navbar.
+- For a flat site with one level: a plain back link is enough.
+- For steps in a flow: a progress indicator shows order better.
 
 ### States
 
@@ -337,11 +372,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-A person takes one clear action or moves to another page.
+Someone needs to do something now, such as save, send or confirm, or to follow a clear call to action.
+
+### Use instead
+
+- `switch` when it turns one setting on or off and stays that way.
+- `segmented` when it picks one view out of a few.
+- `navbar` when it only moves to another page: use a link, as the header navigation does.
+- `context-menu` when there are several secondary actions for one item and no room for each.
+
+### Where it lives
+
+Save a search, request a showing, submit an offer, retry a failed load: every action a person takes in the product.
+
+### What it balances
+
+- One main action per view must stand out, yet every action must stay reachable.
+- A busy or blocked button should say why, but stay focusable so people can find out.
+- An icon alone saves space but hides the meaning from anyone who cannot guess it.
 
 ### Used inside
 
-`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+`component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+
+### When not to use it
+
+- For going to another page: use a link, not a button.
+- For a setting that stays on or off: use a switch.
+- For a destructive action with no confirmation: pair it with a dialog first.
 
 ### States
 
@@ -670,11 +728,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ### Use when
 
-Space is tight and photos are browsed in order.
+You show a few photos one at a time in a small space and people swipe or step through them.
 
 ### Use instead
 
-- `gallery` when many photos should show at once.
+- `gallery` when the photos should be seen together, with a lead photo and the rest in a grid.
+- `viewer` when one photo should fill the screen with zoom and a count.
+- `card` when the photos are only the cover of a listing in a list.
+
+### Where it lives
+
+The photo strip on a listing card in search results, and the photo reel at the top of a listing page.
+
+### What it balances
+
+- Swiping is quick, but nothing says how many photos there are unless a count is shown.
+- Photos should be large, yet the next one must hint that it is there.
+- Buttons help mouse and keyboard users, but clutter a small card.
+
+### When not to use it
+
+- For a full set of photos grouped by room: use a gallery.
+- For content that is not photos: use tabs or a list, since a carousel hides the rest.
+- For anything that must be read: do not hide it in a slide.
 
 ### States
 
@@ -802,11 +878,31 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ### Use when
 
-A trend or comparison reads faster as a picture.
+You show how a few numbers compare or change over time, and people read the shape before the digits.
 
 ### Use instead
 
-- `table` when people need exact values.
+- `table` when exact values matter more than the shape.
+- `stats` when one number and its change tell the whole story.
+- `matrix` when you compare two to four homes across several attributes.
+- `progress` when you show one task moving toward a finish.
+
+### Where it lives
+
+Price history of a home, median price by month for a neighborhood, a small trend beside a market number.
+
+### What it balances
+
+- A chart shows the shape at a glance, but cannot say each value as clearly as text.
+- Color separates series, yet it can never be the only cue.
+- A missing value must show as unknown, never as zero.
+- Labels need room, so at a narrow width some must give way.
+
+### When not to use it
+
+- For one figure with its change: use stats.
+- For exact lookup or sorting: use a table.
+- For more than three series: split it into several charts.
 
 ### States
 
@@ -1371,15 +1467,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-A person picks from a few options or turns a setting on or off.
+People pick any number of options from a short list, or exactly one from a few, and all options should stay in view.
 
 ### Use instead
 
-- `select` when the list is long.
+- `segmented` when one choice switches the view or the sort of what is on screen.
+- `select` when there are many options and showing them all would crowd the form.
+- `switch` when one setting turns on or off right away.
+
+### Where it lives
+
+Filters such as property types or must-have features, and answers on an intake form such as how you want to be contacted.
+
+### What it balances
+
+- Showing every option helps people compare, but a long list takes over the page.
+- A big tappable label is easier to hit than a small box.
+- Several options are one question, so the group needs one name and one error.
 
 ### Used inside
 
 `calculator`, `multi-step-intake`
+
+### When not to use it
+
+- For more than about seven options: use a select or a combobox.
+- For an immediate on or off setting: use a switch.
+- For a view or sort that changes the page at once: segmented reads better.
 
 ### States
 
@@ -1448,15 +1562,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ### Use when
 
-People type an area or address and pick a suggestion.
+People type to find an area or address and pick a suggestion, or keep what they typed.
 
 ### Use instead
 
-- `select` when the list is short and fixed.
+- `search` when people look for results across the product, not fill in one value.
+- `select` when the list is short and fixed, and people should only pick from it.
+- `field` when people type free text and nothing needs suggesting.
+
+### Where it lives
+
+The location box on a search, an address on a form, a neighborhood filter.
+
+### What it balances
+
+- Suggestions save typing, yet people must still be able to enter what they mean.
+- Keyboard and screen reader users need the same picking as a mouse.
+- Asking a server on every key press is slow, so requests wait for a pause.
+
+### Contains
+
+`search`
 
 ### Used inside
 
 `multi-step-intake`
+
+### When not to use it
+
+- For a short fixed list: use a select.
+- For searching a whole site: use search.
+- For a value that must come only from a list: check it on the server, because typed text is allowed.
 
 ### States
 
@@ -1555,15 +1691,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ### Use when
 
-An item has several secondary actions.
+Actions apply to one item and you want them one press away without crowding the row.
 
 ### Use instead
 
-- `button` when the action is the main one.
+- `popover` when you show information or a small form, not a list of actions.
+- `button` when there are one or two actions that deserve to be always visible.
+- `dialog` when the action needs a decision, explanation or confirmation.
+- `select` when the person picks a value for a field, not an action.
+
+### Where it lives
+
+A saved home or a document row: share, save to a list, hide, report.
+
+### What it balances
+
+- Hiding actions keeps rows clean, but hidden actions are harder to find.
+- Press and hold and right-click are quick for some, unknown to others, so a visible opener must always exist.
+- Menu items must be large enough to hit on touch.
 
 ### Used inside
 
 `map-list`
+
+### When not to use it
+
+- For the main action of a row: show a button.
+- For actions that exist only in the menu: add a visible opener and an ordinary way to do each.
+- For a long or nested set of choices: use a page or a sheet.
 
 ### States
 
@@ -1626,11 +1781,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ### Use when
 
-A person picks a day or a span of days.
+People enter a date, a time, or a start and end date, and the browser's picker is enough.
 
 ### Use instead
 
-- `select` when only a month or year is needed.
+- `slider` when people pick a number in a range, not a date.
+- `select` when a few fixed dates are offered.
+- `field` when the date is free text, such as a rough year.
+
+### Where it lives
+
+Move-in date, showing time, tour dates and the open-house window.
+
+### What it balances
+
+- The native picker is familiar and accessible, but looks different in each browser.
+- A range must refuse an end before the start without nagging.
+- A date has no time zone, so a time with a zone needs your own handling.
+
+### Contains
+
+`field`
+
+### When not to use it
+
+- For choosing from a few fixed times: use a select or choice.
+- For an approximate or unknown date: use a text field and explain the format.
+- For a calendar of availability: this is only a field, not a booking grid.
 
 ### States
 
@@ -1872,15 +2049,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-There are no records, results or notifications.
+A list or area has nothing to show and the person needs to know why and what to do next.
 
 ### Use instead
 
-- `feedback` when the situation is an error.
+- `skeleton` when the content is still loading and will appear.
+- `feedback` when the page has a result or a problem, but the area is not empty.
+- `toast` when a quick message after an action is enough.
+
+### Where it lives
+
+A saved homes list with no homes, a search with no matching listings, or a list that failed to load.
+
+### What it balances
+
+- No data, no matching results and a failed request are different, and each needs its own words.
+- An empty area should help, but must not scold.
+- A failure needs a retry; an empty list may need a way to begin.
+
+### Contains
+
+`button`, `icon`
 
 ### Used inside
 
 `component-states`, `map-list`, `searchable-collection`, `status-dashboard`
+
+### When not to use it
+
+- For content that is loading: use a skeleton.
+- For a notice above content that exists: use feedback.
+- When a page is only slightly empty: show the content that there is.
 
 ### States
 
@@ -1944,15 +2143,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-You show a few details about one thing.
+You list stable details of one home or deal as label and value pairs.
 
 ### Use instead
 
-- `table` when you compare many records.
+- `table` when you compare the same facts across many homes.
+- `stats` when one or two figures lead the page and need emphasis.
+- `property` when you describe a property as a whole block on a page.
+- `card` when the home appears as a tile in a list.
+
+### Where it lives
+
+The details on a listing page (beds, baths, year built, taxes) and the terms of an offer.
+
+### What it balances
+
+- Every blank means something different: unknown, not applicable, withheld or zero.
+- Short pairs scan fast, but a value often needs a unit or an estimate note.
+- Two columns use width well, yet a narrow screen needs one.
 
 ### Used inside
 
 `multi-step-intake`, `property-detail`
+
+### When not to use it
+
+- For many homes side by side: use a table or a matrix.
+- For a figure that changes over time: use a chart.
+- For prose about the home: write text, not pairs.
 
 ### States
 
@@ -2033,15 +2251,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-A note, warning or result must not be missed.
+You tell the person what happened or what to do next in a message that stays on the page.
 
 ### Use instead
 
-- `toast` when you confirm an action that just happened.
+- `toast` when a short note after an action may fade away.
+- `dialog` when the person must decide before going on.
+- `empty` when a whole area has nothing to show.
+- `status` when you label one record with a small word.
+
+### Where it lives
+
+A saved search confirmation, a warning that a listing changed, an error above a form.
+
+### What it balances
+
+- The message must be seen, yet it should not block the work.
+- The kind of message must not rest on color alone.
+- A message needs a next step, or it only worries people.
 
 ### Used inside
 
 `component-states`
+
+### When not to use it
+
+- For a message that disappears by itself: use a toast.
+- For a choice that must be made: use a dialog.
+- For a label on one record: use status.
 
 ### States
 
@@ -2128,7 +2365,7 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 
 ### Used inside
 
-`calculator`, `component-states`, `layout`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`
+`calculator`, `component-states`, `date`, `file`, `layout`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`
 
 ### When not to use it
 
@@ -2290,7 +2527,32 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-A person attaches documents or photos.
+People choose a file from their device and you check its name, type and size before it is sent.
+
+### Use instead
+
+- `field` when the answer is typed text, not a document.
+- `button` when your page starts an upload or an action and does not read a chosen file.
+
+### Where it lives
+
+Uploading a signed document, a proof of funds or a photo to an offer or a profile.
+
+### What it balances
+
+- Early checks save time, but only the server can truly trust a file.
+- Errors need to be announced, not only shown.
+- Files are large, so the page must not read them.
+
+### Contains
+
+`field`
+
+### When not to use it
+
+- As the only check: the server must validate and authorize the file.
+- For files that are not PDFs under 5 MB: the controller does not accept them.
+- For uploading many files: it checks only the first one.
 
 ### States
 
@@ -2354,15 +2616,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ### Use when
 
-A listing has more than a few photos.
+You show the photos of one home together, with a lead photo, and let people open any of them full screen.
 
 ### Use instead
 
-- `carousel` when one photo at a time is enough.
+- `carousel` when the photos live in a small space and are stepped through one by one.
+- `viewer` when one photo already chosen should fill the screen.
+- `card` when the photo is only the cover of a listing tile.
+
+### Where it lives
+
+The photo area at the top of a listing page, grouped by room for a long listing.
+
+### What it balances
+
+- The lead photo sells the home, but people want to see all of them quickly.
+- Many photos need grouping, or they become a wall.
+- Photos load slowly, so space must be kept for them.
 
 ### Used inside
 
 `property-detail`
+
+### When not to use it
+
+- For one photo in a list tile: use a card.
+- For a handful of photos in a tight space: use a carousel.
+- For a floor plan with points: use hotspots.
 
 ### States
 
@@ -2601,11 +2881,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ### Use when
 
-Details belong to places on a plan.
+You mark points on a floor plan or site plan and each point has a short note.
 
 ### Use instead
 
-- `facts` when the places need no drawing.
+- `gallery` when you show photos, not a plan.
+- `facts` when the details apply to the whole home, not to places on it.
+- `tour` when you walk people through a page or feature in order.
+
+### Where it lives
+
+A floor plan with rooms marked, a lot map with the garage and well, a site plan of a new build.
+
+### What it balances
+
+- Markers need to be close to the spot, but not cover each other.
+- The list is the real content, and the markers are a help.
+- The plan is a picture, so the positions do not flip for right-to-left text.
+
+### When not to use it
+
+- For a map of homes: use the map pattern.
+- For photos: use a gallery.
+- For many close points: they overlap, so group them in the list.
 
 ### States
 
@@ -2699,11 +2997,32 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-A label or control wants a glyph in the current text color.
+A small picture supports a word or stands for a well-known action.
+
+### Use instead
+
+- `status` when the icon would report a state, which needs a word and a shape.
+- `button` when the icon starts an action and needs a name and a tap target.
+
+### Where it lives
+
+Beside nav items and facts, inside buttons, and as the marker for a status.
+
+### What it balances
+
+- An icon is quick to read, but its meaning is not the same for everyone.
+- The same icon must look right at 16, 20 and 24.
+- A picture can imply a fact it does not prove.
 
 ### Used inside
 
-`application-shell`, `property-detail`
+`application-shell`, `empty`, `property-detail`
+
+### When not to use it
+
+- On its own, if the meaning is not obvious: add a visible label.
+- To carry the only meaning of a status: pair it with words.
+- As a decoration: if it adds nothing, leave it out.
 
 ### States
 
@@ -2787,11 +3106,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
 ### Use when
 
-You show who an item belongs to.
+You show who a person or organization is and how they relate to this deal or page.
+
+### Use instead
+
+- `card` when the thing shown is a property, not a person.
+- `facts` when you list details about a record, not who it is.
+- `status` when you only need a small label such as Verified.
+
+### Where it lives
+
+The listing agent, the buyer on an offer, the lender or the title company on a transaction.
+
+### What it balances
+
+- A name and photo are friendly, but the relationship is what matters.
+- Photos may be missing or fail, so the name has to stand alone.
+- Names can be very long.
 
 ### Used inside
 
 `property-detail`, `searchable-collection`, `status-dashboard`
+
+### When not to use it
+
+- To prove identity: the kit shows what it is given and verifies nothing.
+- For a list of many people: use a table.
+- For a bare label such as a role: use status.
 
 ### States
 
@@ -2841,11 +3182,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ### Use when
 
-Two to four records are compared on shared attributes.
+You compare two to four homes across the same rows, and the best value in each row should be easy to see.
 
 ### Use instead
 
-- `table` when there is one list of records to sort.
+- `table` when you have more records, or you need sorting and many columns.
+- `charts` when you show one measure over time or by category.
+- `facts` when you describe a single home.
+
+### Where it lives
+
+Compare shortlisted homes by price, size, taxes and years since built before deciding.
+
+### What it balances
+
+- Bars show size, but each row needs its own scale from zero.
+- The best value depends on the row: lower can win.
+- A missing value must not look like zero.
+
+### When not to use it
+
+- For more than four homes: use a table.
+- For values that can be negative: bars cannot show them.
+- For one home: use facts.
 
 ### States
 
@@ -3164,11 +3523,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ### Use when
 
-The top of every page lists its main destinations.
+A site or app has a handful of main destinations to show in its header.
 
 ### Use instead
 
-- `navigation` when a long list needs side navigation.
+- `navigation` when you need a side rail that shows where you are in a large app.
+- `breadcrumbs` when the page sits deep in a path and people want to climb up.
+- `tabs` when the choices are views of one page.
+
+### Where it lives
+
+The header of the public site and of the app: Buy, Sell, Saved homes, Account.
+
+### What it balances
+
+- Every destination in view helps, but a phone has no room for them.
+- The current page must be clear.
+- A menu hides destinations, so keep the list short.
+
+### When not to use it
+
+- For menus with sub-menus: the navbar has one level only.
+- For switching views on one page: use tabs.
+- For many app sections: use navigation, the side rail.
 
 ### States
 
@@ -3237,15 +3614,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ### Use when
 
-People move between the pages of a site or app.
+People work inside a large app and need to see where they are and to jump between its sections, or skip past repeated links.
 
 ### Use instead
 
-- `tabs` when the views share one page.
+- `navbar` when the destinations are few and belong in the header.
+- `breadcrumbs` when you show the path to a page.
+- `tabs` when you switch between views of one page.
+
+### Where it lives
+
+The side rail of the agent or investor workspace, with a skip link at the top of every page.
+
+### What it balances
+
+- A rail stays visible for orientation but takes width from the work.
+- The current item must be unmistakable.
+- Keyboard users should not tab through the rail on every page.
 
 ### Used inside
 
 `application-shell`
+
+### When not to use it
+
+- For a few site pages in a header: use a navbar.
+- For nested menus: the kit has none; keep the rail flat.
+- For a path: use breadcrumbs.
 
 ### States
 
@@ -3883,7 +4278,7 @@ People look up an area, address or record.
 
 ### Used inside
 
-`searchable-collection`
+`combobox`, `searchable-collection`
 
 ### States
 

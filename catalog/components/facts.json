@@ -31,11 +31,37 @@
   "module": "core",
   "css": ["facts.css"],
   "blocks": ["u-facts"],
-  "useWhen": "You show a few details about one thing.",
+  "useWhen": "You list stable details of one home or deal as label and value pairs.",
   "useInstead": [
     {
       "id": "table",
-      "when": "you compare many records"
+      "when": "you compare the same facts across many homes"
+    },
+    {
+      "id": "stats",
+      "when": "one or two figures lead the page and need emphasis"
+    },
+    {
+      "id": "property",
+      "when": "you describe a property as a whole block on a page"
+    },
+    {
+      "id": "card",
+      "when": "the home appears as a tile in a list"
     }
+  ],
+  "context": "The details on a listing page (beds, baths, year built, taxes) and the terms of an offer.",
+  "forces": [
+    "Every blank means something different: unknown, not applicable, withheld or zero.",
+    "Short pairs scan fast, but a value often needs a unit or an estimate note.",
+    "Two columns use width well, yet a narrow screen needs one."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For many homes side by side: use a table or a matrix.",
+    "For a figure that changes over time: use a chart.",
+    "For prose about the home: write text, not pairs."
   ]
 }

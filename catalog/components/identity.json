@@ -17,6 +17,33 @@
   "module": "app",
   "css": ["identity.css"],
   "blocks": ["u-avatar", "u-identity"],
-  "useWhen": "You show who an item belongs to.",
-  "useInstead": []
+  "useWhen": "You show who a person or organization is and how they relate to this deal or page.",
+  "useInstead": [
+    {
+      "id": "card",
+      "when": "the thing shown is a property, not a person"
+    },
+    {
+      "id": "facts",
+      "when": "you list details about a record, not who it is"
+    },
+    {
+      "id": "status",
+      "when": "you only need a small label such as Verified"
+    }
+  ],
+  "context": "The listing agent, the buyer on an offer, the lender or the title company on a transaction.",
+  "forces": [
+    "A name and photo are friendly, but the relationship is what matters.",
+    "Photos may be missing or fail, so the name has to stand alone.",
+    "Names can be very long."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "To prove identity: the kit shows what it is given and verifies nothing.",
+    "For a list of many people: use a table.",
+    "For a bare label such as a role: use status."
+  ]
 }

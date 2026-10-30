@@ -6,15 +6,37 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-There are no records, results or notifications.
+A list or area has nothing to show and the person needs to know why and what to do next.
 
 ## Use instead
 
-- `feedback` when the situation is an error.
+- `skeleton` when the content is still loading and will appear.
+- `feedback` when the page has a result or a problem, but the area is not empty.
+- `toast` when a quick message after an action is enough.
+
+## Where it lives
+
+A saved homes list with no homes, a search with no matching listings, or a list that failed to load.
+
+## What it balances
+
+- No data, no matching results and a failed request are different, and each needs its own words.
+- An empty area should help, but must not scold.
+- A failure needs a retry; an empty list may need a way to begin.
+
+## Contains
+
+`button`, `icon`
 
 ## Used inside
 
 `component-states`, `map-list`, `searchable-collection`, `status-dashboard`
+
+## When not to use it
+
+- For content that is loading: use a skeleton.
+- For a notice above content that exists: use feedback.
+- When a page is only slightly empty: show the content that there is.
 
 ## States
 

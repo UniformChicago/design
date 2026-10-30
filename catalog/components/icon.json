@@ -26,11 +26,34 @@
   "module": "core",
   "css": ["icon.css"],
   "blocks": ["u-icon"],
-  "useWhen": "A label or control wants a glyph in the current text color.",
-  "useInstead": [],
+  "useWhen": "A small picture supports a word or stands for a well-known action.",
+  "useInstead": [
+    {
+      "id": "status",
+      "when": "the icon would report a state, which needs a word and a shape"
+    },
+    {
+      "id": "button",
+      "when": "the icon starts an action and needs a name and a tap target"
+    }
+  ],
   "docs": {
     "section": "assets",
     "sub": "Display",
     "keywords": "icon, glyph, sprite, lucide, symbol, bed, bath, pin"
-  }
+  },
+  "context": "Beside nav items and facts, inside buttons, and as the marker for a status.",
+  "forces": [
+    "An icon is quick to read, but its meaning is not the same for everyone.",
+    "The same icon must look right at 16, 20 and 24.",
+    "A picture can imply a fact it does not prove."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "On its own, if the meaning is not obvious: add a visible label.",
+    "To carry the only meaning of a status: pair it with words.",
+    "As a decoration: if it adds nothing, leave it out."
+  ]
 }

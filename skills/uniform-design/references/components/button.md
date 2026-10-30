@@ -6,11 +6,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A person takes one clear action or moves to another page.
+Someone needs to do something now, such as save, send or confirm, or to follow a clear call to action.
+
+## Use instead
+
+- `switch` when it turns one setting on or off and stays that way.
+- `segmented` when it picks one view out of a few.
+- `navbar` when it only moves to another page: use a link, as the header navigation does.
+- `context-menu` when there are several secondary actions for one item and no room for each.
+
+## Where it lives
+
+Save a search, request a showing, submit an offer, retry a failed load: every action a person takes in the product.
+
+## What it balances
+
+- One main action per view must stand out, yet every action must stay reachable.
+- A busy or blocked button should say why, but stay focusable so people can find out.
+- An icon alone saves space but hides the meaning from anyone who cannot guess it.
 
 ## Used inside
 
-`component-states`, `dialog`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+`component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `searchable-collection`, `site-shell`
+
+## When not to use it
+
+- For going to another page: use a link, not a button.
+- For a setting that stays on or off: use a switch.
+- For a destructive action with no confirmation: pair it with a dialog first.
 
 ## States
 

@@ -6,11 +6,32 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A label or control wants a glyph in the current text color.
+A small picture supports a word or stands for a well-known action.
+
+## Use instead
+
+- `status` when the icon would report a state, which needs a word and a shape.
+- `button` when the icon starts an action and needs a name and a tap target.
+
+## Where it lives
+
+Beside nav items and facts, inside buttons, and as the marker for a status.
+
+## What it balances
+
+- An icon is quick to read, but its meaning is not the same for everyone.
+- The same icon must look right at 16, 20 and 24.
+- A picture can imply a fact it does not prove.
 
 ## Used inside
 
-`application-shell`, `property-detail`
+`application-shell`, `empty`, `property-detail`
+
+## When not to use it
+
+- On its own, if the meaning is not obvious: add a visible label.
+- To carry the only meaning of a status: pair it with words.
+- As a decoration: if it adds nothing, leave it out.
 
 ## States
 

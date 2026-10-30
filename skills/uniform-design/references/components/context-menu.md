@@ -6,15 +6,34 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Use when
 
-An item has several secondary actions.
+Actions apply to one item and you want them one press away without crowding the row.
 
 ## Use instead
 
-- `button` when the action is the main one.
+- `popover` when you show information or a small form, not a list of actions.
+- `button` when there are one or two actions that deserve to be always visible.
+- `dialog` when the action needs a decision, explanation or confirmation.
+- `select` when the person picks a value for a field, not an action.
+
+## Where it lives
+
+A saved home or a document row: share, save to a list, hide, report.
+
+## What it balances
+
+- Hiding actions keeps rows clean, but hidden actions are harder to find.
+- Press and hold and right-click are quick for some, unknown to others, so a visible opener must always exist.
+- Menu items must be large enough to hit on touch.
 
 ## Used inside
 
 `map-list`
+
+## When not to use it
+
+- For the main action of a row: show a button.
+- For actions that exist only in the menu: add a visible opener and an ordinary way to do each.
+- For a long or nested set of choices: use a page or a sheet.
 
 ## States
 

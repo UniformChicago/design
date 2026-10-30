@@ -21,11 +21,29 @@
   "module": "app",
   "css": ["activity.css", "task-list.css"],
   "blocks": ["u-activity", "u-task-list"],
-  "useWhen": "People follow what happened or what is left to do.",
+  "useWhen": "You show what happened to a deal or a task in the order it happened, each with its time.",
   "useInstead": [
     {
       "id": "table",
-      "when": "the records need sorting"
+      "when": "people need to sort, filter or compare many events by column"
+    },
+    {
+      "id": "status",
+      "when": "you show only the present state, not the history that led to it"
     }
+  ],
+  "context": "The history on a listing or an offer (price changes, showings, status moves) and the to-do list of a transaction.",
+  "forces": [
+    "A long history is useful, but the newest or most important event must be easy to find.",
+    "A timestamp says when it happened; a due date says when it must happen, and mixing them misleads.",
+    "Every event needs a label that makes sense without the others around it."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For a state that holds now: show a status instead.",
+    "For records people sort or filter: a table reads faster.",
+    "For a feed that needs paging or grouping: the kit does not sort or page, so your code must."
   ]
 }

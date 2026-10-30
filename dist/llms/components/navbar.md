@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ## Use when
 
-The top of every page lists its main destinations.
+A site or app has a handful of main destinations to show in its header.
 
 ## Use instead
 
-- `navigation` when a long list needs side navigation.
+- `navigation` when you need a side rail that shows where you are in a large app.
+- `breadcrumbs` when the page sits deep in a path and people want to climb up.
+- `tabs` when the choices are views of one page.
+
+## Where it lives
+
+The header of the public site and of the app: Buy, Sell, Saved homes, Account.
+
+## What it balances
+
+- Every destination in view helps, but a phone has no room for them.
+- The current page must be clear.
+- A menu hides destinations, so keep the list short.
+
+## When not to use it
+
+- For menus with sub-menus: the navbar has one level only.
+- For switching views on one page: use tabs.
+- For many app sections: use navigation, the side rail.
 
 ## States
 

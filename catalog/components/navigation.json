@@ -22,11 +22,33 @@
   "module": "core",
   "css": ["nav.css", "skip.css"],
   "blocks": ["u-nav", "u-skip"],
-  "useWhen": "People move between the pages of a site or app.",
+  "useWhen": "People work inside a large app and need to see where they are and to jump between its sections, or skip past repeated links.",
   "useInstead": [
     {
+      "id": "navbar",
+      "when": "the destinations are few and belong in the header"
+    },
+    {
+      "id": "breadcrumbs",
+      "when": "you show the path to a page"
+    },
+    {
       "id": "tabs",
-      "when": "the views share one page"
+      "when": "you switch between views of one page"
     }
+  ],
+  "context": "The side rail of the agent or investor workspace, with a skip link at the top of every page.",
+  "forces": [
+    "A rail stays visible for orientation but takes width from the work.",
+    "The current item must be unmistakable.",
+    "Keyboard users should not tab through the rail on every page."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For a few site pages in a header: use a navbar.",
+    "For nested menus: the kit has none; keep the rail flat.",
+    "For a path: use breadcrumbs."
   ]
 }

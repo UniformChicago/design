@@ -33,6 +33,37 @@
   "module": "core",
   "css": ["button.css"],
   "blocks": ["u-button", "u-icon-button"],
-  "useWhen": "A person takes one clear action or moves to another page.",
-  "useInstead": []
+  "useWhen": "Someone needs to do something now, such as save, send or confirm, or to follow a clear call to action.",
+  "useInstead": [
+    {
+      "id": "switch",
+      "when": "it turns one setting on or off and stays that way"
+    },
+    {
+      "id": "segmented",
+      "when": "it picks one view out of a few"
+    },
+    {
+      "id": "navbar",
+      "when": "it only moves to another page: use a link, as the header navigation does"
+    },
+    {
+      "id": "context-menu",
+      "when": "there are several secondary actions for one item and no room for each"
+    }
+  ],
+  "context": "Save a search, request a showing, submit an offer, retry a failed load: every action a person takes in the product.",
+  "forces": [
+    "One main action per view must stand out, yet every action must stay reachable.",
+    "A busy or blocked button should say why, but stay focusable so people can find out.",
+    "An icon alone saves space but hides the meaning from anyone who cannot guess it."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For going to another page: use a link, not a button.",
+    "For a setting that stays on or off: use a switch.",
+    "For a destructive action with no confirmation: pair it with a dialog first."
+  ]
 }

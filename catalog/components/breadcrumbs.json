@@ -21,11 +21,33 @@
   "module": "app",
   "css": ["breadcrumbs.css"],
   "blocks": ["u-breadcrumbs"],
-  "useWhen": "Pages sit several levels deep.",
+  "useWhen": "People are several levels deep and need to see the path and climb back up one level.",
   "useInstead": [
     {
       "id": "navigation",
-      "when": "the site has only one level"
+      "when": "the destinations are the app's main sections, shown as a side rail"
+    },
+    {
+      "id": "navbar",
+      "when": "the destinations are the site's top-level pages in the header"
+    },
+    {
+      "id": "tabs",
+      "when": "the choices are views of the same page, not places above it"
     }
+  ],
+  "context": "A listing page under its city and neighborhood, or a document inside a transaction folder.",
+  "forces": [
+    "The whole path helps orientation, but a phone has room for one step up.",
+    "The last item names where you are, so the page heading must say the same thing.",
+    "The trail is written by the page, not read from where the person came from."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For switching between sections of an app: use navigation or a navbar.",
+    "For a flat site with one level: a plain back link is enough.",
+    "For steps in a flow: a progress indicator shows order better."
   ]
 }

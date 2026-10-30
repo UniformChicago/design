@@ -6,11 +6,31 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Use when
 
-A trend or comparison reads faster as a picture.
+You show how a few numbers compare or change over time, and people read the shape before the digits.
 
 ## Use instead
 
-- `table` when people need exact values.
+- `table` when exact values matter more than the shape.
+- `stats` when one number and its change tell the whole story.
+- `matrix` when you compare two to four homes across several attributes.
+- `progress` when you show one task moving toward a finish.
+
+## Where it lives
+
+Price history of a home, median price by month for a neighborhood, a small trend beside a market number.
+
+## What it balances
+
+- A chart shows the shape at a glance, but cannot say each value as clearly as text.
+- Color separates series, yet it can never be the only cue.
+- A missing value must show as unknown, never as zero.
+- Labels need room, so at a narrow width some must give way.
+
+## When not to use it
+
+- For one figure with its change: use stats.
+- For exact lookup or sorting: use a table.
+- For more than three series: split it into several charts.
 
 ## States
 

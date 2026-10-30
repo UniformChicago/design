@@ -6,15 +6,33 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
 ## Use when
 
-A person picks from a few options or turns a setting on or off.
+People pick any number of options from a short list, or exactly one from a few, and all options should stay in view.
 
 ## Use instead
 
-- `select` when the list is long.
+- `segmented` when one choice switches the view or the sort of what is on screen.
+- `select` when there are many options and showing them all would crowd the form.
+- `switch` when one setting turns on or off right away.
+
+## Where it lives
+
+Filters such as property types or must-have features, and answers on an intake form such as how you want to be contacted.
+
+## What it balances
+
+- Showing every option helps people compare, but a long list takes over the page.
+- A big tappable label is easier to hit than a small box.
+- Several options are one question, so the group needs one name and one error.
 
 ## Used inside
 
 `calculator`, `multi-step-intake`
+
+## When not to use it
+
+- For more than about seven options: use a select or a combobox.
+- For an immediate on or off setting: use a switch.
+- For a view or sort that changes the page at once: segmented reads better.
 
 ## States
 

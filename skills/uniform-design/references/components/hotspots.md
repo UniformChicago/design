@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: site.
 
 ## Use when
 
-Details belong to places on a plan.
+You mark points on a floor plan or site plan and each point has a short note.
 
 ## Use instead
 
-- `facts` when the places need no drawing.
+- `gallery` when you show photos, not a plan.
+- `facts` when the details apply to the whole home, not to places on it.
+- `tour` when you walk people through a page or feature in order.
+
+## Where it lives
+
+A floor plan with rooms marked, a lot map with the garage and well, a site plan of a new build.
+
+## What it balances
+
+- Markers need to be close to the spot, but not cover each other.
+- The list is the real content, and the markers are a help.
+- The plan is a picture, so the positions do not flip for right-to-left text.
+
+## When not to use it
+
+- For a map of homes: use the map pattern.
+- For photos: use a gallery.
+- For many close points: they overlap, so group them in the list.
 
 ## States
 

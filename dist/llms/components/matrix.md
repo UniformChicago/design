@@ -6,11 +6,29 @@ Component. Maturity: preview. Introduced: 1.0.0. Module: widgets.
 
 ## Use when
 
-Two to four records are compared on shared attributes.
+You compare two to four homes across the same rows, and the best value in each row should be easy to see.
 
 ## Use instead
 
-- `table` when there is one list of records to sort.
+- `table` when you have more records, or you need sorting and many columns.
+- `charts` when you show one measure over time or by category.
+- `facts` when you describe a single home.
+
+## Where it lives
+
+Compare shortlisted homes by price, size, taxes and years since built before deciding.
+
+## What it balances
+
+- Bars show size, but each row needs its own scale from zero.
+- The best value depends on the row: lower can win.
+- A missing value must not look like zero.
+
+## When not to use it
+
+- For more than four homes: use a table.
+- For values that can be negative: bars cannot show them.
+- For one home: use facts.
 
 ## States
 
