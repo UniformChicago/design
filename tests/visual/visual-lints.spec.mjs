@@ -154,7 +154,8 @@ for (const check of CHECKS) {
         for (const e of actual) current.add(e);
       } else for (const e of fixed) current.delete(e);
       all[info.project.name] = [...current].sort();
-      writeFileSync(LIST, JSON.stringify(all, null, 1) + "\n");
+      // Two-space JSON, the repo format, so prettier --check passes after a shrink.
+      writeFileSync(LIST, JSON.stringify(all, null, 2) + "\n");
       return;
     }
     expect(
