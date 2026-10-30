@@ -114,7 +114,8 @@ for (const [name, pattern] of Object.entries(patterns))
 
 // Mirroring: in right-to-left the same structures swap sides.
 const mirrored = {
-  "multi-step intake": ["", "[data-u-step-count]", "[data-u-back]"],
+  // Step 1 has no Back (nothing to return to), so the count and the saved note are the pair that swaps sides.
+  "multi-step intake": ["", "[data-u-step-count]", ".u-intake__saved"],
   "map and list": ["map.html", ".u-map__results", ".u-map__surface"],
   calculator: ["calculator.html", ".u-calculator__prefix", "#calc-price"],
 };
@@ -173,7 +174,7 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
   const inside = (box, width) => box && box.x >= -0.5 && box.x + box.width <= width + 0.5;
   const centre = (box) => box.x + box.width / 2;
 
-  const intake = ["[data-u-step-count]", "[data-u-back]"];
+  const intake = ["[data-u-step-count]", ".u-intake__saved"];
   const calculator = [".u-calculator__prefix", "#calc-price"];
   const map = [".u-map__results", ".u-map__surface", "[data-u-map-count]"];
   const sheet = ["[data-u-map-dismiss]", ".u-map__sheet"];

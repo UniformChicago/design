@@ -25,7 +25,7 @@ test("busy looks different from disabled: a turning ring, and a dashed edge in f
     expect(await busy.evaluate((el) => getComputedStyle(el).borderStyle)).toBe("dashed");
     const gray = await disabled.evaluate((el) => getComputedStyle(el).color);
     const text = await page
-      .getByRole("button", { name: "Quiet action" })
+      .getByRole("button", { name: "Share listing" })
       .evaluate((el) => getComputedStyle(el).color);
     expect(gray).not.toBe(text);
   }
@@ -51,7 +51,7 @@ test("the danger button is edged in the danger role, and a long label wraps insi
 test("increased contrast thickens the quiet and danger edges", async ({ page }) => {
   await page.emulateMedia({ contrast: "more" });
   await openControls(page, { body: example("buttons") });
-  for (const name of ["Quiet action", "Delete draft"])
+  for (const name of ["Share listing", "Delete draft"])
     expect(
       await page.getByRole("button", { name }).evaluate((el) => getComputedStyle(el).borderTopWidth),
     ).toBe("2px");

@@ -140,9 +140,11 @@ test("debug mode reports an isolated failure when it happens after debug.js load
   await page.evaluate(mount);
   await page.evaluate(() => UniformDebug.ready);
   await page.evaluate(() => {
-    HTMLSelectElement.prototype.checkValidity = () => {
-      throw new Error("SECRET-ERROR-MESSAGE");
-    };
+    // Any field the first step validates: the step's controls are inputs.
+    for (const Field of [HTMLSelectElement, HTMLInputElement])
+      Field.prototype.checkValidity = () => {
+        throw new Error("SECRET-ERROR-MESSAGE");
+      };
   });
   await page.locator("#next").click();
   await expect

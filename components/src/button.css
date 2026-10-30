@@ -60,6 +60,7 @@
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--u-radius-md);
+  --u-glass-radius: var(--u-radius-md);
   background: transparent;
   color: var(--u-color-on-surface);
   font-size: 0;

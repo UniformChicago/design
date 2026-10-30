@@ -67,9 +67,7 @@ function measure({ required, fine, scope = "body" }) {
     // (a circle, so rounded and circular controls are judged by what a finger can actually hit).
     const radius = Math.min(required, r.width, r.height) / 2 - 1;
     const diagonal = radius * Math.SQRT1_2;
-    const cx = r.left + r.width / 2;
-    const cy = r.top + r.height / 2;
-    for (const [dx, dy] of [
+    const ring = [
       [0, 0],
       [radius, 0],
       [-radius, 0],
@@ -79,16 +77,34 @@ function measure({ required, fine, scope = "body" }) {
       [-diagonal, diagonal],
       [diagonal, -diagonal],
       [-diagonal, -diagonal],
-    ]) {
-      const x = cx + dx;
-      const y = cy + dy;
-      if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
-      const hit = document.elementFromPoint(x, y);
-      if (!hit || !(el === hit || el.contains(hit)))
-        problems.push(
-          `${name(el)} is covered at ${Math.round(dx)},${Math.round(dy)} by ${hit ? name(hit) : "nothing"}`,
-        );
-    }
+    ];
+    const missesAt = (cx, cy) => {
+      const misses = [];
+      for (const [dx, dy] of ring) {
+        const x = cx + dx;
+        const y = cy + dy;
+        if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) continue;
+        const hit = document.elementFromPoint(x, y);
+        if (!hit || !(el === hit || el.contains(hit)))
+          misses.push(
+            `${name(el)} is covered at ${Math.round(dx)},${Math.round(dy)} by ${hit ? name(hit) : "nothing"}`,
+          );
+      }
+      return misses;
+    };
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height / 2;
+    const centered = missesAt(cx, cy);
+    // A target several times the touch size (a map canvas) only needs one full-size spot a finger can reach:
+    // try the centers of its quarters before reporting the centered circle.
+    const large = r.width >= required * 4 && r.height >= required * 4;
+    const reachable =
+      !centered.length ||
+      (large &&
+        [0.25, 0.75].some((fx) =>
+          [0.25, 0.75].some((fy) => !missesAt(r.left + r.width * fx, r.top + r.height * fy).length),
+        ));
+    if (!reachable) problems.push(...centered);
   });
   // Spacing (fine pointers): a target under 24px is allowed only if a 24px circle on its center touches no
   // other target and no other undersized target's circle.

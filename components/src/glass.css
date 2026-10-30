@@ -16,8 +16,10 @@
   --u-glass-saturation: 1.6;
 }
 
+/* The material never sets a component's shape. Glass is a utility, so it outranks every block; a block that can
+   wear it names its own radius in --u-glass-radius (the icon button does), and a plain glass panel is lg. */
 .u-glass {
-  border-radius: var(--u-radius-lg);
+  border-radius: var(--u-glass-radius, var(--u-radius-lg));
   background-color: var(--u-color-surface);
   box-shadow: inset 0 0 0 1px var(--u-color-border);
 }

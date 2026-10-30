@@ -1121,12 +1121,12 @@
     register("listing", "[data-u-listing]", (page, { options, listen, cleanups }) => {
       const t = translate(page, options);
       const doc = page.ownerDocument;
-      const toast = (message, near) => api.toast?.(message, { near });
+      const toast = (message) => api.toast?.(message);
       const save = page.querySelector("[data-u-listing-save]");
       listen(save, "click", () => {
         const on = save.getAttribute("aria-pressed") !== "true";
         save.setAttribute("aria-pressed", String(on));
-        toast(t(on ? "listing.saved" : "listing.unsaved"), save);
+        toast(t(on ? "listing.saved" : "listing.unsaved"));
       });
       const share = page.querySelector("[data-u-listing-share]");
       listen(share, "click", async () => {
@@ -1134,13 +1134,13 @@
         try {
           if (typeof root.navigator.share === "function") {
             await root.navigator.share(data);
-            toast(t("listing.shared"), share);
+            toast(t("listing.shared"));
           } else {
             await root.navigator.clipboard.writeText(data.url);
-            toast(t("listing.copied"), share);
+            toast(t("listing.copied"));
           }
         } catch (error) {
-          if (error?.name !== "AbortError") toast(t("listing.shareFailed"), share);
+          if (error?.name !== "AbortError") toast(t("listing.shareFailed"));
         }
       });
       listen(page, "click", (event) => {
@@ -1852,7 +1852,6 @@
             if (bar.dataset.uState === (rejected ? "rejected" : "approved")) say(text, false);
           };
           const handle = api.toast(during, {
-            near: status || bar,
             timeout: 0,
             undo: () => {
               done = true;

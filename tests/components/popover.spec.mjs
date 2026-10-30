@@ -196,8 +196,15 @@ eachBundle(["popover"], () => {
       });
       const button = page.getByRole("button", { name: "About this price" });
       await button.click();
-      const [b, p] = await Promise.all([button.boundingBox(), page.locator("#popover-price").boundingBox()]);
-      expect(Math.abs(p.x + p.width - (b.x + b.width))).toBeLessThan(2);
+      await expect
+        .poll(async () => {
+          const [b, p] = await Promise.all([
+            button.boundingBox(),
+            page.locator("#popover-price").boundingBox(),
+          ]);
+          return Math.abs(p.x + p.width - (b.x + b.width));
+        })
+        .toBeLessThan(2);
     });
   });
 

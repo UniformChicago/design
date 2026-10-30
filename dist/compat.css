@@ -47,6 +47,7 @@
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--u-radius-md);
+  --u-glass-radius: var(--u-radius-md);
   background: transparent;
   color: var(--u-color-on-surface);
   font-size: 0;
@@ -2078,13 +2079,6 @@ a.u-shell-icon svg,
     flex: 1 1 0;
     min-block-size: 0;
     }
-  }
-  .u-map-results .u-card__tools .u-context-trigger {
-  border-radius: var(--u-radius-full);
-  }
-  .u-map-results .u-card__tools .u-context-trigger svg {
-  inline-size: 16px;
-  block-size: 16px;
   }
   @media (min-width: 48em) {
     .u-map-selection > .u-map__sheet {

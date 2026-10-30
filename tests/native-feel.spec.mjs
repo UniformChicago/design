@@ -721,8 +721,8 @@ test.describe("progress bar", () => {
   });
 });
 
-test.describe("feedback appears where the user acted", () => {
-  test("sharing from a card's menu answers on that card and still announces in the status line", async ({
+test.describe("feedback is announced once and shown in the one window toast spot", () => {
+  test("sharing from a card's menu answers in a window toast and still announces in the status line", async ({
     page,
     context,
     browserName,
@@ -735,16 +735,13 @@ test.describe("feedback appears where the user acted", () => {
     await card.scrollIntoViewIfNeeded();
     await card.locator(".u-context-trigger").click();
     await page.getByRole("menuitem", { name: "Share property" }).click();
-    // The answer is a toast placed beside the card the user acted on (below it, or above where it would not fit).
+    // The answer is a toast anchored to the window, bottom-center, where every toast in the kit appears.
     const note = page.locator(".u-toast__message");
     await expect(note).toBeVisible();
     await expect(note).toHaveText("Property link copied.");
     const noteBox = await rect(page.locator(".u-toast"));
-    const cardBox = await rect(card);
-    const gap = Math.min(Math.abs(noteBox.top - cardBox.bottom), Math.abs(cardBox.top - noteBox.bottom));
-    expect(gap).toBeLessThanOrEqual(16);
-    expect(noteBox.left).toBeGreaterThanOrEqual(cardBox.left - 1);
-    expect(noteBox.left).toBeLessThanOrEqual(cardBox.right);
+    expect(Math.abs((noteBox.left + noteBox.right) / 2 - 640)).toBeLessThan(2);
+    expect(900 - noteBox.bottom).toBeLessThanOrEqual(40);
     await expect(page.locator("[data-u-map-selection]")).toHaveText("Property link copied."); // for screen readers
     // The note does not announce a second time.
     await expect(note).toHaveAttribute("aria-hidden", "true");

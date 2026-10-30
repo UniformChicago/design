@@ -535,7 +535,7 @@
     "attributes": {
       "data-u-material": ["frosted", "glass", "solid"]
     },
-    "customProperties": ["--u-glass-blur", "--u-glass-saturation"],
+    "customProperties": ["--u-glass-blur", "--u-glass-saturation", "--u-glass-radius"],
     "readOnlyProperties": ["--u-glass-tint"]
   },
   "patternLanguage": {

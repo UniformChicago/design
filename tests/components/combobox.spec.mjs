@@ -29,7 +29,7 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
     await expect(page.locator(".u-combobox__popup")).toHaveCount(0);
     // A second mount after dispose works the same.
     await page.evaluate(() => UniformInteractions.mount(document));
-    await input(page).fill("lake");
+    await input(page).fill("an");
     await expect(options(page)).toHaveCount(2);
   });
 
@@ -43,8 +43,8 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
       document.addEventListener("uniform:combobox-select", (event) => window.__pick(event.detail)),
     );
     await input(page).focus();
-    await page.keyboard.type("la");
-    await expect(options(page)).toHaveText([/Lakeview/, /Lake Forest/]);
+    await page.keyboard.type("an");
+    await expect(options(page)).toHaveText([/Canal District/, /412 Cedar Lane/]);
     await expect(input(page)).toHaveAttribute("aria-expanded", "true");
     await expect(page.locator("[data-u-combobox] [role='status']")).toHaveText("2 suggestions");
     await expect(options(page).first()).toContainText("Neighborhood");
@@ -61,13 +61,13 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
     await expect(input(page)).toBeFocused();
     const url = page.url();
     await page.keyboard.press("Enter");
-    await expect(input(page)).toHaveValue("Lake Forest");
+    await expect(input(page)).toHaveValue("412 Cedar Lane");
     await expect(input(page)).toHaveAttribute("aria-expanded", "false");
     await expect(input(page)).not.toHaveAttribute("aria-activedescendant", /./);
-    await expect(page.locator("[data-u-combobox-value]")).toHaveValue("Lake Forest");
+    await expect(page.locator("[data-u-combobox-value]")).toHaveValue("412 Cedar Lane");
     await expect(input(page)).toBeFocused();
     expect(page.url()).toBe(url); // Enter picked; it did not submit the form
-    expect(picks).toEqual([{ value: "Lake Forest", label: "Lake Forest" }]);
+    expect(picks).toEqual([{ value: "412 Cedar Lane", label: "412 Cedar Lane" }]);
     // The search field's clear button follows the picked value.
     await expect(page.locator(".u-search__clear")).toBeVisible();
   });
@@ -77,11 +77,11 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
   }) => {
     await open(page);
     await input(page).focus();
-    await page.keyboard.type("lo");
-    await expect(options(page)).toHaveText([/Logan Square/]);
+    await page.keyboard.type("fo");
+    await expect(options(page)).toHaveText([/Founders Square/]);
     await page.keyboard.press("Escape");
     await expect(input(page)).toHaveAttribute("aria-expanded", "false");
-    await expect(input(page)).toHaveValue("lo");
+    await expect(input(page)).toHaveValue("fo");
     await page.keyboard.press("Alt+ArrowDown");
     await expect(input(page)).toHaveAttribute("aria-expanded", "true");
     await expect(input(page)).not.toHaveAttribute("aria-activedescendant", /./);
@@ -92,7 +92,7 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
     await page.keyboard.press("Escape");
     await page.keyboard.press("Escape");
     await expect(input(page)).toHaveValue("");
-    await page.keyboard.type("lin");
+    await page.keyboard.type("ma");
     await expect(input(page)).toHaveAttribute("aria-expanded", "true");
     await page.keyboard.press("Tab");
     await expect(input(page)).toHaveAttribute("aria-expanded", "false");
@@ -111,7 +111,7 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
 
   test("matching ignores case and accents in the page locale", async ({ page }) => {
     await open(page);
-    await input(page).fill("LÁKE");
+    await input(page).fill("ÁN");
     await expect(options(page)).toHaveCount(2);
   });
 
@@ -212,7 +212,7 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
       options: { strings: { "combobox.count": { one: "{count} idea", other: "{count} ideas" } } },
     });
     await page.evaluate(() => UniformStrings.add("xx", { "combobox.empty": "Nothing for {query}" }));
-    await input(page).fill("lake");
+    await input(page).fill("an");
     await expect(page.locator("[data-u-combobox] [role='status']")).toHaveText("2 ideas");
     await input(page).fill("qqq");
     await expect(page.locator(".u-combobox__message")).toHaveText("Nothing for qqq");
@@ -222,7 +222,7 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
     page,
   }) => {
     await open(page);
-    await input(page).fill("la");
+    await input(page).fill("an");
     await expect(options(page)).toHaveCount(2);
     await input(page).press("ArrowDown");
     const style = () =>
@@ -256,7 +256,7 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
         `<div style="block-size: 40px"></div>`,
     });
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await input(page).fill("l");
+    await input(page).fill("o");
     await expect(options(page)).toHaveCount(5);
     const fit = await page.evaluate(() => {
       const popup = document.querySelector(".u-combobox__popup").getBoundingClientRect();

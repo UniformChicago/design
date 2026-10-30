@@ -170,25 +170,18 @@ eachBundle(["toast", "review"], () => {
   });
 
   for (const dir of ["ltr", "rtl"])
-    test(`the toast sits under the status line in ${dir}`, async ({ page }) => {
+    test(`the toast is anchored to the window, bottom-center, in ${dir}`, async ({ page }) => {
       await page.setViewportSize({ width: 1000, height: 800 });
       await openKit(page, markup, { dir });
       await page.getByRole("button", { name: "Approve", exact: true }).click();
-      const toast = page.locator(".u-toaster");
       await expect(page.locator(".u-toast")).toBeVisible();
-      await expect(toast).toHaveAttribute("data-u-state", "placed");
-      const [t, s] = await page.evaluate(() => {
-        const box = (selector) => {
-          const r = document.querySelector(selector).getBoundingClientRect();
-          return { left: r.left, right: r.right, top: r.top, bottom: r.bottom };
-        };
-        return [box(".u-toaster"), box(".u-review__status")];
+      await expect(page.locator(".u-toaster")).not.toHaveAttribute("data-u-state", "placed");
+      const t = await page.locator(".u-toast").evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return { left: r.left, right: r.right, bottom: r.bottom };
       });
-      expect(t.top).toBeGreaterThanOrEqual(s.bottom - 1);
-      if (dir === "ltr") expect(Math.abs(t.left - Math.max(16, s.left))).toBeLessThan(2);
-      else expect(Math.abs(t.right - Math.min(1000 - 16, s.right))).toBeLessThan(2);
-      expect(t.left).toBeGreaterThanOrEqual(15);
-      expect(t.right).toBeLessThanOrEqual(1000 - 15);
+      expect(Math.abs((t.left + t.right) / 2 - 500)).toBeLessThan(2);
+      expect(800 - t.bottom).toBeLessThanOrEqual(40);
     });
 
   test("Reject offers the same Undo toast, and Undo returns the bar to pending", async ({ page }) => {

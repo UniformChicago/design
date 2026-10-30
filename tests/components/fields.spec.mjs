@@ -64,8 +64,8 @@ test("without base-select support the native fallback still draws the field and 
   const select = page.locator("#example-status");
   expect(await select.evaluate((el) => getComputedStyle(el).appearance)).toBe("none");
   expect(await select.evaluate((el) => getComputedStyle(el).borderTopStyle)).toBe("solid");
-  await select.selectOption("Complete");
-  await expect(select).toHaveValue("Complete");
+  await select.selectOption("Active");
+  await expect(select).toHaveValue("Active");
 });
 
 test("the slider fill follows the value and mirrors right to left; disabled is not draggable", async ({

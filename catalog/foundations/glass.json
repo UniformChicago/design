@@ -15,6 +15,7 @@
   "customization": [
     "--u-glass-blur: frosted blur radius, default 20px; the glass material blurs by two fifths of it (8px)",
     "--u-glass-saturation: backdrop saturation, default 1.6",
+    "--u-glass-radius: the corner radius glass draws, default lg; a component that can wear glass sets its own (the icon button sets md), so the material never changes its shape",
     "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
     "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
   ],

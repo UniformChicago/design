@@ -129,7 +129,10 @@ test("radii come from the scale (or are 0, 50% for the brand dot, or inherited)"
       x.property,
     ),
   ))
-    for (const part of d.value.split(/\s+/))
+    // Glass reads a component's radius first (--u-glass-radius), with a scale step as its fallback.
+    for (const part of d.value
+      .replace(/^var\(--u-glass-radius, (var\(--u-radius-\w+\))\)$/, "$1")
+      .split(/\s+/))
       assert.match(part, /^(var\(--u-radius-(xs|sm|md|lg|full)\)|0|inherit|50%|\/)$/, where(d));
   const dots = all.filter((x) => /50%/.test(x.value) && /radius/.test(x.property));
   assert.deepEqual([...new Set(dots.map((d) => d.file))], ["components/src/dot.css"]);

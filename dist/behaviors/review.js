@@ -92,7 +92,6 @@
             if (bar.dataset.uState === (rejected ? "rejected" : "approved")) say(text, false);
           };
           const handle = api.toast(during, {
-            near: status || bar,
             timeout: 0,
             undo: () => {
               done = true;

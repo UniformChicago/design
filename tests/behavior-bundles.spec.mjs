@@ -12,7 +12,7 @@ const dialogMarkup = catalog.components.find((entry) => entry.id === "dialog").m
 const POLICY = `<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'" />`;
 const open = (page, scripts, body = dialogMarkup) =>
   openKitPage(page, { body, stylesheets: ["design.css"], scripts: [POLICY, ...scripts] });
-const trigger = (page) => page.getByRole("button", { name: "Review action" });
+const trigger = (page) => page.getByRole("button", { name: "Review offer" });
 const dialog = (page) => page.locator("#example-dialog");
 // Loads one more kit script after the page has settled, as a late <script> or a lazy loader would.
 const addScript = (page, name) =>

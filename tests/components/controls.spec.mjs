@@ -19,7 +19,7 @@ for (const [label, html, media] of [
     await openControls(page, { body: all(), html });
     // Exercise the scripted states too: a filled search, an open combobox.
     await page.locator("#search-listings").fill("Lakeview");
-    await page.locator("#combobox-area").fill("la");
+    await page.locator("#combobox-area").fill("an");
     await expect(page.locator("#combobox-area-listbox [role='option']")).toHaveCount(2);
     await page.locator("#combobox-area").press("ArrowDown");
     const { violations } = await new AxeBuilder({ page }).include("main").analyze();
@@ -79,7 +79,7 @@ test("under a strict CSP the controls render, mount and run with no violation", 
   );
   await page.goto("/controls-csp.html");
   await expect(page.locator("[data-u-combobox]")).toHaveAttribute("data-u-ready", "");
-  await page.locator("#combobox-area").fill("la");
+  await page.locator("#combobox-area").fill("an");
   await expect(page.locator("#combobox-area-listbox [role='option']")).toHaveCount(2);
   await page.locator("#slider-demo").fill("30");
   await page.getByRole("button", { name: "Send offer" }).click();

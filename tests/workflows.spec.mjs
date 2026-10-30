@@ -258,7 +258,15 @@ test("nearby homes expand into individual markers and regroup when zoomed out", 
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await condo.click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("The Lakeshore Mid-Rise Residence");
-  await page.getByRole("button", { name: "Zoom out", exact: true }).click();
+  // On a desktop the details take the map's place; Show map brings the map back with the home still selected.
+  await page.getByRole("button", { name: "Show map", exact: true }).click();
+  // Zoom out a step at a time, as a person would, until the two homes regroup (at most three steps).
+  await expect(condo).toBeVisible();
+  const zoomOut = page.getByRole("button", { name: "Zoom out", exact: true });
+  for (let step = 0; step < 3 && !(await cluster.isVisible()); step++) {
+    await zoomOut.click();
+    await cluster.waitFor({ state: "visible", timeout: 2000 }).catch(() => {});
+  }
   await expect(cluster).toBeVisible();
   await expect(cluster).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Home type", { exact: true }).selectOption("House");

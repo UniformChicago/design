@@ -73,20 +73,26 @@ export async function speak(page, name) {
       // wrapping its panel in a dialog) has written nothing. Text a script sets makes new nodes or changes these
       // ones, and both are still collected.
       const parsed = new WeakSet();
+      // The same for the attributes the parser wrote: a moved element keeps them, and that is not a write.
+      const parsedAttrs = new WeakMap();
+      const ATTRS = ["aria-label", "title", "alt", "placeholder"];
       const collect = (node) => {
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
         for (let n = node; n; n = walker.nextNode()) {
           if (n.nodeType === 3) {
             if (!parsed.has(n)) written.add(n.data);
           } else
-            for (const a of ["aria-label", "title", "alt", "placeholder"])
-              if (n.hasAttribute?.(a)) written.add(n.getAttribute(a));
+            for (const a of ATTRS)
+              if (n.hasAttribute?.(a) && parsedAttrs.get(n)?.[a] !== n.getAttribute(a))
+                written.add(n.getAttribute(a));
         }
       };
       document.addEventListener("readystatechange", () => {
         if (document.readyState !== "interactive") return;
         const texts = document.createTreeWalker(document, NodeFilter.SHOW_TEXT);
         for (let n = texts.nextNode(); n; n = texts.nextNode()) parsed.add(n);
+        for (const el of document.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(",")))
+          parsedAttrs.set(el, Object.fromEntries(ATTRS.map((a) => [a, el.getAttribute(a)])));
         new MutationObserver((records) => {
           for (const r of records) {
             if (r.type === "characterData") written.add(r.target.data);

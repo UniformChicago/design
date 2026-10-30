@@ -762,6 +762,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   padding: 0;
   border: 1px solid transparent;
   border-radius: var(--u-radius-md);
+  --u-glass-radius: var(--u-radius-md);
   background: transparent;
   color: var(--u-color-on-surface);
   font-size: 0;
@@ -2749,6 +2750,12 @@ table[data-u-sortable] th[data-u-sort] {
     background: GrayText;
   }
 }
+
+@media (pointer: coarse) {
+  .u-table[tabindex] {
+    min-block-size: var(--u-target-coarse);
+  }
+}
 .u-tag {
   --u-status-size: 1.25em;
   display: inline-block;
@@ -3129,7 +3136,7 @@ table[data-u-sortable] th[data-u-sort] {
 }
 
 .u-glass {
-  border-radius: var(--u-radius-lg);
+  border-radius: var(--u-glass-radius, var(--u-radius-lg));
   background-color: var(--u-color-surface);
   box-shadow: inset 0 0 0 1px var(--u-color-border);
 }
@@ -5220,6 +5227,16 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   .u-sheet__dialog > .u-sheet {
     border: 1px solid CanvasText;
   }
+}
+
+.u-sheet:not(.u-sheet__dialog > .u-sheet, .u-map__sheet) > :is(.u-overlay__header, .u-overlay__footer) {
+  position: static;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.u-sheet:not(.u-sheet__dialog > .u-sheet, .u-map__sheet) > .u-overlay__header {
+  margin-block: 0 var(--u-space-3);
+  padding-block: 0;
 }
 .u-skeleton {
   --u-skeleton-size: 1em;

@@ -642,7 +642,7 @@
         message?.setAttribute("aria-hidden", "true");
         return Boolean(message);
       };
-      globalThis.UniformInteractions?.toast(text, { near: card });
+      globalThis.UniformInteractions?.toast(text);
       if (!silence()) {
         const watch = new MutationObserver(() => silence() && watch.disconnect());
         watch.observe(document.body, { childList: true, subtree: true });

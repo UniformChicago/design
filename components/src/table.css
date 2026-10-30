@@ -349,3 +349,11 @@ table[data-u-sortable] th[data-u-sort] {
     background: GrayText;
   }
 }
+
+/* A scrolling table takes keyboard focus (tabindex="0"), so it is a target: on a touch screen it is never
+   shorter than the touch size, even before its rows load. */
+@media (pointer: coarse) {
+  .u-table[tabindex] {
+    min-block-size: var(--u-target-coarse);
+  }
+}

@@ -83,7 +83,7 @@ test.describe("status markers", () => {
     }
     expect(edges.size).toBe(4);
     // The words, not the marker, are the accessible name.
-    await expect(page.locator(".u-tag--ok")).toHaveText("Final");
+    await expect(page.locator(".u-tag--ok")).toHaveText("Active");
     // Every status tag is as tall as the others.
     const heights = await page
       .locator(".u-tag")
@@ -146,10 +146,10 @@ test.describe("dialog", () => {
     page,
   }) => {
     await openKit(page, dialog);
-    const open = page.getByRole("button", { name: "Review action" });
+    const open = page.getByRole("button", { name: "Review offer" });
     await open.focus();
     await page.keyboard.press("Enter");
-    const modal = page.getByRole("dialog", { name: "Confirm sample action" });
+    const modal = page.getByRole("dialog", { name: "Accept this offer?" });
     await expect(modal).toBeVisible();
     await expect(page.getByRole("button", { name: "Cancel" })).toBeFocused();
     expect(await axe(page)).toEqual([]);
@@ -162,7 +162,7 @@ test.describe("dialog", () => {
   test("on a narrow screen the actions stack at full width, in source order", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await openKit(page, dialog);
-    await page.getByRole("button", { name: "Review action" }).click();
+    await page.getByRole("button", { name: "Review offer" }).click();
     const [cancel, confirm] = await Promise.all([
       page.getByRole("button", { name: "Cancel" }).boundingBox(),
       page.getByRole("button", { name: "Confirm" }).boundingBox(),
@@ -198,9 +198,9 @@ test.describe("context menu", () => {
     const trigger = page.getByRole("button", { name: "Open actions" });
     await trigger.focus();
     await page.keyboard.press("Shift+F10");
-    const menu = page.getByRole("menu", { name: "Example actions" });
+    const menu = page.getByRole("menu", { name: "Listing actions" });
     await expect(menu).toBeVisible();
-    await expect(page.getByRole("menuitem", { name: "Review sample" })).toBeFocused();
+    await expect(page.getByRole("menuitem", { name: "Review offer" })).toBeFocused();
     expect(await axe(page)).toEqual([]);
     await page.keyboard.press("Tab");
     await expect(menu).toBeHidden();
@@ -223,7 +223,7 @@ test.describe("context menu", () => {
     await page.keyboard.press("Shift+F10");
     expect(
       await page
-        .getByRole("menuitem", { name: "Review sample" })
+        .getByRole("menuitem", { name: "Review offer" })
         .evaluate((el) => getComputedStyle(el).outlineStyle),
     ).toBe("solid");
   });

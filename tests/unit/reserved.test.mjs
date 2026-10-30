@@ -10,7 +10,11 @@ const rules = (source) => lintDesign(source, catalog).map((finding) => finding.r
 test("glass names are reserved in the published catalog", () => {
   assert.deepEqual(catalog.reserved.classes, ["u-glass"]);
   assert.deepEqual(catalog.reserved.attributes["data-u-material"], ["frosted", "glass", "solid"]);
-  assert.deepEqual(catalog.reserved.customProperties, ["--u-glass-blur", "--u-glass-saturation"]);
+  assert.deepEqual(catalog.reserved.customProperties, [
+    "--u-glass-blur",
+    "--u-glass-saturation",
+    "--u-glass-radius",
+  ]);
 });
 
 test("glass is never nested and never placed on lists, tables, forms or map pins", () => {

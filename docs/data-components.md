@@ -27,7 +27,7 @@ Gzip size of each stylesheet source with its comments removed, rounded up to 50 
 
 | Source        | Gzip   |
 | ------------- | ------ |
-| table.css     | 2000 B |
+| table.css     | 2050 B |
 | facts.css     | 650 B  |
 | stats.css     | 700 B  |
 | card.css      | 1350 B |

@@ -266,3 +266,15 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
     border: 1px solid CanvasText;
   }
 }
+
+/* Without a script the sheet is ordinary content where it is written: no surface padding to bleed into, so its
+   header and footer sit in the flow instead of reaching past its edges or sticking over what came before. */
+.u-sheet:not(.u-sheet__dialog > .u-sheet, .u-map__sheet) > :is(.u-overlay__header, .u-overlay__footer) {
+  position: static;
+  margin-inline: 0;
+  padding-inline: 0;
+}
+.u-sheet:not(.u-sheet__dialog > .u-sheet, .u-map__sheet) > .u-overlay__header {
+  margin-block: 0 var(--u-space-3);
+  padding-block: 0;
+}

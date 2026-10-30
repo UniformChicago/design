@@ -598,22 +598,22 @@ u-map-list {
   }
 }
 @media (max-width: 47.99em) {
+  /* Photo first on a phone: the details reach out to the 16px page gutter, past the sheet's own padding, and
+     the facts step back in so they still line up with the title. */
   .u-map__sheet > .u-map__detail {
     block-size: min(52dvh, 28rem);
     flex: none;
+    margin-inline: calc(var(--u-space-4) - var(--u-overlay-pad));
+    /* At its top a downward drag passes to the sheet, so the finger can still pull the sheet down and away. */
+    overscroll-behavior-y: auto;
   }
   .u-map__detail > .u-map__photos {
     margin-inline: 0;
     inline-size: 100%;
   }
-}
-
-.u-map__results .u-card__tools .u-context-trigger {
-  border-radius: var(--u-radius-full);
-}
-.u-map__results .u-card__tools .u-context-trigger svg {
-  inline-size: 16px;
-  block-size: 16px;
+  .u-map__detail > .u-map__summary {
+    padding-inline: calc(var(--u-overlay-pad) - var(--u-space-4));
+  }
 }
 
 /* Reserve a compact title row; photo actions float instead of consuming another layout row. */
@@ -640,6 +640,7 @@ u-map-list {
     padding: var(--u-space-2);
     gap: var(--u-space-2);
     border-radius: var(--u-radius-md);
+    --u-glass-radius: var(--u-radius-md);
     box-sizing: border-box;
     box-shadow: var(--u-elevation-2);
   }
