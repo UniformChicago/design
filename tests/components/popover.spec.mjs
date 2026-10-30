@@ -132,8 +132,16 @@ eachBundle(["popover"], () => {
       );
       const button = page.getByRole("button", { name: "About this price" });
       await button.click();
-      const [b, p] = await Promise.all([button.boundingBox(), page.locator("#popover-price").boundingBox()]);
-      expect(p.y + p.height).toBeLessThanOrEqual(b.y + 1);
+      // Measured on a rendered frame: placement runs once the open panel has a size, before it paints.
+      await expect
+        .poll(async () => {
+          const [b, p] = await Promise.all([
+            button.boundingBox(),
+            page.locator("#popover-price").boundingBox(),
+          ]);
+          return p.y + p.height - b.y;
+        })
+        .toBeLessThanOrEqual(1);
     });
 
     test("the light-dismiss shim closes it after a press outside that the browser did not act on", async ({
@@ -290,8 +298,10 @@ test("popover stays with its opener and dismisses when scrolling beneath a stick
 }) => {
   await openKit(
     page,
-    `<header class="u-shell-header">Header</header><p class="spacer"></p>${popover}<p class="spacer"></p>`,
-    { head: "<style>.u-shell-header{position:sticky;top:0;height:64px}.spacer{height:300px}</style>" },
+    `<header class="u-shell-header">Header</header><p class="spacer"></p>${popover}<p class="spacer tall"></p>`,
+    {
+      head: "<style>.u-shell-header{position:sticky;top:0;height:64px}.spacer{height:300px}.tall{height:1500px}</style>",
+    },
   );
   const trigger = page.getByRole("button", { name: "About this price", exact: true });
   const panel = page.locator("#popover-price");

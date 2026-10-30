@@ -623,6 +623,8 @@
     // desktop swaps this pane with the map and keeps the selection when returning to the map.
     const sheet = root.querySelector(".u-map__sheet");
     const phone = matchMedia("(max-width: 47.99em)");
+    const detailViewport = root.querySelector(".u-map__detail");
+    let detailRecord = null;
     const showSheet = (open) => sheet && globalThis.UniformInteractions?.sheet?.(sheet, open);
     const sheetOpen = () => Boolean(sheet?.closest(".u-sheet__dialog")?.open);
     let pointerType = "";
@@ -772,6 +774,10 @@
       if (empty) empty.hidden = Boolean(card);
       const actions = root.querySelector("[data-u-selection-actions]");
       if (actions) actions.hidden = !card;
+      if (detailViewport && detailRecord !== selected) {
+        detailViewport.scrollTop = 0;
+        detailRecord = selected;
+      }
       const dismissControl = root.querySelector("[data-u-map-dismiss]");
       if (dismissControl) dismissControl.hidden = !card;
       if (card) {
@@ -1298,7 +1304,7 @@
     }
     listen(root.querySelector("[data-u-map-dismiss]"), "click", dismiss);
     const back = root.querySelector("[data-u-map-back]");
-    if (back) back.textContent = t("mapList.showMap");
+    if (back) back.setAttribute("aria-label", t("mapList.showMap"));
     listen(back, "click", dismiss);
     const details = root.querySelector(".u-map__selection");
     // A sheet dragged down, closed with its button or with Escape reports it; the selection follows.

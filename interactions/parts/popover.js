@@ -128,6 +128,12 @@ register(
       (event) => event.newState === "open" && opener && place(pop, opener, false, { gap: 8, measured: true }),
     );
     listen(pop, "toggle", (event) => (event.newState === "open" ? follow() : unplace(pop)));
+    // Placed again once it has a size, before it paints (toggle can come a frame late).
+    if (root.ResizeObserver) {
+      const sized = new root.ResizeObserver(guard("popover", follow));
+      sized.observe(pop);
+      cleanups.push(() => sized.disconnect());
+    }
     listen(root, "resize", follow);
     listen(doc, "scroll", follow, { capture: true, passive: true });
     const outside = (target) => !pop.contains(target) && !openers.some((button) => button.contains(target));

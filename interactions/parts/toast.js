@@ -2,14 +2,15 @@
 // region (.u-toaster, role="status"), added once if the page has none. It never moves focus. Options:
 //   undo      a function: adds an Undo button (a real button) that calls it and closes the toast
 //   action    { label, run }: any other one button
-//   near      the element the person acted on: from 40em the toasts appear next to it, below it or,
-//             where the stack would not fit, above it, always inside the viewport and never under a sticky
-//             header (.u-shell-header, or the px length --u-overlay-offset-block-start on .u-toaster);
-//             on a phone, or with no near, they sit bottom-center above the safe area
-//             (an element with no box, such as a hidden button, counts as absent: its nearest visible
-//             ancestor stands in)
+//   placement where the stack sits in the window: bottom-center (the default), bottom-start, bottom-end,
+//             top-start, top-center or top-end, or data-u-toast-placement on the region. A top placement
+//             stays below a sticky header (.u-shell-header, or the px length --u-overlay-offset-block-start)
+//   near      only with placement "near", an opt-in: from 40em the toasts appear next to that element,
+//             below it or above it, inside the viewport and below a sticky header; on a phone they sit
+//             bottom-center (an element with no box counts as absent: its nearest visible ancestor stands in)
 //   onclose   a function called when the toast leaves, however it left
-//   timeout   milliseconds before it leaves (default 6000, including Undo); 0 opts into persistence
+//   timeout   milliseconds before it leaves (default 6000); a toast with a button stays until it is
+//             dismissed (default 0), so a keyboard user can always reach its Undo
 // The time stops while the pointer is over the region or focus is in it, and starts again in full after.
 // At most three toasts show; a fourth sends the oldest away. While a modal dialog is open the region moves
 // into it (the rest of the page is inert), and back to the page when it closes. Returns { close }.
@@ -159,7 +160,7 @@ function toast(message, options = {}) {
   else if (options.action)
     button(String(options.action.label), "u-button u-button--quiet", options.action.run);
   button(t("toast.close"), "u-toast__close");
-  const wait = options.timeout ?? 6000;
+  const wait = options.timeout ?? (run ? 0 : 6000);
   let timer = 0;
   const entry = {
     hold: () => root.clearTimeout(timer),

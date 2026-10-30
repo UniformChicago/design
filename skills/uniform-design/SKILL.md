@@ -159,7 +159,7 @@ Details, attributes and the verification statement: [references/rules.md](refere
 - [`switch`](references/components/switch.md): Turn a setting on or off at once with a native checkbox exposed as a switch.
 - [`table`](references/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [`tabs`](references/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
-- [`toast`](references/components/toast.md): Confirm an action in a short polite notice near where it happened, with a real Undo button.
+- [`toast`](references/components/toast.md): Confirm an action in a short polite notice anchored to the window, with a real Undo button.
 - [`tooltip`](references/components/tooltip.md): Describe a control in a few words on hover and keyboard focus, without ever holding information a person needs.
 - [`tour`](references/components/tour.md): Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
 - [`viewer`](references/components/viewer.md): Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.

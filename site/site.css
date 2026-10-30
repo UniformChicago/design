@@ -1152,7 +1152,7 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   .s-theme-invite[data-s-reveal] .s-theme-invite__swatch-group {
-    animation: s-theme-fan 1400ms var(--u-motion-easing-enter) both;
+    animation: s-theme-fan calc(var(--u-motion-duration-slow) * 4) var(--u-motion-easing-enter) both;
   }
 }
 @keyframes s-theme-fan {

@@ -242,17 +242,22 @@ for (const placement of [
   });
 }
 
-test("Undo toasts expire by default; persistence requires timeout zero", async ({ page }) => {
+test("an Undo toast stays by default so a keyboard user can reach it; a timeout makes it leave", async ({
+  page,
+}) => {
   await openKit(page, markup, { head });
   await page.mouse.move(0, 0);
   await page.clock.install();
-  await toast(page, "Automatic Undo", { undo: true });
+  await toast(page, "Persistent Undo", { undo: true });
+  await page.clock.fastForward(60000);
+  await expect(toasts(page)).toHaveCount(1);
+  await toasts(page).getByRole("button", { name: "Dismiss" }).click();
+  await expect(toasts(page)).toHaveCount(0);
+  // Off the region, so hover does not hold the timer.
+  await page.mouse.move(0, 0);
+  await toast(page, "Timed Undo", { undo: true, timeout: 6000 });
   await page.clock.runFor(200);
   await expect(toasts(page)).toHaveCount(1);
-  await page.clock.fastForward(6000);
-  await expect(toasts(page)).toHaveCount(0);
-  await toast(page, "Persistent Undo", { undo: true, timeout: 0 });
-  await expect(toasts(page)).toHaveCount(1);
   await page.clock.fastForward(6200);
-  await expect(toasts(page)).toHaveCount(1);
+  await expect(toasts(page)).toHaveCount(0);
 });

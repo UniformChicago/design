@@ -1,6 +1,6 @@
 # Toast (toast)
 
-> Confirm an action in a short polite notice near where it happened, with a real Undo button.
+> Confirm an action in a short polite notice anchored to the window, with a real Undo button.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: app.
 
@@ -20,8 +20,8 @@ Home saved, search saved, message sent, listing removed with a chance to undo.
 
 ## What it balances
 
-- It does not interrupt, yet it can vanish before it is read, so a toast with a button stays.
-- Placed near the action, it is easy to link to what happened.
+- It does not interrupt, yet it can leave before it is read, so it pauses while hovered or focused and is never the only record of what happened.
+- Anchored to the window, it always appears in the same place, so people learn where to look.
 - Several at once become noise, so only three show.
 
 ## Contains
@@ -46,7 +46,7 @@ Home saved, search saved, message sent, listing removed with a chance to undo.
 ## Requirements
 
 - Call UniformInteractions.toast(message, { undo, action: { label, run }, near, timeout }). It writes into the page's one toast region (div.u-toaster role="status" aria-live="polite"; the script adds one if missing), so it is announced politely and never takes focus.
-- undo adds an Undo button (a real button) that calls it and closes the toast. All toasts leave after 6 s by default, including Undo notices; timeout sets another duration and timeout: 0 explicitly makes a notice persistent. The time stops while the pointer is over the region or focus is in it.
+- undo adds an Undo button (a real button) that calls it and closes the toast. A toast with a button stays until it is dismissed, so a keyboard user can always reach its Undo; one without leaves after 6 s. timeout sets another duration. The time stops while the pointer is over the region or focus is in it.
 - At most three show; a fourth sends the oldest away. Placement is configurable and viewport-anchored by default. While a modal dialog is open the region moves into it, so Undo is reachable.
 - A toast floats above the page: a raised surface lifted one step, a visible edge, the elevation-3 shadow and a short rise-and-fade on enter (transform and opacity only; none under reduced motion), so it never reads as part of the layout beneath it.
 - Message text is set with textContent. The button words come from the string catalog (toast.undo, toast.close).

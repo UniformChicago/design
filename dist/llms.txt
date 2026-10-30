@@ -133,7 +133,7 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Switch](https://design.uniformrealestate.com/dist/llms/components/switch.md): Turn a setting on or off at once with a native checkbox exposed as a switch.
 - [Data table](https://design.uniformrealestate.com/dist/llms/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [Tabs](https://design.uniformrealestate.com/dist/llms/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
-- [Toast](https://design.uniformrealestate.com/dist/llms/components/toast.md): Confirm an action in a short polite notice near where it happened, with a real Undo button.
+- [Toast](https://design.uniformrealestate.com/dist/llms/components/toast.md): Confirm an action in a short polite notice anchored to the window, with a real Undo button.
 - [Tooltip](https://design.uniformrealestate.com/dist/llms/components/tooltip.md): Describe a control in a few words on hover and keyboard focus, without ever holding information a person needs.
 - [Tour embed](https://design.uniformrealestate.com/dist/llms/components/tour.md): Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.
 - [Photo viewer](https://design.uniformrealestate.com/dist/llms/components/viewer.md): Full-screen photo viewer in a native modal dialog: one photo at a time with a count on wider screens, a sheet of every photo grouped by room on phones.
