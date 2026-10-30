@@ -8,10 +8,14 @@
 // calls api.validateStep(form, event) on each submit, which checks only the shown step and returns "invalid",
 // "next" (valid, more steps follow) or "sent" (the last step: uniform:submit was dispatched). It calls
 // api.resetStep(form) when the step changes, which clears that step's errors, summary and title prefix.
-// A valid submit dispatches uniform:submit; detail.wait(promise) keeps the submit button busy (aria-busy and
-// aria-disabled, focus kept) until the promise settles, and repeat submits are ignored meanwhile. Without
-// wait() the browser submits and the form stays busy until the page is left; a return through the
-// back-forward cache (pageshow) releases it.
+// A valid submit dispatches uniform:submit; detail.waitUntil(promise) keeps the submit button busy (aria-busy
+// and aria-disabled, focus kept) until the promise settles, and repeat submits are ignored meanwhile (nothing
+// is dispatched). detail.wait is the deprecated name for the same hook. Several calls are all waited for.
+// Nothing the user does cancels it (Escape does nothing); only dispose does: the button is released at once
+// and the late result is ignored, with no key rotation, no message and no uniform:submit-error. A rejection
+// shows validation.failed in the form's status, releases the button, keeps the key (a retry repeats it) and
+// fires uniform:submit-error. Without waitUntil() the browser submits and the form stays busy until the page
+// is left; a return through the back-forward cache (pageshow) releases it.
 // An idempotency key in a hidden data-u-attempt-key input is filled when empty and rotated after each success.
 // Fields marked data-u-number="whole" or "rate" are parsed in the page locale with UniformFormat (format.js);
 // text that could mean two numbers is flagged, and the field's text is never rewritten.
@@ -203,6 +207,8 @@ register(
     });
 
     let submitted = false,
+      gone = false,
+      attempts = 0,
       busy = false,
       button = null;
     const setBusy = (on, by = button) => {
@@ -247,24 +253,30 @@ register(
         return "invalid";
       }
       if (!last) return (event.preventDefault(), "next");
-      let wait;
+      const waits = [];
+      const hook = (promise) => waits.push(Promise.resolve(promise));
       form.dispatchEvent(
         new CustomEvent("uniform:submit", {
           bubbles: true,
-          detail: { key: key?.value, wait: (promise) => (wait = promise) },
+          detail: { key: key?.value, waitUntil: hook, wait: hook },
         }),
       );
       setBusy(true, event.submitter || form.querySelector("[type='submit']"));
       // The browser is submitting and the page is on its way out: it stays busy, so a second press never sends
-      // a second request. A form whose submit does not leave the page (a download, a 204) calls wait() instead.
-      if (!wait) return "sent";
+      // a second request. A form whose submit does not leave the page (a download, a 204) calls waitUntil() instead.
+      if (!waits.length) return "sent";
       event.preventDefault();
-      Promise.resolve(wait).then(
+      const attempt = ++attempts;
+      // Settled after dispose, or after the busy state was already released: the result is ignored.
+      const live = () => !gone && attempt === attempts && busy;
+      Promise.all(waits).then(
         () => {
+          if (!live()) return;
           setBusy(false);
           if (key) key.value = newKey();
         },
         (error) => {
+          if (!live()) return;
           setBusy(false);
           if (status) status.textContent = t("validation.failed");
           form.dispatchEvent(new CustomEvent("uniform:submit-error", { bubbles: true, detail: { error } }));
@@ -306,6 +318,8 @@ register(
       if (error?.hidden) describe(el, error, false);
     }
     cleanups.push(() => {
+      gone = true;
+      if (busy) setBusy(false);
       title(false);
       for (const [error, { nodes, hidden }] of authored) {
         error.replaceChildren(...nodes);

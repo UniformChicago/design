@@ -41,7 +41,7 @@ export const budgets = {
   "behaviors/gallery.js": 900,
   "behaviors/hotspots.js": 1950,
   "behaviors/progress.js": 1200,
-  "behaviors/review.js": 2300,
+  "behaviors/review.js": 2550, // measured 2301: Undo waits for the app like Approve and Reject, and can fail back
   "behaviors/search.js": 800,
   "behaviors/sheet.js": 3050, // measured 2730: the part now draws the real handle button, the close button and the inline sheet
   "behaviors/slider.js": 600,

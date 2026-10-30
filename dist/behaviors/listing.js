@@ -47,7 +47,7 @@
         const done = dialog?.querySelector("[data-u-sample-done]");
         if (!done) continue;
         listen(form, "uniform:submit", (event) => {
-          event.detail.wait(Promise.resolve());
+          event.detail.waitUntil(Promise.resolve());
           form.hidden = true;
           done.hidden = false;
           done.focus({ preventScroll: true });

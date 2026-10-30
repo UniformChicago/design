@@ -2,8 +2,13 @@
 // Focus never leaves the input: the arrow keys move aria-activedescendant through the options, Enter picks
 // the active one, Escape closes the popup (or, when it is closed, empties the field) and Tab closes it.
 // Suggestions come from the application through uniform:combobox-search (detail.respond(promise or list)),
-// or else from the input's own datalist. A request waits for typing to pause; the loading line appears only
-// when a request is slow, and a reply to an older query is dropped. Without script the input keeps its
+// or else from the input's own datalist. respond() hands back the RESULTS, not completion, so it differs from
+// the waitUntil(promise) hook of the other events: the popup is filled from what it delivers (a list, or a
+// promise of one). A request waits for typing to pause; the loading line appears only when a request is slow.
+// Cancelled by: a new input (the old request's signal aborts), Escape (aborts and closes the popup, so a late
+// reply never reopens it) and dispose. A rejection shows combobox.error, or combobox.offline when the browser
+// is offline, in the popup and the status line (an AbortError is silent); the field keeps working. A reply to
+// an older query, or one arriving after cancel or dispose, is dropped. Without script the input keeps its
 // datalist and the form submits.
 strings({
   "combobox.loading": "Searching\u2026",
@@ -239,6 +244,7 @@ register("combobox", "[data-u-combobox]", (box, { options, listen, cleanups }) =
     } else if (event.key === "Escape") {
       if (open) {
         event.preventDefault();
+        stop();
         show(false);
       } else if (input.value) {
         event.preventDefault();

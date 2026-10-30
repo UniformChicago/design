@@ -155,6 +155,72 @@ eachBundle(["combobox", "popover", "search", "validation"], () => {
     await expect(input(page)).toHaveValue("Chicago");
   });
 
+  const hold = (page) =>
+    page.evaluate(() => {
+      window.__requests = [];
+      document.addEventListener("uniform:combobox-search", (event) => {
+        const { query, signal, respond } = event.detail;
+        let resolve;
+        respond(new Promise((y) => (resolve = y)));
+        window.__requests.push({ query, resolve, signal });
+      });
+    });
+
+  test("Escape cancels a pending request: it aborts, and a late reply never reopens the popup", async ({
+    page,
+  }) => {
+    await open(page);
+    await hold(page);
+    await input(page).focus();
+    await page.keyboard.type("chi");
+    await expect(page.locator("[data-u-combobox]")).toHaveAttribute("data-u-state", "loading");
+    await page.keyboard.press("Escape");
+    expect(await page.evaluate(() => window.__requests[0].signal.aborted)).toBe(true);
+    await expect(page.locator(".u-combobox__popup")).toBeHidden();
+    await page.evaluate(() => window.__requests[0].resolve(["Chicago"]));
+    await page.waitForTimeout(100);
+    await expect(page.locator(".u-combobox__popup")).toBeHidden();
+    await expect(input(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("dispose while a request is pending aborts it and drops the late reply", async ({ page }) => {
+    await open(page);
+    await hold(page);
+    await input(page).focus();
+    await page.keyboard.type("chi");
+    await expect.poll(() => page.evaluate(() => window.__requests.length)).toBe(1);
+    await page.evaluate(() => window.__dispose());
+    expect(await page.evaluate(() => window.__requests[0].signal.aborted)).toBe(true);
+    await page.evaluate(() => window.__requests[0].resolve(["Chicago"]));
+    await page.waitForTimeout(100);
+    await expect(page.locator(".u-combobox__popup")).toHaveCount(0);
+    await expect(input(page)).not.toHaveAttribute("role", "combobox");
+  });
+
+  test("an aborted request that rejects with AbortError says nothing", async ({ page }) => {
+    await open(page);
+    await page.evaluate(() => {
+      window.__n = 0;
+      document.addEventListener("uniform:combobox-search", (event) => {
+        const { signal, respond } = event.detail;
+        window.__n++;
+        respond(
+          new Promise((resolve, reject) =>
+            signal.addEventListener("abort", () => reject(new DOMException("x", "AbortError"))),
+          ),
+        );
+      });
+    });
+    await input(page).focus();
+    await page.keyboard.type("chi");
+    await expect.poll(() => page.evaluate(() => window.__n)).toBe(1);
+    await page.keyboard.type("c");
+    await expect.poll(() => page.evaluate(() => window.__n)).toBe(2);
+    await page.waitForTimeout(100);
+    await expect(page.locator("[data-u-combobox]")).not.toHaveAttribute("data-u-state", "error");
+    await expect(page.locator(".u-combobox__message")).not.toHaveText(/unavailable/);
+  });
+
   test("a fast reply never shows the loading line", async ({ page }) => {
     await open(page);
     await page.evaluate(() => {

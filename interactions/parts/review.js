@@ -4,8 +4,11 @@
 // repeats it). Approve and Reject apply at once: the bar goes to data-u-state="approved" or "rejected" and the
 // toast part offers Undo for the window in data-u-undo (milliseconds, default 10000); Undo fires
 // `uniform:review` with decision "undo" and sets the bar back to "pending". A listener that has to confirm
-// first calls event.detail.waitUntil(promise): the bar shows "applying" until it settles, then applies, or,
-// when it rejects, returns to pending with a message and the same key. The window's timer pauses while a
+// first calls event.detail.waitUntil(promise), for approve, reject and undo alike: the bar shows "applying"
+// until it settles, then applies, or, when it rejects, returns to its earlier state (pending; for undo, the
+// decided state, with the Undo offer renewed) with a message and the same key. A press while applying is
+// ignored; nothing a user does cancels it (Escape does nothing); dispose restores the earlier state at once
+// and a late settle is ignored. The window's timer pauses while a
 // keyboard user's focus is in the bar or the toast. The toast announces the decision, so the bar's status line
 // is not live while it shows, and it drops the Undo wording (data-u-applied) when the window closes. Focus
 // moves to the status line, since the buttons are gone. The script also formats every <time datetime> inside
@@ -15,8 +18,10 @@ strings({
   "review.applied": "Approved.",
   "review.rejected": "Rejected. Nothing was applied.",
   "review.undone": "Decision undone.",
-  "review.applying": "Applying…",
+  "review.applying": "Applying\u2026",
   "review.failed": "Could not complete that. Nothing changed. Try again.",
+  "review.undoing": "Undoing\u2026",
+  "review.undoFailed": "Could not undo that. The decision stands. Try again.",
 });
 register(
   "review",
@@ -36,6 +41,8 @@ register(
     let key = fresh();
     let stop = () => {};
     let timed = false;
+    let gone = false;
+    let pending = null; // restores the earlier state when dispose cuts a wait short
     const announce = (decision) => {
       const waits = [];
       const detail = { decision, key, waitUntil: (promise) => waits.push(Promise.resolve(promise)) };
@@ -80,12 +87,15 @@ register(
       stop = end;
       if (!inside(doc.activeElement)) run();
     };
-    const apply = (decision, button) => {
+    // Shows the decided state and offers Undo for the window. `again` is the text of a renewed offer after a
+    // failed Undo: the same decision stands, the key is kept and the toast carries the error.
+    const apply = (decision, button, again) => {
       const rejected = decision === "reject";
       const text = rejected ? t("review.rejected") : t("review.applied");
-      const during = rejected || !api.toast ? text : bar.dataset.uApplied || text;
-      bar.dataset.uState = rejected ? "rejected" : "approved";
-      key = fresh();
+      const during = again || (rejected || !api.toast ? text : bar.dataset.uApplied || text);
+      const decided = rejected ? "rejected" : "approved";
+      bar.dataset.uState = decided;
+      if (!again) key = fresh();
       bar.removeAttribute("aria-busy");
       say(during, !api.toast);
       status?.focus({ preventScroll: true });
@@ -94,17 +104,47 @@ register(
       const settle = () => {
         if (done) return;
         done = true;
-        if (bar.dataset.uState === (rejected ? "rejected" : "approved")) say(text, false);
+        if (bar.dataset.uState === decided) say(text, false);
       };
       const handle = api.toast(during, {
         timeout: 0,
         undo: () => {
           done = true;
-          if (!announce("undo")) return;
-          key = fresh();
-          bar.dataset.uState = "pending";
-          say(t("review.undone"));
-          button.focus();
+          const waits = announce("undo");
+          if (!waits) {
+            // The listener cancelled Undo: the decision stands and the status line stops offering it.
+            done = false;
+            return settle();
+          }
+          const finish = () => {
+            key = fresh();
+            bar.dataset.uState = "pending";
+            bar.removeAttribute("aria-busy");
+            say(t("review.undone"));
+            button.focus();
+          };
+          if (!waits.length) return finish();
+          // The decided state is kept until the app confirms; the bar shows "applying" meanwhile.
+          bar.dataset.uState = "applying";
+          bar.setAttribute("aria-busy", "true");
+          say(t("review.undoing"));
+          pending = () => {
+            bar.dataset.uState = decided;
+            bar.removeAttribute("aria-busy");
+          };
+          const mine = pending;
+          Promise.all(waits).then(
+            () => {
+              if (gone || pending !== mine) return;
+              pending = null;
+              finish();
+            },
+            () => {
+              if (gone || pending !== mine) return;
+              pending = null;
+              apply(decision, button, t("review.undoFailed"));
+            },
+          );
         },
         onclose: () => {
           stop();
@@ -134,10 +174,19 @@ register(
       bar.dataset.uState = "applying";
       bar.setAttribute("aria-busy", "true");
       say(t("review.applying"));
+      const mine = (pending = () => {
+        bar.dataset.uState = "pending";
+        bar.removeAttribute("aria-busy");
+      });
       Promise.all(waits).then(
-        () => bar.isConnected && bar.dataset.uState === "applying" && apply(decision, button),
         () => {
-          if (!bar.isConnected || bar.dataset.uState !== "applying") return;
+          if (gone || pending !== mine) return;
+          pending = null;
+          apply(decision, button);
+        },
+        () => {
+          if (gone || pending !== mine) return;
+          pending = null;
           bar.dataset.uState = "pending";
           bar.removeAttribute("aria-busy");
           say(t("review.failed"));
@@ -148,7 +197,10 @@ register(
     bar.dataset.uState ||= "pending";
     bar.dataset.uReady = "";
     cleanups.push(() => {
+      gone = true;
       stop();
+      pending?.();
+      pending = null;
       delete bar.dataset.uReady;
     });
   },

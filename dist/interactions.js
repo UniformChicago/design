@@ -925,6 +925,7 @@
         } else if (event.key === "Escape") {
           if (open) {
             event.preventDefault();
+            stop();
             show(false);
           } else if (input.value) {
             event.preventDefault();
@@ -1151,7 +1152,7 @@
         const done = dialog?.querySelector("[data-u-sample-done]");
         if (!done) continue;
         listen(form, "uniform:submit", (event) => {
-          event.detail.wait(Promise.resolve());
+          event.detail.waitUntil(Promise.resolve());
           form.hidden = true;
           done.hidden = false;
           done.focus({ preventScroll: true });
@@ -1771,8 +1772,10 @@
       "review.applied": "Approved.",
       "review.rejected": "Rejected. Nothing was applied.",
       "review.undone": "Decision undone.",
-      "review.applying": "Applying…",
+      "review.applying": "Applying\u2026",
       "review.failed": "Could not complete that. Nothing changed. Try again.",
+      "review.undoing": "Undoing\u2026",
+      "review.undoFailed": "Could not undo that. The decision stands. Try again.",
     });
     register(
       "review",
@@ -1792,6 +1795,8 @@
         let key = fresh();
         let stop = () => {};
         let timed = false;
+        let gone = false;
+        let pending = null; // restores the earlier state when dispose cuts a wait short
         const announce = (decision) => {
           const waits = [];
           const detail = { decision, key, waitUntil: (promise) => waits.push(Promise.resolve(promise)) };
@@ -1835,12 +1840,13 @@
           stop = end;
           if (!inside(doc.activeElement)) run();
         };
-        const apply = (decision, button) => {
+        const apply = (decision, button, again) => {
           const rejected = decision === "reject";
           const text = rejected ? t("review.rejected") : t("review.applied");
-          const during = rejected || !api.toast ? text : bar.dataset.uApplied || text;
-          bar.dataset.uState = rejected ? "rejected" : "approved";
-          key = fresh();
+          const during = again || (rejected || !api.toast ? text : bar.dataset.uApplied || text);
+          const decided = rejected ? "rejected" : "approved";
+          bar.dataset.uState = decided;
+          if (!again) key = fresh();
           bar.removeAttribute("aria-busy");
           say(during, !api.toast);
           status?.focus({ preventScroll: true });
@@ -1849,17 +1855,45 @@
           const settle = () => {
             if (done) return;
             done = true;
-            if (bar.dataset.uState === (rejected ? "rejected" : "approved")) say(text, false);
+            if (bar.dataset.uState === decided) say(text, false);
           };
           const handle = api.toast(during, {
             timeout: 0,
             undo: () => {
               done = true;
-              if (!announce("undo")) return;
-              key = fresh();
-              bar.dataset.uState = "pending";
-              say(t("review.undone"));
-              button.focus();
+              const waits = announce("undo");
+              if (!waits) {
+                done = false;
+                return settle();
+              }
+              const finish = () => {
+                key = fresh();
+                bar.dataset.uState = "pending";
+                bar.removeAttribute("aria-busy");
+                say(t("review.undone"));
+                button.focus();
+              };
+              if (!waits.length) return finish();
+              bar.dataset.uState = "applying";
+              bar.setAttribute("aria-busy", "true");
+              say(t("review.undoing"));
+              pending = () => {
+                bar.dataset.uState = decided;
+                bar.removeAttribute("aria-busy");
+              };
+              const mine = pending;
+              Promise.all(waits).then(
+                () => {
+                  if (gone || pending !== mine) return;
+                  pending = null;
+                  finish();
+                },
+                () => {
+                  if (gone || pending !== mine) return;
+                  pending = null;
+                  apply(decision, button, t("review.undoFailed"));
+                },
+              );
             },
             onclose: () => {
               stop();
@@ -1888,10 +1922,19 @@
           bar.dataset.uState = "applying";
           bar.setAttribute("aria-busy", "true");
           say(t("review.applying"));
+          const mine = (pending = () => {
+            bar.dataset.uState = "pending";
+            bar.removeAttribute("aria-busy");
+          });
           Promise.all(waits).then(
-            () => bar.isConnected && bar.dataset.uState === "applying" && apply(decision, button),
             () => {
-              if (!bar.isConnected || bar.dataset.uState !== "applying") return;
+              if (gone || pending !== mine) return;
+              pending = null;
+              apply(decision, button);
+            },
+            () => {
+              if (gone || pending !== mine) return;
+              pending = null;
               bar.dataset.uState = "pending";
               bar.removeAttribute("aria-busy");
               say(t("review.failed"));
@@ -1902,7 +1945,10 @@
         bar.dataset.uState ||= "pending";
         bar.dataset.uReady = "";
         cleanups.push(() => {
+          gone = true;
           stop();
+          pending?.();
+          pending = null;
           delete bar.dataset.uReady;
         });
       },
@@ -2783,6 +2829,8 @@
         });
 
         let submitted = false,
+          gone = false,
+          attempts = 0,
           busy = false,
           button = null;
         const setBusy = (on, by = button) => {
@@ -2825,22 +2873,27 @@
             return "invalid";
           }
           if (!last) return (event.preventDefault(), "next");
-          let wait;
+          const waits = [];
+          const hook = (promise) => waits.push(Promise.resolve(promise));
           form.dispatchEvent(
             new CustomEvent("uniform:submit", {
               bubbles: true,
-              detail: { key: key?.value, wait: (promise) => (wait = promise) },
+              detail: { key: key?.value, waitUntil: hook, wait: hook },
             }),
           );
           setBusy(true, event.submitter || form.querySelector("[type='submit']"));
-          if (!wait) return "sent";
+          if (!waits.length) return "sent";
           event.preventDefault();
-          Promise.resolve(wait).then(
+          const attempt = ++attempts;
+          const live = () => !gone && attempt === attempts && busy;
+          Promise.all(waits).then(
             () => {
+              if (!live()) return;
               setBusy(false);
               if (key) key.value = newKey();
             },
             (error) => {
+              if (!live()) return;
               setBusy(false);
               if (status) status.textContent = t("validation.failed");
               form.dispatchEvent(new CustomEvent("uniform:submit-error", { bubbles: true, detail: { error } }));
@@ -2877,6 +2930,8 @@
           if (error?.hidden) describe(el, error, false);
         }
         cleanups.push(() => {
+          gone = true;
+          if (busy) setBusy(false);
           title(false);
           for (const [error, { nodes, hidden }] of authored) {
             error.replaceChildren(...nodes);

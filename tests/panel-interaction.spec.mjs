@@ -217,7 +217,7 @@ test.describe("stepper completion", () => {
         "uniform:submit",
         (event) => {
           event.stopPropagation();
-          event.detail.wait(Promise.reject(new Error("offline")));
+          event.detail.waitUntil(Promise.reject(new Error("offline")));
         },
         true,
       );

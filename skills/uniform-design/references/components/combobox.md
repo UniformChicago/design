@@ -53,7 +53,7 @@ The location box on a search, an address on a form, a neighborhood filter.
 - Wrap a label and a u-search field in an element marked data-u-combobox. Give the input a datalist (list attribute) so it suggests and submits without script.
 - The script takes over: role=combobox, aria-expanded, aria-controls and aria-activedescendant on the input, a listbox popup and a role=status line. Focus never leaves the input.
 - Keys follow the APG combobox: Down and Up move through suggestions (Alt+Down opens without moving), Enter picks, Escape closes or else clears, Tab closes.
-- For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.
+- For asynchronous suggestions listen to uniform:combobox-search and call detail.respond(promise) with a list of strings or { value, label, detail }; honor detail.signal. respond() delivers the results, not completion, which is why it is not the waitUntil(promise) hook of uniform:submit and uniform:review. A new input, Escape and dispose abort the request; a rejection shows combobox.error (combobox.offline when offline), an AbortError is silent, and a reply to an older query or one that arrives after cancel or dispose is dropped. Requests wait for a 250 ms pause; the loading line shows only after 400 ms; older replies are dropped.
 - A pick dispatches uniform:combobox-select with { value, label } and fills a hidden input marked data-u-combobox-value.
 
 ## Customization
