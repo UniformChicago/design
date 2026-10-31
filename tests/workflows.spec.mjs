@@ -735,3 +735,29 @@ test("with no data-u-theme the basemap follows the device theme", async ({ page 
   await page.emulateMedia({ colorScheme: "dark" });
   await expect.poll(() => styles.at(-1)).toBe("dark");
 });
+
+// Below 64em the map and list are one view at a time. A tablet keeps a peek row over the map that clears the
+// pinned Map | List switch; a phone's map view is the map alone once it is live.
+test("a tablet's peek row clears the Map | List switch, and a phone's map view is the map alone", async ({
+  page,
+}) => {
+  await requireWebGL2(page);
+  for (const [width, peek] of [
+    [768, true],
+    [390, false],
+  ]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto(base + "map.html");
+    await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "ready");
+    const results = page.locator(".u-map__results");
+    if (!peek) {
+      await expect(results).toBeHidden();
+      continue;
+    }
+    const [card, views] = await Promise.all([
+      results.locator(".u-card").first().boundingBox(),
+      page.locator(".u-map__views").boundingBox(),
+    ]);
+    expect(card.y + card.height).toBeLessThanOrEqual(views.y - 8);
+  }
+});

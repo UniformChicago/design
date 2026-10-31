@@ -1206,7 +1206,8 @@ u-map-list {
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     padding: 0 var(--u-space-3);
-    margin-block-end: 4.5rem;
+
+    margin-block-end: calc(var(--u-target-coarse) + var(--u-space-5) * 2);
     scroll-padding-inline: var(--u-space-3);
     gap: var(--u-space-3);
   }
