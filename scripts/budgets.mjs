@@ -33,7 +33,7 @@ export const budgets = {
   "behaviors/combobox.js": 3300,
   "behaviors/date.js": 750,
   "behaviors/dialog.js": 750,
-  "behaviors/file.js": 1050,
+  "behaviors/file.js": 1450,
   "behaviors/loading.js": 1100,
   "behaviors/navbar.js": 850,
   "behaviors/panorama.js": 3600,

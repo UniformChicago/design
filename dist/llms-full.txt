@@ -2563,7 +2563,7 @@ Uploading a signed document, a proof of funds or a photo to an offer or a profil
 ### When not to use it
 
 - As the only check: the server must validate and authorize the file.
-- For files that are not PDFs under 5 MB: the controller does not accept them.
+- For checking a file's contents: the controller reads only its name, declared type and size; the server must verify the file.
 - For uploading many files: it checks only the first one.
 
 ### States
@@ -2593,7 +2593,7 @@ Uploading a signed document, a proof of funds or a photo to an offer or a profil
 
 ### Limitations
 
-- The controller checks only the first selected file, and accepts only PDF files of at most 5 MB; the browser-declared type is not proof of contents.
+- The controller checks only the first selected file. It takes the types the input's accept attribute names (extensions, MIME types, wildcards such as image/*) up to data-u-max-bytes; without them, a PDF of at most 5 MiB. The browser-declared type is not proof of contents.
 - It never uploads or reads file contents; the server must validate and authorize every file.
 - No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 

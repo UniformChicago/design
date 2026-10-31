@@ -210,6 +210,9 @@
       "data-u-file": {
         "description": "Marks a file field whose metadata the kit validates."
       },
+      "data-u-max-bytes": {
+        "description": "The largest file, in bytes, a data-u-file field takes (default 5 MiB). The accepted types come from the input's accept attribute."
+      },
       "data-u-stepper": {
         "description": "Marks a multi-step form."
       },

@@ -158,7 +158,42 @@ test("file selection: metadata only, a wrong type is flagged and announced", asy
   await input.setInputFiles({ name: "notes.txt", mimeType: "text/plain", buffer: Buffer.from("x") });
   await expect(input).toHaveAttribute("aria-invalid", "true");
   await expect(status).toHaveText(
-    "Choose a PDF no larger than 5 MiB. File contents have not been validated.",
+    "Choose a file (PDF) no larger than 5 MB. File contents have not been validated.",
   );
   expect(await input.evaluate((el) => el.validity.customError)).toBe(true);
+});
+
+// The accepted types come from the input's accept attribute and the limit from data-u-max-bytes, so a photo ID
+// taken on a phone can be chosen; the message names what the field takes.
+test("file selection follows accept and data-u-max-bytes, and says what it takes", async ({ page }) => {
+  await openControls(page, {
+    body: `<div class="u-field"><label for="id-photo">Photo ID</label>
+      <input id="id-photo" type="file" accept="image/*,.pdf" data-u-file data-u-max-bytes="10485760"
+        aria-describedby="id-photo-status" />
+      <p class="u-file-row" id="id-photo-status" role="status" data-u-state="needed">No file selected.</p></div>`,
+  });
+  const input = page.locator("#id-photo");
+  const status = page.locator("#id-photo-status");
+  await input.setInputFiles({
+    name: "license.jpg",
+    mimeType: "image/jpeg",
+    buffer: Buffer.alloc(6 * 1024 * 1024),
+  });
+  await expect(input).toHaveAttribute("aria-invalid", "false");
+  await expect(status).toHaveAttribute("data-u-state", "selected");
+  await input.setInputFiles({
+    name: "license.heic.zip",
+    mimeType: "application/zip",
+    buffer: Buffer.from("x"),
+  });
+  await expect(input).toHaveAttribute("aria-invalid", "true");
+  await expect(status).toHaveText(
+    "Choose a file (image or PDF) no larger than 10 MB. File contents have not been validated.",
+  );
+  await input.setInputFiles({
+    name: "big.png",
+    mimeType: "image/png",
+    buffer: Buffer.alloc(11 * 1024 * 1024),
+  });
+  await expect(input).toHaveAttribute("aria-invalid", "true");
 });
