@@ -23,191 +23,227 @@
     <!--header-->
 
     <main id="main" class="h-main u-shell-layout">
-      <header class="h-hero" data-h-snap>
-        <canvas id="atmosphere" class="u-atmosphere h-hero__atmosphere" aria-hidden="true"></canvas>
-        <div class="h-hero__body">
-          <h1 class="u-page-title h-hero__title">
-            Uniform Design<span class="u-dot" aria-hidden="true"></span>
-          </h1>
-          <p class="h-hero__promise">The design system for real estate products built with coding agents.</p>
-          <p class="u-cluster h-hero__actions">
-            <a class="u-button" href="#get-started">Install</a>
-            <a class="u-button u-button--quiet" href="components/">Browse components</a>
-          </p>
+      <nav class="h-rail" aria-label="On this page" data-h-rail hidden>
+        <ol class="h-rail__list">
+          <li><a href="#h-promise">The promise</a></li>
+          <li><a href="#h-live">Two products</a></li>
+          <li><a href="#h-theme">Your brand</a></li>
+          <li><a href="#h-run">One brief</a></li>
+          <li><a href="#get-started">Start building</a></li>
+        </ol>
+      </nav>
+
+      <header class="h-hero h-scene" id="h-promise" data-h-scene data-h-steps="hero">
+        <div class="h-scene__pin">
+          <canvas id="atmosphere" class="u-atmosphere h-hero__atmosphere" aria-hidden="true"></canvas>
+          <div class="h-hero__body">
+            <h1 class="u-page-title h-hero__title">
+              Uniform Design<span class="u-dot" aria-hidden="true"></span>
+            </h1>
+            <p class="h-hero__promise">
+              The design system for real estate products built with coding agents.
+            </p>
+            <p class="u-cluster h-hero__actions">
+              <a class="u-button" href="#get-started">Install</a>
+              <a class="u-button u-button--quiet" href="components/">Browse components</a>
+            </p>
+          </div>
+          <a class="h-hero__next" href="#h-live">
+            <span>See it working</span>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg>
+          </a>
         </div>
-        <a class="h-hero__next" href="#h-live">
-          <span>See it working</span>
-          <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg>
-        </a>
       </header>
 
-      <section class="h-section" id="h-live" aria-labelledby="h-live-title" data-h-snap>
-        <h2 class="h-section__title" id="h-live-title">Two products, built from the kit</h2>
-        <p class="h-section__lede">
-          A home search for buyers and a dashboard for brokers. Both are live: change the screen size or the
-          brand and they follow.
-        </p>
-        <div class="h-stage">
-          <div class="h-stage__bar" data-h-controls hidden>
-            <fieldset class="u-segmented">
-              <legend class="u-sr">Product</legend>
-              <div class="u-segmented__track">
-                <label class="u-segmented__option"
-                  ><input
-                    class="u-segmented__input"
-                    type="radio"
-                    name="h-product"
-                    value="workflows/previews/map.html"
-                    data-h-title="Home search, live"
-                    checked
-                  /><span class="u-segmented__label">Home search</span></label
-                ><label class="u-segmented__option"
-                  ><input
-                    class="u-segmented__input"
-                    type="radio"
-                    name="h-product"
-                    value="workflows/previews/dashboard.html"
-                    data-h-title="Broker dashboard, live"
-                  /><span class="u-segmented__label">Broker dashboard</span></label
-                >
-              </div>
-            </fieldset>
-            <fieldset class="u-segmented">
-              <legend class="u-sr">Screen size</legend>
-              <div class="u-segmented__track">
-                <label class="u-segmented__option"
-                  ><input class="u-segmented__input" type="radio" name="h-device" value="phone" /><span
-                    class="u-segmented__label"
-                    >Phone</span
+      <section class="h-scene" id="h-live" aria-labelledby="h-live-title" data-h-scene data-h-steps="3">
+        <div class="h-scene__pin h-section">
+          <h2 class="h-section__title" id="h-live-title">Two products, built from the kit</h2>
+          <ol class="h-steps" data-h-steps-list>
+            <li>A home search for buyers, live. It is the kit's own map and list, with Draftline's homes.</li>
+            <li>
+              The same markup on a phone: map or list, one at a time, and a details sheet under your thumb.
+            </li>
+            <li>
+              A brand is one stylesheet. Change it and every screen follows; try the dashboard for brokers
+              too.
+            </li>
+          </ol>
+          <div class="h-stage">
+            <div class="h-stage__bar" data-h-controls hidden>
+              <fieldset class="u-segmented">
+                <legend class="u-sr">Product</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="h-product"
+                      value="workflows/previews/map.html"
+                      data-h-title="Home search, live"
+                      checked
+                    /><span class="u-segmented__label">Home search</span></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="h-product"
+                      value="workflows/previews/dashboard.html"
+                      data-h-title="Broker dashboard, live"
+                    /><span class="u-segmented__label">Broker dashboard</span></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="u-segmented">
+                <legend class="u-sr">Screen size</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input class="u-segmented__input" type="radio" name="h-device" value="phone" /><span
+                      class="u-segmented__label"
+                      >Phone</span
+                    ></label
+                  ><label class="u-segmented__option"
+                    ><input class="u-segmented__input" type="radio" name="h-device" value="tablet" /><span
+                      class="u-segmented__label"
+                      >Tablet</span
+                    ></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="h-device"
+                      value="desktop"
+                      checked
+                    /><span class="u-segmented__label">Desktop</span></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="h-brands">
+                <legend class="u-sr">Brand</legend>
+                <label class="h-brand" data-h-brand="uniform"
+                  ><input type="radio" name="h-brand" value="uniform" checked /><span class="u-sr"
+                    >Uniform (default)</span
                   ></label
-                ><label class="u-segmented__option"
-                  ><input class="u-segmented__input" type="radio" name="h-device" value="tablet" /><span
-                    class="u-segmented__label"
-                    >Tablet</span
-                  ></label
-                ><label class="u-segmented__option"
-                  ><input
-                    class="u-segmented__input"
-                    type="radio"
-                    name="h-device"
-                    value="desktop"
-                    checked
-                  /><span class="u-segmented__label">Desktop</span></label
                 >
-              </div>
-            </fieldset>
-            <fieldset class="h-brands">
-              <legend class="u-sr">Brand</legend>
-              <label class="h-brand" data-h-brand="uniform"
-                ><input type="radio" name="h-brand" value="uniform" checked /><span class="u-sr"
-                  >Uniform (default)</span
-                ></label
-              >
-              <label class="h-brand" data-h-brand="lakeshore"
-                ><input type="radio" name="h-brand" value="lakeshore" /><span class="u-sr"
-                  >Lakeshore</span
-                ></label
-              >
-              <label class="h-brand" data-h-brand="prairie"
-                ><input type="radio" name="h-brand" value="prairie" /><span class="u-sr">Prairie</span></label
-              >
-              <label class="h-brand" data-h-brand="brick"
-                ><input type="radio" name="h-brand" value="brick" /><span class="u-sr">Brick</span></label
-              >
-            </fieldset>
+                <label class="h-brand" data-h-brand="lakeshore"
+                  ><input type="radio" name="h-brand" value="lakeshore" /><span class="u-sr"
+                    >Lakeshore</span
+                  ></label
+                >
+                <label class="h-brand" data-h-brand="prairie"
+                  ><input type="radio" name="h-brand" value="prairie" /><span class="u-sr"
+                    >Prairie</span
+                  ></label
+                >
+                <label class="h-brand" data-h-brand="brick"
+                  ><input type="radio" name="h-brand" value="brick" /><span class="u-sr">Brick</span></label
+                >
+              </fieldset>
+            </div>
+            <div class="h-frame" data-h-frame>
+              <iframe
+                class="h-frame__view"
+                src="workflows/previews/map.html"
+                title="Home search, live"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
-          <div class="h-frame" data-h-frame>
-            <iframe
-              class="h-frame__view"
-              src="workflows/previews/map.html"
-              title="Home search, live"
-              loading="lazy"
-            ></iframe>
-          </div>
+          <p class="u-hint">Example data: Draftline Realty is fictional and its photos are AI-generated.</p>
         </div>
-        <p class="u-hint">Example data: Draftline Realty is fictional and its photos are AI-generated.</p>
       </section>
 
-      <section class="h-section h-theme" aria-labelledby="h-theme-title" data-h-snap>
-        <h2 class="u-sr" id="h-theme-title">Make it yours</h2>
-        <a class="s-theme-invite u-panel u-sidebar" href="theme/">
-          <div class="u-stack">
-            <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
-            <p>Your colors. Light and dark. Ready to use.</p>
-            <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
-          </div>
-          <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
-            <g class="s-theme-invite__swatch-group">
-              <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-            </g>
-            <g class="s-theme-invite__swatch-group">
-              <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-            </g>
-            <g class="s-theme-invite__swatch-group">
-              <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-            </g>
-          </svg>
-        </a>
+      <section
+        class="h-scene h-theme"
+        id="h-theme"
+        aria-labelledby="h-theme-title"
+        data-h-scene
+        data-h-steps="3"
+      >
+        <div class="h-scene__pin h-section">
+          <h2 class="h-section__title" id="h-theme-title">Your brand, in one stylesheet</h2>
+          <ol class="h-steps" data-h-steps-list>
+            <li>Pick your colors, or start from your logo.</li>
+            <li>Every color pair is checked for contrast, in light and dark, before you see it.</li>
+            <li>Download one stylesheet. Nothing else in your code changes.</li>
+          </ol>
+          <a class="s-theme-invite u-panel u-sidebar" href="theme/">
+            <div class="u-stack">
+              <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
+              <p>Your colors. Light and dark. Ready to use.</p>
+              <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
+            </div>
+            <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+            </svg>
+          </a>
+        </div>
       </section>
 
-      <section class="h-section" aria-labelledby="h-agent-title" data-h-snap>
-        <h2 class="h-section__title" id="h-agent-title">One brief, one agent, a working page</h2>
-        <p class="h-section__lede">
-          We gave a coding agent the packaged kit and nothing else, and one brief. This is what it built,
-          unedited.
-        </p>
-        <div class="h-run">
-          <div class="u-stack h-run__brief">
-            <figure class="h-brief">
-              <figcaption class="u-group-label">The brief</figcaption>
-              <blockquote class="h-brief__text">
-                <p>
-                  Build the page where a homebuyer uploads the documents their agent needs before making an
-                  offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still
-                  missing, let them upload each one, and let them submit once everything is in. It must work
-                  well on a phone.
-                </p>
-              </blockquote>
-            </figure>
-            <dl class="u-facts h-run__facts">
-              <dt>Agent</dt>
-              <dd>Claude Sonnet 5.5, 30 October 2026</dd>
-              <dt>Time</dt>
-              <dd>About 4 minutes</dd>
-              <dt>Its own CSS</dt>
-              <dd>None</dd>
-              <dt>Its own script</dt>
-              <dd>89 lines, for the upload and the submit</dd>
-              <dt>Kit checks</dt>
-              <dd>Lint and doctor clean</dd>
-            </dl>
-            <p>
-              It also found two problems in the kit: a file field that took only PDFs, so a photo ID from a
-              phone was refused, and a form that wrote over a file's status when it was sent. Both are fixed.
-            </p>
-            <ol class="h-log" data-h-log hidden>
-              <li>Read the kit's agent guide and its file, field and progress references</li>
-              <li><code class="u-code">npx design init --existing</code>: the stylesheet and fonts</li>
-              <li><code class="u-code">npx design add file</code>: the file field's markup</li>
-              <li>Wrote the page, then 89 lines of script for the upload and the submit</li>
-              <li>
-                <code class="u-code">npx design lint</code> and <code class="u-code">doctor</code>: 0 errors
-              </li>
-            </ol>
-            <p class="u-cluster h-run__actions">
-              <button class="u-button" type="button" data-h-replay hidden>Watch it build</button>
-              <a class="u-button u-button--quiet" href="runs/document-upload/" data-h-open
-                >Open the page it built</a
-              >
-            </p>
-          </div>
-          <div class="h-run__result">
-            <iframe
-              class="h-run__view"
-              src="runs/document-upload/"
-              title="The page the agent built, live"
-              loading="lazy"
-            ></iframe>
+      <section class="h-scene" id="h-run" aria-labelledby="h-agent-title" data-h-scene data-h-steps="4">
+        <div class="h-scene__pin h-section">
+          <h2 class="h-section__title" id="h-agent-title">One brief, one agent, a working page</h2>
+          <ol class="h-steps" data-h-steps-list>
+            <li>We gave a coding agent the packaged kit and nothing else, and one brief.</li>
+            <li>It read the kit's guide, copied the stylesheet and asked the kit for the file field.</li>
+            <li>It wrote the page with the kit's classes: no CSS of its own.</li>
+            <li>Lint and doctor came back clean. This is the page, unedited.</li>
+          </ol>
+          <div class="h-run">
+            <div class="u-stack h-run__brief">
+              <figure class="h-brief">
+                <figcaption class="u-group-label">The brief</figcaption>
+                <blockquote class="h-brief__text">
+                  <p data-h-type>
+                    Build the page where a homebuyer uploads the documents their agent needs before making an
+                    offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are
+                    still missing, let them upload each one, and let them submit once everything is in. It
+                    must work well on a phone.
+                  </p>
+                </blockquote>
+              </figure>
+              <ol class="h-log" data-h-log>
+                <li>Read the kit's agent guide and its file, field and progress references</li>
+                <li><code class="u-code">npx design init --existing</code>: the stylesheet and fonts</li>
+                <li><code class="u-code">npx design add file</code>: the file field's markup</li>
+                <li>Wrote <code class="u-code">index.html</code>, then 89 lines of script</li>
+                <li>
+                  <code class="u-code">npx design lint</code> and <code class="u-code">doctor</code>: 0 errors
+                </li>
+              </ol>
+              <dl class="u-facts h-run__facts">
+                <dt>Agent</dt>
+                <dd>Claude Sonnet 5.5, 30 October 2026, about 4 minutes</dd>
+                <dt>Its own CSS</dt>
+                <dd>None</dd>
+                <dt>Shown</dt>
+                <dd>Its page and script as it wrote them; the kit files are the current release</dd>
+                <dt>What it found</dt>
+                <dd>
+                  Two problems in the kit (a PDF-only file field, a form that overwrote a file's status), now
+                  fixed
+                </dd>
+              </dl>
+              <p class="u-cluster h-run__actions">
+                <a class="u-button" href="runs/document-upload/" data-h-open>Open the page it built</a>
+              </p>
+            </div>
+            <div class="h-run__window">
+              <pre class="h-code" aria-hidden="true" hidden><code data-h-code></code></pre>
+              <iframe
+                class="h-run__view"
+                src="runs/document-upload/"
+                title="The page the agent built, live"
+                loading="lazy"
+              ></iframe>
+            </div>
           </div>
         </div>
       </section>
@@ -228,33 +264,39 @@
         ></iframe>
       </dialog>
 
-      <section class="h-section h-start" id="get-started" aria-labelledby="h-start-title" data-h-snap>
-        <h2 class="h-section__title" id="h-start-title">Start building</h2>
-        <div class="h-start__install u-stack">
-          <p class="h-section__lede">Pin a release in your project. The npm package is not published yet.</p>
-          <!--code:sh
+      <section class="h-scene h-start" id="get-started" aria-labelledby="h-start-title" data-h-scene>
+        <div class="h-section">
+          <h2 class="h-section__title" id="h-start-title">Start building</h2>
+          <div class="h-start__install u-stack">
+            <p class="h-section__lede">
+              Pin a release in your project. The npm package is not published yet.
+            </p>
+            <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-          <p>
-            Then copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
-            folder and link <code class="u-code">design.css</code>, or run
-            <code class="u-code">npx design init</code> for a starter page.
-          </p>
+            <p>
+              Then copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
+              folder and link <code class="u-code">design.css</code>, or run
+              <code class="u-code">npx design init</code> for a starter page.
+            </p>
+          </div>
+          <ul class="u-grid u-grid--fixed h-links__list" role="list" aria-label="Go further">
+            <li class="u-panel h-link">
+              <a class="h-link__name" href="components/">Components</a>
+              <p>Every foundation, component and visualization, live, with its HTML.</p>
+            </li>
+            <li class="u-panel h-link">
+              <a class="h-link__name" href="docs/">Recipes and reference</a>
+              <p>
+                Complete patterns, such as a map search or a property page, and each component's contract.
+              </p>
+            </li>
+            <li class="u-panel h-link">
+              <a class="h-link__name" href="theme/">Theming</a>
+              <p>Your brand in light and dark, checked for contrast, ready to download.</p>
+            </li>
+          </ul>
         </div>
-        <ul class="u-grid u-grid--fixed h-links__list" role="list" aria-label="Go further">
-          <li class="u-panel h-link">
-            <a class="h-link__name" href="components/">Components</a>
-            <p>Every foundation, component and visualization, live, with its HTML.</p>
-          </li>
-          <li class="u-panel h-link">
-            <a class="h-link__name" href="docs/">Recipes and reference</a>
-            <p>Complete patterns, such as a map search or a property page, and each component's contract.</p>
-          </li>
-          <li class="u-panel h-link">
-            <a class="h-link__name" href="theme/">Theming</a>
-            <p>Your brand in light and dark, checked for contrast, ready to download.</p>
-          </li>
-        </ul>
       </section>
 
       <footer class="s-foot">
