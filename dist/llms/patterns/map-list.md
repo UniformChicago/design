@@ -242,9 +242,6 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
   "workers": [
     "vendor/maplibre/maplibre-gl-worker.mjs"
   ],
-  "assets": [
-    "media"
-  ],
   "pageLinks": "property-*.html",
   "global": "UniformMapList.connect",
   "options": {

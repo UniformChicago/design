@@ -710,3 +710,28 @@ for (const width of [320, 390]) {
     await checkStacks(page);
   });
 }
+
+// A page that follows the device theme without setting data-u-theme (an adopter page, or a fresh scaffold)
+// still gets the matching basemap, and switches with the device.
+test("with no data-u-theme the basemap follows the device theme", async ({ page }) => {
+  const styles = [];
+  await page.route("https://tiles.openfreemap.org/styles/*", (route) => {
+    styles.push(new URL(route.request().url()).pathname.split("/").pop());
+    return route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) });
+  });
+  await page.route("**/workflows/map.html", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replace(
+      /<script[^>]*src="[^"]*theme\.js[^"]*"[^>]*><\/script>/g,
+      "",
+    );
+    await route.fulfill({ response, body });
+  });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto(base + "map.html");
+  await requireWebGL2(page);
+  expect(await page.evaluate(() => document.documentElement.hasAttribute("data-u-theme"))).toBe(false);
+  await expect.poll(() => styles.at(-1)).toBe("positron");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect.poll(() => styles.at(-1)).toBe("dark");
+});

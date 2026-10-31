@@ -318,6 +318,7 @@ The search results, the saved homes list, the map's result list and the similar-
 Maturity: preview. States: default, selected, saved, unavailable, loading, image-failed, long-content, horizontal.
 
 - A card is an article with an optional u-card__media, then a u-card__body holding the u-card__title, u-card__meta, u-card__price, u-card__facts and u-card__actions that the record has.
+- A card with no photo yet puts a u-card__placeholder in u-card__media instead of the img: an inline svg.u-card__placeholder-art (aria-hidden, drawn in currentColor, so it follows the theme) and a span with the label as real text, such as "Add listing photo". The box keeps its ratio, so adding the image later moves nothing; replace the placeholder with the img.
 - A card that opens something puts one link, u-card__link, inside its title: its ::after covers the card, so the whole card is the target and the accessible name is the title. A button inside the card (u-card__action) sits above that cover and keeps its own press, focus ring and target size; do not nest a link or button inside the title link.
 - Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading="lazy") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption. The sample tag applies only to sample or AI-generated photos: then one u-tag u-card__sample ("AI-generated sample") after the details says so, or the page shows one footnote instead and leaves the tag out. A listing with real photographs of the property takes no tag and no footnote; leave u-card__sample out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: "currency" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not "value").
 - Facts are words, not icons: the row reads the same with no sprite. An icon used elsewhere in the card is the icon family's sprite markup, <svg class="u-icon" aria-hidden="true"><use href="…/icons.svg#u-icon-NAME"/></svg>.
@@ -5103,9 +5104,6 @@ Integration:
   ],
   "workers": [
     "vendor/maplibre/maplibre-gl-worker.mjs"
-  ],
-  "assets": [
-    "media"
   ],
   "pageLinks": "property-*.html",
   "global": "UniformMapList.connect",

@@ -150,7 +150,12 @@ function harness() {
     AbortController,
     setTimeout,
     clearTimeout,
-    matchMedia: () => ({ matches: true }),
+    // Reduced motion on; the device prefers dark, so a page with no data-u-theme gets the dark basemap.
+    matchMedia: (query) => ({
+      matches: !/prefers-color-scheme: light/.test(query),
+      addEventListener() {},
+      removeEventListener() {},
+    }),
     // The chart colors are read from the legend swatch of each series; here each answers with its own name.
     getComputedStyle: (element) => ({ backgroundColor: `chart-${element.dataset.uSeries}` }),
     document: {

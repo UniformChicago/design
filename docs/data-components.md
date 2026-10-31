@@ -30,7 +30,7 @@ Gzip size of each stylesheet source with its comments removed, rounded up to 50 
 | table.css     | 2050 B |
 | facts.css     | 650 B  |
 | stats.css     | 700 B  |
-| card.css      | 1350 B |
+| card.css      | 1450 B |
 | matrix.css    | 600 B  |
 | bar-chart.css | 900 B  |
 | sparkline.css | 800 B  |

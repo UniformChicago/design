@@ -278,8 +278,11 @@
       }
     }
     const themeRoot = root.closest("[data-u-theme]") || document.documentElement;
-    const style = () =>
-      provider.style || (themeRoot.dataset.uTheme === "light" ? provider.lightStyle : provider.darkStyle);
+    // The page's theme when it names one, else the device's: a page that follows the device sets no attribute.
+    const deviceLight = globalThis.matchMedia?.("(prefers-color-scheme: light)");
+    const light = () =>
+      themeRoot.dataset.uTheme ? themeRoot.dataset.uTheme === "light" : Boolean(deviceLight?.matches);
+    const style = () => provider.style || (light() ? provider.lightStyle : provider.darkStyle);
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
     const extent = (locations) => {
       const bounds = new M.LngLatBounds();
@@ -471,6 +474,10 @@
       }),
     );
     theme.observe(themeRoot, { attributes: true, attributeFilter: ["data-u-theme"] });
+    const deviceChange = guard("map", () => {
+      if (style() !== currentStyle) reload();
+    });
+    deviceLight?.addEventListener?.("change", deviceChange);
     const api = {
       reload,
       select(id) {
@@ -533,6 +540,7 @@
         listeners?.abort();
         resize.disconnect();
         theme.disconnect();
+        deviceLight?.removeEventListener?.("change", deviceChange);
         map?.remove();
         mounts.delete(root);
       },

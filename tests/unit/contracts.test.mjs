@@ -188,6 +188,11 @@ test("agent examples use shared classes and packaged sample-photo assets", () =>
     assert.ok(!/href="(?:\.\.\/)?playground\//.test(item.markup), item.id);
     assert.ok(!/src="(?:\.\.\/)?gallery\/img\//.test(item.markup), item.id);
     for (const [, asset] of item.markup.matchAll(/src="\/design\/(gallery\/img\/[^"]+)"/g))
-      assert.ok(existsSync(`${root}/dist/${asset}`), `${item.id}: ${asset}`);
+      // Sample photos belong to the docs site (served from gallery/); the package carries none.
+      assert.ok(
+        existsSync(`${root}/${asset}`) &&
+          existsSync(`${root}/dist/${asset}`) === !/\.(jpe?g|webp)$/.test(asset),
+        `${item.id}: ${asset}`,
+      );
   }
 });
