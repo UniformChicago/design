@@ -550,3 +550,23 @@ eachBundle(["validation", "stepper"], () => {
     await expect(page.locator("#s-name")).not.toHaveAttribute("aria-invalid", /./);
   });
 });
+
+// The form writes its busy and failure messages to its own status (the footer's), never to a status a field or
+// file row owns, even when that one comes first in the form.
+test("submit messages go to the form's own status, not a file row's", async ({ page }) => {
+  await openKitPage(page, {
+    body: `<form data-u-validate>
+      <div class="u-field"><label for="doc">Proof of funds</label><input id="doc" type="file" />
+        <p class="u-file-row" role="status" id="doc-row">statement.pdf uploaded</p></div>
+      <div class="u-form-footer"><p class="u-hint" role="status" id="form-status"></p>
+        <button class="u-button" type="submit">Send documents</button></div>
+    </form>`,
+  });
+  await page.evaluate(() => {
+    UniformInteractions.mount(document);
+    document.addEventListener("uniform:submit", (event) => event.detail.waitUntil(new Promise(() => {})));
+  });
+  await page.getByRole("button", { name: "Send documents" }).click();
+  await expect(page.locator("#form-status")).not.toHaveText("");
+  await expect(page.locator("#doc-row")).toHaveText("statement.pdf uploaded");
+});

@@ -22,7 +22,7 @@ If you give it nothing, the combobox falls back to its datalist.
 **Form submit** (`uniform:submit`)
 
 - Cancelled by: nothing a user does (Escape does nothing). Only dispose.
-- A rejection: releases the button, shows `validation.failed` in the form's status, keeps the key (a retry
+- A rejection: releases the button, shows `validation.failed` in the form's own status (the `[role=status]` in `.u-form-footer`, else the first one no field or file row owns), keeps the key (a retry
   repeats it) and fires `uniform:submit-error`.
 - A repeat press while pending: ignored. Nothing is dispatched and focus stays on the busy button.
 - Dispose while pending: the button is released at once. The late result is ignored: no key rotation, no

@@ -34,7 +34,9 @@
           el.className = className;
           return el;
         };
-        const status = form.querySelector("[role='status']");
+        const status =
+          form.querySelector(".u-form-footer [role='status']") ||
+          [...form.querySelectorAll("[role='status']")].find((el) => !el.closest(".u-field, .u-file-row"));
         const key = form.querySelector("input[type='hidden'][data-u-attempt-key]");
         const newKey = () =>
           root.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;

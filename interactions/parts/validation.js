@@ -13,7 +13,8 @@
 // is dispatched). detail.wait is the deprecated name for the same hook. Several calls are all waited for.
 // Nothing the user does cancels it (Escape does nothing); only dispose does: the button is released at once
 // and the late result is ignored, with no key rotation, no message and no uniform:submit-error. A rejection
-// shows validation.failed in the form's status, releases the button, keeps the key (a retry repeats it) and
+// shows validation.failed in the form's own status (the footer's, or the first status no field or file row
+// owns), releases the button, keeps the key (a retry repeats it) and
 // fires uniform:submit-error. Without waitUntil() the browser submits and the form stays busy until the page
 // is left; a return through the back-forward cache (pageshow) releases it.
 // An idempotency key in a hidden data-u-attempt-key input is filled when empty and rotated after each success.
@@ -48,7 +49,10 @@ register(
       el.className = className;
       return el;
     };
-    const status = form.querySelector("[role='status']");
+    // The form's own status: the one in its footer, else the first that no field or file row owns.
+    const status =
+      form.querySelector(".u-form-footer [role='status']") ||
+      [...form.querySelectorAll("[role='status']")].find((el) => !el.closest(".u-field, .u-file-row"));
     const key = form.querySelector("input[type='hidden'][data-u-attempt-key]");
     const newKey = () =>
       root.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
