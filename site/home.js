@@ -1,3 +1,5 @@
+import { mountAtmosphere } from "./dist/waves.js";
+
 // The docs home tells its story in scenes. Each scene is its finished state in the flow until this script pins
 // it (a wide, tall enough screen without reduced motion): then the scene is a scroll track several screens long,
 // its stage stays on screen, and scrolling plays it step by step. The scene's progress is --p (0 to 1) and its
@@ -299,6 +301,24 @@ for (const link of railLinks) {
 }
 const seen = new Set();
 
+// The finale's tally: what the reader has seen of the three middle scenes, each a way back if they skipped it.
+const tally = document.querySelector("[data-h-tally]");
+const tallyLine = tally?.querySelector("[data-h-tally-line]");
+const marks = tally ? [...tally.querySelectorAll("[data-h-mark]")] : [];
+if (tally) tally.hidden = false;
+const keepTally = () => {
+  if (!tally) return;
+  const done = marks.filter((mark) => seen.has(mark.dataset.hMark) || !isPinned());
+  marks.forEach((mark) => mark.toggleAttribute("data-h-done", done.includes(mark)));
+  tallyLine.textContent =
+    done.length === marks.length
+      ? "You've seen the whole story."
+      : `You've seen ${done.length} of ${marks.length}. The rest is a click away:`;
+};
+// The finale's atmosphere: the same moving contour lines as the promise, mounted on its own canvas.
+const finaleCanvas = document.querySelector("[data-h-atmosphere]");
+if (finaleCanvas) mountAtmosphere(finaleCanvas);
+
 let ticking = false;
 const update = () => {
   ticking = false;
@@ -327,6 +347,7 @@ const update = () => {
     else link.removeAttribute("aria-current");
   }
   main?.style.setProperty("--h-seen", String(seen.size / Math.max(1, scenes.length)));
+  keepTally();
 };
 const schedule = () => {
   if (ticking) return;

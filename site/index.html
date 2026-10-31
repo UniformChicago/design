@@ -370,36 +370,57 @@
         ></iframe>
       </dialog>
 
-      <section class="h-scene h-start" id="get-started" aria-labelledby="h-start-title" data-h-scene>
-        <div class="h-section">
-          <h2 class="h-section__title" id="h-start-title">Start building</h2>
-          <div class="h-start__install u-stack">
-            <p class="h-section__lede">
-              Pin a release in your project. The npm package is not published yet.
-            </p>
+      <section class="h-scene h-finale" id="get-started" aria-labelledby="h-start-title" data-h-scene>
+        <canvas class="u-atmosphere h-finale__atmosphere" aria-hidden="true" data-h-atmosphere></canvas>
+        <div class="h-finale__body">
+          <div class="h-tally" data-h-tally hidden>
+            <p class="h-tally__line" data-h-tally-line>You've seen the whole story.</p>
+            <ol class="h-tally__marks" aria-label="The story so far">
+              <li><a href="#h-live" data-h-mark="h-live">Two products</a></li>
+              <li><a href="#h-theme" data-h-mark="h-theme">Your brand</a></li>
+              <li><a href="#h-run" data-h-mark="h-run">One brief</a></li>
+            </ol>
+          </div>
+          <h2 class="h-finale__title" id="h-start-title">
+            Ship your first page today<span class="u-dot" aria-hidden="true"></span>
+          </h2>
+          <div class="h-finale__install">
             <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-            <p>
-              Then copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
-              folder and link <code class="u-code">design.css</code>, or run
-              <code class="u-code">npx design init</code> for a starter page.
+            <p class="u-hint">
+              Then link <code class="u-code">dist/design.css</code>, or run
+              <code class="u-code">npx design init</code>
+              for a starter page. The npm package is not published yet; this pins the release.
             </p>
           </div>
-          <ul class="u-grid u-grid--fixed h-links__list" role="list" aria-label="Go further">
-            <li class="u-panel h-link">
-              <a class="h-link__name" href="components/">Components</a>
-              <p>Every foundation, component and visualization, live, with its HTML.</p>
+          <ul class="h-next" role="list" aria-label="Where to go next">
+            <li>
+              <a class="h-next__card" href="components/">
+                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-layout-grid" /></svg>
+                <span class="h-next__name">Components</span>
+                <span class="h-next__text"
+                  >Every foundation, component and visualization, live, with its HTML.</span
+                >
+              </a>
             </li>
-            <li class="u-panel h-link">
-              <a class="h-link__name" href="docs/">Recipes and reference</a>
-              <p>
-                Complete patterns, such as a map search or a property page, and each component's contract.
-              </p>
+            <li>
+              <a class="h-next__card" href="docs/">
+                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-book-open" /></svg>
+                <span class="h-next__name">Recipes and reference</span>
+                <span class="h-next__text"
+                  >Complete patterns, such as a map search, and each component's contract.</span
+                >
+              </a>
             </li>
-            <li class="u-panel h-link">
-              <a class="h-link__name" href="theme/">Theming</a>
-              <p>Your brand in light and dark, checked for contrast, ready to download.</p>
+            <li>
+              <a class="h-next__card" href="theme/">
+                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-paintbrush" /></svg>
+                <span class="h-next__name">Make your theme</span>
+                <span class="h-next__text"
+                  >Your brand in light and dark, checked for contrast, ready to download.</span
+                >
+              </a>
             </li>
           </ul>
         </div>
