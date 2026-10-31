@@ -60,9 +60,50 @@
   text-decoration: none;
 }
 
-/* Entrance and scroll: the hero's lines arrive one after another, and each section rises in as it reaches the
-   screen (home.js marks it). Only transform and opacity move, and none of it runs for reduced motion. */
+/* Scenes: after the hero, each section is a scene at least a screen tall with its content centred, so a scroll
+   that rests near one lands on a composed frame (proximity snapping, never against the reader). */
+.h-section[data-h-snap] {
+  min-block-size: calc(100svh - var(--s-header-height, 64px));
+  align-content: center;
+  padding-block: var(--u-space-6);
+}
+/* Make it yours: the theme builder invitation at the scale of a scene, its palette large. */
+.h-theme .s-theme-invite {
+  min-block-size: 50svh;
+  align-items: center;
+  padding: var(--u-space-7) var(--u-space-6);
+}
+.h-theme .s-theme-invite__title {
+  font-size: var(--u-font-size-display-2);
+}
+.h-theme .s-theme-invite__art {
+  inline-size: min(100%, 26rem);
+}
+/* Start building: the one install path, then where to go next. */
+.h-start {
+  gap: var(--u-space-6);
+}
+.h-start__install {
+  --u-stack-space: var(--u-space-3);
+}
+.h-start__install > * {
+  margin: 0;
+}
+
+/* Motion, only where the reader has not asked for less. The hero's lines arrive in turn on load. As the page
+   scrolls, motion follows the scroll itself (scroll-driven animations): the hero lifts and fades as it leaves,
+   each scene's title rises first and its content follows, the live frame settles into place, the brief and the
+   page it built arrive from either side, and the links arrive in turn. Only transform and opacity move. A
+   browser without scroll timelines gets a single rise per scene as it enters (home.js marks it). */
 @media (prefers-reduced-motion: no-preference) {
+  html:has(.h-main) {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+    scroll-padding-block-start: var(--s-header-height, 64px);
+  }
+  [data-h-snap] {
+    scroll-snap-align: start;
+  }
   .h-hero__body > * {
     animation: h-arrive calc(var(--u-motion-duration-slow) * 3) var(--u-motion-easing-enter) both;
   }
@@ -76,6 +117,7 @@
     animation: h-arrive calc(var(--u-motion-duration-slow) * 3) var(--u-motion-easing-enter)
       calc(var(--u-motion-duration-base) * 4) both;
   }
+  /* Fallback: one rise per scene as it enters. */
   .h-main[data-h-motion] [data-h-snap]:not(.h-hero) {
     opacity: 0;
     transform: translateY(var(--u-space-6));
@@ -87,13 +129,94 @@
     opacity: 1;
     transform: none;
   }
-  /* Snap to each section's start when a scroll comes to rest near it, never against the reader. */
-  html:has(.h-main) {
-    scroll-snap-type: y proximity;
-    scroll-padding-block-start: var(--s-header-height, 64px);
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* The hero leaves: its words lift and fade as the next scene comes up. */
+    .h-hero__body {
+      animation: h-leave linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 80%;
+    }
+    /* A scene's title, then its lede, then its content: the same rise on later slices of the entry. */
+    .h-section[data-h-snap] > .h-section__title {
+      animation: h-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 55%;
+    }
+    .h-section[data-h-snap] > :not(.h-section__title) {
+      animation: h-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 15% entry 75%;
+    }
+    .h-section[data-h-snap] > .h-stage {
+      animation: h-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 35%;
+    }
+    .h-run__brief {
+      animation: h-from-start linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 30%;
+    }
+    .h-run__result {
+      animation: h-from-end linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 35%;
+    }
+    .h-section[data-h-snap] > .h-run {
+      animation: none;
+    }
+    /* Right to left, the brief is on the other side: the two arrivals swap. */
+    .h-run__brief:dir(rtl) {
+      animation-name: h-from-end;
+    }
+    .h-run__result:dir(rtl) {
+      animation-name: h-from-start;
+    }
+    .h-links__list > li {
+      animation: h-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+    .h-links__list > li:nth-child(2) {
+      animation-range: entry 10% entry 70%;
+    }
+    .h-links__list > li:nth-child(3) {
+      animation-range: entry 20% entry 80%;
+    }
   }
-  [data-h-snap] {
-    scroll-snap-align: start;
+}
+@keyframes h-leave {
+  to {
+    opacity: 0;
+    transform: translateY(calc(var(--u-space-7) * -1)) scale(0.97);
+  }
+}
+@keyframes h-rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--u-space-6));
+  }
+}
+@keyframes h-settle {
+  from {
+    opacity: 0.3;
+    transform: translateY(var(--u-space-6)) scale(0.94);
+  }
+}
+@keyframes h-from-start {
+  from {
+    opacity: 0;
+    /* lint-allow physical: right to left uses h-from-end instead (the rules swap under :dir(rtl)) */
+    transform: translateX(calc(var(--u-space-6) * -1));
+  }
+}
+@keyframes h-from-end {
+  from {
+    opacity: 0;
+    /* lint-allow physical: right to left uses h-from-start instead (the rules swap under :dir(rtl)) */
+    transform: translateX(var(--u-space-6));
   }
 }
 @keyframes h-arrive {

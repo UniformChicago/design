@@ -24,11 +24,13 @@ if (controls && frame) {
     const [width, screen] = SIZES[device] ?? SIZES.desktop;
     let height = screen;
     if (device === "desktop") {
-      // The bottom of what the page draws (a frame's scrollHeight is never less than the frame itself).
+      // As tall as the screen allows below the scene's title and controls, and never taller than the page it
+      // shows (a frame's scrollHeight is never less than the frame itself, so measure what the page draws).
       const body = frame.contentDocument?.body;
       const content =
         body && Math.ceil(Math.max(...[...body.children].map((el) => el.getBoundingClientRect().bottom)));
-      if (content) height = Math.max(480, Math.min(screen, content));
+      const fits = Math.max(480, Math.min(innerHeight - 280, screen));
+      if (content) height = Math.max(480, Math.min(fits, content));
     }
     const scale = Math.min(1, box.parentElement.clientWidth / width);
     box.style.setProperty("--h-w", `${width}px`);
@@ -79,7 +81,8 @@ if (controls && frame) {
 // Sections rise in as they reach the screen. The attribute that hides them is set only here, so without the
 // script (or for reduced motion, where the stylesheet moves nothing) every section is simply there.
 const main = document.querySelector(".h-main");
-if (main && "IntersectionObserver" in window) {
+// A browser with scroll timelines moves the scenes with the scroll itself (home.css); this is the fallback.
+if (main && "IntersectionObserver" in window && !CSS.supports("animation-timeline: view()")) {
   main.dataset.hMotion = "";
   const seen = new IntersectionObserver(
     (entries) => {

@@ -128,8 +128,8 @@
         <p class="u-hint">Example data: Draftline Realty is fictional and its photos are AI-generated.</p>
       </section>
 
-      <section class="h-section" aria-labelledby="h-theme-title" data-h-snap>
-        <h2 class="h-section__title" id="h-theme-title">Make it yours</h2>
+      <section class="h-section h-theme" aria-labelledby="h-theme-title" data-h-snap>
+        <h2 class="u-sr" id="h-theme-title">Make it yours</h2>
         <a class="s-theme-invite u-panel u-sidebar" href="theme/">
           <div class="u-stack">
             <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
@@ -228,22 +228,20 @@
         ></iframe>
       </dialog>
 
-      <section class="h-section" id="get-started" aria-labelledby="h-install-title" data-h-snap>
-        <h2 class="h-section__title" id="h-install-title">Install</h2>
-        <p class="h-section__lede">Pin a release in your project. The npm package is not published yet.</p>
-        <!--code:sh
+      <section class="h-section h-start" id="get-started" aria-labelledby="h-start-title" data-h-snap>
+        <h2 class="h-section__title" id="h-start-title">Start building</h2>
+        <div class="h-start__install u-stack">
+          <p class="h-section__lede">Pin a release in your project. The npm package is not published yet.</p>
+          <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-        <p>
-          Then copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
-          folder and link <code class="u-code">design.css</code>, or run
-          <code class="u-code">npx design init</code> for a starter page.
-        </p>
-      </section>
-
-      <nav class="h-section h-links" aria-labelledby="h-links-title" data-h-snap>
-        <h2 class="h-section__title" id="h-links-title">Go further</h2>
-        <ul class="u-grid u-grid--fixed h-links__list" role="list">
+          <p>
+            Then copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
+            folder and link <code class="u-code">design.css</code>, or run
+            <code class="u-code">npx design init</code> for a starter page.
+          </p>
+        </div>
+        <ul class="u-grid u-grid--fixed h-links__list" role="list" aria-label="Go further">
           <li class="u-panel h-link">
             <a class="h-link__name" href="components/">Components</a>
             <p>Every foundation, component and visualization, live, with its HTML.</p>
@@ -257,7 +255,7 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
             <p>Your brand in light and dark, checked for contrast, ready to download.</p>
           </li>
         </ul>
-      </nav>
+      </section>
 
       <footer class="s-foot">
         <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
