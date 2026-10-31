@@ -6,14 +6,14 @@
     <title>Uniform Design</title>
     <meta
       name="description"
-      content="Uniform Design: brand tokens, CSS components, and self-hosted fonts for websites, applications and documents."
+      content="Uniform Design: the design system for real estate products built with coding agents. Components, patterns and a theme engine your agent can read, with checks for what it misses."
     />
     <link rel="stylesheet" href="dist/design.css" />
     <link rel="stylesheet" href="dist/uniform.css" />
-    <link rel="stylesheet" href="dist/widgets.css" />
     <link rel="stylesheet" href="shell.css" />
     <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="tokens-demo.css" />
+    <link rel="stylesheet" href="home.css" />
+    <link rel="stylesheet" href="home-brands.css" />
     <script src="theme.js"></script>
     <script src="home-links.js"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -22,197 +22,211 @@
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
 
-    <div class="s-layout u-shell-layout u-sidebar u-sidebar--fixed u-sidebar--roomy">
-      <nav class="s-side" aria-label="Documentation">
-        <!--nav-->
-      </nav>
+    <main id="main" class="h-main u-shell-layout">
+      <header class="h-hero">
+        <h1 class="u-page-title h-hero__title">
+          Uniform Design<span class="u-dot" aria-hidden="true"></span>
+        </h1>
+        <p class="h-hero__promise">The design system for real estate products built with coding agents.</p>
+        <p class="u-cluster h-hero__actions">
+          <a class="u-button" href="#get-started">Install</a>
+          <a class="u-button u-button--quiet" href="components/">Browse components</a>
+        </p>
+      </header>
 
-      <main id="main" class="s-main">
-        <div class="s-contents-bar">
-          <a href="#s-contents" data-u-sheet-open="s-contents"
-            ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-list" /></svg
-            ><span>Contents</span
-            ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg
-          ></a>
-        </div>
-        <header class="s-intro s-hero">
-          <h1 class="u-page-title">Uniform Design<span class="u-dot" aria-hidden="true"></span></h1>
-          <p class="u-lede">
-            Brand tokens, plain CSS components and self-hosted fonts for websites, applications and documents.
-          </p>
-          <div class="s-strip" role="group" aria-label="A listing card, live in this page's theme">
-            <article class="u-card u-card--horizontal">
-              <div class="u-card__media">
-                <img
-                  src="media/townhouse/exterior-960.jpg"
-                  alt="Blueprint elevation of a three-story brick and charcoal rowhouse"
-                  width="960"
-                  height="720"
-                />
+      <section class="h-section" aria-labelledby="h-live-title">
+        <h2 class="h-section__title" id="h-live-title">Two products, built from the kit</h2>
+        <p class="h-section__lede">
+          A home search for buyers and a workspace for brokers. Both are live: change the screen size or the
+          brand and they follow.
+        </p>
+        <div class="h-stage">
+          <div class="h-stage__bar" data-h-controls hidden>
+            <fieldset class="u-segmented">
+              <legend class="u-sr">Product</legend>
+              <div class="u-segmented__track">
+                <label class="u-segmented__option"
+                  ><input
+                    class="u-segmented__input"
+                    type="radio"
+                    name="h-product"
+                    value="workflows/previews/map.html"
+                    data-h-title="Home search, live"
+                    checked
+                  /><span class="u-segmented__label">Home search</span></label
+                ><label class="u-segmented__option"
+                  ><input
+                    class="u-segmented__input"
+                    type="radio"
+                    name="h-product"
+                    value="workflows/previews/workspace.html"
+                    data-h-title="Broker workspace, live"
+                  /><span class="u-segmented__label">Broker workspace</span></label
+                >
               </div>
-              <div class="u-card__body">
-                <div class="u-card__head">
-                  <p class="u-card__price">$765,000</p>
-                  <span class="u-tag u-card__status u-tag--ok">Active</span>
-                </div>
-                <ul class="u-card__facts">
-                  <li>3 <abbr title="bedrooms">bd</abbr></li>
-                  <li>2.5 <abbr title="bathrooms">ba</abbr></li>
-                  <li>2,100 sq ft</li>
-                </ul>
-                <h2 class="u-card__title">The Charcoal &amp; Brick Rowhouse</h2>
-                <p class="u-card__meta">Canal District</p>
-                <dl class="u-facts s-strip__fact">
-                  <dt>Price per sq ft</dt>
-                  <dd>$364</dd>
-                </dl>
-                <a class="u-button" href="#install">Start with the kit</a>
+            </fieldset>
+            <fieldset class="u-segmented">
+              <legend class="u-sr">Screen size</legend>
+              <div class="u-segmented__track">
+                <label class="u-segmented__option"
+                  ><input class="u-segmented__input" type="radio" name="h-device" value="phone" /><span
+                    class="u-segmented__label"
+                    >Phone</span
+                  ></label
+                ><label class="u-segmented__option"
+                  ><input class="u-segmented__input" type="radio" name="h-device" value="tablet" /><span
+                    class="u-segmented__label"
+                    >Tablet</span
+                  ></label
+                ><label class="u-segmented__option"
+                  ><input
+                    class="u-segmented__input"
+                    type="radio"
+                    name="h-device"
+                    value="desktop"
+                    checked
+                  /><span class="u-segmented__label">Desktop</span></label
+                >
               </div>
-            </article>
+            </fieldset>
+            <fieldset class="h-brands">
+              <legend class="u-sr">Brand</legend>
+              <label class="h-brand" data-h-brand="uniform"
+                ><input type="radio" name="h-brand" value="uniform" checked /><span class="u-sr"
+                  >Uniform (default)</span
+                ></label
+              >
+              <label class="h-brand" data-h-brand="lakeshore"
+                ><input type="radio" name="h-brand" value="lakeshore" /><span class="u-sr"
+                  >Lakeshore</span
+                ></label
+              >
+              <label class="h-brand" data-h-brand="prairie"
+                ><input type="radio" name="h-brand" value="prairie" /><span class="u-sr">Prairie</span></label
+              >
+              <label class="h-brand" data-h-brand="brick"
+                ><input type="radio" name="h-brand" value="brick" /><span class="u-sr">Brick</span></label
+              >
+            </fieldset>
           </div>
-          <ul class="u-grid u-grid--fixed s-entries" aria-label="Where to start">
-            <li>
-              <article class="u-card s-entry">
-                <div class="u-card__body">
-                  <div class="u-media u-media--large">
-                    <svg class="u-icon u-media__icon" aria-hidden="true">
-                      <use href="dist/icons.svg#u-icon-download" />
-                    </svg>
-                    <div class="u-media__body">
-                      <h2 class="u-media__title"><a class="u-card__link" href="#install">Install</a></h2>
-                      <p class="u-media__text">Pin a release in your project.</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="u-card s-entry">
-                <div class="u-card__body">
-                  <div class="u-media u-media--large">
-                    <svg class="u-icon u-media__icon" aria-hidden="true">
-                      <use href="dist/icons.svg#u-icon-search" />
-                    </svg>
-                    <div class="u-media__body">
-                      <h2 class="u-media__title">
-                        <a class="u-card__link" href="#find">Find a component</a>
-                      </h2>
-                      <p class="u-media__text">Search by what you want to build.</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </li>
-            <li>
-              <article class="u-card s-entry">
-                <div class="u-card__body">
-                  <div class="u-media u-media--large">
-                    <svg class="u-icon u-media__icon" aria-hidden="true">
-                      <use href="dist/icons.svg#u-icon-paintbrush" />
-                    </svg>
-                    <div class="u-media__body">
-                      <h2 class="u-media__title"><a class="u-card__link" href="theme/">Theme it</a></h2>
-                      <p class="u-media__text">Make a brand of your own.</p>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            </li>
-          </ul>
-          <p class="u-hint s-example-note">
-            Example data: Draftline Realty is fictional and its photos are AI-generated.
-          </p>
-        </header>
-
-        <div class="u-sheet s-contents" id="s-contents" aria-labelledby="s-contents-h">
-          <header class="u-overlay__header">
-            <h2 id="s-contents-h" class="u-overlay__title">Contents</h2>
-          </header>
-          <!--filter:sheet-->
-          <nav class="u-grid s-contents__nav" aria-label="Sections"><!--nav--></nav>
+          <div class="h-frame" data-h-frame>
+            <iframe
+              class="h-frame__view"
+              src="workflows/previews/map.html"
+              title="Home search, live"
+              loading="lazy"
+            ></iframe>
+          </div>
         </div>
+        <p class="u-hint">Example data: Draftline Realty is fictional and its photos are AI-generated.</p>
+      </section>
 
-        <div class="s-find" id="find" role="group" aria-labelledby="find-h">
-          <h2 class="u-section-heading" id="find-h">I want to&hellip;</h2>
-          <ul class="u-grid u-grid--fixed s-want">
-            <li><a href="components/#tags">Show a listing status</a></li>
-            <li><a href="components/#property">Show a listing with its photo and price</a></li>
-            <li><a href="components/#forms">Collect an offer or a contact request</a></li>
-            <li><a href="components/#search">Let people search an area</a></li>
-            <li><a href="components/#dialog">Ask for a decision before going on</a></li>
-            <li><a href="components/#toast">Confirm an action, with Undo</a></li>
-            <li><a href="components/#gallery">Show many photos of a listing</a></li>
-            <li><a href="components/#charts">Chart prices or activity</a></li>
-          </ul>
-          <p class="s-find__all">
-            <a href="components/">Browse all components <span aria-hidden="true">&rarr;</span></a>
-          </p>
+      <section class="h-section" aria-labelledby="h-theme-title">
+        <h2 class="h-section__title" id="h-theme-title">Make it yours</h2>
+        <a class="s-theme-invite u-panel u-sidebar" href="theme/">
+          <div class="u-stack">
+            <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
+            <p>Your colors. Light and dark. Ready to use.</p>
+            <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
+          </div>
+          <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
+            <g class="s-theme-invite__swatch-group">
+              <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+            </g>
+            <g class="s-theme-invite__swatch-group">
+              <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+            </g>
+            <g class="s-theme-invite__swatch-group">
+              <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+            </g>
+          </svg>
+        </a>
+      </section>
+
+      <section class="h-section" aria-labelledby="h-agent-title">
+        <h2 class="h-section__title" id="h-agent-title">One brief, one agent, a working page</h2>
+        <p class="h-section__lede">
+          We gave a coding agent the packaged kit and nothing else, and one brief. This is what it built,
+          unedited.
+        </p>
+        <div class="h-run">
+          <div class="u-stack h-run__brief">
+            <figure class="h-brief">
+              <figcaption class="u-group-label">The brief</figcaption>
+              <blockquote class="h-brief__text">
+                <p>
+                  Build the page where a homebuyer uploads the documents their agent needs before making an
+                  offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still
+                  missing, let them upload each one, and let them submit once everything is in. It must work
+                  well on a phone.
+                </p>
+              </blockquote>
+            </figure>
+            <dl class="u-facts h-run__facts">
+              <dt>Agent</dt>
+              <dd>Claude Sonnet 5.5, 30 October 2026</dd>
+              <dt>Time</dt>
+              <dd>About 4 minutes</dd>
+              <dt>Its own CSS</dt>
+              <dd>None</dd>
+              <dt>Its own script</dt>
+              <dd>89 lines, for the upload and the submit</dd>
+              <dt>Kit checks</dt>
+              <dd>Lint and doctor clean</dd>
+            </dl>
+            <p>
+              It also found two problems in the kit: a file field that took only PDFs, so a photo ID from a
+              phone was refused, and a form that wrote over a file's status when it was sent. Both are fixed.
+            </p>
+            <a href="runs/document-upload/">Open the page it built &rarr;</a>
+          </div>
+          <div class="h-run__result">
+            <iframe
+              class="h-run__view"
+              src="runs/document-upload/"
+              title="The page the agent built, live"
+              loading="lazy"
+            ></iframe>
+          </div>
         </div>
+      </section>
 
-        <section id="install" aria-labelledby="install-h">
-          <h2 id="install-h" class="s-h2">Install</h2>
-          <p class="s-step">Step 1 of 3</p>
-          <p>Install from the Git tag below. The npm package isn't published yet.</p>
-          <!--code:sh
+      <section class="h-section" id="get-started" aria-labelledby="h-install-title">
+        <h2 class="h-section__title" id="h-install-title">Install</h2>
+        <p class="h-section__lede">Pin a release in your project. The npm package is not published yet.</p>
+        <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-          <p>
-            Copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
-            directory as <code class="u-code">design/</code>. Not using npm? Download
-            <code class="u-code">dist/</code> from the same tag.
-          </p>
-          <p class="s-next">Next: <a href="#usage">Your first component</a></p>
-        </section>
+        <p>
+          Then copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
+          folder and link <code class="u-code">design.css</code>, or run
+          <code class="u-code">npx design init</code> for a starter page.
+        </p>
+      </section>
 
-        <section id="usage" aria-labelledby="usage-h">
-          <h2 id="usage-h" class="s-h2">Your first component</h2>
-          <p class="s-step">Step 2 of 3</p>
-          <p>Save this page next to the copied folder and open it.</p>
-          <!--code:html
-<!doctype html>
-<link rel="stylesheet" href="design/design.css" />
-<body class="u-root">
-  <main class="u-panel">
-    <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
-    <a class="u-button" href="/records">View records</a>
-  </main>
-</body>
--->
-          <p class="s-next">Next: <a href="#start-theme">Theme it</a></p>
-        </section>
+      <nav class="h-section h-links" aria-labelledby="h-links-title">
+        <h2 class="h-section__title" id="h-links-title">Go further</h2>
+        <ul class="u-grid u-grid--fixed h-links__list" role="list">
+          <li class="u-panel h-link">
+            <a class="h-link__name" href="components/">Components</a>
+            <p>Every foundation, component and visualization, live, with its HTML.</p>
+          </li>
+          <li class="u-panel h-link">
+            <a class="h-link__name" href="docs/">Recipes and reference</a>
+            <p>Complete patterns, such as a map search or a property page, and each component's contract.</p>
+          </li>
+          <li class="u-panel h-link">
+            <a class="h-link__name" href="theme/">Theming</a>
+            <p>Your brand in light and dark, checked for contrast, ready to download.</p>
+          </li>
+        </ul>
+      </nav>
 
-        <section id="start-theme" aria-labelledby="start-theme-h">
-          <h2 id="start-theme-h" class="s-h2">Theme it</h2>
-          <p class="s-step">Step 3 of 3</p>
-          <a class="s-theme-invite u-panel u-sidebar" href="theme/">
-            <div class="u-stack">
-              <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
-              <p>Your colors. Light and dark. Ready to use.</p>
-              <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
-            </div>
-            <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
-              <g class="s-theme-invite__swatch-group">
-                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-              </g>
-              <g class="s-theme-invite__swatch-group">
-                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-              </g>
-              <g class="s-theme-invite__swatch-group">
-                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-              </g>
-            </svg>
-          </a>
-          <p class="s-next">Next: <a href="#find">Find a component</a></p>
-        </section>
-
-        <footer class="s-foot">
-          <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
-        </footer>
-      </main>
-    </div>
-    <p class="u-sr" role="status" id="s-status"></p>
+      <footer class="s-foot">
+        <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
+      </footer>
+    </main>
     <script type="module" src="shell.js"></script>
-    <script src="dist/interactions.js" defer></script>
-    <script type="module" src="docs.js"></script>
+    <script type="module" src="home.js"></script>
   </body>
 </html>

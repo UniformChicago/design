@@ -27,3 +27,6 @@ out/
 
 # Upstream pinned icons and their hashes; preserve bytes
 vendor/lucide/
+
+# An agent's unedited output, shown on the docs home
+site/runs/

@@ -80,7 +80,7 @@ test("search index: reuses the sidebar keywords, so 'listing status' reaches the
   const tags = records.find((r) => r.u === "docs/status/");
   assert.ok(tags.k.includes("listing status"));
   assert.ok(
-    records.some((r) => r.u === "#install"),
+    records.some((r) => r.u === "components/#install"),
     "guides without a page stay findable",
   );
 });

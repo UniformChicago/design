@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'" />
+    <title>Upload your offer documents</title>
+    <link rel="stylesheet" href="uniform/design.css" />
+    <script src="uniform/behaviors/core.js" defer></script>
+    <script src="uniform/behaviors/file.js" defer></script>
+    <script src="uniform/behaviors/progress.js" defer></script>
+    <script src="uniform/behaviors/validation.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    <main id="main" class="u-center u-stack">
+      <div class="u-page-header">
+        <div>
+          <h1 class="u-page-title">Documents for your offer<span class="u-dot" aria-hidden="true"></span></h1>
+          <p class="u-lede">Your agent needs these three documents before writing an offer. Add each one, then send them together.</p>
+        </div>
+      </div>
+
+      <section class="u-panel" aria-labelledby="summary-title">
+        <h2 class="u-heading" id="summary-title">Your progress</h2>
+        <p id="summary-text" role="status">0 of 3 documents added.</p>
+        <progress id="summary-meter" class="u-meter" aria-labelledby="summary-title" value="0" max="3">0 of 3</progress>
+        <p id="missing-callout" class="u-callout u-callout--warning">Still missing: <span id="missing-list">Pre-approval letter, Proof of funds, Photo ID</span>.</p>
+      </section>
+
+
+      <form id="docs-form" class="u-stack" method="post" action="#sent" data-u-validate>
+        <span class="u-sr" role="status"></span>
+        <input type="hidden" name="attempt" data-u-attempt-key />
+
+        <section class="u-panel" data-doc aria-labelledby="doc-1-title">
+          <div class="u-cluster">
+            <h2 class="u-heading" id="doc-1-title">Pre-approval letter</h2>
+            <span class="u-tag u-tag--warn" data-doc-missing>Missing</span>
+            <span class="u-tag u-tag--ok" data-doc-done hidden>Added</span>
+          </div>
+          <p>A letter from your lender saying how much they will lend you. PDF, up to 5 MB.</p>
+          <div class="u-field">
+            <label for="doc-1">Choose the PDF</label>
+            <input id="doc-1" name="preapproval" type="file" accept="application/pdf,.pdf" data-u-file required aria-describedby="doc-1-status" />
+            <span id="doc-1-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
+          </div>
+          <progress class="u-meter" aria-label="Uploading pre-approval letter" value="0" max="100" hidden>0%</progress>
+        </section>
+
+        <section class="u-panel" data-doc aria-labelledby="doc-2-title">
+          <div class="u-cluster">
+            <h2 class="u-heading" id="doc-2-title">Proof of funds</h2>
+            <span class="u-tag u-tag--warn" data-doc-missing>Missing</span>
+            <span class="u-tag u-tag--ok" data-doc-done hidden>Added</span>
+          </div>
+          <p>A recent bank or investment statement showing your down payment and closing costs. PDF, up to 5 MB.</p>
+          <div class="u-field">
+            <label for="doc-2">Choose the PDF</label>
+            <input id="doc-2" name="funds" type="file" accept="application/pdf,.pdf" data-u-file required aria-describedby="doc-2-status" />
+            <span id="doc-2-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
+          </div>
+          <progress class="u-meter" aria-label="Uploading proof of funds" value="0" max="100" hidden>0%</progress>
+        </section>
+
+        <section class="u-panel" data-doc data-doc-photo aria-labelledby="doc-3-title">
+          <div class="u-cluster">
+            <h2 class="u-heading" id="doc-3-title">Photo ID</h2>
+            <span class="u-tag u-tag--warn" data-doc-missing>Missing</span>
+            <span class="u-tag u-tag--ok" data-doc-done hidden>Added</span>
+          </div>
+          <p>A driver's license or passport. On a phone you can take a photo. Photo or PDF, up to 10 MB.</p>
+          <div class="u-field">
+            <label for="doc-3">Take or choose a photo</label>
+            <input id="doc-3" name="photoid" type="file" accept="image/*,application/pdf" required aria-describedby="doc-3-status" />
+            <span id="doc-3-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
+          </div>
+          <progress class="u-meter" aria-label="Uploading photo ID" value="0" max="100" hidden>0%</progress>
+        </section>
+
+        <div class="u-form-footer">
+          <span class="u-hint" id="submit-hint">Add all three documents to send them.</span>
+          <button id="submit" class="u-button" type="submit" data-u-busy="Sending your documents…" disabled aria-describedby="submit-hint">Send documents to my agent</button>
+        </div>
+      </form>
+
+      <section class="u-panel u-panel--success" id="sent" aria-labelledby="sent-title" tabindex="-1" hidden>
+        <h2 class="u-heading" id="sent-title">Documents sent</h2>
+        <p>Your agent has your pre-approval letter, proof of funds and photo ID, and will be in touch about your offer.</p>
+      </section>
+
+      <noscript><p class="u-hint">This page needs JavaScript to upload documents.</p></noscript>
+    </main>
+  </body>
+</html>

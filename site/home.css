@@ -1,0 +1,192 @@
+/* The docs home: a landing page across the full frame, in the order the page argues it. A promise, two live
+   products, the theme builder, a real agent run, one install path, and where to go next. */
+.h-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-7);
+  padding-block: var(--u-space-6) var(--u-space-5);
+}
+.h-main > * {
+  margin: 0;
+}
+
+/* The promise */
+.h-hero {
+  display: grid;
+  gap: var(--u-space-4);
+  justify-items: start;
+}
+.h-hero__title {
+  margin: 0;
+}
+.h-hero__promise {
+  max-inline-size: 30ch;
+  margin: 0;
+  font-size: var(--u-font-size-display-1);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+}
+.h-hero__actions {
+  margin: var(--u-space-2) 0 0;
+}
+
+/* A section of the home: its title at display size, a short lede, then the thing itself. */
+.h-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-4);
+  min-inline-size: 0;
+}
+.h-section > * {
+  margin: 0;
+}
+.h-section__title {
+  font-size: var(--u-font-size-display-1);
+  font-weight: 700;
+  line-height: var(--u-line-height-tight);
+}
+.h-section__lede {
+  max-inline-size: 60ch;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-lede);
+}
+
+/* The live products: one frame at the chosen screen size, scaled to fit the column (home.js sets --h-w, --h-h
+   and --h-scale). Without the script the frame is the column's width. */
+.h-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-4);
+  min-inline-size: 0;
+}
+.h-stage__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-3);
+}
+.h-stage__bar .u-segmented {
+  margin: 0;
+}
+.h-frame {
+  box-sizing: content-box;
+  inline-size: calc(var(--h-w, 100%) * var(--h-scale, 1));
+  max-inline-size: 100%;
+  block-size: calc(var(--h-h, 640px) * var(--h-scale, 1));
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-color-surface);
+}
+.h-frame__view {
+  display: block;
+  inline-size: var(--h-w, 100%);
+  block-size: var(--h-h, 640px);
+  border: 0;
+  transform: scale(var(--h-scale, 1));
+  transform-origin: 0 0;
+}
+
+/* Brand swatches: rounded squares, each a full touch target; the chosen one is ringed. */
+.h-brands {
+  display: flex;
+  gap: var(--u-space-1);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.h-brand {
+  display: inline-grid;
+  place-items: center;
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
+  cursor: pointer;
+}
+.h-brand input {
+  appearance: none;
+  inline-size: 28px;
+  block-size: 28px;
+  margin: 0;
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-sm);
+  background: var(--h-swatch, var(--u-color-brand));
+  cursor: pointer;
+}
+.h-brand input:checked {
+  outline: var(--u-state-focus-width) solid var(--u-color-on-surface);
+  outline-offset: var(--u-state-focus-width);
+}
+.h-brand input:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-width);
+}
+@media (forced-colors: active) {
+  .h-brand input:checked {
+    outline-color: Highlight;
+  }
+}
+
+/* The agent run: the brief and its facts beside the live page it built. */
+.h-run {
+  display: grid;
+  gap: var(--u-space-5);
+  align-items: start;
+}
+@media (min-width: 60em) {
+  .h-run {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+  }
+}
+.h-run__brief > * {
+  margin: 0;
+}
+.h-brief {
+  display: grid;
+  gap: var(--u-space-2);
+  margin: 0;
+}
+.h-brief__text {
+  margin: 0;
+  padding-inline-start: var(--u-space-4);
+  border-inline-start: var(--u-current-size) solid var(--u-color-border-strong);
+  font-size: var(--u-font-size-lede);
+}
+.h-brief__text > p {
+  margin: 0;
+}
+.h-run__view {
+  display: block;
+  inline-size: 100%;
+  block-size: 720px;
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-color-surface);
+}
+
+/* Where to go next */
+.h-links__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.h-link {
+  display: grid;
+  gap: var(--u-space-2);
+  align-content: start;
+}
+.h-link > * {
+  margin: 0;
+}
+.h-link__name {
+  font-size: var(--u-font-size-section);
+  font-weight: 700;
+}
+@media (pointer: coarse) {
+  .h-run__brief > a,
+  .h-link__name {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--u-target-coarse);
+  }
+}

@@ -92,8 +92,9 @@ test("all full workflows are starters with canonical markup and isolated live pr
 });
 
 test("docs load dialog interactions before the example initializer", () => {
-  const html = readFileSync(new URL("../../_site/index.html", import.meta.url), "utf8");
-  assert.ok(html.indexOf('src="dist/interactions.js') < html.indexOf('src="docs.js'));
+  // The examples live on the components page.
+  const html = readFileSync(new URL("../../_site/components/index.html", import.meta.url), "utf8");
+  assert.ok(html.indexOf('src="../dist/interactions.js') < html.indexOf('src="../docs.js'));
   const docs = readFileSync(new URL("../../site/docs.js", import.meta.url), "utf8");
   assert.ok(docs.includes('document.readyState === "complete"'));
   assert.ok(docs.includes('document.addEventListener("DOMContentLoaded", mountExamples'));

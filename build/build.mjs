@@ -348,7 +348,7 @@ const starterModule = `// Generated from patterns/ by build/build.mjs.
 export const workflowStarters = ${JSON.stringify(workflowStarters(ROOT))};
 `;
 // The Playground preview frame may load only the stylesheets its policy names, so its own stylesheet
-// carries the Uniform brand stage, applied to the whole preview.
+// carries the Uniform brand stage, applied to the whole preview, inside u.tokens.
 {
   const previewPath = join(ROOT, "gallery/preview.css");
   const current = readFileSync(previewPath, "utf8");
@@ -358,7 +358,14 @@ export const workflowStarters = ${JSON.stringify(workflowStarters(ROOT))};
   const next =
     current.slice(0, start + startMark.length) +
     "\n" +
-    brandCss(table, "uniform", { everywhere: true }) +
+    // In the kit's tokens layer, as the kit's own brand files are: unlayered, it would outrank every brand
+    // stylesheet a page adds, so a preview could never wear another brand.
+    "@layer u.tokens {\n" +
+    brandCss(table, "uniform", { everywhere: true })
+      .split("\n")
+      .map((line) => (line ? `  ${line}` : line))
+      .join("\n") +
+    "}\n" +
     current.slice(end);
   if (CHECK) {
     if (next !== current) throw new Error("Stale brand block in gallery/preview.css; run npm run build");

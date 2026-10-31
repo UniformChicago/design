@@ -50,6 +50,79 @@
           <nav class="u-grid s-contents__nav" aria-label="Sections"><!--nav--></nav>
         </div>
 
+        <div class="s-find" id="find" role="group" aria-labelledby="find-h">
+          <h2 class="u-section-heading" id="find-h">I want to&hellip;</h2>
+          <ul class="u-grid u-grid--fixed s-want">
+            <li><a href="#tags">Show a listing status</a></li>
+            <li><a href="#property">Show a listing with its photo and price</a></li>
+            <li><a href="#forms">Collect an offer or a contact request</a></li>
+            <li><a href="#search">Let people search an area</a></li>
+            <li><a href="#dialog">Ask for a decision before going on</a></li>
+            <li><a href="#toast">Confirm an action, with Undo</a></li>
+            <li><a href="#gallery">Show many photos of a listing</a></li>
+            <li><a href="#charts">Chart prices or activity</a></li>
+          </ul>
+          <p class="s-find__all">
+            <a href="components/">Browse all components <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </div>
+
+        <section id="install" aria-labelledby="install-h">
+          <h2 id="install-h" class="s-h2">Install</h2>
+          <p class="s-step">Step 1 of 3</p>
+          <p>Install from the Git tag below. The npm package isn't published yet.</p>
+          <!--code:sh
+npm install --save-exact github:UniformChicago/design#v{{version}}
+-->
+          <p>
+            Copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
+            directory as <code class="u-code">design/</code>. Not using npm? Download
+            <code class="u-code">dist/</code> from the same tag.
+          </p>
+          <p class="s-next">Next: <a href="#usage">Your first component</a></p>
+        </section>
+
+        <section id="usage" aria-labelledby="usage-h">
+          <h2 id="usage-h" class="s-h2">Your first component</h2>
+          <p class="s-step">Step 2 of 3</p>
+          <p>Save this page next to the copied folder and open it.</p>
+          <!--code:html
+<!doctype html>
+<link rel="stylesheet" href="design/design.css" />
+<body class="u-root">
+  <main class="u-panel">
+    <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
+    <a class="u-button" href="/records">View records</a>
+  </main>
+</body>
+-->
+          <p class="s-next">Next: <a href="#start-theme">Theme it</a></p>
+        </section>
+
+        <section id="start-theme" aria-labelledby="start-theme-h">
+          <h2 id="start-theme-h" class="s-h2">Theme it</h2>
+          <p class="s-step">Step 3 of 3</p>
+          <a class="s-theme-invite u-panel u-sidebar" href="theme/">
+            <div class="u-stack">
+              <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
+              <p>Your colors. Light and dark. Ready to use.</p>
+              <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
+            </div>
+            <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+            </svg>
+          </a>
+          <p class="s-next">Next: <a href="#find">Find a component</a></p>
+        </section>
+
         <section id="color" aria-labelledby="color-h">
           <h2 id="color-h" class="s-h2">Color</h2>
           <p>
