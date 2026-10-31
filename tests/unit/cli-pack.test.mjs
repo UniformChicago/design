@@ -52,3 +52,23 @@ test("the npm tarball ships no sample photos, panoramas or tour clips", () => {
     [],
   );
 });
+
+// The README is read from the installed package too (agents read node_modules): every relative link in it
+// resolves to a file in the tarball, and anything the package does not ship is an absolute repository link.
+test("every relative link in the packaged README resolves inside the tarball", () => {
+  const out = execFileSync("npm", ["pack", "--dry-run", "--json"], {
+    cwd: ROOT,
+    encoding: "utf8",
+    stdio: ["ignore", "pipe", "ignore"],
+  });
+  const files = JSON.parse(out)[0].files.map((f) => f.path);
+  const readme = readFileSync(join(ROOT, "README.md"), "utf8");
+  const relative = [...readme.matchAll(/\]\(([^)#\s]+)(?:#[^)]*)?\)/g)]
+    .map((m) => m[1])
+    .filter((link) => !/^(https?:|mailto:)/.test(link))
+    .map((link) => link.replace(/^\.\//, ""));
+  const missing = relative.filter(
+    (path) => !files.includes(path) && !files.some((file) => file.startsWith(path.replace(/\/$/, "") + "/")),
+  );
+  assert.deepEqual(missing, []);
+});

@@ -41,7 +41,7 @@ The direction is a shared foundation for more real estate experiences. Today, ro
 ### Quick start with the command line
 
 The package ships a command line with no dependencies (Node 24 or newer). It writes a themed page, prints any
-component's markup, makes brand themes, checks a project and migrates from 0.3.x. See [docs/cli.md](docs/cli.md).
+component's markup, makes brand themes, checks a project and migrates from 0.3.x. See [docs/cli.md](https://github.com/UniformChicago/design/blob/main/docs/cli.md).
 
 ```sh
 # npx @uniformchicago/design resolves once a version is published to npm; until then see below.
@@ -63,9 +63,9 @@ or, after installing the Git tag below, as `npx design init site`.
 npm install --save-exact github:UniformChicago/design#v0.3.3
 ```
 
-The package name is `@uniformchicago/design`. Publishing to npm with provenance is decided in [ADR 0006](docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available; install from the Git tag. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, a zip, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](.nvmrc).
+The package name is `@uniformchicago/design`. Publishing to npm with provenance is decided in [ADR 0006](https://github.com/UniformChicago/design/blob/main/docs/adr/0006-npm-with-trusted-publishing.md) and is not yet available; install from the Git tag. Each tag has a [GitHub Release](https://github.com/UniformChicago/design/releases) with the tarball, a zip, `SHA256SUMS` and a signed provenance attestation. The package declares Node 24 or newer; repository development uses the version in [`.nvmrc`](https://github.com/UniformChicago/design/blob/main/.nvmrc).
 
-Other ways in: [distribution](docs/distribution.md) (GitHub Release and how to verify it, jsDelivr with SRI hashes, self-hosted fonts), [tokens only](docs/tokens-only.md) (variables, JS and DTCG values without components) and [embed](docs/embed.md) (`design.embed.css` in Webflow, Squarespace and WordPress). When something does not work, see [debugging](docs/debugging.md): how the kit isolates failures and how `data-u-debug` reports setup problems.
+Other ways in: [distribution](https://github.com/UniformChicago/design/blob/main/docs/distribution.md) (GitHub Release and how to verify it, jsDelivr with SRI hashes, self-hosted fonts), [tokens only](https://github.com/UniformChicago/design/blob/main/docs/tokens-only.md) (variables, JS and DTCG values without components) and [embed](https://github.com/UniformChicago/design/blob/main/docs/embed.md) (`design.embed.css` in Webflow, Squarespace and WordPress). When something does not work, see [debugging](https://github.com/UniformChicago/design/blob/main/docs/debugging.md): how the kit isolates failures and how `data-u-debug` reports setup problems.
 
 ### 2. Serve the assets
 
@@ -88,7 +88,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 
 ### Upgrading from 0.3.x
 
-1.0.0 renames public classes, attributes and custom properties once, so they can freeze. The CHANGELOG's [Upgrading from 0.3.x](CHANGELOG.md#upgrading-from-03x) block lists what changed and what to do about each change; `dist/renames.json` maps every old name to its new one, `npx @uniformchicago/design migrate` applies it (from a release tarball until the npm publish; see [docs/cli.md](docs/cli.md)) (a dry-run diff first, `--write` to apply, then a doctor report of what is left), and the opt-in `dist/compat.css` keeps old class, attribute and custom-property names styled while you migrate. Until 1.0.0 is released, 0.3.x remains supported ([SECURITY.md](SECURITY.md)).
+1.0.0 renames public classes, attributes and custom properties once, so they can freeze. The CHANGELOG's [Upgrading from 0.3.x](https://github.com/UniformChicago/design/blob/main/CHANGELOG.md#upgrading-from-03x) block lists what changed and what to do about each change; `dist/renames.json` maps every old name to its new one, `npx @uniformchicago/design migrate` applies it (from a release tarball until the npm publish; see [docs/cli.md](https://github.com/UniformChicago/design/blob/main/docs/cli.md)) (a dry-run diff first, `--write` to apply, then a doctor report of what is left), and the opt-in `dist/compat.css` keeps old class, attribute and custom-property names styled while you migrate. Until 1.0.0 is released, 0.3.x remains supported ([SECURITY.md](https://github.com/UniformChicago/design/blob/main/SECURITY.md)).
 
 ### 3. Compose with semantic HTML
 
@@ -102,7 +102,7 @@ Before using payment estimates in brokerage marketing, have an attorney review t
 </body>
 ```
 
-The page follows the visitor's light or dark setting. Set `data-u-theme="light"` or `"dark"` on any element to fix the mode for that subtree (apps usually set dark on `<html>`), `data-u-contrast="more"` for the higher-contrast roles, and `data-u-brand="uniform"` with `uniform.css` for the Uniform brand theme; the default theme is neutral. To make a brand of your own, use the [theme builder](https://design.uniformrealestate.com/theme/) or see [docs/theming.md](docs/theming.md). Variables are defined on the root and on `.u-root`; `color-scheme` is set only on `.u-root` and themed elements. For pages the kit does not own, use `design.embed.css`.
+The page follows the visitor's light or dark setting. Set `data-u-theme="light"` or `"dark"` on any element to fix the mode for that subtree (apps usually set dark on `<html>`), `data-u-contrast="more"` for the higher-contrast roles, and `data-u-brand="uniform"` with `uniform.css` for the Uniform brand theme; the default theme is neutral. To make a brand of your own, use the [theme builder](https://design.uniformrealestate.com/theme/) or see [docs/theming.md](https://github.com/UniformChicago/design/blob/main/docs/theming.md). Variables are defined on the root and on `.u-root`; `color-scheme` is set only on `.u-root` and themed elements. For pages the kit does not own, use `design.embed.css`.
 
 Use native elements for their behavior: anchors for navigation, buttons for actions, and labels associated with form controls. CSS supplies presentation; your markup and application supply semantics and behavior.
 
@@ -192,23 +192,23 @@ const dispose = mountAtmosphere(document.querySelector("#atmosphere"));
 
 The canvas uses viewport dimensions. Animation pauses for reduced-motion preferences and hidden documents; cleanup removes listeners and its animation frame. Keep decorative canvas hidden from assistive technology and check its stacking order in your layout.
 
-`contours(width, height, time, options)` returns polylines; `contoursSvg(width, height, options)` returns SVG text. See [the API types](atmosphere/waves.d.ts). These helpers validate dimensions, step values, strand counts and hexadecimal color values. Do not pass user-controlled strings into SVG generation or insert untrusted SVG into a page.
+`contours(width, height, time, options)` returns polylines; `contoursSvg(width, height, options)` returns SVG text. See [the API types](https://github.com/UniformChicago/design/blob/main/atmosphere/waves.d.ts). These helpers validate dimensions, step values, strand counts and hexadecimal color values. Do not pass user-controlled strings into SVG generation or insert untrusted SVG into a page.
 
 ## Quality and accessibility
 
-[CI](.github/workflows/ci.yml) runs three jobs.
+[CI](https://github.com/UniformChicago/design/blob/main/.github/workflows/ci.yml) runs three jobs.
 
 - **check** runs `npm audit --audit-level=high` and `npm run check`: formatting, exact agreement between sources and committed `dist/`, the public-name, injection-sink, CSS and type lints, the token contrast matrix for every brand, mode and contrast level, the brand-asset allowlist with a limited credential-pattern scan, brand SVG colors, the Atmosphere input guards, docs-versus-package agreement, unit tests and gzip budgets.
 - **a11y** runs `npm run test:a11y`: every Playwright spec on Chromium (desktop and Android), WebKit (desktop and iPhone) and Firefox, plus a script-off project. The specs run automated axe checks (rule sets for WCAG 2.0 to 2.2 A and AA, plus axe best practices), keyboard, focus, target-size, theme, locale and no-JavaScript checks on the gallery, the patterns and the docs site.
 - **zizmor** lints the GitHub Actions workflows for security problems.
 
-[The release workflow](.github/workflows/release.yml) is separate: it runs on tags only.
+[The release workflow](https://github.com/UniformChicago/design/blob/main/.github/workflows/release.yml) is separate: it runs on tags only.
 
 That is the whole of what is verified. Automated checks find only a subset of accessibility problems. No component has a recorded screen-reader pass yet. The checks also do not cover every rendered component state or browser. Test actual pages in both themes, including focus, errors, zoom, and reduced motion, and with the assistive technology your users rely on. Verify CSP compatibility against the consuming application's policy.
 
 ## Contribute
 
-Read [AGENTS.md](AGENTS.md) for repository rules. Keep changes focused on reusable design assets and behavior, with placeholder data in examples.
+Read [AGENTS.md](https://github.com/UniformChicago/design/blob/main/AGENTS.md) for repository rules. Keep changes focused on reusable design assets and behavior, with placeholder data in examples.
 
 ```sh
 nvm use
@@ -218,7 +218,7 @@ npm run check
 ```
 
 1. Edit source files, not generated `dist/` files.
-2. Change brand key colors in `tokens/brands/*.json` and system values in `tokens/*.json`; register any new role and the backgrounds it sits on in `tokens/registry.json` (see [docs/tokens.md](docs/tokens.md)).
+2. Change brand key colors in `tokens/brands/*.json` and system values in `tokens/*.json`; register any new role and the backgrounds it sits on in `tokens/registry.json` (see [docs/tokens.md](https://github.com/UniformChicago/design/blob/main/docs/tokens.md)).
 3. Add brand files to `brand/assets.txt` when applicable.
 4. Rebuild and commit `dist/` alongside the source change.
 5. Inspect the gallery in both themes and verify affected consuming applications.
@@ -236,9 +236,9 @@ docs/adr/      Decisions 0001 to 0004 and 0006: distribution, docs hosting, agen
 dist/          Committed release assets
 ```
 
-See [release readiness](docs/release-readiness.md) for the outstanding review and release checks.
+See [release readiness](https://github.com/UniformChicago/design/blob/main/docs/release-readiness.md) for the outstanding review and release checks.
 
-To release: bump `version` in `package.json`, update the version in this README (status line and install command; `npm run check:docs` fails until they match), add a `## vX.Y.Z` section to [CHANGELOG.md](CHANGELOG.md), merge, then push the tag `vX.Y.Z`. [The release workflow](.github/workflows/release.yml) requires passing CI for the tagged commit, reruns the build and contract checks, then creates the GitHub Release (it does not publish to npm) and deploys the docs. Consumers upgrade explicitly by updating their pinned dependency and lockfile. During `0.x`, review changes and validate integrations before adopting a new release.
+To release: bump `version` in `package.json`, update the version in this README (status line and install command; `npm run check:docs` fails until they match), add a `## vX.Y.Z` section to [CHANGELOG.md](https://github.com/UniformChicago/design/blob/main/CHANGELOG.md), merge, then push the tag `vX.Y.Z`. [The release workflow](https://github.com/UniformChicago/design/blob/main/.github/workflows/release.yml) requires passing CI for the tagged commit, reruns the build and contract checks, then creates the GitHub Release (it does not publish to npm) and deploys the docs. Consumers upgrade explicitly by updating their pinned dependency and lockfile. During `0.x`, review changes and validate integrations before adopting a new release.
 
 ## Licensing
 
@@ -246,13 +246,13 @@ To release: bump `version` in `package.json`, update the version in this README 
 
 - Code: [Apache-2.0](LICENSE), with attribution details in [NOTICE](NOTICE).
 - Uniform names, logos, wordmarks, and icons: [all rights reserved](LICENSE-BRAND), identified in `package.json` as `LicenseRef-Uniform-Brand` (its text is the last section of [LICENSE](LICENSE)). Publishing assets does not grant permission to brand another product as Uniform.
-- Fonts: SIL Open Font License; see [Public Sans](brand/fonts/OFL-PublicSans.txt) and [IBM Plex Mono](brand/fonts/OFL-IBMPlexMono.txt).
+- Fonts: SIL Open Font License; see [Public Sans](dist/fonts/OFL-PublicSans.txt) and [IBM Plex Mono](dist/fonts/OFL-IBMPlexMono.txt).
 
 If you use the code for a different brand, supply your own identity assets and tokens.
 
 ## Agent contracts and reference patterns
 
-The kit ships a versioned catalog of component and pattern contracts, and generated workflow pages. Read [the agent workflow](docs/agent-workflow.md) for discovery, exact markup, validation and known limitations.
+The kit ships a versioned catalog of component and pattern contracts, and generated workflow pages. Read [the agent workflow](https://github.com/UniformChicago/design/blob/main/docs/agent-workflow.md) for discovery, exact markup, validation and known limitations.
 
 ```sh
 npm run build
@@ -264,7 +264,7 @@ npm run check
 npm run test:a11y
 ```
 
-Generated `dist/catalog.json`, `dist/AGENTS.md` and `dist/patterns/` ship with the package. Optional `dist/interactions.js` supplies explicitly mounted native dialog, local file metadata and collection behaviors; `dist/behaviors/core.js` plus one `dist/behaviors/<part>.js` per behavior does the same for a page that loads only the parts it uses (see [distribution](docs/distribution.md)). CSS-only consumers need no additional script. See [the architecture decision](docs/adr/0003-agent-contract-and-native-interactions.md).
+Generated `dist/catalog.json`, `dist/AGENTS.md` and `dist/patterns/` ship with the package. Optional `dist/interactions.js` supplies explicitly mounted native dialog, local file metadata and collection behaviors; `dist/behaviors/core.js` plus one `dist/behaviors/<part>.js` per behavior does the same for a page that loads only the parts it uses (see [distribution](https://github.com/UniformChicago/design/blob/main/docs/distribution.md)). CSS-only consumers need no additional script. See [the architecture decision](https://github.com/UniformChicago/design/blob/main/docs/adr/0003-agent-contract-and-native-interactions.md).
 
 `patterns/` holds canonical body fragments and a shared review shell. Build regenerates `workflows/*.html`; edit the sources, not those generated files. `node build/site.mjs` produces `_site/agent/` and `_site/workflows/` for local review. The documentation build registers read-only WebMCP tools on `/agent/` when supported; local files and CLI remain available without that API.
 
