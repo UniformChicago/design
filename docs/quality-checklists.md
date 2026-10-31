@@ -53,6 +53,7 @@ Judged on screenshots at 390, 768 and 1440 px in both themes (`docs/visual-gate.
 - [ ] **rhythm**: vertical gaps come from one spacing scale; sibling blocks have equal gaps, and nothing is cramped against a border or sprawls with dead space.
 - [ ] **density**: a card, row or panel carries only what its job needs; repeated items share one compact size, and a screen is neither a wall of controls nor mostly empty.
 - [ ] **hierarchy**: the first, second and third things the eye reaches are the intended ones; one primary action per view; headings step down in size and weight without skipping.
+- [ ] **rhythm-primitives**: children of a layout primitive (stack, cluster, sidebar, grid) and of a panel carry no block margin of their own, so the gap is the only space: a heading and a tag in a cluster share a vertical center, a page header in a stack sits one stack gap above the next block, and a panel has no extra space above its first child or below its last (`tests/composition-rhythm.spec.mjs`).
 - [ ] **finish-rows**: card and list rows end flush (no ragged last row, no 3 + 2 rows of different widths), and equal items have equal heights.
 - [ ] **finish-media**: images fill their frame (no letterboxing, gray bands or a plan used as a photo) and keep one aspect ratio per row.
 - [ ] **finish-text**: no mid-word wraps, orphaned single words, truncated labels without a reason, or doubled gaps in "3 bd" style runs; identifiers stay on one line.

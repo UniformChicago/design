@@ -1584,6 +1584,10 @@ a.u-icon-button svg,
   overflow-wrap: anywhere;
 }
 
+.u-field > .u-file-row {
+  margin-block-start: var(--u-space-2);
+}
+
 .u-file-row::before {
   margin-block-start: 0.15em;
 }
@@ -3213,6 +3217,13 @@ table[data-u-sortable] th[data-u-sort] {
     outline-offset: -1px;
   }
 }
+:is(.u-stack, .u-cluster, .u-actions, .u-sidebar, .u-grid, .u-switcher, .u-columns, .u-panel) > * {
+  margin-block: 0;
+}
+.u-panel > * + * {
+  margin-block-start: var(--u-space-4);
+}
+
 .u-sr {
   position: absolute;
   width: 1px;
@@ -4421,6 +4432,7 @@ table[data-u-sortable] th[data-u-sort] {
   padding-top: var(--u-space-5);
   margin-top: var(--u-space-5);
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--u-space-3);
   flex-wrap: wrap;

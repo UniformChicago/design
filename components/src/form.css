@@ -9,6 +9,7 @@
   padding-top: var(--u-space-5);
   margin-top: var(--u-space-5);
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--u-space-3);
   flex-wrap: wrap;

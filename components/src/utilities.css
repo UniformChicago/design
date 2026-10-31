@@ -1,5 +1,17 @@
 /* Utilities: a deliberately small set of single-purpose classes. */
 
+/* Rhythm: the one place spacing between siblings is decided. The children of a composition primitive carry no
+   block margin of their own (a heading, paragraph, page header or field keeps its margin only when it stands
+   alone), so the primitive's gap is the only space between them. A panel is the same rule with a gap of its
+   own: no space above the first child or below the last, one step between the others. This sits in the
+   utilities layer so it outranks the margins that blocks and element defaults set. */
+:is(.u-stack, .u-cluster, .u-actions, .u-sidebar, .u-grid, .u-switcher, .u-columns, .u-panel) > * {
+  margin-block: 0;
+}
+.u-panel > * + * {
+  margin-block-start: var(--u-space-4);
+}
+
 /* Visually hidden, still announced by screen readers. */
 .u-sr {
   position: absolute;
