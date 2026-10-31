@@ -20,8 +20,44 @@
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
+    <canvas id="atmosphere" class="u-atmosphere h-backdrop" aria-hidden="true"></canvas>
 
     <main id="main" class="h-main u-shell-layout">
+      <div class="h-stage-nav" role="tablist" aria-label="Explore Uniform" hidden>
+        <button
+          class="u-button u-button--quiet"
+          id="h-tab-idea"
+          role="tab"
+          aria-controls="h-idea"
+          aria-selected="true"
+          tabindex="0"
+          type="button"
+        >
+          Idea
+        </button>
+        <button
+          class="u-button u-button--quiet"
+          id="h-tab-demo"
+          role="tab"
+          aria-controls="h-run"
+          aria-selected="false"
+          tabindex="-1"
+          type="button"
+        >
+          Demo
+        </button>
+        <button
+          class="u-button u-button--quiet"
+          id="h-tab-start"
+          role="tab"
+          aria-controls="get-started"
+          aria-selected="false"
+          tabindex="-1"
+          type="button"
+        >
+          Start building
+        </button>
+      </div>
       <section class="h-opening" id="h-idea" aria-labelledby="h-idea-title" data-h-scene>
         <div class="h-opening__message">
           <h1 id="h-idea-title">Build the real estate tool you have in mind.</h1>
@@ -30,24 +66,15 @@
           </p>
         </div>
         <div class="h-opening__brief">
-          <p class="u-group-label">The idea</p>
-          <p class="h-opening__request">A buyer needs to send three documents before making an offer.</p>
-          <ul class="h-opening__documents" role="list">
-            <li>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file" /></svg
-              >Pre-approval letter
-            </li>
-            <li>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file" /></svg>Proof of
-              funds
-            </li>
-            <li>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file" /></svg>Photo ID
-            </li>
-          </ul>
-          <p class="u-hint">
-            Show what’s missing. Let them upload from their phone. Submit when everything is in.
+          <p class="u-group-label">The brief</p>
+          <p class="h-opening__request">
+            “Build the page where a homebuyer uploads the documents their agent needs before making an offer.”
           </p>
+          <p class="h-opening__scope">A pre-approval letter. Proof of funds. Photo ID.</p>
+          <div class="h-opening__criteria">
+            <span class="u-tag">Phone uploads</span><span class="u-tag">Missing documents</span
+            ><span class="u-tag">Ready to submit</span>
+          </div>
         </div>
         <a class="h-opening__next" href="#h-run"
           >Watch the agent build it<svg class="u-icon" aria-hidden="true">
@@ -151,7 +178,36 @@
               <span>Replay</span>
             </button>
           </div>
+        </div>
+      </section>
 
+      <dialog class="u-dialog h-dialog" id="h-run-dialog" aria-labelledby="h-run-dialog-title">
+        <header class="u-overlay__header">
+          <h2 class="u-overlay__title" id="h-run-dialog-title">The page the agent built</h2>
+          <form method="dialog">
+            <button class="u-icon-button u-overlay__close" type="submit" aria-label="Close">
+              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
+            </button>
+          </form>
+        </header>
+        <div class="h-dialog__body" data-h-dialog-view></div>
+      </dialog>
+
+      <section class="h-finale" id="get-started" aria-labelledby="h-start-title" data-h-scene>
+        <div class="h-finale__body">
+          <h2 class="h-finale__title" id="h-start-title">
+            Start building<span class="u-dot" aria-hidden="true"></span>
+          </h2>
+          <div class="h-finale__install">
+            <!--code:sh
+npm install --save-exact github:UniformChicago/design#v{{version}}
+-->
+            <p class="u-hint">
+              Then link <code class="u-code">dist/design.css</code>, or run
+              <code class="u-code">npx design init</code>
+              for a starter page. The npm package is not published yet; this pins the release.
+            </p>
+          </div>
           <div class="h-agents">
             <h3 class="h-agents__title">Use it with your agent</h3>
             <div class="u-tabs" data-u-tabs-label="Agent tool">
@@ -177,37 +233,6 @@ node /path/to/design/mcp/stdio.mjs
 -->
               </section>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <dialog class="u-dialog h-dialog" id="h-run-dialog" aria-labelledby="h-run-dialog-title">
-        <header class="u-overlay__header">
-          <h2 class="u-overlay__title" id="h-run-dialog-title">The page the agent built</h2>
-          <form method="dialog">
-            <button class="u-icon-button u-overlay__close" type="submit" aria-label="Close">
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
-            </button>
-          </form>
-        </header>
-        <div class="h-dialog__body" data-h-dialog-view></div>
-      </dialog>
-
-      <section class="h-finale" id="get-started" aria-labelledby="h-start-title" data-h-scene>
-        <canvas class="u-atmosphere h-finale__atmosphere" aria-hidden="true" data-h-atmosphere></canvas>
-        <div class="h-finale__body">
-          <h2 class="h-finale__title" id="h-start-title">
-            Start building<span class="u-dot" aria-hidden="true"></span>
-          </h2>
-          <div class="h-finale__install">
-            <!--code:sh
-npm install --save-exact github:UniformChicago/design#v{{version}}
--->
-            <p class="u-hint">
-              Then link <code class="u-code">dist/design.css</code>, or run
-              <code class="u-code">npx design init</code>
-              for a starter page. The npm package is not published yet; this pins the release.
-            </p>
           </div>
           <ul class="h-ships" role="list" aria-label="What ships in the package">
             <li><strong>CSS</strong> Components, tokens and brand themes</li>

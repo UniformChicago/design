@@ -474,7 +474,7 @@ const watch = (canvas, target, away) => {
     }
   }).observe(target);
 };
-watch(document.getElementById("atmosphere"), document.getElementById("h-promise"), true);
+watch(document.getElementById("atmosphere"), document.querySelector(".h-main"), false);
 const finale = document.getElementById("get-started");
 watch(finale?.querySelector("[data-h-atmosphere]"), finale, false);
 
@@ -514,35 +514,6 @@ addEventListener(
 );
 update();
 
-for (const link of document.querySelectorAll(".h-opening__next, .h-rail a")) {
-  link.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
-    const scene = scenes.find((item) => `#${item.id}` === link.hash);
-    if (!scene) return;
-    event.preventDefault();
-    scrollTo({ top: Math.max(0, top(scene)), behavior: scrollBehavior() });
-  });
-}
-
-// Up and Down (or PageUp and PageDown) move between chapters. They stay with whatever owns them: a field, a
-// select, a segmented control, tabs, a frame or an open dialog. Modified keys are left alone.
-addEventListener("keydown", (event) => {
-  const next = event.key === "ArrowDown" || event.key === "PageDown";
-  const back = event.key === "ArrowUp" || event.key === "PageUp";
-  if (!(next || back) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (
-    event.target.closest?.(
-      'input, select, textarea, [contenteditable], iframe, dialog[open], .u-segmented, [role="tablist"], summary, .u-tabs',
-    )
-  )
-    return;
-  const stops = scenes.map((scene) => Math.max(0, Math.round(top(scene))));
-  const target = next ? stops.find((y) => y > scrollY + 4) : stops.findLast((y) => y < scrollY - 4);
-  if (target === undefined) return;
-  event.preventDefault();
-  scrollTo({ top: target, behavior: scrollBehavior() });
-});
-
 // "Open the page it built" shows it full size in a dialog, so the reader never leaves the home.
 const open = document.querySelector("[data-h-open]");
 const dialog = document.getElementById("h-run-dialog");
@@ -565,3 +536,56 @@ if (open && dialog && typeof dialog.showModal === "function") {
 
 // The kit's behaviors the home uses: loading() for the arrival, tabs for the agent picker.
 globalThis.UniformInteractions?.mount?.(document);
+
+// One viewport, with explicit navigation and addressable views. Without JS the document remains readable.
+const stage = document.querySelector(".h-main");
+const stageNav = stage.querySelector(".h-stage-nav");
+const viewTabs = [...stageNav.querySelectorAll('[role="tab"]')];
+const viewPanels = viewTabs.map((tab) => document.getElementById(tab.getAttribute("aria-controls")));
+function showView(id, focusPanel = false) {
+  const target = viewPanels.find((panel) => panel.id === id) ?? viewPanels[0];
+  for (const [index, panel] of viewPanels.entries()) {
+    const active = panel === target;
+    panel.hidden = !active;
+    panel.setAttribute("role", "tabpanel");
+    panel.setAttribute("aria-labelledby", viewTabs[index].id);
+    panel.tabIndex = -1;
+    viewTabs[index].setAttribute("aria-selected", String(active));
+    viewTabs[index].tabIndex = active ? 0 : -1;
+  }
+  if (focusPanel) target.focus({ preventScroll: true });
+}
+stage.dataset.hStage = "";
+stageNav.hidden = false;
+showView(location.hash.slice(1));
+for (const tab of viewTabs) {
+  tab.addEventListener("click", () => {
+    const id = tab.getAttribute("aria-controls");
+    history.pushState(null, "", `#${id}`);
+    showView(id);
+  });
+  tab.addEventListener("keydown", (event) => {
+    const index = viewTabs.indexOf(tab);
+    let next;
+    if (event.key === "ArrowRight") next = (index + 1) % viewTabs.length;
+    if (event.key === "ArrowLeft") next = (index + viewTabs.length - 1) % viewTabs.length;
+    if (event.key === "Home") next = 0;
+    if (event.key === "End") next = viewTabs.length - 1;
+    if (next === undefined) return;
+    event.preventDefault();
+    viewTabs[next].focus();
+    viewTabs[next].click();
+  });
+}
+for (const link of stage.querySelectorAll('a[href^="#"]')) {
+  const id = link.hash.slice(1);
+  if (!viewPanels.some((panel) => panel.id === id)) continue;
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    event.preventDefault();
+    history.pushState(null, "", `#${id}`);
+    showView(id, true);
+  });
+}
+addEventListener("popstate", () => showView(location.hash.slice(1)));
+addEventListener("hashchange", () => showView(location.hash.slice(1)));

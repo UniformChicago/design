@@ -1094,3 +1094,103 @@ body:has(.h-main) {
   align-items: center;
   min-block-size: var(--u-target-coarse);
 }
+
+/* The scripted landing page is a viewport, with independently scrollable views on small screens. */
+.h-backdrop {
+  position: fixed;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  z-index: -1;
+  opacity: 0.45;
+  pointer-events: none;
+}
+html:has(.h-main[data-h-stage]),
+body:has(.h-main[data-h-stage]) {
+  overflow: hidden;
+}
+.h-main[data-h-stage] {
+  block-size: calc(100svh - var(--s-header-height, 64px));
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: var(--u-space-3);
+  padding-block: var(--u-space-3);
+  overflow: hidden;
+}
+.h-stage-nav {
+  display: flex;
+  gap: var(--u-space-2);
+  justify-content: center;
+}
+.h-stage-nav [aria-selected="true"] {
+  background: var(--u-color-surface-raised);
+  box-shadow: inset 0 -2px var(--u-color-brand);
+}
+.h-main[data-h-stage] > section {
+  min-block-size: 0;
+  block-size: 100%;
+  min-inline-size: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding-block: var(--u-space-4);
+  align-content: start;
+}
+.h-main[data-h-stage] > [hidden] {
+  display: none;
+}
+.h-main[data-h-stage] > .s-foot {
+  display: none;
+}
+.h-opening__brief {
+  padding: var(--u-space-6);
+  border-color: var(--u-color-border-strong);
+  box-shadow: var(--u-elevation-2);
+}
+.h-opening__request {
+  max-inline-size: 30ch;
+  font-size: var(--u-font-size-display-1);
+}
+.h-opening__scope {
+  color: var(--u-color-on-surface-muted);
+}
+.h-opening__criteria {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+  margin-block-start: var(--u-space-5);
+}
+@media (min-width: 60em) and (min-height: 45em) {
+  .h-main[data-h-stage] > .h-opening {
+    align-content: center;
+  }
+  .h-main[data-h-stage] .h-run__steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--u-space-4);
+  }
+  .h-main[data-h-stage] .h-run__steps > li::after {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .h-main[data-h-stage] > section:not([hidden]) {
+    animation: h-view-enter var(--u-motion-duration-base) var(--u-motion-easing-enter) both;
+  }
+}
+@keyframes h-view-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--u-space-2));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.h-stage-nav[hidden] {
+  display: none;
+}
+.h-main[data-h-stage] > #h-run {
+  min-block-size: 0;
+  align-content: start;
+}
