@@ -4688,7 +4688,43 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
     transform: translateX(-100%);
   }
 }
+.u-root [data-u-arrive] {
+
+  --u-arrive-step: calc(var(--u-motion-duration-base) / 4);
+}
+.u-root [data-u-arrive] > :where(:not([data-u-loading], [hidden], [role="status"])) {
+  animation: u-arrive var(--u-motion-duration-slow) var(--u-motion-easing-enter) both;
+}
+.u-root [data-u-arrive] > :nth-child(2) {
+  animation-delay: calc(var(--u-arrive-step) * 1);
+}
+.u-root [data-u-arrive] > :nth-child(3) {
+  animation-delay: calc(var(--u-arrive-step) * 2);
+}
+.u-root [data-u-arrive] > :nth-child(4) {
+  animation-delay: calc(var(--u-arrive-step) * 3);
+}
+.u-root [data-u-arrive] > :nth-child(5) {
+  animation-delay: calc(var(--u-arrive-step) * 4);
+}
+.u-root [data-u-arrive] > :nth-child(n + 6) {
+  animation-delay: calc(var(--u-arrive-step) * 5);
+}
+@keyframes u-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--u-space-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
+  .u-root [data-u-arrive] > * {
+    animation: none;
+  }
   .u-root .u-skeleton::after {
     animation: none;
     opacity: 0;
@@ -4793,6 +4829,8 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   }
 }
 .u-root .u-step-list {
+
+  --u-step-progress: 0;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -4870,6 +4908,79 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 }
 .u-root .u-step-list [data-u-complete="true"]::after {
   background: var(--u-color-link);
+}
+.u-root .u-step-list [aria-current="step"]:not(:last-child) {
+  background: linear-gradient(var(--u-color-border), var(--u-color-border)) no-repeat;
+  background-size: 1px calc(100% - 40px);
+  background-position: 13px 34px;
+}
+.u-root .u-step-list [aria-current="step"]:not(:last-child):dir(rtl) {
+
+  background-position: calc(100% - 13px) 34px;
+}
+.u-root .u-step-list [aria-current="step"]:not(:last-child)::after {
+  inset-inline-start: 12px;
+  width: 2px;
+  background: var(--u-color-link);
+  transform: scaleY(var(--u-step-progress, 0));
+  transform-origin: 50% 0;
+  transition: transform var(--u-motion-duration-slow) var(--u-motion-easing-enter);
+}
+.u-root .u-step-list.u-step-list--row {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+.u-root .u-step-list--row li {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--u-space-2);
+  block-size: var(--u-space-2);
+  padding: 0;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-track);
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: 100%;
+}
+.u-root .u-step-list--row li::before {
+  display: none;
+}
+.u-root .u-step-list.u-step-list--row li:not([aria-current="step"])::after {
+  display: none;
+}
+.u-root .u-step-list.u-step-list--row [data-u-complete="true"] {
+  background: var(--u-color-link);
+}
+.u-root .u-step-list.u-step-list--row [aria-current="step"] {
+  inline-size: var(--u-space-5);
+  background: var(--u-color-track);
+}
+.u-root .u-step-list.u-step-list--row [aria-current="step"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: var(--u-color-link);
+
+  transform: scaleX(var(--u-step-progress, 0));
+  transform-origin: 0 50%;
+}
+.u-root .u-step-list.u-step-list--row [aria-current="step"]:dir(rtl)::after {
+
+  transform-origin: 100% 50%;
+}
+@media (forced-colors: active) {
+  .u-root .u-step-list--row li {
+    background: GrayText;
+  }
+  .u-root .u-step-list.u-step-list--row [data-u-complete="true"],
+.u-root .u-step-list.u-step-list--row [aria-current="step"]::after {
+    background: Highlight;
+  }
 }
 .u-root .u-tabs {
 }

@@ -3575,15 +3575,16 @@ A results list while it loads, a listing page before its photos arrive, a table 
 - For content that has loaded and is empty.
 - For a wait that lasts a moment: show nothing.
 
-Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow.
+Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow, arriving.
 
 - Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy="true".
 - UniformInteractions.loading(region, work, options) sets aria-busy at once, shows the indicator ([data-u-loading], written hidden) only after 400 ms (delay), writes one status message to the region's role="status" element (at most once every 3 seconds), removes a skeleton the moment the work settles and keeps any other indicator at least 500 ms (minimum) once shown. It resolves with the work's value once the indicator is gone.
-- The sweep animates transform only and stops under reduced motion.
+- The sweep and the arrival animate transform and opacity only, and both stop under reduced motion: the content just appears, with no movement and no layout shift.
+- Arrival: content that replaces a skeleton comes in with one fade and rise (opacity and a small translateY, the enter easing and the slow duration). Put data-u-arrive on the element that holds the content and its direct children arrive 50 ms apart, up to the sixth; the rest arrive with the sixth. The indicator, hidden elements and the status line are left out, and children are counted by position, so keep the indicator and heading outside the marked element for an even rhythm. UniformInteractions.loading() sets the mark on the region (or options.arrive) when a skeleton was shown and the work settles, so content swapped in right after the promise resolves arrives animated; a fast answer that never showed a skeleton does not animate. UniformInteractions.arrive(element) plays or replays it by hand; a button with data-u-arrive-replay="<id>" replays it for that id. Without JavaScript, write data-u-arrive in server-rendered markup and it plays once on load. The script removes the mark when the animation ends, or after one second.
 
-Dependencies: design.css, behaviors/core.js (only for the timing), behaviors/loading.js (only for the timing).
+Dependencies: design.css, behaviors/core.js (for the timing, the automatic arrival and the replay button), behaviors/loading.js (for the timing, the automatic arrival and the replay button).
 
-Customization: --u-skeleton-size, Shapes, delay, minimum, message (or string loading.busy).
+Customization: --u-skeleton-size, Shapes, delay, minimum, message (or string loading.busy), data-u-arrive, options.arrive (element to mark), UniformInteractions.arrive(element).
 
 Limitations: The caller swaps the content in; the kit does not fetch. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
@@ -3595,6 +3596,15 @@ Limitations: The caller swaps the content in; the kit does not fetch. Screen rea
     <div class="u-skeleton u-skeleton--block"></div>
     <div class="u-skeleton u-skeleton--text"><span></span><span></span><span></span></div>
   </div>
+</section>
+<section class="u-panel" aria-labelledby="arrive-title">
+  <h3 id="arrive-title" class="u-section-heading">Latest messages</h3>
+  <div class="u-stack" id="arrive-demo" data-u-arrive>
+    <p>Offer accepted on 14 Maple Court.</p>
+    <p>Inspection moved to Thursday at 10:00.</p>
+    <p>New photos added to 9 Harbor Lane.</p>
+  </div>
+  <button class="u-button u-button--quiet" type="button" data-u-arrive-replay="arrive-demo">Replay</button>
 </section>
 ```
 
@@ -6006,7 +6016,7 @@ A buyer or seller inquiry on a broker site: what are you looking for, your budge
 - When the answers must be saved on the server as people type: the pattern keeps only a quiet local draft, so add that in your product.
 - For sensitive data in a URL: always send with POST.
 
-Maturity: preview. States: initial, invalid, saved, review, sending, confirmed.
+Maturity: preview. States: initial, invalid, saved, review, sending, confirmed, step-progress.
 
 - Validate before advancing; retain values on Back; focus each new step heading; one inline error per field, and the summary only when two or more fields fail.
 - Replace example copy and persistence with application-owned data and policy.
@@ -6021,10 +6031,11 @@ Maturity: preview. States: initial, invalid, saved, review, sending, confirmed.
 - Save the answers quietly as they change and show a Saved tag (u-intake__saved, data-u-state="saved"); there is no Save draft button. Do not save consent.
 - Show the confirmation in the page, in place of the form, with a ledger success tag, a reference number, the reply time and what happens next. Do not redirect.
 - On a phone the action is a full-width bar that stays at the bottom of the screen (u-intake__actions). An intake is a focused flow: it draws no side navigation (u-app:has(.u-intake)).
+- Step list progress: u-step-list marks the current step with aria-current="step" and finished steps with data-u-complete="true". Set --u-step-progress (0 to 1) on the current step to fill the connector under it from the top; the fill scales by transform and, without the property, the list looks as it always did. Set it from script with element.style.setProperty (allowed under a strict CSP) or from your own stylesheet. u-step-list--row shows the steps as small dots in a row: finished steps are filled dots, the current step a short bar that fills by --u-step-progress, the rest empty dots, all at 3:1 or more against the surface (--u-color-track, --u-color-link) in every brand, mode and contrast setting. The labels stay in the markup for assistive technology and are hidden from view at every width; the row works without JavaScript and mirrors in right-to-left. The fill is decoration: state the progress in text you write, such as "Step 2 of 4", beside the list.
 
 Dependencies: design.css, behaviors/core.js, behaviors/validation.js, behaviors/stepper.js, format.js (fields marked data-u-number), UniformInteractions.mount(document).
 
-Customization: Content, Data bindings, Composition using documented components.
+Customization: Content, Data bindings, Composition using documented components, --u-step-progress (0 to 1, on the current step).
 
 Limitations: Example controllers are examples; application backend, authorization and regulatory rules are not supplied. Back, the progress cue, the Saved tag and the review are unavailable, and not shown, without JavaScript.
 

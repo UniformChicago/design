@@ -460,6 +460,12 @@
       "data-u-loading": {
         "description": "The loading indicator inside a region, shown by UniformInteractions.loading() after its delay."
       },
+      "data-u-arrive": {
+        "description": "On the element that holds new content: its direct children arrive with one short fade and rise (up to six, 50 ms apart). UniformInteractions.loading() sets it after a skeleton; the script removes it when the animation ends."
+      },
+      "data-u-arrive-replay": {
+        "description": "On a button: the id of the element whose arrival it plays again."
+      },
       "data-u-viewer": {
         "description": "On a gallery or carousel: the id of the u-viewer dialog its photo links open in."
       },

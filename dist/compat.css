@@ -700,6 +700,14 @@ a.u-shell-icon svg,
   .u-step-list [data-complete="true"]::after {
   background: var(--u-color-link);
   }
+  .u-step-list.u-step-list--row [data-complete="true"] {
+  background: var(--u-color-link);
+  }
+  @media (forced-colors: active) {
+    .u-step-list.u-step-list--row [data-complete="true"] {
+    background: Highlight;
+    }
+  }
   .u-toaster[data-state="placed"] {
   inset-inline: auto;
   inset-block-end: auto;

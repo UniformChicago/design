@@ -1397,3 +1397,8 @@ html {
     min-block-size: var(--u-target-coarse);
   }
 }
+
+/* The step progress example: a fixed fill, set by a rule because the page allows no inline styles. */
+.s-step-demo [aria-current="step"] {
+  --u-step-progress: 0.5;
+}

@@ -1252,6 +1252,37 @@
   {
     strings({ "loading.busy": "Loading\u2026" });
     const lastSaid = new WeakMap();
+    const arriving = new WeakMap();
+    function settleArrival(element) {
+      if (arriving.has(element)) return;
+      let timer = 0;
+      const clear = () => {
+        root.clearTimeout(timer);
+        element.removeEventListener("animationend", onEnd);
+        element.removeEventListener("animationcancel", onEnd);
+        arriving.delete(element);
+        element.removeAttribute("data-u-arrive");
+      };
+      const onEnd = () => {
+        const left = element
+          .getAnimations?.({ subtree: true })
+          .some((a) => a.animationName === "u-arrive" && a.playState !== "finished");
+        if (!left) clear();
+      };
+      element.addEventListener("animationend", onEnd);
+      element.addEventListener("animationcancel", onEnd);
+      timer = root.setTimeout(clear, 1000);
+      arriving.set(element, clear);
+    }
+    function arrive(element) {
+      arriving.get(element)?.();
+      element.removeAttribute("data-u-arrive");
+      if (root.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+      void element.offsetWidth; // the old animation must be gone before the new one starts
+      element.setAttribute("data-u-arrive", "");
+      settleArrival(element);
+    }
+    api.arrive = arrive;
     function loading(region, work, options = {}) {
       const indicator = options.indicator ?? region.querySelector("[data-u-loading]");
       const skeleton =
@@ -1276,6 +1307,7 @@
         const left = shown && !skeleton ? (options.minimum ?? 500) - (clock() - shown) : 0;
         if (left > 0) await new Promise((done) => root.setTimeout(done, left));
         if (indicator) indicator.hidden = true;
+        if (skeleton && shown) arrive(options.arrive ?? region);
         region.removeAttribute("aria-busy");
       };
       return Promise.resolve()
@@ -1296,6 +1328,13 @@
       indicator.setAttribute("aria-hidden", "true");
       cleanups.push(() => indicator.removeAttribute("aria-hidden"));
     });
+    register("arrive-replay", "[data-u-arrive-replay]", (button, { listen }) => {
+      listen(button, "click", () => {
+        const target = button.ownerDocument.getElementById(button.getAttribute("data-u-arrive-replay"));
+        if (target) arrive(target);
+      });
+    });
+    register("arrive", "[data-u-arrive]", (element) => settleArrival(element));
   }
   {
     register(

@@ -8,7 +8,7 @@ import { entryProblems } from "./budget-entries.mjs";
 // Tests import these numbers (budgets, PART_CEILING, budgetFor) rather than keeping copies.
 export const budgets = {
   "core.css": 15100, // measured 13736 + 10% (media object and group label)
-  "app.css": 9750, // measured 8840
+  "app.css": 10600, // measured 9645 + 10%: the arrival and the step progress and row
   "site.css": 4700,
   "design.css": 26950, // measured 24504 + 10%
   "design.embed.css": 27100, // measured 24635 + 10%
@@ -34,7 +34,7 @@ export const budgets = {
   "behaviors/date.js": 750,
   "behaviors/dialog.js": 750,
   "behaviors/file.js": 1450,
-  "behaviors/loading.js": 1100,
+  "behaviors/loading.js": 1600, // measured 1448 + 10%: the arrival (mark, clear, replay)
   "behaviors/navbar.js": 850,
   "behaviors/panorama.js": 3600,
   "behaviors/popover.js": 3050,

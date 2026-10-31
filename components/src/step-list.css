@@ -1,4 +1,6 @@
 .u-step-list {
+  /* Share of the current step done, 0 to 1; set it on the current step (see the progress rules below). */
+  --u-step-progress: 0;
   list-style: none;
   padding: 0;
   margin: 0;
@@ -89,4 +91,98 @@
 
 .u-step-list [data-u-complete="true"]::after {
   background: var(--u-color-link);
+}
+
+/* Progress inside the current step. --u-step-progress (0 to 1) fills the connector under the current step
+   from its top; a transform scales the fill, so nothing resizes. The grey connector there is drawn as a
+   background (the same 1px line, in the same place), which frees the pseudo-element to be the fill. Without
+   the property the fill is empty and the list looks as it always did. The fill is decoration: say the
+   progress in words ("Step 2 of 4") next to the list. */
+.u-step-list [aria-current="step"]:not(:last-child) {
+  background: linear-gradient(var(--u-color-border), var(--u-color-border)) no-repeat;
+  background-size: 1px calc(100% - 40px);
+  background-position: 13px 34px;
+}
+
+.u-step-list [aria-current="step"]:not(:last-child):dir(rtl) {
+  /* lint-allow physical: the connector sits 13px from the inline start; this is its mirror. */
+  background-position: calc(100% - 13px) 34px;
+}
+
+.u-step-list [aria-current="step"]:not(:last-child)::after {
+  inset-inline-start: 12px;
+  width: 2px;
+  background: var(--u-color-link);
+  transform: scaleY(var(--u-step-progress, 0));
+  transform-origin: 50% 0;
+  transition: transform var(--u-motion-duration-slow) var(--u-motion-easing-enter);
+}
+
+/* Row: the steps as small dots in a row. A finished step is a filled dot, the current step a short bar that
+   fills by --u-step-progress, the rest empty dots (track color, 3:1 against the surface). The labels stay in
+   the markup for assistive technology and are hidden from view at every width. */
+.u-step-list.u-step-list--row {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+
+.u-step-list--row li {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--u-space-2);
+  block-size: var(--u-space-2);
+  padding: 0;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-track);
+  overflow: hidden;
+  white-space: nowrap;
+  text-indent: 100%;
+}
+
+.u-step-list--row li::before {
+  display: none;
+}
+
+.u-step-list.u-step-list--row li:not([aria-current="step"])::after {
+  display: none;
+}
+
+.u-step-list.u-step-list--row [data-u-complete="true"] {
+  background: var(--u-color-link);
+}
+
+.u-step-list.u-step-list--row [aria-current="step"] {
+  inline-size: var(--u-space-5);
+  background: var(--u-color-track);
+}
+
+.u-step-list.u-step-list--row [aria-current="step"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: var(--u-color-link);
+  /* lint-allow physical: the fill grows from the inline start; the :dir(rtl) rule below mirrors it. */
+  transform: scaleX(var(--u-step-progress, 0));
+  transform-origin: 0 50%;
+}
+
+.u-step-list.u-step-list--row [aria-current="step"]:dir(rtl)::after {
+  /* lint-allow physical: the mirror of the fill above. */
+  transform-origin: 100% 50%;
+}
+
+@media (forced-colors: active) {
+  .u-step-list--row li {
+    background: GrayText;
+  }
+
+  .u-step-list.u-step-list--row [data-u-complete="true"],
+  .u-step-list.u-step-list--row [aria-current="step"]::after {
+    background: Highlight;
+  }
 }

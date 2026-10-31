@@ -2,6 +2,10 @@
 
 Every value comes from one of these custom properties. Read their values for each brand and mode with `get_tokens`, `dist/tokens.js` or `dist/tokens/`. Do not copy a resolved value into your code.
 
+## arrive
+
+`--u-arrive-step`
+
 ## card
 
 `--u-card-ratio`
@@ -149,6 +153,10 @@ Every value comes from one of these custom properties. Read their values for eac
 ## status
 
 `--u-status-color`, `--u-status-shape`, `--u-status-size`
+
+## step
+
+`--u-step-progress`
 
 ## switcher
 

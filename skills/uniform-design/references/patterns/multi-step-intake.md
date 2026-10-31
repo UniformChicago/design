@@ -52,6 +52,7 @@ A buyer or seller inquiry on a broker site: what are you looking for, your budge
 - review
 - sending
 - confirmed
+- step-progress
 
 ## Requirements
 
@@ -68,12 +69,14 @@ A buyer or seller inquiry on a broker site: what are you looking for, your budge
 - Save the answers quietly as they change and show a Saved tag (u-intake__saved, data-u-state="saved"); there is no Save draft button. Do not save consent.
 - Show the confirmation in the page, in place of the form, with a ledger success tag, a reference number, the reply time and what happens next. Do not redirect.
 - On a phone the action is a full-width bar that stays at the bottom of the screen (u-intake__actions). An intake is a focused flow: it draws no side navigation (u-app:has(.u-intake)).
+- Step list progress: u-step-list marks the current step with aria-current="step" and finished steps with data-u-complete="true". Set --u-step-progress (0 to 1) on the current step to fill the connector under it from the top; the fill scales by transform and, without the property, the list looks as it always did. Set it from script with element.style.setProperty (allowed under a strict CSP) or from your own stylesheet. u-step-list--row shows the steps as small dots in a row: finished steps are filled dots, the current step a short bar that fills by --u-step-progress, the rest empty dots, all at 3:1 or more against the surface (--u-color-track, --u-color-link) in every brand, mode and contrast setting. The labels stay in the markup for assistive technology and are hidden from view at every width; the row works without JavaScript and mirrors in right-to-left. The fill is decoration: state the progress in text you write, such as "Step 2 of 4", beside the list.
 
 ## Customization
 
 - Content
 - Data bindings
 - Composition using documented components
+- --u-step-progress (0 to 1, on the current step)
 
 ## Dependencies
 

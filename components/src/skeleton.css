@@ -4,7 +4,13 @@
    arrives, with no minimum time; UniformInteractions.loading() does the timing (see the catalog entry).
      <div class="u-skeleton u-skeleton--text" aria-hidden="true"><span></span><span></span><span></span></div>
      <div class="u-skeleton u-skeleton--block" aria-hidden="true"></div>
-   The sweep is a transform on a pseudo-element and stops under reduced motion. */
+   The sweep is a transform on a pseudo-element and stops under reduced motion.
+
+   Arrival: content that replaces a skeleton comes in with one short fade and rise. Mark the element that
+   holds the content with data-u-arrive (UniformInteractions.loading() does it for you) and its direct
+   children arrive in turn, a quarter of the base duration (50 ms) apart, up to the sixth; the rest arrive with the sixth. The loading
+   indicator, anything hidden and the status line are left out. Opacity and transform only; under reduced
+   motion the content just appears. The script removes the attribute when the animation ends. */
 .u-skeleton {
   --u-skeleton-size: 1em;
   position: relative;
@@ -84,7 +90,52 @@
   }
 }
 
+[data-u-arrive] {
+  /* The gap between one child's arrival and the next: a quarter of the base duration (50 ms). */
+  --u-arrive-step: calc(var(--u-motion-duration-base) / 4);
+}
+
+[data-u-arrive] > :where(:not([data-u-loading], [hidden], [role="status"])) {
+  animation: u-arrive var(--u-motion-duration-slow) var(--u-motion-easing-enter) both;
+}
+
+[data-u-arrive] > :nth-child(2) {
+  animation-delay: calc(var(--u-arrive-step) * 1);
+}
+
+[data-u-arrive] > :nth-child(3) {
+  animation-delay: calc(var(--u-arrive-step) * 2);
+}
+
+[data-u-arrive] > :nth-child(4) {
+  animation-delay: calc(var(--u-arrive-step) * 3);
+}
+
+[data-u-arrive] > :nth-child(5) {
+  animation-delay: calc(var(--u-arrive-step) * 4);
+}
+
+[data-u-arrive] > :nth-child(n + 6) {
+  animation-delay: calc(var(--u-arrive-step) * 5);
+}
+
+@keyframes u-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--u-space-2));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  [data-u-arrive] > * {
+    animation: none;
+  }
+
   .u-skeleton::after {
     animation: none;
     opacity: 0;

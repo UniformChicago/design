@@ -328,12 +328,24 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
             <code class="u-code">UniformInteractions.loading()</code>
             shows them only after 400 ms and swaps them the moment the content arrives.
           </p>
+          <p>
+            Content that replaces a skeleton arrives with one short fade and rise. Set
+            <code class="u-code">data-u-arrive</code> on the element that holds it, or let
+            <code class="u-code">loading()</code> do it. Replay runs only the arrival again.
+          </p>
           <!--example:skeleton-->
         </section>
 
         <section id="progress" aria-labelledby="progress-h">
           <h2 id="progress-h" class="s-h2">Progress and checks</h2>
           <!--example:progress-->
+          <h3 class="u-group-label">Progress in a step list</h3>
+          <p>
+            Set <code class="u-code">--u-step-progress</code> (0 to 1) on the current step to fill its
+            connector, or use <code class="u-code">u-step-list--row</code> for a compact row of dots. The fill
+            is decoration: write the progress in words too.
+          </p>
+          <!--example:step-progress-->
         </section>
 
         <section id="activity" aria-labelledby="activity-h">

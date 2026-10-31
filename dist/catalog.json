@@ -462,6 +462,12 @@
       "data-u-loading": {
         "description": "The loading indicator inside a region, shown by UniformInteractions.loading() after its delay."
       },
+      "data-u-arrive": {
+        "description": "On the element that holds new content: its direct children arrive with one short fade and rise (up to six, 50 ms apart). UniformInteractions.loading() sets it after a skeleton; the script removes it when the animation ends."
+      },
+      "data-u-arrive-replay": {
+        "description": "On a button: the id of the element whose arrival it plays again."
+      },
       "data-u-viewer": {
         "description": "On a gallery or carousel: the id of the u-viewer dialog its photo links open in."
       },
@@ -4664,24 +4670,29 @@
         "error",
         "reduced-motion",
         "fast",
-        "slow"
+        "slow",
+        "arriving"
       ],
       "requirements": [
         "Skeletons are decorative (aria-hidden=\"true\") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy=\"true\".",
         "UniformInteractions.loading(region, work, options) sets aria-busy at once, shows the indicator ([data-u-loading], written hidden) only after 400 ms (delay), writes one status message to the region's role=\"status\" element (at most once every 3 seconds), removes a skeleton the moment the work settles and keeps any other indicator at least 500 ms (minimum) once shown. It resolves with the work's value once the indicator is gone.",
-        "The sweep animates transform only and stops under reduced motion."
+        "The sweep and the arrival animate transform and opacity only, and both stop under reduced motion: the content just appears, with no movement and no layout shift.",
+        "Arrival: content that replaces a skeleton comes in with one fade and rise (opacity and a small translateY, the enter easing and the slow duration). Put data-u-arrive on the element that holds the content and its direct children arrive 50 ms apart, up to the sixth; the rest arrive with the sixth. The indicator, hidden elements and the status line are left out, and children are counted by position, so keep the indicator and heading outside the marked element for an even rhythm. UniformInteractions.loading() sets the mark on the region (or options.arrive) when a skeleton was shown and the work settles, so content swapped in right after the promise resolves arrives animated; a fast answer that never showed a skeleton does not animate. UniformInteractions.arrive(element) plays or replays it by hand; a button with data-u-arrive-replay=\"<id>\" replays it for that id. Without JavaScript, write data-u-arrive in server-rendered markup and it plays once on load. The script removes the mark when the animation ends, or after one second."
       ],
       "customization": [
         "--u-skeleton-size",
         "Shapes",
         "delay",
         "minimum",
-        "message (or string loading.busy)"
+        "message (or string loading.busy)",
+        "data-u-arrive",
+        "options.arrive (element to mark)",
+        "UniformInteractions.arrive(element)"
       ],
       "dependencies": [
         "design.css",
-        "behaviors/core.js (only for the timing)",
-        "behaviors/loading.js (only for the timing)"
+        "behaviors/core.js (for the timing, the automatic arrival and the replay button)",
+        "behaviors/loading.js (for the timing, the automatic arrival and the replay button)"
       ],
       "limitations": [
         "The caller swaps the content in; the kit does not fetch.",
@@ -4736,10 +4747,10 @@
         "For a wait that lasts a moment: show nothing."
       ],
       "weight": {
-        "css": 621,
-        "js": 741
+        "css": 814,
+        "js": 1200
       },
-      "markup": "<section class=\"u-panel\" aria-labelledby=\"skeleton-title\" aria-busy=\"true\">\n  <h3 id=\"skeleton-title\" class=\"u-section-heading\">Recent activity</h3>\n  <p class=\"u-hint\" role=\"status\">Loading…</p>\n  <div class=\"u-stack\" data-u-loading aria-hidden=\"true\">\n    <div class=\"u-skeleton u-skeleton--block\"></div>\n    <div class=\"u-skeleton u-skeleton--text\"><span></span><span></span><span></span></div>\n  </div>\n</section>\n",
+      "markup": "<section class=\"u-panel\" aria-labelledby=\"skeleton-title\" aria-busy=\"true\">\n  <h3 id=\"skeleton-title\" class=\"u-section-heading\">Recent activity</h3>\n  <p class=\"u-hint\" role=\"status\">Loading…</p>\n  <div class=\"u-stack\" data-u-loading aria-hidden=\"true\">\n    <div class=\"u-skeleton u-skeleton--block\"></div>\n    <div class=\"u-skeleton u-skeleton--text\"><span></span><span></span><span></span></div>\n  </div>\n</section>\n<section class=\"u-panel\" aria-labelledby=\"arrive-title\">\n  <h3 id=\"arrive-title\" class=\"u-section-heading\">Latest messages</h3>\n  <div class=\"u-stack\" id=\"arrive-demo\" data-u-arrive>\n    <p>Offer accepted on 14 Maple Court.</p>\n    <p>Inspection moved to Thursday at 10:00.</p>\n    <p>New photos added to 9 Harbor Lane.</p>\n  </div>\n  <button class=\"u-button u-button--quiet\" type=\"button\" data-u-arrive-replay=\"arrive-demo\">Replay</button>\n</section>\n",
       "classes": [
         "u-panel",
         "u-section-heading",
@@ -4747,7 +4758,9 @@
         "u-stack",
         "u-skeleton",
         "u-skeleton--block",
-        "u-skeleton--text"
+        "u-skeleton--text",
+        "u-button",
+        "u-button--quiet"
       ]
     },
     {
@@ -6672,7 +6685,8 @@
         "saved",
         "review",
         "sending",
-        "confirmed"
+        "confirmed",
+        "step-progress"
       ],
       "requirements": [
         "Validate before advancing; retain values on Back; focus each new step heading; one inline error per field, and the summary only when two or more fields fail.",
@@ -6687,12 +6701,14 @@
         "Give each step its own history entry (#step-1, #step-2, #step-3, #review) so the phone Back button returns one step; an Edit link in the review is an ordinary link to a step's hash.",
         "Save the answers quietly as they change and show a Saved tag (u-intake__saved, data-u-state=\"saved\"); there is no Save draft button. Do not save consent.",
         "Show the confirmation in the page, in place of the form, with a ledger success tag, a reference number, the reply time and what happens next. Do not redirect.",
-        "On a phone the action is a full-width bar that stays at the bottom of the screen (u-intake__actions). An intake is a focused flow: it draws no side navigation (u-app:has(.u-intake))."
+        "On a phone the action is a full-width bar that stays at the bottom of the screen (u-intake__actions). An intake is a focused flow: it draws no side navigation (u-app:has(.u-intake)).",
+        "Step list progress: u-step-list marks the current step with aria-current=\"step\" and finished steps with data-u-complete=\"true\". Set --u-step-progress (0 to 1) on the current step to fill the connector under it from the top; the fill scales by transform and, without the property, the list looks as it always did. Set it from script with element.style.setProperty (allowed under a strict CSP) or from your own stylesheet. u-step-list--row shows the steps as small dots in a row: finished steps are filled dots, the current step a short bar that fills by --u-step-progress, the rest empty dots, all at 3:1 or more against the surface (--u-color-track, --u-color-link) in every brand, mode and contrast setting. The labels stay in the markup for assistive technology and are hidden from view at every width; the row works without JavaScript and mirrors in right-to-left. The fill is decoration: state the progress in text you write, such as \"Step 2 of 4\", beside the list."
       ],
       "customization": [
         "Content",
         "Data bindings",
-        "Composition using documented components"
+        "Composition using documented components",
+        "--u-step-progress (0 to 1, on the current step)"
       ],
       "dependencies": [
         "design.css",
@@ -6767,7 +6783,7 @@
         "For sensitive data in a URL: always send with POST."
       ],
       "weight": {
-        "css": 1780,
+        "css": 2117,
         "js": 3957
       },
       "markup": "<div class=\"u-page-header\">\n  <div>\n    <h1 class=\"u-page-title\">Tell us about your move<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>\n    <p class=\"u-lede\">Three short questions, then an agent gets in touch.</p>\n  </div>\n</div>\n<div class=\"u-intake\" data-u-intake>\n  <form id=\"request-form\" data-u-stepper action=\"dashboard.html\" method=\"post\">\n    <input type=\"hidden\" name=\"attempt\" data-u-attempt-key />\n    <div class=\"u-intake__progress\">\n      <p class=\"u-meta u-intake__count\" id=\"step-count\" data-u-step-count data-u-needs-js>\n        Step 1 of 3 · about a minute\n      </p>\n      <span class=\"u-tag u-tag--ok u-intake__saved\" data-u-saved data-u-needs-js>Saved</span>\n      <button type=\"button\" class=\"u-button u-button--quiet\" id=\"back\" data-u-back data-u-needs-js disabled>\n        Back\n      </button>\n      <ol class=\"u-intake__segments\" data-u-step-list aria-hidden=\"true\" data-u-needs-js>\n        <li></li>\n        <li></li>\n        <li></li>\n      </ol>\n      <p id=\"form-status\" class=\"u-hint u-intake__status\" role=\"status\"></p>\n    </div>\n\n    <div data-u-step=\"0\">\n      <h2 class=\"u-section-heading\" tabindex=\"-1\">What are you planning?</h2>\n      <fieldset class=\"u-intake__choices\" aria-describedby=\"move-hint move-error\">\n        <legend class=\"u-sr\">Buy, sell or both</legend>\n        <label class=\"u-intake__choice\"\n          ><input type=\"radio\" id=\"move\" name=\"move\" value=\"Buy\" required /><span\n            class=\"u-intake__choice-title\"\n            >Buy</span\n          ><span class=\"u-intake__choice-hint\">Find a home</span></label\n        >\n        <label class=\"u-intake__choice\"\n          ><input type=\"radio\" name=\"move\" value=\"Sell\" required /><span class=\"u-intake__choice-title\"\n            >Sell</span\n          ><span class=\"u-intake__choice-hint\">Sell your home</span></label\n        >\n        <label class=\"u-intake__choice\"\n          ><input type=\"radio\" name=\"move\" value=\"Both\" required /><span class=\"u-intake__choice-title\"\n            >Both</span\n          ><span class=\"u-intake__choice-hint\">Buy and sell</span></label\n        >\n        <span class=\"u-hint\" id=\"move-hint\">You can change this later.</span>\n        <span class=\"u-field__error\" id=\"move-error\" hidden>Choose buy, sell or both to continue.</span>\n      </fieldset>\n    </div>\n\n    <div data-u-step=\"1\">\n      <h2 class=\"u-section-heading\" tabindex=\"-1\">Where and when?</h2>\n      <div class=\"u-combobox\" data-u-combobox>\n        <label for=\"area\">Area</label>\n        <div class=\"u-search\">\n          <input\n            class=\"u-search__input\"\n            id=\"area\"\n            name=\"area\"\n            type=\"search\"\n            list=\"area-list\"\n            autocomplete=\"off\"\n            required\n            aria-describedby=\"area-hint\"\n          />\n        </div>\n        <datalist id=\"area-list\">\n          <option value=\"Maple Grove Park\">Neighborhood</option>\n          <option value=\"Ravine Bluffs\">Neighborhood</option>\n          <option value=\"Harbor Commons\">Neighborhood</option>\n          <option value=\"Founders Square\">Neighborhood</option>\n          <option value=\"Canal District\">Neighborhood</option>\n        </datalist>\n        <span class=\"u-hint\" id=\"area-hint\">Start typing a neighborhood.</span>\n        <span class=\"u-field__error\" id=\"area-error\" hidden>Enter the area you are interested in.</span>\n      </div>\n      <div class=\"u-field\">\n        <label for=\"budget\" id=\"budget-label\">Budget</label>\n        <input\n          id=\"budget\"\n          name=\"budget\"\n          type=\"text\"\n          inputmode=\"numeric\"\n          autocomplete=\"off\"\n          data-u-number=\"whole\"\n          placeholder=\"$650,000\"\n          required\n          aria-describedby=\"budget-hint\"\n        />\n        <span class=\"u-hint\" id=\"budget-hint\">In whole dollars, like 650,000.</span>\n        <span class=\"u-field__error\" id=\"budget-error\" hidden\n          >Enter an amount in whole dollars, like 650,000.</span\n        >\n      </div>\n      <fieldset class=\"u-segmented\">\n        <legend>Timeline</legend>\n        <div class=\"u-segmented__track\">\n          <label class=\"u-segmented__option\"\n            ><input class=\"u-segmented__input\" type=\"radio\" name=\"timeline\" value=\"Now\" /><span\n              class=\"u-segmented__label\"\n              >Now</span\n            ></label\n          >\n          <label class=\"u-segmented__option\"\n            ><input class=\"u-segmented__input\" type=\"radio\" name=\"timeline\" value=\"3 months\" checked /><span\n              class=\"u-segmented__label\"\n              >3 months</span\n            ></label\n          >\n          <label class=\"u-segmented__option\"\n            ><input class=\"u-segmented__input\" type=\"radio\" name=\"timeline\" value=\"6+ months\" /><span\n              class=\"u-segmented__label\"\n              >6+ months</span\n            ></label\n          >\n        </div>\n      </fieldset>\n    </div>\n\n    <div data-u-step=\"2\">\n      <h2 class=\"u-section-heading\" tabindex=\"-1\">How can we reach you?</h2>\n      <div class=\"u-field\">\n        <label for=\"name\">Full name</label>\n        <input id=\"name\" name=\"name\" type=\"text\" autocomplete=\"name\" required />\n        <span class=\"u-field__error\" id=\"name-error\" hidden>Enter your name.</span>\n      </div>\n      <div class=\"u-field\">\n        <label for=\"email\">Email</label>\n        <input id=\"email\" name=\"email\" type=\"email\" autocomplete=\"email\" required />\n        <span class=\"u-field__error\" id=\"email-error\" hidden\n          >Enter an email address, like name@example.com.</span\n        >\n      </div>\n      <div class=\"u-field\">\n        <label for=\"phone\">Phone (optional)</label>\n        <input id=\"phone\" name=\"phone\" type=\"tel\" autocomplete=\"tel\" />\n      </div>\n      <label class=\"u-choice u-intake__consent\"\n        ><input\n          type=\"checkbox\"\n          name=\"consent\"\n          autocomplete=\"off\"\n          id=\"consent\"\n          required\n          aria-describedby=\"consent-error\"\n        />\n        I agree that an agent from Draftline Realty may contact me about this request.</label\n      >\n      <span class=\"u-field__error\" id=\"consent-error\" hidden>Tick the box so an agent can contact you.</span>\n    </div>\n\n    <div data-u-step=\"3\" data-u-needs-js>\n      <h2 class=\"u-section-heading\" tabindex=\"-1\">Check your request</h2>\n      <section class=\"u-panel u-intake__summary\" aria-label=\"Your request\">\n        <div class=\"u-intake__summary-row\">\n          <h3 class=\"u-intake__summary-title\">Plan</h3>\n          <a class=\"u-intake__edit\" href=\"#step-1\" data-u-edit=\"0\">Edit<span class=\"u-sr\"> plan</span></a>\n          <dl class=\"u-facts u-facts--stacked\" id=\"review-plan\"></dl>\n        </div>\n        <div class=\"u-intake__summary-row\">\n          <h3 class=\"u-intake__summary-title\">Area and budget</h3>\n          <a class=\"u-intake__edit\" href=\"#step-2\" data-u-edit=\"1\"\n            >Edit<span class=\"u-sr\"> area and budget</span></a\n          >\n          <dl class=\"u-facts u-facts--stacked\" id=\"review-where\"></dl>\n        </div>\n        <div class=\"u-intake__summary-row\">\n          <h3 class=\"u-intake__summary-title\">Contact</h3>\n          <a class=\"u-intake__edit\" href=\"#step-3\" data-u-edit=\"2\">Edit<span class=\"u-sr\"> contact</span></a>\n          <dl class=\"u-facts u-facts--stacked\" id=\"review-contact\"></dl>\n        </div>\n      </section>\n    </div>\n\n    <div class=\"u-intake__actions\">\n      <button\n        type=\"submit\"\n        class=\"u-button\"\n        id=\"next\"\n        data-u-next\n        data-u-final-label=\"Send my request\"\n        data-u-busy=\"Sending your request…\"\n      >\n        Send my request\n      </button>\n    </div>\n  </form>\n\n  <section class=\"u-panel u-intake__done\" id=\"done\" aria-labelledby=\"done-title\" hidden>\n    <span class=\"u-tag u-tag--ok\">Request received</span>\n    <h2 class=\"u-section-heading\" id=\"done-title\" tabindex=\"-1\">Thanks, we have your request</h2>\n    <p>Reference <strong id=\"reference\">DR-000000</strong></p>\n    <p>An agent replies within 1 business day.</p>\n    <h3 class=\"u-section-heading\">What happens next</h3>\n    <ol class=\"u-intake__next\">\n      <li>An agent who knows <span id=\"done-area\">your area</span> reads your request.</li>\n      <li>They email or call you within 1 business day.</li>\n      <li>You decide what to do next. There is no obligation.</li>\n    </ol>\n    <div class=\"u-actions\">\n      <a class=\"u-button\" href=\"dashboard.html\">Go to the dashboard</a>\n    </div>\n  </section>\n\n  <noscript\n    ><p class=\"u-hint\">\n      Without JavaScript every question is shown on one page and the form submits normally.\n    </p></noscript\n  >\n  <p class=\"u-hint u-intake__note\">Example data. Nothing you enter here is sent.</p>\n</div>\n",
@@ -7872,6 +7888,7 @@
     }
   },
   "customProperties": [
+    "--u-arrive-step",
     "--u-card-ratio",
     "--u-carousel-ratio",
     "--u-center-gutter",
@@ -8034,6 +8051,7 @@
     "--u-status-color",
     "--u-status-shape",
     "--u-status-size",
+    "--u-step-progress",
     "--u-switcher-space",
     "--u-switcher-threshold",
     "--u-table-max-block",
@@ -8445,6 +8463,7 @@
     "u-stats",
     "u-status",
     "u-step-list",
+    "u-step-list--row",
     "u-switch",
     "u-switch__input",
     "u-switch__track",
