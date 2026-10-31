@@ -78,6 +78,8 @@ test("docs slider fill updates and map demo has working price markers", async ({
     await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);
     await page.locator("#install").screenshot({ path: test.info().outputPath(`overview-${theme}.png`) });
   }
+  // The demos live on the components page.
+  await page.goto(`${site}/components/`);
   const slider = page.locator("#slider-demo");
   await slider.evaluate((input) => {
     input.value = "25";

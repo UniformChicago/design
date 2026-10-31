@@ -1345,3 +1345,13 @@ html {
     background: Highlight;
   }
 }
+
+/* On a touch screen the standalone links of a section (a "Try it" link, a license link) are full-size targets. */
+@media (pointer: coarse) {
+  .s-more,
+  .s-license__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--u-target-coarse);
+  }
+}

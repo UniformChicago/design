@@ -477,8 +477,17 @@ export async function inPage({ enabled, width }) {
         continue;
       const r = target.getBoundingClientRect();
       if (r.width <= 2 || r.height <= 2) continue;
-      if (r.width < 43.5 || r.height < 43.5)
-        add("targets", target, `${Math.round(r.width)}x${Math.round(r.height)} under 44px`);
+      // A control may extend its hit area past its drawing with an absolutely placed ::before or ::after
+      // (negative insets), as the hotspot marker does on a touch screen: that larger box is what a finger hits.
+      let [w, h] = [r.width, r.height];
+      for (const pseudo of ["::before", "::after"]) {
+        const ps = getComputedStyle(target, pseudo);
+        if (ps.content === "none" || ps.position !== "absolute") continue;
+        const inset = (side) => parseFloat(ps[side]) || 0;
+        w = Math.max(w, r.width - inset("left") - inset("right"));
+        h = Math.max(h, r.height - inset("top") - inset("bottom"));
+      }
+      if (w < 43.5 || h < 43.5) add("targets", target, `${Math.round(w)}x${Math.round(h)} under 44px`);
     }
   }
 
