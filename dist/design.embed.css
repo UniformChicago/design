@@ -1432,6 +1432,9 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   font-size: var(--u-font-size-small);
   overflow-wrap: anywhere;
 }
+.u-root .u-field > .u-file-row {
+  margin-block-start: var(--u-space-2);
+}
 .u-root .u-file-row::before {
   margin-block-start: 0.15em;
 }
@@ -2859,6 +2862,12 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
     outline-offset: -1px;
   }
 }
+.u-root :is(.u-stack, .u-cluster, .u-actions, .u-sidebar, .u-grid, .u-switcher, .u-columns, .u-panel) > * {
+  margin-block: 0;
+}
+.u-root .u-panel > * + * {
+  margin-block-start: var(--u-space-4);
+}
 .u-root .u-sr {
   position: absolute;
   width: 1px;
@@ -3895,6 +3904,7 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   padding-top: var(--u-space-5);
   margin-top: var(--u-space-5);
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: var(--u-space-3);
   flex-wrap: wrap;

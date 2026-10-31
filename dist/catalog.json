@@ -2896,7 +2896,7 @@
         "For uploading many files: it checks only the first one."
       ],
       "weight": {
-        "css": 312,
+        "css": 326,
         "js": 1072
       },
       "markup": "<div class=\"u-field\">\n  <label for=\"example-file\">Pre-approval letter (PDF)</label>\n  <input\n    id=\"example-file\"\n    type=\"file\"\n    accept=\"application/pdf,.pdf\"\n    data-u-file\n    aria-describedby=\"example-file-status\"\n  />\n  <span id=\"example-file-status\" role=\"status\" class=\"u-file-row\" data-u-state=\"needed\">No file selected.</span>\n</div>\n",

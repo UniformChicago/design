@@ -19,6 +19,10 @@
   overflow-wrap: anywhere;
 }
 
+.u-field > .u-file-row {
+  margin-block-start: var(--u-space-2);
+}
+
 .u-file-row::before {
   margin-block-start: 0.15em;
 }
