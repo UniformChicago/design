@@ -875,7 +875,7 @@ test("the header links to the components page and marks it current there", async
 test("single-line commands share a vertical centre with the language and copy control", async ({ page }) => {
   for (const path of ["/", "/components/"]) {
     await page.goto(SITE + path);
-    const row = page.locator(".s-code--single").first();
+    const row = page.locator(".s-code--single:visible").first();
     await expect(row.locator("button")).toBeVisible();
     const centres = await row.evaluate((el) =>
       [".s-code-bar span", "pre code", "button"].map((selector) => {

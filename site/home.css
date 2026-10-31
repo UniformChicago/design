@@ -275,6 +275,10 @@ body:has(.h-main) {
   block-size: 15rem;
   aspect-ratio: auto;
 }
+.h-find__cards:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-width);
+}
 .h-find__cards > li {
   display: grid;
   min-inline-size: 0;
@@ -990,8 +994,6 @@ body:has(.h-main) {
   }
   .h-palettes > legend {
     grid-column: 1 / -1;
-    position: sticky;
-    inset-inline-start: 0;
   }
   .h-brandscene__specimens > .h-spec:not([data-h-active]) {
     display: none;
@@ -1008,4 +1010,16 @@ body:has(.h-main) {
   .h-run__label {
     font-size: var(--u-font-size-label);
   }
+}
+.h-docs .u-button {
+  flex: none;
+  white-space: nowrap;
+}
+.h-spec .u-hint {
+  margin: 0;
+}
+.h-spec .u-cluster a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
 }
