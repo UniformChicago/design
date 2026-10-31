@@ -12,7 +12,7 @@ const live = [
       name: "Maple house",
       kind: "House",
       cur: "USD",
-      photo: "/dist/gallery/img/house_exterior.jpg",
+      photo: "/gallery/img/house_exterior.jpg",
     },
     geo: { lat: 41.94, lon: -87.67 },
     ask: 410000,
