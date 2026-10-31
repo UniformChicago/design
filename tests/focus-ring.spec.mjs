@@ -7,7 +7,7 @@ import { SITE, tabKey } from "./support/browser.mjs";
 // docs page is checked in both modes.
 for (const mode of ["light", "dark"])
   test(`focus never draws on primary in ${mode} mode`, async ({ page, browserName }) => {
-    await page.goto(SITE + "/");
+    await page.goto(SITE + "/components/");
     await page.evaluate((mode) => (document.documentElement.dataset.uTheme = mode), mode);
     // Keyboard modality, so programmatic focus matches :focus-visible.
     await page.keyboard.press(tabKey(browserName));

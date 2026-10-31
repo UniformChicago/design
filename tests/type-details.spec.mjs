@@ -89,7 +89,7 @@ test("the docs prose measure follows the text size", async ({ page }) => {
 });
 
 test("sidebar group links are sentence case, not uppercase", async ({ page }) => {
-  await page.goto(`${SITE}/`);
+  await page.goto(`${SITE}/components/`);
   const groups = page.locator(".s-side .s-group, .s-side .s-group a");
   expect(await groups.count()).toBeGreaterThan(4);
   for (const transform of await groups.evaluateAll((els) =>
@@ -102,6 +102,7 @@ test("sidebar group links are sentence case, not uppercase", async ({ page }) =>
 // heading smaller than the heading above it in the outline.
 const PAGES = [
   `${SITE}/`,
+  `${SITE}/components/`,
   `${SITE}/playground/`,
   `${SITE}/agent/`,
   `${SITE}/workflows/`,

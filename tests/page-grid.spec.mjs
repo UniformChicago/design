@@ -7,6 +7,7 @@ import { SITE } from "./support/browser.mjs";
 
 const PAGES = {
   home: { path: "/", blocks: ".s-layout > .s-side, .s-main > :is(header, div, section)" },
+  components: { path: "/components/", blocks: ".s-layout > .s-side, .s-main > :is(header, div, section)" },
   "docs index": { path: "/docs/", blocks: "main.dp-wide > *" },
   "docs page": { path: "/docs/card/", blocks: ".s-layout > .s-side, .dp-page > *" },
   "theme builder": { path: "/theme/", blocks: ".t-main > :is(h1, p, div, section), .t-layout > *" },

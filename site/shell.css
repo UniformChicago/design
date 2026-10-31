@@ -97,8 +97,30 @@ html {
 }
 .s-brand,
 .s-version,
+.s-header-link,
 .u-shell-header__actions {
   align-self: center;
+}
+/* The Components link sits after the wordmark and version; a phone header has no room for a text link, so
+   the home's entry links and the Contents bar carry that way there. */
+.s-header-link {
+  margin-inline-start: var(--u-space-4);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.s-header-link:hover {
+  text-decoration: underline;
+}
+.s-header-link[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 43.75em) {
+  .s-header-link {
+    display: none;
+  }
 }
 .s-brand {
   margin-block: 18px;
@@ -385,6 +407,7 @@ html {
 /* Touch: every shell link and control is a full-size target on a coarse pointer, without changing how it reads. */
 @media (pointer: coarse) {
   .s-brand,
+  .s-header-link,
   .s-resource-footer > a {
     display: inline-flex;
     align-items: center;

@@ -288,7 +288,7 @@ const openSearch = async () => {
 
   if (!catalogCache) {
     try {
-      const res = await fetch("dist/catalog.json");
+      const res = await fetch(new URL("dist/catalog.json", import.meta.url));
       catalogCache = await res.json();
       backdrop.querySelector("input").dispatchEvent(new Event("input"));
     } catch (e) {

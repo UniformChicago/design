@@ -11,7 +11,7 @@ test("every example's HTML is closed by default, and its copy control is visible
   browserName,
 }) => {
   await allowClipboard(context, browserName);
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const names = readdirSync(new URL("../site/examples/", import.meta.url)).map((f) =>
     f.replace(/\.html$/, ""),
   );
@@ -39,7 +39,7 @@ test("every example's HTML is closed by default, and its copy control is visible
 });
 
 test("every section has a purpose line and a use-when line", async ({ page }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const rows = await page.locator(".s-main > section").evaluateAll((all) =>
     all.map((s) => ({
       id: s.id,
@@ -62,7 +62,7 @@ test("every section has a purpose line and a use-when line", async ({ page }) =>
 test("group bands open Foundations, Components, Visualizations and Project with a count", async ({
   page,
 }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const bands = await page.locator(".s-band").evaluateAll((all) =>
     all.map((b) => ({
       title: b.querySelector(".s-band__title").textContent,
@@ -78,16 +78,18 @@ test("the docs home is at least 25% shorter than before the template (52621px at
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   await page.waitForLoadState("load");
   const height = await page.evaluate(() => document.documentElement.scrollHeight);
   expect(height).toBeLessThanOrEqual(52621 * 0.75);
 });
 
 for (const id of ["tags", "tables", "maps", "licensing"]) {
-  test(`a hash load of /#${id} lands the heading near the top and does not move later`, async ({ page }) => {
+  test(`a hash load of /components/#${id} lands the heading near the top and does not move later`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(SITE + `/#${id}`);
+    await page.goto(SITE + `/components/#${id}`);
     const top = () => page.locator(`#${id} > h2`).evaluate((h) => h.getBoundingClientRect().top);
     await page.waitForLoadState("load");
     await page.waitForTimeout(300);

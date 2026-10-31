@@ -5,7 +5,7 @@ import { SITE } from "./support/browser.mjs";
 // is a .u-group-label: sentence case, muted, no fill, no monospace. The checks read the computed style of
 // every group label on every page that has one and fail when two differ, and when a monospace uppercase
 // eyebrow is used as a group label again. The docs sidebar is one flat level of groups: no indented third tier.
-const PAGES = ["/", "/docs/empty/", "/playground/"];
+const PAGES = ["/", "/components/", "/docs/empty/", "/playground/"];
 
 // Runs in the page: the computed role of every visible group label.
 function labels() {
@@ -55,10 +55,10 @@ test("the sidebar is one flat level of named groups, and no nav or list uses an 
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(`${SITE}/`);
+  await page.goto(`${SITE}/components/`);
   const names = await page.locator(".s-side .u-group-label").allTextContents();
   expect(names).toEqual(
-    expect.arrayContaining(["Start", "Foundations", "Actions", "Display", "Forms", "Overlays", "Media"]),
+    expect.arrayContaining(["Foundations", "Actions", "Display", "Forms", "Overlays", "Media"]),
   );
   // Every group is a direct child of the nav; none sits inside another, and every label is a plain text line.
   await expect(page.locator(".s-side .s-navgroup .s-navgroup")).toHaveCount(0);

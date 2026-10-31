@@ -296,6 +296,8 @@ test("the page never scrolls horizontally", async ({ page }) => {
 test("every page links the theme builder from its resource footer", async ({ page }) => {
   await page.goto(SITE + "/");
   await expect(page.locator('.s-resource-footer a[href="./theme/"]')).toHaveText("Theme builder");
+  await page.goto(SITE + "/components/");
+  await expect(page.locator('.s-resource-footer a[href="../theme/"]')).toHaveText("Theme builder");
   await page.goto(URL);
   await expect(page.locator('.s-resource-footer a[href="../theme/"]')).toBeVisible();
 });

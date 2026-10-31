@@ -40,6 +40,7 @@ export function builtUrls(siteDir) {
 
 const groupOf = (url) => {
   if (url === "/") return "home";
+  if (url === "/components/") return "components";
   if (url === "/docs/") return "docs-index";
   if (url.startsWith("/docs/")) return "reference";
   if (/^\/(theme|icons|agent)\//.test(url)) return "tools";
@@ -52,6 +53,7 @@ const groupOf = (url) => {
 // Group order is the critic's priority order when it cannot open everything.
 export const GROUPS = [
   "home",
+  "components",
   "tools",
   "playground",
   "workflows",

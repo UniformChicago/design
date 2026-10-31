@@ -6,6 +6,7 @@ import { SITE } from "../support/browser.mjs";
 
 for (const path of [
   "/",
+  "/components/",
   "/playground/",
   "/workflows/",
   "/workflows/map.html",
@@ -23,3 +24,17 @@ for (const path of [
       await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
     ).toBe(true);
   });
+
+test("no-JS: the home links to the components page, from the entry cards and the header", async ({
+  page,
+}) => {
+  await page.goto(SITE + "/");
+  await expect(page.getByRole("link", { name: "Browse all components" }).first()).toHaveAttribute(
+    "href",
+    "components/",
+  );
+  await expect(page.locator('.s-want a[href="components/#tags"]')).toHaveCount(1);
+  await page.locator(".s-find__all a").click();
+  await expect(page).toHaveURL(/\/components\/$/);
+  await expect(page.locator("#tags")).toHaveCount(1);
+});

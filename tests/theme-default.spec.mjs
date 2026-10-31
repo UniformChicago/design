@@ -5,6 +5,7 @@ import { SITE } from "./support/browser.mjs";
 const PAGES = [
   "/",
   "/playground/",
+  "/components/",
   "/theme/",
   "/agent/",
   "/workflows/index.html",
@@ -53,7 +54,7 @@ for (const [device, stored] of [
 
 test("System follows a live change, and Light or Dark stops following", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const toggle = page.locator("#s-theme");
   await expect(toggle).toHaveAccessibleName("Theme: System. Switch to Light.");
   await page.emulateMedia({ colorScheme: "dark" });

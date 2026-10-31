@@ -302,7 +302,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
               <div><dt>Weight, gzip</dt><dd>${weight}</dd></div>
               <div><dt>Module</dt><dd>${esc(model.module)}</dd></div>
             </dl>
-            ${model.section ? `<p class="dp-home"><a href="${root}#${model.section}">See it on the overview page</a></p>` : ""}
+            ${model.section ? `<p class="dp-home"><a href="${root}components/#${model.section}">See it on the components page</a></p>` : ""}
           </header>
           ${guidanceSection(model, models, root)}
           <section class="dp-sec" aria-labelledby="dp-demo">
@@ -442,12 +442,18 @@ export function searchIndex(models, homeSections, tools) {
         : "Components",
     d: m.purpose,
     k: `${m.id} ${m.keywords} ${(m.blocks ?? []).join(" ")}`.toLowerCase(),
-    a: m.section ? `#${m.section}` : undefined,
+    a: m.section ? `components/#${m.section}` : undefined,
   }));
   const hasPage = new Set(models.map((m) => m.section).filter(Boolean));
   for (const s of homeSections)
     if (!hasPage.has(s.id))
-      records.push({ u: `#${s.id}`, t: s.title, g: "Guides", d: s.purpose, k: s.keywords.toLowerCase() });
+      records.push({
+        u: `${s.page}#${s.id}`,
+        t: s.title,
+        g: "Guides",
+        d: s.purpose,
+        k: s.keywords.toLowerCase(),
+      });
   for (const t of tools) records.push({ g: "Tools", ...t, k: t.k.toLowerCase() });
   return { version: 1, records };
 }

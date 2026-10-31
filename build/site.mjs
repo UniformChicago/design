@@ -267,7 +267,8 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
       <a href="${root}" class="s-brand" aria-label="Uniform Design components" title="Components"${current === "docs" ? ' aria-current="page"' : ""}
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
-      <span class="u-shell-header__actions">${["docs", "docs-page"].includes(current) ? docsSearch(root) : ""}
+      <a class="s-header-link" href="${root}components/"${current === "components" ? ' aria-current="page"' : ""}>Components</a>
+      <span class="u-shell-header__actions">${["docs", "components", "docs-page"].includes(current) ? docsSearch(root) : ""}
         <nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
         <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
         <a class="u-icon-button" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
@@ -787,33 +788,51 @@ const NAV_GROUPS = [
   ["project", "Project"],
 ];
 // The navigation, from the sections in page order. Each item carries its search words.
+const navItem = ({ id, title }, href = `#${id}`) =>
+  `<li data-s-keys="${esc(`${title} ${KEYWORDS[id]}`.toLowerCase())}"><a href="${href}">${title}</a></li>`;
+// One flat level of named groups: the component sub-groups sit beside Foundations, each under a
+// quiet group label, so the sidebar has no indented third tier.
+const navGroup = (label, items) =>
+  `<div class="s-navgroup"><p class="u-group-label s-group">${label}</p><ul class="u-nav">${items.join("")}</ul></div>`;
+const referenceGroup = `<div class="s-navgroup"><p class="u-group-label s-group">Reference</p><ul class="u-nav"><li data-s-keys="reference all components patterns pages every page full reference"><a href="docs/">All components and patterns</a></li></ul></div>`;
+// The components page: every group but Start (which stays on the home page).
 const buildNav = (order) => {
-  const item = ({ id, title }) =>
-    `<li data-s-keys="${esc(`${title} ${KEYWORDS[id]}`.toLowerCase())}"><a href="#${id}">${title}</a></li>`;
-  // One flat level of named groups: the component sub-groups sit beside Start and Foundations, each under a
-  // quiet group label, so the sidebar has no indented third tier.
-  const group = (label, items) =>
-    `<div class="s-navgroup"><p class="u-group-label s-group">${label}</p><ul class="u-nav">${items.map(item).join("")}</ul></div>`;
   const groups = NAV_GROUPS.flatMap(([key, label]) => {
     const own = order.filter((o) => SECTIONS[o.id].group === key);
     if (!own.length) return [];
     if (key === "components")
       return Object.keys(SUBGROUPS).map((sub) =>
-        group(
+        navGroup(
           sub,
-          own.filter((o) => subOf(o.id) === sub),
+          own.filter((o) => subOf(o.id) === sub).map((o) => navItem(o)),
         ),
       );
-    return [group(label, own)];
+    return [
+      navGroup(
+        label,
+        own.map((o) => navItem(o)),
+      ),
+    ];
   });
-  groups.push(
-    `<div class="s-navgroup"><p class="u-group-label s-group">Reference</p><ul class="u-nav"><li data-s-keys="reference all components patterns pages every page full reference"><a href="docs/">All components and patterns</a></li></ul></div>`,
-  );
+  groups.push(referenceGroup);
   return groups.join("");
 };
+// The home page: its own Start sections, then the way to the components page.
+const buildHomeNav = (order) =>
+  [
+    navGroup(
+      "Start",
+      order.map((o) => navItem(o)),
+    ),
+    navGroup("Components", [
+      `<li data-s-keys="components all browse every component reference foundations visualizations"><a href="components/">Browse all components</a></li>`,
+    ]),
+    referenceGroup,
+  ].join("");
 
 // "Full reference →" under a section's heading: the generated page(s) behind it.
 const homeSections = [];
+const renderedIds = new Set();
 const fullReference = (id) => {
   const pages = docRefs.get(id);
   if (!pages) return "";
@@ -824,8 +843,8 @@ const fullReference = (id) => {
 };
 
 // The section template, applied to every <section> of site/index.html.
-const renderSections = (source) => {
-  const seen = new Set();
+const renderSections = (source, { nav, page, searchRoot }) => {
+  const seen = renderedIds;
   const seenGroups = new Set();
   const order = [];
   const out = source.replace(
@@ -835,7 +854,7 @@ const renderSections = (source) => {
       if (!s) throw new Error(`site/index.html: section "${id}" has no entry in the section data`);
       seen.add(id);
       order.push({ id, title });
-      homeSections.push({ id, title, purpose: s.purpose, keywords: `${title} ${KEYWORDS[id]}` });
+      homeSections.push({ id, page, title, purpose: s.purpose, keywords: `${title} ${KEYWORDS[id]}` });
       let band = "";
       const group = GROUPS[s.group];
       if (group && !seenGroups.has(s.group)) {
@@ -851,13 +870,11 @@ const renderSections = (source) => {
         </section>`;
     },
   );
-  const missing = Object.keys(SECTIONS).filter((id) => !seen.has(id));
-  if (missing.length) throw new Error(`section data without a section in site/index.html: ${missing}`);
   return (
     out
-      .replaceAll("<!--nav-->", buildNav(order))
+      .replaceAll("<!--nav-->", nav(order))
       // One search: the header's on a wider screen, the same site search in the phone Contents sheet.
-      .replace("<!--filter:sheet-->", searchForm("", "sheet"))
+      .replace("<!--filter:sheet-->", searchForm(searchRoot, "sheet"))
   );
 };
 
@@ -878,33 +895,71 @@ const STACKED = new Set([
   "maps",
   "property",
 ]);
-let html = renderSections(readFileSync(join(SITE, "index.html"), "utf8"))
-  .replaceAll("{{version}}", esc(version))
-  .replace(/<!--code:(\w+)\n([\s\S]*?)\n\s*-->/g, (_, lang, code) => codeBlock(code, lang))
-  .replace(/<!--example:([\w-]+)-->/g, (_, name) => {
-    const src = readFileSync(join(SITE, "examples", `${name}.html`), "utf8").trimEnd();
-    const cls = STACKED.has(name) ? "s-preview s-preview--stack" : "s-preview";
-    return `<div class="s-example"><div class="${cls}">${src}</div>${exampleSource(src)}</div>`;
+// A page built from a source file in site/. Sources write plain relative paths (dist/, media/, docs/);
+// a page one level down passes root "../" and every plain relative reference is rebased once, after the
+// page is assembled, so its demos and examples need no second copy.
+const rebase = (html, root) =>
+  root === "./"
+    ? html
+    : html.replace(
+        /\b(href|src|action|data-s-search)="(?![#/?]|[a-z][a-z0-9+.-]*:|\.\.?\/)([^"]*)"/g,
+        (_, attr, value) => `${attr}="${root}${value}"`,
+      );
+const buildPage = (file, { nav, page, root, current }) => {
+  let html = renderSections(readFileSync(join(SITE, file), "utf8"), {
+    nav,
+    page,
+    searchRoot: root === "./" ? "" : root,
   })
-  .replace("<!--colors-->", () => colors)
-  .replace("<!--semantic-->", semantic.join("\n"))
-  .replace("<!--fonts-->", fonts.join("\n"))
-  .replace("<!--space-->", space.join("\n"))
-  .replace("<!--radius-->", radius.join("\n"))
-  .replace("<!--marks-->", marks.join("\n"))
-  .replace("<!--header-->", makeHeader("./", false))
-  .replace("</body>", `${resourceFooter("./")}<script type="module" src="docs-search.js"></script></body>`)
-  .replace(
-    '<link rel="stylesheet" href="site.css" />',
-    '<link rel="stylesheet" href="site.css" />\n    <link rel="stylesheet" href="docs-page.css" />',
-  )
-  .replace("</head>", headExtras("./", "playground/"));
-const left = html.match(/\{\{\w+\}\}|<!--[\w:-]+/);
-if (left) throw new Error(`site/index.html: unfilled placeholder ${left[0]}`);
+    .replaceAll("{{version}}", esc(version))
+    .replace(/<!--code:(\w+)\n([\s\S]*?)\n\s*-->/g, (_, lang, code) => codeBlock(code, lang))
+    .replace(/<!--example:([\w-]+)-->/g, (_, name) => {
+      const src = readFileSync(join(SITE, "examples", `${name}.html`), "utf8").trimEnd();
+      const cls = STACKED.has(name) ? "s-preview s-preview--stack" : "s-preview";
+      return `<div class="s-example"><div class="${cls}">${src}</div>${exampleSource(src)}</div>`;
+    })
+    .replace("<!--colors-->", () => colors)
+    .replace("<!--semantic-->", semantic.join("\n"))
+    .replace("<!--fonts-->", fonts.join("\n"))
+    .replace("<!--space-->", space.join("\n"))
+    .replace("<!--radius-->", radius.join("\n"))
+    .replace("<!--marks-->", marks.join("\n"))
+    .replace("<!--header-->", makeHeader(root, false, current))
+    .replace("</body>", `${resourceFooter(root)}<script type="module" src="docs-search.js"></script></body>`)
+    .replace(
+      '<link rel="stylesheet" href="site.css" />',
+      '<link rel="stylesheet" href="site.css" />\n    <link rel="stylesheet" href="docs-page.css" />',
+    )
+    .replace("</head>", headExtras(root, "playground/"));
+  html = rebase(html, root);
+  const left = html.match(/\{\{\w+\}\}|<!--[\w:-]+/);
+  if (left) throw new Error(`site/${file}: unfilled placeholder ${left[0]}`);
+  return html;
+};
+const componentsHtml = buildPage("components.html", {
+  nav: buildNav,
+  page: "components/",
+  root: "../",
+  current: "components",
+});
+let html = buildPage("index.html", { nav: buildHomeNav, page: "", root: "./", current: "docs" });
+const missingSections = Object.keys(SECTIONS).filter((id) => !renderedIds.has(id));
+if (missingSections.length)
+  throw new Error(
+    `section data without a section in site/index.html or site/components.html: ${missingSections}`,
+  );
+// Ids that moved to the components page: the home forwards old /#id links there (site/home-links.js).
+const movedIds = [
+  ...homeSections.filter((s) => s.page === "components/").map((s) => s.id),
+  ...Object.keys(GROUPS),
+];
+html = html.replace("<html ", `<html data-s-moved="${movedIds.join(" ")}" `);
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 writeFileSync(join(OUT, "index.html"), html);
+mkdirSync(join(OUT, "components"));
+writeFileSync(join(OUT, "components/index.html"), componentsHtml);
 for (const f of [
   "site.css",
   "shell.css",
@@ -916,6 +971,7 @@ for (const f of [
   "map-demo.js",
   "docs-page.css",
   "docs-search.js",
+  "home-links.js",
 ])
   cpSync(join(SITE, f), join(OUT, f));
 // The one theme script lives with the workflow pages; the docs, Playground and patterns load this copy.
@@ -1319,6 +1375,7 @@ const DOC_PAGES = ["docs/index.html", ...docModels.map((m) => `docs/${m.id}/inde
 for (const f of ["og.png", "apple-touch-icon.png"]) cpSync(join(SITE, f), join(OUT, f));
 for (const p of [
   "index.html",
+  "components/index.html",
   "playground/index.html",
   "workflows/index.html",
   "workflows/dashboard.html",
@@ -1389,6 +1446,7 @@ for (const dir of [
   for (const f of readdirSync(dir).filter((f) => /\.m?js$/.test(f))) bust(join(dir, f), IMPORT);
 for (const p of [
   "index.html",
+  "components/index.html",
   "playground/index.html",
   ...presets.map((preset) => `playground/preview/${preset.id}.html`),
   "workflows/index.html",
