@@ -15,7 +15,13 @@ export default defineConfig({
   reporter: "list",
   // Half the cores locally: a full multi-engine run must not starve its own timing-sensitive specs.
   // UNIFORM_TEST_WORKERS overrides it (a number or a percentage).
-  workers: process.env.UNIFORM_TEST_WORKERS || (process.env.CI ? undefined : "50%"),
+  workers: process.env.UNIFORM_TEST_WORKERS
+    ? /^\d+$/.test(process.env.UNIFORM_TEST_WORKERS)
+      ? Number(process.env.UNIFORM_TEST_WORKERS)
+      : process.env.UNIFORM_TEST_WORKERS
+    : process.env.CI
+      ? undefined
+      : "50%",
   use: { baseURL: `http://127.0.0.1:${port}` },
   // Every spec runs on WebKit, desktop and iPhone, because iOS Safari is the primary audience.
   projects: [
