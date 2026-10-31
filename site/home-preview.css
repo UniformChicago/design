@@ -1,28 +1,4 @@
-/* Presentation of embedded examples only; archived agent markup and app code stay untouched. */
+/* Presentation of the embedded agent page only; the archived agent markup stays untouched. */
 :root[data-h-preview="agent"] main.u-center {
   padding-block: var(--u-space-6);
-}
-:root[data-h-preview="broker"] .u-page-header {
-  position: static;
-  inline-size: auto;
-  block-size: auto;
-  padding: 0;
-  margin: 0 0 var(--u-space-4);
-  overflow: visible;
-  clip-path: none;
-  white-space: normal;
-}
-[data-h-review] > summary {
-  min-block-size: var(--u-target-coarse);
-  align-content: center;
-  color: var(--u-color-link);
-  font-weight: 600;
-  cursor: pointer;
-}
-[data-h-review] > summary:focus-visible {
-  outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-width);
-}
-[data-h-review] > :not(summary) {
-  margin-block-start: var(--u-space-4);
 }

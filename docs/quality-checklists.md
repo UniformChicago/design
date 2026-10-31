@@ -1,6 +1,6 @@
 # Quality checklists
 
-Every component is held to these before it is called stable. Each item is a test, a lint rule or a recorded device check; an item with no check is a gap to report, not a pass.
+The design direction (`docs/direction.md`) is the lens for every review below. Every component is held to these before it is called stable. Each item is a test, a lint rule or a recorded device check; an item with no check is a gap to report, not a pass.
 
 ## Depth: every state and input
 
