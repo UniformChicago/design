@@ -23,21 +23,28 @@
     <!--header-->
 
     <main id="main" class="h-main u-shell-layout">
-      <header class="h-hero">
-        <h1 class="u-page-title h-hero__title">
-          Uniform Design<span class="u-dot" aria-hidden="true"></span>
-        </h1>
-        <p class="h-hero__promise">The design system for real estate products built with coding agents.</p>
-        <p class="u-cluster h-hero__actions">
-          <a class="u-button" href="#get-started">Install</a>
-          <a class="u-button u-button--quiet" href="components/">Browse components</a>
-        </p>
+      <header class="h-hero" data-h-snap>
+        <canvas id="atmosphere" class="u-atmosphere h-hero__atmosphere" aria-hidden="true"></canvas>
+        <div class="h-hero__body">
+          <h1 class="u-page-title h-hero__title">
+            Uniform Design<span class="u-dot" aria-hidden="true"></span>
+          </h1>
+          <p class="h-hero__promise">The design system for real estate products built with coding agents.</p>
+          <p class="u-cluster h-hero__actions">
+            <a class="u-button" href="#get-started">Install</a>
+            <a class="u-button u-button--quiet" href="components/">Browse components</a>
+          </p>
+        </div>
+        <a class="h-hero__next" href="#h-live">
+          <span>See it working</span>
+          <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg>
+        </a>
       </header>
 
-      <section class="h-section" aria-labelledby="h-live-title">
+      <section class="h-section" id="h-live" aria-labelledby="h-live-title" data-h-snap>
         <h2 class="h-section__title" id="h-live-title">Two products, built from the kit</h2>
         <p class="h-section__lede">
-          A home search for buyers and a workspace for brokers. Both are live: change the screen size or the
+          A home search for buyers and a dashboard for brokers. Both are live: change the screen size or the
           brand and they follow.
         </p>
         <div class="h-stage">
@@ -59,9 +66,9 @@
                     class="u-segmented__input"
                     type="radio"
                     name="h-product"
-                    value="workflows/previews/workspace.html"
-                    data-h-title="Broker workspace, live"
-                  /><span class="u-segmented__label">Broker workspace</span></label
+                    value="workflows/previews/dashboard.html"
+                    data-h-title="Broker dashboard, live"
+                  /><span class="u-segmented__label">Broker dashboard</span></label
                 >
               </div>
             </fieldset>
@@ -121,7 +128,7 @@
         <p class="u-hint">Example data: Draftline Realty is fictional and its photos are AI-generated.</p>
       </section>
 
-      <section class="h-section" aria-labelledby="h-theme-title">
+      <section class="h-section" aria-labelledby="h-theme-title" data-h-snap>
         <h2 class="h-section__title" id="h-theme-title">Make it yours</h2>
         <a class="s-theme-invite u-panel u-sidebar" href="theme/">
           <div class="u-stack">
@@ -143,7 +150,7 @@
         </a>
       </section>
 
-      <section class="h-section" aria-labelledby="h-agent-title">
+      <section class="h-section" aria-labelledby="h-agent-title" data-h-snap>
         <h2 class="h-section__title" id="h-agent-title">One brief, one agent, a working page</h2>
         <p class="h-section__lede">
           We gave a coding agent the packaged kit and nothing else, and one brief. This is what it built,
@@ -178,7 +185,21 @@
               It also found two problems in the kit: a file field that took only PDFs, so a photo ID from a
               phone was refused, and a form that wrote over a file's status when it was sent. Both are fixed.
             </p>
-            <a href="runs/document-upload/">Open the page it built &rarr;</a>
+            <ol class="h-log" data-h-log hidden>
+              <li>Read the kit's agent guide and its file, field and progress references</li>
+              <li><code class="u-code">npx design init --existing</code>: the stylesheet and fonts</li>
+              <li><code class="u-code">npx design add file</code>: the file field's markup</li>
+              <li>Wrote the page, then 89 lines of script for the upload and the submit</li>
+              <li>
+                <code class="u-code">npx design lint</code> and <code class="u-code">doctor</code>: 0 errors
+              </li>
+            </ol>
+            <p class="u-cluster h-run__actions">
+              <button class="u-button" type="button" data-h-replay hidden>Watch it build</button>
+              <a class="u-button u-button--quiet" href="runs/document-upload/" data-h-open
+                >Open the page it built</a
+              >
+            </p>
           </div>
           <div class="h-run__result">
             <iframe
@@ -191,7 +212,23 @@
         </div>
       </section>
 
-      <section class="h-section" id="get-started" aria-labelledby="h-install-title">
+      <dialog class="u-dialog h-dialog" id="h-run-dialog" aria-labelledby="h-run-dialog-title">
+        <header class="u-overlay__header">
+          <h2 class="u-overlay__title" id="h-run-dialog-title">The page the agent built</h2>
+          <form method="dialog">
+            <button class="u-icon-button u-overlay__close" type="submit" aria-label="Close">
+              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
+            </button>
+          </form>
+        </header>
+        <iframe
+          class="h-dialog__view"
+          title="The page the agent built, full size"
+          data-h-dialog-view
+        ></iframe>
+      </dialog>
+
+      <section class="h-section" id="get-started" aria-labelledby="h-install-title" data-h-snap>
         <h2 class="h-section__title" id="h-install-title">Install</h2>
         <p class="h-section__lede">Pin a release in your project. The npm package is not published yet.</p>
         <!--code:sh
@@ -204,7 +241,7 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         </p>
       </section>
 
-      <nav class="h-section h-links" aria-labelledby="h-links-title">
+      <nav class="h-section h-links" aria-labelledby="h-links-title" data-h-snap>
         <h2 class="h-section__title" id="h-links-title">Go further</h2>
         <ul class="u-grid u-grid--fixed h-links__list" role="list">
           <li class="u-panel h-link">
@@ -228,5 +265,6 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
     </main>
     <script type="module" src="shell.js"></script>
     <script type="module" src="home.js"></script>
+    <script type="module" src="dist/atmosphere.js"></script>
   </body>
 </html>

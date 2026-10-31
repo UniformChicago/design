@@ -75,3 +75,86 @@ if (controls && frame) {
   fit();
   dress();
 }
+
+// Sections rise in as they reach the screen. The attribute that hides them is set only here, so without the
+// script (or for reduced motion, where the stylesheet moves nothing) every section is simply there.
+const main = document.querySelector(".h-main");
+if (main && "IntersectionObserver" in window) {
+  main.dataset.hMotion = "";
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries)
+        if (entry.isIntersecting) {
+          entry.target.dataset.hIn = "";
+          seen.unobserve(entry.target);
+        }
+    },
+    { threshold: 0.12 },
+  );
+  for (const section of main.querySelectorAll("[data-h-snap]")) seen.observe(section);
+}
+
+// The agent run: "Watch it build" replays the run, sped up: each step of the log lights in turn while the page
+// it built assembles block by block in its frame. "Open the page it built" shows it full size in a dialog.
+const run = document.querySelector(".h-run__view");
+const log = document.querySelector("[data-h-log]");
+const replay = document.querySelector("[data-h-replay]");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+if (run && log && replay) {
+  replay.hidden = false;
+  log.hidden = false;
+  const steps = [...log.children];
+  const blocks = () => [...(run.contentDocument?.querySelectorAll("main > *") ?? [])];
+  let timers = [];
+  const finish = () => {
+    timers.forEach(clearTimeout);
+    timers = [];
+    delete log.dataset.hPlaying;
+    steps.forEach((step) => (step.dataset.hDone = ""));
+    blocks().forEach((block) => {
+      block.style.removeProperty("opacity");
+      block.style.removeProperty("transform");
+    });
+    replay.disabled = false;
+  };
+  replay.addEventListener("click", () => {
+    if (still.matches) return finish();
+    replay.disabled = true;
+    log.dataset.hPlaying = "";
+    steps.forEach((step) => delete step.dataset.hDone);
+    const parts = blocks();
+    // Set on the page from here (it is shown as the agent left it): each block fades and rises into place.
+    parts.forEach((block) => {
+      block.style.setProperty("transition", "opacity 0.4s ease-out, transform 0.4s ease-out");
+      block.style.setProperty("opacity", "0");
+      block.style.setProperty("transform", "translateY(16px)");
+    });
+    const beat = 700;
+    steps.forEach((step, i) => timers.push(setTimeout(() => (step.dataset.hDone = ""), i * beat)));
+    // The page appears from the fourth step, when the agent wrote it.
+    parts.forEach((block, i) =>
+      timers.push(
+        setTimeout(
+          () => {
+            block.style.removeProperty("opacity");
+            block.style.removeProperty("transform");
+          },
+          3 * beat + i * (beat / 2),
+        ),
+      ),
+    );
+    timers.push(setTimeout(finish, 3 * beat + parts.length * (beat / 2) + beat));
+  });
+  steps.forEach((step) => (step.dataset.hDone = ""));
+}
+const open = document.querySelector("[data-h-open]");
+const dialog = document.getElementById("h-run-dialog");
+if (open && dialog && typeof dialog.showModal === "function") {
+  open.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    const view = dialog.querySelector("[data-h-dialog-view]");
+    if (!view.src) view.src = open.href;
+    dialog.showModal();
+  });
+}
