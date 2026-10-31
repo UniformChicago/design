@@ -155,43 +155,6 @@
   }
 }
 
-/* The agent run: the brief and its facts beside the live page it built. */
-.h-run {
-  display: grid;
-  gap: var(--u-space-5);
-  align-items: start;
-}
-@media (min-width: 60em) {
-  .h-run {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  }
-}
-.h-run__brief > * {
-  margin: 0;
-}
-.h-brief {
-  display: grid;
-  gap: var(--u-space-2);
-  margin: 0;
-}
-.h-brief__text {
-  margin: 0;
-  padding-inline-start: var(--u-space-4);
-  border-inline-start: var(--u-current-size) solid var(--u-color-border-strong);
-  font-size: var(--u-font-size-lede);
-}
-.h-brief__text > p {
-  margin: 0;
-}
-.h-run__view {
-  display: block;
-  inline-size: 100%;
-  block-size: 720px;
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface);
-}
-
 /* Where to go next */
 .h-links__list {
   margin: 0;
@@ -217,30 +180,6 @@
     align-items: center;
     min-block-size: var(--u-target-coarse);
   }
-}
-
-/* The run's steps, shown as the replay plays (home.js). */
-.h-log {
-  display: grid;
-  gap: var(--u-space-2);
-  margin: 0;
-  padding-inline-start: var(--u-space-5);
-  color: var(--u-color-on-surface-muted);
-}
-.h-log > li[data-h-done] {
-  color: var(--u-color-on-surface);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .h-log > li {
-    transition-property: opacity;
-    transition-duration: var(--u-motion-duration-slow);
-  }
-  .h-log[data-h-playing] > li:not([data-h-done]) {
-    opacity: 0.35;
-  }
-}
-.h-run__actions {
-  margin: 0;
 }
 
 /* The built page, full size in a dialog, so the reader never leaves the home. */
@@ -366,57 +305,6 @@ html:has(.h-main) {
   transform: translateX(calc(var(--s-fan-x) * var(--p))) rotate(calc(var(--s-fan-turn) * var(--p)));
 }
 
-/* One brief: the brief types out, the log lights step by step, the code the agent wrote streams in a window,
-   then the page it built takes the window's place and assembles (home.js drives each from --p). */
-.h-run__window {
-  display: grid;
-  min-inline-size: 0;
-}
-.h-run__window > * {
-  grid-area: 1 / 1;
-}
-.h-code {
-  box-sizing: border-box;
-  block-size: 100%;
-  margin: 0;
-  padding: var(--u-space-4);
-  overflow: hidden;
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface-raised);
-  color: var(--u-color-on-surface);
-  font: var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.h-main[data-h-pinned] .h-run__view,
-.h-main[data-h-pinned] .h-code {
-  block-size: calc(100svh - var(--s-header-height, 64px) - 16rem);
-}
-.h-main[data-h-pinned] #h-run:not([data-h-step="3"]) .h-run__view {
-  opacity: 0;
-}
-.h-main[data-h-pinned] #h-run[data-h-step="3"] .h-code {
-  opacity: 0;
-}
-.h-run__view,
-.h-code {
-  transition-property: opacity;
-  transition-duration: calc(var(--u-motion-duration-slow) * 2);
-}
-.h-log > li[data-h-lit] {
-  color: var(--u-color-on-surface);
-}
-.h-main[data-h-pinned] .h-run__facts,
-.h-main[data-h-pinned] .h-run__actions {
-  opacity: 0;
-  transition-property: opacity;
-  transition-duration: calc(var(--u-motion-duration-slow) * 2);
-}
-.h-main[data-h-pinned] #h-run[data-h-step="3"] :is(.h-run__facts, .h-run__actions) {
-  opacity: 1;
-}
-
 /* The rail: where the reader is in the story, what they have seen, and a way to jump. Pinned only. */
 .h-rail {
   position: fixed;
@@ -490,4 +378,178 @@ html:has(.h-main) {
   .h-rail a > span {
     transition: none;
   }
+}
+
+/* ---- One brief: an agent console --------------------------------------------------------------------------
+   The chat on one side (what was asked, then what came back, in four large numbers), a window on the other with
+   three panes the scene walks through: the terminal (what the agent ran), index.html (the code it wrote,
+   streaming) and the preview (the page, assembling). Unpinned, the preview and every result are simply shown. */
+.h-run {
+  display: grid;
+  gap: var(--u-space-6);
+  align-items: start;
+}
+@media (min-width: 60em) {
+  .h-run {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+.h-run__chat {
+  display: grid;
+  gap: var(--u-space-4);
+  align-content: start;
+}
+.h-run__chat > * {
+  margin: 0;
+}
+.h-run__who {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+}
+.h-bubble {
+  margin: 0;
+  padding: var(--u-space-4) var(--u-space-5);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-lg);
+  border-end-start-radius: var(--u-radius-xs);
+  background: var(--u-color-surface-raised);
+  font-size: var(--u-font-size-lede);
+}
+.h-bubble > p {
+  margin: 0;
+  min-block-size: calc(var(--u-line-height-normal) * 1em);
+}
+.h-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+.h-stats strong {
+  display: block;
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-display-2);
+  font-variant-numeric: tabular-nums;
+  line-height: var(--u-line-height-tight);
+}
+.h-run__actions {
+  margin: 0;
+}
+.h-window {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--u-color-border-strong);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-color-surface-raised);
+  box-shadow: var(--u-elevation-2);
+}
+.h-window__tabs {
+  display: flex;
+  gap: var(--u-space-1);
+  padding: var(--u-space-2) var(--u-space-3) 0;
+  border-block-end: 1px solid var(--u-color-border);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+}
+.h-window__tabs > span {
+  padding: var(--u-space-2) var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  box-shadow: inset 0 calc(-1 * var(--u-current-size)) 0 0 transparent;
+}
+.h-window__body {
+  display: grid;
+  block-size: 36rem;
+  min-block-size: 0;
+}
+.h-window__body > * {
+  grid-area: 1 / 1;
+  min-block-size: 0;
+  margin: 0;
+  transition-property: opacity;
+  transition-duration: calc(var(--u-motion-duration-slow) * 1.5);
+}
+.h-main[data-h-pinned] .h-window__body {
+  block-size: calc(100svh - var(--s-header-height, 64px) - 15rem);
+}
+.h-term {
+  display: grid;
+  align-content: start;
+  gap: var(--u-space-3);
+  padding: var(--u-space-5);
+  list-style: none;
+  font: var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
+}
+.h-term > li {
+  display: grid;
+  gap: var(--u-space-1);
+}
+.h-term__cmd::before {
+  content: "$ ";
+  color: var(--u-color-on-surface-muted);
+}
+.h-term__out {
+  color: var(--u-color-on-surface-muted);
+}
+.h-term__out::before {
+  content: "✓ ";
+  color: var(--u-color-success);
+}
+.h-code {
+  box-sizing: border-box;
+  padding: var(--u-space-5);
+  overflow: hidden;
+  color: var(--u-color-on-surface);
+  font: var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.h-run__view {
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  background: var(--u-color-surface);
+}
+/* Which pane shows: the preview by default; pinned, the scene's step chooses (home.js sets data-h-pane). */
+.h-window:not([data-h-pane="0"]) .h-term,
+.h-window:not([data-h-pane="1"]) .h-code,
+.h-window[data-h-pane]:not([data-h-pane="2"]) .h-run__view {
+  opacity: 0;
+  visibility: hidden;
+}
+.h-window:not([data-h-pane]) .h-window__tabs > [data-h-tab="2"],
+.h-window[data-h-pane="0"] .h-window__tabs > [data-h-tab="0"],
+.h-window[data-h-pane="1"] .h-window__tabs > [data-h-tab="1"],
+.h-window[data-h-pane="2"] .h-window__tabs > [data-h-tab="2"] {
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-current-edge);
+}
+/* Pinned: terminal lines arrive one by one, and the results wait for the last step. */
+.h-main[data-h-pinned] .h-term > li:not([data-h-lit]) {
+  opacity: 0;
+}
+.h-term > li {
+  transition-property: opacity;
+  transition-duration: var(--u-motion-duration-slow);
+}
+.h-main[data-h-pinned]
+  #h-run:not([data-h-step="3"])
+  :is(.h-stats, .h-run__actions, .h-run__note, .h-run__who + .h-stats) {
+  opacity: 0;
+}
+.h-main[data-h-pinned] #h-run:not([data-h-step="3"]) .h-run__who:nth-of-type(2) {
+  opacity: 0;
+}
+.h-stats,
+.h-run__actions,
+.h-run__note,
+.h-run__who {
+  transition-property: opacity;
+  transition-duration: calc(var(--u-motion-duration-slow) * 2);
 }

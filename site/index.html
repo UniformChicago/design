@@ -191,58 +191,79 @@
         <div class="h-scene__pin h-section">
           <h2 class="h-section__title" id="h-agent-title">One brief, one agent, a working page</h2>
           <ol class="h-steps" data-h-steps-list>
-            <li>We gave a coding agent the packaged kit and nothing else, and one brief.</li>
-            <li>It read the kit's guide, copied the stylesheet and asked the kit for the file field.</li>
-            <li>It wrote the page with the kit's classes: no CSS of its own.</li>
-            <li>Lint and doctor came back clean. This is the page, unedited.</li>
+            <li>One brief, the packaged kit, and nothing else.</li>
+            <li>It read the kit's guide, then asked the kit's own command line for what it needed.</li>
+            <li>It wrote the page with the kit's classes: not one line of its own CSS.</li>
+            <li>The kit's checks came back clean. This is the page, live and unedited.</li>
           </ol>
           <div class="h-run">
-            <div class="u-stack h-run__brief">
-              <figure class="h-brief">
-                <figcaption class="u-group-label">The brief</figcaption>
-                <blockquote class="h-brief__text">
-                  <p data-h-type>
-                    Build the page where a homebuyer uploads the documents their agent needs before making an
-                    offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are
-                    still missing, let them upload each one, and let them submit once everything is in. It
-                    must work well on a phone.
-                  </p>
-                </blockquote>
-              </figure>
-              <ol class="h-log" data-h-log>
-                <li>Read the kit's agent guide and its file, field and progress references</li>
-                <li><code class="u-code">npx design init --existing</code>: the stylesheet and fonts</li>
-                <li><code class="u-code">npx design add file</code>: the file field's markup</li>
-                <li>Wrote <code class="u-code">index.html</code>, then 89 lines of script</li>
-                <li>
-                  <code class="u-code">npx design lint</code> and <code class="u-code">doctor</code>: 0 errors
-                </li>
-              </ol>
-              <dl class="u-facts h-run__facts">
-                <dt>Agent</dt>
-                <dd>Claude Sonnet 5.5, 30 October 2026, about 4 minutes</dd>
-                <dt>Its own CSS</dt>
-                <dd>None</dd>
-                <dt>Shown</dt>
-                <dd>Its page and script as it wrote them; the kit files are the current release</dd>
-                <dt>What it found</dt>
-                <dd>
-                  Two problems in the kit (a PDF-only file field, a form that overwrote a file's status), now
-                  fixed
-                </dd>
-              </dl>
+            <div class="h-run__chat">
+              <p class="h-run__who">You asked</p>
+              <blockquote class="h-bubble">
+                <p data-h-type>
+                  Build the page where a homebuyer uploads the documents their agent needs before making an
+                  offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still
+                  missing, let them upload each one, and let them submit once everything is in. It must work
+                  well on a phone.
+                </p>
+              </blockquote>
+              <p class="h-run__who">
+                With only the packaged kit, Claude Sonnet 5.5 built it in about 4 minutes
+              </p>
+              <ul class="h-stats" role="list">
+                <li><strong>0</strong> lines of its own CSS</li>
+                <li><strong>89</strong> lines of script, for the upload and the submit</li>
+                <li><strong>0</strong> errors from the kit's checks</li>
+                <li><strong>2</strong> kit problems found, now fixed</li>
+              </ul>
               <p class="u-cluster h-run__actions">
                 <a class="u-button" href="runs/document-upload/" data-h-open>Open the page it built</a>
               </p>
+              <p class="u-hint h-run__note">
+                Run on 30 October 2026. Its page and script are shown as it wrote them; the kit files are the
+                current release.
+              </p>
             </div>
-            <div class="h-run__window">
-              <pre class="h-code" aria-hidden="true" hidden><code data-h-code></code></pre>
-              <iframe
-                class="h-run__view"
-                src="runs/document-upload/"
-                title="The page the agent built, live"
-                loading="lazy"
-              ></iframe>
+            <div class="h-window">
+              <div class="h-window__tabs" aria-hidden="true">
+                <span data-h-tab="0">Terminal</span>
+                <span data-h-tab="1">index.html</span>
+                <span data-h-tab="2">Preview</span>
+              </div>
+              <div class="h-window__body">
+                <ol class="h-term" data-h-log aria-label="What the agent ran">
+                  <li>
+                    <span class="h-term__cmd">Read SKILL.md and the file, field and progress references</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design init --existing</span
+                    ><span class="h-term__out">10 files: design.css and its fonts</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design add file</span
+                    ><span class="h-term__out">the file field's markup</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">Write index.html, app.js</span
+                    ><span class="h-term__out">96 and 89 lines</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design lint index.html app.js</span
+                    ><span class="h-term__out">Focused design checks passed (2 files)</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design doctor .</span
+                    ><span class="h-term__out">0 errors, 0 warnings, 0 notes</span>
+                  </li>
+                </ol>
+                <pre class="h-code" aria-hidden="true"><code data-h-code></code></pre>
+                <iframe
+                  class="h-run__view"
+                  src="runs/document-upload/"
+                  title="The page the agent built, live"
+                  loading="lazy"
+                ></iframe>
+              </div>
             </div>
           </div>
         </div>
