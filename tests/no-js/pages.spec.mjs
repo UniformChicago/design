@@ -31,9 +31,16 @@ test("no-JS: the home is its finished story and links to the components page", a
     "href",
     "components/",
   );
-  // Every scene shows its finished state: the brief in full, the live page, the install command.
-  await expect(page.locator("[data-h-type]")).toContainText("It must work well on a phone.");
-  await expect(page.locator("#get-started pre code")).toContainText("npm install");
+  // Every demo is its finished state: the result in words, the brief in full, the steps done, the install command.
+  await expect(page.locator(".h-find__count > span:visible")).toHaveText("2 homes match");
+  await expect(page.locator(".h-find__cards > li:visible")).toHaveCount(2);
+  await expect(page.locator('[data-h-demo="deal"] .u-tag:visible', { hasText: "Accepted" })).toBeVisible();
+  await expect(page.locator('[data-h-demo="deal"] details')).toHaveJSProperty("open", true);
+  await expect(page.locator(".h-bubble")).toContainText("It must work well on a phone.");
+  await expect(page.locator('.h-run__steps [data-u-complete="true"]')).toHaveCount(4);
+  await expect(page.locator(".h-run__result")).toBeVisible();
+  await expect(page.locator("[data-h-replay]:visible")).toHaveCount(0);
+  await expect(page.locator("#get-started pre code").first()).toContainText("npm install");
   await page.getByRole("link", { name: "Browse components" }).first().click();
   await expect(page).toHaveURL(/\/components\/$/);
   await expect(page.locator("#tags")).toHaveCount(1);

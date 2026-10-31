@@ -978,14 +978,14 @@ for (const f of [
   "copy.js",
 ])
   cpSync(join(SITE, f), join(OUT, f));
-// The home's brand switch: the theme builder's three samples, generated here by the theme function so the home
-// never loads it, each scoped to its data-u-brand, plus the swatch color each button shows.
+// The home's brand demo: the theme builder's samples, generated here by the theme function so the home never
+// loads it, each scoped to its data-u-brand.
 {
   const { createTheme } = await import("../dist/theme.js");
   const { SAMPLES } = await import("../site/theme/model.js");
   const css = SAMPLES.map(({ id, primary, secondary, tertiary }) => {
     const { css } = createTheme({ name: id, colors: { primary, secondary, tertiary } });
-    return `${css}\n.h-brand[data-h-brand="${id}"] {\n  --h-swatch: ${primary};\n}`;
+    return css;
   });
   writeFileSync(
     join(OUT, "home-brands.css"),
