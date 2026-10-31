@@ -125,7 +125,7 @@ for (const form of forms) {
       label.id = `${list.id}-g${i}`;
       group.append(label);
       add(new URL(record.u, root).href, record.t, record.d);
-      if (record.a) add(new URL(record.a, root).href, "On the overview page", record.t);
+      if (record.a) add(new URL(record.a, root).href, "On the components page", record.t);
       list.append(group);
     });
     list.hidden = false;

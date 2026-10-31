@@ -10,7 +10,7 @@ test.describe("gallery swipe", () => {
     isMobile,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto(SITE + "/");
+    await page.goto(SITE + "/components/");
     await expect(page.locator(".s-code--single code").first()).toHaveCSS("font-size", /^14\.5\d*px$/);
     await expect(page.locator(".u-activity").first()).toHaveCSS("border-left-width", "0px");
     await page.locator("#gallery .u-gallery__open").first().click();
@@ -37,7 +37,7 @@ test.describe("gallery swipe", () => {
     await expect(page.locator("html")).not.toHaveCSS("overflow-y", "hidden");
     for (const theme of ["light", "dark"]) {
       await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);
-      await page.locator("#install").scrollIntoViewIfNeeded();
+      await page.locator("#releases").scrollIntoViewIfNeeded();
       await page.screenshot({ path: test.info().outputPath(`components-${theme}.png`) });
     }
   });

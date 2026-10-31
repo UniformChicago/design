@@ -14,6 +14,7 @@ const axe = async (page) =>
 
 for (const path of [
   "/",
+  "/components/",
   "/playground/",
   "/agent/",
   "/workflows/",
@@ -60,7 +61,7 @@ for (const path of [
 }
 
 test("the light theme also has zero axe violations, and the choice survives a reload", async ({ page }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const toggle = page.locator("#s-theme");
   await expect(toggle).toHaveAccessibleName("Theme: System. Switch to Light.");
   await toggle.click();
@@ -90,13 +91,13 @@ test("docs and Playground share one header: same position, size and controls", a
   };
   const docs = await shell("/");
   expect(docs.controls).toHaveLength(3);
-  for (const path of ["/playground/", "/agent/", "/workflows/", "/workflows/map.html"]) {
+  for (const path of ["/components/", "/playground/", "/agent/", "/workflows/", "/workflows/map.html"]) {
     expect(await shell(path)).toEqual(docs);
   }
 });
 
 test("every sidebar anchor points at a section on the page", async ({ page }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const ids = await page
     .locator('.s-side a[href^="#"]')
     .evaluateAll((as) => as.map((a) => a.getAttribute("href").slice(1)));
@@ -107,7 +108,7 @@ test("every sidebar anchor points at a section on the page", async ({ page }) =>
 test("each live example renders its source exactly, and the code block shows that same source", async ({
   page,
 }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const names = readdirSync(new URL("../site/examples/", import.meta.url)).map((f) =>
     f.replace(/\.html$/, ""),
   );
@@ -134,6 +135,7 @@ test("copy buttons appear with JavaScript and copy the code", async ({ page, con
 test("docs show the current version and every color token", async ({ page }) => {
   await page.goto(SITE + "/");
   await expect(page.locator("#install pre code").first()).toContainText(`design#v${version}`);
+  await page.goto(SITE + "/components/");
   expect(await page.locator("#color .s-role").count()).toBe(
     Object.values(registry.roles).filter((role) => role.category === "color" && role.type === "color").length,
   );
@@ -142,7 +144,7 @@ test("docs show the current version and every color token", async ({ page }) => 
 test("menus retain native scrolling with hidden scrollbars", async ({ page }) => {
   for (const width of [1280]) {
     await page.setViewportSize({ width, height: 600 });
-    await page.goto(SITE + "/");
+    await page.goto(SITE + "/components/");
     const result = await page.locator(".s-side").evaluate((menu) => {
       const style = getComputedStyle(menu);
       menu.scrollTo({ left: menu.scrollWidth, top: menu.scrollHeight, behavior: "instant" });
@@ -174,7 +176,7 @@ test("code headers retain their height when copy controls are revealed", async (
 });
 
 test("the dialog example opens, confirms and restores focus", async ({ page }) => {
-  await page.goto(SITE + "/#dialogs");
+  await page.goto(SITE + "/components/#dialogs");
   const trigger = page.getByRole("button", { name: "Review offer", exact: true });
   await trigger.click();
   const dialog = page.getByRole("dialog", { name: "Accept this offer?" });
@@ -197,7 +199,7 @@ test("header switches between docs and Playground icons without changing button 
     await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
     return link.boundingBox();
   };
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const before = await settled();
   const docsIcon = await link.innerHTML();
   for (let press = 0; press < 3; press++) {
@@ -256,7 +258,7 @@ test("one search: the sidebar has no filter, and its groups and current marker a
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   await page.evaluate(() => document.fonts.ready);
   // The header search is the one search ("/" reaches it: tests/docs-pages.spec.mjs).
   await expect(page.locator(".s-side form, .s-side input")).toHaveCount(0);
@@ -273,7 +275,6 @@ test("one search: the sidebar has no filter, and its groups and current marker a
   expect(edge).toEqual(["3px", "solid"]);
   // Every component belongs to one of the five component groups, named in the one flat level of the nav.
   await expect(page.locator(".s-side .u-group-label")).toContainText([
-    "Start",
     "Foundations",
     "Actions",
     "Display",
@@ -286,7 +287,7 @@ test("on a phone, Contents opens a grouped sheet with the site search and replac
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   await page.waitForFunction(() => document.documentElement.dataset.sSearch === "on");
   await expect(page.locator(".s-side")).toBeHidden();
   const button = page.getByRole("link", { name: "Contents", exact: true });
@@ -295,7 +296,7 @@ test("on a phone, Contents opens a grouped sheet with the site search and replac
   const sheet = page.getByRole("dialog", { name: "Contents" });
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".u-overlay__header")).toBeVisible();
-  await expect(sheet.locator(".u-group-label")).toHaveCount(10); // the flat groups and Reference
+  await expect(sheet.locator(".u-group-label")).toHaveCount(9); // the flat groups and Reference
   // The one search: the same site search as the header, not a separate filter.
   const search = sheet.locator("form.s-search input");
   await expect(search).toHaveCount(1);
@@ -315,7 +316,7 @@ test("color: five grouped rows of plain names with live ratios; token names stay
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(SITE + "/#color");
+  await page.goto(SITE + "/components/#color");
   await expect(page.locator("#color .s-roles > h3")).toHaveText([
     "Page and text",
     "Borders",
@@ -343,7 +344,7 @@ test("color: five grouped rows of plain names with live ratios; token names stay
 });
 
 test("assets: a card per mark with a light/dark toggle, and one Download all", async ({ page, request }) => {
-  await page.goto(SITE + "/#assets");
+  await page.goto(SITE + "/components/#assets");
   const cards = page.locator("#assets .s-mark");
   expect(await cards.count()).toBe(4);
   const first = cards.first();
@@ -365,21 +366,24 @@ test("Install, Releases and Theme variables read as one plain line with the deta
   await expect(page.locator("#install")).toContainText(
     "Install from the Git tag below. The npm package isn't published yet.",
   );
-  const text = await page.locator("#install, #usage, #releases, #theme").allInnerTexts();
+  const start = await page.locator("#install, #usage").allInnerTexts();
+  expect(start.join("\n")).not.toMatch(/ADR|dist\/ is committed|nothing builds/);
+  expect((await page.locator("#usage pre code").innerText()).trim().split("\n").length).toBeLessThanOrEqual(
+    9,
+  );
+  await page.goto(SITE + "/components/");
+  const text = await page.locator("#releases, #theme").allInnerTexts();
   expect(text.join("\n")).not.toMatch(/ADR|dist\/ is committed|nothing builds/);
   await expect(page.locator("#releases details > summary")).toHaveText("Verify a download");
   await expect(page.locator("#releases details")).toHaveJSProperty("open", false);
   await expect(page.locator("#theme")).toContainText("Making your own brand? Use the Theme builder.");
   await expect(page.locator("#theme details")).toHaveJSProperty("open", false);
-  expect((await page.locator("#usage pre code").innerText()).trim().split("\n").length).toBeLessThanOrEqual(
-    9,
-  );
 });
 
 test("the typography specimen is one Draftline listing header annotated with its tokens", async ({
   page,
 }) => {
-  await page.goto(SITE + "/#typography");
+  await page.goto(SITE + "/components/#typography");
   const preview = page.locator("#typography .s-preview");
   await expect(preview).toContainText("$645,000");
   await expect(preview).toContainText("3 bd");
@@ -395,7 +399,7 @@ test("the typography specimen is one Draftline listing header annotated with its
 test("demo content is Draftline data: no Example, Sample or placeholder wording outside the one note", async ({
   page,
 }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const found = await page.evaluate(() => {
     const word = /\b(example|sample|placeholder|lorem)s?\b|Jordan Rivera|Sam Lee/i;
     const out = [];
@@ -415,7 +419,14 @@ test("demo content is Draftline data: no Example, Sample or placeholder wording 
     .locator("main")
     .getByText(/Example data:/)
     .count();
-  expect(notes).toBe(1);
+  expect(notes).toBe(0);
+  await page.goto(SITE + "/");
+  expect(
+    await page
+      .locator("main")
+      .getByText(/Example data:/)
+      .count(),
+  ).toBe(1);
 });
 
 test("the first screen has a live listing strip, three entries and a numbered Start path", async ({
@@ -465,7 +476,7 @@ test("the theming section invites people into the builder", async ({ page }) => 
 });
 
 test("callout variants fill the same example container", async ({ page }) => {
-  await page.goto(SITE + "/#callouts");
+  await page.goto(SITE + "/components/#callouts");
   const widths = await page
     .locator("#callouts .s-preview > .u-callout")
     .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
@@ -474,7 +485,7 @@ test("callout variants fill the same example container", async ({ page }) => {
 });
 
 test("return-to-top control appears only after leaving the first viewport", async ({ page }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   const back = page.locator(".s-top");
   await expect(back).toBeHidden();
   await page.evaluate(() => window.scrollTo(0, window.innerHeight + 100));
@@ -490,4 +501,35 @@ test("the introductory listing stacks its landscape photo on a phone", async ({ 
   const body = await page.locator(".s-strip .u-card__body").boundingBox();
   expect(photo.y + photo.height).toBeLessThanOrEqual(body.y + 1);
   expect(Math.abs(photo.width / photo.height - 16 / 9)).toBeLessThan(0.02);
+});
+
+test("old home links forward to the components page, and the home links there", async ({ page }) => {
+  // An id that moved: /#tags lands on /components/#tags, and the section is there.
+  await page.goto(SITE + "/#tags");
+  await expect(page).toHaveURL(/\/components\/#tags$/);
+  await expect(page.locator("#tags")).toHaveCount(1);
+  // An id that stayed on the home is not forwarded.
+  await page.goto(SITE + "/#install");
+  await expect(page).toHaveURL(/\/#install$/);
+  await expect(page.locator("#install")).toHaveCount(1);
+  // The sections left the home, and the home links to the components page.
+  expect(await page.locator("#tags, #licensing, .s-band").count()).toBe(0);
+  await expect(page.getByRole("link", { name: "Browse all components" }).first()).toHaveAttribute(
+    "href",
+    "components/",
+  );
+  // A hash change inside the home forwards too (a pasted old link in the same tab).
+  await page.evaluate(() => (location.hash = "#toast"));
+  await expect(page).toHaveURL(/\/components\/#toast$/);
+});
+
+test("the header links to the components page and marks it current there", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto(SITE + "/");
+  const link = page.locator(".u-shell-header .s-header-link");
+  await expect(link).toHaveText("Components");
+  await expect(link).not.toHaveAttribute("aria-current", /.*/);
+  await link.click();
+  await expect(page).toHaveURL(/\/components\/$/);
+  await expect(page.locator(".u-shell-header .s-header-link")).toHaveAttribute("aria-current", "page");
 });

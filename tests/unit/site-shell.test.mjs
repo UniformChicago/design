@@ -5,6 +5,7 @@ import { readFileSync, existsSync } from "node:fs";
 
 const pages = [
   "index.html",
+  "components/index.html",
   "playground/index.html",
   "agent/index.html",
   ...["index", "dashboard", "workspace", "states", "map"].map((name) => `workflows/${name}.html`),
@@ -18,7 +19,9 @@ test("all built pages expose the same page navigation and one theme control", ()
     assert.ok(!html.includes("data-theme-toggle"), page);
     const nav = html.match(/<nav class="s-pages"[\s\S]*?<\/nav>/)?.[0];
     assert.ok(nav, page);
-    const destination = ["index.html", "agent/index.html"].includes(page) ? "Playground" : "Documentation";
+    const destination = ["index.html", "components/index.html", "agent/index.html"].includes(page)
+      ? "Playground"
+      : "Documentation";
     assert.ok(nav.includes(`aria-label="${destination}"`), page);
     assert.ok(nav.includes(`title="${destination}"`), page);
     assert.ok(html.includes('aria-label="Uniform Design components"'), page);

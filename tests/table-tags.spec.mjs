@@ -96,7 +96,7 @@ for (const width of [390, 320]) {
 test("a toast floats: raised fill, visible edge, elevation shadow and an enter animation", async ({
   page,
 }) => {
-  await page.goto(SITE + "/#toast");
+  await page.goto(SITE + "/components/#toast");
   await page.locator("#toast-archive").click();
   const toast = page.locator(".u-toast").first();
   await expect(toast).toBeVisible();

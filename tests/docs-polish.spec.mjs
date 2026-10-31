@@ -25,7 +25,7 @@ for (const theme of THEMES) {
   test(`token table (${theme}): every row's preview paints something distinct from the page`, async ({
     page,
   }) => {
-    await page.goto(`${SITE}/#theme`);
+    await page.goto(`${SITE}/components/#theme`);
     await setTheme(page, theme);
     await page.locator("#theme .s-fold > summary").click();
     const rows = page.locator("#theme .s-theme-table tbody tr");
@@ -47,7 +47,7 @@ for (const theme of THEMES) {
   });
 
   test(`token table (${theme}): a state layer reads as a layer over its sample surface`, async ({ page }) => {
-    await page.goto(`${SITE}/#theme`);
+    await page.goto(`${SITE}/components/#theme`);
     await setTheme(page, theme);
     await page.locator("#theme .s-fold > summary").click();
     for (const name of ["hover-layer", "pressed-layer", "hover-opacity", "pressed-opacity"]) {
@@ -71,7 +71,7 @@ for (const theme of THEMES) {
 for (const width of [390, 1280]) {
   test(`docs examples at ${width}px: no example's content is clipped by its frame`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(SITE + "/");
+    await page.goto(SITE + "/components/");
     const clipped = await page.evaluate(() => {
       const out = [];
       document.querySelectorAll(".s-example").forEach((example, i) => {
@@ -103,7 +103,7 @@ for (const width of [390, 1280]) {
 test("docs examples: every card in the task list keeps its full border, so the last one is not cut off", async ({
   page,
 }) => {
-  await page.goto(SITE + "/#activity");
+  await page.goto(SITE + "/components/#activity");
   const widths = await page.$$eval("#activity .s-preview .u-task-list li", (items) =>
     items.map((li) => {
       const s = getComputedStyle(li);
@@ -175,7 +175,7 @@ for (const width of [390, 320]) {
 }
 
 test("docs progress example: the bar keeps a gap above the checks that follow it", async ({ page }) => {
-  await page.goto(SITE + "/#progress");
+  await page.goto(SITE + "/components/#progress");
   const [meter, check] = await Promise.all(
     ["#progress .u-meter", "#progress .u-check"].map((s) => page.locator(s).first().boundingBox()),
   );

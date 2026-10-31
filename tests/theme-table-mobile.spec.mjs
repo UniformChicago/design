@@ -11,7 +11,7 @@ for (const width of [320, 390]) {
     await page.setViewportSize({ width, height: 844 });
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await page.goto(SITE + "/#theme");
+    await page.goto(SITE + "/components/#theme");
     await page.locator("#theme .s-fold > summary").click();
     const table = page.locator(".s-theme-table");
     await table.scrollIntoViewIfNeeded();

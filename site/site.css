@@ -820,6 +820,10 @@ html {
   padding: 0;
   list-style: none;
 }
+.s-find__all {
+  margin: var(--u-space-4) 0 0;
+  font-weight: 600;
+}
 .s-want a {
   display: inline-flex;
   align-items: center;

@@ -265,7 +265,7 @@ test.describe("static output without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("the documented charts are drawn, to scale, and state their data", async ({ page }) => {
-    await page.goto(SITE + "/");
+    await page.goto(SITE + "/components/");
     const charts = page.locator("#charts .s-preview svg[role='img']");
     expect(await charts.count()).toBe(4);
     for (const name of Object.keys(IDS)) {
@@ -295,7 +295,7 @@ test.describe("static output without JavaScript", () => {
   });
 
   test("the legend names every series", async ({ page }) => {
-    await page.goto(SITE + "/");
+    await page.goto(SITE + "/components/");
     const items = (await page.locator("#charts .s-preview .u-legend li").allInnerTexts()).join("|");
     for (const name of ["Active", "Pending", "Closed", "Visits", "Inquiries"]) expect(items).toContain(name);
   });
