@@ -207,6 +207,88 @@ const playRun = (p) => {
 };
 view?.addEventListener("load", () => playRun(progress(run)));
 
+// Your brand: the palettes dress both specimens; the checks are the contrast the browser actually renders
+// (WCAG ratios, the lower of light and dark); the file is the chosen brand's stylesheet and its real size.
+// Pinned and before the reader picks, the first step walks the four brands as they scroll.
+const themeScene = document.getElementById("h-theme");
+const specs = themeScene ? [...themeScene.querySelectorAll(".h-spec")] : [];
+const palettes = themeScene ? [...themeScene.querySelectorAll('input[name="h-palette"]')] : [];
+const fileName = themeScene?.querySelector("[data-h-file]");
+const fileSize = themeScene?.querySelector("[data-h-size]");
+const sizes = {};
+const luminance = (rgb) => {
+  const [r, g, b] = (rgb.match(/[\d.]+/g) ?? []).slice(0, 3).map((v) => {
+    const c = Number(v) / 255;
+    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const ratio = (a, b) => {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+};
+const measure = () => {
+  const lowest = { button: Infinity, text: Infinity, link: Infinity };
+  for (const spec of specs) {
+    const surface = getComputedStyle(spec).backgroundColor;
+    const button = getComputedStyle(spec.querySelector('[data-h-measure="button"]'));
+    lowest.button = Math.min(lowest.button, ratio(button.color, button.backgroundColor));
+    lowest.text = Math.min(
+      lowest.text,
+      ratio(getComputedStyle(spec.querySelector(".u-card__title")).color, surface),
+    );
+    lowest.link = Math.min(
+      lowest.link,
+      ratio(getComputedStyle(spec.querySelector('[data-h-measure="link"]')).color, surface),
+    );
+  }
+  for (const [key, value] of Object.entries(lowest)) {
+    const out = themeScene.querySelector(`[data-h-ratio="${key}"]`);
+    if (out && Number.isFinite(value)) out.textContent = `${value.toFixed(1)}:1`;
+  }
+};
+let brandTaken = false;
+const wear = (brand) => {
+  if (!specs.length || specs[0].dataset.uBrand === brand) return;
+  for (const spec of specs) {
+    spec.dataset.uBrand = brand;
+    spec.dataset.hChanging = "";
+    setTimeout(() => delete spec.dataset.hChanging, 200);
+  }
+  const input = palettes.find((radio) => radio.value === brand);
+  if (input) input.checked = true;
+  if (fileName) fileName.textContent = brand;
+  if (fileSize) fileSize.textContent = sizes[brand] ? `About ${Math.ceil(sizes[brand] / 1024)} KB.` : "";
+  requestAnimationFrame(measure);
+};
+for (const radio of palettes)
+  radio.addEventListener("change", () => {
+    brandTaken = true;
+    wear(radio.value);
+  });
+if (themeScene) {
+  Promise.all([
+    fetch("home-brands.css").then((r) => (r.ok ? r.text() : "")),
+    fetch("dist/uniform.css").then((r) => (r.ok ? r.text() : "")),
+  ])
+    .then(([samples, uniform]) => {
+      sizes.uniform = new Blob([uniform]).size;
+      for (const block of samples.split("/* @uniformchicago/design").slice(1)) {
+        const id = block.match(/Brand "([\w-]+)"/)?.[1];
+        if (id) sizes[id] = new Blob([block]).size;
+      }
+      if (fileSize && sizes[specs[0]?.dataset.uBrand])
+        fileSize.textContent = `About ${Math.ceil(sizes[specs[0].dataset.uBrand] / 1024)} KB.`;
+    })
+    .catch(() => {});
+  requestAnimationFrame(measure);
+}
+const playTheme = (p) => {
+  if (brandTaken || !isPinned() || !palettes.length) return;
+  const order = ["uniform", "lakeshore", "prairie", "brick"];
+  wear(order[Math.min(order.length - 1, Math.floor(clamp(p * 3) * order.length))]);
+};
+
 // The rail: one link per scene, the current one marked, the ones the reader has seen through marked done.
 const rail = document.querySelector("[data-h-rail]");
 const railLinks = rail ? [...rail.querySelectorAll("a")] : [];
@@ -233,6 +315,7 @@ const update = () => {
       onStep[scene.id]?.(step);
     }
     if (scene === run) playRun(p);
+    if (scene === themeScene) playTheme(p);
     if (p >= 0.98 && scene.getBoundingClientRect().top < innerHeight * 0.5) seen.add(scene.id);
   }
   const current =

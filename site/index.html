@@ -119,22 +119,22 @@
               </fieldset>
               <fieldset class="h-brands">
                 <legend class="u-sr">Brand</legend>
-                <label class="h-brand" data-h-brand="uniform"
+                <label class="h-brandscene" data-h-brand="uniform"
                   ><input type="radio" name="h-brand" value="uniform" checked /><span class="u-sr"
                     >Uniform (default)</span
                   ></label
                 >
-                <label class="h-brand" data-h-brand="lakeshore"
+                <label class="h-brandscene" data-h-brand="lakeshore"
                   ><input type="radio" name="h-brand" value="lakeshore" /><span class="u-sr"
                     >Lakeshore</span
                   ></label
                 >
-                <label class="h-brand" data-h-brand="prairie"
+                <label class="h-brandscene" data-h-brand="prairie"
                   ><input type="radio" name="h-brand" value="prairie" /><span class="u-sr"
                     >Prairie</span
                   ></label
                 >
-                <label class="h-brand" data-h-brand="brick"
+                <label class="h-brandscene" data-h-brand="brick"
                   ><input type="radio" name="h-brand" value="brick" /><span class="u-sr">Brick</span></label
                 >
               </fieldset>
@@ -162,28 +162,113 @@
         <div class="h-scene__pin h-section">
           <h2 class="h-section__title" id="h-theme-title">Your brand, in one stylesheet</h2>
           <ol class="h-steps" data-h-steps-list>
-            <li>Pick your colors, or start from your logo.</li>
-            <li>Every color pair is checked for contrast, in light and dark, before you see it.</li>
-            <li>Download one stylesheet. Nothing else in your code changes.</li>
+            <li>Pick three colors, or start from your logo. Here are three to try.</li>
+            <li>Every pair is checked for contrast, in light and in dark, before you ever see it.</li>
+            <li>What you take away is one small stylesheet. Nothing else in your code changes.</li>
           </ol>
-          <a class="s-theme-invite u-panel u-sidebar" href="theme/">
-            <div class="u-stack">
-              <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
-              <p>Your colors. Light and dark. Ready to use.</p>
-              <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
+          <div class="h-brandscene">
+            <div class="h-brandscene__pick">
+              <fieldset class="h-palettes">
+                <legend class="u-group-label">Try a brand</legend>
+                <label class="h-palette" data-h-brand="uniform" data-u-brand="uniform"
+                  ><input type="radio" name="h-palette" value="uniform" checked /><span
+                    class="h-palette__dots"
+                    aria-hidden="true"
+                    ><span></span><span></span><span></span></span
+                  ><span>Uniform</span></label
+                >
+                <label class="h-palette" data-h-brand="lakeshore" data-u-brand="lakeshore"
+                  ><input type="radio" name="h-palette" value="lakeshore" /><span
+                    class="h-palette__dots"
+                    aria-hidden="true"
+                    ><span></span><span></span><span></span></span
+                  ><span>Lakeshore</span></label
+                >
+                <label class="h-palette" data-h-brand="prairie" data-u-brand="prairie"
+                  ><input type="radio" name="h-palette" value="prairie" /><span
+                    class="h-palette__dots"
+                    aria-hidden="true"
+                    ><span></span><span></span><span></span></span
+                  ><span>Prairie</span></label
+                >
+                <label class="h-palette" data-h-brand="brick" data-u-brand="brick"
+                  ><input type="radio" name="h-palette" value="brick" /><span
+                    class="h-palette__dots"
+                    aria-hidden="true"
+                    ><span></span><span></span><span></span></span
+                  ><span>Brick</span></label
+                >
+              </fieldset>
+              <ul class="h-checks" role="list" data-h-checks>
+                <li>
+                  <span class="u-tag u-tag--ok">AA</span> Button text <strong data-h-ratio="button"></strong>
+                </li>
+                <li>
+                  <span class="u-tag u-tag--ok">AA</span> Body text <strong data-h-ratio="text"></strong>
+                </li>
+                <li><span class="u-tag u-tag--ok">AA</span> Links <strong data-h-ratio="link"></strong></li>
+              </ul>
+              <div class="u-panel h-file">
+                <p class="h-file__name"><span data-h-file>uniform</span>.css</p>
+                <p class="u-hint">
+                  Light, dark and more contrast, every role solved. <span data-h-size></span>
+                </p>
+                <a class="u-button" href="theme/">Make your theme <span aria-hidden="true">→</span></a>
+              </div>
             </div>
-            <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
-              <g class="s-theme-invite__swatch-group">
-                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-              </g>
-              <g class="s-theme-invite__swatch-group">
-                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-              </g>
-              <g class="s-theme-invite__swatch-group">
-                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
-              </g>
-            </svg>
-          </a>
+            <div class="h-brandscene__specimens" data-h-specimens>
+              <div class="h-spec" data-u-theme="light" data-u-brand="uniform" role="group" aria-label="Light">
+                <article class="u-card">
+                  <div class="u-card__media">
+                    <img
+                      src="media/townhouse/exterior-960.jpg"
+                      alt=""
+                      width="960"
+                      height="720"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="u-card__body">
+                    <div class="u-card__head">
+                      <p class="u-card__price">$765,000</p>
+                      <span class="u-tag u-card__status u-tag--ok">Active</span>
+                    </div>
+                    <p class="u-card__title">The Charcoal &amp; Brick Rowhouse</p>
+                    <p class="u-card__meta">Canal District</p>
+                  </div>
+                </article>
+                <p class="u-cluster">
+                  <span class="u-button" data-h-measure="button">Request a tour</span>
+                  <a href="#h-theme" data-h-measure="link">See the floor plan</a>
+                </p>
+              </div>
+              <div class="h-spec" data-u-theme="dark" data-u-brand="uniform" role="group" aria-label="Dark">
+                <article class="u-card">
+                  <div class="u-card__media">
+                    <img
+                      src="media/townhouse/exterior-960.jpg"
+                      alt=""
+                      width="960"
+                      height="720"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div class="u-card__body">
+                    <div class="u-card__head">
+                      <p class="u-card__price">$765,000</p>
+                      <span class="u-tag u-card__status u-tag--ok">Active</span>
+                    </div>
+                    <p class="u-card__title">The Charcoal &amp; Brick Rowhouse</p>
+                    <p class="u-card__meta">Canal District</p>
+                  </div>
+                </article>
+                <p class="u-cluster">
+                  <span class="u-button" data-h-measure="button">Request a tour</span>
+                  <a href="#h-theme" data-h-measure="link">See the floor plan</a>
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
