@@ -7,8 +7,8 @@
     "agent-api.mjs": {
       "type": "module",
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/agent-api.mjs",
-      "integrity": "sha384-4kfnIVCE70ayGdUIt7g72makUinIGzZrugS9VZl01qySB9ihlWmIOtTfsZkklCZo",
-      "html": "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/agent-api.mjs\" integrity=\"sha384-4kfnIVCE70ayGdUIt7g72makUinIGzZrugS9VZl01qySB9ihlWmIOtTfsZkklCZo\" crossorigin=\"anonymous\"></script>"
+      "integrity": "sha384-FV6ygcQgHl0+Jxzi9MjXBQnvTze8UqOHrJnMmyX50QiHsFNVFm77KhME6KMMSocS",
+      "html": "<script type=\"module\" src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/agent-api.mjs\" integrity=\"sha384-FV6ygcQgHl0+Jxzi9MjXBQnvTze8UqOHrJnMmyX50QiHsFNVFm77KhME6KMMSocS\" crossorigin=\"anonymous\"></script>"
     },
     "app.css": {
       "type": "stylesheet",
@@ -183,12 +183,6 @@
       "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/calculator.js",
       "integrity": "sha384-mw0g5nl9uPpo6KqgoJs4Qvie2o2I9I003rRH4/a589GjMS/0ZOkTcG9LuHyh3vYS",
       "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/calculator.js\" integrity=\"sha384-mw0g5nl9uPpo6KqgoJs4Qvie2o2I9I003rRH4/a589GjMS/0ZOkTcG9LuHyh3vYS\" crossorigin=\"anonymous\"></script>"
-    },
-    "catalog.js": {
-      "type": "script",
-      "url": "https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js",
-      "integrity": "sha384-3R4BAhxmNxW0f+GKj8D2JuoDY2vndQbOMPFhAiM4spfxpqyuDTCKwoli8whSYdBa",
-      "html": "<script src=\"https://cdn.jsdelivr.net/npm/@uniformchicago/design@0.3.3/dist/catalog.js\" integrity=\"sha384-3R4BAhxmNxW0f+GKj8D2JuoDY2vndQbOMPFhAiM4spfxpqyuDTCKwoli8whSYdBa\" crossorigin=\"anonymous\"></script>"
     },
     "charts.js": {
       "type": "script",

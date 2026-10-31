@@ -220,6 +220,8 @@ const SCHEMA_KEYWORDS = new Set([
   "additionalProperties",
   "maxLength",
   "minLength",
+  "minimum",
+  "maximum",
   "items",
   "enum",
   "description",

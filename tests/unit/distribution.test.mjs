@@ -1,4 +1,5 @@
 import { test } from "node:test";
+import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, utimesSync } from "node:fs";
@@ -180,6 +181,10 @@ test("packing is repeatable: identical files twice, and an existing identical re
   try {
     const first = packRelease({ outDir: a });
     assert.deepEqual(Object.values(first.outcome), ["created", "created", "created"]);
+    const shipped = readTar(gunzipSync(readFileSync(join(a, first.tarballName))));
+    assert.ok(shipped.some((f) => f.path === "package/dist/agent-contract.md"));
+    assert.ok(!shipped.some((f) => /(?:^|\/)AGENTS\.md$/.test(f.path)));
+    assert.ok(!shipped.some((f) => f.path === "package/dist/catalog.js"));
     const old = new Date(2020, 0, 1);
     const zip = join(a, first.zipName);
     utimesSync(zip, old, old);

@@ -134,7 +134,6 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - `UniformMapLibre`: The map renderer adapter for MapLibre GL.
 - `UniformDebug`: Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs.
 - `UniformErrors`: The failures the kit isolated, as { component, error } entries. A thrown handler or rejected promise in one component is reported once with console.error and recorded here; the page and the other components keep working.
-- `UniformDesignCatalog`: The component catalog as a script (dist/catalog.js).
 
 ---
 

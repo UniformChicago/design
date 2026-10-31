@@ -1,6 +1,6 @@
 # Agent workflow
 
-1. Read `dist/catalog.json` (the docs site also serves the same file at `/catalog/catalog.json`) or run `npm run design -- list "collection"`.
+1. Read `dist/catalog/index.json`, then the selected `dist/catalog/<id>.json` contract and `<id>.markup.html` example or run `npm run design -- list "collection"`.
 2. Retrieve `npm run design -- pattern searchable-collection` and each referenced component.
 3. Use the returned markup and declared dependencies. Replace example content and IDs; preserve semantic relationships, state attributes and documented hooks. Patterns are compositions, not application policy.
 4. If needed, load `dist/interactions.js` and call `UniformInteractions.mount(document)` from an external application script. Keep its disposer for unmount. Listen for `uniform:step-change`, `uniform:submit` and `uniform:dialog-close` when the pattern needs application actions. The CSS-only parts do not require this script.
@@ -10,7 +10,7 @@
 ## Entry points
 
 - `dist/catalog.json`: versioned contracts, tokens, supported classes and complete example markup.
-- `dist/AGENTS.md`: generated instructions and examples.
+- `dist/agent-contract.md`: generated instructions and examples.
 - `dist/patterns/*.html`: copyable body fragments.
 - `agent/api.mjs`: shared pure read-only lookup API.
 - `/agent/`: documentation links and experimental WebMCP registration when supported by the browser. Serve over localhost or HTTPS; file previews still expose links to the static catalog.

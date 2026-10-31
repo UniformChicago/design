@@ -69,27 +69,6 @@
     },
     {
       "kind": "javascript-module",
-      "path": "dist/catalog.js",
-      "declarations": [
-        {
-          "kind": "variable",
-          "name": "UniformDesignCatalog",
-          "description": "The component catalog as a script (dist/catalog.js)."
-        }
-      ],
-      "exports": [
-        {
-          "kind": "js",
-          "name": "UniformDesignCatalog",
-          "declaration": {
-            "name": "UniformDesignCatalog",
-            "module": "dist/catalog.js"
-          }
-        }
-      ]
-    },
-    {
-      "kind": "javascript-module",
       "path": "dist/charts.js",
       "declarations": [
         {

@@ -1,5 +1,5 @@
 // The two sections every agent surface repeats, written once: how to start a page (from the catalog's
-// "start" block) and how to verify it (the command line). llms.txt, llms-full.txt, dist/AGENTS.md and
+// "start" block) and how to verify it (the command line). llms.txt, llms-full.txt, dist/agent-contract.md and
 // the skill's SKILL.md all render these, so the surfaces cannot disagree.
 
 const list = (items) => items.map((x) => `- ${x}`).join("\n");

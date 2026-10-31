@@ -83,7 +83,8 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 ## Docs
 
 - [Catalog (JSON)](https://design.uniformrealestate.com/catalog/catalog.json): Every contract, token and exact markup, machine-readable.
-- [Agent instructions](https://design.uniformrealestate.com/dist/AGENTS.md): Generated instructions with all examples.
+- [Catalog index](https://design.uniformrealestate.com/dist/catalog/index.json): Start here; load catalog/<id>.json and catalog/<id>.markup.html only as needed.
+- [Agent instructions](https://design.uniformrealestate.com/dist/agent-contract.md): Generated instructions with all examples.
 - [Agent tools](https://design.uniformrealestate.com/dist/agent-tools.json): Read-only tool definitions with JSON Schemas, also exposed through WebMCP.
 - [Agent surfaces](https://design.uniformrealestate.com/agent/): Where each surface lives and how to use it.
 - [shadcn registry](https://design.uniformrealestate.com/dist/shadcn/registry.json): Theme items that map Uniform roles to shadcn variables.

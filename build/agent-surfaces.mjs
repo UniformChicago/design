@@ -292,7 +292,12 @@ function llms({ catalog }) {
       `${SITE_URL}/catalog/catalog.json`,
       "Every contract, token and exact markup, machine-readable.",
     ],
-    ["Agent instructions", `${SITE_URL}/dist/AGENTS.md`, "Generated instructions with all examples."],
+    [
+      "Catalog index",
+      `${SITE_URL}/dist/catalog/index.json`,
+      "Start here; load catalog/<id>.json and catalog/<id>.markup.html only as needed.",
+    ],
+    ["Agent instructions", `${SITE_URL}/dist/agent-contract.md`, "Generated instructions with all examples."],
     [
       "Agent tools",
       `${SITE_URL}/dist/agent-tools.json`,

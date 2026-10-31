@@ -1,6 +1,6 @@
 # Catalog schema
 
-The catalog is built from fragments: `catalog/meta.json` for the rules and the contract, and one JSON file per entry in `catalog/{foundations,components,patterns}/<id>.json`. `npm run build` joins them into `dist/catalog.json`, and everything else (the reference pages at `/docs/<id>/`, `llms.txt`, `llms-full.txt`, the skill references, `dist/AGENTS.md` and the MCP tools) is generated from that file. Schema version 1.1.0.
+The catalog is built from fragments: `catalog/meta.json` for the rules and the contract, and one JSON file per entry in `catalog/{foundations,components,patterns}/<id>.json`. `npm run build` joins them into `dist/catalog.json`, and everything else (the reference pages at `/docs/<id>/`, `llms.txt`, `llms-full.txt`, the skill references, `dist/agent-contract.md` and the MCP tools) is generated from that file. Schema version 1.1.0.
 
 ## Pattern-language fields
 

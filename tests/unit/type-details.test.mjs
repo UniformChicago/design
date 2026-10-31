@@ -69,7 +69,7 @@ test("the type docs say what the scale does: body is the 1rem anchor and the dis
 test("every docs page and pattern with headings has one h1 first and no skipped level", () => {
   assert.ok(existsSync(join(ROOT, "_site/index.html")), "run node build/site.mjs first");
   const pages = [...walk("_site").filter((f) => f.endsWith(".html")), ...walk("patterns")].filter(
-    (f) => !f.includes("/previews/"),
+    (f) => !f.includes("/previews/") && !f.includes("/dist/catalog/"),
   );
   const problems = [];
   for (const file of pages) {

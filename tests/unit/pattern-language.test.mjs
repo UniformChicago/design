@@ -135,7 +135,7 @@ test("llms files, the agent contract and the skill references carry the fields",
   for (const path of [
     "dist/llms/components/card.md",
     "dist/llms-full.txt",
-    "dist/AGENTS.md",
+    "dist/agent-contract.md",
     "skills/uniform-design/references/components/card.md",
   ]) {
     if (!existsSync(`${ROOT}/${path}`)) continue;

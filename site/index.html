@@ -24,17 +24,6 @@
     <canvas id="atmosphere" class="u-atmosphere h-atmosphere" aria-hidden="true"></canvas>
 
     <main id="main" class="h-main u-shell-layout">
-      <nav class="h-rail" aria-label="On this page" data-h-rail hidden>
-        <ol class="h-rail__list">
-          <li><a href="#h-promise">Overview</a></li>
-          <li><a href="#h-find">Find a home</a></li>
-          <li><a href="#h-deal">Move the deal forward</a></li>
-          <li><a href="#h-theme">Make it yours</a></li>
-          <li><a href="#h-run">Build with an agent</a></li>
-          <li><a href="#get-started">Start building</a></li>
-        </ol>
-      </nav>
-
       <header class="h-hero" id="h-promise" data-h-scene>
         <div class="h-hero__body">
           <h1 class="u-page-title h-hero__title">
@@ -46,14 +35,144 @@
             <a class="u-button u-button--quiet" href="components/">Browse components</a>
           </p>
         </div>
-        <a class="h-hero__next" href="#h-find">
-          <span>Step inside</span>
-          <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg>
-        </a>
       </header>
 
+      <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
+        <div class="h-chapter__copy">
+          <h2 class="h-chapter__title" id="h-agent-title">One brief, one agent, a working page</h2>
+          <p class="h-chapter__line">An agent builds a page from the kit</p>
+          <p class="h-chapter__link">
+            <a class="h-chapter__a" href="agent/"
+              >See what an agent can read <span aria-hidden="true">→</span></a
+            >
+          </p>
+        </div>
+        <div class="h-demo h-demo--wide" data-h-demo="run" aria-label="Replay of a recorded agent run">
+          <p class="h-run__label">
+            Replay of a recorded run · 30 October 2026 · Claude Sonnet 5.5 · about 4 minutes, replayed in
+            <span data-h-seconds>7</span> seconds
+          </p>
+          <div class="h-demo__stage h-run">
+            <div class="h-run__chat">
+              <p class="h-run__who">You asked</p>
+              <blockquote class="h-bubble">
+                <p data-h-type="brief" data-h-at="1" data-h-type-ms="1300" data-h-reserve>
+                  Build the page where a homebuyer uploads the documents their agent needs before making an
+                  offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still
+                  missing, let them upload each one, and let them submit once everything is in. It must work
+                  well on a phone.
+                </p>
+              </blockquote>
+              <ol class="u-step-list h-run__steps" aria-label="What the agent did">
+                <li data-h-current="1-2" data-h-complete="2" data-h-progress="0.1>0.8" data-u-complete="true">
+                  Read
+                </li>
+                <li data-h-current="2-3" data-h-complete="3" data-h-progress="0.1>0.8" data-u-complete="true">
+                  Set up
+                </li>
+                <li data-h-current="3-4" data-h-complete="4" data-h-progress="0.1>0.8" data-u-complete="true">
+                  Write
+                </li>
+                <li data-h-current="4-5" data-h-complete="5" data-h-progress="0.1>0.8" data-u-complete="true">
+                  Check
+                </li>
+              </ol>
+              <div class="h-run__result" data-h-at="5">
+                <ul class="h-stats" role="list">
+                  <li><strong>0</strong> lines of its own CSS</li>
+                  <li><strong>89</strong> lines of script, for the upload and the submit</li>
+                  <li><strong>0</strong> errors from the kit's checks</li>
+                  <li><strong>2</strong> kit problems found, now fixed</li>
+                </ul>
+                <p class="u-cluster">
+                  <a class="u-button" href="runs/document-upload/" data-h-open>Open the page it built</a>
+                </p>
+              </div>
+            </div>
+            <div class="h-window" data-h-pane-at="1:0 3:1 4:2">
+              <div class="h-window__tabs" aria-hidden="true">
+                <span data-h-tab="0">Terminal</span>
+                <span data-h-tab="1">index.html</span>
+                <span data-h-tab="2">Preview</span>
+              </div>
+              <div class="h-window__body">
+                <ol class="h-term" aria-label="What the agent ran">
+                  <li data-h-at="1">
+                    <span class="h-term__cmd">Read SKILL.md and the file, field and progress references</span>
+                  </li>
+                  <li data-h-at="2">
+                    <span class="h-term__cmd">npx design init --existing</span
+                    ><span class="h-term__out">10 files: design.css and its fonts</span>
+                  </li>
+                  <li data-h-at="2">
+                    <span class="h-term__cmd">npx design add file</span
+                    ><span class="h-term__out">the file field's markup</span>
+                  </li>
+                  <li data-h-at="3">
+                    <span class="h-term__cmd">Write index.html, app.js</span
+                    ><span class="h-term__out">96 and 89 lines</span>
+                  </li>
+                  <li data-h-at="4">
+                    <span class="h-term__cmd">npx design lint index.html app.js</span
+                    ><span class="h-term__out">Focused design checks passed (2 files)</span>
+                  </li>
+                  <li data-h-at="4">
+                    <span class="h-term__cmd">npx design doctor .</span
+                    ><span class="h-term__out">0 errors, 0 warnings, 0 notes</span>
+                  </li>
+                </ol>
+                <pre class="h-code" aria-hidden="true"><code data-h-code></code></pre>
+                <div class="h-run__view" data-h-preview="runs/document-upload/">
+                  <noscript>
+                    <iframe
+                      class="h-run__frame"
+                      src="runs/document-upload/"
+                      title="The page the agent built, live"
+                    ></iframe>
+                  </noscript>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="h-demo__foot">
+            <p class="h-demo__result">Written with the kit's classes, checks clean</p>
+            <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
+              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
+              <span>Replay</span>
+            </button>
+          </div>
+
+          <div class="h-agents">
+            <h3 class="h-agents__title">Use it with your agent</h3>
+            <div class="u-tabs" data-u-tabs-label="Agent tool">
+              <section class="u-tabs__panel" id="h-agent-claude">
+                <h4 class="u-tabs__heading">Claude Code</h4>
+                <p>From a checkout of the kit. The plugin installs the skill and the MCP server together.</p>
+                <!--code:sh
+claude plugin marketplace add /path/to/design
+claude plugin install uniform-design@uniform-design
+-->
+              </section>
+              <section class="u-tabs__panel" id="h-agent-agents-md">
+                <h4 class="u-tabs__heading">Any agent that reads AGENTS.md</h4>
+                <p>
+                  Paste the generated block into your project's <code class="u-code">AGENTS.md</code>, then
+                  point your agent's MCP settings at the server.
+                  <a href="https://github.com/UniformChicago/design/blob/main/docs/agents-snippet.md"
+                    >Get the block</a
+                  >
+                </p>
+                <!--code:sh
+node /path/to/design/mcp/stdio.mjs
+-->
+              </section>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- Find a home: five homes, a price filter and a search narrow to two; one is saved. -->
-      <section class="h-chapter h-chapter--first" id="h-find" aria-labelledby="h-find-title" data-h-scene>
+      <section class="h-chapter" id="h-find" aria-labelledby="h-find-title" data-h-scene>
         <div class="h-chapter__copy">
           <h2 class="h-chapter__title" id="h-find-title">A search that narrows as you type</h2>
           <p class="h-chapter__line">Search, filters, a count and cards</p>
@@ -506,140 +625,6 @@
       </section>
 
       <!-- Build with an agent: a replay of one recorded run. -->
-      <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
-        <div class="h-chapter__copy">
-          <h2 class="h-chapter__title" id="h-agent-title">One brief, one agent, a working page</h2>
-          <p class="h-chapter__line">An agent builds a page from the kit</p>
-          <p class="h-chapter__link">
-            <a class="h-chapter__a" href="agent/"
-              >See what an agent can read <span aria-hidden="true">→</span></a
-            >
-          </p>
-        </div>
-        <div class="h-demo h-demo--wide" data-h-demo="run" aria-label="Replay of a recorded agent run">
-          <p class="h-run__label">
-            Replay of a recorded run · 30 October 2026 · Claude Sonnet 5.5 · about 4 minutes, replayed in
-            <span data-h-seconds>7</span> seconds
-          </p>
-          <div class="h-demo__stage h-run">
-            <div class="h-run__chat">
-              <p class="h-run__who">You asked</p>
-              <blockquote class="h-bubble">
-                <p data-h-type="brief" data-h-at="1" data-h-type-ms="1300" data-h-reserve>
-                  Build the page where a homebuyer uploads the documents their agent needs before making an
-                  offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still
-                  missing, let them upload each one, and let them submit once everything is in. It must work
-                  well on a phone.
-                </p>
-              </blockquote>
-              <ol class="u-step-list h-run__steps" aria-label="What the agent did">
-                <li data-h-current="1-2" data-h-complete="2" data-h-progress="0.1>0.8" data-u-complete="true">
-                  Read
-                </li>
-                <li data-h-current="2-3" data-h-complete="3" data-h-progress="0.1>0.8" data-u-complete="true">
-                  Set up
-                </li>
-                <li data-h-current="3-4" data-h-complete="4" data-h-progress="0.1>0.8" data-u-complete="true">
-                  Write
-                </li>
-                <li data-h-current="4-5" data-h-complete="5" data-h-progress="0.1>0.8" data-u-complete="true">
-                  Check
-                </li>
-              </ol>
-              <div class="h-run__result" data-h-at="5">
-                <ul class="h-stats" role="list">
-                  <li><strong>0</strong> lines of its own CSS</li>
-                  <li><strong>89</strong> lines of script, for the upload and the submit</li>
-                  <li><strong>0</strong> errors from the kit's checks</li>
-                  <li><strong>2</strong> kit problems found, now fixed</li>
-                </ul>
-                <p class="u-cluster">
-                  <a class="u-button" href="runs/document-upload/" data-h-open>Open the page it built</a>
-                </p>
-              </div>
-            </div>
-            <div class="h-window" data-h-pane-at="1:0 3:1 4:2">
-              <div class="h-window__tabs" aria-hidden="true">
-                <span data-h-tab="0">Terminal</span>
-                <span data-h-tab="1">index.html</span>
-                <span data-h-tab="2">Preview</span>
-              </div>
-              <div class="h-window__body">
-                <ol class="h-term" aria-label="What the agent ran">
-                  <li data-h-at="1">
-                    <span class="h-term__cmd">Read SKILL.md and the file, field and progress references</span>
-                  </li>
-                  <li data-h-at="2">
-                    <span class="h-term__cmd">npx design init --existing</span
-                    ><span class="h-term__out">10 files: design.css and its fonts</span>
-                  </li>
-                  <li data-h-at="2">
-                    <span class="h-term__cmd">npx design add file</span
-                    ><span class="h-term__out">the file field's markup</span>
-                  </li>
-                  <li data-h-at="3">
-                    <span class="h-term__cmd">Write index.html, app.js</span
-                    ><span class="h-term__out">96 and 89 lines</span>
-                  </li>
-                  <li data-h-at="4">
-                    <span class="h-term__cmd">npx design lint index.html app.js</span
-                    ><span class="h-term__out">Focused design checks passed (2 files)</span>
-                  </li>
-                  <li data-h-at="4">
-                    <span class="h-term__cmd">npx design doctor .</span
-                    ><span class="h-term__out">0 errors, 0 warnings, 0 notes</span>
-                  </li>
-                </ol>
-                <pre class="h-code" aria-hidden="true"><code data-h-code></code></pre>
-                <div class="h-run__view" data-h-preview="runs/document-upload/">
-                  <noscript>
-                    <iframe
-                      class="h-run__frame"
-                      src="runs/document-upload/"
-                      title="The page the agent built, live"
-                    ></iframe>
-                  </noscript>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="h-demo__foot">
-            <p class="h-demo__result">Written with the kit's classes, checks clean</p>
-            <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
-              <span>Replay</span>
-            </button>
-          </div>
-
-          <div class="h-agents">
-            <h3 class="h-agents__title">Use it with your agent</h3>
-            <div class="u-tabs" data-u-tabs-label="Agent tool">
-              <section class="u-tabs__panel" id="h-agent-claude">
-                <h4 class="u-tabs__heading">Claude Code</h4>
-                <p>From a checkout of the kit. The plugin installs the skill and the MCP server together.</p>
-                <!--code:sh
-claude plugin marketplace add /path/to/design
-claude plugin install uniform-design@uniform-design
--->
-              </section>
-              <section class="u-tabs__panel" id="h-agent-agents-md">
-                <h4 class="u-tabs__heading">Any agent that reads AGENTS.md</h4>
-                <p>
-                  Paste the generated block into your project's <code class="u-code">AGENTS.md</code>, then
-                  point your agent's MCP settings at the server.
-                  <a href="https://github.com/UniformChicago/design/blob/main/docs/agents-snippet.md"
-                    >Get the block</a
-                  >
-                </p>
-                <!--code:sh
-node /path/to/design/mcp/stdio.mjs
--->
-              </section>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <dialog class="u-dialog h-dialog" id="h-run-dialog" aria-labelledby="h-run-dialog-title">
         <header class="u-overlay__header">
           <h2 class="u-overlay__title" id="h-run-dialog-title">The page the agent built</h2>

@@ -454,10 +454,10 @@ test("the home is a promise, four demos and a finale, scrolling normally", async
   );
   expect(await page.locator("[data-h-scene]").evaluateAll((s) => s.map((e) => e.id))).toEqual([
     "h-promise",
+    "h-run",
     "h-find",
     "h-deal",
     "h-theme",
-    "h-run",
     "get-started",
   ]);
   expect(await page.locator("#tags, #licensing, .s-band, .s-side").count()).toBe(0);
@@ -475,10 +475,10 @@ test("the home is a promise, four demos and a finale, scrolling normally", async
       ]),
     );
   expect(links).toEqual([
+    [1, 1, "agent/"],
     [1, 1, "playground/#map-list"],
     [1, 1, "playground/#status-dashboard"],
     [1, 1, "theme/"],
-    [1, 1, "agent/"],
   ]);
   // No numbering, exclamation marks or trailing periods on short captions.
   const text = await page.locator("main").innerText();
@@ -490,16 +490,14 @@ test("the home is a promise, four demos and a finale, scrolling normally", async
       .evaluateAll((els) => els.filter((e) => /\.\s*$/.test(e.textContent)).length),
   ).toBe(0);
   // The first demo rises into the first screen.
-  const box = await stageOf(page, "find").boundingBox();
+  const box = await stageOf(page, "run").boundingBox();
   expect(box.y).toBeLessThan(900 - 150);
 });
 
 test("arrow keys and page keys move between chapters, but not inside fields", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
-  const rail = page.locator("[data-h-rail]");
-  await expect(rail).toBeVisible();
-  await expect(rail.locator('a[aria-current="step"]')).toHaveAttribute("href", "#h-promise");
+  await expect(page.locator("[data-h-rail]")).toHaveCount(0);
   const tops = () =>
     page.evaluate(() =>
       [...document.querySelectorAll("[data-h-scene]")].map((s) =>
@@ -514,7 +512,7 @@ test("arrow keys and page keys move between chapters, but not inside fields", as
   await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(deal);
   await page.locator("body").press("ArrowUp");
   await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(find);
-  await expect(rail.locator('a[aria-current="step"]')).toHaveAttribute("href", "#h-find");
+
   // A radio group keeps the arrow keys.
   await page.locator("#h-theme").scrollIntoViewIfNeeded();
   await page.locator('input[name="h-palette"]').first().focus();

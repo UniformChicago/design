@@ -298,8 +298,28 @@ put("icons.html", referencePage(icons, pkg));
     throw new Error(`build/renames-1.0.json names things that are not shipped:\n  ${problems.join("\n  ")}`);
 }
 put("catalog.json", JSON.stringify(catalog, null, 2) + "\n");
-put("catalog.js", "globalThis.UniformDesignCatalog = " + JSON.stringify(catalog) + ";\n");
-put("AGENTS.md", catalogMarkdown(catalog));
+put("agent-contract.md", catalogMarkdown(catalog));
+// Agents discover ids cheaply, then load a contract and its markup separately.
+{
+  const entries = [...catalog.components, ...catalog.patterns];
+  put(
+    "catalog/index.json",
+    JSON.stringify(
+      entries.map(({ id, title, purpose, useWhen, maturity }) => ({ id, title, purpose, useWhen, maturity })),
+    ) + "\n",
+  );
+  for (const { markup, ...contract } of entries) {
+    put(
+      `catalog/${contract.id}.json`,
+      JSON.stringify(contract, (key, value) => (key === "markup" ? undefined : value)) + "\n",
+    );
+    put(
+      `catalog/${contract.id}.markup.html`,
+      [markup, ...(contract.recipes ?? []).map((recipe) => recipe.markup ?? "")].join("\n\n") + "\n",
+    );
+  }
+}
+
 // Behavior scripts get the one guard block from interactions/guard.js; interactions.js is assembled from
 // interactions/core.js and interactions/parts/ (see build/behaviors.mjs).
 put("context-menu.js", behaviorScript(ROOT, "context-menu"));

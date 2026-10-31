@@ -50,7 +50,7 @@ ${verifyMarkdown()}
 
 ## Tools
 
-When the MCP server is connected (from a checkout of the kit: \`node /path/to/design/mcp/stdio.mjs\`; \`npx -y ${PACKAGE} mcp\` works once the package is published), these read-only tools are available: ${toolNames}. Without it, read the files under [references/](references/rules.md) and \`dist/catalog.json\` in the installed package.
+When the MCP server is connected (from a checkout of the kit: \`node /path/to/design/mcp/stdio.mjs\`; \`npx -y ${PACKAGE} mcp\` works once the package is published), these read-only tools are available: ${toolNames}. Without it, read the files under [references/](references/rules.md) and \`dist/catalog/index.json\` in the installed package. Load only the selected \`dist/catalog/<id>.json\` contract, then \`dist/catalog/<id>.markup.html\` for markup.
 
 ## Rules
 

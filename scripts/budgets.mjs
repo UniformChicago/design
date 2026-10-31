@@ -59,7 +59,7 @@ export const budgets = {
   "strings.js": 2150,
   "format.js": 5750, // measured 5211: markerPrice can round the high end of a range up
   "calculator.js": 5950,
-  "agent-api.mjs": 2050,
+  "agent-api.mjs": 2650, // 2380 measured: bounded pagination and markup-free responses, +10% headroom
   "theme.js": 39900,
   // catalog.json is held per entry (below) with this total as a backstop.
   "catalog.json": 124500, // measured 113175 + 10%: every entry carries the full pattern language

@@ -1,0 +1,161 @@
+<div class="u-gallery" data-u-viewer="photo-viewer" role="group" aria-label="Photos of the sample house">
+  <div class="u-gallery__photos">
+    <figure>
+      <a class="u-gallery__open" href="/design/gallery/img/house_exterior.jpg"
+        ><img
+          src="/design/gallery/img/house_exterior.jpg"
+          alt="Front of a modern house at dusk"
+          width="800"
+          height="446"
+          fetchpriority="high"
+      /></a>
+      <figcaption>Exterior</figcaption>
+    </figure>
+    <figure>
+      <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
+        ><img
+          src="/design/gallery/img/modern_interior.jpg"
+          alt="Living room with tall windows"
+          width="800"
+          height="446"
+          loading="lazy"
+      /></a>
+      <figcaption>Living room</figcaption>
+    </figure>
+    <figure>
+      <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
+        ><img
+          src="/design/gallery/img/outdoor_space.jpg"
+          alt="Covered patio beside a lawn"
+          width="800"
+          height="446"
+          loading="lazy"
+      /></a>
+      <figcaption>Outdoor space</figcaption>
+    </figure>
+  </div>
+  <a class="u-button u-button--quiet u-gallery__all" href="#gallery-rooms">All 4 photos</a>
+</div>
+<div class="u-gallery u-gallery--rooms" id="gallery-rooms" data-u-viewer="photo-viewer">
+  <nav aria-label="Rooms">
+    <ul class="u-gallery__rooms">
+      <li>
+        <a href="#room-exterior">Exterior <span class="u-gallery__count">2</span></a>
+      </li>
+      <li>
+        <a href="#room-living">Living room <span class="u-gallery__count">1</span></a>
+      </li>
+      <li>
+        <a href="#room-outdoor">Outdoor space <span class="u-gallery__count">1</span></a>
+      </li>
+    </ul>
+  </nav>
+  <div class="u-gallery__group" id="room-exterior" role="group" aria-labelledby="room-exterior-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-exterior-name">Exterior</span> <span class="u-gallery__count">2 photos</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/house_exterior.jpg"
+          ><img
+            src="/design/gallery/img/house_exterior.jpg"
+            alt="Front of a modern house at dusk"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Front</figcaption>
+      </figure>
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/apartment_exterior.jpg"
+          ><img
+            src="/design/gallery/img/apartment_exterior.jpg"
+            alt="Side of the house with balconies"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Side</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="u-gallery__group" id="room-living" role="group" aria-labelledby="room-living-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-living-name">Living room</span> <span class="u-gallery__count">1 photo</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/modern_interior.jpg"
+          ><img
+            src="/design/gallery/img/modern_interior.jpg"
+            alt="Living room with tall windows"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Toward the garden</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="u-gallery__group" id="room-outdoor" role="group" aria-labelledby="room-outdoor-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-outdoor-name">Outdoor space</span> <span class="u-gallery__count">1 photo</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="/design/gallery/img/outdoor_space.jpg"
+          ><img
+            src="/design/gallery/img/outdoor_space.jpg"
+            alt="Covered patio beside a lawn"
+            width="800"
+            height="446"
+            loading="lazy"
+        /></a>
+        <figcaption>Patio</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+<p class="u-hint">AI-generated sample photos of a fictional property.</p>
+<dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
+  <div class="u-viewer__content">
+    <button
+      type="button"
+      data-u-dialog-close
+      class="u-icon-button u-icon-button--overlay u-viewer__close"
+      aria-label="Close photos"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev"
+      aria-label="Previous photo"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <img
+      src="/design/gallery/img/modern_interior.jpg"
+      alt="Living room with tall windows"
+      width="800"
+      height="446"
+    />
+    <button
+      type="button"
+      class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next"
+      aria-label="Next photo"
+      hidden
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+    <div class="u-viewer__caption">Living room · AI-generated sample photo</div>
+  </div>
+</dialog>
+
