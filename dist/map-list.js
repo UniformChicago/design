@@ -618,11 +618,12 @@
     let selected = null;
     let trigger = null;
     const summary = root.querySelector("[data-u-map-selection]");
-    // The details are a real u-sheet (parts/sheet.js, u-sheet--inline): a side panel from 48em, a sheet
+    // The details are a real u-sheet (parts/sheet.js, u-sheet--inline): a side panel from 64em, a sheet
     // below it. The sheet script owns the snap positions, the handle, the dismissal and the inert page;
     // desktop swaps this pane with the map and keeps the selection when returning to the map.
     const sheet = root.querySelector(".u-map__sheet");
-    const phone = matchMedia("(max-width: 47.99em)");
+    // Below 64em the layout is map or list (a phone or a tablet), and the details are a sheet.
+    const phone = matchMedia("(max-width: 63.99em)");
     const detailViewport = root.querySelector(".u-map__detail");
     let detailRecord = null;
     const showSheet = (open) => sheet && globalThis.UniformInteractions?.sheet?.(sheet, open);
@@ -1366,7 +1367,7 @@
     const moves = () =>
       typeof document.startViewTransition === "function" &&
       globalThis.top === globalThis &&
-      matchMedia("(min-width: 48em)").matches &&
+      matchMedia("(min-width: 64em)").matches &&
       !matchMedia("(prefers-reduced-motion: reduce)").matches;
     const unname = () =>
       document.querySelectorAll("img, [data-u-pin], .u-map-marker").forEach((item) => {

@@ -210,6 +210,9 @@
       "data-u-file": {
         "description": "Marks a file field whose metadata the kit validates."
       },
+      "data-u-sheet-inline-from": {
+        "description": "On a u-sheet--inline section: the width (a length such as 64em) from which it is a panel of the page; below it, a sheet. Default 48em."
+      },
       "data-u-max-bytes": {
         "description": "The largest file, in bytes, a data-u-file field takes (default 5 MiB). The accepted types come from the input's accept attribute."
       },

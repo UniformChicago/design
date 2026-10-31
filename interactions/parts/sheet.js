@@ -9,8 +9,9 @@
 // and, unless the section has its own .u-sheet__close or .u-overlay__close, a close icon button (in the
 // section's .u-overlay__header when it has one).
 // A section with u-sheet--inline is a panel of the page on a wider screen and a sheet on a phone: it is
-// wrapped in its dialog, where it is written, only below 48em, and opening it from code on a wider screen
-// does nothing. It adds no history entry, so Back leaves the page as it would without the sheet.
+// wrapped in its dialog, where it is written, only below 48em (or below the width its data-u-sheet-inline-from
+// names, such as 64em for a layout that is a phone's up to a tablet), and opening it from code on a wider
+// screen does nothing. It adds no history entry, so Back leaves the page as it would without the sheet.
 strings({ "sheet.handle": "Expand sheet", "sheet.close": "Close" });
 const sheets = new WeakMap();
 const homes = new WeakMap();
@@ -25,7 +26,7 @@ register(
     if (typeof shell.show !== "function") return;
     const t = translate(panel, options);
     const inline = panel.classList.contains("u-sheet--inline");
-    const wide = win.matchMedia("(min-width: 48em)");
+    const wide = win.matchMedia(`(min-width: ${panel.dataset.uSheetInlineFrom || "48em"})`);
     shell.className = "u-sheet__dialog";
     for (const name of ["aria-labelledby", "aria-label"])
       if (panel.hasAttribute(name)) shell.setAttribute(name, panel.getAttribute(name));

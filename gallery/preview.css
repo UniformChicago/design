@@ -111,20 +111,6 @@ html::-webkit-scrollbar {
   :is(.p-live, .p-markup) .u-carousel {
     border: 0;
   }
-  :is(.p-live, .p-markup) .u-map__layout[data-u-view="both"] .u-map__results {
-    display: flex;
-    gap: var(--u-space-4);
-    max-height: none;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-gutter: auto;
-  }
-  :is(.p-live, .p-markup) .u-map__layout[data-u-view="both"] .u-map-card {
-    flex: 0 0 100%;
-    min-width: 0;
-    scroll-snap-align: start;
-    scroll-snap-stop: always;
-  }
   :is(.p-live, .p-markup) .u-map-card > .u-context-trigger {
     top: var(--u-space-2);
     inset-inline-end: var(--u-space-2);

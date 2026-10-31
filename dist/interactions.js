@@ -2051,7 +2051,7 @@
         if (typeof shell.show !== "function") return;
         const t = translate(panel, options);
         const inline = panel.classList.contains("u-sheet--inline");
-        const wide = win.matchMedia("(min-width: 48em)");
+        const wide = win.matchMedia(`(min-width: ${panel.dataset.uSheetInlineFrom || "48em"})`);
         shell.className = "u-sheet__dialog";
         for (const name of ["aria-labelledby", "aria-label"])
           if (panel.hasAttribute(name)) shell.setAttribute(name, panel.getAttribute(name));

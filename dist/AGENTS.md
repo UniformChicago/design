@@ -5764,6 +5764,7 @@ Integration:
       <section class="u-map__selection" id="map-selection" tabindex="-1" aria-label="Selected home">
         <div
           class="u-sheet u-sheet--inline u-map__sheet"
+          data-u-sheet-inline-from="64em"
           id="map-sheet"
           aria-labelledby="map-sheet-title"
           data-u-scroll-lock

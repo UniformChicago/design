@@ -1,8 +1,8 @@
 /* Property search: the map-and-list layout. A compact app bar (search, filter chips, the result headline and the
-   shortlist count) sits over a full-height layout. From 48em the list of listing cards (u-card--horizontal)
-   sits beside a map; selecting a home replaces that pane with its details. On a
-   phone the map comes first with a peek row of cards under it, a pinned Map | List switch in thumb reach,
-   and the details are the kit's sheet. */
+   shortlist count) sits over a full-height layout. From 64em (a laptop) the list of listing cards
+   (u-card--horizontal) sits beside a map; selecting a home replaces that pane with its details. On a phone or
+   a tablet it is one or the other: a pinned Map | List switch in thumb reach chooses, the map shows only its
+   markers once it is live (a marker opens the home's details), and the details are the kit's sheet. */
 /* The custom element wraps the static markup and adds no box of its own. */
 u-map-list {
   display: block;
@@ -282,8 +282,8 @@ u-map-list {
   font-variant-numeric: tabular-nums;
 }
 
-/* From 48em the details replace the map pane; their body scrolls below the header. */
-@media (min-width: 48em) {
+/* From 64em the details replace the map pane; their body scrolls below the header. */
+@media (min-width: 64em) {
   .u-map__views,
   .u-map__dismiss {
     display: none;
@@ -343,7 +343,7 @@ u-map-list {
 /* Phones: the details are a real u-sheet (sheet.css, interactions/parts/sheet.js): the script wraps the sheet
    in its dialog where it is written, so the section is only its place-holder, and it brings the snap positions,
    the grab handle, the close button and the inert page. Only the look of the content is the map's. */
-@media (max-width: 47.99em) {
+@media (max-width: 63.99em) {
   [data-u-map-back] {
     display: none;
   }
@@ -375,7 +375,7 @@ u-map-list {
     margin-inline: calc(var(--u-space-5) * -1);
   }
 
-  /* Map first: the results become a peek row over the map's bottom edge, above the pinned switch. */
+  /* Map first, with the Map | List switch pinned over its bottom edge. */
   [data-u-map-list] {
     --u-map-height: clamp(26rem, calc(100dvh - 22rem), 60rem);
   }
@@ -404,41 +404,6 @@ u-map-list {
   .u-map__layout {
     grid-template-columns: minmax(0, 1fr);
     position: relative;
-  }
-  .u-map__layout[data-u-view="both"] .u-map__stage {
-    grid-area: 1 / 1;
-  }
-  .u-map__layout[data-u-view="both"] .u-map__results {
-    grid-area: 1 / 1;
-    align-self: end;
-    z-index: var(--u-z-float);
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: 86%;
-    overflow-x: auto;
-    overflow-y: hidden;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding: 0 var(--u-space-3);
-    margin-block-end: 4.5rem;
-    scroll-padding-inline: var(--u-space-3);
-    gap: var(--u-space-3);
-  }
-  .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
-    /* A flex row (the Playground's preview frame makes one) gives each card its own width. */
-    flex: 0 0 86%;
-    min-inline-size: 0;
-    --u-card-ratio: 16 / 7;
-    scroll-snap-align: start;
-    background: var(--u-color-surface-raised);
-    box-shadow: var(--u-elevation-2);
-  }
-  .u-map__layout[data-u-view="both"] .u-map__results > .u-empty {
-    grid-column: 1;
-    background: var(--u-color-surface-raised);
-    box-shadow: var(--u-elevation-2);
-    padding: var(--u-space-4);
-    border-radius: var(--u-radius-md);
   }
   .u-map__layout[data-u-view="list"] .u-map__stage {
     /* The inline details dialog lives here too: hiding the stage would hide its open sheet. */
@@ -502,41 +467,7 @@ u-map-list {
   }
 }
 
-/* Compact previews are designed for a phone rail, independently of full listing cards. */
-@media (max-width: 47.99em) {
-  .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
-    display: grid;
-    grid-template-columns: 32% minmax(0, 1fr);
-    align-items: stretch;
-  }
-  .u-map__layout[data-u-view="both"] .u-map__results > .u-card > .u-card__media {
-    inline-size: 100%;
-    block-size: 100%;
-    min-inline-size: 0;
-    aspect-ratio: auto;
-    align-self: stretch;
-  }
-  .u-map__layout[data-u-view="both"] .u-card__body {
-    padding: var(--u-space-3);
-    gap: var(--u-space-2);
-  }
-  .u-map__layout[data-u-view="both"] .u-card__price {
-    font-size: var(--u-font-size-heading);
-  }
-  .u-map__layout[data-u-view="both"] .u-card__title {
-    font-size: var(--u-font-size-body);
-  }
-  .u-map__layout[data-u-view="both"] .u-card__facts {
-    gap: var(--u-space-1) var(--u-space-2);
-  }
-  .u-map__layout[data-u-view="both"] .u-card__facts > li + li::before {
-    content: none;
-  }
-  .u-map__layout[data-u-view="both"] .u-card__meta {
-    font-size: var(--u-font-size-small);
-  }
-}
-@media (min-width: 48em) {
+@media (min-width: 64em) {
   [data-u-map-back] {
     flex: none;
     margin-inline-start: auto;
@@ -581,7 +512,7 @@ u-map-list {
   min-block-size: 100%;
   padding-block: var(--u-space-3);
 }
-@media (min-width: 48em) {
+@media (min-width: 64em) {
   .u-map__selection > .u-map__sheet > .u-map__detail {
     flex: 1 1 0;
     min-block-size: 0;
@@ -597,7 +528,7 @@ u-map-list {
     padding-block-start: var(--u-space-3);
   }
 }
-@media (max-width: 47.99em) {
+@media (max-width: 63.99em) {
   /* Photo first on a phone: the details reach out to the 16px page gutter, past the sheet's own padding, and
      the facts step back in so they still line up with the title. */
   .u-map__sheet > .u-map__detail {
@@ -606,6 +537,93 @@ u-map-list {
     margin-inline: calc(var(--u-space-4) - var(--u-overlay-pad));
     /* At its top a downward drag passes to the sheet, so the finger can still pull the sheet down and away. */
     overscroll-behavior-y: auto;
+  }
+}
+/* A tablet keeps the map with a peek row of compact cards over its bottom edge, above the pinned switch; a
+   phone has room for one or the other, so its map view is the map alone. */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .u-map__layout[data-u-view="both"] .u-map__stage {
+    grid-area: 1 / 1;
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: var(--u-z-float);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0 var(--u-space-3);
+    margin-block-end: 4.5rem;
+    scroll-padding-inline: var(--u-space-3);
+    gap: var(--u-space-3);
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
+    /* A flex row (the Playground's preview frame makes one) gives each card its own width. */
+    flex: 0 0 86%;
+    min-inline-size: 0;
+    --u-card-ratio: 16 / 7;
+    scroll-snap-align: start;
+    background: var(--u-color-surface-raised);
+    box-shadow: var(--u-elevation-2);
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-empty {
+    grid-column: 1;
+    background: var(--u-color-surface-raised);
+    box-shadow: var(--u-elevation-2);
+    padding: var(--u-space-4);
+    border-radius: var(--u-radius-md);
+  }
+
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-card > .u-card__media {
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .u-map__layout[data-u-view="both"] .u-card__body {
+    padding: var(--u-space-3);
+    gap: var(--u-space-2);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__price {
+    font-size: var(--u-font-size-heading);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__title {
+    font-size: var(--u-font-size-body);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__facts {
+    gap: var(--u-space-1) var(--u-space-2);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__facts > li + li::before {
+    content: none;
+  }
+  .u-map__layout[data-u-view="both"] .u-card__meta {
+    font-size: var(--u-font-size-small);
+  }
+}
+/* A phone: map or list, never both. Once the map is live the map view shows only the map and its markers;
+   until then (loading, failed, or no script) the cards stay under it, so the homes are always reachable. */
+@media (max-width: 47.99em) {
+  .u-map__layout[data-u-view="both"]:has(.u-map__surface[data-u-state="ready"]) .u-map__results {
+    display: none;
+  }
+}
+/* A tablet shows the details in the sheet's side drawer (48em to 64em): they fill its height, so the actions
+   sit at its foot. */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .u-map__sheet > .u-map__detail {
+    flex: 1 1 0;
+    block-size: auto;
+    min-block-size: 0;
   }
   .u-map__detail > .u-map__photos {
     margin-inline: 0;
@@ -617,7 +635,7 @@ u-map-list {
 }
 
 /* Reserve a compact title row; photo actions float instead of consuming another layout row. */
-@media (min-width: 48em) {
+@media (min-width: 64em) {
   .u-map__selection > .u-map__sheet {
     padding: var(--u-space-3);
   }
