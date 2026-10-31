@@ -514,7 +514,7 @@ addEventListener(
 );
 update();
 
-for (const link of document.querySelectorAll(".h-hero__next, .h-rail a")) {
+for (const link of document.querySelectorAll(".h-opening__next, .h-rail a")) {
   link.addEventListener("click", (event) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     const scene = scenes.find((item) => `#${item.id}` === link.hash);

@@ -91,9 +91,9 @@ test("every docs page and pattern with headings has one h1 first and no skipped 
 
 test("the docs home page leads with a page title, and examples never use a heading as a type specimen", () => {
   const home = read("_site/index.html");
-  // The first heading in the home's main is its page title, Uniform Design.
+  // The opening concept has one page heading; the recorded demo follows it.
   const main = home.slice(home.indexOf('<main id="main"'));
   const first = main.match(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/)?.[0] ?? "";
-  assert.match(first, /^<h1 class="u-page-title[^"]*">\s*Uniform Design/);
+  assert.match(first, /^<h1 id="h-idea-title">Build the real estate tool you have in mind\./);
   assert.doesNotMatch(read("site/examples/typography.html"), /<h[1-6]/);
 });

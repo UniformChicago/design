@@ -13,7 +13,6 @@
     <link rel="stylesheet" href="shell.css" />
     <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="home.css" />
-    <link rel="stylesheet" href="home-brands.css" />
     <script src="theme.js"></script>
     <script src="home-links.js"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
@@ -21,37 +20,44 @@
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
-    <canvas id="atmosphere" class="u-atmosphere h-atmosphere" aria-hidden="true"></canvas>
 
     <main id="main" class="h-main u-shell-layout">
-      <header class="h-hero" id="h-promise" data-h-scene>
-        <div class="h-hero__body">
-          <h1 class="u-page-title h-hero__title">
-            Uniform Design<span class="u-dot" aria-hidden="true"></span>
-          </h1>
-          <p class="h-hero__promise">The design system for real estate products built with coding agents.</p>
-          <p class="u-cluster h-hero__actions">
-            <a class="u-button" href="#get-started">Install</a>
-            <a class="u-button u-button--quiet" href="components/">Browse components</a>
+      <section class="h-opening" id="h-idea" aria-labelledby="h-idea-title" data-h-scene>
+        <div class="h-opening__message">
+          <h1 id="h-idea-title">Build the real estate tool you have in mind.</h1>
+          <p>
+            Give your coding agent a brief. Uniform supplies the components, interactions and design rules.
           </p>
         </div>
-      </header>
+        <div class="h-opening__brief">
+          <p class="u-group-label">The idea</p>
+          <p class="h-opening__request">A buyer needs to send three documents before making an offer.</p>
+          <ul class="h-opening__documents" role="list">
+            <li>
+              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file" /></svg
+              >Pre-approval letter
+            </li>
+            <li>
+              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file" /></svg>Proof of
+              funds
+            </li>
+            <li>
+              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file" /></svg>Photo ID
+            </li>
+          </ul>
+          <p class="u-hint">
+            Show what’s missing. Let them upload from their phone. Submit when everything is in.
+          </p>
+        </div>
+        <a class="h-opening__next" href="#h-run"
+          >Watch the agent build it<svg class="u-icon" aria-hidden="true">
+            <use href="dist/icons.svg#u-icon-arrow-down" /></svg
+        ></a>
+      </section>
 
       <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
-        <div class="h-chapter__copy">
-          <h2 class="h-chapter__title" id="h-agent-title">One brief, one agent, a working page</h2>
-          <p class="h-chapter__line">An agent builds a page from the kit</p>
-          <p class="h-chapter__link">
-            <a class="h-chapter__a" href="agent/"
-              >See what an agent can read <span aria-hidden="true">→</span></a
-            >
-          </p>
-        </div>
+        <h2 class="u-sr" id="h-agent-title">From the brief to a working page</h2>
         <div class="h-demo h-demo--wide" data-h-demo="run" aria-label="Replay of a recorded agent run">
-          <p class="h-run__label">
-            Replay of a recorded run · 30 October 2026 · Claude Sonnet 5.5 · about 4 minutes, replayed in
-            <span data-h-seconds>7</span> seconds
-          </p>
           <div class="h-demo__stage h-run">
             <div class="h-run__chat">
               <p class="h-run__who">You asked</p>
@@ -135,6 +141,10 @@
             </div>
           </div>
           <div class="h-demo__foot">
+            <p class="h-run__label">
+              Replay of a recorded run · 30 October 2026 · Claude Sonnet 5.5 · about 4 minutes, replayed in
+              <span data-h-seconds>7</span> seconds
+            </p>
             <p class="h-demo__result">Written with the kit's classes, checks clean</p>
             <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
               <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
@@ -171,460 +181,6 @@ node /path/to/design/mcp/stdio.mjs
         </div>
       </section>
 
-      <!-- Find a home: five homes, a price filter and a search narrow to two; one is saved. -->
-      <section class="h-chapter" id="h-find" aria-labelledby="h-find-title" data-h-scene>
-        <div class="h-chapter__copy">
-          <h2 class="h-chapter__title" id="h-find-title">A search that narrows as you type</h2>
-          <p class="h-chapter__line">Search, filters, a count and cards</p>
-          <p class="h-chapter__link">
-            <a class="h-chapter__a" href="playground/#map-list"
-              >Open the map search in Playground <span aria-hidden="true">→</span></a
-            >
-          </p>
-        </div>
-        <div class="h-demo" data-h-demo="find" aria-label="Demo: searching five homes">
-          <div class="h-demo__stage">
-            <div class="h-find__controls" inert>
-              <form class="u-search h-find__search" role="search" action="playground/#map-list">
-                <label class="u-sr" for="h-find-q">Search homes</label>
-                <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true">
-                  <use href="dist/icons.svg#u-icon-search" />
-                </svg>
-                <input
-                  class="u-search__input"
-                  id="h-find-q"
-                  name="q"
-                  type="search"
-                  placeholder="Neighborhood or name"
-                  autocomplete="off"
-                  value="brick"
-                  data-h-type="brick"
-                  data-h-at="3"
-                />
-              </form>
-              <button class="u-button u-button--quiet h-find__filters h-narrow" type="button">
-                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-list-filter" /></svg>
-                <span class="h-swap"
-                  ><span data-h-to="2">Filters</span><span data-h-at="2">Filters · 1</span></span
-                >
-              </button>
-              <div class="u-field h-find__price h-wide">
-                <label class="u-sr" for="h-find-price">Price</label>
-                <span class="u-select"
-                  ><select id="h-find-price" data-h-select="all 600000-900000" data-h-select-at="2">
-                    <option value="all">Any price</option>
-                    <option value="600000-900000" selected>$600K to $900K</option>
-                  </select></span
-                >
-              </div>
-            </div>
-            <p class="h-find__count">
-              <span class="h-wide" data-h-to="2">5 homes</span>
-              <span class="h-narrow" data-h-to="3">3 homes</span>
-              <span class="h-wide" data-h-at="2" data-h-to="3">3 homes</span>
-              <span data-h-at="3">2 homes match</span>
-            </p>
-            <div class="h-find__results" data-u-region>
-              <div class="h-find__skeletons" data-u-loading aria-hidden="true" data-h-to="1" hidden>
-                <div class="u-skeleton u-skeleton--block"></div>
-                <div class="u-skeleton u-skeleton--block"></div>
-                <div class="u-skeleton u-skeleton--block h-wide"></div>
-                <div class="u-skeleton u-skeleton--block h-wide"></div>
-              </div>
-              <ul class="h-find__cards" role="list" aria-label="Matching homes" tabindex="0">
-                <li data-h-at="1" data-h-out="2" class="h-wide" hidden>
-                  <article class="u-card">
-                    <div class="u-card__media">
-                      <img
-                        src="media/courtyard/exterior-480.webp"
-                        alt=""
-                        width="480"
-                        height="360"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="u-card__body">
-                      <div class="u-card__head">
-                        <p class="u-card__price">$1,180,000</p>
-                        <span class="u-tag u-card__status u-tag--info">Coming soon</span>
-                      </div>
-                      <h3 class="u-card__title">
-                        <a class="u-card__link" href="playground/#map-list"
-                          >The Cedar &amp; Glass Courtyard Residence</a
-                        >
-                      </h3>
-                      <p class="u-card__meta">Ravine Bluffs</p>
-                    </div>
-                  </article>
-                </li>
-                <li data-h-at="1" data-h-out="2" class="h-wide" hidden>
-                  <article class="u-card">
-                    <div class="u-card__media">
-                      <img
-                        src="media/condo/exterior-480.webp"
-                        alt=""
-                        width="480"
-                        height="360"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="u-card__body">
-                      <div class="u-card__head">
-                        <p class="u-card__price">$515,000</p>
-                        <span class="u-tag u-card__status u-tag--info">Under contract</span>
-                      </div>
-                      <h3 class="u-card__title">
-                        <a class="u-card__link" href="playground/#map-list"
-                          >The Lakeshore Mid-Rise Residence</a
-                        >
-                      </h3>
-                      <p class="u-card__meta">Harbor Commons</p>
-                    </div>
-                  </article>
-                </li>
-                <li data-h-at="1" data-h-out="3" hidden>
-                  <article class="u-card">
-                    <div class="u-card__media">
-                      <img
-                        src="media/greystone/exterior-480.webp"
-                        alt=""
-                        width="480"
-                        height="360"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="u-card__body">
-                      <div class="u-card__head">
-                        <p class="u-card__price">$890,000</p>
-                        <span class="u-tag u-card__status u-tag--ok">Active</span>
-                      </div>
-                      <h3 class="u-card__title">
-                        <a class="u-card__link" href="playground/#map-list"
-                          >The Limestone Two-Flat Greystone</a
-                        >
-                      </h3>
-                      <p class="u-card__meta">Founders Square</p>
-                    </div>
-                  </article>
-                </li>
-                <li data-h-at="1">
-                  <article class="u-card">
-                    <div class="u-card__media">
-                      <img
-                        src="media/bungalow/exterior-front-480.webp"
-                        alt=""
-                        width="480"
-                        height="360"
-                        loading="lazy"
-                      />
-                    </div>
-                    <div class="u-card__body">
-                      <div class="u-card__head">
-                        <p class="u-card__price">$645,000</p>
-                        <span class="u-tag u-card__status u-tag--warn">Pending</span>
-                      </div>
-                      <h3 class="u-card__title">
-                        <a class="u-card__link" href="playground/#map-list">The Northfield Brick Bungalow</a>
-                      </h3>
-                      <p class="u-card__meta">Maple Grove Park</p>
-                    </div>
-                  </article>
-                </li>
-                <li data-h-at="1">
-                  <article class="u-card">
-                    <div class="u-card__media">
-                      <img
-                        src="media/townhouse/exterior-480.webp"
-                        alt=""
-                        width="480"
-                        height="360"
-                        loading="lazy"
-                      />
-                      <div class="u-card__tools">
-                        <button
-                          type="button"
-                          class="u-icon-button u-icon-button--overlay"
-                          aria-pressed="true"
-                          aria-label="Save The Charcoal &amp; Brick Rowhouse"
-                          data-h-save
-                          data-h-pressed-at="4"
-                        >
-                          <svg class="u-icon" aria-hidden="true" focusable="false">
-                            <use href="dist/icons.svg#u-icon-bookmark"></use>
-                          </svg>
-                        </button>
-                      </div>
-                    </div>
-                    <div class="u-card__body">
-                      <div class="u-card__head">
-                        <p class="u-card__price">$765,000</p>
-                        <span class="u-tag u-card__status u-tag--ok">Active</span>
-                      </div>
-                      <h3 class="u-card__title">
-                        <a class="u-card__link" href="playground/#map-list"
-                          >The Charcoal &amp; Brick Rowhouse</a
-                        >
-                      </h3>
-                      <p class="u-card__meta">Canal District</p>
-                    </div>
-                  </article>
-                </li>
-              </ul>
-            </div>
-            <p class="h-find__saved" data-h-at="4">Saved The Charcoal &amp; Brick Rowhouse to your list</p>
-          </div>
-          <div class="h-demo__foot">
-            <p class="h-demo__result">2 homes match, the Rowhouse is saved</p>
-            <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
-              <span>Replay</span>
-            </button>
-          </div>
-          <p class="u-hint h-demo__note">
-            Example data: Draftline Realty is fictional and its photos are AI-generated.
-          </p>
-        </div>
-      </section>
-
-      <!-- Move the deal forward: the same Rowhouse in the broker's view. -->
-      <section class="h-chapter" id="h-deal" aria-labelledby="h-deal-title" data-h-scene>
-        <div class="h-chapter__copy">
-          <h2 class="h-chapter__title" id="h-deal-title">Every step of a deal stays in view</h2>
-          <p class="h-chapter__line">An offer, its steps and its documents</p>
-          <p class="h-chapter__link">
-            <a class="h-chapter__a" href="playground/#status-dashboard"
-              >Open the broker dashboard in Playground <span aria-hidden="true">→</span></a
-            >
-          </p>
-        </div>
-        <div class="h-demo" data-h-demo="deal" aria-label="Demo: moving one deal forward">
-          <div class="h-demo__stage">
-            <div class="h-deal__head">
-              <img
-                class="h-deal__photo"
-                src="media/townhouse/exterior-480.webp"
-                alt=""
-                width="480"
-                height="360"
-                loading="lazy"
-              />
-              <div>
-                <h3 class="h-deal__title">The Charcoal &amp; Brick Rowhouse</h3>
-                <p class="u-hint">Canal District · $765,000 · Draftline Realty</p>
-              </div>
-            </div>
-            <div class="h-deal__grid">
-              <section class="h-deal__block" aria-labelledby="h-deal-offer">
-                <h3 class="u-group-label" id="h-deal-offer">Offer</h3>
-                <ul class="u-task-list" role="list">
-                  <li>
-                    <div>
-                      <strong>Offer at $758,000</strong>
-                      <p class="u-hint">From the buyer, closing in 30 days</p>
-                    </div>
-                    <span class="h-swap"
-                      ><span class="u-tag u-tag--warn" data-h-to="1">Pending</span
-                      ><span class="u-tag u-tag--ok" data-h-at="1">Accepted</span></span
-                    >
-                  </li>
-                </ul>
-                <ol class="u-step-list" aria-label="Steps to closing">
-                  <li data-h-current="0-2" data-h-complete="2" data-h-progress="0.55" data-u-complete="true">
-                    Offer
-                  </li>
-                  <li data-h-current="2" data-h-progress="0.1>0.4" aria-current="step">Inspection</li>
-                  <li>Documents</li>
-                  <li>Closing</li>
-                </ol>
-              </section>
-              <section class="h-deal__block" aria-labelledby="h-deal-activity">
-                <h3 class="u-group-label" id="h-deal-activity">Activity</h3>
-                <ol class="u-activity">
-                  <li data-h-at="3">
-                    <strong>Offer accepted</strong>
-                    <p>The sellers accepted $758,000 and the inspection was scheduled</p>
-                    <small>Today, 9:40 AM</small>
-                  </li>
-                  <li>
-                    <strong>Offer received</strong>
-                    <p>The buyer offered $758,000 with a 30-day close</p>
-                    <small>Yesterday</small>
-                  </li>
-                </ol>
-              </section>
-            </div>
-            <details class="h-docs" open data-h-expand="4">
-              <summary>3 documents need review</summary>
-              <ul class="u-task-list" role="list">
-                <li>
-                  <div>
-                    <strong>Pre-approval letter</strong>
-                    <p class="u-hint">Uploaded by the buyer</p>
-                  </div>
-                  <a class="u-button u-button--quiet" href="playground/#status-dashboard">Review</a>
-                </li>
-                <li>
-                  <div>
-                    <strong>Disclosure</strong>
-                    <p class="u-hint">Signed by the sellers</p>
-                  </div>
-                  <a class="u-button u-button--quiet" href="playground/#status-dashboard">Review</a>
-                </li>
-                <li>
-                  <div>
-                    <strong>Inspection report</strong>
-                    <p class="u-hint">Uploaded by the inspector</p>
-                  </div>
-                  <a class="u-button u-button--quiet" href="playground/#status-dashboard">Review</a>
-                </li>
-              </ul>
-            </details>
-            <p class="h-deal__actions h-narrow">
-              <a class="u-button" href="playground/#status-dashboard">Review 3 documents</a>
-            </p>
-          </div>
-          <div class="h-demo__foot">
-            <p class="h-demo__result">Offer accepted, 3 documents to review</p>
-            <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
-              <span>Replay</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Make it yours: four brands, each checked for contrast in light and dark. -->
-      <section class="h-chapter h-theme" id="h-theme" aria-labelledby="h-theme-title" data-h-scene>
-        <div class="h-chapter__copy">
-          <h2 class="h-chapter__title" id="h-theme-title">Your brand, checked for contrast</h2>
-          <p class="h-chapter__line">Three colors in, one stylesheet out</p>
-          <p class="h-chapter__link">
-            <a class="h-chapter__a" href="theme/">Make your theme <span aria-hidden="true">→</span></a>
-          </p>
-        </div>
-        <div class="h-demo" data-h-demo="brand" aria-label="Demo: four brands on one card">
-          <div class="h-demo__stage h-brandscene">
-            <div class="h-brandscene__pick">
-              <fieldset class="h-palettes">
-                <legend class="u-group-label">Try a brand</legend>
-                <label class="h-palette" data-h-brand="uniform" data-u-brand="uniform"
-                  ><input type="radio" name="h-palette" value="uniform" checked /><span
-                    class="h-palette__dots"
-                    aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  ><span>Uniform</span></label
-                >
-                <label class="h-palette" data-h-brand="lakeshore" data-u-brand="lakeshore"
-                  ><input type="radio" name="h-palette" value="lakeshore" /><span
-                    class="h-palette__dots"
-                    aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  ><span>Lakeshore</span></label
-                >
-                <label class="h-palette" data-h-brand="prairie" data-u-brand="prairie"
-                  ><input type="radio" name="h-palette" value="prairie" /><span
-                    class="h-palette__dots"
-                    aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  ><span>Prairie</span></label
-                >
-                <label class="h-palette" data-h-brand="brick" data-u-brand="brick"
-                  ><input type="radio" name="h-palette" value="brick" /><span
-                    class="h-palette__dots"
-                    aria-hidden="true"
-                    ><span></span><span></span><span></span></span
-                  ><span>Brick</span></label
-                >
-              </fieldset>
-              <ul class="h-checks" role="list" data-h-checks>
-                <li>
-                  <span class="u-tag u-tag--ok">AA</span> Button text <strong data-h-ratio="button"></strong>
-                </li>
-                <li>
-                  <span class="u-tag u-tag--ok">AA</span> Body text <strong data-h-ratio="text"></strong>
-                </li>
-                <li><span class="u-tag u-tag--ok">AA</span> Links <strong data-h-ratio="link"></strong></li>
-              </ul>
-              <p class="h-file">
-                <span class="h-file__name"><span data-h-file>uniform</span>.css</span>
-                <span class="u-hint"
-                  >Every role solved for light, dark and more contrast. <span data-h-size></span
-                ></span>
-              </p>
-            </div>
-            <div class="h-brandscene__specimens" data-h-specimens>
-              <div
-                class="h-spec"
-                data-u-theme="light"
-                data-u-brand="uniform"
-                role="group"
-                aria-label="Light"
-                data-h-active
-              >
-                <p class="u-hint">Light</p>
-                <article class="u-card">
-                  <div class="u-card__media">
-                    <img
-                      src="media/townhouse/exterior-480.webp"
-                      alt=""
-                      width="480"
-                      height="360"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div class="u-card__body">
-                    <div class="u-card__head">
-                      <p class="u-card__price">$765,000</p>
-                      <span class="u-tag u-card__status u-tag--ok">Active</span>
-                    </div>
-                    <p class="u-card__title">The Charcoal &amp; Brick Rowhouse</p>
-                    <p class="u-card__meta">Canal District</p>
-                  </div>
-                </article>
-                <p class="u-cluster">
-                  <span class="u-button" data-h-measure="button">Request a tour</span>
-                  <a href="#h-theme" data-h-measure="link">See the floor plan</a>
-                </p>
-              </div>
-              <div class="h-spec" data-u-theme="dark" data-u-brand="uniform" role="group" aria-label="Dark">
-                <p class="u-hint">Dark</p>
-                <article class="u-card">
-                  <div class="u-card__media">
-                    <img
-                      src="media/townhouse/exterior-480.webp"
-                      alt=""
-                      width="480"
-                      height="360"
-                      loading="lazy"
-                    />
-                  </div>
-                  <div class="u-card__body">
-                    <div class="u-card__head">
-                      <p class="u-card__price">$765,000</p>
-                      <span class="u-tag u-card__status u-tag--ok">Active</span>
-                    </div>
-                    <p class="u-card__title">The Charcoal &amp; Brick Rowhouse</p>
-                    <p class="u-card__meta">Canal District</p>
-                  </div>
-                </article>
-                <p class="u-cluster">
-                  <span class="u-button" data-h-measure="button">Request a tour</span>
-                  <a href="#h-theme" data-h-measure="link">See the floor plan</a>
-                </p>
-              </div>
-            </div>
-          </div>
-          <div class="h-demo__foot">
-            <p class="h-demo__result">Four brands, every pair passes AA</p>
-            <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
-              <span>Replay</span>
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Build with an agent: a replay of one recorded run. -->
       <dialog class="u-dialog h-dialog" id="h-run-dialog" aria-labelledby="h-run-dialog-title">
         <header class="u-overlay__header">
           <h2 class="u-overlay__title" id="h-run-dialog-title">The page the agent built</h2>
@@ -640,15 +196,6 @@ node /path/to/design/mcp/stdio.mjs
       <section class="h-finale" id="get-started" aria-labelledby="h-start-title" data-h-scene>
         <canvas class="u-atmosphere h-finale__atmosphere" aria-hidden="true" data-h-atmosphere></canvas>
         <div class="h-finale__body">
-          <div class="h-tally" data-h-tally hidden>
-            <p class="h-tally__line" data-h-tally-line></p>
-            <ol class="h-tally__marks" aria-label="The demos">
-              <li><a href="#h-find" data-h-mark="h-find">Find a home</a></li>
-              <li><a href="#h-deal" data-h-mark="h-deal">Move the deal</a></li>
-              <li><a href="#h-theme" data-h-mark="h-theme">Make it yours</a></li>
-              <li><a href="#h-run" data-h-mark="h-run">Build with an agent</a></li>
-            </ol>
-          </div>
           <h2 class="h-finale__title" id="h-start-title">
             Start building<span class="u-dot" aria-hidden="true"></span>
           </h2>

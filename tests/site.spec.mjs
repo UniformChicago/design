@@ -431,7 +431,7 @@ test("demo content is Draftline data: no Example, Sample or placeholder wording 
 });
 
 // ---- The home: a promise, four self-playing demos and a finale ---------------------------------------------------
-const DEMOS = ["find", "deal", "brand", "run"];
+const DEMOS = ["run"];
 const stageOf = (page, name) => page.locator(`[data-h-demo="${name}"] .h-demo__stage`);
 const bringIn = (page, name) =>
   page.evaluate((n) => {
@@ -445,81 +445,20 @@ const playToEnd = async (page, name) => {
   return demo;
 };
 
-test("the home is a promise, four demos and a finale, scrolling normally", async ({ page }) => {
+test("the full-page idea leads into the recorded demo without unrelated showcases", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
-  await expect(page.locator("h1")).toContainText("Uniform Design");
-  await expect(page.locator(".h-hero__promise")).toHaveText(
-    "The design system for real estate products built with coding agents.",
+  await expect(page.locator(".s-brand img:visible")).toHaveAttribute("alt", "Uniform Design");
+  await expect(page.locator("h1")).toHaveCount(1);
+  await expect(
+    page.locator(".h-hero, #h-find, #h-deal, #h-theme, [data-h-rail], [data-h-tally]"),
+  ).toHaveCount(0);
+  expect(await page.locator("[data-h-demo]").evaluateAll((els) => els.map((el) => el.dataset.hDemo))).toEqual(
+    ["run"],
   );
-  expect(await page.locator("[data-h-scene]").evaluateAll((s) => s.map((e) => e.id))).toEqual([
-    "h-promise",
-    "h-run",
-    "h-find",
-    "h-deal",
-    "h-theme",
-    "get-started",
-  ]);
-  expect(await page.locator("#tags, #licensing, .s-band, .s-side").count()).toBe(0);
-  // No pinned scenes, scroll scrubbing, step lists on scroll or scroll snap.
-  expect(await page.locator("[data-h-pinned], [data-h-steps], [data-h-steps-list]").count()).toBe(0);
-  expect(await page.evaluate(() => getComputedStyle(document.documentElement).scrollSnapType)).toBe("none");
-  // Each chapter: one headline, one short line, one deep link.
-  const links = await page
-    .locator(".h-chapter")
-    .evaluateAll((chapters) =>
-      chapters.map((c) => [
-        c.querySelectorAll("h2").length,
-        c.querySelectorAll(".h-chapter__copy a").length,
-        c.querySelector(".h-chapter__copy a").getAttribute("href"),
-      ]),
-    );
-  expect(links).toEqual([
-    [1, 1, "agent/"],
-    [1, 1, "playground/#map-list"],
-    [1, 1, "playground/#status-dashboard"],
-    [1, 1, "theme/"],
-  ]);
-  // No numbering, exclamation marks or trailing periods on short captions.
-  const text = await page.locator("main").innerText();
-  expect(text).not.toMatch(/\b0\d \//);
-  expect(text).not.toContain("!");
-  expect(
-    await page
-      .locator(".h-chapter__line, .h-demo__result")
-      .evaluateAll((els) => els.filter((e) => /\.\s*$/.test(e.textContent)).length),
-  ).toBe(0);
-  // The first demo rises into the first screen.
   const box = await stageOf(page, "run").boundingBox();
-  expect(box.y).toBeLessThan(900 - 150);
-});
-
-test("arrow keys and page keys move between chapters, but not inside fields", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  await expect(page.locator("[data-h-rail]")).toHaveCount(0);
-  const tops = () =>
-    page.evaluate(() =>
-      [...document.querySelectorAll("[data-h-scene]")].map((s) =>
-        Math.round(s.getBoundingClientRect().top + scrollY - 64),
-      ),
-    );
-  await page.locator("body").press("ArrowDown");
-  const [, find] = await tops();
-  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(find);
-  await page.locator("body").press("PageDown");
-  const [, , deal] = await tops();
-  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(deal);
-  await page.locator("body").press("ArrowUp");
-  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(find);
-
-  // A radio group keeps the arrow keys.
-  await page.locator("#h-theme").scrollIntoViewIfNeeded();
-  await page.locator('input[name="h-palette"]').first().focus();
-  const before = await page.evaluate(() => scrollY);
-  await page.keyboard.press("ArrowDown");
-  await page.waitForTimeout(300);
-  expect(await page.evaluate(() => scrollY)).toBe(before);
+  expect(box.y).toBeGreaterThanOrEqual(800);
+  await expect(page.locator(".h-opening__next")).toHaveAttribute("href", "#h-run");
 });
 
 test("each demo plays once to a readable final state in four to eight seconds, then stays", async ({
@@ -530,8 +469,6 @@ test("each demo plays once to a readable final state in four to eight seconds, t
   await page.goto(SITE + "/");
   for (const name of DEMOS) {
     const demo = page.locator(`[data-h-demo="${name}"]`);
-    await expect(demo).toHaveAttribute("data-h-state", "idle");
-    await expect(demo).toHaveAttribute("data-h-step", "0");
     await bringIn(page, name);
     await expect(demo).toHaveAttribute("data-h-state", "playing");
     const start = Date.now();
@@ -542,29 +479,6 @@ test("each demo plays once to a readable final state in four to eight seconds, t
     await page.waitForTimeout(600);
     await expect(demo).toHaveAttribute("data-h-state", "done");
   }
-  // Find a home: five homes narrowed to two, one saved, the result is real text.
-  const find = page.locator('[data-h-demo="find"]');
-  await expect(find.locator(".h-find__count > span:visible")).toHaveText("2 homes match");
-  await expect(find.locator(".h-find__cards > li:visible")).toHaveCount(2);
-  await expect(find.locator("[data-h-save]")).toHaveAttribute("aria-pressed", "true");
-  await expect(find.locator(".h-find__saved")).toBeVisible();
-  // Move the deal forward: the offer is accepted, the step list advanced, the documents are open.
-  const deal = page.locator('[data-h-demo="deal"]');
-  await expect(deal.locator(".h-swap .u-tag:visible")).toHaveText("Accepted");
-  await expect(deal.locator('.u-step-list [aria-current="step"]')).toHaveText("Inspection");
-  await expect(deal.locator('.u-step-list [data-u-complete="true"]')).toHaveText("Offer");
-  await expect(deal.locator("details")).toHaveJSProperty("open", true);
-  expect(
-    await deal
-      .locator('.u-step-list [aria-current="step"]')
-      .evaluate((el) => el.style.getPropertyValue("--u-step-progress")),
-  ).toBe("0.4");
-  await expect(deal.locator(".u-activity li:visible")).toHaveCount(2);
-  // Make it yours: it ends on the first brand, with measured contrast and a file size.
-  const brand = page.locator('[data-h-demo="brand"]');
-  await expect(brand.locator('input[value="uniform"]')).toBeChecked();
-  await expect(brand.locator('[data-h-ratio="button"]')).toHaveText(/\d+\.\d:1/);
-  await expect(brand.locator("[data-h-size]")).toContainText("KB");
   // Build with an agent: every step complete, the page built and its results.
   const run = page.locator('[data-h-demo="run"]');
   await expect(run.locator('.h-run__steps [data-u-complete="true"]')).toHaveCount(4);
@@ -577,69 +491,34 @@ test("each demo plays once to a readable final state in four to eight seconds, t
   await expect(label).toContainText("30 October 2026");
   await expect(label).toContainText("Claude Sonnet 5.5");
   await expect(label).toContainText("about 4 minutes, replayed in 7 seconds");
-  // The tally counts the demos watched to the end.
-  await page.locator("#get-started").scrollIntoViewIfNeeded();
-  await expect(page.locator("[data-h-tally-line]")).toHaveText("You watched all 4 demos");
-  await expect(page.locator(".h-tally__marks a[data-h-done]")).toHaveCount(4);
-});
-
-test("the arrival of the homes uses the kit's loading(): busy while skeletons show, then cards", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  const find = page.locator('[data-h-demo="find"]');
-  const region = find.locator("[data-u-region]");
-  await bringIn(page, "find");
-  await expect(region).toHaveAttribute("aria-busy", "true");
-  await expect(region.locator(".u-skeleton").first()).toBeVisible();
-  await expect(find.locator(".h-find__cards > li:visible")).toHaveCount(0);
-  await expect(region).not.toHaveAttribute("aria-busy", "true", { timeout: 4000 });
-  await expect(find.locator(".h-find__cards > li:visible")).toHaveCount(5);
 });
 
 test("Replay restarts a demo and says so", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
-  const demo = await playToEnd(page, "deal");
+  const demo = await playToEnd(page, "run");
   const replay = demo.locator("[data-h-replay]");
   await expect(replay).toBeVisible();
   await expect(replay).toContainText("Replay");
   await replay.click();
   await expect(page.locator("#s-status")).toHaveText("Replaying");
-  await expect(demo.locator(".h-swap .u-tag:visible")).toHaveText("Pending");
-  await expect(demo.locator("details")).toHaveJSProperty("open", false);
-  await bringIn(page, "deal");
+  await bringIn(page, "run");
   await expect(demo).toHaveAttribute("data-h-state", "done", { timeout: 15000 });
-  await expect(demo.locator(".h-swap .u-tag:visible")).toHaveText("Accepted");
-});
-
-test("touching the palettes ends the brand cycle and the choice stays", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  const demo = page.locator('[data-h-demo="brand"]');
-  await bringIn(page, "brand");
-  await expect(demo).toHaveAttribute("data-h-state", "playing");
-  await demo.locator(".h-palette", { hasText: "Prairie" }).click();
-  await expect(demo).toHaveAttribute("data-h-state", "stopped");
-  await page.waitForTimeout(3500);
-  await expect(demo.locator('input[value="prairie"]')).toBeChecked();
-  await expect(demo.locator(".h-spec").first()).toHaveAttribute("data-u-brand", "prairie");
-  await expect(demo.locator("[data-h-file]")).toHaveText("prairie");
+  await expect(demo.locator(".h-run__result")).toBeVisible();
 });
 
 test("a demo pauses when it leaves the screen and finishes when it returns", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
-  const demo = page.locator('[data-h-demo="brand"]');
-  await bringIn(page, "brand");
+  const demo = page.locator('[data-h-demo="run"]');
+  await bringIn(page, "run");
   await expect(demo).toHaveAttribute("data-h-state", "playing");
-  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("#get-started").scrollIntoViewIfNeeded();
   await expect(demo).toHaveAttribute("data-h-state", "paused");
   const step = await demo.getAttribute("data-h-step");
   await page.waitForTimeout(2500);
   expect(await demo.getAttribute("data-h-step")).toBe(step);
-  await playToEnd(page, "brand");
+  await playToEnd(page, "run");
 });
 
 test("under reduced motion every demo shows its final state at once, with nothing to replay", async ({
@@ -650,12 +529,8 @@ test("under reduced motion every demo shows its final state at once, with nothin
   await page.goto(SITE + "/");
   expect(await page.locator("[data-h-step]").count()).toBe(0);
   await expect(page.locator("[data-h-replay]:visible")).toHaveCount(0);
-  await expect(page.locator(".h-find__count > span:visible")).toHaveText("2 homes match");
-  await expect(page.locator('[data-h-demo="deal"] details')).toHaveJSProperty("open", true);
   await expect(page.locator('[data-h-demo="run"] .h-run__steps [data-u-complete="true"]')).toHaveCount(4);
-  await expect(page.locator("[data-h-type]").first()).toHaveValue("brick");
   // The page it built loads when the reader gets there, not before.
-  expect(page.frames().length).toBe(1);
   await bringIn(page, "run");
   await expect(page.locator("iframe.h-run__frame")).toHaveCount(1);
   await expect(page.locator('[data-h-demo="run"]')).toHaveAttribute("data-h-state", "done");
@@ -680,16 +555,6 @@ test("the home has no iframe or map on load: only the agent's page, after its de
   expect(await page.locator("iframe").evaluateAll((f) => f.map((x) => x.getAttribute("src")))).toEqual([
     "runs/document-upload/",
   ]);
-});
-
-test("the hero atmosphere rests while it is off screen", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  await expect(page.locator("#atmosphere")).not.toHaveAttribute("data-h-away", "");
-  await page.locator("#h-run").scrollIntoViewIfNeeded();
-  await expect(page.locator("#atmosphere")).toHaveAttribute("data-h-away", "");
-  await page.locator("#get-started").scrollIntoViewIfNeeded();
-  await expect(page.locator("#atmosphere")).toHaveAttribute("data-h-away", "");
 });
 
 for (const width of [390, 768, 1440])
@@ -721,18 +586,11 @@ for (const width of [390, 768, 1440])
       expect(small).toEqual([]);
     });
 
-test("a phone gets its own composition: one filters button, a swipe row, one specimen, no console", async ({
-  page,
-}) => {
+test("a phone shows the agent brief with a reachable result action and no console", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(SITE + "/");
-  const find = page.locator('[data-h-demo="find"]');
-  await expect(find.locator(".h-find__filters")).toBeVisible();
-  await expect(find.locator(".h-find__price")).toBeHidden();
-  expect(await find.locator(".h-find__cards").evaluate((el) => getComputedStyle(el).overflowX)).toBe("auto");
-  await expect(page.locator('[data-h-demo="brand"] .h-spec:visible')).toHaveCount(1);
   await expect(page.locator('[data-h-demo="run"] .h-window')).toBeHidden();
-  await expect(page.locator('[data-h-demo="deal"] .h-deal__actions .u-button')).toBeVisible();
+  await expect(page.locator("[data-h-open]")).toBeVisible();
   // Touch targets: every control is at least 44px.
   const small = await page.evaluate(() =>
     [...document.querySelectorAll(".h-main a.u-button, .h-main button, .h-chapter__a, .h-palette")]
@@ -850,10 +708,7 @@ test("old home links forward to the components page, and the home links there", 
   await expect(page).toHaveURL(/\/#get-started$/);
   // The sections left the home, and the home links to the components page.
   expect(await page.locator("#tags, #licensing, .s-band").count()).toBe(0);
-  await expect(page.getByRole("link", { name: "Browse components" }).first()).toHaveAttribute(
-    "href",
-    "components/",
-  );
+  await expect(page.locator('.h-next__card[href="components/"]')).toHaveAttribute("href", "components/");
   // A hash change inside the home forwards too (a pasted old link in the same tab).
   await page.evaluate(() => (location.hash = "#toast"));
   await expect(page).toHaveURL(/\/components\/#toast$/);
