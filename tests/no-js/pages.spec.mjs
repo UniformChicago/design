@@ -25,16 +25,16 @@ for (const path of [
     ).toBe(true);
   });
 
-test("no-JS: the home links to the components page, from the entry cards and the header", async ({
-  page,
-}) => {
+test("no-JS: the home is its finished story and links to the components page", async ({ page }) => {
   await page.goto(SITE + "/");
-  await expect(page.getByRole("link", { name: "Browse all components" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Browse components" }).first()).toHaveAttribute(
     "href",
     "components/",
   );
-  await expect(page.locator('.s-want a[href="components/#tags"]')).toHaveCount(1);
-  await page.locator(".s-find__all a").click();
+  // Every scene shows its finished state: the brief in full, the live page, the install command.
+  await expect(page.locator("[data-h-type]")).toContainText("It must work well on a phone.");
+  await expect(page.locator("#get-started pre code")).toContainText("npm install");
+  await page.getByRole("link", { name: "Browse components" }).first().click();
   await expect(page).toHaveURL(/\/components\/$/);
   await expect(page.locator("#tags")).toHaveCount(1);
 });

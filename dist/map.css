@@ -825,6 +825,8 @@ u-map-list {
   padding: 0;
   background: none;
   pointer-events: none;
+
+  overflow: hidden;
 }
 
 .u-map__canvas a rect {

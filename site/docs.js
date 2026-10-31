@@ -1,38 +1,6 @@
-import { icon } from "./icons.js";
+import { say } from "./copy.js";
 // Docs-site enhancements: copy buttons and the current section in the sidebar (theme toggle: shell.js).
 // The page reads fine without it; the buttons stay hidden until this runs.
-const status = document.getElementById("s-status");
-const say = (text) => {
-  if (!status) return;
-  status.textContent = "";
-  setTimeout(() => (status.textContent = text), 50);
-};
-
-if (navigator.clipboard) {
-  for (const button of document.querySelectorAll("button[data-copy]")) {
-    button.innerHTML = icon("copy");
-    button.hidden = false;
-    let reset;
-    button.addEventListener("click", async () => {
-      const target = button.dataset.copyFrom && document.getElementById(button.dataset.copyFrom);
-      const text = target ? target.textContent : button.dataset.copy;
-      try {
-        await navigator.clipboard.writeText(text);
-        clearTimeout(reset);
-        button.innerHTML = icon("check");
-        button.dataset.copied = "true";
-        say(target ? "Copied to clipboard" : `Copied ${text}`);
-        reset = setTimeout(() => {
-          button.innerHTML = icon("copy");
-          delete button.dataset.copied;
-        }, 1500);
-      } catch {
-        say("Copy failed");
-      }
-    });
-  }
-}
-
 // Deep links: the browser's own jump on load is instant. Widgets mount and fonts load after it, so the
 // target is kept at the top until the person scrolls or the page settles. Clicks on in-page links
 // scroll smoothly (the stylesheet leaves reduced motion alone).

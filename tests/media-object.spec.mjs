@@ -110,15 +110,9 @@ for (const scheme of SCHEMES)
 
 for (const scheme of SCHEMES)
   for (const viewport of VIEWPORTS)
-    test(`the docs entry cards and the Playground picker follow the rule (${scheme}, ${viewport.width})`, async ({
-      page,
-    }) => {
+    test(`the Playground picker follows the rule (${scheme}, ${viewport.width})`, async ({ page }) => {
       await page.setViewportSize(viewport);
       await page.emulateMedia({ colorScheme: scheme });
-      await page.goto(`${SITE}/`);
-      const entries = await page.evaluate(rows);
-      expect(entries.map((r) => r.name)).toEqual(["Install", "Find a component", "Theme it"]);
-      expectRule(entries);
       // The pictogram list is on screen on a desktop and a tablet; a phone picks from a select instead.
       await page.goto(`${SITE}/playground/`);
       const picker = await page.evaluate(rows);

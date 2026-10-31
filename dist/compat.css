@@ -1831,6 +1831,8 @@ a.u-shell-icon svg,
   padding: 0;
   background: none;
   pointer-events: none;
+
+  overflow: hidden;
   }
   .u-map-canvas a rect {
   fill: var(--u-color-surface);

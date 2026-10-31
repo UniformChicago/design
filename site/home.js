@@ -1,4 +1,5 @@
 import { mountAtmosphere } from "./dist/waves.js";
+import "./copy.js";
 
 // The docs home tells its story in scenes. Each scene is its finished state in the flow until this script pins
 // it (a wide, tall enough screen without reduced motion): then the scene is a scroll track several screens long,
@@ -8,48 +9,86 @@ import { mountAtmosphere } from "./dist/waves.js";
 const main = document.querySelector(".h-main");
 const HEADER = 64;
 
+// Preview presentation is separate from the archived agent output and the kit components.
+const presentPreview = (preview, kind) => {
+  const doc = preview.contentDocument;
+  if (!doc?.head || doc.location.href === "about:blank") return;
+  doc.documentElement.dataset.hPreview = kind;
+  if (!doc.getElementById("h-preview-presentation")) {
+    const link = doc.createElement("link");
+    link.id = "h-preview-presentation";
+    link.rel = "stylesheet";
+    link.href = new URL("home-preview.css", location.href).href;
+    doc.head.append(link);
+  }
+  if (kind === "broker") {
+    const hero = doc.querySelector(".u-hero-action");
+    if (hero && !hero.querySelector("[data-h-review]")) {
+      const details = doc.createElement("details");
+      details.dataset.hReview = "";
+      const summary = doc.createElement("summary");
+      summary.textContent = "Review counteroffer";
+      details.append(summary);
+      for (const item of [...hero.children])
+        if (!item.classList.contains("u-hero-action__head")) details.append(item);
+      hero.append(details);
+    }
+  }
+};
+
 // ---- The live products ----------------------------------------------------------------------------------
 // One frame shows the chosen product at the chosen screen size, scaled to fit the column, in the chosen brand
 // and in this page's light or dark setting. Without this script the frame shows the home search at the
-// column's width, and the controls stay hidden.
-const controls = document.querySelector("[data-h-controls]");
+// column's width. Product interaction belongs in Playground.
 const box = document.querySelector("[data-h-frame]");
 const frame = box?.querySelector("iframe");
 const SIZES = { phone: [390, 780], tablet: [768, 900], desktop: [1280, 820] };
 const stage = {};
 
-if (controls && frame) {
-  controls.hidden = false;
-  const chosen = (name) => controls.querySelector(`input[name="${name}"]:checked`);
+if (frame) {
+  const selection = {
+    "h-device": box.parentElement.clientWidth < SIZES.tablet[0] ? "phone" : "desktop",
+    "h-product": "workflows/previews/map.html",
+    "h-brand": "uniform",
+  };
+  const chosen = (name) => ({ value: selection[name] });
   const dark = matchMedia("(prefers-color-scheme: dark)");
   const theme = () => document.documentElement.dataset.uTheme || (dark.matches ? "dark" : "light");
-
-  // A narrow column starts on the phone size, so the product is readable where the reader is.
-  if (box.parentElement.clientWidth < SIZES.tablet[0]) {
-    const phone = controls.querySelector('input[name="h-device"][value="phone"]');
-    if (phone) phone.checked = true;
-  }
-  // The screen size, at most the column's width and the room the scene leaves for it.
-  const fit = () => {
+  const viewport = box.parentElement;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let morph;
+  let dimensions = "";
+  // The stage reserves its space. Resize the real viewport once, then animate only the shell's transform.
+  const fit = (animate = false) => {
     const device = chosen("h-device")?.value;
     const [width, screen] = SIZES[device] ?? SIZES.desktop;
     const pinned = main?.hasAttribute("data-h-pinned");
-    const room = innerHeight - HEADER - (pinned ? 300 : 200);
-    let height = screen;
-    if (device === "desktop") {
-      // Never taller than the page it shows (a frame's scrollHeight is never less than the frame itself, so
-      // measure what the page draws).
-      const body = frame.contentDocument?.body;
-      const content =
-        body && Math.ceil(Math.max(...[...body.children].map((el) => el.getBoundingClientRect().bottom)));
-      height = Math.max(420, Math.min(room, screen, content || screen));
-    }
-    const fitsWidth = box.parentElement.clientWidth / width;
-    const fitsHeight = pinned ? Math.max(0.3, room / height) : 1;
-    const scale = Math.min(1, fitsWidth, fitsHeight);
+    const room = pinned ? viewport.clientHeight : Math.min(780, innerHeight * 0.75);
+    const height = device === "desktop" ? Math.max(420, Math.min(720, room)) : screen;
+    const scale = Math.min(1, Math.max(1, viewport.clientWidth - 2) / width, Math.max(1, room - 2) / height);
+    const next = `${width}/${height}/${scale}`;
+    if (next === dimensions) return;
+    const before = box.getBoundingClientRect();
+    morph?.cancel();
+    dimensions = next;
     box.style.setProperty("--h-w", `${width}px`);
     box.style.setProperty("--h-h", `${height}px`);
     box.style.setProperty("--h-scale", String(scale));
+    const after = box.getBoundingClientRect();
+    if (animate && !reduce.matches && before.width && after.width) {
+      morph = box.animate(
+        [
+          { transform: `scale(${before.width / after.width}, ${before.height / after.height})` },
+          { transform: "scale(1)" },
+        ],
+        { duration: 650, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    }
+  };
+  const playground = document.querySelector("[data-h-playground]");
+  const pointToPlayground = () => {
+    const dashboard = chosen("h-product")?.value.endsWith("dashboard.html");
+    playground.setAttribute("href", `playground/#${dashboard ? "status-dashboard" : "map-list"}`);
   };
 
   // The brand and the theme, inside the frame. The brand styles are generated from the theme builder's samples.
@@ -68,48 +107,32 @@ if (controls && frame) {
     root.dataset.uThemePinned = "";
     root.dataset.uTheme = theme();
   };
-  // A change of size, product or brand crossfades the frame.
-  const blink = () => {
-    box.dataset.hChanging = "";
-    setTimeout(() => delete box.dataset.hChanging, 250);
-  };
   const choose = (name, value) => {
-    const input = controls.querySelector(`input[name="${name}"][value="${value}"]`);
-    if (!input || input.checked) return;
-    input.checked = true;
-    blink();
+    if (selection[name] === value) return;
+    selection[name] = value;
+    pointToPlayground();
     if (name === "h-product") {
-      frame.title = input.dataset.hTitle;
-      frame.src = input.value;
+      frame.title = value.includes("dashboard") ? "Broker dashboard preview" : "Home search preview";
+      frame.src = value;
     } else {
-      fit();
+      fit(true);
       dress();
     }
   };
 
   frame.addEventListener("load", () => {
+    presentPreview(frame, frame.src.includes("dashboard.html") ? "broker" : "map");
     dress();
     fit();
   });
-  controls.addEventListener("change", (event) => {
-    // The reader took the controls: the scene stops choosing for them.
-    stage.taken = true;
-    blink();
-    if (event.target.name === "h-product") {
-      frame.title = event.target.dataset.hTitle;
-      frame.src = event.target.value;
-    } else {
-      fit();
-      dress();
-    }
-  });
-  new ResizeObserver(fit).observe(box.parentElement);
+  new ResizeObserver(() => fit()).observe(viewport);
   new MutationObserver(dress).observe(document.documentElement, {
     attributes: true,
     attributeFilter: ["data-u-theme"],
   });
   dark.addEventListener("change", dress);
   fit();
+  presentPreview(frame, frame.src.includes("dashboard.html") ? "broker" : "map");
   dress();
   Object.assign(stage, { choose, fit });
 }
@@ -129,27 +152,15 @@ const progress = (scene) => {
   return clamp((scrollY - top(scene)) / track(scene));
 };
 
-// What a scene does when it reaches a step. The products scene shows the search, then a phone, then cycles
-// brands, until the reader takes the controls.
-const BRANDS = ["lakeshore", "prairie", "brick", "uniform"];
-let cycle = 0;
+// Demonstration beats follow the reader: desktop, tablet, phone, then the broker overview.
 const onStep = {
   "h-live"(step) {
-    clearInterval(cycle);
-    if (stage.taken || !stage.choose || !isPinned()) return;
-    if (step === 0) {
-      stage.choose("h-product", "workflows/previews/map.html");
-      stage.choose("h-device", "desktop");
-      stage.choose("h-brand", "uniform");
-    } else if (step === 1) stage.choose("h-device", "phone");
-    else if (step === 2) {
-      stage.choose("h-device", "desktop");
-      let i = 0;
-      cycle = setInterval(() => {
-        if (stage.taken) return clearInterval(cycle);
-        stage.choose("h-brand", BRANDS[i++ % BRANDS.length]);
-      }, 1400);
-    }
+    if (!stage.choose || !isPinned()) return;
+    stage.choose("h-device", ["desktop", "tablet", "phone", "desktop"][step] ?? "desktop");
+    stage.choose(
+      "h-product",
+      step === 3 ? "workflows/previews/dashboard.html" : "workflows/previews/map.html",
+    );
   },
 };
 
@@ -207,7 +218,11 @@ const playRun = (p) => {
     block.style.setProperty("transform", on ? "none" : "translateY(16px)");
   });
 };
-view?.addEventListener("load", () => playRun(progress(run)));
+view?.addEventListener("load", () => {
+  presentPreview(view, "agent");
+  playRun(progress(run));
+});
+if (view) presentPreview(view, "agent");
 
 // Your brand: the palettes dress both specimens; the checks are the contrast the browser actually renders
 // (WCAG ratios, the lower of light and dark); the file is the chosen brand's stylesheet and its real size.
@@ -249,13 +264,10 @@ const measure = () => {
     if (out && Number.isFinite(value)) out.textContent = `${value.toFixed(1)}:1`;
   }
 };
-let brandTaken = false;
 const wear = (brand) => {
   if (!specs.length || specs[0].dataset.uBrand === brand) return;
   for (const spec of specs) {
     spec.dataset.uBrand = brand;
-    spec.dataset.hChanging = "";
-    setTimeout(() => delete spec.dataset.hChanging, 200);
   }
   const input = palettes.find((radio) => radio.value === brand);
   if (input) input.checked = true;
@@ -265,7 +277,6 @@ const wear = (brand) => {
 };
 for (const radio of palettes)
   radio.addEventListener("change", () => {
-    brandTaken = true;
     wear(radio.value);
   });
 if (themeScene) {
@@ -285,11 +296,6 @@ if (themeScene) {
     .catch(() => {});
   requestAnimationFrame(measure);
 }
-const playTheme = (p) => {
-  if (brandTaken || !isPinned() || !palettes.length) return;
-  const order = ["uniform", "lakeshore", "prairie", "brick"];
-  wear(order[Math.min(order.length - 1, Math.floor(clamp(p * 3) * order.length))]);
-};
 
 // The rail: one link per scene, the current one marked, the ones the reader has seen through marked done.
 const rail = document.querySelector("[data-h-rail]");
@@ -335,7 +341,6 @@ const update = () => {
       onStep[scene.id]?.(step);
     }
     if (scene === run) playRun(p);
-    if (scene === themeScene) playTheme(p);
     if (p >= 0.98 && scene.getBoundingClientRect().top < innerHeight * 0.5) seen.add(scene.id);
   }
   const current =
@@ -363,9 +368,23 @@ const layout = () => {
 };
 if (main && scenes.length) {
   addEventListener("scroll", schedule, { passive: true });
-  addEventListener("resize", schedule);
+  addEventListener("resize", () => {
+    stage.fit?.();
+    schedule();
+  });
   pinnable.addEventListener("change", layout);
   layout();
+}
+
+// Chapter links and the opening cue use exactly the same landing coordinates as the keyboard.
+for (const link of document.querySelectorAll(".h-hero__next, .h-rail a")) {
+  link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+    const scene = scenes.find((item) => `#${item.id}` === link.hash);
+    if (!scene) return;
+    event.preventDefault();
+    scrollTo({ top: Math.max(0, top(scene)), behavior: pinnable.matches ? "smooth" : "auto" });
+  });
 }
 
 // The arrow keys move a step at a time: Down or Right to the next step (or the next scene), Up or Left back.
@@ -403,6 +422,7 @@ if (open && dialog && typeof dialog.showModal === "function") {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
     event.preventDefault();
     const frameView = dialog.querySelector("[data-h-dialog-view]");
+    frameView.onload = () => presentPreview(frameView, "agent");
     if (!frameView.src) frameView.src = open.href;
     dialog.showModal();
   });

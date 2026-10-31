@@ -21,6 +21,7 @@
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
+    <canvas id="atmosphere" class="u-atmosphere h-atmosphere" aria-hidden="true"></canvas>
 
     <main id="main" class="h-main u-shell-layout">
       <nav class="h-rail" aria-label="On this page" data-h-rail hidden>
@@ -35,8 +36,8 @@
 
       <header class="h-hero h-scene" id="h-promise" data-h-scene data-h-steps="hero">
         <div class="h-scene__pin">
-          <canvas id="atmosphere" class="u-atmosphere h-hero__atmosphere" aria-hidden="true"></canvas>
           <div class="h-hero__body">
+            <p class="h-eyebrow">Your next idea has a head start.</p>
             <h1 class="u-page-title h-hero__title">
               Uniform Design<span class="u-dot" aria-hidden="true"></span>
             </h1>
@@ -49,103 +50,44 @@
             </p>
           </div>
           <a class="h-hero__next" href="#h-live">
-            <span>See it working</span>
+            <span>Step inside</span><span class="h-key-hint" aria-hidden="true">↓</span>
             <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg>
           </a>
         </div>
       </header>
 
-      <section class="h-scene" id="h-live" aria-labelledby="h-live-title" data-h-scene data-h-steps="3">
+      <section class="h-scene" id="h-live" aria-labelledby="h-live-title" data-h-scene data-h-steps="4">
         <div class="h-scene__pin h-section">
-          <h2 class="h-section__title" id="h-live-title">Two products, built from the kit</h2>
+          <div class="h-live-heading">
+            <div>
+              <p class="h-eyebrow">01 / The possibilities</p>
+              <h2 class="h-section__title" id="h-live-title">One kit. Room to play.</h2>
+            </div>
+            <p class="h-live-caption">From the first search to the next closing.</p>
+          </div>
           <ol class="h-steps" data-h-steps-list>
-            <li>A home search for buyers, live. It is the kit's own map and list, with Draftline's homes.</li>
-            <li>
-              The same markup on a phone: map or list, one at a time, and a details sheet under your thumb.
-            </li>
-            <li>
-              A brand is one stylesheet. Change it and every screen follows; try the dashboard for brokers
-              too.
-            </li>
+            <li>Start with something real. A home search, ready to explore.</li>
+            <li>A little more portable. The tablet keeps the map and brings the homes closer.</li>
+            <li>Big ideas. Small screens. The same product finds its shape.</li>
+            <li>And behind every move: a broker’s workspace, built from the same kit.</li>
           </ol>
           <div class="h-stage">
-            <div class="h-stage__bar" data-h-controls hidden>
-              <fieldset class="u-segmented">
-                <legend class="u-sr">Product</legend>
-                <div class="u-segmented__track">
-                  <label class="u-segmented__option"
-                    ><input
-                      class="u-segmented__input"
-                      type="radio"
-                      name="h-product"
-                      value="workflows/previews/map.html"
-                      data-h-title="Home search, live"
-                      checked
-                    /><span class="u-segmented__label">Home search</span></label
-                  ><label class="u-segmented__option"
-                    ><input
-                      class="u-segmented__input"
-                      type="radio"
-                      name="h-product"
-                      value="workflows/previews/dashboard.html"
-                      data-h-title="Broker dashboard, live"
-                    /><span class="u-segmented__label">Broker dashboard</span></label
-                  >
-                </div>
-              </fieldset>
-              <fieldset class="u-segmented">
-                <legend class="u-sr">Screen size</legend>
-                <div class="u-segmented__track">
-                  <label class="u-segmented__option"
-                    ><input class="u-segmented__input" type="radio" name="h-device" value="phone" /><span
-                      class="u-segmented__label"
-                      >Phone</span
-                    ></label
-                  ><label class="u-segmented__option"
-                    ><input class="u-segmented__input" type="radio" name="h-device" value="tablet" /><span
-                      class="u-segmented__label"
-                      >Tablet</span
-                    ></label
-                  ><label class="u-segmented__option"
-                    ><input
-                      class="u-segmented__input"
-                      type="radio"
-                      name="h-device"
-                      value="desktop"
-                      checked
-                    /><span class="u-segmented__label">Desktop</span></label
-                  >
-                </div>
-              </fieldset>
-              <fieldset class="h-brands">
-                <legend class="u-sr">Brand</legend>
-                <label class="h-brandscene" data-h-brand="uniform"
-                  ><input type="radio" name="h-brand" value="uniform" checked /><span class="u-sr"
-                    >Uniform (default)</span
-                  ></label
-                >
-                <label class="h-brandscene" data-h-brand="lakeshore"
-                  ><input type="radio" name="h-brand" value="lakeshore" /><span class="u-sr"
-                    >Lakeshore</span
-                  ></label
-                >
-                <label class="h-brandscene" data-h-brand="prairie"
-                  ><input type="radio" name="h-brand" value="prairie" /><span class="u-sr"
-                    >Prairie</span
-                  ></label
-                >
-                <label class="h-brandscene" data-h-brand="brick"
-                  ><input type="radio" name="h-brand" value="brick" /><span class="u-sr">Brick</span></label
-                >
-              </fieldset>
+            <div class="h-stage__viewport">
+              <div class="h-frame" data-h-frame>
+                <iframe
+                  class="h-frame__view"
+                  inert
+                  src="workflows/previews/map.html"
+                  title="Home search, live"
+                  loading="eager"
+                ></iframe>
+              </div>
             </div>
-            <div class="h-frame" data-h-frame>
-              <iframe
-                class="h-frame__view"
-                src="workflows/previews/map.html"
-                title="Home search, live"
-                loading="lazy"
-              ></iframe>
+            <div class="h-stage__footer">
+              <p class="u-hint">A preview of what you can build.</p>
+              <a class="u-button u-button--quiet" href="playground/#map-list" data-h-playground
+                >Explore in Playground <span aria-hidden="true">→</span></a
+              >
             </div>
           </div>
           <p class="u-hint">Example data: Draftline Realty is fictional and its photos are AI-generated.</p>
@@ -279,7 +221,7 @@
             <li>One brief, the packaged kit, and nothing else.</li>
             <li>It read the kit's guide, then asked the kit's own command line for what it needed.</li>
             <li>It wrote the page with the kit's classes: not one line of its own CSS.</li>
-            <li>The kit's checks came back clean. This is the page, live and unedited.</li>
+            <li>The kit's checks came back clean. This is the page, live in the preview.</li>
           </ol>
           <div class="h-run">
             <div class="h-run__chat">
@@ -305,8 +247,8 @@
                 <a class="u-button" href="runs/document-upload/" data-h-open>Open the page it built</a>
               </p>
               <p class="u-hint h-run__note">
-                Run on 30 October 2026. Its page and script are shown as it wrote them; the kit files are the
-                current release.
+                Run on 30 October 2026. Its page and script are shown as it wrote them; the preview adds page
+                padding, and the kit files are the current release.
               </p>
             </div>
             <div class="h-window">
@@ -430,6 +372,7 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
         <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
       </footer>
     </main>
+    <p class="u-sr" role="status" id="s-status"></p>
     <script type="module" src="shell.js"></script>
     <script type="module" src="home.js"></script>
     <script type="module" src="dist/atmosphere.js"></script>

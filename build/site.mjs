@@ -973,7 +973,9 @@ for (const f of [
   "docs-search.js",
   "home-links.js",
   "home.css",
+  "home-preview.css",
   "home.js",
+  "copy.js",
 ])
   cpSync(join(SITE, f), join(OUT, f));
 // The home's brand switch: the theme builder's three samples, generated here by the theme function so the home

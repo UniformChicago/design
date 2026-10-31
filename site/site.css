@@ -503,12 +503,17 @@ html {
   border-radius: var(--u-radius-md);
 }
 .s-code--single .s-code-bar {
-  min-height: 0;
+  /* Reserve the copy control and padding before its script reveals it. */
+  min-block-size: calc(var(--u-target-coarse) + var(--u-space-2) * 2);
+  box-sizing: border-box;
   border-bottom: 0;
   border-inline-end: 1px solid var(--u-color-border);
   padding: var(--u-space-2) var(--u-space-3);
 }
 .s-code--single pre {
+  display: flex;
+  align-items: center;
+  margin: 0;
   padding: var(--u-space-2) var(--u-space-3);
   min-width: 0;
   flex: 1;
@@ -825,10 +830,47 @@ html {
   font-weight: 600;
 }
 .s-want a {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  min-height: var(--u-target-coarse);
+  gap: var(--u-space-3);
+  min-block-size: var(--u-target-coarse);
+  block-size: 100%;
+  box-sizing: border-box;
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-lg);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
 }
+.s-want a > .u-icon {
+  color: var(--u-color-primary);
+}
+.s-want a strong {
+  display: block;
+  font-weight: 600;
+}
+.s-want a small {
+  display: block;
+  margin-block-start: var(--u-space-1);
+  font-size: var(--u-font-size-small);
+  color: var(--u-color-on-surface-muted);
+}
+.s-navgroup > .s-group {
+  color: var(--u-color-primary);
+  font-weight: 700;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-want a:hover {
+    border-color: var(--u-color-primary);
+  }
+}
+.s-want a:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-width);
+}
+
 .s-step {
   margin: calc(-1 * var(--u-space-2)) 0 var(--u-space-3);
   color: var(--u-color-on-surface-muted);

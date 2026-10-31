@@ -6,7 +6,7 @@ import { SITE } from "./support/browser.mjs";
 // fixed surfaces are opaque, and a row of cards is one grid.
 
 const PAGES = {
-  home: { path: "/", blocks: ".s-layout > .s-side, .s-main > :is(header, div, section)" },
+  home: { path: "/", blocks: ".h-main > [data-h-scene]" },
   components: { path: "/components/", blocks: ".s-layout > .s-side, .s-main > :is(header, div, section)" },
   "docs index": { path: "/docs/", blocks: "main.dp-wide > *" },
   "docs page": { path: "/docs/card/", blocks: ".s-layout > .s-side, .dp-page > *" },
@@ -74,6 +74,7 @@ for (const [name, { path, blocks }] of Object.entries(PAGES)) {
           },
           { sel: blocks },
         );
+        expect(m.found.length, "layout selector must match page content").toBeGreaterThan(0);
         const l = lines(m.inner, m.rail, m.gap);
         // The Playground's phone workspace is the preview itself and runs to the viewport's edges.
         if (name === "playground" && width <= 700) {
@@ -114,7 +115,13 @@ for (const [name, { path }] of Object.entries(PAGES)) {
               (cs.position === "sticky" || cs.position === "fixed") &&
               cs.display !== "none" &&
               el.getClientRects().length > 0 &&
-              !el.closest("dialog:not([open]), [hidden], .u-sheet, .u-backdrop")
+              !el.closest("dialog:not([open]), [hidden], .u-sheet, .u-backdrop") &&
+              // A decorative backdrop behind the page (the atmosphere canvas) is not a surface over content.
+              !(
+                el.getAttribute("aria-hidden") === "true" &&
+                cs.pointerEvents === "none" &&
+                Number(cs.zIndex) < 0
+              )
             );
           })
           .map((el) => ({
@@ -129,7 +136,7 @@ for (const [name, { path }] of Object.entries(PAGES)) {
   }
 }
 
-test("a row of cards is one grid, and the hero card shares its edges", async ({ page }) => {
+test("the finale's next steps are one grid on the page's edges", async ({ page }) => {
   for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await page.goto(SITE + "/");
@@ -139,21 +146,17 @@ test("a row of cards is one grid, and the hero card shares its edges", async ({ 
         return { left: r.left, right: r.right, top: r.top };
       };
       return {
-        hero: box(document.querySelector(".s-strip .u-card")),
-        entries: [...document.querySelectorAll(".s-entries > li")].map(box),
+        title: box(document.querySelector(".h-finale__title")),
+        list: box(document.querySelector(".h-next")),
+        cards: [...document.querySelectorAll(".h-next > li")].map(box),
       };
     });
-    const tops = new Set(m.entries.map((e) => Math.round(e.top)));
-    if (width >= 768) {
-      expect(tops.size, `one row at ${width}px`).toBe(1);
-      expect(Math.abs(m.entries[0].left - m.hero.left)).toBeLessThanOrEqual(1);
-      expect(Math.abs(m.entries.at(-1).right - m.hero.right)).toBeLessThanOrEqual(1);
-    } else {
-      expect(tops.size, `one column at ${width}px`).toBe(m.entries.length);
-      for (const e of m.entries) {
-        expect(Math.abs(e.left - m.hero.left)).toBeLessThanOrEqual(1);
-        expect(Math.abs(e.right - m.hero.right)).toBeLessThanOrEqual(1);
-      }
-    }
+    expect(
+      Math.abs(m.cards[0].left - m.title.left),
+      `starts on the title's edge at ${width}px`,
+    ).toBeLessThanOrEqual(1);
+    expect(Math.abs(m.cards.at(-1).right - m.list.right) <= 1 || width < 768).toBe(true);
+    if (width >= 1024)
+      expect(new Set(m.cards.map((c) => Math.round(c.top))).size, `one row at ${width}px`).toBe(1);
   }
 });

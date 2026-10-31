@@ -9,7 +9,8 @@ const registry = JSON.parse(readFileSync(new URL("../tokens/registry.json", impo
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const axe = async (page) =>
   (await new AxeBuilder({ page }).setLegacyMode().withTags(TAGS).analyze()).violations.map(
-    (v) => `${v.id}: ${v.nodes.length} node(s)`,
+    (v) =>
+      `${v.id}: ${v.nodes.length} node(s)\n${v.nodes.map((node) => `${JSON.stringify(node.target)}: ${node.failureSummary}`).join("\n")}`,
   );
 
 for (const path of [
@@ -123,7 +124,7 @@ test("each live example renders its source exactly, and the code block shows tha
 test("copy buttons appear with JavaScript and copy the code", async ({ page, context, browserName }) => {
   await allowClipboard(context, browserName);
   await page.goto(SITE + "/");
-  const first = page.locator("#install button[data-copy]").first();
+  const first = page.locator("#get-started button[data-copy]").first();
   await expect(first).toBeVisible();
   await first.click();
   await expect(first).toHaveAttribute("data-copied", "true");
@@ -134,7 +135,7 @@ test("copy buttons appear with JavaScript and copy the code", async ({ page, con
 
 test("docs show the current version and every color token", async ({ page }) => {
   await page.goto(SITE + "/");
-  await expect(page.locator("#install pre code").first()).toContainText(`design#v${version}`);
+  await expect(page.locator("#get-started pre code").first()).toContainText(`design#v${version}`);
   await page.goto(SITE + "/components/");
   expect(await page.locator("#color .s-role").count()).toBe(
     Object.values(registry.roles).filter((role) => role.category === "color" && role.type === "color").length,
@@ -159,7 +160,7 @@ test("menus retain native scrolling with hidden scrollbars", async ({ page }) =>
 });
 
 test("code headers retain their height when copy controls are revealed", async ({ page }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   await expect(page.locator(".s-code-bar .s-copy").first()).toBeVisible();
   const heights = await page
     .locator(".s-code-bar:has(.s-copy)")
@@ -296,7 +297,7 @@ test("on a phone, Contents opens a grouped sheet with the site search and replac
   const sheet = page.getByRole("dialog", { name: "Contents" });
   await expect(sheet).toBeVisible();
   await expect(sheet.locator(".u-overlay__header")).toBeVisible();
-  await expect(sheet.locator(".u-group-label")).toHaveCount(9); // the flat groups and Reference
+  await expect(sheet.locator(".u-group-label")).toHaveCount(10); // Start, the flat groups and Reference
   // The one search: the same site search as the header, not a separate filter.
   const search = sheet.locator("form.s-search input");
   await expect(search).toHaveCount(1);
@@ -362,7 +363,7 @@ test("assets: a card per mark with a light/dark toggle, and one Download all", a
 test("Install, Releases and Theme variables read as one plain line with the detail folded away", async ({
   page,
 }) => {
-  await page.goto(SITE + "/");
+  await page.goto(SITE + "/components/");
   await expect(page.locator("#install")).toContainText(
     "Install from the Git tag below. The npm package isn't published yet.",
   );
@@ -429,47 +430,79 @@ test("demo content is Draftline data: no Example, Sample or placeholder wording 
   ).toBe(1);
 });
 
-test("the first screen has a live listing strip, three entries and a numbered Start path", async ({
+test("the home tells one story: a promise, three scenes, a finale, and a rail that follows the reader", async ({
   page,
 }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
-  const strip = page.locator(".s-strip");
-  await expect(strip.locator(".u-card .u-card__price")).toHaveText("$765,000");
-  await expect(strip.locator(".u-tag")).toHaveText("Active");
-  await expect(strip.locator(".u-facts")).toContainText("$364");
-  await expect(strip.locator("a.u-button")).toBeVisible();
-  await expect(page.locator(".s-entries .u-card__link")).toHaveText([
-    "Install",
-    "Find a component",
-    "Theme it",
+  await expect(page.locator("h1")).toContainText("Uniform Design");
+  await expect(page.locator(".h-hero__promise")).toHaveText(
+    "The design system for real estate products built with coding agents.",
+  );
+  // In order: the promise, two products, your brand, one brief, start building; no component inventory.
+  expect(await page.locator("[data-h-scene]").evaluateAll((s) => s.map((e) => e.id))).toEqual([
+    "h-promise",
+    "h-live",
+    "h-theme",
+    "h-run",
+    "get-started",
   ]);
-  // The three entry cards read alike: every description fits one line wherever the cards sit three across.
-  if ((page.viewportSize()?.width ?? 0) >= 1024) {
-    const lines = await page
-      .locator(".s-entries .u-media__text")
-      .evaluateAll((texts) =>
-        texts.map((t) =>
-          Math.round(t.getBoundingClientRect().height / parseFloat(getComputedStyle(t).lineHeight)),
-        ),
-      );
-    expect(lines).toEqual([1, 1, 1]);
-  }
-  expect(await page.locator(".s-step").allTextContents()).toEqual([
-    "Step 1 of 3",
-    "Step 2 of 3",
-    "Step 3 of 3",
-  ]);
-  for (const id of ["install", "usage", "start-theme"])
-    await expect(page.locator(`#${id} .s-next`)).toContainText("Next:");
-  await expect(page.locator("#start-theme a[href='theme/']").first()).toBeVisible();
+  expect(await page.locator("#tags, #licensing, .s-band, .s-side").count()).toBe(0);
+  // Pinned on a wide screen: the rail marks the scene in view and, once seen, the scenes before it.
+  await expect(page.locator(".h-main")).toHaveAttribute("data-h-pinned", "");
+  const rail = page.locator("[data-h-rail]");
+  await expect(rail).toBeVisible();
+  await expect(rail.locator('a[aria-current="step"]')).toHaveAttribute("href", "#h-promise");
+  // The arrow keys move a step at a time.
+  await page.locator("body").press("ArrowDown");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  // Scrolled through, the finale counts every scene as seen.
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  for (let y = 0; y < height; y += 400) await page.evaluate((y) => scrollTo(0, y), y);
+  await page.locator("#get-started").scrollIntoViewIfNeeded();
+  await expect(page.locator("[data-h-tally-line]")).toHaveText("You've seen the whole story.");
+  await expect(page.locator(".h-tally__marks a[data-h-done]")).toHaveCount(3);
 });
 
+test("without room to pin (a phone or reduced motion) every scene is simply its finished state", async ({
+  page,
+}) => {
+  for (const [size, motion] of [
+    [{ width: 390, height: 844 }, "no-preference"],
+    [{ width: 1440, height: 900 }, "reduce"],
+  ]) {
+    await page.setViewportSize(size);
+    await page.emulateMedia({ reducedMotion: motion });
+    await page.goto(SITE + "/");
+    await expect(page.locator(".h-main")).not.toHaveAttribute("data-h-pinned", "");
+    await expect(page.locator("[data-h-rail]")).toBeHidden();
+    // The brief is typed in full, every terminal line is there, and the page it built is shown.
+    await expect(page.locator("[data-h-type]")).toContainText("It must work well on a phone.");
+    await expect(page.locator(".h-term > li[data-h-lit]")).toHaveCount(6);
+    await expect(page.locator(".h-run__view")).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(
+      0,
+    );
+  }
+});
+
+test("the built page opens in a dialog on the home, and the reader stays there", async ({ page }) => {
+  await page.goto(SITE + "/");
+  await page.locator("[data-h-open]").scrollIntoViewIfNeeded();
+  await page.locator("[data-h-open]").click();
+  const dialog = page.getByRole("dialog", { name: "The page the agent built" });
+  await expect(dialog).toBeVisible();
+  await expect(page).toHaveURL(/\/$/);
+  await expect(dialog.locator("iframe")).toHaveAttribute("src", /runs\/document-upload\/$/);
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
 test("the theming section invites people into the builder", async ({ page }) => {
-  await page.goto(SITE + "/#start-theme");
+  await page.goto(SITE + "/components/#start-theme");
   const section = page.locator("#start-theme");
   await expect(section.getByRole("link", { name: /Make it unmistakably yours/ })).toHaveAttribute(
     "href",
-    "theme/",
+    "../theme/",
   );
   await expect(section.locator("button")).toHaveCount(0);
   await expect(section.locator(".u-card")).toHaveCount(0);
@@ -494,27 +527,17 @@ test("return-to-top control appears only after leaving the first viewport", asyn
   await expect(back).toBeHidden();
 });
 
-test("the introductory listing stacks its landscape photo on a phone", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(SITE + "/");
-  const photo = await page.locator(".s-strip .u-card__media").boundingBox();
-  const body = await page.locator(".s-strip .u-card__body").boundingBox();
-  expect(photo.y + photo.height).toBeLessThanOrEqual(body.y + 1);
-  expect(Math.abs(photo.width / photo.height - 16 / 9)).toBeLessThan(0.02);
-});
-
 test("old home links forward to the components page, and the home links there", async ({ page }) => {
   // An id that moved: /#tags lands on /components/#tags, and the section is there.
   await page.goto(SITE + "/#tags");
   await expect(page).toHaveURL(/\/components\/#tags$/);
   await expect(page.locator("#tags")).toHaveCount(1);
-  // An id that stayed on the home is not forwarded.
-  await page.goto(SITE + "/#install");
-  await expect(page).toHaveURL(/\/#install$/);
-  await expect(page.locator("#install")).toHaveCount(1);
+  // An id that is the home's own (its install scene) is not forwarded.
+  await page.goto(SITE + "/#get-started");
+  await expect(page).toHaveURL(/\/#get-started$/);
   // The sections left the home, and the home links to the components page.
   expect(await page.locator("#tags, #licensing, .s-band").count()).toBe(0);
-  await expect(page.getByRole("link", { name: "Browse all components" }).first()).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Browse components" }).first()).toHaveAttribute(
     "href",
     "components/",
   );
@@ -532,4 +555,79 @@ test("the header links to the components page and marks it current there", async
   await link.click();
   await expect(page).toHaveURL(/\/components\/$/);
   await expect(page.locator(".u-shell-header .s-header-link")).toHaveAttribute("aria-current", "page");
+});
+
+test("the opening lands directly on the product stage and the atmosphere fills the viewport", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SITE + "/");
+  await expect(page.locator(".h-main")).toHaveAttribute("data-h-pinned", "");
+  const canvas = await page.locator("#atmosphere").boundingBox();
+  expect(canvas.x).toBe(0);
+  expect(canvas.y).toBe(0);
+  expect(canvas.width).toBe(1440);
+  expect(canvas.height).toBe(900);
+  await page.locator(".h-hero__next").click();
+  await expect.poll(async () => Math.round((await page.locator("#h-live").boundingBox()).y)).toBe(64);
+  const stage = await page.locator("#h-live .h-scene__pin").boundingBox();
+  const frame = await page.locator("[data-h-frame]").boundingBox();
+  expect(frame.y).toBeGreaterThanOrEqual(stage.y);
+  expect(frame.y + frame.height).toBeLessThanOrEqual(stage.y + stage.height);
+});
+
+test("the walkthrough stays display-only and links to Playground", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SITE + "/");
+  const frame = page.locator(".h-frame__view");
+  await expect(frame).toHaveJSProperty("inert", true);
+  await page.locator(".h-hero__next").click();
+  await expect.poll(async () => Math.round((await page.locator("#h-live").boundingBox()).y)).toBe(64);
+  await expect(page.locator("[data-h-playground]")).toHaveAttribute("href", "playground/#map-list");
+  await expect(page.locator("[data-h-controls]")).toHaveCount(0);
+  await page.evaluate(() => {
+    const scene = document.querySelector("#h-live");
+    scrollTo(0, scene.offsetTop - 64 + (scene.offsetHeight - (innerHeight - 64)) * 0.55);
+  });
+  await expect(frame).toHaveCSS("width", "390px");
+  await expect(page.locator("[data-h-frame]")).toHaveCSS("opacity", "1");
+});
+
+test("single-line commands share a vertical centre with the language and copy control", async ({ page }) => {
+  for (const path of ["/", "/components/"]) {
+    await page.goto(SITE + path);
+    const row = page.locator(".s-code--single").first();
+    await expect(row.locator("button")).toBeVisible();
+    const centres = await row.evaluate((el) =>
+      [".s-code-bar span", "pre code", "button"].map((selector) => {
+        const rect = el.querySelector(selector).getBoundingClientRect();
+        return rect.y + rect.height / 2;
+      }),
+    );
+    expect(Math.max(...centres) - Math.min(...centres)).toBeLessThanOrEqual(2);
+  }
+});
+
+test("the agent preview has page padding and the broker starts with an overview", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SITE + "/");
+  // The run's frame loads lazily: bring it on screen first, as a reader would.
+  await page.locator(".h-run__view").scrollIntoViewIfNeeded();
+  const run = page.frameLocator(".h-run__view");
+  await expect
+    .poll(() => run.locator("main").evaluate((el) => parseFloat(getComputedStyle(el).paddingTop)))
+    .toBeGreaterThanOrEqual(24);
+  await expect
+    .poll(() => run.locator("main").evaluate((el) => parseFloat(getComputedStyle(el).paddingBottom)))
+    .toBeGreaterThanOrEqual(24);
+  await page.evaluate(() => {
+    const scene = document.querySelector("#h-live");
+    scrollTo(0, scene.offsetTop - 64 + (scene.offsetHeight - (innerHeight - 64)) * 0.85);
+  });
+  const broker = page.frameLocator(".h-frame__view");
+  await expect(broker.getByText("Review counteroffer", { exact: true })).toBeVisible();
+  await expect(broker.locator("[data-h-review]")).not.toHaveAttribute("open");
+  await expect(broker.locator("#kpi-pipeline")).toBeVisible();
+  await expect(page.locator(".h-frame__view")).toHaveJSProperty("inert", true);
+  await expect(page.locator("[data-h-playground]")).toHaveAttribute("href", "playground/#status-dashboard");
 });

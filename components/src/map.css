@@ -155,6 +155,8 @@ u-map-list {
   padding: 0;
   background: none;
   pointer-events: none;
+  /* A progress track is not a scroll region: the reduced card never scrolls (and so needs no tab stop). */
+  overflow: hidden;
 }
 
 /* The static placeholder's markers. */
