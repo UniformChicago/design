@@ -1095,7 +1095,7 @@ body:has(.h-main) {
   min-block-size: var(--u-target-coarse);
 }
 
-/* The scripted landing page is a viewport, with independently scrollable views on small screens. */
+/* One composition: the recorded build and adoption rail share the same space. */
 .h-backdrop {
   position: fixed;
   inset: 0;
@@ -1105,78 +1105,134 @@ body:has(.h-main) {
   opacity: 0.45;
   pointer-events: none;
 }
-html:has(.h-main[data-h-stage]),
-body:has(.h-main[data-h-stage]) {
-  overflow: hidden;
+.h-page-title {
+  margin: 0;
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-tight);
 }
-.h-main[data-h-stage] {
-  block-size: calc(100svh - var(--s-header-height, 64px));
-  grid-template-rows: auto minmax(0, 1fr);
-  gap: var(--u-space-3);
-  padding-block: var(--u-space-3);
-  overflow: hidden;
-}
-.h-stage-nav {
-  display: flex;
-  gap: var(--u-space-2);
-  justify-content: center;
-}
-.h-stage-nav [aria-selected="true"] {
-  background: var(--u-color-surface-raised);
-  box-shadow: inset 0 -2px var(--u-color-brand);
-}
-.h-main[data-h-stage] > section {
-  min-block-size: 0;
-  block-size: 100%;
-  min-inline-size: 0;
-  overflow: auto;
-  overscroll-behavior: contain;
+.h-main {
+  gap: var(--u-space-4);
   padding-block: var(--u-space-4);
+}
+.h-main > #h-run,
+.h-main > #get-started {
+  min-block-size: 0;
+  padding: 0;
   align-content: start;
 }
-.h-main[data-h-stage] > [hidden] {
-  display: none;
+.h-main .h-finale__title {
+  font-size: var(--u-font-size-heading);
 }
-.h-main[data-h-stage] > .s-foot {
-  display: none;
+.h-main .h-finale__body {
+  gap: var(--u-space-3);
 }
-.h-opening__brief {
-  padding: var(--u-space-6);
-  border-color: var(--u-color-border-strong);
-  box-shadow: var(--u-elevation-2);
+.h-main .h-finale__body > .u-hint {
+  margin: 0;
 }
-.h-opening__request {
-  max-inline-size: 30ch;
-  font-size: var(--u-font-size-display-1);
+.h-main .h-ships {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-space-2);
+  font-size: var(--u-font-size-small);
 }
-.h-opening__scope {
-  color: var(--u-color-on-surface-muted);
+.h-main .h-ships li {
+  display: block;
 }
-.h-opening__criteria {
+.h-main .h-ships strong {
+  margin-inline-end: var(--u-space-2);
+}
+.h-main .h-next {
   display: flex;
   flex-wrap: wrap;
   gap: var(--u-space-2);
-  margin-block-start: var(--u-space-5);
+  margin: 0;
 }
-@media (min-width: 60em) and (min-height: 45em) {
-  .h-main[data-h-stage] > .h-opening {
-    align-content: center;
+.h-main .h-next__card {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
+  padding: var(--u-space-2) var(--u-space-3);
+  font-size: var(--u-font-size-small);
+}
+.h-main .h-finale__install {
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+.h-main .h-finale__install pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.h-main .h-run__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-3);
+}
+.h-main .h-run__steps > li::after {
+  display: none;
+}
+.h-main .h-run__label {
+  font-size: var(--u-font-size-label);
+}
+.h-main .h-stats {
+  gap: var(--u-space-2);
+}
+.h-main .h-stats strong {
+  font-size: var(--u-font-size-heading);
+}
+.h-main .h-demo__stage {
+  padding: var(--u-space-4);
+}
+.h-main .h-demo__foot {
+  gap: var(--u-space-2);
+}
+.h-main .h-bubble {
+  padding: var(--u-space-3);
+}
+.h-main .h-run__chat {
+  gap: var(--u-space-3);
+}
+.h-main .h-window__body {
+  block-size: 26rem;
+}
+.h-main .h-licence {
+  font-size: var(--u-font-size-label);
+}
+.h-main > .s-foot {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+@media (min-width: 70em) and (min-height: 42em) {
+  .h-main {
+    block-size: calc(100svh - var(--s-header-height, 64px));
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    overflow: hidden;
   }
-  .h-main[data-h-stage] .h-run__steps {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--u-space-4);
+  .h-page-title {
+    grid-column: 1 / -1;
   }
-  .h-main[data-h-stage] .h-run__steps > li::after {
-    display: none;
+  .h-main > #h-run,
+  .h-main > #get-started {
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .h-main .h-run {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .h-main > #get-started {
+    padding-inline-start: var(--u-space-4);
+    border-inline-start: 1px solid var(--u-color-border);
+  }
+  .h-main .h-window__body {
+    block-size: clamp(20rem, 54svh, 34rem);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .h-main[data-h-stage] > section:not([hidden]) {
-    animation: h-view-enter var(--u-motion-duration-base) var(--u-motion-easing-enter) both;
+  .h-main > #h-run {
+    animation: h-compose-enter var(--u-motion-duration-base) var(--u-motion-easing-enter) both;
   }
 }
-@keyframes h-view-enter {
+@keyframes h-compose-enter {
   from {
     opacity: 0;
     transform: translateY(var(--u-space-2));
@@ -1187,10 +1243,12 @@ body:has(.h-main[data-h-stage]) {
   }
 }
 
-.h-stage-nav[hidden] {
-  display: none;
+.h-main > .s-resource-footer {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  padding-block: var(--u-space-2);
+  margin: 0;
 }
-.h-main[data-h-stage] > #h-run {
-  min-block-size: 0;
-  align-content: start;
+.h-main .s-top {
+  display: none;
 }

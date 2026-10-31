@@ -94,6 +94,6 @@ test("the docs home page leads with a page title, and examples never use a headi
   // The opening concept has one page heading; the recorded demo follows it.
   const main = home.slice(home.indexOf('<main id="main"'));
   const first = main.match(/<h[1-6]\b[^>]*>[\s\S]*?<\/h[1-6]>/)?.[0] ?? "";
-  assert.match(first, /^<h1 id="h-idea-title">Build the real estate tool you have in mind\./);
+  assert.match(first, /^<h1 class="h-page-title">A brief\. A working real estate page\./);
   assert.doesNotMatch(read("site/examples/typography.html"), /<h[1-6]/);
 });

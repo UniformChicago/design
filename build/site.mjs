@@ -282,9 +282,9 @@ function workspaceNav(root, current = "lab") {
   return `<p class="u-group-label">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
 function resourceFooter(root, here = "") {
-  const link = (path, label) =>
-    `<a href="${root}${path}"${path === here ? ' aria-current="page"' : ""}>${label}</a>`;
-  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder")}${link("icons/", "Icons")}${link("agent/", "Agents")}${link("dist/catalog.json", "Design catalog")}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></footer>`;
+  const link = (path, label, icon) =>
+    `<a class="s-resource" href="${root}${path}"${path === here ? ' aria-current="page"' : ""}><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-${icon}" /></svg><span>${label}</span><svg class="u-icon s-resource__arrow" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up-right" /></svg></a>`;
+  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder", "paintbrush")}${link("icons/", "Icons", "layout-grid")}${link("agent/", "Agents", "message-square")}${link("dist/catalog.json", "Design catalog", "book-open")}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></footer>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -925,7 +925,11 @@ const buildPage = (file, { nav, page, root, current }) => {
     .replace("<!--radius-->", radius.join("\n"))
     .replace("<!--marks-->", marks.join("\n"))
     .replace("<!--header-->", makeHeader(root, false, current))
-    .replace("</body>", `${resourceFooter(root)}<script type="module" src="docs-search.js"></script></body>`)
+    .replace("<!--resources-->", resourceFooter(root))
+    .replace(
+      "</body>",
+      `${file === "index.html" ? "" : resourceFooter(root)}<script type="module" src="docs-search.js"></script></body>`,
+    )
     .replace(
       '<link rel="stylesheet" href="site.css" />',
       '<link rel="stylesheet" href="site.css" />\n    <link rel="stylesheet" href="docs-page.css" />',

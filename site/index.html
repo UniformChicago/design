@@ -23,65 +23,7 @@
     <canvas id="atmosphere" class="u-atmosphere h-backdrop" aria-hidden="true"></canvas>
 
     <main id="main" class="h-main u-shell-layout">
-      <div class="h-stage-nav" role="tablist" aria-label="Explore Uniform" hidden>
-        <button
-          class="u-button u-button--quiet"
-          id="h-tab-idea"
-          role="tab"
-          aria-controls="h-idea"
-          aria-selected="true"
-          tabindex="0"
-          type="button"
-        >
-          Idea
-        </button>
-        <button
-          class="u-button u-button--quiet"
-          id="h-tab-demo"
-          role="tab"
-          aria-controls="h-run"
-          aria-selected="false"
-          tabindex="-1"
-          type="button"
-        >
-          Demo
-        </button>
-        <button
-          class="u-button u-button--quiet"
-          id="h-tab-start"
-          role="tab"
-          aria-controls="get-started"
-          aria-selected="false"
-          tabindex="-1"
-          type="button"
-        >
-          Start building
-        </button>
-      </div>
-      <section class="h-opening" id="h-idea" aria-labelledby="h-idea-title" data-h-scene>
-        <div class="h-opening__message">
-          <h1 id="h-idea-title">Build the real estate tool you have in mind.</h1>
-          <p>
-            Give your coding agent a brief. Uniform supplies the components, interactions and design rules.
-          </p>
-        </div>
-        <div class="h-opening__brief">
-          <p class="u-group-label">The brief</p>
-          <p class="h-opening__request">
-            “Build the page where a homebuyer uploads the documents their agent needs before making an offer.”
-          </p>
-          <p class="h-opening__scope">A pre-approval letter. Proof of funds. Photo ID.</p>
-          <div class="h-opening__criteria">
-            <span class="u-tag">Phone uploads</span><span class="u-tag">Missing documents</span
-            ><span class="u-tag">Ready to submit</span>
-          </div>
-        </div>
-        <a class="h-opening__next" href="#h-run"
-          >Watch the agent build it<svg class="u-icon" aria-hidden="true">
-            <use href="dist/icons.svg#u-icon-arrow-down" /></svg
-        ></a>
-      </section>
-
+      <h1 class="h-page-title">A brief. A working real estate page.</h1>
       <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
         <h2 class="u-sr" id="h-agent-title">From the brief to a working page</h2>
         <div class="h-demo h-demo--wide" data-h-demo="run" aria-label="Replay of a recorded agent run">
@@ -193,96 +135,44 @@
         <div class="h-dialog__body" data-h-dialog-view></div>
       </dialog>
 
-      <section class="h-finale" id="get-started" aria-labelledby="h-start-title" data-h-scene>
+      <section class="h-finale" id="get-started" aria-labelledby="h-start-title">
         <div class="h-finale__body">
           <h2 class="h-finale__title" id="h-start-title">
             Start building<span class="u-dot" aria-hidden="true"></span>
           </h2>
+          <p class="u-hint">Use the same kit your agent just used.</p>
           <div class="h-finale__install">
             <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-            <p class="u-hint">
-              Then link <code class="u-code">dist/design.css</code>, or run
-              <code class="u-code">npx design init</code>
-              for a starter page. The npm package is not published yet; this pins the release.
-            </p>
+            <p class="u-hint">Pinned GitHub release. The npm package is not published yet.</p>
           </div>
-          <div class="h-agents">
-            <h3 class="h-agents__title">Use it with your agent</h3>
-            <div class="u-tabs" data-u-tabs-label="Agent tool">
-              <section class="u-tabs__panel" id="h-agent-claude">
-                <h4 class="u-tabs__heading">Claude Code</h4>
-                <p>From a checkout of the kit. The plugin installs the skill and the MCP server together.</p>
-                <!--code:sh
-claude plugin marketplace add /path/to/design
-claude plugin install uniform-design@uniform-design
--->
-              </section>
-              <section class="u-tabs__panel" id="h-agent-agents-md">
-                <h4 class="u-tabs__heading">Any agent that reads AGENTS.md</h4>
-                <p>
-                  Paste the generated block into your project's <code class="u-code">AGENTS.md</code>, then
-                  point your agent's MCP settings at the server.
-                  <a href="https://github.com/UniformChicago/design/blob/main/docs/agents-snippet.md"
-                    >Get the block</a
-                  >
-                </p>
-                <!--code:sh
-node /path/to/design/mcp/stdio.mjs
--->
-              </section>
-            </div>
-          </div>
+          <a class="u-button" href="agent/"
+            >Connect your agent<svg class="u-icon" aria-hidden="true">
+              <use href="dist/icons.svg#u-icon-arrow-up-right" /></svg
+          ></a>
           <ul class="h-ships" role="list" aria-label="What ships in the package">
-            <li><strong>CSS</strong> Components, tokens and brand themes</li>
-            <li><strong>Behaviors</strong> Optional scripts, one per component</li>
-            <li><strong>Tokens</strong> As CSS, JavaScript and JSON</li>
-            <li><strong>Theme engine</strong> Key colors in, a checked brand out</li>
-            <li><strong>Command line</strong> Start a page, add a part, lint, doctor</li>
-            <li><strong>MCP server</strong> Components, patterns and checks for your agent</li>
-            <li><strong>Agent skill</strong> The same rules, for agents that load skills</li>
+            <li><strong>CSS</strong></li>
+            <li><strong>Behaviors</strong></li>
+            <li><strong>Tokens</strong></li>
+            <li><strong>Theme engine</strong></li>
+            <li><strong>Command line</strong></li>
+            <li><strong>MCP server</strong></li>
+            <li><strong>Agent skill</strong></li>
           </ul>
           <p class="h-licence">
-            Code is Apache-2.0 and the fonts are SIL OFL 1.1. The Uniform name and logos are all rights
-            reserved, so ship your own brand.
+            Code: Apache-2.0 · Fonts: SIL OFL 1.1. Brand marks: all rights reserved.
             <a href="components/#licensing">Licensing</a>
           </p>
-          <ul class="h-next" role="list" aria-label="Where to go next">
-            <li>
-              <a class="h-next__card" href="components/">
-                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-layout-grid" /></svg>
-                <span class="h-next__name">Components</span>
-                <span class="h-next__text"
-                  >Every foundation, component and visualization, live, with its HTML.</span
-                >
-              </a>
-            </li>
-            <li>
-              <a class="h-next__card" href="docs/">
-                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-book-open" /></svg>
-                <span class="h-next__name">Recipes and reference</span>
-                <span class="h-next__text"
-                  >Complete patterns, such as a map search, and each component's contract.</span
-                >
-              </a>
-            </li>
-            <li>
-              <a class="h-next__card" href="theme/">
-                <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-paintbrush" /></svg>
-                <span class="h-next__name">Make your theme</span>
-                <span class="h-next__text"
-                  >Your brand in light and dark, checked for contrast, ready to download.</span
-                >
-              </a>
-            </li>
-          </ul>
+          <nav class="h-next" aria-label="Where to go next">
+            <a class="h-next__card" href="components/">Components</a
+            ><a class="h-next__card" href="docs/">Recipes and reference</a
+            ><a class="h-next__card" href="theme/">Make your theme</a>
+          </nav>
         </div>
       </section>
 
-      <footer class="s-foot">
-        <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
-      </footer>
+      <!--resources-->
     </main>
     <p class="u-sr" role="status" id="s-status"></p>
     <script src="dist/behaviors/core.js" defer></script>

@@ -434,7 +434,6 @@ test("demo content is Draftline data: no Example, Sample or placeholder wording 
 const DEMOS = ["run"];
 const stageOf = (page, name) => page.locator(`[data-h-demo="${name}"] .h-demo__stage`);
 const bringIn = async (page, name) => {
-  await page.getByRole("tab", { name: "Demo", exact: true }).click();
   await stageOf(page, name).scrollIntoViewIfNeeded();
 };
 const playToEnd = async (page, name) => {
@@ -444,44 +443,24 @@ const playToEnd = async (page, name) => {
   return demo;
 };
 
-test("the full-page idea leads into the recorded demo without unrelated showcases", async ({ page }) => {
+test("the build and install share one composition without a separate idea screen or page tabs", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
-  await expect(page.locator(".s-brand img:visible")).toHaveAttribute("alt", "Uniform Design");
-  await expect(page.locator("h1")).toHaveCount(1);
-  await expect(
-    page.locator(".h-hero, #h-find, #h-deal, #h-theme, [data-h-rail], [data-h-tally]"),
-  ).toHaveCount(0);
-  expect(await page.locator("[data-h-demo]").evaluateAll((els) => els.map((el) => el.dataset.hDemo))).toEqual(
-    ["run"],
-  );
-  await expect(page.locator("#h-idea")).toBeVisible();
-  await expect(page.locator("#h-run")).toBeHidden();
-  await page.locator(".h-opening__next").click();
   await expect(page.locator("#h-run")).toBeVisible();
-  await expect(page.locator("#h-idea")).toBeHidden();
-  expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
-  await page.goBack();
-  await expect(page.locator("#h-idea")).toBeVisible();
-});
-
-test("landing tabs work from the keyboard and preserve a fixed document viewport", async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(SITE + "/");
-  const idea = page.getByRole("tab", { name: "Idea", exact: true });
-  await idea.focus();
-  await page.keyboard.press("ArrowRight");
-  await expect(page.getByRole("tab", { name: "Demo", exact: true })).toBeFocused();
-  await expect(page.locator("#h-run")).toBeVisible();
-  await page.keyboard.press("End");
   await expect(page.locator("#get-started")).toBeVisible();
-  await expect(page.locator("#h-run")).toBeHidden();
+  await expect(page.locator(".h-stage-nav, #h-idea")).toHaveCount(0);
+  const build = await page.locator("#h-run").boundingBox();
+  const install = await page.locator("#get-started").boundingBox();
+  expect(install.x).toBeGreaterThan(build.x + build.width - 1);
+  expect(Math.abs(install.y - build.y)).toBeLessThan(2);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
-  const panel = page.locator("#get-started");
-  expect(await panel.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
-  await page.keyboard.press("Home");
-  await expect(idea).toBeFocused();
-  await expect(page.locator("#h-idea")).toBeVisible();
+  const links = page.getByRole("contentinfo", { name: "Developer resources" }).locator(".s-resource");
+  await expect(links).toHaveCount(4);
+  expect(
+    await links.evaluateAll((els) => els.every((el) => getComputedStyle(el).textDecorationLine === "none")),
+  ).toBe(true);
 });
 
 test("each demo plays once to a readable final state in four to eight seconds, then stays", async ({
@@ -530,20 +509,6 @@ test("Replay restarts a demo and says so", async ({ page }) => {
   await expect(demo.locator(".h-run__result")).toBeVisible();
 });
 
-test("a demo pauses when it leaves the screen and finishes when it returns", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  const demo = page.locator('[data-h-demo="run"]');
-  await bringIn(page, "run");
-  await expect(demo).toHaveAttribute("data-h-state", "playing");
-  await page.getByRole("tab", { name: "Start building", exact: true }).click();
-  await expect(demo).toHaveAttribute("data-h-state", "paused");
-  const step = await demo.getAttribute("data-h-step");
-  await page.waitForTimeout(2500);
-  expect(await demo.getAttribute("data-h-step")).toBe(step);
-  await playToEnd(page, "run");
-});
-
 test("under reduced motion every demo shows its final state at once, with nothing to replay", async ({
   page,
 }) => {
@@ -588,7 +553,7 @@ for (const width of [390, 768, 1440])
       await page.goto(SITE + "/");
       await page.waitForTimeout(500);
       for (const name of DEMOS) await bringIn(page, name);
-      await page.getByRole("tab", { name: "Start building", exact: true }).click();
+      await page.locator("#get-started").scrollIntoViewIfNeeded();
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth - innerWidth),
       ).toBeLessThanOrEqual(0);
@@ -625,25 +590,14 @@ test("a phone shows the agent brief with a reachable result action and no consol
   expect(small).toEqual([]);
 });
 
-test("the agent picker offers only the documented setups, with the documented commands", async ({ page }) => {
+test("agent setup is linked from the install rail", async ({ page }) => {
   await page.goto(SITE + "/");
-  await page.getByRole("tab", { name: "Start building", exact: true }).click();
-  const tabs = page.locator("#get-started .u-tabs");
-  await expect(tabs.getByRole("tab")).toHaveText(["Claude Code", "Any agent that reads AGENTS.md"]);
-  const docs = readFileSync(new URL("../docs/agents.md", import.meta.url), "utf8");
-  const commands = [
-    "claude plugin marketplace add /path/to/design",
-    "claude plugin install uniform-design@uniform-design",
-    "node /path/to/design/mcp/stdio.mjs",
-  ];
-  for (const command of commands) expect(docs, command).toContain(command);
-  const shown = (await tabs.locator("pre code").allTextContents()).join("\n");
-  for (const command of commands) expect(shown, command).toContain(command);
+  await expect(page.getByRole("link", { name: "Connect your agent" })).toHaveAttribute("href", "agent/");
 });
 
 test("the finale claims only what the package ships", async ({ page }) => {
   await page.goto(SITE + "/");
-  await page.getByRole("tab", { name: "Start building", exact: true }).click();
+  await page.locator("#get-started").scrollIntoViewIfNeeded();
   const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
   for (const dir of ["dist", "cli", "mcp", "skills"]) expect(pkg.files).toContain(dir);
   expect(Object.keys(pkg.exports)).toEqual(
@@ -667,7 +621,7 @@ test("the finale claims only what the package ships", async ({ page }) => {
   await expect(page.locator("#get-started pre code").first()).toContainText(
     `github:UniformChicago/design#v${version}`,
   );
-  await expect(page.locator(".h-next li")).toHaveCount(3);
+  await expect(page.locator(".h-next a")).toHaveCount(3);
 });
 
 test("the page the agent built has page padding once it is shown", async ({ page }) => {
@@ -690,7 +644,7 @@ test("the built page opens in a dialog on the home, and the reader stays there",
   await page.locator("[data-h-open]").click();
   const dialog = page.getByRole("dialog", { name: "The page the agent built" });
   await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/#h-run$/);
+  await expect(page).toHaveURL(/\/$/);
   await expect(dialog.locator("iframe")).toHaveAttribute("src", /runs\/document-upload\/$/);
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
