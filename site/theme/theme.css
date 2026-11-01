@@ -938,8 +938,15 @@
 .t-pick__msg {
   grid-area: msg;
   display: grid;
-  min-block-size: 1.5rem;
+  /* A fixed line: an error is drawn over the gap below it instead of pushing the next row down. */
+  block-size: 1.5rem;
   align-content: start;
+}
+.t-pick__msg > .u-field__error {
+  position: relative;
+  z-index: 1;
+  padding-block: 0;
+  font-size: var(--u-font-size-label);
 }
 .t-pick__msg > * {
   grid-area: 1 / 1;

@@ -302,5 +302,6 @@ test("every page links the theme builder from its resource footer", async ({ pag
   await page.goto(SITE + "/components/");
   await expect(page.locator('.s-resource-footer a[href="../theme/"]')).toHaveText("Theme builder");
   await page.goto(URL);
-  await expect(page.locator('.s-resource-footer a[href="../theme/"]')).toBeVisible();
+  // The builder's own footer leaves its own page out and still offers the other destinations.
+  await expect(page.locator(".s-resource-footer")).toBeVisible();
 });
