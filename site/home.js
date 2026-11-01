@@ -1,590 +1,273 @@
 import { mountAtmosphere } from "./dist/waves.js";
-import { say } from "./copy.js";
 
-// The docs home. Each chapter proves its claim with a short demo, [data-h-demo], whose states are in the markup.
-// The engine below moves data-h-step along the demo's timeline; home.css shows each state with opacity and
-// transform. Without this script, or under reduced motion, the markup is the finished state.
-//
-// Markup vocabulary (all on elements inside a demo):
-//   data-h-at="n" / data-h-to="m"  the element is on from step n until step m (data-h-on marks it)
-//   data-h-out="n"                 leaves the layout at step n (it fades, the others slide into place)
-//   data-h-type                    text that types in when the element comes on (data-h-type-ms sets the time)
-//   data-h-current="a-b"           aria-current="step" from step a to b; data-h-complete="n" marks it done from n
-//   data-h-progress="v" or "a>b"   --u-step-progress while current (a, then b halfway through the step)
-//   data-h-expand="n" (details), data-h-pressed-at="n" (toggle button), data-h-select (a select's two values)
-//   data-h-pane-at="1:0 3:1"       the console pane from each step
+// These are scripted walkthroughs, not executions or claims of automated browser test results.
+export const SESSIONS = [
+  {
+    title: "Document intake",
+    brief:
+      "Build the page where a homebuyer uploads the documents their agent needs before making an offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still missing, let them upload each one, and let them submit once everything is in. It must work well on a phone.",
+    pattern: "file",
+    url: "runs/document-upload/",
+    provenance: "Based on the recorded intake run · 30 October 2026 · UI walkthrough simulated",
+  },
+  {
+    title: "Document workspace",
+    brief:
+      "Build an agent’s document workspace. Let them search the document list, filter by status and see which items need attention without losing their place.",
+    pattern: "searchable-collection",
+    url: "workflows/previews/workspace.html",
+    provenance: "Illustrative terminal session · existing kit example · UI walkthrough simulated",
+  },
+  {
+    title: "Ownership calculator",
+    brief:
+      "Build a homeownership calculator that shows the monthly cost, assumptions and breakdown. Keep the numbers readable and explain what changes when the inputs change.",
+    pattern: "calculator",
+    url: "workflows/previews/calculator.html",
+    provenance: "Illustrative terminal session · existing kit example · UI walkthrough simulated",
+  },
+  {
+    title: "Broker dashboard",
+    brief:
+      "Build a broker’s daily dashboard. Put urgent work first, then show the deal pipeline and recent activity so the next action is easy to find.",
+    pattern: "status-dashboard",
+    url: "workflows/previews/dashboard.html",
+    provenance: "Illustrative terminal session · existing kit example · UI walkthrough simulated",
+  },
+  {
+    title: "Property search",
+    brief:
+      "Build a property search with a map and matching listing cards. Show price and status, allow filtering and keep the selected home connected to the map.",
+    pattern: "map-list",
+    url: "workflows/previews/map.html",
+    provenance: "Illustrative terminal session · existing kit example · UI walkthrough simulated",
+  },
+];
 
-// ---- Timing: the one table. Milliseconds before each step; a demo finishes in 4 to 8 seconds. ---------------
-const TIMING = {
-  find: [1100, 1300, 1500, 1500], // arrive, price filter, search, save
-  deal: [1200, 1300, 1300, 1500], // accepted, steps advance, activity, documents open
-  brand: [1500, 1500, 1500, 1500], // Lakeshore, Prairie, Brick, back to Uniform
-  run: [900, 1400, 1600, 1600, 1200], // read, set up, write, check, done
-};
-const BRANDS = ["uniform", "lakeshore", "prairie", "brick", "uniform"];
-const CODE_LINES_PER_TICK = 3;
-const CODE_TICK = 45;
-const CODE_WINDOW = 28;
-const HEADER = 64;
-
+const root = document.querySelector('[data-h-demo="run"]');
+const prompt = root.querySelector(".h-bubble p");
+const terminal = root.querySelector(".h-term");
+const code = root.querySelector(".h-code code");
+const windowPane = root.querySelector(".h-window");
+const preview = root.querySelector(".h-run__view");
+const steps = [...root.querySelectorAll(".h-run__steps li")];
+const metrics = root.querySelector(".h-stats");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const token = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const motion = () => ({
-  duration: parseFloat(token("--u-motion-duration-base")) || 0,
-  easing: token("--u-motion-easing-enter") || "ease-out",
-});
-const scrollBehavior = () => (reduce.matches ? "auto" : "smooth");
+let currentSession = 0;
+let visible = false;
+let running;
+let generation = 0;
 
-// Preview presentation is separate from the archived agent output and the kit components.
-const presentPreview = (frame) => {
-  frame.tabIndex = -1;
-  const doc = frame.contentDocument;
-  if (!doc?.head || doc.location.href === "about:blank") return;
-  doc.documentElement.dataset.hPreview = "agent";
-  if (!doc.getElementById("h-preview-presentation")) {
-    const link = doc.createElement("link");
-    link.id = "h-preview-presentation";
-    link.rel = "stylesheet";
-    link.href = new URL("home-preview.css", location.href).href;
-    doc.head.append(link);
-  }
-};
-
-// ---- The engine -------------------------------------------------------------------------------------------
-const demos = [...document.querySelectorAll("[data-h-demo]")].map((el) => {
-  const name = el.dataset.hDemo;
-  return { el, name, gaps: TIMING[name], step: 0, run: 0, state: "final", visible: false, timer: 0 };
-});
-const watched = new Set();
-// Elements that leave but stay in the layout carry hidden in the finished markup; the engine owns it from then on.
-const swaps = new Set(document.querySelectorAll("[data-h-demo] [data-h-to][hidden]:not([data-h-out])"));
-const full = new WeakMap(); // the finished text of everything that types
-const typing = new WeakMap();
-const setText = (el, text) => {
-  if (el.matches("input")) el.value = text;
-  else el.textContent = text;
-};
-for (const demo of demos)
-  for (const el of demo.el.querySelectorAll("[data-h-type]"))
-    full.set(el, el.matches("input") ? el.value : el.textContent.replace(/\s+/g, " ").trim());
-
-const type = (el, instant) => {
-  cancelAnimationFrame(typing.get(el));
-  const text = full.get(el) ?? "";
-  if (instant) return setText(el, text);
-  const ms = Number(el.dataset.hTypeMs) || 300;
-  const start = performance.now();
-  const tick = (now) => {
-    const share = Math.min(1, (now - start) / ms);
-    setText(el, text.slice(0, Math.ceil(text.length * share)));
-    if (share < 1) typing.set(el, requestAnimationFrame(tick));
-  };
-  setText(el, "");
-  typing.set(el, requestAnimationFrame(tick));
-};
-
-// Leaving the layout: fade, hide, and slide the others into place with transform only.
-const leave = (elements) => {
-  const { duration, easing } = motion();
-  for (const el of elements) el.setAttribute("data-h-leaving", "");
-  setTimeout(() => {
-    const parents = new Set(elements.map((el) => el.parentElement));
-    for (const parent of parents) {
-      const stay = [...parent.children].filter((c) => !c.hidden && !elements.includes(c));
-      const before = stay.map((c) => c.getBoundingClientRect());
-      for (const el of elements) if (el.parentElement === parent) el.hidden = true;
-      stay.forEach((c, i) => {
-        const after = c.getBoundingClientRect();
-        const dx = before[i].left - after.left;
-        const dy = before[i].top - after.top;
-        if ((dx || dy) && duration)
-          c.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], {
-            duration,
-            easing,
-          });
-      });
-    }
-  }, motion().duration);
-};
-
-// Console panes, the streamed code and the page the agent built.
-let source = null;
-const getSource = () =>
-  (source ??= fetch("runs/document-upload/index.html")
-    .then((response) => (response.ok ? response.text() : ""))
-    .catch(() => ""));
-const streams = new WeakMap();
-const streamCode = (demo, step, instant) => {
-  const code = demo.el.querySelector("[data-h-code]");
-  if (!code) return;
-  clearInterval(streams.get(code));
-  if (step < 2) return void (code.textContent = "");
-  getSource().then((text) => {
-    if (demo.step < 2) return;
-    const lines = text.split("\n");
-    const show = (count) =>
-      (code.textContent = lines.slice(Math.max(0, count - CODE_WINDOW), count).join("\n"));
-    if (instant || demo.step > 3) return show(lines.length);
-    if (demo.step !== 3) return;
-    let count = 0;
-    streams.set(
-      code,
-      setInterval(() => {
-        count = Math.min(lines.length, count + CODE_LINES_PER_TICK);
-        show(count);
-        if (count >= lines.length) clearInterval(streams.get(code));
-      }, CODE_TICK),
-    );
+const abort = () => new DOMException("Walkthrough stopped", "AbortError");
+function wait(ms, signal) {
+  if (signal.aborted) return Promise.reject(abort());
+  return new Promise((resolve, reject) => {
+    const canceled = () => {
+      clearTimeout(timer);
+      reject(abort());
+    };
+    const timer = setTimeout(() => {
+      signal.removeEventListener("abort", canceled);
+      resolve();
+    }, ms);
+    signal.addEventListener("abort", canceled, { once: true });
   });
-};
-const ensurePreview = (demo) => {
-  const holder = demo.el.querySelector("[data-h-preview]");
-  if (!holder || holder.querySelector("iframe")) return;
-  // A phone shows the finished page behind its button, not a console.
-  if (getComputedStyle(holder.closest(".h-window")).display === "none") return;
+}
+function pane(index) {
+  windowPane.dataset.hPane = String(index);
+}
+function step(index, complete = false) {
+  for (const [i, item] of steps.entries()) {
+    if (i < index || complete) item.setAttribute("data-u-complete", "true");
+    else item.removeAttribute("data-u-complete");
+    if (i === index && !complete) item.setAttribute("aria-current", "step");
+    else item.removeAttribute("aria-current");
+  }
+}
+function summary(session, state) {
+  metrics.replaceChildren();
+  for (const [label, value] of [
+    ["Session", `${currentSession + 1} / ${SESSIONS.length}`],
+    ["Pattern", session.pattern],
+    ["Presentation", "Scripted"],
+    ["UI walkthrough", state],
+  ]) {
+    const item = document.createElement("li");
+    const name = document.createElement("span");
+    name.textContent = label;
+    const result = document.createElement("strong");
+    result.textContent = value;
+    item.append(name, result);
+    metrics.append(item);
+  }
+}
+function line(text, command = true) {
+  const item = document.createElement("li");
+  const content = document.createElement("span");
+  content.className = command ? "h-term__cmd" : "h-term__note";
+  content.textContent = text;
+  item.append(content);
+  terminal.append(item);
+  terminal.scrollTop = terminal.scrollHeight;
+  return content;
+}
+async function type(target, text, signal, ms = 22) {
+  target.textContent = "";
+  for (let i = 0; i < text.length; i += 2) {
+    await wait(ms, signal);
+    target.textContent = text.slice(0, i + 2);
+  }
+}
+async function command(text, signal) {
+  pane(0);
+  await type(line(""), text, signal, 30);
+  await wait(1400, signal);
+}
+async function loadPreview(session, signal) {
+  preview.replaceChildren();
   const frame = document.createElement("iframe");
   frame.className = "h-run__frame";
-  frame.title = "The page the agent built, live";
-  frame.addEventListener("load", () => presentPreview(frame));
-  frame.src = holder.dataset.hPreview;
-  holder.append(frame);
-};
-
-const brandApi = {};
-const HOOKS = {
-  brand(demo, step) {
-    brandApi.wear?.(BRANDS[step]);
-    demo.el
-      .querySelectorAll(".h-spec")
-      .forEach((spec, i) => spec.toggleAttribute("data-h-active", i === step % 2));
-  },
-  run(demo, step, instant) {
-    const win = demo.el.querySelector(".h-window");
-    if (win) {
-      const pane = (win.dataset.hPaneAt || "")
-        .split(" ")
-        .map((pair) => pair.split(":").map(Number))
-        .filter(([from]) => step >= from)
-        .at(-1);
-      win.dataset.hPane = String(pane ? pane[1] : 0);
-    }
-    streamCode(demo, step, instant);
-    if (step >= 4) ensurePreview(demo);
-  },
-};
-
-const progressTimers = new WeakMap();
-const showProgress = (li, step, instant, gap) => {
-  const tokens = li.dataset.hProgress.trim().split(/\s+/);
-  const index = Math.min(step, tokens.length - 1);
-  if (li._pi === index) return;
-  li._pi = index;
-  const [a, b] = tokens[index].split(">");
-  clearTimeout(progressTimers.get(li));
-  li.style.setProperty("--u-step-progress", instant || b === undefined ? (b ?? a) : a);
-  if (!instant && b !== undefined)
-    progressTimers.set(
-      li,
-      setTimeout(() => li.style.setProperty("--u-step-progress", b), gap / 2),
-    );
-};
-
-// Put a demo in the state of one step. instant skips the arriving and leaving motion.
-const apply = (demo, step, instant = false) => {
-  demo.step = step;
-  const { el } = demo;
-  el.dataset.hStep = String(step);
-  const leaving = [];
-  for (const node of el.querySelectorAll("[data-h-at], [data-h-to]")) {
-    const on = step >= Number(node.dataset.hAt ?? -Infinity) && step < Number(node.dataset.hTo ?? Infinity);
-    node.toggleAttribute("data-h-on", on);
-    if (swaps.has(node)) node.hidden = !on;
-    if (node.hasAttribute("data-h-type")) {
-      if (on) type(node, instant || reduce.matches);
-      else {
-        cancelAnimationFrame(typing.get(node));
-        setText(node, "");
-      }
-    }
+  frame.title = `${session.title} · scripted UI walkthrough`;
+  frame.tabIndex = -1;
+  const loaded = new Promise((resolve) => frame.addEventListener("load", resolve, { once: true }));
+  frame.src = session.url;
+  preview.append(frame);
+  // A slow preview must not freeze the passive sequence.
+  await Promise.race([loaded, wait(8000, signal)]);
+  if (signal.aborted) throw abort();
+  const doc = frame.contentDocument;
+  if (session.url.startsWith("runs/") && doc?.head && !doc.getElementById("h-preview-presentation")) {
+    doc.documentElement.dataset.hPreview = "agent";
+    const sheet = doc.createElement("link");
+    sheet.id = "h-preview-presentation";
+    sheet.rel = "stylesheet";
+    sheet.href = new URL("home-preview.css", location.href).href;
+    doc.head.append(sheet);
   }
-  for (const node of el.querySelectorAll("[data-h-out]")) {
-    const keep = step < Number(node.dataset.hOut);
-    if (keep) {
-      node.hidden = false;
-      node.removeAttribute("data-h-leaving");
-    } else if (!node.hidden) {
-      if (instant) node.hidden = true;
-      else leaving.push(node);
-    }
-  }
-  if (leaving.length) leave(leaving);
-  for (const li of el.querySelectorAll("[data-h-current], [data-h-complete], [data-h-progress]")) {
-    const [from, to = "Infinity"] = (li.dataset.hCurrent ?? "").split("-");
-    const current = li.dataset.hCurrent !== undefined && step >= Number(from) && step < Number(to);
-    if (li.dataset.hCurrent !== undefined) {
-      if (current) li.setAttribute("aria-current", "step");
-      else li.removeAttribute("aria-current");
-    }
-    if (li.dataset.hComplete !== undefined) {
-      if (step >= Number(li.dataset.hComplete)) li.setAttribute("data-u-complete", "true");
-      else li.removeAttribute("data-u-complete");
-    }
-    if (li.dataset.hProgress !== undefined) {
-      if (current) showProgress(li, step, instant, demo.gaps[step - 1] ?? 1000);
-      else li._pi = -1;
-    }
-  }
-  for (const node of el.querySelectorAll("details[data-h-expand]"))
-    node.open = step >= Number(node.dataset.hExpand);
-  for (const node of el.querySelectorAll("[data-h-pressed-at]"))
-    node.setAttribute("aria-pressed", String(step >= Number(node.dataset.hPressedAt)));
-  for (const node of el.querySelectorAll("select[data-h-select]")) {
-    const [before, after] = node.dataset.hSelect.split(" ");
-    node.value = step >= Number(node.dataset.hSelectAt) ? after : before;
-  }
-  HOOKS[demo.name]?.(demo, step, instant);
-};
-
-const sleep = (demo, ms) => new Promise((done) => (demo.timer = setTimeout(done, ms)));
-// The arrival of content goes through the kit's loading(), so its skeleton, busy state and arrival are the kit's.
-const wait = (demo, next, ms) => {
-  const region = demo.el.querySelector("[data-u-region]");
-  const indicator = region?.querySelector("[data-u-loading]");
-  const loading = globalThis.UniformInteractions?.loading;
-  if (loading && indicator && next === Number(indicator.dataset.hTo))
-    return loading(region, sleep(demo, ms), { delay: 0 });
-  return sleep(demo, ms);
-};
-
-const tally = document.querySelector("[data-h-tally]");
-const tallyLine = tally?.querySelector("[data-h-tally-line]");
-const marks = tally ? [...tally.querySelectorAll("[data-h-mark]")] : [];
-const rail = document.querySelector("[data-h-rail]");
-const railLinks = rail ? [...rail.querySelectorAll("a")] : [];
-const keepTally = () => {
-  for (const mark of marks) mark.toggleAttribute("data-h-done", watched.has(mark.dataset.hMark));
-  for (const link of railLinks) link.toggleAttribute("data-h-done", watched.has(link.hash.slice(1)));
-  if (tallyLine)
-    tallyLine.textContent =
-      watched.size === 0
-        ? `${marks.length} short demos above`
-        : watched.size === marks.length
-          ? `You watched all ${marks.length} demos`
-          : `You watched ${watched.size} of ${marks.length} demos`;
-};
-
-const finish = (demo) => {
-  demo.state = "done";
-  demo.el.dataset.hState = "done";
-  watched.add(demo.el.closest("[id]").id);
-  keepTally();
-  if (demo.announce) {
-    demo.announce = false;
-    say(demo.el.querySelector(".h-demo__result")?.textContent.trim() ?? "");
-  }
-};
-
-// One function plays a demo from where it is; replaying resets it and plays it again.
-const play = async (demo) => {
-  const run = ++demo.run;
-  demo.state = "playing";
-  demo.el.dataset.hState = "playing";
-  apply(demo, demo.step, true);
-  while (demo.step < demo.gaps.length) {
-    const next = demo.step + 1;
-    await wait(demo, next, demo.gaps[demo.step]);
-    if (demo.run !== run) return;
-    apply(demo, next);
-  }
-  finish(demo);
-};
-const stop = (demo, state) => {
-  demo.run++;
-  clearTimeout(demo.timer);
-  demo.state = state;
-  demo.el.dataset.hState = state;
-};
-const replay = (demo) => {
-  stop(demo, "idle");
-  apply(demo, 0, true);
-  demo.announce = true;
-  say("Replaying");
-  play(demo);
-};
-
-// ---- Starting, pausing and the first frame --------------------------------------------------------------------
-// The stage is what must be on screen (the run demo also carries the agent picker below it).
-const stageOf = (demo) => demo.el.querySelector(".h-demo__stage") ?? demo.el;
-const byElement = new Map(demos.map((demo) => [stageOf(demo), demo]));
-let brandReady = () => {};
-
-const remeasure = (demo) => {
-  for (const el of demo.el.querySelectorAll("[data-h-reserve]")) {
-    el.style.removeProperty("--h-reserve");
-    setText(el, full.get(el) ?? el.textContent);
-    el.style.setProperty("--h-reserve", `${el.offsetHeight}px`);
-  }
-  if (!reduce.matches) apply(demo, demo.step, true);
-};
-
-for (const demo of demos) {
-  const seconds = demo.el.querySelector("[data-h-seconds]");
-  if (seconds) seconds.textContent = String(Math.round(demo.gaps.reduce((a, b) => a + b, 0) / 1000));
-  const button = demo.el.querySelector("[data-h-replay]");
-  if (button) {
-    button.hidden = reduce.matches;
-    button.addEventListener("click", () => replay(demo));
-  }
-  if (!reduce.matches) {
-    demo.state = "idle";
-    demo.el.dataset.hState = "idle";
-    demo.el.querySelectorAll("[data-h-reserve]").length && remeasure(demo);
-    apply(demo, 0, true);
-  }
+  return frame;
 }
-
-const io = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      const demo = byElement.get(entry.target);
-      const need = Math.min(0.6, (innerHeight * 0.5) / Math.max(1, entry.boundingClientRect.height));
-      const visible = entry.isIntersecting && entry.intersectionRatio >= need - 0.02;
-      if (visible === demo.visible) continue;
-      demo.visible = visible;
-      if (visible) {
-        if (demo.name === "brand") brandReady();
-        if (reduce.matches) {
-          if (demo.name === "run") ensurePreview(demo);
-          finish(demo);
-        } else if (demo.state === "idle" || demo.state === "paused") play(demo);
-      } else if (demo.state === "playing") stop(demo, "paused");
-    }
-  },
-  { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
-);
-for (const demo of demos) io.observe(stageOf(demo));
-
-let width = innerWidth;
-addEventListener("resize", () => {
-  if (innerWidth === width) return;
-  width = innerWidth;
-  for (const demo of demos) if (demo.el.querySelector("[data-h-reserve]")) remeasure(demo);
-});
-
-// Saving a home is a real toggle.
-for (const button of document.querySelectorAll("[data-h-save]"))
-  button.addEventListener("click", () => {
-    const on = button.getAttribute("aria-pressed") !== "true";
-    button.setAttribute("aria-pressed", String(on));
-    say(on ? "Saved" : "Removed from saved");
-  });
-
-// ---- Make it yours: the palettes dress both specimens; the checks are the contrast the browser renders -----------
-const brandDemo = demos.find((demo) => demo.name === "brand");
-const specs = brandDemo ? [...brandDemo.el.querySelectorAll(".h-spec")] : [];
-const palettes = brandDemo ? [...brandDemo.el.querySelectorAll('input[name="h-palette"]')] : [];
-const fileName = brandDemo?.el.querySelector("[data-h-file]");
-const fileSize = brandDemo?.el.querySelector("[data-h-size]");
-const sizes = {};
-const luminance = (rgb) => {
-  const [r, g, b] = (rgb.match(/[\d.]+/g) ?? []).slice(0, 3).map((v) => {
-    const c = Number(v) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
-};
-const ratio = (a, b) => {
-  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
-  return (hi + 0.05) / (lo + 0.05);
-};
-const measure = () => {
-  const lowest = { button: Infinity, text: Infinity, link: Infinity };
-  for (const spec of specs) {
-    const surface = getComputedStyle(spec).backgroundColor;
-    const button = getComputedStyle(spec.querySelector('[data-h-measure="button"]'));
-    lowest.button = Math.min(lowest.button, ratio(button.color, button.backgroundColor));
-    lowest.text = Math.min(
-      lowest.text,
-      ratio(getComputedStyle(spec.querySelector(".u-card__title")).color, surface),
-    );
-    lowest.link = Math.min(
-      lowest.link,
-      ratio(getComputedStyle(spec.querySelector('[data-h-measure="link"]')).color, surface),
-    );
-  }
-  for (const [key, value] of Object.entries(lowest)) {
-    const out = brandDemo.el.querySelector(`[data-h-ratio="${key}"]`);
-    if (out && Number.isFinite(value)) out.textContent = `${value.toFixed(1)}:1`;
-  }
-};
-const showSize = (brand) => {
-  if (fileSize) fileSize.textContent = sizes[brand] ? `About ${Math.ceil(sizes[brand] / 1024)} KB.` : "";
-};
-brandApi.wear = (brand) => {
-  if (!specs.length || specs[0].dataset.uBrand === brand) return;
-  for (const spec of specs) spec.dataset.uBrand = brand;
-  const input = palettes.find((radio) => radio.value === brand);
-  if (input) input.checked = true;
-  if (fileName) fileName.textContent = brand;
-  showSize(brand);
-  requestAnimationFrame(measure);
-};
-if (brandDemo) {
-  // Touching the palettes ends the cycle: the reader's choice stays.
-  const fieldset = brandDemo.el.querySelector(".h-palettes");
-  const touched = () => {
-    if (brandDemo.state === "playing" || brandDemo.state === "paused" || brandDemo.state === "idle")
-      stop(brandDemo, "stopped");
-  };
-  fieldset.addEventListener("pointerdown", touched);
-  fieldset.addEventListener("keydown", touched);
-  for (const radio of palettes) radio.addEventListener("change", () => brandApi.wear(radio.value));
-  let loaded = false;
-  brandReady = () => {
-    if (loaded) return;
-    loaded = true;
-    Promise.all([
-      fetch("home-brands.css").then((r) => (r.ok ? r.text() : "")),
-      fetch("dist/uniform.css").then((r) => (r.ok ? r.text() : "")),
-    ])
-      .then(([samples, uniform]) => {
-        sizes.uniform = new Blob([uniform]).size;
-        for (const block of samples.split("/* @uniformchicago/design").slice(1)) {
-          const id = block.match(/Brand "([\w-]+)"/)?.[1];
-          if (id) sizes[id] = new Blob([block]).size;
-        }
-        showSize(specs[0]?.dataset.uBrand);
-      })
-      .catch(() => {});
-  };
-  requestAnimationFrame(measure);
+function scrollTarget(frame) {
+  const doc = frame.contentDocument;
+  if (!doc) return null;
+  const candidates = [
+    doc.scrollingElement,
+    ...doc.querySelectorAll("main, [data-u-map-results], .u-map__results, .u-workspace"),
+  ];
+  return (
+    candidates.filter(Boolean).find((el) => el.clientHeight > 40 && el.scrollHeight > el.clientHeight + 40) ??
+    doc.scrollingElement
+  );
 }
-
-// ---- Atmosphere: at most one canvas animates at a time, and only while it is on screen ----------------------------
-const watch = (canvas, target, away) => {
-  if (!canvas) return;
-  let dispose = null;
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) {
-      canvas.toggleAttribute("data-h-away", false);
-      dispose ??= mountAtmosphere(canvas);
-    } else {
-      dispose?.();
-      dispose = null;
-      if (away) canvas.setAttribute("data-h-away", "");
-    }
-  }).observe(target);
-};
-watch(document.getElementById("atmosphere"), document.querySelector(".h-main"), false);
-const finale = document.getElementById("get-started");
-watch(finale?.querySelector("[data-h-atmosphere]"), finale, false);
-
-// ---- Chapters: the rail, the tally, and the arrow keys ----------------------------------------------------------------
-const scenes = [...document.querySelectorAll("[data-h-scene]")];
-const top = (scene) => scene.getBoundingClientRect().top + scrollY - HEADER;
-if (rail) {
-  rail.hidden = false;
-  for (const link of railLinks) {
-    const label = document.createElement("span");
-    label.textContent = link.textContent;
-    link.replaceChildren(label);
+async function scrollTo(target, top, signal) {
+  if (!target) return;
+  const start = target.scrollTop;
+  const startTime = performance.now();
+  while (performance.now() - startTime < 1800) {
+    const t = Math.min(1, (performance.now() - startTime) / 1800);
+    target.scrollTop = start + (top - start) * (t * t * (3 - 2 * t));
+    await wait(16, signal);
   }
+  target.scrollTop = top;
 }
-if (tally) tally.hidden = false;
-keepTally();
-
-let ticking = false;
-const update = () => {
-  ticking = false;
-  const current =
-    scenes.findLast((scene) => scene.getBoundingClientRect().top <= HEADER + innerHeight * 0.4) ?? scenes[0];
-  for (const link of railLinks) {
-    if (link.hash.slice(1) === current?.id) link.setAttribute("aria-current", "step");
-    else link.removeAttribute("aria-current");
+async function walkthrough(session, signal) {
+  root.dataset.hState = "playing";
+  root.dataset.hSession = String(currentSession);
+  terminal.replaceChildren();
+  preview.replaceChildren();
+  code.textContent = "";
+  pane(0);
+  step(0);
+  summary(session, "Waiting");
+  line(session.provenance, false);
+  await type(prompt, session.brief, signal, 18);
+  await wait(2200, signal);
+  await command(`npx design init --existing`, signal);
+  step(1);
+  await command(`npx design add ${session.pattern}`, signal);
+  line("Markup and dependencies from the kit catalog", false);
+  await wait(1800, signal);
+  step(2);
+  pane(1);
+  // Show real source from the displayed artifact, not invented application code.
+  let source = "";
+  try {
+    const response = await fetch(session.url, { signal });
+    if (!response.ok) throw new Error("Preview source unavailable");
+    const html = await response.text();
+    source = html.slice(Math.max(0, html.indexOf("<main"))).slice(0, 6500);
+  } catch (error) {
+    if (signal.aborted) throw error;
+    source = "<!-- Source preview unavailable. The sequence will continue to the UI. -->";
   }
-};
-addEventListener(
-  "scroll",
-  () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(update);
-    }
-  },
-  { passive: true },
-);
-update();
-
-// The kit's behaviors the home uses: loading() for the arrival, tabs for the agent picker.
-globalThis.UniformInteractions?.mount?.(document);
-
-// Passive examples: no carousel controls and no focus changes. Reduced motion keeps a still recorded result.
-const exampleRoot = document.getElementById("h-run");
-const examplePanels = [
-  exampleRoot.querySelector('[data-h-demo="run"]'),
-  ...exampleRoot.querySelectorAll("[data-h-example]"),
-];
-let exampleIndex = 0;
-let examplesVisible = false;
-let exampleTimer;
-function scheduleExample() {
-  clearTimeout(exampleTimer);
-  if (!reduce.matches && examplesVisible && !document.hidden)
-    exampleTimer = setTimeout(() => showExample(exampleIndex + 1), exampleIndex === 0 ? 16000 : 20000);
+  const lines = source.split("\n");
+  for (let i = 0; i < lines.length; i += 3) {
+    code.textContent = lines
+      .slice(0, i + 3)
+      .slice(-32)
+      .join("\n");
+    await wait(120, signal);
+  }
+  await wait(1800, signal);
+  step(3);
+  pane(0);
+  line("Simulated UI review: inspect the component down and back up", false);
+  summary(session, "Inspecting");
+  const frame = await loadPreview(session, signal);
+  pane(2);
+  root.dataset.hState = "checking";
+  await wait(3000, signal);
+  const target = scrollTarget(frame);
+  await scrollTo(target, target ? target.scrollHeight - target.clientHeight : 0, signal);
+  await wait(2600, signal);
+  await scrollTo(target, 0, signal);
+  await wait(3200, signal);
+  step(3, true);
+  summary(session, "Walkthrough complete");
+  root.dataset.hState = "done";
+  await wait(5000, signal);
+  await command("clear", signal);
+  terminal.replaceChildren();
+  await wait(1000, signal);
 }
-let fieldTimers = [];
-function animateExampleFrame(frame, word) {
-  for (const timer of fieldTimers) clearTimeout(timer);
-  fieldTimers = [];
-  const run = () => {
-    if (reduce.matches || frame.closest("[hidden]")) return;
-    const field = frame.contentDocument?.querySelector('input[type="search"]');
-    if (!field) return;
-    const change = (value) => {
-      field.value = value;
-      field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true }));
-    };
-    change("");
-    for (let i = 1; i <= word.length; i++)
-      fieldTimers.push(setTimeout(() => change(word.slice(0, i)), 2000 + i * 160));
-    fieldTimers.push(setTimeout(() => change(""), 10000));
-  };
-  if (frame.contentDocument?.readyState === "complete" && frame.hasAttribute("src")) run();
-  else frame.addEventListener("load", run, { once: true });
-}
-function showExample(index) {
-  for (const timer of fieldTimers) clearTimeout(timer);
-  fieldTimers = [];
-  exampleIndex = index % examplePanels.length;
-  for (const [i, panel] of examplePanels.entries()) {
-    panel.hidden = i !== exampleIndex;
-    if (i !== exampleIndex) continue;
-    const frame = panel.querySelector("[data-h-example-src]");
-    if (frame) {
-      if (!frame.hasAttribute("src")) {
-        frame.addEventListener("load", () => animateExampleFrame(frame, i === 1 ? "Canal" : "proof"), {
-          once: true,
-        });
-        frame.src = frame.dataset.hExampleSrc;
-      } else animateExampleFrame(frame, i === 1 ? "Canal" : "proof");
+async function start() {
+  running?.abort();
+  running = undefined;
+  const ownGeneration = ++generation;
+  if (!visible || document.hidden) return;
+  const controller = new AbortController();
+  running = controller;
+  if (reduce.matches) {
+    const session = SESSIONS[0];
+    currentSession = 0;
+    prompt.textContent = session.brief;
+    step(3, true);
+    summary(session, "Still preview");
+    root.dataset.hState = "done";
+    pane(2);
+    try {
+      await loadPreview(session, controller.signal);
+    } catch {
+      /* Superseded still preview. */
     }
+    return;
   }
-  if (exampleIndex === 0 && !reduce.matches) {
-    const recorded = demos.find((demo) => demo.name === "run");
-    if (recorded?.state === "done") {
-      stop(recorded, "idle");
-      apply(recorded, 0, true);
-      play(recorded);
+  try {
+    while (!controller.signal.aborted) {
+      await walkthrough(SESSIONS[currentSession], controller.signal);
+      currentSession = (currentSession + 1) % SESSIONS.length;
     }
+  } catch (error) {
+    if (error.name !== "AbortError") console.error("Home walkthrough unavailable", error);
+  } finally {
+    if (generation === ownGeneration) running = undefined;
   }
-  scheduleExample();
 }
 new IntersectionObserver(([entry]) => {
-  examplesVisible = entry.isIntersecting;
-  scheduleExample();
-}).observe(exampleRoot);
-addEventListener("visibilitychange", scheduleExample);
-reduce.addEventListener("change", () => {
-  if (reduce.matches) showExample(0);
-  scheduleExample();
-});
+  if (visible === entry.isIntersecting) return;
+  visible = entry.isIntersecting;
+  start();
+}).observe(root);
+addEventListener("visibilitychange", start);
+reduce.addEventListener("change", start);
+const atmosphere = document.getElementById("atmosphere");
+if (atmosphere) mountAtmosphere(atmosphere);

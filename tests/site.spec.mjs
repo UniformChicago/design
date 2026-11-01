@@ -439,7 +439,7 @@ const bringIn = async (page, name) => {
 const playToEnd = async (page, name) => {
   const demo = page.locator(`[data-h-demo="${name}"]`);
   await bringIn(page, name);
-  await expect(demo).toHaveAttribute("data-h-state", "done", { timeout: 15000 });
+  await expect(demo).toHaveAttribute("data-h-state", "done", { timeout: 90000 });
   return demo;
 };
 
@@ -474,22 +474,20 @@ test("examples are passive and preserve clear provenance", async ({ page }) => {
     page.locator(".h-example-controls, [data-h-replay], [data-h-open], .h-demo__foot"),
   ).toHaveCount(0);
   await expect(page.locator('[data-h-demo="run"]')).toBeVisible();
-  await expect(page.locator('[data-h-example="1"]')).toBeHidden();
-  await expect(page.locator('[data-h-example="2"]')).toBeHidden();
+  await expect(page.locator("[data-h-example], [data-h-example-src]")).toHaveCount(0);
   await expect(page.locator("[data-h-example-label]")).toContainText("30 October 2026");
-  await expect(page.locator("[data-h-example-label]")).toContainText("Additional scenes are kit examples");
+  await expect(page.locator("[data-h-example-label]")).toContainText("Five scripted terminal-to-result");
 });
 
-test("rotating scenes keep the full demo height and footer rows stay aligned", async ({ page }) => {
+test("the recorded demo stays above the aligned footer", async ({ page }) => {
   test.setTimeout(45000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto(SITE + "/");
-  await expect(page.locator('[data-h-example="1"]')).toBeVisible({ timeout: 22000 });
-  const frame = await page.locator('[data-h-example="1"] iframe').boundingBox();
+  const frame = await page.locator(".h-window").boundingBox();
   const stage = await page.locator("#h-run").boundingBox();
   const footer = await page.locator("#get-started").boundingBox();
-  expect(frame.height).toBeGreaterThan(stage.height * 0.85);
+  expect(frame.height).toBeGreaterThan(stage.height * 0.8);
   expect(frame.y + frame.height).toBeLessThanOrEqual(footer.y);
   const resources = await page
     .locator(".h-main .s-resource")
@@ -505,9 +503,7 @@ test("rotating scenes keep the full demo height and footer rows stay aligned", a
   expect(Math.abs(release.y - licence.y)).toBeLessThan(2);
 });
 
-test("each demo plays once to a readable final state in four to eight seconds, then stays", async ({
-  page,
-}) => {
+test("terminal sessions leave time to read and inspect the UI before clearing", async ({ page }) => {
   test.setTimeout(120000);
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
@@ -516,10 +512,22 @@ test("each demo plays once to a readable final state in four to eight seconds, t
     await bringIn(page, name);
     await expect(demo).toHaveAttribute("data-h-state", "playing");
     const start = Date.now();
-    await expect(demo).toHaveAttribute("data-h-state", "done", { timeout: 15000 });
+    await expect(demo).toHaveAttribute("data-h-state", "checking", { timeout: 90000 });
+    const frame = page.frameLocator(".h-run__frame");
+    await expect
+      .poll(() => frame.locator("html").evaluate(() => document.scrollingElement.scrollTop), {
+        timeout: 8000,
+      })
+      .toBeGreaterThan(20);
+    await expect
+      .poll(() => frame.locator("html").evaluate(() => document.scrollingElement.scrollTop), {
+        timeout: 10000,
+      })
+      .toBeLessThan(5);
+    await expect(demo).toHaveAttribute("data-h-state", "done", { timeout: 20000 });
     const seconds = (Date.now() - start) / 1000;
-    expect(seconds, `${name} duration`).toBeGreaterThan(3.5);
-    expect(seconds, `${name} duration`).toBeLessThan(8.5);
+    expect(seconds, `${name} duration`).toBeGreaterThan(20);
+    expect(seconds, `${name} duration`).toBeLessThan(90);
     await page.waitForTimeout(600);
     await expect(demo).toHaveAttribute("data-h-state", "done");
   }
@@ -529,6 +537,9 @@ test("each demo plays once to a readable final state in four to eight seconds, t
   await expect(run.locator(".h-run__steps [aria-current]")).toHaveCount(0);
   await expect(run.locator(".h-run__result")).toBeVisible();
   await expect(run.locator("iframe.h-run__frame")).toHaveAttribute("src", /runs\/document-upload\/$/);
+  await expect(run.locator(".h-term")).toContainText("clear", { timeout: 12000 });
+  await expect(run).toHaveAttribute("data-h-session", "1", { timeout: 10000 });
+  await expect(run.locator(".h-term")).not.toContainText("npx design add file");
 });
 
 test("under reduced motion every demo shows its final state at once, with nothing to replay", async ({
@@ -549,6 +560,7 @@ test("under reduced motion every demo shows its final state at once, with nothin
 test("the home has no iframe or map on load: only the agent's page, after its demo plays", async ({
   page,
 }) => {
+  test.setTimeout(120000);
   const requests = [];
   page.on("request", (request) => requests.push(request.url()));
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -596,11 +608,11 @@ for (const width of [390, 768, 1440])
       expect(small).toEqual([]);
     });
 
-test("a phone shows the agent brief with a reachable result action and no console", async ({ page }) => {
+test("a phone keeps the brief, terminal walkthrough and setup action reachable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(SITE + "/");
   await bringIn(page, "run");
-  await expect(page.locator('[data-h-demo="run"] .h-window')).toBeHidden();
+  await expect(page.locator('[data-h-demo="run"] .h-window')).toBeVisible();
   await expect(page.locator("#get-started .u-button")).toBeVisible();
   // Touch targets: every control is at least 44px.
   const small = await page.evaluate(() =>
@@ -648,6 +660,7 @@ test("the finale claims only what the package ships", async ({ page }) => {
 
 test("the page the agent built has page padding once it is shown", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
+  test.setTimeout(120000);
   await page.goto(SITE + "/");
   await playToEnd(page, "run");
   const run = page.frameLocator(".h-run__frame");

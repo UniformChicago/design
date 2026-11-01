@@ -1,734 +1,209 @@
-/* The docs home. A promise, then four chapters that each make one claim and prove it with a small demo that
-   plays once, then the way to start. A demo is a [data-h-demo] whose states are in the markup: home.js sets
-   data-h-step on it and marks the elements whose step has come (data-h-on); this file shows each state with
-   opacity and transform only. Without the script the markup is the finished state. */
-.h-main {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 0 var(--u-space-5);
-}
-.h-opening {
-  display: grid;
-  align-content: center;
-  align-items: center;
-  gap: var(--u-space-5);
-  min-block-size: calc(100svh - var(--s-header-height, 64px));
-  padding-block: var(--u-space-6);
-}
-.h-opening__message h1 {
-  max-inline-size: 16ch;
-  margin: 0;
-  font-size: var(--u-font-size-display-2);
-  line-height: var(--u-line-height-tight);
-  font-weight: 600;
-}
-.h-opening__message p {
-  max-inline-size: 38ch;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-lede);
-}
-.h-opening__brief {
-  padding: var(--u-space-5);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface-raised);
-}
-.h-opening__brief > :first-child {
-  margin-block-start: 0;
-}
-.h-opening__brief > :last-child {
-  margin-block-end: 0;
-}
-.h-opening__request {
-  max-inline-size: 26ch;
-  font-size: var(--u-font-size-heading);
-  font-weight: 600;
-  line-height: var(--u-line-height-tight);
-}
-.h-opening__documents {
-  display: grid;
-  gap: var(--u-space-3);
-  padding: 0;
-  list-style: none;
-}
-.h-opening__documents li {
-  display: flex;
-  align-items: center;
-  gap: var(--u-space-3);
-  padding-block: var(--u-space-3);
-  border-block-end: 1px solid var(--u-color-border);
-}
-.h-opening__next {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--u-space-3);
-  min-block-size: var(--u-target-coarse);
-  justify-self: start;
-  font-weight: 600;
-}
-@media (min-width: 60em) {
-  .h-opening {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--u-space-7);
-  }
-  .h-opening__message h1 {
-    font-size: var(--u-font-size-display-3);
-  }
-  .h-opening__next {
-    grid-column: 1 / -1;
-  }
-}
-#h-run {
-  min-block-size: calc(100svh - var(--s-header-height, 64px));
-  align-content: center;
-  scroll-margin-block-start: var(--s-header-height, 64px);
-}
-.h-main > * {
-  margin: 0;
-}
-/* The hero's atmosphere spans the window (100vw includes a scrollbar's width): the page never scrolls sideways. */
+/* Homepage polish: the interface is the visual; chrome stays quiet and uses kit tokens. */
 html:has(.h-main) {
   overflow-x: clip;
 }
-body:has(.h-main) {
+body:has(> .h-main) {
   isolation: isolate;
 }
-
-/* ---- The promise ------------------------------------------------------------------------------------------
-   Over the kit's moving contour lines (the Uniform brand's atmosphere, which draws only under that brand and
-   holds still for reduced motion). The introduction sizes to its content so the recorded result appears immediately. */
-.h-hero {
-  position: relative;
-  display: grid;
-  grid-template-rows: 1fr auto;
-  min-block-size: 0;
-  isolation: isolate;
+body:has(> .h-main) > #s-status {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  margin: 0;
 }
-@media (min-width: 64em) {
-  .h-hero {
-    min-block-size: 0;
-  }
-}
-[data-u-brand="uniform"] .h-atmosphere {
+.h-backdrop {
   position: fixed;
   inset: 0;
   inline-size: 100%;
   block-size: 100%;
   z-index: -1;
-  opacity: 0.48;
-  mask-image: linear-gradient(120deg, transparent, var(--u-color-surface) 85%);
+  opacity: 0.24;
+  pointer-events: none;
 }
-[data-u-brand="uniform"] .h-atmosphere[data-h-away] {
-  opacity: 0;
-}
-.h-hero__body {
-  display: grid;
-  gap: var(--u-space-5);
-  align-content: center;
-  justify-items: start;
-  padding-block: var(--u-space-5);
-}
-.h-hero__body > * {
-  margin: 0;
-}
-.h-hero__title {
-  font-size: var(--u-font-size-display-1);
-}
-.h-hero__promise {
-  max-inline-size: 38ch;
-  font-size: var(--u-font-size-display-1);
-  font-weight: 600;
-  line-height: var(--u-line-height-tight);
-}
-.h-hero__next {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--u-space-2);
-  justify-self: center;
-  min-block-size: var(--u-target-coarse);
-  margin-block-end: var(--u-space-2);
-  color: var(--u-color-on-surface-muted);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-/* ---- A chapter: a short introduction above a full-width demo ---------------------------------------------- */
-.h-chapter {
+.h-main {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-5);
-  align-items: start;
-  padding-block: var(--u-space-6);
-  min-inline-size: 0;
-}
-.h-chapter__copy {
-  display: grid;
   gap: var(--u-space-3);
-  justify-items: start;
-  min-inline-size: 0;
+  padding-block: var(--u-space-3);
 }
-.h-chapter__copy > * {
+.h-main > *,
+.h-run__chat > *,
+.h-finale__body > * {
   margin: 0;
 }
-.h-chapter__title {
-  max-inline-size: 38ch;
-  font-size: var(--u-font-size-display-1);
-  font-weight: 600;
-  line-height: var(--u-line-height-tight);
-}
-.h-chapter__a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--u-space-1);
-  min-block-size: var(--u-target-coarse);
-  font-weight: 600;
-}
-.h-chapter__line {
-  max-inline-size: 38ch;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-lede);
-}
-@media (max-width: 40em) {
-  .h-hero__title {
-    font-size: var(--u-font-size-display-2);
-  }
-  .h-hero__promise {
-    font-size: var(--u-font-size-display-1);
-  }
-  .h-hero__next {
-    display: none;
-  }
-  .h-chapter__line {
-    font-size: var(--u-font-size-small);
-  }
-}
-@media (min-width: 64em) {
-  .h-chapter {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--u-space-4);
-    padding-block: var(--u-space-5);
-  }
-  /* A demo that needs the full width puts its claim above it. */
-  .h-chapter:has(> .h-demo--wide) {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--u-space-5);
-  }
-}
-
-/* ---- A demo ------------------------------------------------------------------------------------------------ */
-.h-demo {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--u-space-3);
+.h-chapter,
+.h-demo,
+.h-demo__stage,
+.h-run__chat,
+.h-window,
+.h-window__body {
   min-inline-size: 0;
+  min-block-size: 0;
+}
+.h-chapter,
+.h-demo {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  align-items: stretch;
 }
 .h-demo__stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-4);
-  min-inline-size: 0;
-  padding: var(--u-space-5);
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface);
-  box-shadow: var(--u-elevation-2);
-}
-@media (max-width: 40em) {
-  .h-demo__stage {
-    padding: var(--u-space-4);
-  }
-}
-.h-demo__foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--u-space-2) var(--u-space-4);
-}
-.h-demo__result {
-  flex: 1 1 18rem;
-  margin: 0;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-}
-.h-demo__note {
-  margin: 0;
-}
-.h-replay {
-  flex: none;
-}
-
-/* The states. An element with data-h-at appears at that step; one with data-h-to leaves at it. Until the
-   script has set a step, the markup shows the finished state and the elements that leave are not drawn. */
-.h-demo:not([data-h-step]) [data-h-to] {
-  display: none;
-}
-:is([data-h-at], [data-h-to]) {
-  transition-property: opacity, transform;
-  transition-duration: var(--u-motion-duration-base);
-  transition-timing-function: var(--u-motion-easing-enter);
-}
-:is([data-h-at], [data-h-to])[data-h-on] {
-  transition-delay: calc(var(--h-i, 0) * 50ms);
-}
-.h-demo[data-h-step] :is([data-h-at], [data-h-to]):not([data-h-on]) {
-  opacity: 0;
-  transform: translateY(var(--u-space-2));
-  visibility: hidden;
-}
-/* Leaving the layout: fade, then the script hides the element and the others slide into place. */
-[data-h-out][data-h-leaving] {
-  opacity: 0;
-  transform: translateY(var(--u-space-2));
-  transition-timing-function: var(--u-motion-easing-exit);
-}
-/* Several states in one place sit on top of each other. */
-.h-swap,
-.h-find__count {
-  display: grid;
-  justify-items: start;
-}
-.h-swap > *,
-.h-find__count > * {
-  grid-area: 1 / 1;
-}
-@media (max-width: 40em) {
-  .h-wide {
-    display: none;
-  }
-}
-@media (min-width: 40.01em) {
-  .h-narrow {
-    display: none;
-  }
-}
-
-/* ---- Find a home ------------------------------------------------------------------------------------------- */
-.h-find__controls {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-3);
-  align-items: center;
-}
-.h-find__search {
-  flex: 1 1 14rem;
-  min-inline-size: 0;
-}
-.h-find__price {
-  flex: 0 1 12rem;
-}
-.h-find__count {
-  color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-heading);
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.h-find__results {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-}
-.h-find__skeletons,
-.h-find__cards {
-  grid-area: 1 / 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: var(--u-space-4);
-  align-content: start;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.h-find__skeletons[hidden] {
-  display: none;
-}
-.h-find__skeletons .u-skeleton {
-  block-size: 15rem;
-  aspect-ratio: auto;
-}
-.h-find__cards:focus-visible {
-  outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-width);
-}
-.h-find__cards > li {
-  display: grid;
-  min-inline-size: 0;
-}
-.h-find__cards > li:nth-child(2) {
-  --h-i: 1;
-}
-.h-find__cards > li:nth-child(3) {
-  --h-i: 2;
-}
-.h-find__cards > li:nth-child(4) {
-  --h-i: 3;
-}
-.h-find__cards > li:nth-child(5) {
-  --h-i: 4;
-}
-.h-find__cards .u-card {
-  --u-card-ratio: 16 / 9;
-}
-.h-find__saved {
-  margin: 0;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-}
-/* A phone is its own composition: the search and one Filters button, and the homes in a row you swipe. */
-.h-find__filters {
-  flex: none;
-}
-@media (max-width: 40em) {
-  .h-find__search {
-    flex-basis: 0;
-  }
-  .h-find__skeletons,
-  .h-find__cards {
-    display: flex;
-    gap: var(--u-space-3);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-  }
-  .h-find__cards > li,
-  .h-find__skeletons .u-skeleton {
-    flex: 0 0 80%;
-    scroll-snap-align: start;
-  }
-  .h-find__skeletons .u-skeleton {
-    block-size: 15rem;
-  }
-}
-
-/* ---- Move the deal forward -------------------------------------------------------------------------------- */
-.h-deal__head {
-  display: flex;
-  align-items: center;
-  gap: var(--u-space-4);
-}
-.h-deal__head > div {
-  min-inline-size: 0;
-}
-.h-deal__head p {
-  margin: 0;
-}
-.h-deal__photo {
-  flex: none;
-  inline-size: 5.5rem;
-  block-size: auto;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  border-radius: var(--u-radius-md);
-}
-.h-deal__title {
-  margin: 0;
-  font-size: var(--u-font-size-heading);
-  font-weight: 600;
-  line-height: var(--u-line-height-snug);
-}
-.h-deal__grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
   gap: var(--u-space-5);
-}
-@media (min-width: 48em) {
-  .h-deal__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.h-deal__block {
-  display: grid;
-  gap: var(--u-space-3);
-  align-content: start;
-  min-inline-size: 0;
-}
-.h-deal__block > * {
-  margin: 0;
-}
-.h-deal__block .u-step-list {
-  margin-block-start: var(--u-space-3);
-}
-.h-docs {
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
-  padding: var(--u-space-2) var(--u-space-4) var(--u-space-4);
-}
-.h-docs > summary {
-  display: flex;
-  align-items: center;
-  min-block-size: var(--u-target-coarse);
-  color: var(--u-color-on-surface);
-  font-weight: 600;
-  cursor: pointer;
-}
-.h-docs > summary:focus-visible {
-  outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-width);
-}
-.h-docs[open] > summary {
-  margin-block-end: var(--u-space-2);
-}
-
-/* ---- Make it yours ----------------------------------------------------------------------------------------- */
-.h-brandscene {
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-}
-@media (min-width: 48em) {
-  .h-brandscene {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: var(--u-space-5);
-  }
-}
-.h-brandscene__pick {
-  min-inline-size: 0;
-  display: grid;
-  gap: var(--u-space-4);
-  align-content: start;
-}
-.h-palettes {
-  min-inline-size: 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--u-space-2);
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.h-palettes > legend {
-  margin-block-end: var(--u-space-2);
-  padding: 0;
-}
-.h-palette {
-  position: relative;
-  display: flex;
-  align-items: center;
-  gap: var(--u-space-3);
-  min-block-size: var(--u-target-coarse);
-  min-inline-size: 0;
-  padding: var(--u-space-2);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
-  color: var(--u-color-on-surface);
-  font-weight: 600;
-  cursor: pointer;
-}
-.h-palette:has(input:checked) {
-  border-color: var(--u-color-on-surface);
-  box-shadow: inset 0 0 0 1px var(--u-color-on-surface);
-}
-.h-palette:has(input:focus-visible) {
-  outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-width);
-}
-.h-palette > input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-.h-palette__dots {
-  display: flex;
-}
-.h-palette__dots > span {
-  inline-size: 20px;
-  block-size: 20px;
-  border: 2px solid var(--u-color-surface);
-  border-radius: var(--u-radius-sm);
-}
-.h-palette__dots > span + span {
-  margin-inline-start: -6px;
-}
-.h-palette__dots > :nth-child(1) {
-  background: var(--u-color-primary);
-}
-.h-palette__dots > :nth-child(2) {
-  background: var(--u-color-brand);
-}
-.h-palette__dots > :nth-child(3) {
-  background: var(--u-color-surface-raised);
-}
-.h-checks {
-  display: grid;
-  gap: var(--u-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.h-checks > li {
-  display: flex;
-  align-items: center;
-  gap: var(--u-space-2);
-}
-.h-checks strong {
-  margin-inline-start: auto;
-  font-variant-numeric: tabular-nums;
-}
-.h-file {
-  display: grid;
-  gap: var(--u-space-1);
-  margin: 0;
-}
-.h-file__name {
-  font: 600 var(--u-font-size-heading) / var(--u-line-height-tight) var(--u-font-mono);
-}
-.h-brandscene__specimens {
-  display: grid;
-  gap: var(--u-space-4);
-}
-@media (min-width: 40em) {
-  .h-brandscene__specimens {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.h-spec {
-  display: grid;
-  gap: var(--u-space-4);
-  align-content: start;
   padding: var(--u-space-4);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-lg);
   background: var(--u-color-surface);
-  color: var(--u-color-on-surface);
-}
-.h-spec .u-card__media {
-  --u-card-ratio: 16 / 9;
-}
-
-/* ---- Build with an agent: a replay console ----------------------------------------------------------------- */
-.h-run__label {
-  margin: 0;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
-}
-.h-run {
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: var(--u-space-5);
-}
-@media (min-width: 60em) {
-  .h-run {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  }
 }
 .h-run__chat {
   display: grid;
-  gap: var(--u-space-4);
   align-content: start;
-  min-inline-size: 0;
-}
-.h-run__chat > * {
-  margin: 0;
+  gap: var(--u-space-4);
 }
 .h-run__who {
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-small);
-  font-weight: 600;
+  font-weight: 500;
 }
 .h-bubble {
   margin: 0;
-  padding: var(--u-space-4);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
-  border-end-start-radius: var(--u-radius-xs);
-  background: var(--u-color-surface-raised);
+  padding-block: 0;
+  padding-inline: var(--u-space-3) 0;
+  border-inline-start: 1px solid var(--u-color-border);
+}
+.h-bubble p {
+  margin: 0;
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-relaxed);
+  font-weight: 400;
+}
+.h-run__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--u-space-2);
+}
+.h-run__steps li {
+  align-items: center;
+  padding-block-end: 0;
   font-size: var(--u-font-size-small);
 }
-.h-bubble > p {
-  margin: 0;
+.h-run__steps li::after {
+  display: none;
 }
-/* The brief reserves its full height while it types. */
-.h-bubble > p[data-h-type] {
-  min-block-size: var(--h-reserve, 0);
+.h-run__steps [aria-current="step"] {
+  font-weight: 500;
+}
+.h-run__steps [data-u-complete="true"]::before {
+  color: var(--u-color-on-surface-muted);
+  border-color: var(--u-color-border);
 }
 .h-run__result {
-  display: grid;
-  gap: var(--u-space-4);
-}
-.h-run__result > * {
-  margin: 0;
+  align-self: end;
 }
 .h-stats {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--u-space-4);
-  margin: 0;
-  padding: 0;
+  gap: var(--u-space-3);
   list-style: none;
+  margin: 0;
+  padding-block: var(--u-space-3) 0;
+  padding-inline: 0;
+  border-block-start: 1px solid var(--u-color-border);
+  font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
+}
+.h-stats li {
+  display: grid;
+  align-content: start;
+  gap: var(--u-space-1);
 }
 .h-stats strong {
-  display: block;
   color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-display-1);
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
+  font-weight: 500;
   font-variant-numeric: tabular-nums;
-  line-height: var(--u-line-height-tight);
+  overflow-wrap: anywhere;
 }
 .h-window {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
-  min-inline-size: 0;
   overflow: hidden;
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-lg);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-sm);
   background: var(--u-color-surface-raised);
 }
 .h-window__tabs {
   display: flex;
-  gap: var(--u-space-1);
-  padding: var(--u-space-2) var(--u-space-3) 0;
+  gap: var(--u-space-3);
+  padding-inline: var(--u-space-4);
   border-block-end: 1px solid var(--u-color-border);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
+  font-size: var(--u-font-size-label);
+  color: var(--u-color-on-surface-muted);
 }
 .h-window__tabs > span {
-  padding: var(--u-space-2) var(--u-space-3);
-  color: var(--u-color-on-surface-muted);
+  display: flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
+  font-weight: 400;
+}
+.h-window:not([data-h-pane]) [data-h-tab="2"],
+.h-window[data-h-pane="0"] [data-h-tab="0"],
+.h-window[data-h-pane="1"] [data-h-tab="1"],
+.h-window[data-h-pane="2"] [data-h-tab="2"] {
+  color: var(--u-color-on-surface);
+  box-shadow: inset 0 -1px var(--u-color-border-strong);
 }
 .h-window__body {
   display: grid;
-  block-size: 30rem;
-  min-block-size: 0;
+  block-size: 26rem;
+  overflow: hidden;
 }
 .h-window__body > * {
   grid-area: 1 / 1;
   min-block-size: 0;
+  min-inline-size: 0;
   margin: 0;
-  transition-property: opacity;
-  transition-duration: var(--u-motion-duration-base);
+  transition: opacity var(--u-motion-duration-base) var(--u-motion-easing-enter);
+}
+.h-window:not([data-h-pane="0"]) .h-term,
+.h-window:not([data-h-pane="1"]) .h-code,
+.h-window[data-h-pane]:not([data-h-pane="2"]) .h-run__view {
+  opacity: 0;
+  visibility: hidden;
 }
 .h-term {
   display: grid;
   align-content: start;
   gap: var(--u-space-3);
-  padding: var(--u-space-5);
+  padding: var(--u-space-4);
+  overflow: hidden;
   list-style: none;
-  font: var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
+  font: 400 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
 }
-.h-term > li {
+.h-term li {
   display: grid;
-  gap: var(--u-space-1);
+  gap: var(--u-space-2);
+}
+.h-term__cmd {
+  color: var(--u-color-on-surface);
+  overflow-wrap: anywhere;
 }
 .h-term__cmd::before {
   content: "$ ";
   color: var(--u-color-on-surface-muted);
 }
-.h-term__out {
+.h-term__out,
+.h-term__note {
   color: var(--u-color-on-surface-muted);
-}
-.h-term__out::before {
-  content: "✓ ";
-  color: var(--u-color-success);
+  font-weight: 400;
 }
 .h-code {
-  box-sizing: border-box;
-  padding: var(--u-space-5);
+  padding: var(--u-space-4);
   overflow: hidden;
   color: var(--u-color-on-surface);
-  font: var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
+  font: 400 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -740,662 +215,77 @@ body:has(.h-main) {
   border: 0;
   background: var(--u-color-surface);
 }
-/* Which pane shows: the preview by default; while the replay plays, home.js sets data-h-pane. */
-.h-window:not([data-h-pane="0"]) .h-term,
-.h-window:not([data-h-pane="1"]) .h-code,
-.h-window[data-h-pane]:not([data-h-pane="2"]) .h-run__view {
-  opacity: 0;
-  visibility: hidden;
+.h-run__view iframe {
+  pointer-events: none;
 }
-.h-window:not([data-h-pane]) .h-window__tabs > [data-h-tab="2"],
-.h-window[data-h-pane="0"] .h-window__tabs > [data-h-tab="0"],
-.h-window[data-h-pane="1"] .h-window__tabs > [data-h-tab="1"],
-.h-window[data-h-pane="2"] .h-window__tabs > [data-h-tab="2"] {
-  color: var(--u-color-on-surface);
-  box-shadow: var(--u-current-edge);
-}
-.h-agents {
-  display: grid;
-  gap: var(--u-space-3);
-  margin-block-start: var(--u-space-5);
-}
-.h-agents > * {
-  margin: 0;
-}
-.h-agents__title {
-  font-size: var(--u-font-size-heading);
-  font-weight: 600;
-}
-.h-agents .u-tabs__panel > p {
-  max-inline-size: 60ch;
-  margin: 0 0 var(--u-space-3);
-}
-.h-agents .s-code {
-  margin-block: 0;
-}
-
-/* The built page, full size in a dialog, so the reader never leaves the home. */
-.h-dialog {
-  inset: 0;
-  margin: auto;
-  inline-size: min(72rem, calc(100vw - var(--u-space-5) * 2));
-  max-inline-size: none;
-  block-size: min(56rem, calc(100dvh - var(--u-space-5) * 2));
-  padding: 0;
-  display: none;
-  flex-direction: column;
-}
-.h-dialog[open] {
-  display: flex;
-}
-.h-dialog > .u-overlay__header {
-  margin: 0;
-}
-.h-dialog__body {
-  display: flex;
-  flex: 1 1 auto;
-  min-block-size: 0;
-}
-.h-dialog__view {
-  flex: 1 1 auto;
-  inline-size: 100%;
-  border: 0;
-}
-
-/* ---- The rail: where the reader is, on wide screens ------------------------------------------------------- */
-.h-rail {
-  position: fixed;
-  inset-inline-start: var(--u-space-2);
-  inset-block-start: 50%;
-  z-index: var(--u-z-sticky);
-  padding: var(--u-space-1) var(--u-space-2);
-  border-radius: var(--u-radius-md);
-  /* Opaque, like every fixed surface: nothing scrolls visibly behind it. */
-  background: var(--u-color-surface);
-  transform: translateY(-50%);
-}
-.h-rail__list {
-  display: grid;
-  gap: var(--u-space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.h-rail a {
-  display: flex;
-  align-items: center;
-  gap: var(--u-space-2);
-  min-block-size: var(--u-target-coarse);
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-.h-rail a::before {
-  content: "";
-  flex: none;
-  inline-size: 10px;
-  block-size: 10px;
-  border: 2px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-xs);
-}
-.h-rail a[data-h-done]::before {
-  border-color: var(--u-color-on-surface-muted);
-  background: var(--u-color-on-surface-muted);
-}
-.h-rail a[aria-current]::before {
-  border-color: var(--u-color-brand);
-  background: var(--u-color-brand);
-}
-.h-rail a[aria-current] {
-  color: var(--u-color-on-surface);
-}
-/* The labels show beside the markers only where the margin has room for them. */
-.h-rail a > span {
-  opacity: 0;
-  transition-property: opacity;
-  transition-duration: var(--u-motion-duration-base);
-}
-.h-rail:hover a > span,
-.h-rail:focus-within a > span,
-.h-rail a[aria-current] > span {
-  opacity: 1;
-}
-@media (max-width: 99em) {
-  .h-rail a > span {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-/* The rail lives in the page's side margin, so it shows only where there is one. */
-@media (max-width: 74.99em) {
-  .h-rail {
-    display: none;
-  }
-}
-
-/* ---- The finale -------------------------------------------------------------------------------------------- */
 .h-finale {
   position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: center;
-  padding-block: var(--u-space-7);
-}
-[data-u-brand="uniform"] .h-finale__atmosphere {
-  position: absolute;
-  inset-block: 0;
-  inset-inline: calc(50% - 50vw);
-  z-index: -1;
-  width: 100vw;
-  opacity: 0.5;
-  mask-image: linear-gradient(20deg, var(--u-color-surface) 30%, transparent 80%);
+  z-index: 1;
+  padding-block-start: var(--u-space-3);
+  border-block-start: 1px solid var(--u-color-border);
+  background: var(--u-color-surface);
 }
 .h-finale__body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-5);
-  justify-items: start;
-}
-.h-finale__body > * {
-  margin: 0;
+  gap: var(--u-space-2);
+  align-items: center;
 }
 .h-finale__title {
-  max-inline-size: 38ch;
-  font-size: var(--u-font-size-display-3);
-  font-weight: 600;
-  line-height: var(--u-line-height-tight);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+.h-finale__body > .u-hint {
+  display: none;
 }
 .h-finale__install {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-3);
-  inline-size: min(100%, 48rem);
-}
-.h-finale__install > * {
-  margin: 0;
-}
-.h-finale__install .s-code {
-  font-size: var(--u-font-size-lede);
-}
-.h-ships {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-2) var(--u-space-5);
-  inline-size: min(100%, 48rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  color: var(--u-color-on-surface-muted);
-}
-@media (min-width: 40em) {
-  .h-ships {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-.h-ships strong {
-  display: block;
-  color: var(--u-color-on-surface);
-}
-.h-licence {
-  max-inline-size: 60ch;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-}
-.h-tally {
-  display: grid;
-  gap: var(--u-space-2);
-}
-.h-tally__line {
-  margin: 0;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
-}
-.h-tally__marks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.h-tally__marks a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--u-space-2);
-  min-block-size: var(--u-target-coarse);
-  padding-inline: var(--u-space-3);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  font-weight: 600;
-  text-decoration: none;
-}
-.h-tally__marks a::before {
-  content: "";
-  inline-size: 10px;
-  block-size: 10px;
-  border: 2px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-xs);
-}
-.h-tally__marks a[data-h-done] {
-  border-color: var(--u-color-border-strong);
-  color: var(--u-color-on-surface);
-}
-.h-tally__marks a[data-h-done]::before {
-  border-color: var(--u-color-brand);
-  background: var(--u-color-brand);
-}
-.h-next {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-4);
-  inline-size: 100%;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-@media (min-width: 64em) {
-  .h-next {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-.h-next__card {
-  display: grid;
-  gap: var(--u-space-2);
-  block-size: 100%;
-  box-sizing: border-box;
-  padding: var(--u-space-5);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface-raised);
-  color: var(--u-color-on-surface);
-  text-decoration: none;
-  transition-property: transform;
-  transition-duration: var(--u-motion-duration-base);
-  transition-timing-function: var(--u-motion-easing-standard);
-}
-.h-next__card > .u-icon {
-  inline-size: 28px;
-  block-size: 28px;
-  color: var(--u-color-brand);
-}
-.h-next__name {
-  font-size: var(--u-font-size-section);
-  font-weight: 600;
-}
-.h-next__text {
-  color: var(--u-color-on-surface-muted);
-}
-@media (hover: hover) and (pointer: fine) {
-  .h-next__card:hover {
-    transform: translateY(calc(var(--u-space-1) * -1));
-    border-color: var(--u-color-border-strong);
-  }
-  .h-next__card:hover .h-next__name {
-    text-decoration: underline;
-  }
-}
-.h-next__card:focus-visible {
-  outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-width);
-}
-
-/* ---- Phone compositions: palettes in a row, one specimen at a time, the deal's action under thumb, no console --- */
-.h-deal__actions {
-  margin: 0;
-}
-.h-deal__actions .u-button {
-  inline-size: 100%;
-}
-@media (max-width: 40em) {
-  .h-palettes {
-    grid-template-columns: none;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .h-palettes > legend {
-    grid-column: 1 / -1;
-  }
-  .h-brandscene__specimens > .h-spec:not([data-h-active]) {
-    display: none;
-  }
-  .h-window {
-    display: none;
-  }
-  .h-deal__photo {
-    inline-size: 4rem;
-  }
-  .h-deal__block .u-step-list li {
-    padding-block-end: var(--u-space-4);
-  }
-  .h-run__label {
-    font-size: var(--u-font-size-label);
-  }
-}
-.h-docs .u-button {
-  flex: none;
-  white-space: nowrap;
-}
-.h-spec .u-hint {
-  margin: 0;
-}
-.h-spec .u-cluster a {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: var(--u-target-coarse);
-}
-
-/* A passive demo fills the viewport; installation and resources share a compact footer. */
-.h-backdrop {
-  position: fixed;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  z-index: -1;
-  opacity: 0.45;
-  pointer-events: none;
-}
-.h-main {
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-3);
-  padding-block: var(--u-space-3);
-}
-.h-main > #h-run,
-.h-main > #get-started {
-  min-block-size: 0;
-  padding: 0;
-  align-content: start;
-}
-.h-main > #h-run {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr);
-  align-items: stretch;
-}
-.h-main .h-demo {
-  min-block-size: 0;
-  grid-template-rows: minmax(0, 1fr);
-  align-self: stretch;
-}
-.h-main .h-demo__stage {
-  min-block-size: 0;
-  padding: var(--u-space-4);
-}
-.h-main .h-run__chat {
-  gap: var(--u-space-3);
-  min-block-size: 0;
-}
-.h-main .h-bubble {
-  padding: var(--u-space-3);
-}
-.h-main .h-run__steps {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--u-space-2);
-}
-.h-main .h-run__steps li {
-  white-space: nowrap;
-  font-size: var(--u-font-size-small);
-  padding-block-end: 0;
-}
-.h-main .h-run__steps > li::after {
-  display: none;
-}
-.h-main .h-stats {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--u-space-2);
-  font-size: var(--u-font-size-label);
-}
-.h-main .h-stats strong {
-  font-size: var(--u-font-size-heading);
-}
-.h-main .h-window__body {
-  block-size: 26rem;
-  overflow: hidden;
-}
-.h-main .h-window,
-.h-main .h-code,
-.h-main .h-term,
-.h-main .h-run__view {
-  min-block-size: 0;
-  overflow: hidden;
-}
-.h-main #h-run iframe {
-  pointer-events: none;
-}
-.h-main .h-skip,
-.h-main .s-top {
-  display: none;
-}
-.h-example {
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) auto;
-  gap: var(--u-space-2);
-  min-block-size: 0;
-  align-self: stretch;
-}
-.h-example[hidden],
-.h-main [data-h-demo][hidden] {
-  display: none;
-}
-.h-example iframe {
-  inline-size: 100%;
-  block-size: 100%;
-  min-block-size: 22rem;
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
-  background: var(--u-color-surface);
-}
-.h-example .u-hint {
-  margin: 0;
-}
-.h-main > #get-started {
-  border-block-start: 1px solid var(--u-color-border);
-  padding-block-start: var(--u-space-3);
-  background: var(--u-color-surface);
-  position: relative;
-  z-index: 1;
-}
-.h-main .h-finale__body {
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-2);
-}
-.h-main .h-finale__title {
-  font-size: var(--u-font-size-body);
-}
-.h-main .h-finale__body > .u-hint {
-  display: none;
-}
-.h-main .h-finale__install {
-  inline-size: 100%;
   min-inline-size: 0;
+  inline-size: 100%;
 }
-.h-main .h-finale__install pre {
+.h-finale__install pre {
+  margin-block: 0;
   white-space: pre-wrap;
   overflow-wrap: normal;
-  margin-block: 0;
 }
-.h-main .h-ships {
+.h-ships {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--u-space-2) var(--u-space-3);
+  gap: var(--u-space-2);
+  padding: 0;
+  list-style: none;
   font-size: var(--u-font-size-small);
 }
-.h-main .h-release-note,
-.h-main .h-licence {
-  margin: 0;
+.h-ships strong {
+  font-weight: 400;
+}
+.h-release-note,
+.h-licence {
   font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
+}
+.h-licence a {
+  color: var(--u-color-on-surface-muted);
+  text-decoration: none;
 }
 .h-main .s-resource-footer {
   inline-size: 100%;
   padding: 0;
-  border: 0;
   margin: 0;
+  border: 0;
   gap: var(--u-space-2);
 }
 .h-main .s-resource-footer .s-resource {
-  padding: var(--u-space-2);
-  font-size: var(--u-font-size-small);
+  font-size: var(--u-font-size-label);
+  font-weight: 400;
+  background: var(--u-color-surface);
 }
-.h-main .s-resource__arrow {
+.h-main .s-resource__arrow,
+.h-main .s-top {
   display: none;
 }
-@media (min-width: 70em) and (min-height: 42em) {
-  .h-main {
-    block-size: calc(100svh - var(--s-header-height, 64px));
-    grid-template-rows: minmax(0, 1fr) auto;
-    overflow: hidden;
+@media (min-width: 60em) {
+  .h-run {
+    grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr);
   }
-  .h-main > #h-run {
-    overflow: hidden;
-  }
-  .h-main .h-demo,
-  .h-main .h-demo__stage,
-  .h-main .h-example {
-    block-size: 100%;
-    max-block-size: 100%;
-    min-block-size: 0;
-    overflow: hidden;
-  }
-  .h-main .h-run {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
-  .h-main .h-window {
-    block-size: 100%;
-    max-block-size: 100%;
-  }
-  .h-main .h-window__body {
-    block-size: auto;
-  }
-  .h-main .h-bubble {
-    font-size: var(--u-font-size-small);
-  }
-  .h-main .h-stats {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .h-main .h-example iframe {
-    min-block-size: 0;
-  }
-  .h-main .h-finale__body {
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: auto auto;
-    align-items: center;
-    column-gap: var(--u-space-3);
-    row-gap: var(--u-space-1);
-  }
-  .h-main .h-finale__title,
-  .h-main .h-ships {
-    display: none;
-  }
-  .h-main .h-finale__install {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .h-main .h-finale__install pre {
-    font-size: var(--u-font-size-label);
-  }
-  .h-main .h-finale__body > .u-button {
-    grid-column: 3;
-    grid-row: 1;
-    justify-self: end;
-  }
-  .h-main .s-resource-footer {
-    grid-column: 2;
-    grid-row: 1;
-    display: flex;
-    flex-wrap: nowrap;
-  }
-  .h-main .s-resource-footer .s-resource {
-    border: 0;
-    white-space: nowrap;
-    font-size: var(--u-font-size-label);
-    gap: var(--u-space-2);
-  }
-  .h-main .s-resource-footer .u-icon {
-    inline-size: var(--u-space-4);
-    block-size: var(--u-space-4);
-  }
-  .h-main .h-release-note {
-    grid-column: 1;
-    grid-row: 2;
-    white-space: nowrap;
-  }
-  .h-main .h-licence {
-    grid-column: 2 / 4;
-    grid-row: 2;
-    justify-self: end;
-    white-space: nowrap;
-  }
-}
-
-@media (min-width: 70em) and (min-height: 42em) {
-  .h-main .h-finale__body {
-    --h-footer-control: calc(var(--u-target-coarse) + var(--u-space-1));
-    grid-template-columns: minmax(0, 1fr) auto auto;
-  }
-  .h-main .s-resource-footer {
-    display: flex;
-    flex-wrap: nowrap;
-  }
-  .h-main .s-resource-footer .s-resource,
-  .h-main .h-finale__body > .u-button {
-    block-size: var(--h-footer-control);
-    min-block-size: var(--h-footer-control);
-    inline-size: auto;
-    padding: 0 var(--u-space-3);
-    justify-content: center;
-    font-size: var(--u-font-size-label);
-    gap: var(--u-space-2);
-    grid-row: 1;
-  }
-  .h-main .h-finale__body > .u-button {
-    grid-column: 3;
-  }
-  .h-main .h-finale__body > .u-button .u-icon {
-    inline-size: var(--u-space-4);
-    block-size: var(--u-space-4);
-  }
-  .h-main .h-finale__install .s-code--single {
-    block-size: var(--h-footer-control);
-    margin: 0;
-    overflow: hidden;
-  }
-  .h-main .h-finale__install .s-code-bar,
-  .h-main .h-finale__install .s-copy {
-    min-height: 0;
-    min-block-size: 0;
-    block-size: 100%;
-    padding-block: 0;
-  }
-  .h-main .h-finale__install pre {
-    block-size: 100%;
-    white-space: pre;
-    padding-block: 0;
-  }
-  .h-main .h-finale__install code {
-    flex-shrink: 0;
-  }
-  .h-main .h-licence {
-    grid-column: 2 / -1;
-  }
-}
-
-/* The live announcement must not create overflow after the viewport-sized main. */
-body:has(> .h-main) > #s-status {
-  position: fixed;
-  inset-block-start: 0;
-  inset-inline-start: 0;
-  margin: 0;
 }
 @media (min-width: 70em) and (min-height: 42em) {
   html:has(.h-main) {
@@ -1409,8 +299,101 @@ body:has(> .h-main) > #s-status {
     min-block-size: 0;
     overflow: clip;
   }
-  body > .h-main {
+  .h-main {
     block-size: 100%;
+    grid-template-rows: minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+  .h-chapter,
+  .h-demo,
+  .h-demo__stage {
+    block-size: 100%;
+    max-block-size: 100%;
+    overflow: hidden;
+  }
+  .h-run__chat {
+    block-size: auto;
+    align-self: start;
+    grid-template-rows: auto auto auto auto;
+  }
+  .h-window {
+    block-size: 100%;
+  }
+  .h-window__body {
+    block-size: auto;
+  }
+  .h-finale__body {
+    --h-footer-control: calc(var(--u-target-coarse) + var(--u-space-1));
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    grid-template-rows: auto auto;
+    column-gap: var(--u-space-3);
+    row-gap: var(--u-space-1);
+  }
+  .h-finale__title,
+  .h-ships {
+    display: none;
+  }
+  .h-finale__install {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .h-finale__install .s-code--single {
+    block-size: var(--h-footer-control);
+    margin: 0;
+    overflow: hidden;
+  }
+  .h-finale__install .s-code-bar,
+  .h-finale__install .s-copy {
+    min-height: 0;
     min-block-size: 0;
+    block-size: 100%;
+    padding-block: 0;
+  }
+  .h-finale__install pre {
+    block-size: 100%;
+    padding-block: 0;
+    font-size: var(--u-font-size-label);
+    white-space: pre;
+  }
+  .h-finale__install code {
+    flex-shrink: 0;
+  }
+  .h-main .s-resource-footer {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  .h-main .s-resource-footer .s-resource,
+  .h-finale__body > .u-button {
+    block-size: var(--h-footer-control);
+    min-block-size: var(--h-footer-control);
+    inline-size: auto;
+    justify-content: center;
+    gap: var(--u-space-2);
+    padding: 0 var(--u-space-3);
+    font-size: var(--u-font-size-label);
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .h-main .s-resource-footer .u-icon,
+  .h-finale__body > .u-button .u-icon {
+    inline-size: var(--u-space-4);
+    block-size: var(--u-space-4);
+  }
+  .h-finale__body > .u-button {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .h-release-note {
+    grid-column: 1;
+    grid-row: 2;
+    white-space: nowrap;
+  }
+  .h-licence {
+    grid-column: 2 / -1;
+    grid-row: 2;
+    justify-self: end;
+    white-space: nowrap;
   }
 }
