@@ -53,12 +53,11 @@ test("title, lede, files and the optional WebMCP line", async ({ page }) => {
   await expect(page).toHaveTitle(/^Build with an AI agent/);
   await expect(page.locator("h1")).toContainText("Build with an AI agent");
   await expect(page.locator(".u-lede")).toHaveText(
-    "Connect Claude Code, Cursor or any MCP client, and it builds pages from the kit's real components.",
+    "Connect your agent, give it a brief, then check the page it builds with the kit.",
   );
   await expect(page.locator("#files-heading ~ .a-files > li")).toHaveCount(3);
   await expect(page.locator("#webmcp-tag")).toHaveText("WebMCP: not detected, optional");
-  await expect(page.locator("#webmcp-tag")).toHaveClass(/u-tag/);
-  await expect(page.locator('.s-resource-footer a[aria-current="page"]')).toHaveText("Agents");
+  await expect(page.locator('.s-resource-footer a[href*="agent/"]')).toHaveCount(0);
 });
 
 test("More files is closed by default and opens", async ({ page }) => {

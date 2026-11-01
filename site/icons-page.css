@@ -21,12 +21,17 @@
   color: var(--u-color-on-surface-muted);
 }
 
-.ip-shelf h2,
-.ip-detail h3 {
+.ip-shelf h2 {
   margin: 0;
   font-size: var(--u-font-size-heading);
   line-height: var(--u-line-height-snug);
   font-weight: 500;
+}
+.ip-detail h3 {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+  color: var(--u-color-on-surface);
 }
 .ip-code {
   display: flex;
@@ -305,11 +310,12 @@
 .ip-sizes {
   display: flex;
   align-items: flex-end;
-  gap: var(--u-space-5);
-  padding: var(--u-space-4);
+  justify-content: center;
+  gap: var(--u-space-7);
+  padding: var(--u-space-5);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
+  background: var(--u-color-surface-raised);
 }
 .ip-sizes figure {
   display: grid;
@@ -322,26 +328,14 @@
 .ip-sizes svg {
   color: var(--u-color-on-surface);
 }
-.ip-block {
-  display: grid;
-  gap: var(--u-space-2);
-}
-.ip-block .ip-code {
-  padding-block: var(--u-space-1);
-}
-.ip-block .ip-code pre {
-  max-block-size: 5.5rem;
-  overflow: auto;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.ip-note {
-  margin: 0;
-  font-size: var(--u-font-size-small);
-}
 .ip-context {
   display: grid;
   gap: var(--u-space-2);
+}
+.ip-context h3 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
 }
 .ip-context h3 span {
   margin-inline-start: var(--u-space-2);
@@ -353,7 +347,40 @@
   padding: var(--u-space-3) var(--u-space-4);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
+  background: var(--u-color-surface-raised);
+}
+.ip-detail .u-segmented legend {
+  margin-block-end: var(--u-space-2);
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+  color: var(--u-color-on-surface);
+}
+.ip-block {
+  display: grid;
+  gap: var(--u-space-2);
+}
+.ip-block .ip-code {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--u-space-3);
+  padding: var(--u-space-3);
+}
+.ip-block .ip-code pre {
+  margin: 0;
+  max-block-size: 6rem;
+  overflow: auto;
+  font: 500 var(--u-font-size-small) / var(--u-line-height-relaxed) var(--u-font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ip-block .ip-code .u-button {
+  align-self: start;
+  flex-shrink: 0;
+}
+.ip-note {
+  margin: 0;
+  font-size: var(--u-font-size-small);
 }
 .ip-context__card .u-card__facts {
   font-size: var(--u-font-size-body);

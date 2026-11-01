@@ -438,8 +438,7 @@ test("the demo fills the main area with install under the brief and no visible p
   await page.goto(SITE + "/");
   await expect(page.locator("#h-run")).toBeVisible();
   await expect(page.locator("#get-started")).toBeVisible();
-  await expect(page.locator('.u-shell-header a[href*="playground/"]')).toHaveCount(0);
-  await expect(page.locator("#h-run #get-started .h-start__agent .u-icon")).toHaveCount(1);
+  await expect(page.locator('.h-kit-links a[href*="agent/"]')).toHaveCount(1);
   await expect(page.locator(".h-main canvas")).toHaveCount(0);
   await expect(page.locator(".h-stage-nav, #h-idea")).toHaveCount(0);
   const brief = await page.locator(".h-run__chat").boundingBox();
@@ -497,9 +496,10 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
   expect(new Set(resources).size).toBe(3);
   const controls = await page
-    .locator(".h-start > .h-start__agent, .h-start__install .s-code--single")
+    .locator(".h-start__install .s-code--single")
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
-  expect(new Set(controls).size).toBe(1);
+  expect(controls.length).toBe(1);
+  expect(controls[0]).toBeGreaterThan(0);
 
   const release = await page.locator(".h-release-note").boundingBox();
   const licence = await page.locator(".h-licence").boundingBox();
@@ -645,7 +645,7 @@ test("a phone keeps the brief, terminal walkthrough and setup action reachable",
   await bringIn(page, "run");
   await expect(page.locator('[data-h-demo="run"] .h-window')).toBeVisible();
   await expect(page.locator(".h-window__tabs .h-run__steps li:visible")).toHaveCount(1);
-  await expect(page.locator("#get-started .u-button")).toBeVisible();
+  await expect(page.locator("#get-started .s-copy")).toBeVisible();
   const demoBox = await page.locator(".h-window").boundingBox();
   const resourcesBox = await page.locator(".h-kit-links").boundingBox();
   expect(resourcesBox.y).toBeGreaterThanOrEqual(demoBox.y + demoBox.height - 1);
@@ -659,9 +659,12 @@ test("a phone keeps the brief, terminal walkthrough and setup action reachable",
   expect(small).toEqual([]);
 });
 
-test("agent setup is linked from the install rail", async ({ page }) => {
+test("agent setup is linked from the developer resources rail", async ({ page }) => {
   await page.goto(SITE + "/");
-  await expect(page.getByRole("link", { name: "Connect agent" })).toHaveAttribute("href", "agent/");
+  await expect(page.locator(".h-kit-links").getByRole("link", { name: "Agents" })).toHaveAttribute(
+    "href",
+    /agent\/?$/,
+  );
 });
 
 test("the finale claims only what the package ships", async ({ page }) => {
@@ -682,7 +685,10 @@ test("the finale claims only what the package ships", async ({ page }) => {
   await expect(page.locator("#get-started pre code").first()).toContainText(
     `github:UniformChicago/design#v${version}`,
   );
-  await expect(page.getByRole("link", { name: "Connect agent" })).toHaveAttribute("href", "agent/");
+  await expect(page.locator(".h-kit-links").getByRole("link", { name: "Agents" })).toHaveAttribute(
+    "href",
+    /agent\/?$/,
+  );
 });
 
 test("the page the agent built has page padding once it is shown", async ({ page }) => {

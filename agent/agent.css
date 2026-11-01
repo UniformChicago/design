@@ -58,12 +58,26 @@
   --u-grid-cols: 2;
   --u-grid-space: var(--u-space-3);
 }
-.a-results p {
+.a-results p,
+.a-limits p {
   margin-block: 0 var(--u-space-2);
 }
 .a-limits {
   --u-grid-cols: 2;
-  --u-grid-space: var(--u-space-4);
+  --u-grid-space: var(--u-space-3);
+}
+.a-limit-card {
+  padding: var(--u-space-3) var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+}
+.a-limit-card ul {
+  margin: 0;
+  padding-inline-start: var(--u-space-4);
+}
+.a-limit-card li + li {
+  margin-block-start: var(--u-space-2);
 }
 .a-files {
   --u-stack-space: var(--u-space-3);

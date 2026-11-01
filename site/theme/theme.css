@@ -335,6 +335,8 @@
 }
 /* Every disclosure on the page: a framed row with its label and a chevron that turns when it opens. */
 .t-disclosure {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   padding: 0 var(--u-space-4);
@@ -556,6 +558,11 @@
 .t-actions .u-button[aria-disabled="true"] {
   opacity: 0.55;
 }
+.t-dev,
+.t-dev__body {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
 .t-dev {
   margin-block-start: var(--u-space-4);
 }
@@ -583,12 +590,15 @@
   }
 }
 .t-card {
+  min-inline-size: 0;
+  max-inline-size: 100%;
   margin: 0;
 }
 .t-card canvas {
   display: block;
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
 }
@@ -1081,6 +1091,8 @@
   block-size: var(--u-density-control, 48px);
   min-block-size: var(--u-density-control, 48px);
   border-radius: var(--u-radius-md);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
 }
 .t-toolbar__actions {
   display: flex;
@@ -1169,6 +1181,8 @@
 }
 .t-code {
   position: relative;
+  min-inline-size: 0;
+  max-inline-size: 100%;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface-raised);
@@ -1189,6 +1203,9 @@
   margin: 0;
   padding: var(--u-space-3) var(--u-space-4);
   overflow-x: auto;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  box-sizing: border-box;
   font: 500 var(--u-font-size-small) / var(--u-line-height-relaxed) var(--u-font-mono);
 }
 .t-code pre:focus-visible {

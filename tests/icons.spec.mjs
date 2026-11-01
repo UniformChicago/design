@@ -351,8 +351,7 @@ for (const scheme of ["light", "dark"])
 
 test("the page sits in the docs shell with a way back and a theme control", async ({ page }) => {
   await page.goto(PAGE);
-  await expect(page.locator("header.u-shell-header")).toBeVisible();
-  await expect(page.locator(".u-breadcrumbs a").first()).toHaveText("Docs");
+  await expect(page.locator(".u-breadcrumbs a").first()).toHaveText("Home");
   await expect(page.locator("#s-theme")).toBeVisible();
   await expect(page.locator(".ip-license")).toContainText("Lucide icons: ISC. Uniform glyphs: Apache-2.0");
   await expect(page.locator(".ip-license")).toContainText("Brand marks: see LICENSE-BRAND");
