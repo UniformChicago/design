@@ -677,6 +677,7 @@
   }
   .t-panel {
     position: sticky;
+    background: var(--u-color-surface);
     top: calc(var(--s-header-height, 64px) + var(--u-space-4));
   }
   .t-colors {

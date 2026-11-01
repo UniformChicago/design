@@ -6,6 +6,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-arrive-step`
 
+## avatar
+
+`--u-avatar-size`
+
 ## card
 
 `--u-card-ratio`

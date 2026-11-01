@@ -116,6 +116,8 @@ for (const [name, { path }] of Object.entries(PAGES)) {
               cs.display !== "none" &&
               el.getClientRects().length > 0 &&
               !el.closest("dialog:not([open]), [hidden], .u-sheet, .u-backdrop") &&
+              // Visually hidden text (u-sr) covers nothing.
+              !el.matches(".u-sr") &&
               // A decorative backdrop behind the page (the atmosphere canvas) is not a surface over content.
               !(
                 el.getAttribute("aria-hidden") === "true" &&
@@ -135,28 +137,3 @@ for (const [name, { path }] of Object.entries(PAGES)) {
     });
   }
 }
-
-test("the finale's next steps are one grid on the page's edges", async ({ page }) => {
-  for (const width of [390, 768, 1440]) {
-    await page.setViewportSize({ width, height: 900 });
-    await page.goto(SITE + "/");
-    const m = await page.evaluate(() => {
-      const box = (el) => {
-        const r = el.getBoundingClientRect();
-        return { left: r.left, right: r.right, top: r.top };
-      };
-      return {
-        title: box(document.querySelector(".h-finale__title")),
-        list: box(document.querySelector(".h-next")),
-        cards: [...document.querySelectorAll(".h-next > li")].map(box),
-      };
-    });
-    expect(
-      Math.abs(m.cards[0].left - m.title.left),
-      `starts on the title's edge at ${width}px`,
-    ).toBeLessThanOrEqual(1);
-    expect(Math.abs(m.cards.at(-1).right - m.list.right) <= 1 || width < 768).toBe(true);
-    if (width >= 1024)
-      expect(new Set(m.cards.map((c) => Math.round(c.top))).size, `one row at ${width}px`).toBe(1);
-  }
-});

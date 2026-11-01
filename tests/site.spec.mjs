@@ -423,7 +423,7 @@ const playToEnd = async (page, name) => {
   return demo;
 };
 
-test("the demo fills the main area with install in a footer and no visible page heading", async ({
+test("the demo fills the main area with install under the brief and no visible page heading", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -431,21 +431,22 @@ test("the demo fills the main area with install in a footer and no visible page 
   await expect(page.locator("#h-run")).toBeVisible();
   await expect(page.locator("#get-started")).toBeVisible();
   await expect(page.locator('.u-shell-header a[href*="playground/"]')).toHaveCount(0);
-  await expect(page.locator(".h-components-link .u-icon")).toHaveCount(1);
-  await expect(page.locator(".h-playground-link .u-icon")).toHaveCount(1);
+  await expect(page.locator("#h-run #get-started .h-start__agent .u-icon")).toHaveCount(1);
   await expect(page.locator(".h-main canvas")).toHaveCount(0);
   await expect(page.locator(".h-stage-nav, #h-idea")).toHaveCount(0);
-  const build = await page.locator("#h-run").boundingBox();
+  const brief = await page.locator(".h-run__chat").boundingBox();
   const install = await page.locator("#get-started").boundingBox();
-  expect(install.y + install.height).toBeLessThanOrEqual(build.y + 1);
-  expect(install.width).toBeGreaterThan(build.width * 0.9);
+  expect(install.y).toBeGreaterThanOrEqual(brief.y + brief.height - 1);
+  expect(Math.abs(install.x - brief.x)).toBeLessThanOrEqual(1);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
   await page.mouse.move(800, 400);
   await page.mouse.wheel(0, 300);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   expect(await page.evaluate(() => document.body.scrollHeight <= innerHeight)).toBe(true);
   const links = page.getByRole("navigation", { name: "Developer resources" }).locator(".s-resource");
-  await expect(links).toHaveCount(4);
+  await expect(links).toHaveCount(6);
+  await expect(links.filter({ hasText: "Components" })).toHaveCount(1);
+  await expect(links.filter({ hasText: "Playground" })).toHaveCount(1);
   expect(
     await links.evaluateAll((els) => els.every((el) => getComputedStyle(el).textDecorationLine === "none")),
   ).toBe(true);
@@ -484,9 +485,9 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
   const resources = await page
     .locator(".h-main .s-resource")
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
-  expect(new Set(resources).size).toBe(2);
+  expect(new Set(resources).size).toBe(3);
   const controls = await page
-    .locator(".h-main .s-resource, .h-finale__body > .u-button, .h-finale__install .s-code--single")
+    .locator(".h-start > .h-start__agent, .h-start__install .s-code--single")
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
   expect(new Set(controls).size).toBe(1);
 
@@ -730,19 +731,19 @@ test("old home links forward to the components page, and the home links there", 
   expect(await page.locator("#tags, #licensing, .s-band").count()).toBe(0);
   await expect(page.getByRole("link", { name: "Components", exact: true }).first()).toHaveAttribute(
     "href",
-    "components/",
+    /^(\.\/)?components\/$/,
   );
   // A hash change inside the home forwards too (a pasted old link in the same tab).
   await page.evaluate(() => (location.hash = "#toast"));
   await expect(page).toHaveURL(/\/components\/#toast$/);
 });
 
-test("Components is absent from shared headers and remains reachable from the homepage action", async ({
+test("Components is absent from shared headers and remains reachable from the homepage kit links", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(SITE + "/");
-  await page.locator(".h-components-link").click();
+  await page.locator(".h-kit-links .s-resource", { hasText: "Components" }).click();
   await expect(page).toHaveURL(/\/components\/$/);
   for (const path of ["/", "/components/", "/playground/", "/agent/", "/icons/"]) {
     await page.goto(SITE + path);

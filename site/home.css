@@ -19,8 +19,7 @@ body:has(> .h-main) > #s-status {
   padding-block: var(--u-space-3);
 }
 .h-main > *,
-.h-run__chat > *,
-.h-finale__body > * {
+.h-run__chat > * {
   margin: 0;
 }
 .h-chapter,
@@ -209,46 +208,9 @@ body:has(> .h-main) > #s-status {
 .h-run__view iframe {
   pointer-events: none;
 }
-.h-finale {
-  position: relative;
-  z-index: 1;
-  padding-block-start: var(--u-space-3);
-  border-block-start: 1px solid var(--u-color-border);
-  background: var(--u-color-surface);
-}
-.h-finale__body {
-  display: grid;
-  gap: var(--u-space-2);
-  align-items: center;
-}
-.h-finale__title {
-  font-size: var(--u-font-size-body);
-  font-weight: 500;
-}
-.h-finale__body > .u-hint {
-  display: none;
-}
-.h-finale__install {
-  min-inline-size: 0;
-  inline-size: 100%;
-}
-.h-finale__install pre {
-  margin-block: 0;
-  white-space: pre-wrap;
-  overflow-wrap: normal;
-}
-.h-ships {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-2);
-  padding: 0;
-  list-style: none;
-  font-size: var(--u-font-size-small);
-}
-.h-ships strong {
-  font-weight: 400;
-}
+
 .h-release-note,
+.h-example-note,
 .h-licence {
   font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
@@ -337,50 +299,14 @@ body:has(> .h-main) > #s-status {
   .h-window__body {
     block-size: auto;
   }
-  .h-finale__body {
-    --h-footer-control: calc(var(--u-target-coarse) + var(--u-space-1));
-    grid-template-columns: minmax(0, 1fr) auto auto;
-    grid-template-rows: auto auto;
-    column-gap: var(--u-space-3);
-    row-gap: var(--u-space-1);
-  }
-  .h-finale__title,
-  .h-ships {
-    display: none;
-  }
-  .h-finale__install {
-    grid-column: 1;
-    grid-row: 1;
-  }
-  .h-finale__install .s-code--single {
-    block-size: var(--h-footer-control);
-    margin: 0;
-    overflow: hidden;
-  }
-  .h-finale__install .s-code-bar,
-  .h-finale__install .s-copy {
-    min-height: 0;
-    min-block-size: 0;
-    block-size: 100%;
-    padding-block: 0;
-  }
-  .h-finale__install pre {
-    block-size: 100%;
-    padding-block: 0;
-    font-size: var(--u-font-size-label);
-    white-space: pre;
-  }
-  .h-finale__install code {
-    flex-shrink: 0;
-  }
+
   .h-main .s-resource-footer {
     grid-column: 2;
     grid-row: 1;
     display: flex;
     flex-wrap: nowrap;
   }
-  .h-main .s-resource-footer .s-resource,
-  .h-finale__body > .u-button {
+  .h-main .s-resource-footer .s-resource {
     block-size: var(--h-footer-control);
     min-block-size: var(--h-footer-control);
     inline-size: auto;
@@ -391,25 +317,9 @@ body:has(> .h-main) > #s-status {
     font-weight: 400;
     white-space: nowrap;
   }
-  .h-main .s-resource-footer .u-icon,
-  .h-finale__body > .u-button .u-icon {
+  .h-main .s-resource-footer .u-icon {
     inline-size: var(--u-space-4);
     block-size: var(--u-space-4);
-  }
-  .h-finale__body > .u-button {
-    grid-column: 3;
-    grid-row: 1;
-  }
-  .h-release-note {
-    grid-column: 1;
-    grid-row: 2;
-    white-space: nowrap;
-  }
-  .h-licence {
-    grid-column: 2 / -1;
-    grid-row: 2;
-    justify-self: end;
-    white-space: nowrap;
   }
 }
 
@@ -469,10 +379,7 @@ body:has(> .h-main) > #s-status {
 .h-main {
   --h-footer-control: calc(var(--u-target-coarse) + var(--u-space-1));
 }
-.h-main .h-components-link,
-.h-main .h-playground-link {
-  font-weight: 400;
-}
+
 @media (min-width: 60em) {
   .h-run__chat {
     grid-template-columns: minmax(0, 1fr);
@@ -490,17 +397,9 @@ body:has(> .h-main) > #s-status {
     align-self: center;
   }
 }
-@media (min-width: 70em) and (min-height: 42em) {
-  .h-finale__body > .h-components-link {
-    grid-column: 2;
-  }
-}
 
 /* Install above the workspace; only release and licensing notes stay below. */
-.h-finale {
-  padding-block-start: 0;
-  border-block-start: 0;
-}
+
 .h-meta-footer {
   display: flex;
   justify-content: space-between;
@@ -610,10 +509,7 @@ body:has(> .h-main) > #s-status {
 
 @media (min-width: 70em) and (min-height: 42em) {
   .h-main {
-    grid-template-rows: auto minmax(0, 1fr) auto;
-  }
-  .h-finale__body {
-    grid-template-rows: auto;
+    grid-template-rows: minmax(0, 1fr) auto;
   }
 }
 
@@ -695,17 +591,58 @@ body:has(> .h-main) > #s-status {
   }
 }
 
-@media (min-width: 70em) and (min-height: 42em) {
-  .h-finale__body {
-    grid-template-columns: minmax(0, 1fr) auto auto auto;
+/* Start building sits in the demo card under the brief: the install command and Connect agent share one row. */
+.h-start {
+  --h-control: calc(var(--u-target-coarse) + var(--u-space-1));
+  display: flex;
+  gap: var(--u-space-2);
+  align-items: center;
+  min-inline-size: 0;
+  margin: 0;
+}
+.h-start__install {
+  flex: 1;
+  min-inline-size: 0;
+}
+.h-start__install .s-code--single {
+  block-size: var(--h-control);
+  margin: 0;
+  overflow: hidden;
+}
+.h-start__install :is(.s-code-bar, .s-copy) {
+  min-block-size: 0;
+  block-size: 100%;
+  padding-block: 0;
+}
+.h-start__install pre {
+  display: flex;
+  align-items: center;
+  block-size: 100%;
+  margin: 0;
+  padding-block: 0;
+  font-size: var(--u-font-size-label);
+  white-space: pre;
+}
+.h-start > .h-start__agent {
+  flex: none;
+  block-size: var(--h-control);
+  white-space: nowrap;
+}
+@media (min-width: 60em) {
+  .h-run > .h-start {
+    grid-column: 1;
+    grid-row: 3;
   }
-  .h-finale__body > .u-button {
-    grid-column: 4;
+  .h-run > .h-kit-links {
+    grid-row: 2 / span 2;
   }
-  .h-finale__body > .h-components-link {
-    grid-column: 2;
+}
+@media (max-width: 39.99em) {
+  .h-start {
+    flex-direction: column;
+    align-items: stretch;
   }
-  .h-finale__body > .h-playground-link {
-    grid-column: 3;
+  .h-start > .h-start__agent {
+    justify-content: center;
   }
 }

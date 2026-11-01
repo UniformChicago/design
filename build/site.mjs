@@ -280,10 +280,10 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
 function workspaceNav(root, current = "lab") {
   return `<p class="u-group-label">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
-function resourceFooter(root, here = "", element = "footer") {
+function resourceFooter(root, here = "", element = "footer", limit = 4) {
   const pages = [
     ["theme/", "Theme builder", "paintbrush"],
-    ["icons/", "Icons", "layout-grid"],
+    ["icons/", "Icons", "star"],
     ["agent/", "Agents", "message-square"],
     ["dist/catalog.json", "Design catalog", "book-open"],
     ["components/", "Components", "layout-grid"],
@@ -292,7 +292,7 @@ function resourceFooter(root, here = "", element = "footer") {
   const start = pages.findIndex(([path]) => path === here) + 1;
   const rotation = [...pages.slice(start), ...pages.slice(0, start)]
     .filter(([path]) => path !== here)
-    .slice(0, 4);
+    .slice(0, limit);
   const links = rotation
     .map(
       ([path, label, icon]) =>
@@ -940,7 +940,7 @@ const buildPage = (file, { nav, page, root, current }) => {
     .replace("<!--radius-->", radius.join("\n"))
     .replace("<!--marks-->", marks.join("\n"))
     .replace("<!--header-->", makeHeader(root, false, current))
-    .replace("<!--resources-->", resourceFooter(root, "", "nav"))
+    .replace("<!--resources-->", resourceFooter(root, "", "nav", 6))
     .replace(
       "</body>",
       `${file === "index.html" ? "" : resourceFooter(root, current === "components" ? "components/" : "")}<script type="module" src="docs-search.js"></script></body>`,

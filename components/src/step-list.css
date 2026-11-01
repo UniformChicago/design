@@ -141,8 +141,10 @@
   border-radius: var(--u-radius-full);
   background: var(--u-color-track);
   overflow: hidden;
-  white-space: nowrap;
-  text-indent: 100%;
+  /* The label stays in the accessibility tree but takes no visible room, so it is never read against the dot. */
+  font-size: 0;
+  line-height: var(--u-line-height-none);
+  color: transparent;
 }
 
 .u-step-list--row li::before {

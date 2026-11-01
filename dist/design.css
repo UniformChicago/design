@@ -5676,8 +5676,10 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   border-radius: var(--u-radius-full);
   background: var(--u-color-track);
   overflow: hidden;
-  white-space: nowrap;
-  text-indent: 100%;
+
+  font-size: 0;
+  line-height: var(--u-line-height-none);
+  color: transparent;
 }
 
 .u-step-list--row li::before {
