@@ -500,7 +500,7 @@
 }
 .t-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
   gap: var(--u-space-4);
 }
 .t-contact {
@@ -809,4 +809,37 @@
     background: transparent;
     scrollbar-width: thin;
   }
+}
+
+/* Fit the sample content to each preview, including side-by-side light/dark views. */
+.t-stage .u-card__price {
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
+  letter-spacing: normal;
+}
+.t-stage .u-card__title {
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-snug);
+  font-weight: 500;
+}
+.t-stage .u-card__body {
+  padding: var(--u-space-3);
+}
+.t-contact > .u-panel {
+  --u-stack-space: var(--u-space-3);
+  padding: var(--u-space-4);
+}
+.t-contact .u-section-heading {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+.t-contact .u-field {
+  margin: 0;
+}
+.t-contact .u-field > label {
+  font-weight: 500;
+}
+.t-contact > form > .u-button {
+  justify-self: start;
 }
