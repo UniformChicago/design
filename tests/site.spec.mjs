@@ -453,14 +453,14 @@ test("the demo fills the main area with install in a footer and no visible page 
   await expect(page.locator(".h-stage-nav, #h-idea")).toHaveCount(0);
   const build = await page.locator("#h-run").boundingBox();
   const install = await page.locator("#get-started").boundingBox();
-  expect(install.y).toBeGreaterThanOrEqual(build.y + build.height - 1);
+  expect(install.y + install.height).toBeLessThanOrEqual(build.y + 1);
   expect(install.width).toBeGreaterThan(build.width * 0.9);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
   await page.mouse.move(800, 400);
   await page.mouse.wheel(0, 300);
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   expect(await page.evaluate(() => document.body.scrollHeight <= innerHeight)).toBe(true);
-  const links = page.getByRole("contentinfo", { name: "Developer resources" }).locator(".s-resource");
+  const links = page.getByRole("navigation", { name: "Developer resources" }).locator(".s-resource");
   await expect(links).toHaveCount(4);
   expect(
     await links.evaluateAll((els) => els.every((el) => getComputedStyle(el).textDecorationLine === "none")),
@@ -486,7 +486,7 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
   await page.goto(SITE + "/");
   const frame = await page.locator(".h-window").boundingBox();
   const stage = await page.locator("#h-run").boundingBox();
-  const footer = await page.locator("#get-started").boundingBox();
+  const footer = await page.locator(".h-meta-footer").boundingBox();
   expect(frame.height).toBeGreaterThan(stage.height * 0.55);
   expect(frame.width).toBeGreaterThan(stage.width * 0.9);
   const brief = await page.locator(".h-run__chat").boundingBox();
@@ -500,7 +500,7 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
   const resources = await page
     .locator(".h-main .s-resource")
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
-  expect(new Set(resources).size).toBe(1);
+  expect(new Set(resources).size).toBe(2);
   const controls = await page
     .locator(".h-main .s-resource, .h-finale__body > .u-button, .h-finale__install .s-code--single")
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
@@ -509,6 +509,34 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
   const release = await page.locator(".h-release-note").boundingBox();
   const licence = await page.locator(".h-licence").boundingBox();
   expect(Math.abs(release.y - licence.y)).toBeLessThan(2);
+});
+
+test("desktop reveals the preview drawer only for inspection and mobile keeps phase panes", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(SITE + "/");
+  test.setTimeout(120000);
+  await expect(page.locator(".h-term")).toBeVisible();
+  await expect(page.locator(".h-run__view")).toBeHidden();
+  await expect(page.locator(".h-preview-loading, .h-run__view .u-skeleton")).toHaveCount(0);
+  await expect(page.locator(".h-preview-heading")).toBeHidden();
+  const initialEditor = await page.locator(".h-term").boundingBox();
+  const body = await page.locator(".h-window__body").boundingBox();
+  expect(initialEditor.width).toBeGreaterThan(body.width * 0.95);
+  await expect(page.locator('[data-h-demo="run"]')).toHaveAttribute("data-h-state", "checking", {
+    timeout: 90000,
+  });
+  await expect(page.locator(".h-run__view")).toBeVisible();
+  await expect
+    .poll(() => page.locator(".h-run__view").evaluate((el) => getComputedStyle(el).transform))
+    .toBe("none");
+  const editor = await page.locator(".h-term").boundingBox();
+  const preview = await page.locator(".h-run__view").boundingBox();
+  expect(preview.x).toBeGreaterThanOrEqual(editor.x + editor.width - 1);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE + "/");
+  await expect(page.locator(".h-run__view")).toBeHidden();
 });
 
 test("terminal sessions leave time to read and inspect the UI before clearing", async ({ page }) => {
@@ -623,6 +651,9 @@ test("a phone keeps the brief, terminal walkthrough and setup action reachable",
   await expect(page.locator('[data-h-demo="run"] .h-window')).toBeVisible();
   await expect(page.locator(".h-window__tabs .h-run__steps li:visible")).toHaveCount(1);
   await expect(page.locator("#get-started .u-button")).toBeVisible();
+  const demoBox = await page.locator(".h-window").boundingBox();
+  const resourcesBox = await page.locator(".h-kit-links").boundingBox();
+  expect(resourcesBox.y).toBeGreaterThanOrEqual(demoBox.y + demoBox.height - 1);
   // Touch targets: every control is at least 44px.
   const small = await page.evaluate(() =>
     [...document.querySelectorAll(".h-main a.u-button, .h-main button, .h-chapter__a, .h-palette")]
@@ -649,15 +680,7 @@ test("the finale claims only what the package ships", async ({ page }) => {
   expect(pkg.bin.design).toBe("cli/design.mjs");
   expect(pkg.license).toContain("Apache-2.0");
   expect(pkg.license).toContain("OFL-1.1");
-  expect(await page.locator(".h-ships strong").allTextContents()).toEqual([
-    "CSS",
-    "Behaviors",
-    "Tokens",
-    "Theme engine",
-    "Command line",
-    "MCP server",
-    "Agent skill",
-  ]);
+  await expect(page.locator(".h-ships")).toHaveCount(0);
   await expect(page.locator(".h-licence")).toContainText("Apache-2.0");
   await expect(page.locator(".h-licence")).toContainText("OFL");
   await expect(page.locator(".h-licence a")).toHaveAttribute("href", "components/#licensing");

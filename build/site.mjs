@@ -267,7 +267,7 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
       <a href="${root}" class="s-brand" aria-label="Uniform Design components" title="Components"${current === "docs" ? ' aria-current="page"' : ""}
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
-      <a class="s-header-link" href="${root}components/"${current === "components" ? ' aria-current="page"' : ""}>Components</a>
+      ${root === "./" && current === "docs" ? "" : `<a class="s-header-link" href="${root}components/"${current === "components" ? ' aria-current="page"' : ""}>Components</a>`}
       <span class="u-shell-header__actions">${["docs", "components", "docs-page"].includes(current) ? docsSearch(root) : ""}
         <nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
         <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
@@ -281,10 +281,10 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
 function workspaceNav(root, current = "lab") {
   return `<p class="u-group-label">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
-function resourceFooter(root, here = "") {
+function resourceFooter(root, here = "", element = "footer") {
   const link = (path, label, icon) =>
     `<a class="s-resource" href="${root}${path}"${path === here ? ' aria-current="page"' : ""}><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-${icon}" /></svg><span>${label}</span><svg class="u-icon s-resource__arrow" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up-right" /></svg></a>`;
-  return `<footer class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder", "paintbrush")}${link("icons/", "Icons", "layout-grid")}${link("agent/", "Agents", "message-square")}${link("dist/catalog.json", "Design catalog", "book-open")}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></footer>`;
+  return `<${element} class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder", "paintbrush")}${link("icons/", "Icons", "layout-grid")}${link("agent/", "Agents", "message-square")}${link("dist/catalog.json", "Design catalog", "book-open")}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></${element}>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -925,7 +925,7 @@ const buildPage = (file, { nav, page, root, current }) => {
     .replace("<!--radius-->", radius.join("\n"))
     .replace("<!--marks-->", marks.join("\n"))
     .replace("<!--header-->", makeHeader(root, false, current))
-    .replace("<!--resources-->", resourceFooter(root))
+    .replace("<!--resources-->", resourceFooter(root, "", "nav"))
     .replace(
       "</body>",
       `${file === "index.html" ? "" : resourceFooter(root)}<script type="module" src="docs-search.js"></script></body>`,

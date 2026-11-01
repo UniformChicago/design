@@ -1,4 +1,4 @@
-import { mountAtmosphere } from "./dist/waves.js";
+import { contours } from "./dist/waves.js";
 
 // These are scripted walkthroughs, not executions or claims of automated browser test results.
 export const SESSIONS = [
@@ -75,6 +75,7 @@ function wait(ms, signal) {
 }
 function pane(index) {
   windowPane.dataset.hPane = String(index);
+  if (index !== 2) windowPane.dataset.hEditor = index === 1 ? "source" : "terminal";
 }
 function step(index, complete = false) {
   for (const [i, item] of steps.entries()) {
@@ -131,7 +132,11 @@ async function loadPreview(session, signal) {
   frame.src = session.url;
   preview.append(frame);
   // A slow preview must not freeze the passive sequence.
-  await Promise.race([loaded, wait(8000, signal)]);
+  const ready = await Promise.race([loaded.then(() => true), wait(8000, signal).then(() => false)]);
+  if (!ready) {
+    frame.remove();
+    throw new Error("Preview did not finish loading");
+  }
   if (signal.aborted) throw abort();
   const doc = frame.contentDocument;
   if (session.url.startsWith("runs/") && doc?.head && !doc.getElementById("h-preview-presentation")) {
@@ -142,30 +147,38 @@ async function loadPreview(session, signal) {
     sheet.href = new URL("home-preview.css", location.href).href;
     doc.head.append(sheet);
   }
+  if (doc?.fonts?.ready) await Promise.race([doc.fonts.ready, wait(4000, signal)]);
+  await wait(120, signal);
   return frame;
 }
 function scrollTarget(frame) {
   const doc = frame.contentDocument;
   if (!doc) return null;
-  const candidates = [
-    doc.scrollingElement,
-    ...doc.querySelectorAll("main, [data-u-map-results], .u-map__results, .u-workspace"),
-  ];
-  return (
-    candidates.filter(Boolean).find((el) => el.clientHeight > 40 && el.scrollHeight > el.clientHeight + 40) ??
-    doc.scrollingElement
-  );
+  const candidates = [...doc.querySelectorAll("*")].filter((el) => {
+    const overflow = frame.contentWindow.getComputedStyle(el).overflowY;
+    return /(auto|scroll)/.test(overflow) && el.clientHeight > 40 && el.scrollHeight > el.clientHeight + 40;
+  });
+  if (doc.scrollingElement) candidates.unshift(doc.scrollingElement);
+  for (const target of candidates) {
+    const prior = target.scrollTop;
+    target.scrollTop = prior > 0 ? prior - 1 : 1;
+    const scrolls = target.scrollTop !== prior;
+    target.scrollTop = prior;
+    if (scrolls) return target;
+  }
+  return doc.scrollingElement;
 }
 async function scrollTo(target, top, signal) {
   if (!target) return;
+  const destination = () => (typeof top === "function" ? top() : top);
   const start = target.scrollTop;
   const startTime = performance.now();
   while (performance.now() - startTime < 1800) {
     const t = Math.min(1, (performance.now() - startTime) / 1800);
-    target.scrollTop = start + (top - start) * (t * t * (3 - 2 * t));
+    target.scrollTop = start + (destination() - start) * (t * t * (3 - 2 * t));
     await wait(16, signal);
   }
-  target.scrollTop = top;
+  target.scrollTop = destination();
 }
 async function walkthrough(session, signal) {
   root.dataset.hState = "playing";
@@ -195,33 +208,65 @@ async function walkthrough(session, signal) {
     const response = await fetch(session.url, { signal });
     if (!response.ok) throw new Error("Preview source unavailable");
     const html = await response.text();
-    source = html.slice(Math.max(0, html.indexOf("<main"))).slice(0, 6500);
+    const parsed = new DOMParser().parseFromString(html, "text/html");
+    source = parsed.querySelector("main")?.outerHTML ?? parsed.body.innerHTML;
   } catch (error) {
     if (signal.aborted) throw error;
     source = "<!-- Source preview unavailable. The sequence will continue to the UI. -->";
   }
   const lines = source.split("\n");
-  for (let i = 0; i < lines.length; i += 3) {
-    code.textContent = lines
-      .slice(0, i + 3)
-      .slice(-32)
-      .join("\n");
+  const batch = Math.max(3, Math.ceil(lines.length / 50));
+  const codePane = code.parentElement;
+  codePane.scrollTop = 0;
+  for (let i = 0; i < lines.length; i += batch) {
+    code.textContent = lines.slice(0, i + batch).join("\n");
+    codePane.scrollTop = codePane.scrollHeight;
     await wait(120, signal);
   }
   await wait(1800, signal);
   step(3);
   pane(0);
-  line("Simulated UI review: inspect the component down and back up", false);
+  line(
+    session.pattern === "map-list"
+      ? "Simulated UI review: select a listing, inspect its details, return to the map"
+      : "Simulated UI review: inspect the component down and back up",
+    false,
+  );
   summary(session, "Inspecting");
-  const frame = await loadPreview(session, signal);
+  let frame;
+  try {
+    frame = await loadPreview(session, signal);
+  } catch (error) {
+    if (signal.aborted) throw error;
+    line("Preview unavailable; moving to the next example", false);
+    summary(session, "Preview unavailable");
+    await wait(2500, signal);
+    await command("clear", signal);
+    return;
+  }
   pane(2);
   root.dataset.hState = "checking";
   await wait(3000, signal);
-  const target = scrollTarget(frame);
-  await scrollTo(target, target ? target.scrollHeight - target.clientHeight : 0, signal);
-  await wait(2600, signal);
-  await scrollTo(target, 0, signal);
-  await wait(3200, signal);
+  if (session.pattern === "map-list") {
+    const doc = frame.contentDocument;
+    const cards = [...(doc?.querySelectorAll("[data-u-select]") ?? [])].slice(0, 2);
+    for (const card of cards) {
+      // A delegated kit listener opens the details; the fallback guard keeps the passive preview local.
+      card.addEventListener("click", (event) => event.preventDefault(), { once: true });
+      card.dispatchEvent(
+        new frame.contentWindow.MouseEvent("click", { bubbles: true, cancelable: true, detail: 1 }),
+      );
+      await wait(4500, signal);
+      doc.querySelector("[data-u-map-back]")?.click();
+      await wait(2500, signal);
+    }
+  } else {
+    const target = scrollTarget(frame);
+    await scrollTo(target, () => (target ? target.scrollHeight - target.clientHeight : 0), signal);
+    await wait(2600, signal);
+    await scrollTo(target, 0, signal);
+    await wait(3200, signal);
+  }
   step(3, true);
   summary(session, "Walkthrough complete");
   root.dataset.hState = "done";
@@ -270,5 +315,81 @@ new IntersectionObserver(([entry]) => {
 }).observe(root);
 addEventListener("visibilitychange", start);
 reduce.addEventListener("change", start);
-const atmosphere = document.getElementById("atmosphere");
-if (atmosphere) mountAtmosphere(atmosphere);
+// Button-sized wave canvases share one loop and the kit’s contour math.
+const waveButtons = [...document.querySelectorAll(".h-main .h-components-link")].map((button) => {
+  const canvas = document.createElement("canvas");
+  canvas.className = "u-atmosphere h-button-wave";
+  canvas.setAttribute("aria-hidden", "true");
+  button.prepend(canvas);
+  return { button, canvas, context: canvas.getContext("2d"), width: 1, height: 1 };
+});
+let waveFrame = 0;
+let waveLast = 0;
+let waveTime = 0;
+let waveVisible = true;
+function drawButtons() {
+  for (const item of waveButtons) {
+    if (!item.context || getComputedStyle(item.canvas).display === "none") continue;
+    const { context, width, height } = item;
+    const css = getComputedStyle(item.button);
+    context.clearRect(0, 0, width, height);
+    const color = context.createLinearGradient(0, height, width, 0);
+    color.addColorStop(0, css.getPropertyValue("--u-color-brand").trim() || css.color);
+    color.addColorStop(1, css.getPropertyValue("--u-color-link").trim() || css.color);
+    context.strokeStyle = color;
+    for (const curve of contours(width, height, waveTime, { strands: 18, step: 8 })) {
+      context.beginPath();
+      curve.points.forEach(([x, y], i) => (i ? context.lineTo(x, y) : context.moveTo(x, y)));
+      context.globalAlpha = curve.alpha;
+      context.lineWidth = curve.width;
+      context.stroke();
+    }
+    context.globalAlpha = 1;
+  }
+}
+function sizeButtons() {
+  const ratio = Math.min(devicePixelRatio || 1, 1.5);
+  for (const item of waveButtons) {
+    item.width = Math.max(1, item.button.clientWidth);
+    item.height = Math.max(1, item.button.clientHeight);
+    item.canvas.width = Math.round(item.width * ratio);
+    item.canvas.height = Math.round(item.height * ratio);
+    item.context?.setTransform(ratio, 0, 0, ratio, 0, 0);
+  }
+  drawButtons();
+}
+function animateButtons(now) {
+  if (now - waveLast >= 50) {
+    waveTime += Math.min((now - waveLast) / 1000, 0.1);
+    waveLast = now;
+    drawButtons();
+  }
+  waveFrame = requestAnimationFrame(animateButtons);
+}
+function syncButtons() {
+  cancelAnimationFrame(waveFrame);
+  drawButtons();
+  if (!reduce.matches && !document.hidden && waveVisible && !matchMedia("(forced-colors: active)").matches) {
+    waveLast = performance.now();
+    waveFrame = requestAnimationFrame(animateButtons);
+  }
+}
+const buttonSizes = new ResizeObserver(sizeButtons);
+for (const item of waveButtons) buttonSizes.observe(item.button);
+const buttonThemes = new MutationObserver(syncButtons);
+buttonThemes.observe(document.documentElement, {
+  attributes: true,
+  attributeFilter: ["data-u-brand", "data-u-theme", "data-u-contrast"],
+});
+const footer = document.querySelector(".h-main .h-components-link");
+if (footer)
+  new IntersectionObserver(([entry]) => {
+    waveVisible = entry.isIntersecting;
+    syncButtons();
+  }).observe(footer);
+reduce.addEventListener("change", syncButtons);
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", syncButtons);
+matchMedia("(forced-colors: active)").addEventListener("change", syncButtons);
+addEventListener("visibilitychange", syncButtons);
+sizeButtons();
+syncButtons();
