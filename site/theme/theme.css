@@ -672,7 +672,7 @@
 }
 @media (min-width: 64em) {
   .t-workspace {
-    grid-template-columns: 22rem minmax(0, 1fr);
+    grid-template-columns: 24rem minmax(0, 1fr);
     gap: var(--u-space-6);
   }
   .t-panel {
@@ -694,7 +694,7 @@
     display: none;
   }
   .t-colors {
-    padding: var(--u-space-5);
+    padding: var(--u-space-5) var(--u-space-4);
   }
   .t-colors > .t-brand-title {
     margin-block-end: var(--u-space-4);
@@ -848,31 +848,36 @@
   margin-block-end: var(--u-space-3);
 }
 
-/* One row per color: a swatch that opens the picker, the name, the hex and the plain use. */
+/* One row per color, one line high: a small swatch that opens the picker, the name over its plain use, the
+   hex, and at the end Reset (or the switch for Neutral). The columns are shared, so every row lines up. */
 .t-picks {
   display: grid;
   gap: var(--u-space-4);
 }
 .t-picks > .u-group-label {
-  margin: 0;
+  margin: 0 0 calc(var(--u-space-2) * -1);
 }
 .t-pick {
+  position: relative;
   display: grid;
-  grid-template-columns: 3rem minmax(0, 1fr) auto;
-  grid-template-areas: "chip name hex" "chip msg msg";
+  grid-template-columns: 2.25rem minmax(0, 1fr) 5.75rem 2.75rem;
+  grid-template-areas: "chip name hex act" "chip msg hex act";
   align-items: center;
-  column-gap: var(--u-space-3);
-  row-gap: var(--u-space-1);
+  align-content: center;
+  column-gap: var(--u-space-2);
+  row-gap: 0;
+  min-block-size: 2.75rem;
   margin: 0;
 }
 .t-pick__chip {
   grid-area: chip;
-  align-self: stretch;
   display: block;
-  min-block-size: 3rem;
+  block-size: 2.25rem;
   overflow: hidden;
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
+  /* An inset outline, so the picker inside gets the whole square as its target. */
+  outline: 1px solid var(--u-color-border-strong);
+  outline-offset: -1px;
+  border-radius: var(--u-radius-sm);
 }
 .t-pick .t-pick__chip input[type="color"] {
   display: block;
@@ -900,53 +905,26 @@
   outline: var(--u-focus-ring-width, 2px) solid var(--u-color-focus);
   outline-offset: 2px;
 }
-/* Not set: the swatch is an empty outline, and the row says "Same as primary". */
+/* Not set: the swatch shows the primary, dimmed, because that is what the role uses. */
 .t-pick[data-set="false"] .t-pick__chip {
-  border-style: dashed;
-  background: var(--u-color-surface);
+  opacity: 0.45;
 }
-.t-pick[data-set="false"] .t-pick__chip input {
-  visibility: hidden;
+.t-pick[data-slot="neutral"][data-set="false"] .t-pick__chip {
+  display: none;
 }
 .t-pick > .t-pick__name {
   grid-area: name;
+  align-self: end;
   margin: 0;
   font-size: var(--u-font-size-small);
   font-weight: 600;
-}
-.t-pick > .u-switch.t-pick__name {
-  display: inline-flex;
-  min-block-size: var(--u-target-coarse, 44px);
-  font-size: var(--u-font-size-small);
-}
-.t-pick .t-pick__hex {
-  grid-area: hex;
-  inline-size: 7.25rem;
-  margin: 0;
-  font-family: var(--u-font-mono);
-  font-size: var(--u-font-size-small);
-}
-.t-pick__add {
-  grid-area: hex;
-  min-inline-size: 7.25rem;
-  border: 1px solid var(--u-color-border-strong);
-}
-.t-pick__add[hidden],
-.t-pick__reset[hidden] {
-  display: none;
+  line-height: var(--u-line-height-tight);
 }
 .t-pick__msg {
   grid-area: msg;
+  align-self: start;
   display: grid;
-  /* A fixed line: an error is drawn over the gap below it instead of pushing the next row down. */
-  block-size: 1.5rem;
-  align-content: start;
-}
-.t-pick__msg > .u-field__error {
-  position: relative;
-  z-index: 1;
-  padding-block: 0;
-  font-size: var(--u-font-size-label);
+  min-width: 0;
 }
 .t-pick__msg > * {
   grid-area: 1 / 1;
@@ -954,28 +932,62 @@
 }
 .t-pick__msg > .u-hint {
   font-size: var(--u-font-size-label);
+  line-height: var(--u-line-height-tight);
 }
 .t-pick__msg > .u-hint[hidden] {
   display: none;
 }
-/* An error replaces the line of use under it, so showing one moves nothing. */
-.t-pick__msg:has(.u-field__error:not([hidden])) > .u-hint {
-  visibility: hidden;
-}
-.t-pick__reset {
-  grid-area: msg;
-  justify-self: end;
-  align-self: start;
-  min-block-size: 0;
+/* An error is drawn under its row, over the gap, so showing one moves nothing. */
+.t-pick__msg > .u-field__error {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 2px);
+  z-index: 1;
+  margin: 0;
   padding-block: 0;
-  padding-inline: var(--u-space-2);
   font-size: var(--u-font-size-label);
 }
-@media (pointer: coarse) {
-  .t-pick__reset {
-    min-block-size: var(--u-target-coarse, 44px);
-    align-self: center;
-  }
+.t-pick .t-pick__hex {
+  grid-area: hex;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  margin: 0;
+  padding-inline: var(--u-space-2);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-font-size-small);
+}
+.t-pick__add {
+  grid-area: hex;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding-inline: var(--u-space-2);
+  border: 1px solid var(--u-color-border-strong);
+}
+.t-pick__add[hidden] {
+  display: none;
+}
+/* Reset holds its place when the role is not set, so the hex column never moves. */
+.t-pick__reset,
+.t-pick__switch {
+  grid-area: act;
+  justify-self: end;
+}
+.t-pick > .u-switch.t-pick__switch {
+  display: flex;
+  justify-content: flex-end;
+  inline-size: 2.75rem;
+  gap: 0;
+}
+.t-pick .t-pick__reset[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+.t-pick[data-slot="neutral"][data-set="false"] {
+  grid-template-areas: "name name name act" "msg msg msg act";
+}
+.t-pick .t-pick__hex[hidden] {
+  display: none;
 }
 
 /* ---- The preview toolbar: one row ---------------------------------------------------------------------- */
@@ -999,6 +1011,21 @@
 }
 .t-toolbar .u-segmented {
   margin: 0;
+}
+.t-toolbar__status {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+/* The verdict and "Preview out of date" share one slot: while the preview is out of date the old verdict is not shown. */
+.t-toolbar__status > * {
+  grid-area: 1 / 1;
+}
+.t-toolbar__status:has(.t-stale[aria-hidden="false"]) .t-result {
+  visibility: hidden;
+}
+.t-toolbar__status > .t-stale {
+  justify-self: start;
 }
 .t-toolbar__badge {
   min-width: 0;
@@ -1056,5 +1083,19 @@
   }
   .t-panel {
     position: static;
+  }
+}
+@media (pointer: coarse) {
+  .t-pick .t-pick__hex,
+  .t-pick__add {
+    min-block-size: var(--u-target-coarse, 44px);
+  }
+}
+@media (pointer: coarse) {
+  .t-pick {
+    grid-template-columns: 2.75rem minmax(0, 1fr) 5.75rem 2.75rem;
+  }
+  .t-pick__chip {
+    block-size: 2.75rem;
   }
 }

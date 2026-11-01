@@ -161,6 +161,10 @@
                         aria-label="Primary color picker"
                     /></span>
                     <label class="t-pick__name" for="t-primary-hex">Primary</label>
+                    <span class="t-pick__msg">
+                      <span class="u-hint" id="t-primary-hint">Buttons and key actions</span>
+                      <span class="u-field__error" id="t-primary-error" hidden></span>
+                    </span>
                     <input
                       class="t-pick__hex"
                       id="t-primary-hex"
@@ -171,10 +175,6 @@
                       spellcheck="false"
                       aria-describedby="t-primary-hint t-primary-error"
                     />
-                    <span class="t-pick__msg">
-                      <span class="u-hint" id="t-primary-hint">Buttons and key actions</span>
-                      <span class="u-field__error" id="t-primary-error" hidden></span>
-                    </span>
                   </div>
 
                   <div class="u-field t-pick" data-slot="secondary" data-optional data-set="true">
@@ -186,6 +186,11 @@
                         aria-label="Secondary color picker"
                     /></span>
                     <label class="t-pick__name" for="t-secondary-hex">Secondary</label>
+                    <span class="t-pick__msg">
+                      <span class="u-hint" id="t-secondary-hint">Links</span>
+                      <span class="u-hint t-pick__same" hidden>Same as primary</span>
+                      <span class="u-field__error" id="t-secondary-error" hidden></span>
+                    </span>
                     <input
                       class="t-pick__hex"
                       id="t-secondary-hex"
@@ -206,19 +211,20 @@
                     >
                       Add
                     </button>
-                    <span class="t-pick__msg">
-                      <span class="u-hint" id="t-secondary-hint">Links</span>
-                      <span class="u-hint t-pick__same" hidden>Same as primary</span>
-                      <span class="u-field__error" id="t-secondary-error" hidden></span>
-                    </span>
                     <button
                       type="button"
-                      class="u-button u-button--quiet t-pick__reset"
+                      class="u-icon-button t-pick__reset"
                       id="t-secondary-reset"
-                      aria-label="Reset secondary color"
+                      aria-label="Reset secondary to primary"
+                      aria-describedby="t-secondary-reset-tip"
                     >
-                      Reset
+                      <svg class="u-icon" aria-hidden="true" focusable="false">
+                        <use href="../dist/icons.svg#u-icon-rotate-ccw"></use>
+                      </svg>
                     </button>
+                    <span class="u-tooltip" id="t-secondary-reset-tip" role="tooltip" popover="manual"
+                      >Reset to primary</span
+                    >
                   </div>
 
                   <div class="u-field t-pick" data-slot="tertiary" data-optional data-set="true">
@@ -230,6 +236,11 @@
                         aria-label="Tertiary color picker"
                     /></span>
                     <label class="t-pick__name" for="t-tertiary-hex">Tertiary</label>
+                    <span class="t-pick__msg">
+                      <span class="u-hint" id="t-tertiary-hint">The brand dot</span>
+                      <span class="u-hint t-pick__same" hidden>Same as primary</span>
+                      <span class="u-field__error" id="t-tertiary-error" hidden></span>
+                    </span>
                     <input
                       class="t-pick__hex"
                       id="t-tertiary-hex"
@@ -250,19 +261,20 @@
                     >
                       Add
                     </button>
-                    <span class="t-pick__msg">
-                      <span class="u-hint" id="t-tertiary-hint">The brand dot</span>
-                      <span class="u-hint t-pick__same" hidden>Same as primary</span>
-                      <span class="u-field__error" id="t-tertiary-error" hidden></span>
-                    </span>
                     <button
                       type="button"
-                      class="u-button u-button--quiet t-pick__reset"
+                      class="u-icon-button t-pick__reset"
                       id="t-tertiary-reset"
-                      aria-label="Reset tertiary color"
+                      aria-label="Reset tertiary to primary"
+                      aria-describedby="t-tertiary-reset-tip"
                     >
-                      Reset
+                      <svg class="u-icon" aria-hidden="true" focusable="false">
+                        <use href="../dist/icons.svg#u-icon-rotate-ccw"></use>
+                      </svg>
                     </button>
+                    <span class="u-tooltip" id="t-tertiary-reset-tip" role="tooltip" popover="manual"
+                      >Reset to primary</span
+                    >
                   </div>
 
                   <div class="u-field t-pick" data-slot="neutral" data-optional data-set="false">
@@ -272,15 +284,23 @@
                         id="t-neutral-picker"
                         value="#6b7378"
                         aria-label="Neutral color picker"
-                        disabled
                     /></span>
-                    <label class="u-switch t-pick__name" for="t-neutral-use"
-                      ><input class="u-switch__input" type="checkbox" role="switch" id="t-neutral-use" /><span
+                    <label class="u-switch t-pick__switch"
+                      ><input
+                        class="u-switch__input"
+                        type="checkbox"
+                        role="switch"
+                        id="t-neutral-use"
+                        aria-describedby="t-neutral-hint" /><span
                         class="u-switch__track"
                         aria-hidden="true"
                       ></span
-                      >Tint the surfaces</label
-                    >
+                    ></label>
+                    <label class="t-pick__name" for="t-neutral-use">Tint the surfaces</label>
+                    <span class="t-pick__msg">
+                      <span class="u-hint" id="t-neutral-hint">Page and card tint</span>
+                      <span class="u-field__error" id="t-neutral-error" hidden></span>
+                    </span>
                     <input
                       class="t-pick__hex"
                       id="t-neutral-hex"
@@ -294,10 +314,6 @@
                       disabled
                       hidden
                     />
-                    <span class="t-pick__msg">
-                      <span class="u-hint" id="t-neutral-hint">Page and card tint</span>
-                      <span class="u-field__error" id="t-neutral-error" hidden></span>
-                    </span>
                   </div>
                 </section>
               </form>
@@ -333,19 +349,21 @@
                     >
                   </div>
                 </fieldset>
-                <span class="t-toolbar__badge" id="t-badge-home"
-                  ><span class="t-result" id="t-result" hidden>
-                    <button
-                      type="button"
-                      class="t-result__button"
-                      id="t-result-button"
-                      aria-describedby="t-result-why"
-                    >
-                      <span class="u-tag" id="t-result-tag"></span>
-                    </button>
-                    <span class="u-tooltip" id="t-result-why" role="tooltip" popover="manual"></span> </span
-                ></span>
-                <span class="u-tag u-tag--warn t-stale" id="t-stale">Preview out of date</span>
+                <span class="t-toolbar__status"
+                  ><span class="t-toolbar__badge" id="t-badge-home"
+                    ><span class="t-result" id="t-result" hidden>
+                      <button
+                        type="button"
+                        class="t-result__button"
+                        id="t-result-button"
+                        aria-describedby="t-result-why"
+                      >
+                        <span class="u-tag" id="t-result-tag"></span>
+                      </button>
+                      <span class="u-tooltip" id="t-result-why" role="tooltip" popover="manual"></span> </span
+                  ></span>
+                  <span class="u-tag u-tag--warn t-stale" id="t-stale">Preview out of date</span>
+                </span>
                 <span class="t-toolbar__actions">
                   <button type="button" class="u-button u-button--quiet" id="t-copy-link">
                     <svg class="u-icon" aria-hidden="true" focusable="false">

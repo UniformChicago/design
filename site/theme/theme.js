@@ -157,10 +157,18 @@ function showRole(slot) {
   $(`t-${slot}-hint`).hidden = !on;
   row.querySelector(".t-pick__same").hidden = on;
 }
+// An optional color that is not set shows the primary's color, dimmed, since that is what it uses.
+function syncUnset() {
+  const primary = parseHex(state.colors.primary);
+  if (!primary) return;
+  for (const slot of ["secondary", "tertiary"]) if (!state.colors[slot]) picker(slot).value = primary;
+}
 function setRole(slot, on) {
+  if (on && slot !== "neutral") syncUnset();
   state.colors[slot] = on ? picker(slot).value : "";
   field[slot].input.value = state.colors[slot];
   showRole(slot);
+  syncUnset();
   touched.delete(slot);
   changed({ delay: 60 });
 }
@@ -175,6 +183,7 @@ function writeInputs() {
     if (hex) picker(slot).value = hex;
     showRole(slot);
   }
+  syncUnset();
   for (const radio of document.querySelectorAll('input[name="t-material"]'))
     radio.checked = radio.value === state.material;
 }
@@ -265,6 +274,7 @@ function changed({ delay = 160, immediate = false, keep = false } = {}) {
   if (!keep) shareNotice = "";
   serverError = null;
   markSamples();
+  syncUnset();
   const found = renderErrors();
   $("t-summary").hidden = true;
   if (found.length) {

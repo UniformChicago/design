@@ -130,6 +130,15 @@ test("an optional color is either the primary's or set: Add and Reset, and Neutr
   await page.goto(URL);
   await ready(page);
   await openColors(page);
+  // One line high: a set row is a coarse-pointer target tall, and the hex fields share one column.
+  const boxes = await page
+    .locator('.t-pick[data-set="true"]')
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect()));
+  for (const box of boxes) expect(box.height).toBeLessThanOrEqual(56);
+  const lefts = await page
+    .locator(".t-pick__hex:visible")
+    .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
+  expect(new Set(lefts).size).toBe(1);
   const row = page.locator('.t-pick[data-slot="tertiary"]');
   await expect(row).toHaveAttribute("data-set", "true");
   await expect(page.locator("#t-tertiary-add")).toBeHidden();
