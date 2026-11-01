@@ -4972,7 +4972,8 @@ body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-
 
 .u-review__actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 18rem));
+  justify-content: start;
   gap: var(--u-space-3);
   margin: 0;
   padding: 0;

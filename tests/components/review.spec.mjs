@@ -29,6 +29,19 @@ test("without the script the page renders and every action names its effect", as
   }
 });
 
+test("review actions stay grouped on a wide surface", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openKit(page, markup, { mount: false });
+  await page.locator(".u-review").evaluate((el) => {
+    el.style.inlineSize = "1200px";
+  });
+  const columns = await page
+    .locator(".u-review__action")
+    .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().width));
+  expect(columns.length).toBe(3);
+  expect(Math.max(...columns)).toBeLessThanOrEqual(288);
+});
+
 test("diff marks are glyph plus text label plus line style, not color alone", async ({ page }) => {
   await openKit(page, markup, { mount: false });
   const ins = page.locator(".u-diff__ins").first();
