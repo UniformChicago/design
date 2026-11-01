@@ -23,9 +23,12 @@
     <canvas id="atmosphere" class="u-atmosphere h-backdrop" aria-hidden="true"></canvas>
 
     <main id="main" class="h-main u-shell-layout">
-      <h1 class="h-page-title">A brief. A working real estate page.</h1>
+      <h1 class="u-sr h-page-title">Uniform Design: real estate interfaces built with agents</h1>
       <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
         <h2 class="u-sr" id="h-agent-title">From the brief to a working page</h2>
+        <p class="u-sr" data-h-example-label>
+          Recorded agent run · 30 October 2026 · Claude Sonnet 5.5. Additional scenes are kit examples.
+        </p>
         <div class="h-demo h-demo--wide" data-h-demo="run" aria-label="Replay of a recorded agent run">
           <div class="h-demo__stage h-run">
             <div class="h-run__chat">
@@ -59,9 +62,6 @@
                   <li><strong>0</strong> errors from the kit's checks</li>
                   <li><strong>2</strong> kit problems found, now fixed</li>
                 </ul>
-                <p class="u-cluster">
-                  <a class="u-button" href="runs/document-upload/" data-h-open>Open the page it built</a>
-                </p>
               </div>
             </div>
             <div class="h-window" data-h-pane-at="1:0 3:1 4:2">
@@ -109,31 +109,32 @@
               </div>
             </div>
           </div>
-          <div class="h-demo__foot">
-            <p class="h-run__label">
-              Replay of a recorded run · 30 October 2026 · Claude Sonnet 5.5 · about 4 minutes, replayed in
-              <span data-h-seconds>7</span> seconds
-            </p>
-            <p class="h-demo__result">Written with the kit's classes, checks clean</p>
-            <button class="u-button u-button--quiet h-replay" type="button" data-h-replay hidden>
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-rotate-ccw" /></svg>
-              <span>Replay</span>
-            </button>
-          </div>
+        </div>
+        <div class="h-example" data-h-example="1" hidden>
+          <iframe
+            data-h-example-src="workflows/previews/map.html"
+            title="Property search — kit example"
+            loading="lazy"
+            tabindex="-1"
+          ></iframe>
+          <p class="u-hint">
+            Kit example · Property search, filters and listing details.
+            <a href="playground/#map-list">Explore this pattern</a>
+          </p>
+        </div>
+        <div class="h-example" data-h-example="2" hidden>
+          <iframe
+            data-h-example-src="workflows/previews/workspace.html"
+            title="Document workspace — kit example"
+            loading="lazy"
+            tabindex="-1"
+          ></iframe>
+          <p class="u-hint">
+            Kit example · Search and filter a document workspace.
+            <a href="playground/#status-dashboard">Explore this pattern</a>
+          </p>
         </div>
       </section>
-
-      <dialog class="u-dialog h-dialog" id="h-run-dialog" aria-labelledby="h-run-dialog-title">
-        <header class="u-overlay__header">
-          <h2 class="u-overlay__title" id="h-run-dialog-title">The page the agent built</h2>
-          <form method="dialog">
-            <button class="u-icon-button u-overlay__close" type="submit" aria-label="Close">
-              <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
-            </button>
-          </form>
-        </header>
-        <div class="h-dialog__body" data-h-dialog-view></div>
-      </dialog>
 
       <section class="h-finale" id="get-started" aria-labelledby="h-start-title">
         <div class="h-finale__body">
@@ -145,10 +146,9 @@
             <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-            <p class="u-hint">Pinned GitHub release. The npm package is not published yet.</p>
           </div>
           <a class="u-button" href="agent/"
-            >Connect your agent<svg class="u-icon" aria-hidden="true">
+            >Connect agent<svg class="u-icon" aria-hidden="true">
               <use href="dist/icons.svg#u-icon-arrow-up-right" /></svg
           ></a>
           <ul class="h-ships" role="list" aria-label="What ships in the package">
@@ -160,19 +160,14 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
             <li><strong>MCP server</strong></li>
             <li><strong>Agent skill</strong></li>
           </ul>
+          <p class="h-release-note">Pinned GitHub release · npm not yet published.</p>
           <p class="h-licence">
-            Code: Apache-2.0 · Fonts: SIL OFL 1.1. Brand marks: all rights reserved.
-            <a href="components/#licensing">Licensing</a>
+            <a href="components/#licensing">Apache-2.0 code · OFL fonts · Brand licensing</a>
           </p>
-          <nav class="h-next" aria-label="Where to go next">
-            <a class="h-next__card" href="components/">Components</a
-            ><a class="h-next__card" href="docs/">Recipes and reference</a
-            ><a class="h-next__card" href="theme/">Make your theme</a>
-          </nav>
+
+          <!--resources-->
         </div>
       </section>
-
-      <!--resources-->
     </main>
     <p class="u-sr" role="status" id="s-status"></p>
     <script src="dist/behaviors/core.js" defer></script>

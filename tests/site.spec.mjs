@@ -443,7 +443,7 @@ const playToEnd = async (page, name) => {
   return demo;
 };
 
-test("the build and install share one composition without a separate idea screen or page tabs", async ({
+test("the demo fills the main area with install in a footer and no visible page heading", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -453,14 +453,52 @@ test("the build and install share one composition without a separate idea screen
   await expect(page.locator(".h-stage-nav, #h-idea")).toHaveCount(0);
   const build = await page.locator("#h-run").boundingBox();
   const install = await page.locator("#get-started").boundingBox();
-  expect(install.x).toBeGreaterThan(build.x + build.width - 1);
-  expect(Math.abs(install.y - build.y)).toBeLessThan(2);
+  expect(install.y).toBeGreaterThanOrEqual(build.y + build.height - 1);
+  expect(install.width).toBeGreaterThan(build.width * 0.9);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
   const links = page.getByRole("contentinfo", { name: "Developer resources" }).locator(".s-resource");
   await expect(links).toHaveCount(4);
   expect(
     await links.evaluateAll((els) => els.every((el) => getComputedStyle(el).textDecorationLine === "none")),
   ).toBe(true);
+});
+
+test("examples are passive and preserve clear provenance", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto(SITE + "/");
+  await expect(
+    page.locator(".h-example-controls, [data-h-replay], [data-h-open], .h-demo__foot"),
+  ).toHaveCount(0);
+  await expect(page.locator('[data-h-demo="run"]')).toBeVisible();
+  await expect(page.locator('[data-h-example="1"]')).toBeHidden();
+  await expect(page.locator('[data-h-example="2"]')).toBeHidden();
+  await expect(page.locator("[data-h-example-label]")).toContainText("30 October 2026");
+  await expect(page.locator("[data-h-example-label]")).toContainText("Additional scenes are kit examples");
+});
+
+test("rotating scenes keep the full demo height and footer rows stay aligned", async ({ page }) => {
+  test.setTimeout(45000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto(SITE + "/");
+  await expect(page.locator('[data-h-example="1"]')).toBeVisible({ timeout: 22000 });
+  const frame = await page.locator('[data-h-example="1"] iframe').boundingBox();
+  const stage = await page.locator("#h-run").boundingBox();
+  const footer = await page.locator("#get-started").boundingBox();
+  expect(frame.height).toBeGreaterThan(stage.height * 0.85);
+  expect(frame.y + frame.height).toBeLessThanOrEqual(footer.y);
+  const resources = await page
+    .locator(".h-main .s-resource")
+    .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+  expect(new Set(resources).size).toBe(1);
+  const controls = await page
+    .locator(".h-main .s-resource, .h-finale__body > .u-button, .h-finale__install .s-code--single")
+    .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().height)));
+  expect(new Set(controls).size).toBe(1);
+
+  const release = await page.locator(".h-release-note").boundingBox();
+  const licence = await page.locator(".h-licence").boundingBox();
+  expect(Math.abs(release.y - licence.y)).toBeLessThan(2);
 });
 
 test("each demo plays once to a readable final state in four to eight seconds, then stays", async ({
@@ -487,26 +525,6 @@ test("each demo plays once to a readable final state in four to eight seconds, t
   await expect(run.locator(".h-run__steps [aria-current]")).toHaveCount(0);
   await expect(run.locator(".h-run__result")).toBeVisible();
   await expect(run.locator("iframe.h-run__frame")).toHaveAttribute("src", /runs\/document-upload\/$/);
-  // The replay line says what it is.
-  const label = run.locator(".h-run__label");
-  await expect(label).toContainText("Replay of a recorded run");
-  await expect(label).toContainText("30 October 2026");
-  await expect(label).toContainText("Claude Sonnet 5.5");
-  await expect(label).toContainText("about 4 minutes, replayed in 7 seconds");
-});
-
-test("Replay restarts a demo and says so", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(SITE + "/");
-  const demo = await playToEnd(page, "run");
-  const replay = demo.locator("[data-h-replay]");
-  await expect(replay).toBeVisible();
-  await expect(replay).toContainText("Replay");
-  await replay.click();
-  await expect(page.locator("#s-status")).toHaveText("Replaying");
-  await bringIn(page, "run");
-  await expect(demo).toHaveAttribute("data-h-state", "done", { timeout: 15000 });
-  await expect(demo.locator(".h-run__result")).toBeVisible();
 });
 
 test("under reduced motion every demo shows its final state at once, with nothing to replay", async ({
@@ -532,15 +550,15 @@ test("the home has no iframe or map on load: only the agent's page, after its de
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
   await page.waitForTimeout(1500);
-  expect(page.frames().length).toBe(1);
-  expect(await page.locator("iframe").count()).toBe(0);
+  expect(await page.locator("iframe[src]").count()).toBe(0);
+  expect(await page.locator("iframe[src]").count()).toBe(0);
   expect(await page.locator("canvas:not(.u-atmosphere)").count()).toBe(0);
   expect(
     requests.filter((url) => /maplibre|leaflet|tile|\.pbf|workflows\/previews|runs\//.test(url)),
   ).toEqual([]);
   await playToEnd(page, "run");
-  expect(page.frames().length).toBe(2);
-  expect(await page.locator("iframe").evaluateAll((f) => f.map((x) => x.getAttribute("src")))).toEqual([
+  expect(await page.locator("iframe[src]").count()).toBe(1);
+  expect(await page.locator("iframe[src]").evaluateAll((f) => f.map((x) => x.getAttribute("src")))).toEqual([
     "runs/document-upload/",
   ]);
 });
@@ -579,7 +597,7 @@ test("a phone shows the agent brief with a reachable result action and no consol
   await page.goto(SITE + "/");
   await bringIn(page, "run");
   await expect(page.locator('[data-h-demo="run"] .h-window')).toBeHidden();
-  await expect(page.locator("[data-h-open]")).toBeVisible();
+  await expect(page.locator("#get-started .u-button")).toBeVisible();
   // Touch targets: every control is at least 44px.
   const small = await page.evaluate(() =>
     [...document.querySelectorAll(".h-main a.u-button, .h-main button, .h-chapter__a, .h-palette")]
@@ -592,7 +610,7 @@ test("a phone shows the agent brief with a reachable result action and no consol
 
 test("agent setup is linked from the install rail", async ({ page }) => {
   await page.goto(SITE + "/");
-  await expect(page.getByRole("link", { name: "Connect your agent" })).toHaveAttribute("href", "agent/");
+  await expect(page.getByRole("link", { name: "Connect agent" })).toHaveAttribute("href", "agent/");
 });
 
 test("the finale claims only what the package ships", async ({ page }) => {
@@ -617,11 +635,11 @@ test("the finale claims only what the package ships", async ({ page }) => {
   ]);
   await expect(page.locator(".h-licence")).toContainText("Apache-2.0");
   await expect(page.locator(".h-licence")).toContainText("OFL");
-  await expect(page.locator(".h-licence")).toContainText("all rights reserved");
+  await expect(page.locator(".h-licence a")).toHaveAttribute("href", "components/#licensing");
   await expect(page.locator("#get-started pre code").first()).toContainText(
     `github:UniformChicago/design#v${version}`,
   );
-  await expect(page.locator(".h-next a")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Connect agent" })).toHaveAttribute("href", "agent/");
 });
 
 test("the page the agent built has page padding once it is shown", async ({ page }) => {
@@ -637,18 +655,6 @@ test("the page the agent built has page padding once it is shown", async ({ page
     .toBeGreaterThanOrEqual(24);
 });
 
-test("the built page opens in a dialog on the home, and the reader stays there", async ({ page }) => {
-  await page.goto(SITE + "/");
-  await bringIn(page, "run");
-  await page.locator("[data-h-open]").scrollIntoViewIfNeeded();
-  await page.locator("[data-h-open]").click();
-  const dialog = page.getByRole("dialog", { name: "The page the agent built" });
-  await expect(dialog).toBeVisible();
-  await expect(page).toHaveURL(/\/$/);
-  await expect(dialog.locator("iframe")).toHaveAttribute("src", /runs\/document-upload\/$/);
-  await page.keyboard.press("Escape");
-  await expect(dialog).toBeHidden();
-});
 test("the theming section invites people into the builder", async ({ page }) => {
   await page.goto(SITE + "/components/#start-theme");
   const section = page.locator("#start-theme");
@@ -689,7 +695,10 @@ test("old home links forward to the components page, and the home links there", 
   await expect(page).toHaveURL(/\/#get-started$/);
   // The sections left the home, and the home links to the components page.
   expect(await page.locator("#tags, #licensing, .s-band").count()).toBe(0);
-  await expect(page.locator('.h-next__card[href="components/"]')).toHaveAttribute("href", "components/");
+  await expect(page.getByRole("link", { name: "Components", exact: true }).first()).toHaveAttribute(
+    "href",
+    "components/",
+  );
   // A hash change inside the home forwards too (a pasted old link in the same tab).
   await page.evaluate(() => (location.hash = "#toast"));
   await expect(page).toHaveURL(/\/components\/#toast$/);

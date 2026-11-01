@@ -37,6 +37,7 @@ const scrollBehavior = () => (reduce.matches ? "auto" : "smooth");
 
 // Preview presentation is separate from the archived agent output and the kit components.
 const presentPreview = (frame) => {
+  frame.tabIndex = -1;
   const doc = frame.contentDocument;
   if (!doc?.head || doc.location.href === "about:blank") return;
   doc.documentElement.dataset.hPreview = "agent";
@@ -514,25 +515,76 @@ addEventListener(
 );
 update();
 
-// "Open the page it built" shows it full size in a dialog, so the reader never leaves the home.
-const open = document.querySelector("[data-h-open]");
-const dialog = document.getElementById("h-run-dialog");
-if (open && dialog && typeof dialog.showModal === "function") {
-  open.addEventListener("click", (event) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
-    event.preventDefault();
-    const holder = dialog.querySelector("[data-h-dialog-view]");
-    if (!holder.firstElementChild) {
-      const view = document.createElement("iframe");
-      view.className = "h-dialog__view";
-      view.title = "The page the agent built, full size";
-      view.addEventListener("load", () => presentPreview(view));
-      view.src = open.href;
-      holder.append(view);
-    }
-    dialog.showModal();
-  });
-}
-
 // The kit's behaviors the home uses: loading() for the arrival, tabs for the agent picker.
 globalThis.UniformInteractions?.mount?.(document);
+
+// Passive examples: no carousel controls and no focus changes. Reduced motion keeps a still recorded result.
+const exampleRoot = document.getElementById("h-run");
+const examplePanels = [
+  exampleRoot.querySelector('[data-h-demo="run"]'),
+  ...exampleRoot.querySelectorAll("[data-h-example]"),
+];
+let exampleIndex = 0;
+let examplesVisible = false;
+let exampleTimer;
+function scheduleExample() {
+  clearTimeout(exampleTimer);
+  if (!reduce.matches && examplesVisible && !document.hidden)
+    exampleTimer = setTimeout(() => showExample(exampleIndex + 1), exampleIndex === 0 ? 16000 : 20000);
+}
+let fieldTimers = [];
+function animateExampleFrame(frame, word) {
+  for (const timer of fieldTimers) clearTimeout(timer);
+  fieldTimers = [];
+  const run = () => {
+    if (reduce.matches || frame.closest("[hidden]")) return;
+    const field = frame.contentDocument?.querySelector('input[type="search"]');
+    if (!field) return;
+    const change = (value) => {
+      field.value = value;
+      field.dispatchEvent(new frame.contentWindow.Event("input", { bubbles: true }));
+    };
+    change("");
+    for (let i = 1; i <= word.length; i++)
+      fieldTimers.push(setTimeout(() => change(word.slice(0, i)), 2000 + i * 160));
+    fieldTimers.push(setTimeout(() => change(""), 10000));
+  };
+  if (frame.contentDocument?.readyState === "complete" && frame.hasAttribute("src")) run();
+  else frame.addEventListener("load", run, { once: true });
+}
+function showExample(index) {
+  for (const timer of fieldTimers) clearTimeout(timer);
+  fieldTimers = [];
+  exampleIndex = index % examplePanels.length;
+  for (const [i, panel] of examplePanels.entries()) {
+    panel.hidden = i !== exampleIndex;
+    if (i !== exampleIndex) continue;
+    const frame = panel.querySelector("[data-h-example-src]");
+    if (frame) {
+      if (!frame.hasAttribute("src")) {
+        frame.addEventListener("load", () => animateExampleFrame(frame, i === 1 ? "Canal" : "proof"), {
+          once: true,
+        });
+        frame.src = frame.dataset.hExampleSrc;
+      } else animateExampleFrame(frame, i === 1 ? "Canal" : "proof");
+    }
+  }
+  if (exampleIndex === 0 && !reduce.matches) {
+    const recorded = demos.find((demo) => demo.name === "run");
+    if (recorded?.state === "done") {
+      stop(recorded, "idle");
+      apply(recorded, 0, true);
+      play(recorded);
+    }
+  }
+  scheduleExample();
+}
+new IntersectionObserver(([entry]) => {
+  examplesVisible = entry.isIntersecting;
+  scheduleExample();
+}).observe(exampleRoot);
+addEventListener("visibilitychange", scheduleExample);
+reduce.addEventListener("change", () => {
+  if (reduce.matches) showExample(0);
+  scheduleExample();
+});
