@@ -140,7 +140,7 @@ body:has(> .h-main) > #s-status {
   font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
 }
-.h-window__tabs > span {
+.h-window__labels > span {
   display: flex;
   align-items: center;
   min-block-size: var(--u-target-coarse);
@@ -289,7 +289,7 @@ body:has(> .h-main) > #s-status {
   .h-run__chat {
     grid-row: 2;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
+    grid-template-rows: auto auto auto;
     column-gap: var(--u-space-5);
     row-gap: var(--u-space-2);
   }
@@ -298,21 +298,16 @@ body:has(> .h-main) > #s-status {
   }
   .h-run__who {
     grid-column: 1;
-    grid-row: 2;
+    grid-row: 1;
   }
   .h-bubble {
     grid-column: 1;
-    grid-row: 3;
+    grid-row: 2;
   }
-  .h-run__steps {
-    grid-column: 1;
-    grid-row: 1;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    align-self: start;
-  }
+
   .h-run__result {
     grid-column: 1;
-    grid-row: 4;
+    grid-row: 3;
   }
 }
 @media (min-width: 70em) and (min-height: 42em) {
@@ -422,5 +417,58 @@ body:has(> .h-main) > #s-status {
     grid-row: 2;
     justify-self: end;
     white-space: nowrap;
+  }
+}
+
+/* Progress belongs to the preview chrome; phones keep only the current step. */
+.h-window__tabs {
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--u-space-4);
+}
+.h-window__labels {
+  display: flex;
+  gap: var(--u-space-3);
+  flex: none;
+}
+.h-window__tabs .h-run__steps {
+  display: flex;
+  gap: var(--u-space-4);
+  margin: 0;
+  padding: 0;
+}
+.h-window__tabs .h-run__steps li {
+  grid-template-columns: var(--u-space-5) auto;
+  gap: var(--u-space-2);
+  font-size: var(--u-font-size-label);
+  white-space: nowrap;
+}
+.h-window__tabs .h-run__steps li::before {
+  inline-size: var(--u-space-5);
+  block-size: var(--u-space-5);
+  line-height: calc(var(--u-space-5) - 2px);
+}
+@media (max-width: 59.999em) {
+  .h-window__tabs .h-run__steps li {
+    display: none;
+  }
+  .h-window__tabs .h-run__steps li[aria-current="step"],
+  .h-window__tabs .h-run__steps:not(:has([aria-current="step"])) li:last-child {
+    display: grid;
+  }
+}
+@media (max-width: 25em) {
+  .h-window__tabs {
+    padding-inline: var(--u-space-2);
+    gap: var(--u-space-2);
+  }
+  .h-window__labels {
+    gap: var(--u-space-2);
+  }
+  .h-window__tabs .h-run__steps li::before {
+    display: none;
+  }
+  .h-window__tabs .h-run__steps li {
+    grid-template-columns: auto;
   }
 }

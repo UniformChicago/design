@@ -491,6 +491,7 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
   expect(frame.width).toBeGreaterThan(stage.width * 0.9);
   const brief = await page.locator(".h-run__chat").boundingBox();
   expect(brief.y).toBeGreaterThanOrEqual(frame.y + frame.height - 1);
+  await expect(page.locator(".h-window__tabs .h-run__steps li")).toHaveCount(4);
   const stepRows = await page
     .locator(".h-run__steps li")
     .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
@@ -620,6 +621,7 @@ test("a phone keeps the brief, terminal walkthrough and setup action reachable",
   await page.goto(SITE + "/");
   await bringIn(page, "run");
   await expect(page.locator('[data-h-demo="run"] .h-window')).toBeVisible();
+  await expect(page.locator(".h-window__tabs .h-run__steps li:visible")).toHaveCount(1);
   await expect(page.locator("#get-started .u-button")).toBeVisible();
   // Touch targets: every control is at least 44px.
   const small = await page.evaluate(() =>
