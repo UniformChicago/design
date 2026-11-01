@@ -24,8 +24,14 @@
 .u-avatar {
   display: grid;
   place-items: center;
-  flex: 0 0 40px;
-  height: 40px;
+  /* One size property keeps the circle round whatever layout holds it: flex, grid or inline. */
+  --u-avatar-size: 40px;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--u-avatar-size);
+  block-size: var(--u-avatar-size);
+  aspect-ratio: 1;
+  align-self: start;
   line-height: var(--u-line-height-none);
   border-radius: var(--u-radius-full);
   background: var(--u-state-hover-layer);

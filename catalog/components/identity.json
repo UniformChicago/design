@@ -6,7 +6,12 @@
   "source": "site/examples/identity.html",
   "states": ["known", "pending", "long-content"],
   "requirements": ["Use placeholder identity data in fixtures.", "Show role and relationship explicitly."],
-  "customization": ["Name", "Relationship", "Avatar initials"],
+  "customization": [
+    "Name",
+    "Relationship",
+    "Avatar initials",
+    "Avatar size (--u-avatar-size, default 40px; stays a circle)"
+  ],
   "dependencies": ["design.css"],
   "limitations": [
     "Shows only the data it is given; it does not verify a person or organization or fetch photos.",

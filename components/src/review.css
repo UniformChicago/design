@@ -1,5 +1,6 @@
-/* Agent review bar and the needs-review marker. The bar puts three actions (Approve, Edit, Reject) in a row on a
-   wide container and in a stack on a narrow one; each action sits above the sentence that states what it will do,
+/* Agent review bar and the needs-review marker. On a wide container the three actions (Approve, Edit, Reject) share
+   one row with their sentences listed below in the same order; on a narrow one each action sits above the sentence
+   that states what it will do,
    which the adopter supplies and the button names with aria-describedby. State is data-u-state on the bar
    (pending, applying while the adopter confirms, approved, rejected). Needs review is the attribute
    data-u-needs-review on a diff field, a review item, a card or a table row: an edge on the inline start, plus a
@@ -23,8 +24,6 @@
 
 .u-review__actions {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 18rem));
-  justify-content: start;
   gap: var(--u-space-3);
   margin: 0;
   padding: 0;
@@ -36,6 +35,30 @@
   align-content: start;
   justify-items: start;
   gap: var(--u-space-1);
+}
+
+/* On a wide bar the buttons share one row and the sentences follow as one short list, in the same order, so the
+   choice reads at a glance and every consequence stays in view before anything is pressed. */
+@container (min-inline-size: 24rem) {
+  .u-review__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--u-space-1) var(--u-space-2);
+  }
+
+  .u-review__action {
+    display: contents;
+  }
+
+  .u-review__effect {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .u-review__action:first-child .u-review__effect {
+    margin-block-start: var(--u-space-2);
+  }
 }
 
 .u-review__effect,

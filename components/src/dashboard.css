@@ -151,9 +151,7 @@
 }
 
 .u-dashboard__actor {
-  inline-size: 28px;
-  block-size: 28px;
-  height: 28px;
+  --u-avatar-size: 28px;
   font-size: var(--u-font-size-label);
 }
 

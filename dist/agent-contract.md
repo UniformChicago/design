@@ -2250,7 +2250,7 @@ Maturity: preview. States: known, pending, long-content.
 
 Dependencies: design.css.
 
-Customization: Name, Relationship, Avatar initials.
+Customization: Name, Relationship, Avatar initials, Avatar size (--u-avatar-size, default 40px; stays a circle).
 
 Limitations: Shows only the data it is given; it does not verify a person or organization or fetch photos. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
