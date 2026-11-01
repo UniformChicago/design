@@ -1389,3 +1389,28 @@ body:has(.h-main) {
     grid-column: 2 / -1;
   }
 }
+
+/* The live announcement must not create overflow after the viewport-sized main. */
+body:has(> .h-main) > #s-status {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  margin: 0;
+}
+@media (min-width: 70em) and (min-height: 42em) {
+  html:has(.h-main) {
+    block-size: 100%;
+    overflow: clip;
+  }
+  body:has(> .h-main) {
+    display: grid;
+    grid-template-rows: var(--s-header-height, 64px) minmax(0, 1fr);
+    block-size: 100dvh;
+    min-block-size: 0;
+    overflow: clip;
+  }
+  body > .h-main {
+    block-size: 100%;
+    min-block-size: 0;
+  }
+}

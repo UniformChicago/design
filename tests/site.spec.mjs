@@ -456,6 +456,10 @@ test("the demo fills the main area with install in a footer and no visible page 
   expect(install.y).toBeGreaterThanOrEqual(build.y + build.height - 1);
   expect(install.width).toBeGreaterThan(build.width * 0.9);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
+  await page.mouse.move(800, 400);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  expect(await page.evaluate(() => document.body.scrollHeight <= innerHeight)).toBe(true);
   const links = page.getByRole("contentinfo", { name: "Developer resources" }).locator(".s-resource");
   await expect(links).toHaveCount(4);
   expect(
