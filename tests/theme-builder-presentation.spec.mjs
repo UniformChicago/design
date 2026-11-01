@@ -19,7 +19,7 @@ test("the verdict appears exactly once, and the technical details are closed", a
   expect(text).not.toMatch(/Every check passes/);
   expect(text).not.toMatch(/\b\d{3} (contrast )?(pairs|checks)\b/);
   await expect(page.locator("#t-tech")).toHaveJSProperty("open", false);
-  await expect(page.locator("#t-tech > summary")).toHaveText("Technical details for your designer");
+  await expect(page.locator("#t-tech > summary")).toHaveText("Contrast and technical details");
   if (!(await phone(page)))
     expect(text).toContain("Text passes accessibility contrast in light, dark and high-contrast modes.");
 });

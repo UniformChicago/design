@@ -281,9 +281,25 @@ function workspaceNav(root, current = "lab") {
   return `<p class="u-group-label">Playground</p><nav class="u-nav" aria-label="Playground library"><a href="${root}playground/"${current === "lab" ? ' aria-current="page"' : ""}>All starters</a>${routes.map((route) => `<a href="${root}playground/#${route.id}"${current === route.file ? ' aria-current="page"' : ""}>${route.title}</a>`).join("")}</nav>`;
 }
 function resourceFooter(root, here = "", element = "footer") {
-  const link = (path, label, icon) =>
-    `<a class="s-resource" href="${root}${path}"${path === here ? ' aria-current="page"' : ""}><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-${icon}" /></svg><span>${label}</span><svg class="u-icon s-resource__arrow" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up-right" /></svg></a>`;
-  return `<${element} class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${link("theme/", "Theme builder", "paintbrush")}${link("icons/", "Icons", "layout-grid")}${link("agent/", "Agents", "message-square")}${link("dist/catalog.json", "Design catalog", "book-open")}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></${element}>`;
+  const pages = [
+    ["theme/", "Theme builder", "paintbrush"],
+    ["icons/", "Icons", "layout-grid"],
+    ["agent/", "Agents", "message-square"],
+    ["dist/catalog.json", "Design catalog", "book-open"],
+    ["components/", "Components", "layout-grid"],
+    ["playground/", "Playground", "layout-panel-left"],
+  ];
+  const start = pages.findIndex(([path]) => path === here) + 1;
+  const rotation = [...pages.slice(start), ...pages.slice(0, start)]
+    .filter(([path]) => path !== here)
+    .slice(0, 4);
+  const links = rotation
+    .map(
+      ([path, label, icon]) =>
+        `<a class="s-resource" href="${root}${path}"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-${icon}" /></svg><span>${label}</span><svg class="u-icon s-resource__arrow" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up-right" /></svg></a>`,
+    )
+    .join("");
+  return `<${element} class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${links}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></${element}>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.
@@ -927,7 +943,7 @@ const buildPage = (file, { nav, page, root, current }) => {
     .replace("<!--resources-->", resourceFooter(root, "", "nav"))
     .replace(
       "</body>",
-      `${file === "index.html" ? "" : resourceFooter(root)}<script type="module" src="docs-search.js"></script></body>`,
+      `${file === "index.html" ? "" : resourceFooter(root, current === "components" ? "components/" : "")}<script type="module" src="docs-search.js"></script></body>`,
     )
     .replace(
       '<link rel="stylesheet" href="site.css" />',
@@ -1206,7 +1222,7 @@ for (const p of ["playground/index.html"]) {
     .replace("{{initial-live}}", esc(initialPreset.live))
     .replace('srcdoc=""', `srcdoc="${esc(initialPreview)}"`)
     .replaceAll("<!--initial-code-->", esc(initialCode))
-    .replace("</body>", `${resourceFooter("../")}</body>`)
+    .replace("</body>", `${resourceFooter("../", "playground/")}</body>`)
     .replace("</head>", headExtras("../", "../"));
   writeFileSync(path, html);
 }

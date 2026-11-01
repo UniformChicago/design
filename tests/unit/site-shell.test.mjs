@@ -37,6 +37,23 @@ test("all built pages expose the same page navigation and one theme control", ()
   }
 });
 
+test("resource rows rotate four destinations and never link to the current page", () => {
+  for (const path of ["theme", "icons", "agent", "components", "playground"]) {
+    const url = new URL(`../../_site/${path}/index.html`, import.meta.url);
+    const html = readFileSync(url, "utf8");
+    const row = html.match(/<(?:footer|nav) class="s-resource-footer[\s\S]*?<\/(?:footer|nav)>/)?.[0];
+    assert.ok(row, path);
+    const hrefs = [...row.matchAll(/class="s-resource" href="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(hrefs.length, 4, path);
+    assert.equal(new Set(hrefs).size, 4, path);
+    for (const href of hrefs) {
+      const target = new URL(href, url);
+      assert.notEqual(target.href, new URL("./", url).href, `${path}: self link`);
+      assert.ok(existsSync(target), `${path}: missing ${href}`);
+    }
+  }
+});
+
 test("workflows link to editable starters and retain the shared bounded workspace", () => {
   for (const name of ["index", "dashboard", "workspace", "states", "map"]) {
     const html = readFileSync(new URL(`../../_site/workflows/${name}.html`, import.meta.url), "utf8");
