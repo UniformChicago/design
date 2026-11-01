@@ -88,8 +88,6 @@ function summary(session, state) {
   metrics.replaceChildren();
   for (const [label, value] of [
     ["Session", `${currentSession + 1} / ${SESSIONS.length}`],
-    ["Pattern", session.pattern],
-    ["Presentation", "Scripted"],
     ["UI walkthrough", state],
   ]) {
     const item = document.createElement("li");
@@ -179,6 +177,9 @@ async function walkthrough(session, signal) {
   step(0);
   summary(session, "Waiting");
   line(session.provenance, false);
+  prompt.style.removeProperty("--h-brief-height");
+  prompt.textContent = session.brief;
+  prompt.style.setProperty("--h-brief-height", `${prompt.offsetHeight}px`);
   await type(prompt, session.brief, signal, 18);
   await wait(2200, signal);
   await command(`npx design init --existing`, signal);

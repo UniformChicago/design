@@ -487,7 +487,14 @@ test("the recorded demo stays above the aligned footer", async ({ page }) => {
   const frame = await page.locator(".h-window").boundingBox();
   const stage = await page.locator("#h-run").boundingBox();
   const footer = await page.locator("#get-started").boundingBox();
-  expect(frame.height).toBeGreaterThan(stage.height * 0.8);
+  expect(frame.height).toBeGreaterThan(stage.height * 0.55);
+  expect(frame.width).toBeGreaterThan(stage.width * 0.9);
+  const brief = await page.locator(".h-run__chat").boundingBox();
+  expect(brief.y).toBeGreaterThanOrEqual(frame.y + frame.height - 1);
+  const stepRows = await page
+    .locator(".h-run__steps li")
+    .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().top)));
+  expect(new Set(stepRows).size).toBe(1);
   expect(frame.y + frame.height).toBeLessThanOrEqual(footer.y);
   const resources = await page
     .locator(".h-main .s-resource")

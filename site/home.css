@@ -102,29 +102,27 @@ body:has(> .h-main) > #s-status {
   align-self: end;
 }
 .h-stats {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--u-space-3);
-  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-4);
   margin: 0;
-  padding-block: var(--u-space-3) 0;
-  padding-inline: 0;
-  border-block-start: 1px solid var(--u-color-border);
+  padding: 0;
+  list-style: none;
   font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
 }
 .h-stats li {
-  display: grid;
-  align-content: start;
-  gap: var(--u-space-1);
+  display: flex;
+  align-items: baseline;
+  gap: var(--u-space-2);
 }
 .h-stats strong {
-  color: var(--u-color-on-surface);
-  font-size: var(--u-font-size-small);
-  line-height: var(--u-line-height-normal);
-  font-weight: 500;
+  color: var(--u-color-on-surface-muted);
+  font: inherit;
   font-variant-numeric: tabular-nums;
-  overflow-wrap: anywhere;
+}
+.h-bubble p {
+  min-block-size: var(--h-brief-height, 0px);
 }
 .h-window {
   display: grid;
@@ -284,7 +282,37 @@ body:has(> .h-main) > #s-status {
 }
 @media (min-width: 60em) {
   .h-run {
-    grid-template-columns: minmax(15rem, 1fr) minmax(0, 3fr);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--u-space-4);
+  }
+  .h-run__chat {
+    grid-row: 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto;
+    column-gap: var(--u-space-5);
+    row-gap: var(--u-space-2);
+  }
+  .h-window {
+    grid-row: 1;
+  }
+  .h-run__who {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .h-bubble {
+    grid-column: 1;
+    grid-row: 3;
+  }
+  .h-run__steps {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-self: start;
+  }
+  .h-run__result {
+    grid-column: 1;
+    grid-row: 4;
   }
 }
 @media (min-width: 70em) and (min-height: 42em) {
@@ -314,7 +342,6 @@ body:has(> .h-main) > #s-status {
   .h-run__chat {
     block-size: auto;
     align-self: start;
-    grid-template-rows: auto auto auto auto;
   }
   .h-window {
     block-size: 100%;
