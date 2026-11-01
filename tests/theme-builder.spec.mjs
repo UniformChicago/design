@@ -123,7 +123,10 @@ test("a share link restores the inputs and the inputs update the link", async ({
   await openColors(page);
   await expect(page.locator("#t-name")).toHaveValue("Harbor");
   await expect(page.locator("#t-primary-hex")).toHaveValue("#1b6a8a");
-  await expect(page.locator("#t-secondary-use")).not.toBeChecked();
+  await expect(page.locator('.t-pick[data-slot="secondary"]')).toHaveAttribute("data-set", "false");
+  await expect(page.locator("#t-secondary-hex")).toBeHidden();
+  await expect(page.locator("#t-secondary-add")).toBeVisible();
+  await expect(page.locator("#t-neutral-use")).toBeChecked();
   await expect(page.locator("#t-tertiary-hex")).toHaveValue("#c8402a");
   await expect(page.locator("#t-neutral-hex")).toHaveValue("#6b7378");
   await expect(page.locator('input[name="t-material"][value="glass"]')).toBeChecked();

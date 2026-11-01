@@ -20,8 +20,8 @@ test("the verdict appears exactly once, and the technical details are closed", a
   expect(text).not.toMatch(/\b\d{3} (contrast )?(pairs|checks)\b/);
   await expect(page.locator("#t-tech")).toHaveJSProperty("open", false);
   await expect(page.locator("#t-tech > summary")).toHaveText("Contrast and technical details");
-  if (!(await phone(page)))
-    expect(text).toContain("Text passes accessibility contrast in light, dark and high-contrast modes.");
+  // The reason is a tooltip on the badge, not a sentence in the toolbar.
+  expect(text).not.toContain("Text passes accessibility contrast");
 });
 
 test("no token names or numeric lightness deltas show until the details are opened", async ({ page }) => {
@@ -62,11 +62,12 @@ self.addEventListener("message", ({ data }) => {
   );
 });
 
-test("brand settings collapse above the preview on desktop and the bottom bar works on phone", async ({
+test("the controls sit in a panel beside the preview on wide screens and in the sheet on a phone", async ({
   page,
 }) => {
   await page.goto(URL);
   await ready(page);
+  await expect(page.locator("#t-brand-toggle")).toHaveCount(0);
   if (await phone(page)) {
     await page.evaluate(() => window.scrollTo(0, 1500));
     await expect(page.locator("#t-bar")).toBeInViewport({ ratio: 1 });
@@ -81,16 +82,78 @@ test("brand settings collapse above the preview on desktop and the bottom bar wo
       .not.toBe(before);
     await closeColors(page);
   } else {
-    const settings = page.locator("#t-brand-settings");
-    await expect(settings).toHaveJSProperty("open", true);
-    await page.locator("#t-brand-toggle").click();
-    await expect(page.locator("#t-primary-hex")).toBeHidden();
+    const width = page.viewportSize().width;
+    const panel = await page.locator("#t-form").boundingBox();
+    const preview = await page.locator("#t-preview").boundingBox();
+    if (width >= 1024) {
+      // Two panes: the panel at the inline start, the preview beside it, tops aligned.
+      expect(panel.x + panel.width).toBeLessThanOrEqual(preview.x);
+      expect(Math.abs(panel.y - preview.y)).toBeLessThan(80);
+      await page.evaluate(() => window.scrollTo(0, 1400));
+      await expect(page.locator("#t-form")).toBeInViewport();
+      await expect(page.locator("#t-toolbar")).toBeInViewport({ ratio: 1 });
+    } else {
+      expect(panel.y + panel.height).toBeLessThanOrEqual(preview.y + 1);
+    }
+    await expect(page.locator("#t-primary-hex")).toBeVisible();
     await page.evaluate(() => window.scrollTo(0, 1400));
     await expect(page.locator("#t-toolbar")).toBeInViewport({ ratio: 1 });
-    await expect(page.locator('input[name="t-mode"][value="light"]')).toBeAttached();
     await setMode(page, "dark");
     await expect(page.locator("#t-stage-light")).toBeHidden();
   }
+});
+
+test("the preview toolbar is one row with the mode, the verdict and the share and download actions", async ({
+  page,
+}) => {
+  await page.goto(URL);
+  await ready(page);
+  test.skip(await phone(page), "on a phone the verdict sits in the bottom bar");
+  const width = page.viewportSize().width;
+  test.skip(width < 1024, "the toolbar wraps in the narrow single column");
+  const tops = await page
+    .locator("#t-toolbar .u-segmented, #t-result-tag, #t-copy-link, .t-jump")
+    .evaluateAll((els) =>
+      els.map((el) => Math.round(el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2)),
+    );
+  expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(4);
+  // The detail is a tooltip, not a sentence in the toolbar.
+  await expect(page.locator("#t-result-why")).toBeHidden();
+  await page.locator("#t-result-button").focus();
+  await expect(page.locator("#t-result-why")).toBeVisible();
+  await expect(page.locator("#t-result-why")).toContainText("accessibility contrast");
+});
+
+test("an optional color is either the primary's or set: Add and Reset, and Neutral is a switch", async ({
+  page,
+}) => {
+  await page.goto(URL);
+  await ready(page);
+  await openColors(page);
+  const row = page.locator('.t-pick[data-slot="tertiary"]');
+  await expect(row).toHaveAttribute("data-set", "true");
+  await expect(page.locator("#t-tertiary-add")).toBeHidden();
+  await page.locator("#t-tertiary-reset").click();
+  await expect(row).toHaveAttribute("data-set", "false");
+  await expect(row).toContainText("Same as primary");
+  await expect(page.locator("#t-tertiary-hex")).toBeHidden();
+  await expect(page.locator("#t-tertiary-add")).toBeFocused();
+  await ready(page);
+  await expect
+    .poll(() => page.evaluate(() => location.hash))
+    .toMatch(/^#1\.draftline-realty\.1b6a8a\.2f7d5b\.\./);
+  await page.locator("#t-tertiary-add").click();
+  await expect(row).toHaveAttribute("data-set", "true");
+  await expect(page.locator("#t-tertiary-hex")).toBeFocused();
+  await expect(page.locator("#t-tertiary-hex")).toHaveValue(/^#[0-9a-f]{6}$/);
+  const neutral = page.locator("#t-neutral-use");
+  await expect(neutral).toHaveAttribute("role", "switch");
+  await expect(neutral).not.toBeChecked();
+  await expect(page.locator("#t-neutral-hex")).toBeHidden();
+  await page.locator('label[for="t-neutral-use"]').click();
+  await expect(neutral).toBeChecked();
+  await expect(page.locator("#t-neutral-hex")).toHaveValue("#6b7378");
+  await closeColors(page);
 });
 
 test("the view defaults to one mode below 1600px", async ({ page }) => {

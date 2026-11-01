@@ -136,21 +136,44 @@ const field = {
 };
 const picker = (slot) => $(`t-${slot}-picker`);
 const useBox = (slot) => $(`t-${slot}-use`);
+const role = (slot) => document.querySelector(`.t-pick[data-slot="${slot}"]`);
+
+// An optional color is either set or "same as primary". A set one shows its hex field and a Reset action; an
+// unset one says so and offers Add (Neutral is a switch instead). The row's data-set carries the state.
+function showRole(slot) {
+  if (slot === "primary") return;
+  const on = Boolean(state.colors[slot]);
+  const row = role(slot);
+  row.dataset.set = String(on);
+  field[slot].input.hidden = !on;
+  field[slot].input.disabled = !on;
+  picker(slot).disabled = !on;
+  if (slot === "neutral") {
+    useBox(slot).checked = on;
+    return;
+  }
+  $(`t-${slot}-add`).hidden = on;
+  $(`t-${slot}-reset`).hidden = !on;
+  $(`t-${slot}-hint`).hidden = !on;
+  row.querySelector(".t-pick__same").hidden = on;
+}
+function setRole(slot, on) {
+  state.colors[slot] = on ? picker(slot).value : "";
+  field[slot].input.value = state.colors[slot];
+  showRole(slot);
+  touched.delete(slot);
+  changed({ delay: 60 });
+}
 
 // What the person typed as the brokerage name; the brand id (state.name) is its slug.
 let label = "Draftline Realty";
 function writeInputs() {
   field.name.input.value = label;
   for (const slot of SLOTS) {
-    const on = Boolean(state.colors[slot]);
     field[slot].input.value = state.colors[slot];
     const hex = parseHex(state.colors[slot]);
     if (hex) picker(slot).value = hex;
-    if (slot !== "primary") {
-      useBox(slot).checked = on;
-      field[slot].input.disabled = !on;
-      picker(slot).disabled = !on;
-    }
+    showRole(slot);
   }
   for (const radio of document.querySelectorAll('input[name="t-material"]'))
     radio.checked = radio.value === state.material;
@@ -197,7 +220,6 @@ $("t-summary-list").addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
   event.preventDefault(); // a hash change would replace the share link
-  $("t-brand-settings").open = true;
   // On a phone the field is in the colors sheet: open it first.
   if (matchMedia("(max-width: 47.99em)").matches) globalThis.UniformInteractions?.sheet($("t-form"), true);
   document.getElementById(link.hash.slice(1))?.focus();
@@ -286,15 +308,17 @@ for (const slot of SLOTS) {
     changed();
   });
   if (slot === "primary") continue;
-  useBox(slot).addEventListener("change", () => {
-    const on = useBox(slot).checked;
-    input.disabled = !on;
-    picker(slot).disabled = !on;
-    state.colors[slot] = on ? picker(slot).value : "";
-    input.value = state.colors[slot];
-    touched.delete(slot);
-    changed({ delay: 60 });
-  });
+  if (slot === "neutral") useBox(slot).addEventListener("change", () => setRole(slot, useBox(slot).checked));
+  else {
+    $(`t-${slot}-add`).addEventListener("click", () => {
+      setRole(slot, true);
+      input.focus();
+    });
+    $(`t-${slot}-reset`).addEventListener("click", () => {
+      setRole(slot, false);
+      $(`t-${slot}-add`).focus();
+    });
+  }
 }
 field.name.input.addEventListener("input", () => {
   label = field.name.input.value.trim();
@@ -312,17 +336,17 @@ const sampleRow = document.querySelector("#t-samples .t-samples__row");
 for (const sample of SAMPLES) {
   const button = h("button", {
     type: "button",
-    class: "u-button u-button--quiet t-sample",
+    class: "t-sample",
     "data-sample": sample.id,
     "aria-pressed": "false",
   });
-  const dots = h("span", { class: "t-sample__dots", "aria-hidden": "true" });
+  const bands = h("span", { class: "t-sample__bands", "aria-hidden": "true" });
   for (const slot of ["primary", "secondary", "tertiary"]) {
-    const dot = h("span", { class: "t-swatch" });
-    dot.style.setProperty("--t-swatch", sample[slot]);
-    dots.append(dot);
+    const band = h("span", { class: "t-sample__band" });
+    band.style.setProperty("--t-swatch", sample[slot]);
+    bands.append(band);
   }
-  button.append(dots, h("span", { text: t(`theme.sample.${sample.id}`) }));
+  button.append(bands, h("span", { class: "t-sample__name", text: t(`theme.sample.${sample.id}`) }));
   sampleRow.append(button);
 }
 function markSamples() {
@@ -351,20 +375,6 @@ for (const radio of document.querySelectorAll('input[name="t-material"]'))
     changed({ delay: 60 });
   });
 $("t-form").addEventListener("submit", (event) => event.preventDefault());
-// Keep the sheet reachable after collapsing desktop settings and resizing to a phone.
-const brandSettings = $("t-brand-settings");
-const brandToggle = $("t-brand-toggle");
-brandToggle.addEventListener("click", () => {
-  brandSettings.open = !brandSettings.open;
-});
-brandSettings.addEventListener("toggle", () => {
-  brandToggle.setAttribute("aria-expanded", String(brandSettings.open));
-});
-const brandSettingsPhone = matchMedia("(max-width: 47.99em)");
-brandSettingsPhone.addEventListener("change", ({ matches }) => {
-  if (matches) $("t-brand-settings").open = true;
-});
-
 // --- A logo or a photo ---------------------------------------------------------------------------------
 
 let candidates = [];
@@ -415,6 +425,21 @@ function setColor(slot, color) {
   writeInputs();
 }
 
+// The logo tile is also a drop zone: a dropped file goes through the same change handler as a chosen one.
+const upload = $("t-upload");
+upload.addEventListener("dragover", (event) => {
+  event.preventDefault();
+  upload.dataset.uState = "drag";
+});
+upload.addEventListener("dragleave", () => delete upload.dataset.uState);
+upload.addEventListener("drop", (event) => {
+  event.preventDefault();
+  delete upload.dataset.uState;
+  const files = event.dataTransfer?.files;
+  if (!files?.length) return;
+  $("t-logo").files = files;
+  $("t-logo").dispatchEvent(new Event("change", { bubbles: true }));
+});
 $("t-logo").addEventListener("change", async (event) => {
   const [file] = event.target.files;
   candidates = [];
@@ -928,6 +953,13 @@ function renderChecks({ brand, css, report }) {
   $("t-result-why").textContent = t(failing ? "theme.summary.failWhy" : "theme.summary.passWhy");
   return { failing, total: report.pairs.length + report.cvd.combos.length };
 }
+
+// The verdict badge opens the details behind it.
+$("t-result-button").addEventListener("click", () => {
+  $("t-tech").open = true;
+  $("t-tech-summary").scrollIntoView({ block: "start" });
+  $("t-tech-summary").focus();
+});
 
 // --- Outputs -------------------------------------------------------------------------------------------
 
