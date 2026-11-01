@@ -19,7 +19,7 @@ test("all built pages expose the same page navigation and one theme control", ()
     assert.ok(!html.includes("data-theme-toggle"), page);
     assert.ok(!/<a class="s-header-link"/.test(html), `${page}: duplicate Components header link`);
     const nav = html.match(/<nav class="s-pages"[\s\S]*?<\/nav>/)?.[0];
-    assert.equal(Boolean(nav), page !== "index.html", page);
+    assert.equal(Boolean(nav), false, `${page}: redundant header navigation`);
     const destination = ["index.html", "components/index.html", "agent/index.html"].includes(page)
       ? "Playground"
       : "Documentation";

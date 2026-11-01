@@ -20,9 +20,7 @@
     <main class="u-workspace">
       <a href="../">Uniform Design</a>
       <h1 class="u-page-title">Build with an AI agent<span class="u-dot" aria-hidden="true"></span></h1>
-      <p class="u-lede">
-        Connect Claude Code, Cursor or any MCP client, and it builds pages from the kit's real components.
-      </p>
+      <p class="u-lede">Connect your agent, give it a brief, then check the page it builds with the kit.</p>
       <div class="a-layout u-sidebar u-sidebar--fixed u-sidebar--end u-sidebar--roomy">
         <div class="a-journey u-stack">
           <ol class="a-steps u-stack">
@@ -196,14 +194,20 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
             <h2 class="u-section-heading" id="files-heading">Files for agents</h2>
             <ul class="a-files u-stack">
               <li>
-                <a href="../dist/catalog.json">Catalog</a>
+                <a href="../dist/catalog/index.json">Catalog index</a>
                 <span class="u-tag">JSON</span>
-                <span class="u-meta">Every component and pattern, with its rules and exact markup.</span>
+                <span class="u-meta"
+                  >Start here. Look up a component or pattern, then load its entry and markup when
+                  needed.</span
+                >
               </li>
               <li>
                 <a href="../dist/agent-contract.md">Agent instructions</a>
                 <span class="u-tag">Markdown</span>
-                <span class="u-meta">The same rules as one file to use as your project's instructions.</span>
+                <span class="u-meta"
+                  >Complete reference for occasional lookup; load the relevant catalog entries for routine
+                  work.</span
+                >
               </li>
               <li>
                 <a href="../llms.txt">llms.txt</a>

@@ -5590,6 +5590,10 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
   font-size: var(--u-font-size-label);
 }
 
+.u-step-list > li > small {
+  grid-column: 2;
+}
+
 .u-step-list small {
   display: block;
   margin-top: var(--u-space-1);

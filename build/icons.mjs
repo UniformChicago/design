@@ -256,7 +256,7 @@ ${shell.header}
 <main id="main" class="u-shell-layout ip-main" data-sprite="${sprite}" data-files="${files}">
 <nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${shell.root}">Docs</a></li><li><a aria-current="page">Icons</a></li></ol></nav>
 <h1 class="ip-title">Icons</h1>
-<p class="ip-lede">${total} icons in one sprite: ${custom.length} drawn for real estate and ${lucide.length} from Lucide. Search, pick one, copy the snippet.</p>
+<p class="ip-lede">${total} icons in one sprite: ${custom.length} drawn for real estate and ${lucide.length} from Lucide. Select an icon for its markup, sizes and license.</p>
 
 <section class="ip-use u-stack" id="use" data-copy-scope aria-labelledby="use-title">
 <h2 id="use-title">Use an icon</h2>

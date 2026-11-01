@@ -1318,73 +1318,64 @@ html {
   margin-top: auto;
 }
 
-/* The toast demo's placement picker: a small window with the six spots a toast can take, each a 44px target
-   drawn as a short bar (the toast) at that spot; the chosen one fills with the brand color. */
+/* The toast example keeps position choices and the trigger in one readable group. */
 .s-toast-demo {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: var(--u-space-5);
+  display: grid;
+  gap: var(--u-space-4);
+  max-inline-size: 36rem;
 }
 .s-toast-demo__act {
-  flex: 1 1 16rem;
-  --u-stack-space: var(--u-space-3);
+  display: grid;
+  justify-items: start;
+  gap: var(--u-space-2);
 }
-.s-toast-demo__act > .u-button {
-  justify-self: start;
-  align-self: flex-start;
+.s-toast-demo__act .u-hint {
+  margin: 0;
 }
 .s-placement {
   margin: 0;
   padding: 0;
   border: 0;
+  min-inline-size: 0;
 }
 .s-placement > legend {
-  margin-bottom: var(--u-space-2);
+  margin-block-end: var(--u-space-3);
   padding: 0;
 }
 .s-placement__window {
   display: grid;
-  grid-template-columns: repeat(3, var(--u-target-coarse));
-  grid-template-rows: repeat(2, var(--u-target-coarse));
-  row-gap: var(--u-space-5);
-  padding: var(--u-space-1);
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
-  background: var(--u-color-surface);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--u-space-2);
 }
 .s-placement__spot {
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-block-size: var(--u-target-coarse);
+  padding-inline: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  font-size: var(--u-font-size-small);
   cursor: pointer;
-}
-.s-placement__spot:nth-child(-n + 3) {
-  align-items: start;
-}
-.s-placement__spot:nth-child(n + 4) {
-  align-items: end;
 }
 .s-placement__spot input {
-  appearance: none;
-  inline-size: 28px;
-  block-size: 10px;
+  appearance: auto;
+  inline-size: var(--u-space-4);
+  block-size: var(--u-space-4);
   margin: 0;
-  border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-sm);
-  background: transparent;
-  cursor: pointer;
+  accent-color: var(--u-color-primary);
 }
-.s-placement__spot input:checked {
-  border-color: var(--u-color-brand);
-  background: var(--u-color-brand);
+.s-placement__spot:has(:checked) {
+  background: var(--u-state-pressed-layer);
+  border-color: var(--u-color-border-strong);
 }
-.s-placement__spot input:focus-visible {
+.s-placement__spot:has(:focus-visible) {
   outline: var(--u-state-focus-width) solid var(--u-color-focus);
-  outline-offset: var(--u-state-focus-width);
+  outline-offset: var(--u-state-focus-offset);
 }
-@media (forced-colors: active) {
-  .s-placement__spot input:checked {
-    background: Highlight;
+@media (max-width: 40em) {
+  .s-placement__window {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 

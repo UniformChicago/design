@@ -12,12 +12,12 @@
     var(--u-font-size-display-2)
   );
   line-height: var(--u-line-height-tight);
-  letter-spacing: var(--u-letter-spacing-tight);
+  font-weight: 500;
 }
 .ip-lede {
   max-inline-size: 68ch;
   margin: 0 0 var(--u-space-5);
-  font-size: var(--u-font-size-lede);
+  font-size: var(--u-font-size-body);
   color: var(--u-color-on-surface-muted);
 }
 
@@ -32,17 +32,19 @@
   margin: 0;
   font-size: var(--u-font-size-heading);
   line-height: var(--u-line-height-snug);
+  font-weight: 500;
 }
 .ip-use p {
   margin: 0;
   color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  max-inline-size: none;
 }
 .ip-code {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: var(--u-space-3);
-  padding-block: var(--u-space-3);
-  padding-inline: var(--u-space-4) var(--u-space-3);
+  padding: var(--u-space-2) var(--u-space-3);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
   background: var(--u-color-surface-raised);
@@ -51,14 +53,16 @@
   flex: 1 1 auto;
   min-inline-size: 0;
   margin: 0;
-  padding-block: var(--u-space-2);
+  padding: 0;
   overflow-x: auto;
   font: var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
   white-space: pre;
 }
 .ip-code .u-button {
   flex: none;
-  min-inline-size: 6.5rem;
+  min-inline-size: 0;
+  min-block-size: var(--u-space-6);
+  padding: var(--u-space-1) var(--u-space-3);
 }
 .ip-code[hidden] {
   display: none;
@@ -151,9 +155,9 @@
   gap: var(--u-space-2);
   min-block-size: 2.25rem;
   padding: 0 var(--u-space-3);
-  border: 1px solid var(--u-color-border);
+  border: 1px solid transparent;
   border-radius: var(--u-radius-sm);
-  background: var(--u-color-surface-raised);
+  background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: 500 var(--u-font-size-small) / 1 var(--u-font-sans);
   white-space: nowrap;
@@ -170,8 +174,8 @@
 }
 .ip-chip[aria-pressed="true"] {
   border-color: var(--u-color-border-strong);
-  box-shadow: inset 0 calc(var(--u-current-size, 3px) * -1) 0 var(--u-current-color, var(--u-color-brand));
-  font-weight: 700;
+  background: var(--u-color-surface-raised);
+  font-weight: 500;
 }
 .ip-chip:disabled {
   opacity: 0.55;
@@ -243,11 +247,11 @@
   gap: var(--u-space-2);
   box-sizing: border-box;
   block-size: 100%;
-  min-block-size: 5.5rem;
+  min-block-size: 7rem;
   padding: var(--u-space-4) var(--u-space-2) var(--u-space-3);
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  background: var(--u-color-surface-raised);
+  background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   text-align: center;
   text-decoration: none;
@@ -471,5 +475,11 @@
   }
   .ip-chips > * {
     flex: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .ip-code .u-button {
+    min-block-size: var(--u-target-coarse);
   }
 }

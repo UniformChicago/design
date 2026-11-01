@@ -26,8 +26,8 @@
   place-items: center;
   min-width: 1.75em;
   margin-inline-end: var(--u-space-2);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  color: var(--u-color-on-surface-muted);
+  font: 400 var(--u-font-size-body) / var(--u-line-height-normal) var(--u-font-mono);
 }
 .a-cmd {
   --u-stack-space: var(--u-space-2);
@@ -88,7 +88,7 @@
   display: flex;
   align-items: center;
   color: var(--u-color-link);
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
 }
 .a-more[open] > summary {
@@ -115,4 +115,72 @@
 }
 .a-webmcp {
   margin: 0;
+}
+
+/* Keep the setup sequence continuous; reserve framed surfaces for commands. */
+.s-agent-main .u-page-title,
+.a-journey .u-section-heading,
+.a-journey .u-heading,
+.a-aside .u-section-heading {
+  font-weight: 500;
+}
+.s-agent-main > .u-lede {
+  max-inline-size: 60ch;
+  margin-block-end: var(--u-space-6);
+}
+.a-kicker {
+  margin-block: 0 var(--u-space-2);
+}
+.a-steps {
+  --u-stack-space: var(--u-space-6);
+}
+.a-steps > .u-panel,
+.a-journey > section.u-panel {
+  padding: 0 0 var(--u-space-6);
+  border: 0;
+  border-block-end: 1px solid var(--u-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+.a-journey {
+  --u-stack-space: var(--u-space-6);
+}
+.a-cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--u-space-2);
+}
+.a-cmd > * {
+  margin: 0;
+}
+.a-aside > .u-panel {
+  padding: 0 0 0 var(--u-space-5);
+  border: 0;
+  border-inline-start: 1px solid var(--u-color-border);
+  border-radius: 0;
+  background: transparent;
+}
+.a-get {
+  padding-inline-start: var(--u-space-4);
+  font-size: var(--u-font-size-small);
+}
+@media (max-width: 59.99em) {
+  .a-aside > .u-panel {
+    padding: var(--u-space-5) 0 0;
+    border-inline-start: 0;
+    border-block-start: 1px solid var(--u-color-border);
+  }
+}
+@media (max-width: 40em) {
+  .a-cmd {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a-copy {
+    justify-self: end;
+  }
+  .a-results,
+  .a-limits {
+    --u-grid-cols: 1;
+  }
 }

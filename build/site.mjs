@@ -268,7 +268,7 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
       <span class="u-shell-header__actions">${["docs", "components", "docs-page"].includes(current) ? docsSearch(root) : ""}
-        ${root === "./" && current === "docs" ? "" : `<nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>`}
+
         <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
         <a class="u-icon-button" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
       </span>
@@ -1268,7 +1268,7 @@ for (const page of routes.map((route) => route.file)) {
       '<main class="u-workspace">',
       `<a class="u-skip" href="#main">Skip to content</a>${makeHeader("../", false, "agent")}<main id="main" class="u-shell-layout u-shell-main s-agent-main">`,
     )
-    .replace('<a href="../">Uniform Design</a>', '<p class="u-eyebrow">Developer resources</p>')
+    .replace('<a href="../">Uniform Design</a>', '<p class="u-meta a-kicker">Developer resources</p>')
     .replace(
       "</body>",
       `${resourceFooter("../", "agent/")}<script type="module" src="../shell.js"></script></body>`,

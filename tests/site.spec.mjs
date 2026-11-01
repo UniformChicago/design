@@ -91,7 +91,7 @@ test("docs and Playground share one header: same position, size and controls", a
     });
   };
   const docs = await shell("/components/");
-  expect(docs.controls).toHaveLength(3);
+  expect(docs.controls).toHaveLength(2);
   for (const path of ["/components/", "/playground/", "/agent/", "/workflows/", "/workflows/map.html"]) {
     expect(await shell(path)).toEqual(docs);
   }
@@ -188,30 +188,10 @@ test("the dialog example opens, confirms and restores focus", async ({ page }) =
   await expect(page.locator("#example-dialog-status")).toContainText("Offer accepted");
 });
 
-test("header switches between docs and Playground icons without changing button geometry", async ({
-  page,
-}) => {
-  const link = page.locator(".s-pages a");
-  // Measure once the page has settled: fonts loaded and the shell script done, so only the switch itself
-  // could move the button.
-  const settled = async () => {
-    await page.waitForLoadState("load");
-    await page.evaluate(() => document.fonts.ready);
-    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
-    return link.boundingBox();
-  };
-  await page.goto(SITE + "/components/");
-  const before = await settled();
-  const docsIcon = await link.innerHTML();
-  for (let press = 0; press < 3; press++) {
-    await page.getByRole("link", { name: "Playground", exact: true }).click();
-    await expect(link).toHaveAttribute("aria-label", "Documentation");
-    expect(await link.innerHTML()).not.toBe(docsIcon);
-    expect(await settled()).toEqual(before);
-    await page.getByRole("link", { name: "Documentation", exact: true }).click();
-    await expect(link).toHaveAttribute("aria-label", "Playground");
-    expect(await link.innerHTML()).toBe(docsIcon);
-    expect(await settled()).toEqual(before);
+test("shared headers omit redundant Playground navigation", async ({ page }) => {
+  for (const path of ["/", "/components/", "/playground/", "/icons/", "/agent/"]) {
+    await page.goto(SITE + path);
+    await expect(page.locator(".u-shell-header .s-pages, .u-shell-header .s-header-link")).toHaveCount(0);
   }
 });
 
