@@ -427,15 +427,16 @@ html {
   z-index: var(--u-z-sticky);
   display: inline-flex;
   align-items: center;
-  gap: var(--u-space-2);
+  justify-content: center;
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
   min-block-size: var(--u-target-coarse);
-  padding-inline: var(--u-space-3);
+  padding: 0;
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-full);
   background: var(--u-color-surface);
   box-shadow: var(--u-elevation-2);
   color: var(--u-color-on-surface);
-  font-weight: 600;
   text-decoration: none;
 }
 .s-top[hidden] {

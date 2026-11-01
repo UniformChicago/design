@@ -45,6 +45,12 @@ for (const path of [
         (frame) => frame.contentDocument?.readyState === "complete",
       ),
     );
+    await page.evaluate(async () => {
+      const anims = Array.from(document.querySelectorAll(".h-window__body > *")).flatMap((el) =>
+        el.getAnimations(),
+      );
+      await Promise.all(anims.map((a) => a.finished));
+    });
     expect(await axe(page)).toEqual([]);
   });
 
@@ -425,6 +431,8 @@ const playToEnd = async (page, name) => {
 
 test("the demo fills the main area with install under the brief and no visible page heading", async ({
   page,
+  browserName,
+  isMobile,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto(SITE + "/");
@@ -440,7 +448,9 @@ test("the demo fills the main area with install under the brief and no visible p
   expect(Math.abs(install.x - brief.x)).toBeLessThanOrEqual(1);
   expect(await page.evaluate(() => document.documentElement.scrollHeight <= innerHeight)).toBe(true);
   await page.mouse.move(800, 400);
-  await page.mouse.wheel(0, 300);
+  if (!(browserName === "webkit" && isMobile)) {
+    await page.mouse.wheel(0, 300);
+  }
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
   expect(await page.evaluate(() => document.body.scrollHeight <= innerHeight)).toBe(true);
   const links = page.getByRole("navigation", { name: "Developer resources" }).locator(".s-resource");

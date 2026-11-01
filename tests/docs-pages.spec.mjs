@@ -23,6 +23,12 @@ test("every catalog entry has a page, with no overflow at 320 and 1280 and axe c
       await page.setViewportSize({ width, height: 900 });
       expect(await overflow(page), `${id} at ${width}`).toBeLessThanOrEqual(0);
     }
+    await page.evaluate(async () => {
+      const anims = Array.from(document.querySelectorAll("[data-u-arrive] *")).flatMap((el) =>
+        el.getAnimations(),
+      );
+      await Promise.all(anims.map((a) => a.finished));
+    });
     for (const theme of ["light", "dark"]) {
       await page.evaluate((t) => document.documentElement.setAttribute("data-u-theme", t), theme);
       const found = (await new AxeBuilder({ page }).setLegacyMode().withTags(TAGS).analyze()).violations.map(

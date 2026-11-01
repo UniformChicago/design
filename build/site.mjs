@@ -299,7 +299,7 @@ function resourceFooter(root, here = "", element = "footer", limit = 4) {
         `<a class="s-resource" href="${root}${path}"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-${icon}" /></svg><span>${label}</span><svg class="u-icon s-resource__arrow" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up-right" /></svg></a>`,
     )
     .join("");
-  return `<${element} class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${links}<a class="s-top" href="#main"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg><span>Back to top</span></a></${element}>`;
+  return `<${element} class="s-resource-footer u-shell-layout u-cluster" aria-label="Developer resources">${links}<a class="s-top" href="#main" aria-label="Back to top" title="Back to top"><svg class="u-icon" aria-hidden="true"><use href="${root}dist/icons.svg#u-icon-arrow-up" /></svg></a></${element}>`;
 }
 
 // Shared <head> additions: preload exactly one face (400, latin), the one nearly every page paints with.

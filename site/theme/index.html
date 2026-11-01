@@ -431,191 +431,194 @@
                 Example data: Draftline Realty is fictional and the photos are AI-generated samples.
               </p>
             </section>
-          </div>
 
-          <div class="t-below u-stack">
-            <section class="u-panel t-changes" aria-labelledby="t-changes-title">
-              <h2 class="u-section-heading" id="t-changes-title" tabindex="-1">Color adjustments</h2>
-              <div id="t-changes-list"></div>
-            </section>
-
-            <section class="u-panel t-locked" aria-labelledby="t-locked-title">
-              <h2 class="u-section-heading t-locked__title" id="t-locked-title">
-                <svg class="u-icon" aria-hidden="true" focusable="false">
-                  <use href="../dist/icons.svg#u-icon-lock"></use>
-                </svg>
-                Locked for safety
-              </h2>
-              <p class="t-locked__why" id="t-locked-text"></p>
-              <div class="u-table u-table--stack t-locked__table">
-                <table>
-                  <thead>
-                    <tr>
-                      <th scope="col">Role</th>
-                      <th scope="col">Sample</th>
-                      <th scope="col">Light</th>
-                      <th scope="col">Dark</th>
-                      <th scope="col">Result</th>
-                    </tr>
-                  </thead>
-                  <tbody id="t-locked-list"></tbody>
-                </table>
-              </div>
-              <p class="u-hint" id="t-locked-note"></p>
-            </section>
-
-            <details class="t-disclosure t-tech" id="t-tech">
-              <summary id="t-tech-summary">
-                Contrast and technical details
-                <svg class="u-icon t-disclosure__chevron" aria-hidden="true" focusable="false">
-                  <use href="../dist/icons.svg#u-icon-chevron-down"></use>
-                </svg>
-              </summary>
-              <div class="t-tech__body">
-                <div id="t-failing"></div>
-                <div class="t-controls">
-                  <fieldset class="u-choice-group">
-                    <legend>Preview contrast</legend>
-                    <label><input type="radio" name="t-contrast" value="standard" checked /> Standard</label>
-                    <label><input type="radio" name="t-contrast" value="more" /> More</label>
-                  </fieldset>
-                  <div class="u-field">
-                    <label for="t-vision-select">Color vision</label>
-                    <span class="u-select"
-                      ><select id="t-vision-select">
-                        <option value="none">Typical</option>
-                        <option value="protanopia">Protanopia (no red)</option>
-                        <option value="deuteranopia">Deuteranopia (no green)</option>
-                        <option value="tritanopia">Tritanopia (no blue)</option>
-                      </select></span
-                    >
-                  </div>
-                </div>
-                <div id="t-checks"></div>
-              </div>
-            </details>
-
-            <section class="u-panel t-outputs" aria-labelledby="t-outputs-title">
-              <h2 class="u-section-heading" id="t-outputs-title" tabindex="-1">Use this brand</h2>
-              <ol class="t-steps">
-                <li class="t-steps__item">
-                  <p class="t-steps__title">Get your brand file</p>
-                  <div class="t-actions">
-                    <a class="u-button" id="t-download-css" href="#t-outputs-title" download="brand.css">
-                      <svg class="u-icon" aria-hidden="true" focusable="false">
-                        <use href="../dist/icons.svg#u-icon-download"></use>
-                      </svg>
-                      Download brand.css
-                    </a>
-                  </div>
-                </li>
-                <li class="t-steps__item">
-                  <p class="t-steps__title">Add these two lines after the kit's stylesheet</p>
-                  <div class="t-code">
-                    <div class="t-code__bar">
-                      <span>html</span>
-                      <button
-                        type="button"
-                        class="u-icon-button"
-                        id="t-copy-install"
-                        aria-label="Copy lines"
-                        title="Copy lines"
-                      >
+            <div class="t-below u-stack">
+              <section class="u-panel t-outputs" aria-labelledby="t-outputs-title">
+                <h2 class="u-section-heading" id="t-outputs-title" tabindex="-1">Use this brand</h2>
+                <ol class="t-steps">
+                  <li class="t-steps__item">
+                    <p class="t-steps__title">Get your brand file</p>
+                    <div class="t-actions">
+                      <a class="u-button" id="t-download-css" href="#t-outputs-title" download="brand.css">
                         <svg class="u-icon" aria-hidden="true" focusable="false">
-                          <use href="../dist/icons.svg#u-icon-copy"></use>
+                          <use href="../dist/icons.svg#u-icon-download"></use>
                         </svg>
-                      </button>
+                        Download brand.css
+                      </a>
                     </div>
-                    <pre tabindex="0" id="t-install" aria-label="Install lines"></pre>
-                  </div>
-                </li>
-              </ol>
+                  </li>
+                  <li class="t-steps__item">
+                    <p class="t-steps__title">Add these two lines after the kit's stylesheet</p>
+                    <div class="t-code">
+                      <div class="t-code__bar">
+                        <span>html</span>
+                        <button
+                          type="button"
+                          class="u-icon-button"
+                          id="t-copy-install"
+                          aria-label="Copy lines"
+                          title="Copy lines"
+                        >
+                          <svg class="u-icon" aria-hidden="true" focusable="false">
+                            <use href="../dist/icons.svg#u-icon-copy"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <pre tabindex="0" id="t-install" aria-label="Install lines"></pre>
+                    </div>
+                  </li>
+                </ol>
 
-              <details class="t-disclosure t-dev" id="t-dev">
-                <summary>
-                  For developers
+                <details class="t-disclosure t-dev" id="t-dev">
+                  <summary>
+                    For developers
+                    <svg class="u-icon t-disclosure__chevron" aria-hidden="true" focusable="false">
+                      <use href="../dist/icons.svg#u-icon-chevron-down"></use>
+                    </svg>
+                  </summary>
+                  <div class="t-dev__body">
+                    <div class="t-actions">
+                      <a
+                        class="u-button u-button--quiet"
+                        id="t-download-json"
+                        href="#t-outputs-title"
+                        download="brand.tokens.json"
+                        >Tokens (DTCG JSON)</a
+                      >
+                      <a
+                        class="u-button u-button--quiet"
+                        id="t-download-png"
+                        href="#t-outputs-title"
+                        download="brand.png"
+                        >Download preview image</a
+                      >
+                    </div>
+                    <div class="u-field">
+                      <label for="t-snippet-source">Where the kit's own files come from</label>
+                      <span class="u-select"
+                        ><select id="t-snippet-source">
+                          <option value="hosted">Files you host</option>
+                          <option value="cdn">jsDelivr</option>
+                        </select></span
+                      >
+                    </div>
+                    <p class="u-hint" data-t-caption="hosted">
+                      <code>/design/</code> is wherever you copied the kit's <code>dist/</code> files. Change
+                      the paths to your own; see
+                      <a href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md"
+                        >distribution</a
+                      >. The brand file is the one you host yourself.
+                    </p>
+                    <p class="u-hint" data-t-caption="cdn" hidden>
+                      jsDelivr serves the published package, pinned to this version with its integrity hash
+                      (see
+                      <a
+                        href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md#jsdelivr-and-sri"
+                        >distribution</a
+                      >). The brand file is the one you host yourself, and your policy's
+                      <code>style-src</code> must allow jsDelivr.
+                    </p>
+                    <div
+                      class="t-code"
+                      id="t-snippet-box"
+                      data-t-cdn-url="{{cdn-url}}"
+                      data-t-cdn-integrity="{{cdn-integrity}}"
+                    >
+                      <div class="t-code__bar">
+                        <span>html</span>
+                        <button
+                          type="button"
+                          class="u-icon-button"
+                          id="t-copy-snippet"
+                          aria-label="Copy snippet"
+                          title="Copy snippet"
+                        >
+                          <svg class="u-icon" aria-hidden="true" focusable="false">
+                            <use href="../dist/icons.svg#u-icon-copy"></use>
+                          </svg>
+                        </button>
+                      </div>
+                      <pre tabindex="0" id="t-snippet" aria-label="Install snippet"></pre>
+                    </div>
+                    <figure class="t-card">
+                      <canvas
+                        id="t-card"
+                        width="1200"
+                        height="630"
+                        role="img"
+                        aria-label="Preview image of the brand"
+                      ></canvas>
+                      <figcaption class="u-hint">
+                        The preview image, drawn in this browser from your solved colors.
+                      </figcaption>
+                    </figure>
+                  </div>
+                </details>
+              </section>
+
+              <section class="u-panel t-locked" aria-labelledby="t-locked-title">
+                <h2 class="u-section-heading t-locked__title" id="t-locked-title">
+                  <svg class="u-icon" aria-hidden="true" focusable="false">
+                    <use href="../dist/icons.svg#u-icon-lock"></use>
+                  </svg>
+                  Locked for safety
+                </h2>
+                <p class="t-locked__why" id="t-locked-text"></p>
+                <div class="u-table u-table--stack t-locked__table">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Role</th>
+                        <th scope="col">Sample</th>
+                        <th scope="col">Light</th>
+                        <th scope="col">Dark</th>
+                        <th scope="col">Result</th>
+                      </tr>
+                    </thead>
+                    <tbody id="t-locked-list"></tbody>
+                  </table>
+                </div>
+                <p class="u-hint" id="t-locked-note"></p>
+              </section>
+
+              <section class="u-panel t-changes" aria-labelledby="t-changes-title">
+                <h2 class="u-section-heading" id="t-changes-title" tabindex="-1">Color adjustments</h2>
+                <div id="t-changes-list"></div>
+              </section>
+
+              <details class="t-disclosure t-tech" id="t-tech">
+                <summary id="t-tech-summary">
+                  Contrast and technical details
                   <svg class="u-icon t-disclosure__chevron" aria-hidden="true" focusable="false">
                     <use href="../dist/icons.svg#u-icon-chevron-down"></use>
                   </svg>
                 </summary>
-                <div class="t-dev__body">
-                  <div class="t-actions">
-                    <a
-                      class="u-button u-button--quiet"
-                      id="t-download-json"
-                      href="#t-outputs-title"
-                      download="brand.tokens.json"
-                      >Tokens (DTCG JSON)</a
-                    >
-                    <a
-                      class="u-button u-button--quiet"
-                      id="t-download-png"
-                      href="#t-outputs-title"
-                      download="brand.png"
-                      >Download preview image</a
-                    >
-                  </div>
-                  <div class="u-field">
-                    <label for="t-snippet-source">Where the kit's own files come from</label>
-                    <span class="u-select"
-                      ><select id="t-snippet-source">
-                        <option value="hosted">Files you host</option>
-                        <option value="cdn">jsDelivr</option>
-                      </select></span
-                    >
-                  </div>
-                  <p class="u-hint" data-t-caption="hosted">
-                    <code>/design/</code> is wherever you copied the kit's <code>dist/</code> files. Change
-                    the paths to your own; see
-                    <a href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md"
-                      >distribution</a
-                    >. The brand file is the one you host yourself.
-                  </p>
-                  <p class="u-hint" data-t-caption="cdn" hidden>
-                    jsDelivr serves the published package, pinned to this version with its integrity hash (see
-                    <a
-                      href="https://github.com/UniformChicago/design/blob/main/docs/distribution.md#jsdelivr-and-sri"
-                      >distribution</a
-                    >). The brand file is the one you host yourself, and your policy's
-                    <code>style-src</code> must allow jsDelivr.
-                  </p>
-                  <div
-                    class="t-code"
-                    id="t-snippet-box"
-                    data-t-cdn-url="{{cdn-url}}"
-                    data-t-cdn-integrity="{{cdn-integrity}}"
-                  >
-                    <div class="t-code__bar">
-                      <span>html</span>
-                      <button
-                        type="button"
-                        class="u-icon-button"
-                        id="t-copy-snippet"
-                        aria-label="Copy snippet"
-                        title="Copy snippet"
+                <div class="t-tech__body">
+                  <div id="t-failing"></div>
+                  <div class="t-controls">
+                    <fieldset class="u-choice-group">
+                      <legend>Preview contrast</legend>
+                      <label
+                        ><input type="radio" name="t-contrast" value="standard" checked /> Standard</label
                       >
-                        <svg class="u-icon" aria-hidden="true" focusable="false">
-                          <use href="../dist/icons.svg#u-icon-copy"></use>
-                        </svg>
-                      </button>
+                      <label><input type="radio" name="t-contrast" value="more" /> More</label>
+                    </fieldset>
+                    <div class="u-field">
+                      <label for="t-vision-select">Color vision</label>
+                      <span class="u-select"
+                        ><select id="t-vision-select">
+                          <option value="none">Typical</option>
+                          <option value="protanopia">Protanopia (no red)</option>
+                          <option value="deuteranopia">Deuteranopia (no green)</option>
+                          <option value="tritanopia">Tritanopia (no blue)</option>
+                        </select></span
+                      >
                     </div>
-                    <pre tabindex="0" id="t-snippet" aria-label="Install snippet"></pre>
                   </div>
-                  <figure class="t-card">
-                    <canvas
-                      id="t-card"
-                      width="1200"
-                      height="630"
-                      role="img"
-                      aria-label="Preview image of the brand"
-                    ></canvas>
-                    <figcaption class="u-hint">
-                      The preview image, drawn in this browser from your solved colors.
-                    </figcaption>
-                  </figure>
+                  <div id="t-checks"></div>
                 </div>
               </details>
-            </section>
+            </div>
           </div>
         </div>
       </div>

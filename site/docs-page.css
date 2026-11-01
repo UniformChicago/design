@@ -108,7 +108,7 @@
   --u-stack-space: var(--u-space-4);
 }
 .dp-wide .dp-sec {
-  margin-top: var(--u-space-2);
+  margin-top: var(--u-space-6);
 }
 .dp-count {
   color: var(--u-color-on-surface-muted);
@@ -162,6 +162,11 @@
 }
 .s-search--page {
   max-inline-size: var(--s-measure);
+}
+@media (min-width: 48em) {
+  .s-search--page {
+    display: none;
+  }
 }
 .s-results {
   z-index: var(--u-z-float);
