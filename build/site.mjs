@@ -269,7 +269,7 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
       <span class="u-tag s-version">v${version}</span>
       ${root === "./" && current === "docs" ? "" : `<a class="s-header-link" href="${root}components/"${current === "components" ? ' aria-current="page"' : ""}>Components</a>`}
       <span class="u-shell-header__actions">${["docs", "components", "docs-page"].includes(current) ? docsSearch(root) : ""}
-        <nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>
+        ${root === "./" && current === "docs" ? "" : `<nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>`}
         <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
         <a class="u-icon-button" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
       </span>

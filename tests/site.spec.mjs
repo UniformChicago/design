@@ -90,7 +90,7 @@ test("docs and Playground share one header: same position, size and controls", a
       };
     });
   };
-  const docs = await shell("/");
+  const docs = await shell("/components/");
   expect(docs.controls).toHaveLength(3);
   for (const path of ["/components/", "/playground/", "/agent/", "/workflows/", "/workflows/map.html"]) {
     expect(await shell(path)).toEqual(docs);
@@ -450,6 +450,10 @@ test("the demo fills the main area with install in a footer and no visible page 
   await page.goto(SITE + "/");
   await expect(page.locator("#h-run")).toBeVisible();
   await expect(page.locator("#get-started")).toBeVisible();
+  await expect(page.locator('.u-shell-header a[href*="playground/"]')).toHaveCount(0);
+  await expect(page.locator(".h-components-link .u-icon")).toHaveCount(1);
+  await expect(page.locator(".h-playground-link .u-icon")).toHaveCount(1);
+  await expect(page.locator(".h-main canvas")).toHaveCount(0);
   await expect(page.locator(".h-stage-nav, #h-idea")).toHaveCount(0);
   const build = await page.locator("#h-run").boundingBox();
   const install = await page.locator("#get-started").boundingBox();

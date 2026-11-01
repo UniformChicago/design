@@ -466,39 +466,11 @@ body:has(> .h-main) > #s-status {
   }
 }
 
-/* Brand motion is confined to Components, beneath its readable label. */
-.h-main .h-components-link {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
-.h-main .h-components-link > :not(canvas) {
-  position: relative;
-  z-index: 1;
-}
-[data-u-brand="uniform"] .h-main .h-button-wave {
-  position: absolute;
-  inset: 0;
-  inline-size: 100%;
-  block-size: 100%;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  opacity: 0.2;
-  mask-image: none;
-  border-radius: inherit;
-  pointer-events: none;
-}
-@media (forced-colors: active), print {
-  [data-u-brand="uniform"] .h-main .h-button-wave {
-    display: none;
-  }
-}
-
 .h-main {
   --h-footer-control: calc(var(--u-target-coarse) + var(--u-space-1));
 }
-.h-main .h-components-link {
+.h-main .h-components-link,
+.h-main .h-playground-link {
   font-weight: 400;
 }
 @media (min-width: 60em) {
@@ -720,5 +692,20 @@ body:has(> .h-main) > #s-status {
 @media (forced-colors: active) {
   .h-main .h-kit-links .s-resource {
     border-color: ButtonText;
+  }
+}
+
+@media (min-width: 70em) and (min-height: 42em) {
+  .h-finale__body {
+    grid-template-columns: minmax(0, 1fr) auto auto auto;
+  }
+  .h-finale__body > .u-button {
+    grid-column: 4;
+  }
+  .h-finale__body > .h-components-link {
+    grid-column: 2;
+  }
+  .h-finale__body > .h-playground-link {
+    grid-column: 3;
   }
 }
