@@ -757,15 +757,17 @@ test("old home links forward to the components page, and the home links there", 
   await expect(page).toHaveURL(/\/components\/#toast$/);
 });
 
-test("the header links to the components page and marks it current there", async ({ page }) => {
+test("Components is absent from shared headers and remains reachable from the homepage action", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto(SITE + "/");
-  const link = page.locator(".u-shell-header .s-header-link");
-  await expect(link).toHaveText("Components");
-  await expect(link).not.toHaveAttribute("aria-current", /.*/);
-  await link.click();
+  await page.locator(".h-components-link").click();
   await expect(page).toHaveURL(/\/components\/$/);
-  await expect(page.locator(".u-shell-header .s-header-link")).toHaveAttribute("aria-current", "page");
+  for (const path of ["/", "/components/", "/playground/", "/agent/", "/icons/"]) {
+    await page.goto(SITE + path);
+    await expect(page.locator(".u-shell-header .s-header-link")).toHaveCount(0);
+  }
 });
 
 test("single-line commands share a vertical centre with the language and copy control", async ({ page }) => {

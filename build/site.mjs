@@ -267,7 +267,6 @@ function makeHeader(root, isPlayground, current = isPlayground ? "playground" : 
       <a href="${root}" class="s-brand" aria-label="Uniform Design components" title="Components"${current === "docs" ? ' aria-current="page"' : ""}
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
-      ${root === "./" && current === "docs" ? "" : `<a class="s-header-link" href="${root}components/"${current === "components" ? ' aria-current="page"' : ""}>Components</a>`}
       <span class="u-shell-header__actions">${["docs", "components", "docs-page"].includes(current) ? docsSearch(root) : ""}
         ${root === "./" && current === "docs" ? "" : `<nav class="s-pages" aria-label="Site navigation"><a class="u-icon-button" href="${["playground", "patterns"].includes(current) ? root : root + "playground/"}" aria-label="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}" title="${["playground", "patterns"].includes(current) ? "Documentation" : "Playground"}">${icon(["playground", "patterns"].includes(current) ? "book" : "workspace")}</a></nav>`}
         <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
@@ -860,7 +859,7 @@ const renderSections = (source, { nav, page, searchRoot }) => {
       if (group && !seenGroups.has(s.group)) {
         seenGroups.add(s.group);
         const n = sectionCount(s.group);
-        const number = String(seenGroups.size).padStart(2, "0");
+        const number = String(seenGroups.size);
         band = `<div class="s-band" id="${s.group}" role="group" aria-labelledby="${s.group}-h"><span class="s-band__number" aria-hidden="true">${number}</span><h2 class="s-band__title" id="${s.group}-h">${group.title}</h2><p class="s-band__count">${n} ${n === 1 ? "section" : "sections"}</p><p class="s-band__purpose">${group.purpose}</p></div>\n        `;
       }
       return `${band}<section id="${id}" aria-labelledby="${hid}" class="s-section">
@@ -971,6 +970,7 @@ for (const f of [
   "docs.js",
   "icons.js",
   "icons-page.css",
+  "components-page.css",
   "icons-page.js",
   "map-demo.js",
   "docs-page.css",
