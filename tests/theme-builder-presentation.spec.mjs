@@ -62,7 +62,7 @@ self.addEventListener("message", ({ data }) => {
   );
 });
 
-test("the colors stay in view while the preview scrolls (desktop) and the bottom bar works (phone)", async ({
+test("brand settings collapse above the preview on desktop and the bottom bar works on phone", async ({
   page,
 }) => {
   await page.goto(URL);
@@ -81,8 +81,11 @@ test("the colors stay in view while the preview scrolls (desktop) and the bottom
       .not.toBe(before);
     await closeColors(page);
   } else {
+    const settings = page.locator("#t-brand-settings");
+    await expect(settings).toHaveJSProperty("open", true);
+    await page.locator("#t-brand-toggle").click();
+    await expect(page.locator("#t-primary-hex")).toBeHidden();
     await page.evaluate(() => window.scrollTo(0, 1400));
-    await expect(page.locator("#t-primary-hex")).toBeInViewport();
     await expect(page.locator("#t-toolbar")).toBeInViewport({ ratio: 1 });
     await expect(page.locator('input[name="t-mode"][value="light"]')).toBeAttached();
     await setMode(page, "dark");

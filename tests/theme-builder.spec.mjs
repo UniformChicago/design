@@ -102,7 +102,7 @@ test("a logo or photo offers its colors as one-tap choices, on this device", asy
   await page.goto(URL);
   await ready(page);
   await openColors(page);
-  await expect(page.locator("#t-logo-hint")).toContainText("never leaves your device");
+  await expect(page.locator("#t-logo-hint")).toContainText("Stays on your device");
   await page.setInputFiles("#t-logo", LOGO);
   const colors = page.locator(".t-candidate");
   await expect(colors).toHaveCount(2);

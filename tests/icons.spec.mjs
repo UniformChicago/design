@@ -240,14 +240,6 @@ test("the detail panel shows the exact per-size symbol ids, and copy confirms wh
   await expect(dialog.locator(".ip-context__lead")).toContainText("$320/mo");
 });
 
-test("the quickstart snippet copies with a confirmation", async ({ page }) => {
-  await page.goto(PAGE);
-  const button = page.locator('[data-copy-target="ip-quick"]');
-  await button.click();
-  await expect(button).toHaveText("Copied");
-  await expect(page.locator("#use [role=status]")).toContainText("Copied the snippet");
-});
-
 test("keyboard: arrows move through the grid, Enter opens, Escape closes and returns focus", async ({
   page,
 }) => {

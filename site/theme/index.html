@@ -73,190 +73,204 @@
         <p class="u-callout t-notice" id="t-notice-system" hidden></p>
         <p class="u-callout t-notice" id="t-notice" hidden></p>
 
-        <div class="t-layout u-sidebar u-sidebar--fixed">
-          <form
-            class="u-panel u-sheet u-sheet--inline t-colors"
-            id="t-form"
-            novalidate
-            aria-labelledby="t-colors-title"
-          >
-            <h2 class="u-section-heading" id="t-colors-title">Your brand</h2>
-
-            <fieldset class="t-group t-samples" id="t-samples">
-              <legend class="u-group-label">Try a sample brand</legend>
-              <div class="t-samples__row"></div>
-            </fieldset>
-
-            <div class="u-field">
-              <label for="t-name">Brokerage name</label>
-              <input
-                id="t-name"
-                type="text"
-                value="Draftline Realty"
-                autocomplete="off"
-                spellcheck="false"
-                aria-describedby="t-name-error"
-              />
-              <div class="t-msg t-msg--none">
-                <span class="u-field__error" id="t-name-error" hidden></span>
-              </div>
-            </div>
-
-            <fieldset class="t-group">
-              <legend class="u-group-label">Brand colors</legend>
-              <div class="u-field t-slot" data-slot="primary">
-                <label for="t-primary-hex">Primary</label>
-                <div class="t-color">
-                  <input
-                    type="color"
-                    id="t-primary-picker"
-                    value="#1b6a8a"
-                    aria-label="Primary color picker"
-                  />
-                  <input
-                    id="t-primary-hex"
-                    type="text"
-                    value="#1b6a8a"
-                    autocomplete="off"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    aria-describedby="t-primary-hint t-primary-error"
-                  />
-                </div>
-                <div class="t-msg">
-                  <span class="u-hint" id="t-primary-hint">Buttons and key actions.</span>
-                  <span class="u-field__error" id="t-primary-error" hidden></span>
-                </div>
-              </div>
-              <div class="u-field t-slot" data-slot="secondary" data-optional>
-                <label class="u-choice t-use" for="t-secondary-use"
-                  ><input type="checkbox" id="t-secondary-use" checked /><span>Secondary</span></label
-                >
-                <div class="t-color">
-                  <input
-                    type="color"
-                    id="t-secondary-picker"
-                    value="#2f7d5b"
-                    aria-label="Secondary color picker"
-                  />
-                  <input
-                    id="t-secondary-hex"
-                    type="text"
-                    value="#2f7d5b"
-                    autocomplete="off"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    aria-label="Secondary color, hex"
-                    aria-describedby="t-secondary-hint t-secondary-error"
-                  />
-                </div>
-                <div class="t-msg">
-                  <span class="u-hint" id="t-secondary-hint">Links. Uses the primary color when off.</span>
-                  <span class="u-field__error" id="t-secondary-error" hidden></span>
-                </div>
-              </div>
-              <div class="u-field t-slot" data-slot="tertiary" data-optional>
-                <label class="u-choice t-use" for="t-tertiary-use"
-                  ><input type="checkbox" id="t-tertiary-use" checked /><span>Tertiary</span></label
-                >
-                <div class="t-color">
-                  <input
-                    type="color"
-                    id="t-tertiary-picker"
-                    value="#c8402a"
-                    aria-label="Tertiary color picker"
-                  />
-                  <input
-                    id="t-tertiary-hex"
-                    type="text"
-                    value="#c8402a"
-                    autocomplete="off"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    aria-label="Tertiary color, hex"
-                    aria-describedby="t-tertiary-hint t-tertiary-error"
-                  />
-                </div>
-                <div class="t-msg">
-                  <span class="u-hint" id="t-tertiary-hint"
-                    >The brand dot. Uses the primary color when off.</span
-                  >
-                  <span class="u-field__error" id="t-tertiary-error" hidden></span>
-                </div>
-              </div>
-              <div class="u-field t-slot" data-slot="neutral" data-optional>
-                <label class="u-choice t-use" for="t-neutral-use"
-                  ><input type="checkbox" id="t-neutral-use" /><span>Neutral</span></label
-                >
-                <div class="t-color">
-                  <input
-                    type="color"
-                    id="t-neutral-picker"
-                    value="#6b7378"
-                    aria-label="Neutral color picker"
-                    disabled
-                  />
-                  <input
-                    id="t-neutral-hex"
-                    type="text"
-                    value=""
-                    autocomplete="off"
-                    autocapitalize="none"
-                    spellcheck="false"
-                    aria-label="Neutral color, hex"
-                    aria-describedby="t-neutral-hint t-neutral-error"
-                    disabled
-                  />
-                </div>
-                <div class="t-msg">
-                  <span class="u-hint" id="t-neutral-hint"
-                    >Surfaces, text and borders. Follows the primary hue when off.</span
-                  >
-                  <span class="u-field__error" id="t-neutral-error" hidden></span>
-                </div>
-              </div>
-            </fieldset>
-
-            <div class="u-field">
-              <label for="t-logo">A logo or photo</label>
-              <input
-                id="t-logo"
-                type="file"
-                accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
-                aria-describedby="t-logo-hint"
-              />
-              <span class="u-hint" id="t-logo-hint"
-                >PNG, JPEG or WebP; SVG is not supported. The image is read in this browser and never leaves
-                your device.</span
-              >
-            </div>
-            <div class="t-candidates" id="t-candidates" hidden>
-              <p class="u-meta" id="t-candidates-title">Colors in the image</p>
-              <div
-                class="t-candidates__list"
-                id="t-candidates-list"
-                role="group"
-                aria-labelledby="t-candidates-title"
-              ></div>
-              <div class="u-field">
-                <label for="t-apply-to">Use a tapped color as</label>
-                <span class="u-select"
-                  ><select id="t-apply-to">
-                    <option value="primary">Primary</option>
-                    <option value="secondary">Secondary</option>
-                    <option value="tertiary">Tertiary</option>
-                    <option value="neutral">Neutral</option>
-                  </select></span
-                >
-              </div>
-              <button type="button" class="u-button u-button--quiet" id="t-apply-all">
-                Use the top three as primary, secondary and tertiary
-              </button>
-            </div>
-          </form>
-
+        <div class="t-layout">
           <div class="t-main-col u-stack">
             <section class="u-panel t-preview" id="t-preview" aria-labelledby="t-preview-title">
+              <div class="t-config-head">
+                <h2 class="u-section-heading">Your brand</h2>
+                <button
+                  type="button"
+                  class="u-button u-button--quiet t-brand-toggle"
+                  id="t-brand-toggle"
+                  aria-expanded="true"
+                  aria-controls="t-brand-settings"
+                >
+                  <svg class="u-icon" aria-hidden="true">
+                    <use href="../dist/icons.svg#u-icon-paintbrush"></use>
+                  </svg>
+                  Brand settings
+                </button>
+              </div>
+              <details class="t-brand-settings" id="t-brand-settings" open>
+                <summary>Brand settings</summary>
+                <form
+                  class="u-panel u-sheet u-sheet--inline t-colors"
+                  id="t-form"
+                  novalidate
+                  aria-labelledby="t-colors-title"
+                >
+                  <h2 class="u-section-heading t-brand-title" id="t-colors-title">Your brand</h2>
+
+                  <fieldset class="t-group t-samples" id="t-samples">
+                    <legend class="u-group-label">Presets</legend>
+                    <div class="t-samples__row"></div>
+                  </fieldset>
+
+                  <div class="u-field">
+                    <label for="t-name">Name</label>
+                    <input
+                      id="t-name"
+                      type="text"
+                      value="Draftline Realty"
+                      autocomplete="off"
+                      spellcheck="false"
+                      aria-describedby="t-name-error"
+                    />
+                    <div class="t-msg t-msg--none">
+                      <span class="u-field__error" id="t-name-error" hidden></span>
+                    </div>
+                  </div>
+
+                  <fieldset class="t-group">
+                    <legend class="u-group-label">Brand colors</legend>
+                    <div class="u-field t-slot" data-slot="primary">
+                      <label for="t-primary-hex">Primary</label>
+                      <div class="t-color">
+                        <input
+                          type="color"
+                          id="t-primary-picker"
+                          value="#1b6a8a"
+                          aria-label="Primary color picker"
+                        />
+                        <input
+                          id="t-primary-hex"
+                          type="text"
+                          value="#1b6a8a"
+                          autocomplete="off"
+                          autocapitalize="none"
+                          spellcheck="false"
+                          aria-describedby="t-primary-hint t-primary-error"
+                        />
+                      </div>
+                      <div class="t-msg">
+                        <span class="u-hint" id="t-primary-hint">Buttons and key actions.</span>
+                        <span class="u-field__error" id="t-primary-error" hidden></span>
+                      </div>
+                    </div>
+                    <div class="u-field t-slot" data-slot="secondary" data-optional>
+                      <label class="u-choice t-use" for="t-secondary-use"
+                        ><input type="checkbox" id="t-secondary-use" checked /><span>Secondary</span></label
+                      >
+                      <div class="t-color">
+                        <input
+                          type="color"
+                          id="t-secondary-picker"
+                          value="#2f7d5b"
+                          aria-label="Secondary color picker"
+                        />
+                        <input
+                          id="t-secondary-hex"
+                          type="text"
+                          value="#2f7d5b"
+                          autocomplete="off"
+                          autocapitalize="none"
+                          spellcheck="false"
+                          aria-label="Secondary color, hex"
+                          aria-describedby="t-secondary-hint t-secondary-error"
+                        />
+                      </div>
+                      <div class="t-msg">
+                        <span class="u-hint" id="t-secondary-hint">Links; primary when off.</span>
+                        <span class="u-field__error" id="t-secondary-error" hidden></span>
+                      </div>
+                    </div>
+                    <div class="u-field t-slot" data-slot="tertiary" data-optional>
+                      <label class="u-choice t-use" for="t-tertiary-use"
+                        ><input type="checkbox" id="t-tertiary-use" checked /><span>Tertiary</span></label
+                      >
+                      <div class="t-color">
+                        <input
+                          type="color"
+                          id="t-tertiary-picker"
+                          value="#c8402a"
+                          aria-label="Tertiary color picker"
+                        />
+                        <input
+                          id="t-tertiary-hex"
+                          type="text"
+                          value="#c8402a"
+                          autocomplete="off"
+                          autocapitalize="none"
+                          spellcheck="false"
+                          aria-label="Tertiary color, hex"
+                          aria-describedby="t-tertiary-hint t-tertiary-error"
+                        />
+                      </div>
+                      <div class="t-msg">
+                        <span class="u-hint" id="t-tertiary-hint">Brand dot; primary when off.</span>
+                        <span class="u-field__error" id="t-tertiary-error" hidden></span>
+                      </div>
+                    </div>
+                    <div class="u-field t-slot" data-slot="neutral" data-optional>
+                      <label class="u-choice t-use" for="t-neutral-use"
+                        ><input type="checkbox" id="t-neutral-use" /><span>Neutral</span></label
+                      >
+                      <div class="t-color">
+                        <input
+                          type="color"
+                          id="t-neutral-picker"
+                          value="#6b7378"
+                          aria-label="Neutral color picker"
+                          disabled
+                        />
+                        <input
+                          id="t-neutral-hex"
+                          type="text"
+                          value=""
+                          autocomplete="off"
+                          autocapitalize="none"
+                          spellcheck="false"
+                          aria-label="Neutral color, hex"
+                          aria-describedby="t-neutral-hint t-neutral-error"
+                          disabled
+                        />
+                      </div>
+                      <div class="t-msg">
+                        <span class="u-hint" id="t-neutral-hint"
+                          >Surfaces, text and borders; primary hue when off.</span
+                        >
+                        <span class="u-field__error" id="t-neutral-error" hidden></span>
+                      </div>
+                    </div>
+                  </fieldset>
+
+                  <div class="u-field t-image-input">
+                    <label for="t-logo">A logo or photo</label>
+                    <input
+                      id="t-logo"
+                      type="file"
+                      accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp"
+                      aria-describedby="t-logo-hint"
+                    />
+                    <span class="u-hint" id="t-logo-hint"
+                      >PNG, JPEG or WebP. Stays on your device; no SVG.</span
+                    >
+                  </div>
+                  <div class="t-candidates" id="t-candidates" hidden>
+                    <p class="u-meta" id="t-candidates-title">Colors in the image</p>
+                    <div
+                      class="t-candidates__list"
+                      id="t-candidates-list"
+                      role="group"
+                      aria-labelledby="t-candidates-title"
+                    ></div>
+                    <div class="u-field">
+                      <label for="t-apply-to">Use a tapped color as</label>
+                      <span class="u-select"
+                        ><select id="t-apply-to">
+                          <option value="primary">Primary</option>
+                          <option value="secondary">Secondary</option>
+                          <option value="tertiary">Tertiary</option>
+                          <option value="neutral">Neutral</option>
+                        </select></span
+                      >
+                    </div>
+                    <button type="button" class="u-button u-button--quiet" id="t-apply-all">
+                      Use the top three as primary, secondary and tertiary
+                    </button>
+                  </div>
+                </form>
+              </details>
               <div class="t-head">
                 <h2 class="u-section-heading" id="t-preview-title">Preview</h2>
                 <span class="t-head__badge" id="t-badge-home"
@@ -310,6 +324,7 @@
 
                 <span class="u-tag u-tag--warn t-stale" id="t-stale">Preview out of date</span>
               </div>
+
               <div class="t-vision" id="t-vision" data-vision="none" aria-busy="true">
                 <div class="t-stages" id="t-stages" data-mode="both">
                   <div

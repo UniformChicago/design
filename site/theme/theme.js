@@ -197,6 +197,7 @@ $("t-summary-list").addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
   event.preventDefault(); // a hash change would replace the share link
+  $("t-brand-settings").open = true;
   // On a phone the field is in the colors sheet: open it first.
   if (matchMedia("(max-width: 47.99em)").matches) globalThis.UniformInteractions?.sheet($("t-form"), true);
   document.getElementById(link.hash.slice(1))?.focus();
@@ -350,6 +351,19 @@ for (const radio of document.querySelectorAll('input[name="t-material"]'))
     changed({ delay: 60 });
   });
 $("t-form").addEventListener("submit", (event) => event.preventDefault());
+// Keep the sheet reachable after collapsing desktop settings and resizing to a phone.
+const brandSettings = $("t-brand-settings");
+const brandToggle = $("t-brand-toggle");
+brandToggle.addEventListener("click", () => {
+  brandSettings.open = !brandSettings.open;
+});
+brandSettings.addEventListener("toggle", () => {
+  brandToggle.setAttribute("aria-expanded", String(brandSettings.open));
+});
+const brandSettingsPhone = matchMedia("(max-width: 47.99em)");
+brandSettingsPhone.addEventListener("change", ({ matches }) => {
+  if (matches) $("t-brand-settings").open = true;
+});
 
 // --- A logo or a photo ---------------------------------------------------------------------------------
 

@@ -5,10 +5,14 @@ import { expect } from "@playwright/test";
 export const ready = (page) =>
   expect(page.locator("#t-vision")).toHaveAttribute("aria-busy", "false", { timeout: 20_000 });
 
-// Open the colors sheet when the page shows the phone bar; on a wide screen the colors are already there.
+// Open the inline editor on desktop or the colors sheet on a phone.
 export async function openColors(page) {
   const bar = page.locator("#t-bar-colors");
-  if (!(await bar.isVisible())) return;
+  if (!(await bar.isVisible())) {
+    const settings = page.locator("#t-brand-settings");
+    if (!(await settings.evaluate((el) => el.open))) await page.locator("#t-brand-toggle").click();
+    return;
+  }
   if ((await page.locator(".u-sheet__dialog[open]").count()) === 0) await bar.click();
   await expect(page.locator(".u-sheet__dialog[open]")).toHaveCount(1);
   // The sheet opens at peek; the handle expands it so every field is reachable.

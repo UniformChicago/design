@@ -21,24 +21,12 @@
   color: var(--u-color-on-surface-muted);
 }
 
-/* Use an icon */
-.ip-use {
-  --u-stack-space: var(--u-space-2);
-  margin-block-end: var(--u-space-6);
-}
-.ip-use h2,
 .ip-shelf h2,
 .ip-detail h3 {
   margin: 0;
   font-size: var(--u-font-size-heading);
   line-height: var(--u-line-height-snug);
   font-weight: 500;
-}
-.ip-use p {
-  margin: 0;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  max-inline-size: none;
 }
 .ip-code {
   display: flex;
@@ -130,6 +118,7 @@
   }
 }
 .ip-source {
+  flex: none;
   margin: 0;
   padding: 0;
   border: 0;
@@ -208,10 +197,22 @@
   display: none;
 }
 .ip-shelf header {
+  display: grid;
+  gap: var(--u-space-2);
+}
+.ip-shelf h2 {
   display: flex;
-  flex-wrap: wrap;
   align-items: baseline;
-  gap: var(--u-space-1) var(--u-space-3);
+  gap: var(--u-space-2);
+}
+.ip-shelf__n {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.ip-shelf__license {
+  white-space: nowrap;
 }
 .ip-shelf header p {
   margin: 0;
@@ -410,9 +411,6 @@
     font-size: var(--u-font-size-body);
     margin-block-end: var(--u-space-4);
   }
-  .ip-use {
-    margin-block-end: var(--u-space-5);
-  }
   .ip-code {
     flex-direction: column;
     align-items: stretch;
@@ -481,5 +479,29 @@
 @media (pointer: coarse) {
   .ip-code .u-button {
     min-block-size: var(--u-target-coarse);
+  }
+}
+
+/* Source selection and search share one control height and pill geometry. */
+.ip-search-row {
+  --ip-control-height: var(--u-density-control);
+}
+.ip-search-row .u-search__input {
+  min-block-size: var(--ip-control-height);
+}
+.ip-source .u-segmented__track {
+  box-sizing: border-box;
+  min-block-size: var(--ip-control-height);
+  border-radius: var(--u-radius-full);
+}
+.ip-source .u-segmented__label {
+  box-sizing: border-box;
+  min-block-size: calc(var(--ip-control-height) - 6px);
+  padding-block: 0;
+  border-radius: var(--u-radius-full);
+}
+@media (any-pointer: coarse) {
+  .ip-search-row {
+    --ip-control-height: max(var(--u-target-coarse), var(--u-density-control));
   }
 }

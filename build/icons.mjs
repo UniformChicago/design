@@ -254,16 +254,11 @@ ${shell.head}
 <a class="u-skip" href="#main">Skip to content</a>
 ${shell.header}
 <main id="main" class="u-shell-layout ip-main" data-sprite="${sprite}" data-files="${files}">
-<nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${shell.root}">Docs</a></li><li><a aria-current="page">Icons</a></li></ol></nav>
+<nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${shell.root}">Home</a></li><li><a aria-current="page">Icons</a></li></ol></nav>
 <h1 class="ip-title">Icons</h1>
 <p class="ip-lede">${total} icons in one sprite: ${custom.length} drawn for real estate and ${lucide.length} from Lucide. Select an icon for its markup, sizes and license.</p>
 
-<section class="ip-use u-stack" id="use" data-copy-scope aria-labelledby="use-title">
-<h2 id="use-title">Use an icon</h2>
-<div class="ip-code"><pre tabindex="0"><code id="ip-quick">&lt;svg class="u-icon" aria-hidden="true"&gt;&lt;use href="icons.svg#u-icon-house"/&gt;&lt;/svg&gt;</code></pre>${copyButton("ip-quick", "the snippet", true)}</div>
-<p>An icon next to text is decorative: keep <code>aria-hidden="true"</code>. An abstract icon used alone needs a name, <code>role="img"</code> with an <code>aria-label</code>; its panel suggests one.</p>
-<span class="u-sr" role="status"></span>
-</section>
+
 
 <div class="ip-toolbar" id="ip-toolbar" hidden>
 <div class="ip-search-row">
@@ -273,9 +268,6 @@ ${shell.header}
 <input class="u-search__input" id="ip-q" type="search" placeholder="Search icons" autocomplete="off" aria-keyshortcuts="/" />
 <button class="u-icon-button u-search__clear" id="ip-clear" type="button" aria-label="Clear search" hidden>${closeIcon}</button>
 </form>
-<p class="ip-count" id="ip-count" role="status" aria-live="polite">${total} of ${total} icons</p>
-</div>
-<div class="ip-filters">
 <fieldset class="u-segmented ip-source"><legend class="u-sr">Source</legend>
 <div class="u-segmented__track">
 ${radio("all", "All", total, true)}
@@ -283,6 +275,10 @@ ${radio("custom", "Custom", custom.length)}
 ${radio("lucide", SOURCES.lucide, lucide.length)}
 </div>
 </fieldset>
+<p class="u-sr ip-count" id="ip-count" role="status" aria-live="polite">${total} of ${total} icons</p>
+</div>
+<div class="ip-filters">
+
 <div class="ip-chips" role="group" aria-label="Category">
 ${chip("all", "All", total, true)}
 ${categories.map(([id, n]) => chip(id, label(id), n)).join("\n")}
@@ -291,8 +287,8 @@ ${categories.map(([id, n]) => chip(id, label(id), n)).join("\n")}
 </div>
 
 <div id="ip-results">
-${shelf("custom", SOURCES.custom, `Drawn for property and listings, each with its own 16, 20 and 24 drawing. License: ${customLicense}.`, custom)}
-${shelf("lucide", SOURCES.lucide, `General interface icons, one drawing at every size. License: ${lucideLicense}.`, lucide)}
+${shelf("custom", SOURCES.custom, `Property and listing icons, drawn separately at 16, 20 and 24px. <span class="ip-shelf__license">License: ${customLicense}.</span>`, custom)}
+${shelf("lucide", SOURCES.lucide, `General interface icons, one drawing at every size. <span class="ip-shelf__license">License: ${lucideLicense}.</span>`, lucide)}
 </div>
 <div class="ip-empty" id="ip-empty" hidden>
 <p><strong>No icons match "<span id="ip-empty-q"></span>".</strong> Try a nearby term:</p>

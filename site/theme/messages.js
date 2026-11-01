@@ -14,8 +14,7 @@ export const EN = {
   "theme.status.imageFailed": "That file could not be read as an image. Choose a PNG, JPEG or WebP file.",
   "theme.status.imageSvg":
     "SVG files are not supported. Export your logo as a PNG, JPEG or WebP file and choose that.",
-  "theme.logo.hint":
-    "PNG, JPEG or WebP; SVG is not supported. The image is read in this browser and never leaves your device.",
+  "theme.logo.hint": "PNG, JPEG or WebP. Stays on your device; no SVG.",
   "theme.status.preparing": "Preparing your brand…",
   "theme.status.imageFound": {
     one: "Found {count} color in the image. Tap it to use it.",

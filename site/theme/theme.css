@@ -25,25 +25,16 @@
   margin-block-end: 0;
 }
 
-/* One column on a phone: preview first in the flow, colors in a sheet behind the bottom bar. From 48em the
-   colors are a sticky column beside the preview, so the controls stay on screen while you look. */
+/* Brand settings are part of the preview workspace; phones keep the existing color sheet. */
 .t-layout {
-  --u-sidebar-width: var(--s-rail);
-  --u-sidebar-space: var(--s-gap);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 .t-main-col {
   --u-stack-space: var(--u-space-5);
   min-width: 0;
 }
-@media (min-width: 48em) {
-  .t-colors {
-    position: sticky;
-    top: calc(var(--s-header-height, 64px) + var(--u-space-4));
-    max-height: calc(100dvh - var(--s-header-height, 64px) - var(--u-space-6));
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-}
+
 @media (min-width: 48em) {
   /* The kit's sheet adds a close button; a panel of the page has nothing to close. */
   .t-colors > .u-sheet__close,
@@ -800,16 +791,6 @@
 .t-snippet > .u-button {
   min-inline-size: 0;
 }
-@media (min-width: 48em) {
-  .t-colors {
-    padding: 0 var(--u-space-5) 0 0;
-    border: 0;
-    border-inline-end: 1px solid var(--u-color-border);
-    border-radius: 0;
-    background: transparent;
-    scrollbar-width: thin;
-  }
-}
 
 /* Fit the sample content to each preview, including side-by-side light/dark views. */
 .t-stage .u-card__price {
@@ -842,4 +823,221 @@
 }
 .t-contact > form > .u-button {
   justify-self: start;
+}
+
+.t-brand-settings {
+  margin-block: var(--u-space-3) var(--u-space-4);
+  border-block-end: 1px solid var(--u-color-border);
+}
+.t-brand-settings > summary {
+  display: none;
+}
+.t-brand-toggle {
+  margin-inline-start: auto;
+}
+.t-brand-toggle[aria-expanded="true"] {
+  background: var(--u-state-pressed-layer);
+}
+.t-colors .u-field {
+  font-weight: 400;
+}
+.t-colors .u-field > label,
+.t-colors .u-group-label {
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+}
+.t-colors .u-hint {
+  font-size: var(--u-font-size-label);
+}
+.t-samples__row {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.t-sample {
+  min-inline-size: 0;
+  padding: var(--u-space-2);
+  flex-direction: column;
+  font-weight: 400;
+}
+.t-sample__dots .t-swatch {
+  inline-size: var(--u-space-3);
+  block-size: var(--u-space-3);
+}
+.t-color {
+  gap: var(--u-space-2);
+}
+.t-color input[type="color"] {
+  inline-size: var(--u-target-coarse);
+}
+@media (min-width: 48em) {
+  .t-colors {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: var(--u-space-4) var(--u-space-5);
+    padding: var(--u-space-3) 0 var(--u-space-4);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    max-block-size: none;
+    overflow: visible;
+  }
+  .t-colors > .t-brand-title {
+    display: none;
+  }
+  .t-colors > .t-group:not(.t-samples),
+  .t-colors > .t-candidates {
+    grid-column: 1 / -1;
+  }
+  .t-colors > .t-group:not(.t-samples) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--u-space-4);
+  }
+  .t-colors > .t-group:not(.t-samples) > legend {
+    margin-block-end: var(--u-space-2);
+  }
+  .t-colors .u-field,
+  .t-colors .t-group {
+    margin: 0;
+  }
+  .t-sample {
+    justify-content: center;
+  }
+}
+@media (min-width: 48em) and (max-width: 69.99em) {
+  .t-colors > .t-group:not(.t-samples) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 47.99em) {
+  .t-brand-settings {
+    margin: 0;
+    border: 0;
+  }
+  .t-brand-settings > summary {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99em) {
+  .t-brand-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 47.99em) {
+  /* The inline sheet uses a fixed dialog; keep its ancestors out of size containment. */
+  .t-preview {
+    container-type: normal;
+  }
+  .t-head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .t-head__actions {
+    flex-wrap: wrap;
+  }
+}
+
+.t-config-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+}
+.t-config-head > .u-section-heading {
+  margin: 0;
+  font-weight: 500;
+}
+@media (max-width: 47.99em) {
+  .t-config-head {
+    display: none;
+  }
+}
+
+@media (min-width: 70em) {
+  .t-colors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .t-colors > .t-image-input {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* A two-row editor on wide screens, with every input and its help text in view. */
+@media (min-width: 70em) {
+  .t-config-head .u-section-heading {
+    font-size: var(--u-font-size-body);
+  }
+  .t-config-head .t-brand-toggle {
+    min-block-size: var(--u-space-6);
+    padding: var(--u-space-1) var(--u-space-3);
+    font-size: var(--u-font-size-small);
+  }
+  .t-brand-settings {
+    margin-block: var(--u-space-2) var(--u-space-3);
+  }
+  .t-colors {
+    gap: var(--u-space-2) var(--u-space-4);
+    padding-block: 0 var(--u-space-2);
+  }
+  .t-colors > .t-group:not(.t-samples) {
+    gap: var(--u-space-3);
+  }
+  .t-colors > .t-group:not(.t-samples) > legend {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .t-colors .t-group > legend {
+    margin-block-end: var(--u-space-1);
+  }
+  .t-colors .t-slot > label {
+    min-block-size: var(--u-space-5);
+  }
+  .t-colors .u-field input {
+    margin-block-start: var(--u-space-1);
+  }
+  .t-colors .t-msg {
+    min-block-size: calc(var(--u-space-6) + var(--u-space-1));
+  }
+  .t-colors .t-msg--none {
+    min-block-size: 0;
+  }
+  .t-sample {
+    flex-direction: row;
+    gap: var(--u-space-1);
+    padding: var(--u-space-1);
+    font-size: var(--u-font-size-label);
+  }
+  .t-sample__dots {
+    gap: 0;
+  }
+  .t-sample__dots .t-swatch {
+    inline-size: var(--u-space-2);
+    block-size: var(--u-space-3);
+    border-radius: 0;
+  }
+  .t-color {
+    gap: var(--u-space-1);
+  }
+  .t-color input[type="color"] {
+    inline-size: var(--u-space-6);
+  }
+}
+@media (min-width: 70em) and (pointer: fine) {
+  .t-colors .u-field input {
+    min-block-size: var(--u-space-6);
+    padding: var(--u-space-1) var(--u-space-2);
+  }
+  .t-colors input[type="file"]::file-selector-button {
+    padding: var(--u-space-1) var(--u-space-2);
+    margin-block: 0;
+  }
+  .t-sample {
+    min-block-size: var(--u-space-6);
+  }
 }
