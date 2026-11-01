@@ -440,13 +440,37 @@
             </section>
 
             <section class="u-panel t-locked" aria-labelledby="t-locked-title">
-              <h2 class="u-section-heading" id="t-locked-title">Locked for safety</h2>
+              <h2 class="u-section-heading t-locked__title" id="t-locked-title">
+                <svg class="u-icon" aria-hidden="true" focusable="false">
+                  <use href="../dist/icons.svg#u-icon-lock"></use>
+                </svg>
+                Locked for safety
+              </h2>
               <p class="t-locked__why" id="t-locked-text"></p>
-              <ul class="t-locked__list" id="t-locked-list"></ul>
+              <div class="u-table u-table--stack t-locked__table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Role</th>
+                      <th scope="col">Sample</th>
+                      <th scope="col">Light</th>
+                      <th scope="col">Dark</th>
+                      <th scope="col">Result</th>
+                    </tr>
+                  </thead>
+                  <tbody id="t-locked-list"></tbody>
+                </table>
+              </div>
+              <p class="u-hint" id="t-locked-note"></p>
             </section>
 
-            <details class="u-panel t-tech" id="t-tech">
-              <summary id="t-tech-summary">Contrast and technical details</summary>
+            <details class="t-disclosure t-tech" id="t-tech">
+              <summary id="t-tech-summary">
+                Contrast and technical details
+                <svg class="u-icon t-disclosure__chevron" aria-hidden="true" focusable="false">
+                  <use href="../dist/icons.svg#u-icon-chevron-down"></use>
+                </svg>
+              </summary>
               <div class="t-tech__body">
                 <div id="t-failing"></div>
                 <div class="t-controls">
@@ -473,22 +497,47 @@
 
             <section class="u-panel t-outputs" aria-labelledby="t-outputs-title">
               <h2 class="u-section-heading" id="t-outputs-title" tabindex="-1">Use this brand</h2>
-              <div class="t-actions">
-                <a class="u-button" id="t-download-css" href="#t-outputs-title" download="brand.css">
-                  <svg class="u-icon" aria-hidden="true" focusable="false">
-                    <use href="../dist/icons.svg#u-icon-download"></use>
-                  </svg>
-                  Download brand.css
-                </a>
-              </div>
-              <p class="u-hint">Add these two lines to your site, after the kit's stylesheet:</p>
-              <div class="t-snippet">
-                <pre class="u-code" tabindex="0" id="t-install" aria-label="Install lines"></pre>
-                <button type="button" class="u-button u-button--quiet" id="t-copy-install">Copy lines</button>
-              </div>
+              <ol class="t-steps">
+                <li class="t-steps__item">
+                  <p class="t-steps__title">Get your brand file</p>
+                  <div class="t-actions">
+                    <a class="u-button" id="t-download-css" href="#t-outputs-title" download="brand.css">
+                      <svg class="u-icon" aria-hidden="true" focusable="false">
+                        <use href="../dist/icons.svg#u-icon-download"></use>
+                      </svg>
+                      Download brand.css
+                    </a>
+                  </div>
+                </li>
+                <li class="t-steps__item">
+                  <p class="t-steps__title">Add these two lines after the kit's stylesheet</p>
+                  <div class="t-code">
+                    <div class="t-code__bar">
+                      <span>html</span>
+                      <button
+                        type="button"
+                        class="u-icon-button"
+                        id="t-copy-install"
+                        aria-label="Copy lines"
+                        title="Copy lines"
+                      >
+                        <svg class="u-icon" aria-hidden="true" focusable="false">
+                          <use href="../dist/icons.svg#u-icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <pre tabindex="0" id="t-install" aria-label="Install lines"></pre>
+                  </div>
+                </li>
+              </ol>
 
-              <details class="t-dev" id="t-dev">
-                <summary>For developers</summary>
+              <details class="t-disclosure t-dev" id="t-dev">
+                <summary>
+                  For developers
+                  <svg class="u-icon t-disclosure__chevron" aria-hidden="true" focusable="false">
+                    <use href="../dist/icons.svg#u-icon-chevron-down"></use>
+                  </svg>
+                </summary>
                 <div class="t-dev__body">
                   <div class="t-actions">
                     <a
@@ -531,15 +580,26 @@
                     <code>style-src</code> must allow jsDelivr.
                   </p>
                   <div
-                    class="t-snippet"
+                    class="t-code"
                     id="t-snippet-box"
                     data-t-cdn-url="{{cdn-url}}"
                     data-t-cdn-integrity="{{cdn-integrity}}"
                   >
-                    <pre class="u-code" tabindex="0" id="t-snippet" aria-label="Install snippet"></pre>
-                    <button type="button" class="u-button u-button--quiet" id="t-copy-snippet">
-                      Copy snippet
-                    </button>
+                    <div class="t-code__bar">
+                      <span>html</span>
+                      <button
+                        type="button"
+                        class="u-icon-button"
+                        id="t-copy-snippet"
+                        aria-label="Copy snippet"
+                        title="Copy snippet"
+                      >
+                        <svg class="u-icon" aria-hidden="true" focusable="false">
+                          <use href="../dist/icons.svg#u-icon-copy"></use>
+                        </svg>
+                      </button>
+                    </div>
+                    <pre tabindex="0" id="t-snippet" aria-label="Install snippet"></pre>
                   </div>
                   <figure class="t-card">
                     <canvas
@@ -756,7 +816,7 @@
           </form>
         </div>
 
-        <details class="t-components">
+        <details class="t-disclosure t-components">
           <summary>Components</summary>
           <div class="u-stack t-components__body">
             <div class="u-stack">

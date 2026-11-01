@@ -264,21 +264,25 @@ test("what we changed shows your color beside the one used, and hides moves too 
   await expect(page.locator("#t-changes-list")).toContainText("too small to see");
 });
 
-test("the locked panel shows the status colors and the focus ring with a lock", async ({ page }) => {
+test("the locked panel is a bounded table of the status colors and the focus ring, with one lock", async ({
+  page,
+}) => {
   await page.goto(URL);
   await ready(page);
-  const items = page.locator("#t-locked-list li");
-  await expect(items).toHaveCount(5);
-  await expect(items.locator("svg use[href$='u-icon-lock']")).toHaveCount(5);
+  const rows = page.locator("#t-locked-list tr");
+  await expect(rows).toHaveCount(5);
+  await expect(page.locator(".t-locked svg use[href$='u-icon-lock']")).toHaveCount(1);
   await expect(page.locator("#t-locked-text")).toHaveText(
     "Your brand never changes these, so a red 'Sold' is never mistaken for your logo color.",
   );
+  await expect(page.locator("#t-locked-note")).toHaveText(
+    "AA needs 4.5:1 for text and 3:1 for the focus ring",
+  );
   await expect(page.locator("#t-locked-focus")).toHaveText("Shows where the keyboard is");
   for (const role of ["success", "warning", "danger", "info"]) {
-    const row = items.filter({ has: page.locator(`.t-locked__text--${role}`) });
-    await expect(row.locator(".t-locked__ratio")).toHaveText(
-      /Text: \d+\.\d:1 in light, \d+\.\d:1 in dark\. Passes AA for text \(4\.5:1\)\./,
-    );
+    const row = rows.filter({ has: page.locator(`.t-locked__text--${role}`) });
+    await expect(row.locator(".t-locked__ratio").first()).toHaveText(/^\d+\.\d:1$/);
+    await expect(row.locator(".t-locked__result")).toHaveText("AA");
     const colors = await row.locator(".t-locked__text").evaluate((el) => {
       const style = getComputedStyle(el);
       return {
@@ -294,14 +298,33 @@ test("the locked panel shows the status colors and the focus ring with a lock", 
   await focus.focus();
   await expect(focus).toBeFocused();
   expect(await focus.evaluate((el) => parseFloat(getComputedStyle(el).outlineWidth))).toBeGreaterThan(0);
-  await expect(items.last().locator(".t-locked__ratio")).toContainText("Passes AA for controls (3:1).");
-  const width = page.viewportSize().width;
-  if (width >= 1280) {
-    const positions = await items
-      .locator(".t-locked__sample")
-      .evaluateAll((els) => els.map((el) => Math.round(el.getBoundingClientRect().left)));
-    expect(new Set(positions).size).toBe(1);
+  await expect(rows.last().locator(".t-locked__result")).toHaveText("AA");
+  // Bounded: no wider than the workspace, and the table does not stretch across a wide screen.
+  const table = await page.locator(".t-locked__table").boundingBox();
+  expect(table.width).toBeLessThanOrEqual(768 + 1);
+});
+
+test("every disclosure is one framed row with a chevron, and the install lines follow the Name field", async ({
+  page,
+}) => {
+  await page.goto(URL);
+  await ready(page);
+  for (const id of ["#t-tech", "#t-dev"]) {
+    await expect(page.locator(`${id} > summary .t-disclosure__chevron`)).toBeVisible();
+    await expect(page.locator(id)).toHaveClass(/t-disclosure/);
   }
+  await openColors(page);
+  await expect(page.locator("#t-install")).toContainText('data-u-brand="draftline-realty"');
+  await page.locator("#t-name").fill("Prairie Home & Co");
+  await expect(page.locator("#t-install")).toContainText('href="/prairie-home-and-co.css"');
+  await expect(page.locator("#t-install")).toContainText('data-u-brand="prairie-home-and-co"');
+  // The copy control sits in the corner of the framed block.
+  const block = await page.locator("#t-install").locator("xpath=..").boundingBox();
+  const copy = await page.locator("#t-copy-install").boundingBox();
+  expect(copy.x + copy.width).toBeLessThanOrEqual(block.x + block.width);
+  expect(copy.y).toBeGreaterThanOrEqual(block.y);
+  expect(copy.y + copy.height).toBeLessThanOrEqual(block.y + 64);
+  await closeColors(page);
 });
 
 test("the downloads lead with brand.css and keep the developer choices closed", async ({ page }) => {

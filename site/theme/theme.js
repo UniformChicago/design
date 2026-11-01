@@ -275,6 +275,11 @@ function changed({ delay = 160, immediate = false, keep = false } = {}) {
   serverError = null;
   markSamples();
   syncUnset();
+  // The install lines follow the Name field as it is typed, not only after a solve.
+  if (state.name && state.name !== snippetFor) {
+    snippetFor = state.name;
+    showSnippet();
+  }
   const found = renderErrors();
   $("t-summary").hidden = true;
   if (found.length) {
@@ -797,44 +802,36 @@ function renderLocked(css) {
             class: "u-button u-button--quiet t-locked__ring",
             text: t("theme.locked.focus.sample"),
           });
-      const lock = icon("lock");
-      lock.setAttribute("class", "u-icon u-media__icon");
       const name = t(role === "focus" ? "theme.locked.focusLabel" : `theme.locked.${role}`);
+      const cell = (label, ...children) => h("td", { "data-u-label": label }, ...children);
       return h(
-        "li",
+        "tr",
         { class: "t-locked__item", "data-role": role },
         h(
-          "div",
-          { class: "u-media u-media--small" },
-          lock,
-          h(
-            "div",
-            { class: "u-media__body" },
-            h("p", { class: "u-media__title", text: name }),
-            h("p", {
-              class: "u-media__text",
-              id: role === "focus" ? "t-locked-focus" : null,
-              text: t(`theme.locked.${role}.use`),
-            }),
-          ),
-        ),
-        h("div", { class: "t-locked__sample" }, sample),
-        h(
-          "p",
-          { class: "t-locked__ratio" },
-          h("strong", {
-            text: t(role === "focus" ? "theme.locked.ringRatio" : "theme.locked.ratio", {
-              light: short(l),
-              dark: short(d),
-            }),
+          "th",
+          { scope: "row" },
+          h("span", { class: "t-locked__name", text: name }),
+          h("span", {
+            class: "u-hint t-locked__use",
+            id: role === "focus" ? "t-locked-focus" : null,
+            text: t(`theme.locked.${role}.use`),
           }),
-          " ",
-          t(pass ? (role === "focus" ? "theme.locked.ringPass" : "theme.locked.pass") : "theme.locked.fail"),
+        ),
+        cell(t("theme.locked.colSample"), h("span", { class: "t-locked__sample" }, sample)),
+        cell(t("theme.checks.mode.light"), h("span", { class: "t-locked__ratio", text: short(l) })),
+        cell(t("theme.checks.mode.dark"), h("span", { class: "t-locked__ratio", text: short(d) })),
+        cell(
+          t("theme.locked.colResult"),
+          h("span", {
+            class: `u-tag ${pass ? "u-tag--ok" : "u-tag--danger"} t-locked__result`,
+            text: t(pass ? "theme.locked.pass" : "theme.locked.fail"),
+          }),
         ),
       );
     }),
   );
   $("t-locked-text").textContent = t("theme.locked.text");
+  $("t-locked-note").textContent = t("theme.locked.note");
 }
 
 function renderChecks({ brand, css, report }) {
@@ -1021,9 +1018,22 @@ for (const link of Object.values(outputs))
     announce(t("theme.status.downloaded", { file: link.download }));
   });
 
-async function copy(text, done) {
+// The copy control says it worked where it sits: its icon turns into a check for a moment.
+function flash(button) {
+  const use = button?.querySelector("use");
+  if (!use) return;
+  const was = use.getAttribute("href");
+  use.setAttribute("href", was.replace("u-icon-copy", "u-icon-check"));
+  button.dataset.copied = "true";
+  setTimeout(() => {
+    use.setAttribute("href", was);
+    delete button.dataset.copied;
+  }, 1500);
+}
+async function copy(text, done, button) {
   try {
     await navigator.clipboard.writeText(text);
+    flash(button);
     announce(done);
   } catch {
     announce(t("theme.status.copyFailed"));
@@ -1034,11 +1044,11 @@ $("t-copy-link").addEventListener("click", (event) => {
   if (guard(event, go)) go();
 });
 $("t-copy-install").addEventListener("click", () => {
-  const go = () => copy($("t-install").textContent, t("theme.status.copiedSnippet"));
+  const go = () => copy($("t-install").textContent, t("theme.status.copiedSnippet"), $("t-copy-install"));
   if (guard(null, go)) go();
 });
 $("t-copy-snippet").addEventListener("click", () => {
-  const go = () => copy($("t-snippet").textContent, t("theme.status.copiedSnippet"));
+  const go = () => copy($("t-snippet").textContent, t("theme.status.copiedSnippet"), $("t-copy-snippet"));
   if (guard(null, go)) go();
 });
 

@@ -333,19 +333,37 @@
   gap: var(--u-space-4);
   align-items: start;
 }
-.t-components > summary,
-.t-tech > summary,
-.t-dev > summary {
-  min-height: var(--u-target-coarse, 44px);
-  display: flex;
-  align-items: center;
-  font-weight: 500;
-  cursor: pointer;
-}
-.t-components {
+/* Every disclosure on the page: a framed row with its label and a chevron that turns when it opens. */
+.t-disclosure {
   border: 1px solid var(--u-color-border);
   border-radius: var(--u-radius-md);
-  padding: 0 var(--u-space-3);
+  padding: 0 var(--u-space-4);
+}
+.t-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+  min-block-size: var(--u-target-coarse, 44px);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.t-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.t-disclosure__chevron {
+  flex: none;
+  color: var(--u-color-on-surface-muted);
+  transition: transform var(--u-duration-fast, 150ms) ease-out;
+}
+.t-disclosure[open] > summary > .t-disclosure__chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-disclosure__chevron {
+    transition: none;
+  }
 }
 .t-components[open] > summary {
   margin-bottom: var(--u-space-3);
@@ -393,50 +411,57 @@
   width: 6.5rem;
 }
 
-/* Locked for safety: the second thing the eye reaches, after your own colors. A quiet name, one sentence of
-   why, then aligned rows: what it is for, the real tag (or a real control wearing the ring), and the measured
-   contrast. The icon pairs with the row's first line through u-media. */
-.t-locked {
-  container-type: inline-size;
+/* Locked for safety: a bounded table of what no brand can set. Role and use, the real tag (or a real control
+   wearing the ring), the measured contrast in each mode and one quiet result. The threshold is said once,
+   under the table. Under 40rem of its own width each role becomes a labeled card (u-table--stack). */
+.t-locked__title {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+.t-locked__title .u-icon {
+  color: var(--u-color-on-surface-muted);
 }
 .t-locked__why {
   margin: 0 0 var(--u-space-3);
   color: var(--u-color-on-surface-muted);
   max-inline-size: var(--s-measure, 40rem);
 }
-.t-locked__list {
-  display: grid;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.t-locked__table {
+  max-inline-size: 48rem;
 }
-.t-locked__item {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--u-space-2) var(--u-space-5);
-  align-items: center;
-  padding-block: var(--u-space-3);
+.t-locked__table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--u-font-size-small);
+}
+.t-locked__table :is(th, td) {
+  padding: var(--u-space-2) var(--u-space-3);
+  vertical-align: middle;
+  text-align: start;
+}
+.t-locked__table thead th {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+  font-weight: 500;
+}
+.t-locked__table tbody tr {
   border-block-start: 1px solid var(--u-color-border);
 }
-.t-locked__item .u-media__icon {
-  color: var(--u-color-on-surface-muted);
-}
-.t-locked__sample,
-.t-locked__ratio {
-  margin: 0;
-  padding-inline-start: calc(1.5rem + var(--u-space-3));
-}
-.t-locked__sample {
-  padding-block: var(--u-space-1);
-}
-.t-locked__ratio {
-  font-size: var(--u-font-size-small);
-  color: var(--u-color-on-surface-muted);
-  text-wrap: pretty;
-}
-.t-locked__ratio strong {
-  color: var(--u-color-on-surface);
+.t-locked__table tbody th {
   font-weight: 500;
+}
+.t-locked__name,
+.t-locked__use {
+  display: block;
+}
+.t-locked__use {
+  margin: 0;
+  font-weight: 400;
+}
+.t-locked__ratio {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--u-font-mono);
 }
 /* The sample text and its status marker share the locked ink on its matching locked background. */
 .t-locked__text--success {
@@ -460,16 +485,9 @@
   outline: var(--u-state-focus-width) solid var(--u-color-focus);
   outline-offset: var(--u-state-focus-offset);
 }
-@container (min-width: 40em) {
-  .t-locked__item {
-    grid-template-columns: minmax(12rem, 1.1fr) 9rem minmax(0, 1.3fr);
-  }
-  .t-locked__sample,
-  .t-locked__ratio {
-    padding-inline-start: 0;
-  }
-  .t-locked__sample {
-    padding-inline-start: var(--u-space-1);
+@container (max-width: 40rem) {
+  .t-locked__table tbody th {
+    padding-inline: 0;
   }
 }
 
@@ -529,22 +547,6 @@
 }
 
 /* Outputs */
-.t-snippet {
-  display: grid;
-  gap: var(--u-space-3);
-  justify-items: start;
-  margin-bottom: var(--u-space-5);
-}
-/* The copy control sits in the same corner of every code block: above it, at the end. */
-.t-snippet > .u-button {
-  order: -1;
-  justify-self: end;
-}
-.t-snippet pre {
-  width: 100%;
-  margin: 0;
-  overflow-x: auto;
-}
 .t-actions {
   display: flex;
   flex-wrap: wrap;
@@ -555,8 +557,7 @@
   opacity: 0.55;
 }
 .t-dev {
-  margin-top: var(--u-space-4);
-  border-top: 1px solid var(--u-color-border);
+  margin-top: var(--u-space-5);
 }
 .t-dev__body {
   padding-block: var(--u-space-3);
@@ -567,12 +568,6 @@
   }
   .t-actions .u-button {
     width: 100%;
-  }
-  .t-snippet {
-    justify-items: stretch;
-  }
-  .t-snippet > .u-button {
-    justify-self: end;
   }
 }
 .t-card {
@@ -587,7 +582,7 @@
 }
 
 /* The shell holds prose to one measure; a ruled list of rows runs the full width of its panel instead. */
-.u-root .t-main ul:is(.t-locked__list, .t-changes__list) {
+.u-root .t-main ul.t-changes__list {
   max-inline-size: none;
 }
 
@@ -663,12 +658,6 @@
   max-inline-size: 64ch;
   font-size: var(--u-font-size-body);
   color: var(--u-color-on-surface-muted);
-}
-.t-snippet {
-  gap: var(--u-space-2);
-}
-.t-snippet > .u-button {
-  min-inline-size: 0;
 }
 @media (min-width: 64em) {
   .t-workspace {
@@ -1099,4 +1088,72 @@
   .t-pick__chip {
     block-size: 2.75rem;
   }
+}
+
+/* Use this brand: two steps, the second a framed code block with its copy control in the corner. */
+.t-steps,
+.t-dev,
+.t-tech {
+  max-inline-size: 48rem;
+}
+.t-steps {
+  display: grid;
+  gap: var(--u-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: t-step;
+}
+.t-steps__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2);
+  padding-inline-start: var(--u-space-6);
+  counter-increment: t-step;
+}
+.t-steps__item::before {
+  content: counter(t-step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.t-steps__title {
+  margin: 0;
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+}
+.t-actions {
+  margin-bottom: 0;
+}
+.t-code {
+  position: relative;
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-radius-md);
+  background: var(--u-color-surface-raised);
+}
+.t-code__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--u-space-4) var(--u-space-1);
+  border-block-end: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-label) / var(--u-line-height-none) var(--u-font-mono);
+}
+.t-code__bar .u-icon-button {
+  color: var(--u-color-link);
+}
+.t-code pre {
+  margin: 0;
+  padding: var(--u-space-3) var(--u-space-4);
+  overflow-x: auto;
+  font: 500 var(--u-font-size-small) / var(--u-line-height-relaxed) var(--u-font-mono);
+}
+.t-code pre:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: calc(var(--u-state-focus-width) * -1);
 }
