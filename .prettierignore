@@ -30,3 +30,7 @@ vendor/lucide/
 
 # An agent's unedited output, shown on the docs home
 site/runs/
+
+# Starter template assets and templates
+starter/**/*.astro
+starter/public/uniform/

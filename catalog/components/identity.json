@@ -10,7 +10,7 @@
     "Name",
     "Relationship",
     "Avatar initials",
-    "Avatar size (--u-avatar-size, default 40px; stays a circle)"
+    "Avatar size (--u-avatar-size, default 40px; shares the standard smooth corners)"
   ],
   "dependencies": ["design.css"],
   "limitations": [

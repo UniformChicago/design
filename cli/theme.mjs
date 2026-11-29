@@ -1,10 +1,8 @@
 // design theme <name> --primary #hex […]   |   design theme --from <share link, state or brand.json>
-// design theme --from-image <file.png> [name]
 // Calls the shipped theme function (dist/theme.js) and prints its report.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, extname, resolve } from "node:path";
+import { resolve } from "node:path";
 import { theme as loadTheme } from "./kit.mjs";
-import { decodePng, imageFormat } from "./png.mjs";
 
 export class UsageError extends Error {}
 
@@ -42,26 +40,6 @@ export async function resolveThemeInput(value, { cwd }) {
     }
   }
   throw new UsageError(errors[0] || `${value}: not a share link, share state or JSON file`);
-}
-
-const slug = (text) =>
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^[^a-z]+|-+$/g, "") || "brand";
-
-export async function imageColors(file, { cwd, count = 4 }) {
-  const api = await loadTheme();
-  const path = resolve(cwd, file);
-  if (!existsSync(path)) throw new UsageError(`${file}: no such file`);
-  const buffer = readFileSync(path);
-  const format = imageFormat(buffer);
-  if (format !== "png")
-    throw new UsageError(
-      `${file}: ${format === "unknown" ? "not a recognized image" : `${format.toUpperCase()} images are not supported`}. The command line decodes PNG only; convert the image to PNG, or use the theme builder page, which reads any image the browser can.`,
-    );
-  const image = decodePng(buffer);
-  return api.colorsFromPixels(image.data, image.width, image.height, { count });
 }
 
 // One-paragraph summary of a report.
@@ -124,23 +102,17 @@ export async function buildTheme(input) {
 }
 
 export async function theme(args, io) {
+  if (args["from-image"] !== undefined)
+    throw new UsageError(
+      "Image extraction is available in the theme builder: https://design.uniformrealestate.com/theme/. Copy its share link, then run theme --from <share-link> --out brand.css.",
+    );
   const [name] = args.positionals;
   let input;
   if (args.from) {
     input = (await resolveThemeInput(args.from, io)).input;
     if (name && !("keys" in input)) input = { ...input, name };
-  } else if (args["from-image"]) {
-    const colors = await imageColors(args["from-image"], io);
-    if (!colors.length)
-      throw new UsageError(`${args["from-image"]}: no usable colors (the image is blank, white or black)`);
-    io.err(`Colors found: ${colors.map((c) => `${c.color} (${Math.round(c.share * 100)}%)`).join(", ")}`);
-    const slots = ["primary", "secondary", "tertiary"];
-    input = {
-      name: name || slug(basename(args["from-image"], extname(args["from-image"]))),
-      colors: Object.fromEntries(colors.slice(0, 3).map((c, i) => [slots[i], c.color])),
-    };
   } else {
-    if (!name) throw new UsageError("theme needs a name, --from or --from-image");
+    if (!name) throw new UsageError("theme needs a name or --from input");
     if (!args.primary) throw new UsageError("theme needs --primary #rrggbb");
     const colors = { primary: args.primary };
     for (const slot of ["secondary", "tertiary", "neutral"]) if (args[slot]) colors[slot] = args[slot];

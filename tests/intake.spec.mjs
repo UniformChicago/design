@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { SITE } from "./support/browser.mjs";
 
 // "Tell us about your move": the intake path end to end, its errors, autosave, history and the phone action.
-const url = SITE + "/workflows/";
+const url = SITE + "/playground/examples/multi-step-intake.html";
 const data = JSON.parse(readFileSync(new URL("../site/data/draftline.json", import.meta.url), "utf8"));
 const next = (page) => page.locator("#next");
 const choose = (page, name) => page.locator(`.u-intake__choice:has(input[value="${name}"])`).click();
@@ -44,7 +44,7 @@ test("a request goes from choice to confirmation without leaving the page", asyn
   await expect(done.locator(".u-intake__next li")).toHaveCount(3);
   await expect(done.getByRole("link", { name: "Go to the dashboard" })).toHaveAttribute(
     "href",
-    "dashboard.html",
+    "/playground/#status-dashboard",
   );
   await expect(page.locator("#request-form")).toBeHidden();
   await expect(page).toHaveURL(/#done$/);
@@ -56,7 +56,7 @@ test("each Edit link in the review jumps to its step and keeps the answers", asy
   await page.goto(url);
   await fillAll(page);
   for (const [section, heading, url] of [
-    ["Plan", "What are you planning?", /#step-1$|\/workflows\/$/],
+    ["Plan", "What are you planning?", /multi-step-intake\.html(?:#step-1)?$/],
     ["Area and budget", "Where and when?", /#step-2$/],
     ["Contact", "How can we reach you?", /#step-3$/],
   ]) {

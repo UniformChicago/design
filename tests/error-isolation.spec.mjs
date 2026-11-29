@@ -28,10 +28,9 @@ async function expectOthersWork(page) {
   await page.keyboard.press("Escape");
   await expect(page.locator("#property-context")).toBeHidden();
   const card = page.locator("[data-u-record]").first();
+  const expectedTitle = await card.locator(".u-card__title").textContent();
   await card.locator("[data-u-select]").click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText(
-    await card.locator(".u-card__title").innerText(),
-  );
+  await expect(page.locator("[data-u-selection-title]")).toHaveText(expectedTitle.trim());
 }
 
 const body = () => pattern("multi-step-intake") + pattern("searchable-collection") + pattern("map-list");
@@ -165,13 +164,18 @@ const connectMap = (page) =>
   });
 
 async function expectListWorks(page) {
+  // Below 64em the pinned Map | List switch chooses the list; the error card sits over the map's peek row.
+  const list = page.getByRole("radio", { name: "List", exact: true });
+  if (await page.locator(".u-map__views").isVisible()) {
+    await page.locator(".u-segmented__option").filter({ has: list }).click();
+    await expect(list).toBeChecked();
+  }
   await page.locator("#property-kind").selectOption("House");
   await expect(page.locator("[data-u-record]:not([hidden])")).toHaveCount(2);
   const card = page.locator("[data-u-record]:not([hidden])").first();
+  const expectedTitle = await card.locator(".u-card__title").textContent();
   await card.locator("[data-u-select]").click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText(
-    await card.locator(".u-card__title").innerText(),
-  );
+  await expect(page.locator("[data-u-selection-title]")).toHaveText(expectedTitle.trim());
 }
 
 test("a blocked map worker is reported once, shows the error state and leaves the list working", async ({

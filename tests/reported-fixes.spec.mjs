@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
-import { SITE } from "./support/browser.mjs";
+import { SITE, showPhoneList } from "./support/browser.mjs";
 const site = SITE;
 
 test("calculator stays finite and complete at extreme inputs", async ({ page }) => {
   const errors = [];
   page.on("pageerror", (error) => errors.push(error.message));
-  await page.goto(`${site}/workflows/calculator.html`);
+  await page.goto(`${site}/playground/examples/calculator.html`);
   await expect(page.locator("#calc-payment")).toHaveText(/\$[\d,]+/);
   for (const [price, rate, down, valid = true] of [
     ["342,000", "6.5", 20],
@@ -37,7 +37,7 @@ test("calculator stays finite and complete at extreme inputs", async ({ page }) 
 });
 
 test("document dialogs preserve table row heights and return focus", async ({ page }) => {
-  await page.goto(`${site}/workflows/workspace.html`);
+  await page.goto(`${site}/playground/examples/searchable-collection.html`);
   const rows = page.locator("[data-u-row]");
   const before = await rows.evaluateAll((items) => items.map((item) => item.getBoundingClientRect().height));
   const trigger = page.getByRole("button", { name: /Review items/ });
@@ -56,7 +56,7 @@ test("property arrow keys select adjacent filtered results", async ({ page }) =>
   );
   // Arrow keys walk a list that stays reachable, which on a phone it is not while the sheet is open.
   await page.setViewportSize({ width: 1000, height: 800 });
-  await page.goto(`${site}/workflows/map.html`);
+  await page.goto(`${site}/playground/examples/map-list.html`);
   const first = page.locator('[data-u-select="courtyard"]');
   await first.focus();
   await page.keyboard.press("ArrowDown");
@@ -76,7 +76,7 @@ test("docs slider fill updates and map demo has working price markers", async ({
   await page.evaluate(() => document.fonts.ready);
   for (const theme of ["dark", "light"]) {
     await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);
-    await page.locator("#install").screenshot({ path: test.info().outputPath(`overview-${theme}.png`) });
+    await page.locator("#get-started").screenshot({ path: test.info().outputPath(`overview-${theme}.png`) });
   }
   // The demos live on the components page.
   await page.goto(`${site}/components/`);
@@ -100,7 +100,8 @@ test("fullscreen sample photos remain labeled and captions clear the viewport ed
   await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
     route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
   );
-  await page.goto(`${site}/workflows/map.html`);
+  await page.goto(`${site}/playground/examples/map-list.html`);
+  await showPhoneList(page);
   await page.locator('[data-u-select="courtyard"]').click();
   await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
   const gallery = page.getByRole("dialog", { name: "Property photo gallery" });

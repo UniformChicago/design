@@ -3,7 +3,7 @@ Copyright 2026 Uniform Real Estate LLC
 
 Code is licensed under the Apache License, Version 2.0 (LICENSE). That covers the sources in
 agent/, atmosphere/, build/, catalog/, components/, gallery/, interactions/, patterns/, scripts/,
-site/, tests/, tokens/ and workflows/, and everything generated from them in dist/: the stylesheets
+site/, skills/, tests/, tokens/ and workflows/, and everything generated from them in dist/: the stylesheets
 (*.css), scripts (*.js, *.mjs), type declarations, catalog and manifest.
 
 Brand assets (brand/svg/, and the logos and marks in dist/svg/) are not licensed: see LICENSE-BRAND.

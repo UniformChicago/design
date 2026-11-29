@@ -59,7 +59,7 @@ A listing agent's views and saves this week, a market summary with median price,
 
 - Terms
 - Values
-- --u-stat-min (smallest column, default 10rem)
+- --u-stat-min (smallest column, default 12rem)
 - data-u-density on an ancestor
 
 ## Dependencies
@@ -80,44 +80,6 @@ A listing agent's views and saves this week, a market summary with median price,
 - `u-sr`
 - `u-stat__note`
 
-## Markup
+## Example markup
 
-```html
-<dl class="u-stats">
-  <div class="u-stat">
-    <dt>Active listings</dt>
-    <dd>128</dd>
-    <dd class="u-stat__delta" data-u-trend="up" data-u-tone="positive">
-      <span><span class="u-sr">Up </span>+4.2% since last month</span>
-    </dd>
-  </div>
-  <div class="u-stat">
-    <dt>Days on market</dt>
-    <dd>41</dd>
-    <dd class="u-stat__delta" data-u-trend="down">
-      <span><span class="u-sr">Down </span>−3 days since last month</span>
-    </dd>
-  </div>
-  <div class="u-stat">
-    <dt>Closed this quarter</dt>
-    <dd data-u-state="unknown">Unknown</dd>
-    <dd class="u-stat__note">Counts arrive after month end</dd>
-  </div>
-  <div class="u-stat">
-    <dt>Pending fees</dt>
-    <dd data-u-state="zero"><span aria-hidden="true">$0</span><span class="u-sr">$0, none</span></dd>
-  </div>
-  <div class="u-stat">
-    <dt>Referral volume</dt>
-    <dd data-u-state="not-applicable">Not applicable</dd>
-  </div>
-  <div class="u-stat">
-    <dt>Wire reference</dt>
-    <dd data-u-state="withheld">Withheld</dd>
-  </div>
-  <div class="u-stat" aria-busy="true">
-    <dt>Saved searches</dt>
-    <dd>Loading</dd>
-  </div>
-</dl>
-```
+Read `dist/catalog/stats.markup.html` from the same installed kit, or request `get_component` with `{ id: "stats", detail: "full" }`. Load the example only when implementing this entry.

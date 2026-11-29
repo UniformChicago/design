@@ -40,7 +40,7 @@ const stringsSource = readFileSync(new URL("../../interactions/strings.js", impo
 // the page's scripts write after load, so tests can prove none of them came from outside the catalog.
 export async function speak(page, name) {
   const { tag, dir, kind } = LOCALES[name];
-  await page.route(/\/workflows\/[^?]*$/, async (route) => {
+  await page.route(/\/(?:workflows|playground\/examples)\/[^?]*$/, async (route) => {
     if (route.request().resourceType() !== "document") return route.fallback();
     const response = await route.fetch();
     const body = (await response.text()).replace(/<html lang="[^"]*"/, `<html lang="${tag}" dir="${dir}"`);

@@ -89,7 +89,7 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Agent surfaces](https://design.uniformrealestate.com/agent/): Where each surface lives and how to use it.
 - [shadcn registry](https://design.uniformrealestate.com/dist/shadcn/registry.json): Theme items that map Uniform roles to shadcn variables.
 - [Custom Elements Manifest](https://design.uniformrealestate.com/dist/custom-elements.json): Scripts, globals and custom elements.
-- [Full text](https://design.uniformrealestate.com/llms-full.txt): All of this site's agent documentation in one file.
+- [Full text](https://design.uniformrealestate.com/llms-full.txt): All of this site's agent documentation in one large file; read the index and one entry first.
 
 ## Components
 
@@ -100,6 +100,7 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Carousel](https://design.uniformrealestate.com/dist/llms/components/carousel.md): Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.
 - [Charts](https://design.uniformrealestate.com/dist/llms/components/charts.md): Bar, stacked bar, line and sparkline charts drawn from data as SVG, with a legend and a text alternative.
 - [Checkbox and radio](https://design.uniformrealestate.com/dist/llms/components/choice.md): Choose any or one of a few options with native checkboxes and radio buttons, each inside its label.
+- [Code examples](https://design.uniformrealestate.com/dist/llms/components/code-block.md): Present selectable source or a command with optional copy actions and manual-copy recovery.
 - [Combobox](https://design.uniformrealestate.com/dist/llms/components/combobox.md): Suggest areas and addresses as the user types, from the page's datalist or the application's asynchronous search, with focus kept in the input.
 - [Context menu](https://design.uniformrealestate.com/dist/llms/components/context-menu.md): Offer contextual actions through a native popover.
 - [Date and range](https://design.uniformrealestate.com/dist/llms/components/date.md): Enter a date, time or date range with the browser's native inputs, styled as fields.
@@ -123,14 +124,14 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Progress](https://design.uniformrealestate.com/dist/llms/components/progress.md): Show task completion without relying on color.
 - [Property facts](https://design.uniformrealestate.com/dist/llms/components/property.md): Present property information without assuming listing or map services.
 - [Agent review](https://design.uniformrealestate.com/dist/llms/components/review.md): Review work an AI agent did on someone's behalf: approve, edit or reject with the effect stated first, see what changed, see who produced it, and undo an approval.
-- [Search field](https://design.uniformrealestate.com/dist/llms/components/search.md): A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
+- [Search field](https://design.uniformrealestate.com/dist/llms/components/search.md): A search input with shared smooth corners, a search icon, a clear button and an optional submit button, legible on glass.
 - [Segmented control](https://design.uniformrealestate.com/dist/llms/components/segmented.md): Pick one of two to five views or modes from a single track of segments, built from native radio buttons.
 - [Select](https://design.uniformrealestate.com/dist/llms/components/select.md): Choose one option using native keyboard and form behavior, with a styled picker where the browser supports appearance: base-select.
 - [Sheet and drawer](https://design.uniformrealestate.com/dist/llms/components/sheet.md): Slide a panel over the page: a draggable bottom sheet on a phone, a drawer on a wider screen, inline content without a script.
 - [Skeleton and loading](https://design.uniformrealestate.com/dist/llms/components/skeleton.md): Hold the layout of content on its way with placeholder shapes, and time loading indicators so fast answers never flash.
 - [Slider](https://design.uniformrealestate.com/dist/llms/components/slider.md): Choose a value in a range with a native range input, with a 44px hit area on touch screens.
 - [Stats](https://design.uniformrealestate.com/dist/llms/components/stats.md): Show a few headline numbers with their change and the period it compares, including the four kinds of empty value.
-- [Tag and status](https://design.uniformrealestate.com/dist/llms/components/status.md): Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.
+- [Tag and status](https://design.uniformrealestate.com/dist/llms/components/status.md): Short labels for listing facts and record status.
 - [Switch](https://design.uniformrealestate.com/dist/llms/components/switch.md): Turn a setting on or off at once with a native checkbox exposed as a switch.
 - [Data table](https://design.uniformrealestate.com/dist/llms/components/table.md): Display comparable records with column and row semantics, and fit them to a narrow screen by one of two documented choices.
 - [Tabs](https://design.uniformrealestate.com/dist/llms/components/tabs.md): Show one of several related panels at a time, named by tabs, with every panel readable in order without a script.
@@ -156,10 +157,12 @@ Then open the page in a browser at phone and desktop width, in light and dark, a
 - [Atmosphere](https://design.uniformrealestate.com/dist/llms/foundations/atmosphere.md): The optional animated contour background canvas.
 - [Base](https://design.uniformrealestate.com/dist/llms/foundations/base.md): Element defaults scoped to .u-root: text, links, focus and form cursors.
 - [Brand dot](https://design.uniformrealestate.com/dist/llms/foundations/brand-dot.md): The brand dot: a drawn circle, never a typed period.
+- [Corners](https://design.uniformrealestate.com/dist/llms/foundations/corner.md): Smooth corners with a rounded fallback; components retain ownership of shape and nested geometry.
 - [Glass material](https://design.uniformrealestate.com/dist/llms/foundations/glass.md): A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.
 - [Group label](https://design.uniformrealestate.com/dist/llms/foundations/group-label.md): The quiet name over a group of links or rows: sentence case, muted, no fill.
 - [Layout primitives](https://design.uniformrealestate.com/dist/llms/foundations/layout.md): Token-driven composition: stacks, clusters, grids and sidebars that any block can sit in.
 - [Media object](https://design.uniformrealestate.com/dist/llms/foundations/media-object.md): An icon beside a title and description: the one rule for every icon and text row.
+- [Horizontal overflow](https://design.uniformrealestate.com/dist/llms/foundations/overflow.md): A bounded native scrolling surface with focus clearance, without changing the controls inside.
 - [Reset](https://design.uniformrealestate.com/dist/llms/foundations/reset.md): Box sizing, the hidden attribute and reduced motion inside .u-root.
 - [Site shell](https://design.uniformrealestate.com/dist/llms/foundations/site-shell.md): Sticky site header, page width and main spacing for documentation-style sites.
 - [Theme roles](https://design.uniformrealestate.com/dist/llms/foundations/theme.md): Semantic roles for every brand, mode and contrast level, generated into tokens.css from tokens/, and the status marker that gives each status role a shape and a glyph as well as a hue.

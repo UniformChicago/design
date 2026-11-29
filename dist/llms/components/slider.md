@@ -65,7 +65,7 @@ A mortgage down-payment share, a commute time, the search radius around a place.
 
 ## Limitations
 
-- The filled track needs interactions.js; without it the track shows a neutral fill.
+- The filled track and live text readout need interactions.js. Author the associated output hidden so it appears only when synchronized; without script, the native range remains usable and announces its current value.
 - No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
@@ -77,7 +77,7 @@ A mortgage down-payment share, a commute time, the search radius around a place.
 
 ```html
 <div class="u-field">
-  <label for="slider-demo">Estimated amount</label>
+  <label for="slider-demo">Estimated amount <output for="slider-demo" hidden>50</output></label>
   <input type="range" id="slider-demo" class="u-slider" min="0" max="100" value="50" />
 </div>
 <div class="u-field">

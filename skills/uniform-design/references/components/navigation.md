@@ -67,12 +67,6 @@ The side rail of the agent or investor workspace, with a skip link at the top of
 
 - `u-nav`
 
-## Markup
+## Example markup
 
-```html
-<nav class="u-nav" aria-label="Draftline">
-  <a href="#navigation" aria-current="page"><span>Overview</span></a>
-  <a href="#navigation"><span>Listings</span></a>
-  <a href="#navigation"><span>Deals</span></a>
-</nav>
-```
+Read `dist/catalog/navigation.markup.html` from the same installed kit, or request `get_component` with `{ id: "navigation", detail: "full" }`. Load the example only when implementing this entry.

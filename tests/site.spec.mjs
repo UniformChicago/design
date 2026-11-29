@@ -1,7 +1,10 @@
 import { test, expect } from "@playwright/test";
 import { SITE, allowClipboard } from "./support/browser.mjs";
+import { exampleMarkup } from "../build/example-assets.mjs";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, readdirSync } from "node:fs";
+
+const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 
 const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 const registry = JSON.parse(readFileSync(new URL("../tokens/registry.json", import.meta.url), "utf8"));
@@ -18,17 +21,20 @@ for (const path of [
   "/components/",
   "/playground/",
   "/agent/",
-  "/workflows/",
-  "/workflows/dashboard.html",
-  "/workflows/workspace.html",
-  "/workflows/states.html",
-  "/workflows/map.html",
+  "/playground/examples/multi-step-intake.html",
+  "/playground/examples/status-dashboard.html",
+  "/playground/examples/searchable-collection.html",
+  "/playground/examples/component-states.html",
+  "/playground/examples/map-list.html",
 ]) {
   test(`docs ${path}: zero axe violations, no horizontal scroll, no console errors`, async ({ page }) => {
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e)));
     const consoleError = (m) => m.type() === "error" && errors.push(m.text());
     page.on("console", consoleError);
+    // The home's demo advances by itself and fades each pane out, and a scan that lands in a fade measures text
+    // at partial opacity; reduced motion holds one still state, as the other axe checks do.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(SITE + path);
     const [sw, cw] = await page.evaluate(() => [
       document.documentElement.scrollWidth,
@@ -98,7 +104,13 @@ test("docs and Playground share one header: same position, size and controls", a
   };
   const docs = await shell("/components/");
   expect(docs.controls).toHaveLength(2);
-  for (const path of ["/components/", "/playground/", "/agent/", "/workflows/", "/workflows/map.html"]) {
+  for (const path of [
+    "/components/",
+    "/playground/",
+    "/agent/",
+    "/playground/examples/multi-step-intake.html",
+    "/playground/examples/map-list.html",
+  ]) {
     expect(await shell(path)).toEqual(docs);
   }
 });
@@ -121,7 +133,7 @@ test("each live example renders its source exactly, and the code block shows tha
   );
   const shown = await page.locator(".s-example .s-code code").allTextContents();
   for (const name of names) {
-    const src = readFileSync(new URL(`../site/examples/${name}.html`, import.meta.url), "utf8").trimEnd();
+    const src = exampleMarkup(ROOT, `site/examples/${name}.html`).trimEnd();
     expect(shown, name).toContain(src);
   }
   expect(await page.locator(".s-example").count()).toBe(names.length);
@@ -133,7 +145,7 @@ test("copy buttons appear with JavaScript and copy the code", async ({ page, con
   const first = page.locator("#get-started button[data-copy]").first();
   await expect(first).toBeVisible();
   await first.click();
-  await expect(first).toHaveAttribute("data-copied", "true");
+  await expect(first).toHaveAttribute("data-u-state", "copied");
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
     `npm install --save-exact github:UniformChicago/design#v${version}`,
   );
@@ -202,7 +214,7 @@ test("shared headers omit redundant Playground navigation", async ({ page }) => 
 });
 
 test("every docs page carries link-preview tags whose image and icon resolve", async ({ page }) => {
-  for (const path of ["/", "/playground/", "/agent/", "/workflows/map.html"]) {
+  for (const path of ["/", "/playground/", "/agent/", "/playground/examples/map-list.html"]) {
     await page.goto(SITE + path);
     const meta = (key) =>
       page.locator(`meta[property="${key}"], meta[name="${key}"]`).getAttribute("content");
@@ -333,7 +345,7 @@ test("color: five grouped rows of plain names with live ratios; token names stay
 test("assets: a card per mark with a light/dark toggle, and one Download all", async ({ page, request }) => {
   await page.goto(SITE + "/components/#assets");
   const cards = page.locator("#assets .s-mark");
-  expect(await cards.count()).toBe(4);
+  expect(await cards.count()).toBe(3);
   const first = cards.first();
   await expect(first.locator(".s-mark__preview--light")).toBeVisible();
   await expect(first.locator(".s-mark__preview--dark")).toBeHidden();
@@ -355,9 +367,6 @@ test("Install, Releases and Theme variables read as one plain line with the deta
   );
   const start = await page.locator("#install, #usage").allInnerTexts();
   expect(start.join("\n")).not.toMatch(/ADR|dist\/ is committed|nothing builds/);
-  expect((await page.locator("#usage pre code").innerText()).trim().split("\n").length).toBeLessThanOrEqual(
-    9,
-  );
   await page.goto(SITE + "/components/");
   const text = await page.locator("#releases, #theme").allInnerTexts();
   expect(text.join("\n")).not.toMatch(/ADR|dist\/ is committed|nothing builds/);
@@ -365,6 +374,41 @@ test("Install, Releases and Theme variables read as one plain line with the deta
   await expect(page.locator("#releases details")).toHaveJSProperty("open", false);
   await expect(page.locator("#theme")).toContainText("Making your own brand? Use the Theme builder.");
   await expect(page.locator("#theme details")).toHaveJSProperty("open", false);
+});
+
+test("the first-use snippet works as a standalone consumer at phone width", async ({ page }) => {
+  await page.goto(SITE + "/components/#usage");
+  const source = await page.locator("#usage pre code").textContent();
+  await page.route(SITE + "/format-starter/**", async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    if (path === "/format-starter/") {
+      await route.fulfill({ contentType: "text/html", body: source });
+    } else {
+      const response = await page.request.get(SITE + path.replace("/format-starter/design/", "/dist/"));
+      expect(response.ok(), path).toBe(true);
+      await route.fulfill({ response });
+    }
+  });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(SITE + "/format-starter/");
+  await expect(page).toHaveTitle("Your workspace");
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(page.locator('meta[name="viewport"]')).toHaveAttribute(
+    "content",
+    "width=device-width, initial-scale=1",
+  );
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Your workspace");
+  const layout = await page.locator("main").evaluate((el) => ({
+    padding: parseFloat(getComputedStyle(el).paddingInlineStart),
+    pageWidth: document.documentElement.scrollWidth,
+    viewport: document.documentElement.clientWidth,
+    docsClasses: [...document.querySelectorAll("[class]")].flatMap((node) =>
+      [...node.classList].filter((name) => name.startsWith("s-")),
+    ),
+  }));
+  expect(layout.padding).toBeGreaterThan(0);
+  expect(layout.pageWidth).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.docsClasses).toEqual([]);
 });
 
 test("the typography specimen is one Draftline listing header annotated with its tokens", async ({

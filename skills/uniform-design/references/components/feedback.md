@@ -76,15 +76,6 @@ A saved search confirmation, a warning that a listing changed, an error above a 
 - `u-button--quiet`
 - `u-callout--danger`
 
-## Markup
+## Example markup
 
-```html
-<p class="u-callout">Showings start Saturday at 10:00 AM.</p>
-<p class="u-callout u-callout--success">Offer saved for The Northfield Brick Bungalow.</p>
-<div class="u-callout u-callout--warning">
-  <strong class="u-callout__lead">Two documents expire this week.</strong>
-  <p>Renew them before the closing date.</p>
-  <div class="u-callout__action"><a class="u-button u-button--quiet" href="#">Review documents</a></div>
-</div>
-<p class="u-callout u-callout--danger">The inspection report could not be attached.</p>
-```
+Read `dist/catalog/feedback.markup.html` from the same installed kit, or request `get_component` with `{ id: "feedback", detail: "full" }`. Load the example only when implementing this entry.

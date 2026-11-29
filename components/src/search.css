@@ -1,4 +1,4 @@
-/* Search field: a native search input in a pill, with a leading search icon, an optional clear button and
+/* Search field: a native search input with shared smooth corners, with a leading search icon, an optional clear button and
    an optional submit button. Without script it is a plain search form; with script the clear button appears
    once there is text. The icon and the clear button overlap the input's padding, so the input itself draws
    the boundary and the focus ring.
@@ -31,18 +31,25 @@
   box-sizing: border-box;
   min-inline-size: 0;
   inline-size: 100%;
-  min-block-size: var(--u-density-control);
+  min-block-size: max(var(--u-density-control), var(--u-target-coarse));
   margin: 0;
   padding-block: 0;
   padding-inline: var(--u-space-4) calc(var(--u-target-coarse) + var(--u-space-2));
   border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: 400 var(--u-font-size-body)/var(--u-line-height-normal) var(--u-font-sans);
   text-overflow: ellipsis;
   -webkit-appearance: none;
   appearance: none;
+}
+
+@supports (corner-shape: squircle) {
+  .u-search__input {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-search__icon + .u-search__input {
@@ -71,7 +78,14 @@
 .u-search > .u-button {
   flex: none;
   margin-inline-start: var(--u-space-2);
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-search > .u-button {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* The kit draws its own clear button once the script runs; until then the browser's own stays. */
@@ -102,5 +116,23 @@
 @media (forced-colors: active) {
   .u-search__icon {
     color: CanvasText;
+  }
+}
+
+.u-search__input:disabled,
+.u-search__input:read-only {
+  background: var(--u-color-surface-raised);
+}
+
+.u-search__input:disabled {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+  border-style: dashed;
+}
+
+@supports (corner-shape: squircle) {
+  .u-search__input,
+  .u-search > .u-button {
+    corner-shape: var(--u-corner-shape);
   }
 }

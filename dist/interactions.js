@@ -127,17 +127,44 @@
     });
   }
   {
-    register("slider", 'input.u-slider[type="range"]', (slider, { listen }) => {
+    register("slider", 'input.u-slider[type="range"]', (slider, { listen, cleanups }) => {
+      const progressBefore = slider.style.getPropertyValue("--u-slider-progress");
+      const outputs = slider.id
+        ? [...slider.ownerDocument.querySelectorAll("output[for]")]
+            .filter((output) => output.getAttribute("for").trim() === slider.id)
+            .map((output) => [output, output.value, output.hidden])
+        : [];
       const update = () => {
         const min = Number(slider.min) || 0;
         const max = slider.max === "" ? 100 : Number(slider.max);
         const progress =
           max > min ? Math.max(0, Math.min(100, ((Number(slider.value) - min) / (max - min)) * 100)) : 0;
         slider.style.setProperty("--u-slider-progress", `${progress}%`);
+        outputs.forEach(([output]) => {
+          output.value = slider.value;
+          output.hidden = false;
+        });
       };
       update();
       listen(slider, "input", update);
       listen(slider, "change", update);
+      let resetTimer;
+      if (slider.form)
+        listen(slider.form, "reset", (event) => {
+          root.clearTimeout(resetTimer);
+          resetTimer = root.setTimeout(() => {
+            if (!event.defaultPrevented) update();
+          }, 0);
+        });
+      cleanups.push(() => {
+        root.clearTimeout(resetTimer);
+        if (progressBefore) slider.style.setProperty("--u-slider-progress", progressBefore);
+        else slider.style.removeProperty("--u-slider-progress");
+        outputs.forEach(([output, value, hidden]) => {
+          output.value = value;
+          output.hidden = hidden;
+        });
+      });
     });
   }
   {
@@ -286,6 +313,7 @@
           dialog.focus({ preventScroll: true, focusVisible: false });
         }
         place();
+        root.requestAnimationFrame(guard("viewer", place));
       };
       const place = () => {
         if (!dialog.open || !matches(PHONE)) return;
@@ -473,12 +501,19 @@
     });
     const DEFAULT_ACCEPT = ".pdf";
     const DEFAULT_MAX = 5 * 1024 * 1024;
-    register("file", "[data-u-file]", (field, { scope, options, listen }) => {
+    register("file", "[data-u-file]", (field, { scope, options, listen, cleanups }) => {
       const ids = (field.getAttribute("aria-describedby") || "").split(/\s+/);
       const output = ids
         .map((id) => scope.querySelector(`#${CSS.escape(id)}`))
         .find((el) => el?.getAttribute("role") === "status");
       if (!output) return;
+      const original = {
+        invalid: field.getAttribute("aria-invalid"),
+        message: field.validity?.customError ? field.validationMessage : "",
+        text: output.textContent,
+        nodes: [...(output.childNodes || [])],
+        state: output.dataset.uState,
+      };
       const t = translate(field, options);
       const accept = (field.getAttribute("accept") || DEFAULT_ACCEPT)
         .split(",")
@@ -506,7 +541,7 @@
           maximumFractionDigits: 1,
         }).format(max / (1024 * 1024)),
       });
-      listen(field, "change", () => {
+      const update = () => {
         const file = field.files?.[0];
         const valid = !file || (takes(file) && file.size <= max);
         field.setAttribute("aria-invalid", String(!valid));
@@ -523,6 +558,25 @@
                 }).format(file.size / 1024),
               })
             : t("file.rejected", limits());
+      };
+      listen(field, "change", update);
+      let resetTimer;
+      if (field.form)
+        listen(field.form, "reset", (event) => {
+          root.clearTimeout(resetTimer);
+          resetTimer = root.setTimeout(() => {
+            if (!event.defaultPrevented) update();
+          }, 0);
+        });
+      cleanups.push(() => {
+        root.clearTimeout(resetTimer);
+        field.setCustomValidity(original.message);
+        if (original.invalid === null) field.removeAttribute("aria-invalid");
+        else field.setAttribute("aria-invalid", original.invalid);
+        if (original.nodes.length) output.replaceChildren(...original.nodes);
+        else output.textContent = original.text;
+        if (original.state === undefined) delete output.dataset.uState;
+        else output.dataset.uState = original.state;
       });
     });
   }
@@ -720,6 +774,143 @@
         for (const slide of slides) slide.removeAttribute("aria-label");
       });
       carousel.dataset.uReady = "";
+    });
+  }
+  {
+    strings({
+      "code-block.copied": "Copied to clipboard.",
+      "code-block.label": "Copied",
+      "code-block.failed": "Could not copy. The code is selected; use your device’s copy command.",
+      "code-block.unavailable": "Copy failed. Select the text and copy it manually.",
+    });
+    const copies = new WeakMap();
+    const sourceText = (source) =>
+      typeof source === "string" ? source : (source?.value ?? source?.textContent ?? "");
+    function resetCopy(button) {
+      const record = copies.get(button);
+      if (!record) return;
+      record.active = false;
+      root.clearTimeout(record.timer);
+      root.clearTimeout(record.announcement);
+      if (record.label) record.label.textContent = record.text;
+      if (record.icon) record.icon.setAttribute("href", record.href);
+      if (record.busy === null) button.removeAttribute("aria-busy");
+      else button.setAttribute("aria-busy", record.busy);
+      button.removeAttribute("data-u-state");
+      copies.delete(button);
+    }
+    async function copyCode(button, source, options = {}) {
+      if (!source || button.disabled || button.getAttribute("aria-disabled") === "true") return false;
+      resetCopy(button);
+      const doc = button.ownerDocument;
+      const text = sourceText(source);
+      const t = translate(button, options);
+      const label = button.querySelector(".u-code-block__copy-label");
+      const icon = button.querySelector("use");
+      const record = {
+        active: true,
+        label,
+        text: label?.textContent,
+        icon,
+        href: icon?.getAttribute("href"),
+        busy: button.getAttribute("aria-busy"),
+      };
+      copies.set(button, record);
+      button.setAttribute("aria-busy", "true");
+      const valid = () =>
+        record.active &&
+        button.isConnected !== false &&
+        (options.valid?.() ?? true) &&
+        sourceText(source) === text;
+      let ok = false;
+      try {
+        if (!root.navigator?.clipboard?.writeText) throw new Error("Clipboard unavailable");
+        await root.navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        if (!valid()) {
+          if (copies.get(button) === record) resetCopy(button);
+          return false;
+        }
+        const area = doc.createElement("textarea");
+        area.className = "u-sr";
+        area.value = text;
+        area.readOnly = true;
+        const focused = doc.activeElement;
+        (doc.querySelector("dialog[open]") || doc.body).append(area);
+        area.select();
+        try {
+          ok = !!doc.execCommand?.("copy");
+        } catch {}
+        area.remove();
+        focused?.focus({ preventScroll: true });
+      }
+      if (!valid()) {
+        if (copies.get(button) === record) resetCopy(button);
+        return false;
+      }
+      if (record.busy === null) button.removeAttribute("aria-busy");
+      else button.setAttribute("aria-busy", record.busy);
+      let selected = false;
+      if (!ok && typeof source !== "string") {
+        for (let node = source.parentElement; node; node = node.parentElement)
+          if (node.tagName === "DETAILS") node.open = true;
+        const focus = source.closest("pre") || source;
+        if (!focus.hasAttribute("tabindex")) focus.tabIndex = -1;
+        focus.focus();
+        if (typeof source.select === "function") source.select();
+        else {
+          const range = doc.createRange();
+          range.selectNodeContents(source);
+          const selection = doc.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+        }
+        selected = true;
+      }
+      const status = options.status || doc.getElementById(button.dataset.uCopyStatus || "s-status");
+      if (status) {
+        status.textContent = "";
+        record.announcement = root.setTimeout(() => {
+          if (valid())
+            status.textContent = t(
+              ok ? "code-block.copied" : selected ? "code-block.failed" : "code-block.unavailable",
+            );
+        }, 30);
+      }
+      if (ok) {
+        button.dataset.uState = "copied";
+        if (label) label.textContent = t("code-block.label");
+        if (icon && record.href)
+          icon.setAttribute("href", record.href.replace(/u-icon-(copy|link)/, "u-icon-check"));
+      }
+      record.timer = root.setTimeout(() => {
+        if (copies.get(button) === record) resetCopy(button);
+      }, 1500);
+      return ok;
+    }
+    api.copyCode = copyCode;
+    register("code-block", "[data-u-copy]", (button, { options, listen, cleanups }) => {
+      const hidden = button.hidden;
+      const doc = button.ownerDocument;
+      let status = doc.getElementById(button.dataset.uCopyStatus || "s-status");
+      let owned;
+      if (!status) {
+        status = doc.createElement("span");
+        status.className = "u-sr";
+        status.setAttribute("role", "status");
+        button.after(status);
+        owned = status;
+      }
+      button.hidden = false;
+      listen(button, "click", () =>
+        copyCode(button, doc.getElementById(button.dataset.uCopy), { ...options, status }),
+      );
+      cleanups.push(() => {
+        resetCopy(button);
+        button.hidden = hidden;
+        owned?.remove();
+      });
     });
   }
   {
@@ -2045,29 +2236,44 @@
         const input = search.querySelector(".u-search__input");
         const clear = search.querySelector(".u-search__clear");
         if (!input || !clear) return;
+        const editable = () => !input.disabled && !input.readOnly;
         const sync = () => {
-          clear.hidden = !input.value;
+          clear.hidden = !input.value || !editable();
         };
         listen(input, "input", sync);
         listen(input, "change", sync);
         listen(clear, "click", () => {
+          if (!editable()) return;
           input.value = "";
           input.dispatchEvent(new Event("input", { bubbles: true }));
           sync();
           input.focus();
         });
         listen(input, "keydown", (event) => {
-          if (event.key !== "Escape" || !input.value || input.getAttribute("role") === "combobox") return;
+          if (event.key !== "Escape" || !editable() || !input.value || input.getAttribute("role") === "combobox")
+            return;
           event.preventDefault();
           clear.click();
         });
-        if (input.form) listen(input.form, "reset", () => setTimeout(sync));
+        let resetTimer;
+        if (input.form)
+          listen(input.form, "reset", (event) => {
+            root.clearTimeout(resetTimer);
+            resetTimer = root.setTimeout(() => {
+              if (!event.defaultPrevented) sync();
+            }, 0);
+          });
+        const observer = root.MutationObserver ? new root.MutationObserver(sync) : null;
+        observer?.observe(input, { attributes: true, attributeFilter: ["disabled", "readonly"] });
         clear.disabled = false;
         sync();
         search.dataset.uReady = "";
         cleanups.push(() => {
+          root.clearTimeout(resetTimer);
+          observer?.disconnect();
           delete search.dataset.uReady;
           clear.disabled = true;
+          clear.hidden = true;
         });
       },
       (search) => {
@@ -2361,6 +2567,11 @@
           list.className = "u-tabs__list";
           tabs.prepend(list);
         }
+        const addedOverflow = !list.classList.contains("u-overflow");
+        list.classList.add("u-overflow");
+        cleanups.push(() => {
+          if (addedOverflow) list.classList.remove("u-overflow");
+        });
         list.setAttribute("role", "tablist");
         const label = tabs.dataset.uTabsLabel;
         if (label && !list.hasAttribute("aria-label")) list.setAttribute("aria-label", label);

@@ -9,19 +9,20 @@ import { routes } from "../../build/patterns.mjs";
 export const EXCLUDED = [
   { test: (u) => u.startsWith("/dist/"), why: "distributed copies of pages listed elsewhere" },
   { test: (u) => u.startsWith("/gallery/"), why: "redirect to the Playground" },
+  { test: (u) => u === "/starter-astro/", why: "redirect to /starter/ (a meta refresh, nothing to measure)" },
   { test: (u) => /^\/playground\/img\//.test(u), why: "image host page, not a page" },
   {
     test: (u) => u.startsWith("/playground/preview/"),
     why: "frames shown inside the Playground; captured by deep link",
   },
-  { test: (u) => u.startsWith("/workflows/previews/"), why: "frames embedded in the workflow pages" },
+  { test: (u) => u.startsWith("/playground/previews/"), why: "frames embedded in the workflow pages" },
 ];
 
 export function exclusion(url) {
   return EXCLUDED.find((rule) => rule.test(url));
 }
 
-// Every built .html file as its site URL ("/docs/card/", "/workflows/map.html").
+// Every built .html file as its site URL ("/docs/card/", "/playground/examples/map-list.html").
 export function builtUrls(siteDir) {
   const found = [];
   const walk = (dir) => {
@@ -44,9 +45,9 @@ const groupOf = (url) => {
   if (url === "/docs/") return "docs-index";
   if (url.startsWith("/docs/")) return "reference";
   if (/^\/(theme|icons|agent)\//.test(url)) return "tools";
+  if (/^\/playground\/examples\/property-/.test(url)) return "property";
+  if (url.startsWith("/playground/examples/")) return "examples";
   if (url.startsWith("/playground/")) return "playground";
-  if (/^\/workflows\/property-/.test(url)) return "property";
-  if (url.startsWith("/workflows/")) return "workflows";
   return "other";
 };
 
@@ -56,7 +57,7 @@ export const GROUPS = [
   "components",
   "tools",
   "playground",
-  "workflows",
+  "examples",
   "property",
   "docs-index",
   "reference",

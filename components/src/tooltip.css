@@ -7,12 +7,19 @@
   max-inline-size: min(18rem, calc(100vw - 16px));
   padding: var(--u-space-1) var(--u-space-2);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
   box-shadow: var(--u-elevation-2);
   font: 400 var(--u-font-size-small) / var(--u-line-height-snug) var(--u-font-sans);
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-tooltip {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* A tooltip written without the popover attribute (a browser without popover support keeps it inline) is

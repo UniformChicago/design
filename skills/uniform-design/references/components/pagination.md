@@ -68,20 +68,6 @@ The foot of search results, the sold-homes history and the agent directory: any 
 - `u-pagination__status`
 - `u-pagination__next`
 
-## Markup
+## Example markup
 
-```html
-<nav class="u-pagination" aria-label="Pagination">
-  <ul>
-    <li><a class="u-pagination__prev" href="#page-2" rel="prev">Previous</a></li>
-    <li><a href="#page-1">1</a></li>
-    <li><a href="#page-2">2</a></li>
-    <li><a href="#page-3" aria-current="page">3</a></li>
-    <li><a href="#page-4">4</a></li>
-    <li class="u-pagination__gap" aria-hidden="true">…</li>
-    <li><a href="#page-12">12</a></li>
-    <li class="u-pagination__status">Page 3 of 12</li>
-    <li><a class="u-pagination__next" href="#page-4" rel="next">Next</a></li>
-  </ul>
-</nav>
-```
+Read `dist/catalog/pagination.markup.html` from the same installed kit, or request `get_component` with `{ id: "pagination", detail: "full" }`. Load the example only when implementing this entry.

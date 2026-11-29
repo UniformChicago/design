@@ -65,7 +65,7 @@ A mortgage down-payment share, a commute time, the search radius around a place.
 
 ## Limitations
 
-- The filled track needs interactions.js; without it the track shows a neutral fill.
+- The filled track and live text readout need interactions.js. Author the associated output hidden so it appears only when synchronized; without script, the native range remains usable and announces its current value.
 - No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ## Classes
@@ -73,15 +73,6 @@ A mortgage down-payment share, a commute time, the search radius around a place.
 - `u-field`
 - `u-slider`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-field">
-  <label for="slider-demo">Estimated amount</label>
-  <input type="range" id="slider-demo" class="u-slider" min="0" max="100" value="50" />
-</div>
-<div class="u-field">
-  <label for="slider-disabled">Down payment (locked)</label>
-  <input type="range" id="slider-disabled" class="u-slider" min="0" max="100" value="20" disabled />
-</div>
-```
+Read `dist/catalog/slider.markup.html` from the same installed kit, or request `get_component` with `{ id: "slider", detail: "full" }`. Load the example only when implementing this entry.

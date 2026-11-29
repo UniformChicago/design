@@ -1,0 +1,4 @@
+interface:
+  display_name: "Component Demo"
+  short_description: "Build polished previews with matching copyable code"
+  default_prompt: "Use $component-demo to build a focused, working component demonstration and verify its copied output."

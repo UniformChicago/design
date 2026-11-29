@@ -29,7 +29,8 @@ export function parseHex(text) {
 export function validate(state) {
   const errors = [];
   if (!state.name) errors.push({ field: "name", key: "theme.error.nameRequired" });
-  else if (!BRAND_NAME.test(state.name)) errors.push({ field: "name", key: "theme.error.name" });
+  else if (!BRAND_NAME.test(state.name) || state.name.length > 40)
+    errors.push({ field: "name", key: "theme.error.name" });
   for (const slot of SLOTS) {
     const text = (state.colors[slot] ?? "").trim();
     if (!text) {

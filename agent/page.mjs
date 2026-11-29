@@ -5,21 +5,13 @@ import { createDesignApi } from "./api.mjs";
 // Module scripts run after the deferred behavior files, so the core is ready to mount the tabs.
 globalThis.UniformInteractions?.mount(document);
 
+const copyStatus = document.getElementById("copy-status");
 for (const button of document.querySelectorAll("[data-a-copy]")) {
   button.hidden = false;
-  button.addEventListener("click", async () => {
-    const source = document.getElementById(button.dataset.aCopy);
-    try {
-      await navigator.clipboard.writeText(source.textContent.trim());
-      button.textContent = "Copied";
-    } catch {
-      const range = document.createRange();
-      range.selectNodeContents(source);
-      getSelection().removeAllRanges();
-      getSelection().addRange(range);
-      button.textContent = "Press Ctrl+C";
-    }
-    setTimeout(() => (button.textContent = "Copy"), 2000);
+  button.addEventListener("click", () => {
+    globalThis.UniformInteractions.copyCode(button, document.getElementById(button.dataset.aCopy), {
+      status: copyStatus,
+    });
   });
 }
 

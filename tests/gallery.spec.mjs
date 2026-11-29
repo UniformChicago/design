@@ -46,7 +46,7 @@ test("never scrolls horizontally", async ({ page }) => {
 });
 
 test("the brand dot is a circle, never a typed period", async ({ page }) => {
-  await page.goto(GALLERY);
+  await page.goto(SITE + "/components/");
   const dots = page.locator(".u-dot");
   expect(await dots.count()).toBeGreaterThan(0);
   for (const r of await dots.evaluateAll((els) => els.map((e) => getComputedStyle(e).borderRadius)))

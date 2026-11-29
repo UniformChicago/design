@@ -8,8 +8,8 @@ loadBehavior("calculator");
 
 const { breakdown } = globalThis.UniformCalculator;
 
-const PAGE = `${SITE}/workflows/calculator.html`;
-const PREVIEW = `${SITE}/workflows/previews/calculator.html`;
+const PAGE = `${SITE}/playground/examples/calculator.html`;
+const PREVIEW = `${SITE}/playground/previews/calculator.html`;
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"];
 const DEFAULTS = {
   price: 450000,
@@ -430,7 +430,7 @@ test.describe("accessibility", () => {
 });
 
 test("a rate warning is drawn in the warning role, never as an error", async ({ page }) => {
-  await page.goto(SITE + "/workflows/calculator.html");
+  await page.goto(SITE + "/playground/examples/calculator.html");
   const rate = page.locator("#calc-rate");
   await rate.fill("0");
   await rate.blur();

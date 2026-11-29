@@ -1,6 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { SITE, allowClipboard } from "./support/browser.mjs";
-import { readFileSync, readdirSync } from "node:fs";
+import { readdirSync } from "node:fs";
+import { exampleMarkup } from "../build/example-assets.mjs";
+
+const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 
 // The docs home builds every section from one template: purpose, use-when, live demo, HTML behind a
 // closed "Show HTML" disclosure with a copy control that works while it is closed.
@@ -26,11 +29,9 @@ test("every example's HTML is closed by default, and its copy control is visible
   const first = examples.first();
   await first.scrollIntoViewIfNeeded();
   await first.locator(".s-source__copy").click();
-  await expect(first.locator(".s-source__copy")).toHaveAttribute("data-copied", "true");
+  await expect(first.locator(".s-source__copy")).toHaveAttribute("data-u-state", "copied");
   const clip = await page.evaluate(() => navigator.clipboard.readText());
-  const sources = names.map((n) =>
-    readFileSync(new URL(`../site/examples/${n}.html`, import.meta.url), "utf8").trimEnd(),
-  );
+  const sources = names.map((n) => exampleMarkup(ROOT, `site/examples/${n}.html`).trimEnd());
   expect(sources).toContain(clip);
   expect(await first.locator("details").evaluate((d) => d.open)).toBe(false);
   // Opening shows the code.

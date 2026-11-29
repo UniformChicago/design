@@ -23,7 +23,7 @@ test("every catalog entry has a generated page, and the index lists them all", (
 test("a page carries the template's fields, weight, maturity, Added in, tests and a CDN snippet", () => {
   const html = site("docs/tabs/index.html");
   const tabs = catalog.components.find((c) => c.id === "tabs");
-  for (const text of ["Use when", "Show HTML", "Added in", tabs.introduced, tabs.maturity])
+  for (const text of ["Use when", "<summary>HTML</summary>", "Added in", tabs.introduced, tabs.maturity])
     assert.ok(html.includes(text), text);
   assert.ok(html.includes(`${tabs.weight.css.toLocaleString("en-US")} B CSS`));
   assert.ok(html.includes("tests/components/tabs.spec.mjs"));
@@ -102,7 +102,7 @@ test("no generated page prints a stringified object or an undefined value", asyn
       }
     }
   };
-  for (const dir of ["docs/", "workflows/", "agent/", "icons/", "theme/", "playground/"])
+  for (const dir of ["docs/", "agent/", "icons/", "theme/", "playground/"])
     if (existsSync(new URL(dir, root))) walk(dir);
   assert.deepEqual(bad, []);
 });

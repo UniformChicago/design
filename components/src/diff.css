@@ -22,8 +22,16 @@
 .u-diff__ins,
 .u-diff__del {
   padding-inline: var(--u-space-1);
-  border-radius: var(--u-radius-xs);
+  --u-corner-radius: calc(var(--u-radius-xs) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   text-decoration-thickness: 1px;
+}
+
+@supports (corner-shape: squircle) {
+  .u-diff__ins,
+  .u-diff__del {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* A change that wraps keeps its wash and padding on every line. */
@@ -86,7 +94,14 @@
   min-inline-size: 0;
   padding: var(--u-space-3);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-diff__side {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-diff__label {

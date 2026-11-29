@@ -145,6 +145,13 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
 }
 
+@supports (corner-shape: squircle) {
+  .u-button[aria-busy="true"]::before,
+  .u-combobox[data-u-state="loading"] .u-combobox__message::before {
+    corner-shape: round;
+  }
+}
+
 .u-card[aria-busy="true"] .u-card__media,
 .u-table__skeleton,
 .u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after,
@@ -166,5 +173,11 @@ html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock
   }
   to {
     opacity: 1;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-combobox[data-u-state="loading"] .u-combobox__message::before {
+    corner-shape: round;
   }
 }

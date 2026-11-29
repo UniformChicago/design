@@ -1,0 +1,13 @@
+{
+  "format": 1,
+  "contract": 1,
+  "designVersion": "0.3.3",
+  "files": {
+    "server/app.mjs": "fab279504b4165e082539714ec30b6d632c595d003f5992626fbf0a4d6a5da6e",
+    "server/server.mjs": "6b022c3e3dfe380d1fe6a08e92fad01014f2f7f22766dfbb8ac3fc590dd886a5",
+    "server/dev.mjs": "127753b6acb5ea5336b90c836fddff66004f7c3fea01492363364f2a4d26e9a6",
+    "server/manage.mjs": "929eddf44eaf48418597ab4d2cf027f5848d85880549c8f9be4e5d5c99c1f83d",
+    "scripts/sync-design.mjs": "e8ccae234a52244959259d737b8bef413bf4d54960149e9a0379137c5fec2197",
+    "scripts/update.mjs": "ba1b1ba0fb4081ec2ee246b1ac10d0c0212feaea163338e76a781e855c109a5a"
+  }
+}

@@ -11,6 +11,7 @@ Read catalog.json for machine-readable contracts and exact markup. These are pre
 - Keep application policy and server authorization out of the design package.
 - Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.
 - Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone.
+- Use the shared corner policy: components own their shape; custom surfaces use u-corner. Scale nominal radius tokens once through --u-corner-scale before nesting adjustments. Preserve genuine circles and flush edges; use the round or square variants when appropriate.
 
 ## Start a page
 
@@ -235,7 +236,7 @@ Save a search, request a showing, submit an offer, retry a failed load: every ac
 
 ### Used inside
 
-`component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`, `table`, `toast`, `viewer`
+`code-block`, `component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`, `table`, `toast`, `viewer`
 
 ### When not to use it
 
@@ -293,7 +294,7 @@ You show one home or one record as a tile that people scan in a list and open wi
 
 ### Where it lives
 
-The search results, the saved homes list, the map's result list and the similar-homes strip on a listing page: anywhere a buyer scans many homes quickly.
+Search results, saved homes, map lists and similar listings: places where buyers scan homes.
 
 ### What it balances
 
@@ -317,53 +318,79 @@ The search results, the saved homes list, the map's result list and the similar-
 
 Maturity: preview. States: default, selected, saved, unavailable, loading, image-failed, long-content, horizontal.
 
-- A card is an article with an optional u-card__media, then a u-card__body holding the u-card__title, u-card__meta, u-card__price, u-card__facts and u-card__actions that the record has.
-- A card with no photo yet puts a u-card__placeholder in u-card__media instead of the img: an inline svg.u-card__placeholder-art (aria-hidden, drawn in currentColor, so it follows the theme) and a span with the label as real text, such as "Add listing photo". The box keeps its ratio, so adding the image later moves nothing; replace the placeholder with the img.
-- A card that opens something puts one link, u-card__link, inside its title: its ::after covers the card, so the whole card is the target and the accessible name is the title. A button inside the card (u-card__action) sits above that cover and keeps its own press, focus ring and target size; do not nest a link or button inside the title link.
-- Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading="lazy") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption. The sample tag applies only to sample or AI-generated photos: then one u-tag u-card__sample ("AI-generated sample") after the details says so, or the page shows one footnote instead and leaves the tag out. A listing with real photographs of the property takes no tag and no footnote; leave u-card__sample out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: "currency" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not "value").
-- Facts are words, not icons: the row reads the same with no sprite. An icon used elsewhere in the card is the icon family's sprite markup, <svg class="u-icon" aria-hidden="true"><use href="…/icons.svg#u-icon-NAME"/></svg>.
-- Selected is data-u-state="selected" on the card, with a u-card__selected element that reads Selected; saved is aria-pressed on a u-card__action button whose name stays Save (a pressed layer and a check mark show it; do not also change the label); unavailable is data-u-state="unavailable" with a status tag that says why; loading is aria-busy="true" on the card with Loading in the title.
-- u-card--horizontal is the compact row for map and list results: the photo at the start, 32% of the card between 180px and 320px, 16:10, the details beside it. A card too narrow for both puts the details under the photo.
+- Use an article.u-card with optional u-card__media and a u-card__body. Pick the title heading level for the page outline; u-card__title keeps its type at any level.
+- A listing reads photo, price and status, facts, linked title, then neighborhood. Put price and status in u-card__head and one written fact per u-card__facts li. Unknown prices are words, not zero; format.js is optional.
+- Use one u-card__link inside the title. Its cover makes the whole card the link. Independent controls need u-card__action to sit above that cover; photo controls belong in u-card__tools. Never nest buttons or links inside the title link.
+- The media ratio is --u-card-ratio, default 4 / 3. An img needs meaningful alt, width, height and loading="lazy". A missing or failed photo can use u-card__placeholder with an optional aria-hidden svg.u-card__placeholder-art and a real text label. Replacing the placeholder keeps the reserved box.
+- Status is a u-tag.u-card__status below the photo: Active uses u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, others a plain tag. u-card__sample applies only to sample or AI-generated photos: put its label outside the image or use a page footnote. With real photographs use no tag. Placeholders need no sample label.
+- Selected is data-u-state="selected" plus visible u-card__selected text. Saved is aria-pressed="true" on a u-card__action whose accessible Save name stays unchanged. Unavailable is data-u-state="unavailable" plus a tag explaining why; its title link remains usable. Loading is aria-busy="true" with a Loading title.
+- Your application owns state changes: update saved state after settlement, retain it on failure and announce the error. Selection is independent of saving. Replace loading content and clear aria-busy when ready; ignore late results for a replaced or removed record. The example shows static specimens, not persistence.
+- u-card--horizontal targets a photo width of 32% between 180px and 320px. Beside details, its image fills the full row height; narrow containers wrap details below a 16:10 photo. Supply listing-photo.webp (your image); the docs sample is not bundled. Loading and failed-photo examples use placeholders.
 
-Dependencies: design.css, format.js (only to format a price).
+Dependencies: design.css, icons.svg (only for icon actions), format.js (only to format a price).
 
 Customization: Content, --u-card-ratio (default 4 / 3), u-card--horizontal, data-u-density on an ancestor (body padding).
 
-Limitations: The kit does not save, select or load anything: the state attributes are set by your code, and a saved or selected card needs your own persistence. A card holds one primary link; a second destination belongs in a button or in the page the card opens.
+Limitations: The static card has no save service, image-error handler or mount/dispose lifecycle. Your application supplies persistence, async recovery and media replacement. A card has one primary destination. Independent actions remain controls above its link cover; unavailable is not disabled.
 
 ```html
-<div class="u-stack">
-  <div class="u-grid">
-    <article class="u-card">
-      <div class="u-card__body">
-        <h3 class="u-card__title"><a class="u-card__link" href="#example-card">Example record</a></h3>
-        <p class="u-card__meta">Updated 12 Oct 2026 · 3 documents</p>
-        <div class="u-card__actions">
-          <button type="button" class="u-button u-button--quiet u-card__action">Share</button>
-        </div>
+<!-- Supply your listing-photo.webp and property URL. The docs preview uses an AI-generated sample; no photo is bundled in the package. Your application owns saving/loading. -->
+<div data-card-examples>
+  <article class="u-card">
+    <div class="u-card__media">
+      <img
+        src="listing-photo.webp"
+        alt="AI-generated architectural illustration of a residential building"
+        width="480"
+        height="320"
+        loading="lazy"
+      />
+      <div class="u-card__tools">
+        <button
+          type="button"
+          class="u-icon-button u-icon-button--overlay u-card__action"
+          aria-label="Save The Charcoal &amp; Brick Rowhouse"
+          aria-pressed="false"
+        >
+          <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+        </button>
       </div>
-    </article>
-  </div>
-  <div class="u-grid">
-    <article class="u-card">
+    </div>
+    <div class="u-card__body">
+      <div class="u-card__head">
+        <p class="u-card__price">$765,000</p>
+        <span class="u-tag u-card__status u-tag--ok">Active</span>
+      </div>
+      <ul class="u-card__facts">
+        <li>3 <abbr title="bedrooms">bd</abbr></li>
+        <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+        <li>2,100 sq ft</li>
+      </ul>
+      <h3 class="u-card__title">
+        <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
+      </h3>
+      <p class="u-card__meta">Canal District</p>
+      <span class="u-card__sample">AI-generated sample</span>
+    </div>
+  </article>
+  <template data-card-case="selected">
+    <article class="u-card" data-u-state="selected">
       <div class="u-card__media">
         <img
-          src="/design/media/townhouse/exterior-960.jpg"
-          alt="Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
-          width="960"
-          height="720"
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
           loading="lazy"
         />
         <div class="u-card__tools">
           <button
             type="button"
-            class="u-icon-button u-icon-button--overlay"
-            aria-pressed="false"
+            class="u-icon-button u-icon-button--overlay u-card__action"
             aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
           >
-            <svg class="u-icon" aria-hidden="true" focusable="false">
-              <use href="/design/icons.svg#u-icon-bookmark"></use>
-            </svg>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
           </button>
         </div>
       </div>
@@ -378,94 +405,225 @@ Limitations: The kit does not save, select or load anything: the state attribute
           <li>2,100 sq ft</li>
         </ul>
         <h3 class="u-card__title">
-          <a class="u-card__link" href="#example-listing">The Charcoal &amp; Brick Rowhouse</a>
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
         </h3>
-        <p class="u-card__meta">Canal District</p>
-        <span class="u-tag u-card__sample">AI-generated sample</span>
+        <p class="u-card__meta">Canal District <span class="u-card__selected">· Selected</span></p>
+        <span class="u-card__sample">AI-generated sample</span>
       </div>
     </article>
-    <article class="u-card" data-u-state="selected">
+  </template>
+  <template data-card-case="saved">
+    <article class="u-card">
       <div class="u-card__media">
         <img
-          src="/design/media/bungalow/exterior-front-960.jpg"
-          alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
-          width="960"
-          height="720"
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
           loading="lazy"
         />
         <div class="u-card__tools">
           <button
             type="button"
-            class="u-icon-button u-icon-button--overlay"
-            aria-pressed="false"
-            aria-label="Save The Northfield Brick Bungalow"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="true"
           >
-            <svg class="u-icon" aria-hidden="true" focusable="false">
-              <use href="/design/icons.svg#u-icon-bookmark"></use>
-            </svg>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
           </button>
         </div>
       </div>
       <div class="u-card__body">
         <div class="u-card__head">
-          <p class="u-card__price">$645,000</p>
-          <span class="u-tag u-card__status u-tag--warn">Pending</span>
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
         </div>
         <ul class="u-card__facts">
           <li>3 <abbr title="bedrooms">bd</abbr></li>
-          <li>2 <abbr title="bathrooms">ba</abbr></li>
-          <li>1,400 sq ft</li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
         </ul>
         <h3 class="u-card__title">
-          <a class="u-card__link" href="#example-listing-2">The Northfield Brick Bungalow</a>
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
         </h3>
-        <p class="u-card__meta">Maple Grove Park</p>
-        <span class="u-tag u-card__sample">AI-generated sample</span>
-        <span class="u-card__selected">Selected</span>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
       </div>
     </article>
-  </div>
-  <div class="u-stack">
-    <article class="u-card u-card--horizontal">
+  </template>
+  <template data-card-case="unavailable">
+    <article class="u-card" data-u-state="unavailable">
       <div class="u-card__media">
         <img
-          src="/design/media/condo/exterior-960.jpg"
-          alt="Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
-          width="960"
-          height="720"
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
           loading="lazy"
         />
         <div class="u-card__tools">
           <button
             type="button"
-            class="u-icon-button u-icon-button--overlay"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
             aria-pressed="false"
-            aria-label="Save The Lakeshore Mid-Rise Residence"
           >
-            <svg class="u-icon" aria-hidden="true" focusable="false">
-              <use href="/design/icons.svg#u-icon-bookmark"></use>
-            </svg>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
           </button>
         </div>
       </div>
       <div class="u-card__body">
         <div class="u-card__head">
-          <p class="u-card__price">$515,000</p>
-          <span class="u-tag u-card__status u-tag--info">Under contract</span>
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status">Off market</span>
         </div>
         <ul class="u-card__facts">
-          <li>2 <abbr title="bedrooms">bd</abbr></li>
-          <li>2 <abbr title="bathrooms">ba</abbr></li>
-          <li>1,280 sq ft</li>
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
         </ul>
         <h3 class="u-card__title">
-          <a class="u-card__link" href="#example-listing-3">The Lakeshore Mid-Rise Residence</a>
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
         </h3>
-        <p class="u-card__meta">Harbor Commons</p>
-        <span class="u-tag u-card__sample">AI-generated sample</span>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
       </div>
     </article>
-  </div>
+  </template>
+  <template data-card-case="loading">
+    <article class="u-card" aria-busy="true">
+      <div class="u-card__media">
+        <div class="u-card__placeholder">
+          <svg class="u-card__placeholder-art" viewBox="0 0 96 64" aria-hidden="true">
+            <path d="M12 54V26L48 8l36 18v28H12Z M36 54V36h24v18 M22 30h10v10H22Z M64 30h10v10H64Z" /></svg
+          ><span>Loading photo…</span>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <h3 class="u-card__title">Loading listing…</h3>
+        <p class="u-card__meta">Details will appear here.</p>
+      </div>
+    </article>
+  </template>
+  <template data-card-case="image-failed">
+    <article class="u-card">
+      <div class="u-card__media">
+        <div class="u-card__placeholder">
+          <svg class="u-card__placeholder-art" viewBox="0 0 96 64" aria-hidden="true">
+            <path d="M12 54V26L48 8l36 18v28H12Z M36 54V36h24v18 M22 30h10v10H22Z M64 30h10v10H64Z" /></svg
+          ><span>Photo unavailable</span>
+        </div>
+        <div class="u-card__tools">
+          <button
+            type="button"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
+          >
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <div class="u-card__head">
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
+        </div>
+        <ul class="u-card__facts">
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
+        </ul>
+        <h3 class="u-card__title">
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
+        </h3>
+        <p class="u-card__meta">Canal District</p>
+      </div>
+    </article>
+  </template>
+  <template data-card-case="long-content">
+    <article class="u-card">
+      <div class="u-card__media">
+        <img
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
+          loading="lazy"
+        />
+        <div class="u-card__tools">
+          <button
+            type="button"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
+          >
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <div class="u-card__head">
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
+        </div>
+        <ul class="u-card__facts">
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
+        </ul>
+        <h3 class="u-card__title">
+          <a class="u-card__link" href="#card-listing-destination"
+            >The Charcoal &amp; Brick Rowhouse — courtyard entrance beyond the north pedestrian walkway</a
+          >
+        </h3>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
+      </div>
+    </article>
+  </template>
+  <template data-card-case="horizontal">
+    <article class="u-card u-card--horizontal">
+      <div class="u-card__media">
+        <img
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
+          loading="lazy"
+        />
+        <div class="u-card__tools">
+          <button
+            type="button"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
+          >
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <div class="u-card__head">
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
+        </div>
+        <ul class="u-card__facts">
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
+        </ul>
+        <h3 class="u-card__title">
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
+        </h3>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
+      </div>
+    </article>
+  </template>
+  <span id="card-listing-destination" class="u-sr"
+    >Example listing destination. Use your property URL in a real site.</span
+  >
 </div>
 ```
 
@@ -1151,6 +1309,7 @@ Maturity: preview. States: default, checked, indeterminate, focus, disabled, inv
 - Wrap each native input in a label (u-choice) so the words are part of the hit area.
 - Group related choices in a fieldset (u-choice-group) with a legend.
 - Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows.
+- Use u-choice-group--plain when the fieldset sits inside an existing form or panel and does not need a second frame. Keep its native legend, label hit areas, hints and error messages.
 
 Dependencies: design.css.
 
@@ -1173,6 +1332,77 @@ Limitations: The box and circle are the browser's own, tinted with accent-color;
   <label class="u-choice"><input type="radio" name="choice-financing" value="cash" /> Cash</label>
   <label class="u-choice"><input type="radio" name="choice-financing" value="other" /> Something else</label>
 </fieldset>
+```
+
+## code-block: Code examples
+
+Present selectable source or a command with optional copy actions and manual-copy recovery.
+
+### Use when
+
+You show source code or a command for someone to inspect and copy.
+
+### Use instead
+
+- `type` when code is a short inline fragment in a sentence.
+
+### Where it lives
+
+Documentation examples, install commands and source snippets beside reusable components.
+
+### What it balances
+
+- Source must stay exact while the frame fits narrow containers.
+- Copy is convenient, but source remains reachable when permission or JavaScript is unavailable.
+
+### Contains
+
+`button`
+
+### When not to use it
+
+- For editable source: use a labelled textarea or editor.
+- For executing code or commands.
+
+Maturity: preview. States: default, command, wrapped, copy success, copy failure.
+
+- Use native pre/code, tabindex=0 and an accessible name on each scrolling pre. Keep source text escaped; decoration must not alter its textContent.
+- u-code-block__bar holds a language/title and optional actions; u-code-block__caption explains prerequisites. --command is one scrolling line, --wrap explicitly wraps source, --joined is flush inside another frame.
+- Copy is optional. A button with data-u-copy="source-id" is hidden until UniformInteractions.mount(document). Use a u-code-block__copy-label span for text feedback, or the kit copy icon. Without scripts the source remains selectable.
+- UniformInteractions.copyCode(button, sourceElementOrText, options) returns Promise<boolean>. options supports status (live region), locale, strings and valid() for an owning application revision. Textareas copy their value; other elements copy textContent. The API opens enclosing details and selects the source if clipboard and legacy copy fail.
+- Disposing a mounted copy action cancels its feedback and ignores pending completions. Repeated activation replaces prior feedback; changed source ignores stale completion.
+
+Dependencies: design.css, behaviors/core.js (optional), behaviors/code-block.js (optional).
+
+Customization: --u-code-block-pad: content inset, --u-code-block-max-block: optional scroll height, u-code-block--command, --wrap and --joined.
+
+Limitations: Read-only source, not a syntax highlighter, editor or command runner. Caller-owned syntax colors must preserve contrast; clipboard permission depends on the browser. No screen-reader or real-device verification recorded.
+
+```html
+<div class="u-stack">
+  <section class="u-code-block" aria-label="HTML example">
+    <div class="u-code-block__bar">
+      <span>HTML</span
+      ><button
+        class="u-button u-button--quiet u-code-block__copy"
+        type="button"
+        data-u-copy="code-example-html"
+        hidden
+      >
+        <span class="u-code-block__copy-label">Copy HTML</span>
+      </button>
+    </div>
+    <pre
+      tabindex="0"
+      aria-label="HTML source"
+    ><code id="code-example-html">&lt;button class="u-button" type="button"&gt;Save listing&lt;/button&gt;</code></pre>
+    <p class="u-code-block__caption">Use your application’s save action.</p>
+  </section>
+  <div class="u-code-block u-code-block--command">
+    <div class="u-code-block__bar"><span>sh</span></div>
+    <pre tabindex="0" aria-label="Shell command"><code>node --version</code></pre>
+  </div>
+</div>
 ```
 
 ## combobox: Combobox
@@ -1428,7 +1658,7 @@ Confirming a tour request, removing a saved search, withdrawing an offer or disc
 
 Maturity: preview. States: closed, open, cancelled, confirmed, long-content, narrow.
 
-- Overlay family (dialog.css): a titled overlay uses the shared header (header.u-overlay__header holding h2.u-overlay__title, one type role, and an optional .u-icon-button.u-overlay__close at the inline end) and the shared footer (footer.u-overlay__footer: a quiet secondary, then the primary at the inline end; sticky above the safe area, full width on a phone). Surface, elevation, radius, enter motion and gap come from the --u-overlay-* custom properties.
+- Overlay family (dialog.css): a titled overlay uses the shared header (the u-overlay__header element holding an h2.u-overlay__title, one type role, and an optional .u-icon-button.u-overlay__close at the inline end) and the shared footer (the u-overlay__footer element: a quiet secondary, then the primary at the inline end; sticky above the safe area, full width on a phone). Surface, elevation, radius, enter motion and gap come from the --u-overlay-* custom properties.
 - Use showModal through the optional interaction controller.
 - Provide aria-labelledby and an explicit cancel button.
 - Initialize focus on the least destructive action.
@@ -1724,8 +1954,10 @@ Maturity: preview. States: default, required, invalid, disabled, readonly, error
 - uniform:submit carries detail.waitUntil(promise) and detail.key; call waitUntil() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored, nothing dispatched). detail.wait is the deprecated name for the same hook. Nothing a user does cancels a pending submit; dispose releases the button and ignores the late result. A rejection releases the button, shows validation.failed and fires uniform:submit-error, keeping the key. A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
 - Price range: one fieldset with a shared legend and two whole-number fields (type=text inputmode=numeric data-u-number="whole"), minimum then maximum, each with its own visible label. The kit has no range-slider pair; use this for price filters, and load format.js. See the price-range recipe.
 - A form marked data-u-validate writes its busy and failure messages to its own status: the [role=status] in .u-form-footer, else the first [role=status] that no .u-field or .u-file-row owns. Put the form's status in its footer.
+- u-field__control arranges a native input and u-field__affix outside its border. Hide decorative symbols from assistive technology; name units in the label or hint.
+- u-field__header wraps a label and optional accessory. Keep needed hints visible with errors.
 
-Dependencies: design.css, behaviors/core.js (forms marked data-u-validate), behaviors/validation.js (forms marked data-u-validate), format.js (fields marked data-u-number).
+Dependencies: design.css, behaviors/core.js (forms with data-u-validate), behaviors/validation.js (forms with data-u-validate), format.js (fields with data-u-number).
 
 Customization: Label, hint and error text, Input type and inputmode, data-u-busy on the submit button: the status text while sending, Strings: validation.*.
 
@@ -1828,17 +2060,20 @@ Customization: Label, Help.
 Limitations: The controller checks only the first selected file. It takes the types the input's accept attribute names (extensions, MIME types, wildcards such as image/*) up to data-u-max-bytes; without them, a PDF of at most 5 MiB. The browser-declared type is not proof of contents. It never uploads or reads file contents; the server must validate and authorize every file. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
-<div class="u-field">
-  <label for="example-file">Pre-approval letter (PDF)</label>
-  <input
-    id="example-file"
-    type="file"
-    accept="application/pdf,.pdf"
-    data-u-file
-    aria-describedby="example-file-status"
-  />
-  <span id="example-file-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
-</div>
+<form>
+  <div class="u-field">
+    <label for="example-file">Pre-approval letter (PDF)</label>
+    <input
+      id="example-file"
+      type="file"
+      accept="application/pdf,.pdf"
+      data-u-file
+      aria-describedby="example-file-status"
+    />
+    <span id="example-file-status" role="status" class="u-file-row" data-u-state="needed">No file selected.</span>
+  </div>
+  <button class="u-button u-button--quiet" type="reset">Clear selection</button>
+</form>
 ```
 
 ## gallery: Gallery
@@ -2250,7 +2485,7 @@ Maturity: preview. States: known, pending, long-content.
 
 Dependencies: design.css.
 
-Customization: Name, Relationship, Avatar initials, Avatar size (--u-avatar-size, default 40px; stays a circle).
+Customization: Name, Relationship, Avatar initials, Avatar size (--u-avatar-size, default 40px; shares the standard smooth corners).
 
 Limitations: Shows only the data it is given; it does not verify a person or organization or fetch photos. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
@@ -3128,7 +3363,7 @@ Maturity: preview. States: pending, applying, approved, rejected, needs-review, 
 
 Dependencies: design.css, behaviors/core.js, behaviors/toast.js, behaviors/review.js.
 
-Customization: Effect sentences and button labels, data-u-undo (Undo window, ms) and data-u-applied (applied sentence), Provenance wording and time, Strings review.applied, review.rejected, review.undone, review.applying and review.failed.
+Customization: Effect sentences and button labels, data-u-undo (Undo window, ms) and data-u-applied (applied sentence), Provenance wording and time, Strings: review.* (applied, rejected, undone, applying, failed).
 
 Limitations: The kit does not apply, send, queue or undo anything: the adopter's listener for uniform:review does, and its outbox must outlast the Undo window. A diff is marked up by the adopter; the kit does not compute differences. Needs the script for events, the toast and time formatting; the markup renders without it. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
 
@@ -3236,7 +3471,7 @@ Limitations: The kit does not apply, send, queue or undo anything: the adopter's
 
 ## search: Search field
 
-A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
+A search input with shared smooth corners, a search icon, a clear button and an optional submit button, legible on glass.
 
 ### Use when
 
@@ -3344,6 +3579,7 @@ Maturity: preview. States: default, selected, hover, pressed, focus, disabled, l
 - Keep exactly one radio checked in the markup so the group has a value without script.
 - Arrow keys move and select within the group, Tab leaves it: the browser's radio behavior, unchanged.
 - For actions rather than a choice of value, use buttons, not a segmented control.
+- The track resolves `--u-radius-md` through `--u-corner-scale`; inner corners are 2px smaller than that effective radius, clamped at zero to match the border and padding.
 
 Dependencies: design.css.
 
@@ -3517,7 +3753,7 @@ Maturity: preview. States: no-script, closed, peek, expanded, dragging, drawer, 
 - Write the content as a section.u-sheet with an id and aria-labelledby, and an opener that links to it with data-u-sheet-open="id" (a link to #id works without a script). Close buttons inside carry data-u-sheet-close and hidden; the script shows them.
 - UniformInteractions.mount() moves the section into a dialog. Below 48em it opens at peek on CSS scroll snap, so the browser's own scroll physics drag it between peek, expanded and dismissed; at peek the page stays usable, expanded makes the rest of the page inert and focus stays in the sheet. From 48em it is a drawer at the inline end over a scrim, always expanded.
 - Escape, the Back button, a close button and, for the drawer, a press on the scrim close it; focus returns to the opener and uniform:sheet-close fires. UniformInteractions.sheet(element, open) opens or closes it from code.
-- The script adds a grab handle at the top of the phone sheet: a real button (.u-sheet__handle, labeled from the string catalog key sheet.handle) across the whole bar, at least 44px tall, with the pill drawn in it. A drag on it drags the sheet; a tap toggles peek and expanded, and aria-expanded follows. It also adds a close icon button (.u-icon-button, key sheet.close) at the end of the header bar, unless the section brings its own .u-sheet__close as its first child.
+- The script adds a grab handle at the top of the phone sheet: a real button (.u-sheet__handle, labeled from the string catalog key sheet.handle) across the whole bar, at least 44px tall, with the grab indicator drawn in it. A drag on it drags the sheet; a tap toggles peek and expanded, and aria-expanded follows. It also adds a close icon button (.u-icon-button, key sheet.close) at the end of the header bar, unless the section brings its own .u-sheet__close as its first child.
 - u-sheet--inline makes the section a panel of the page from 48em, where it stays where it is written, and a sheet below it, wrapped in its dialog in place. UniformInteractions.sheet(element, true) opens it on a phone and does nothing on a wider screen; an inline sheet adds no history entry and reopens if it was open when the screen narrows.
 - data-u-state on the sheet is peek, expanded or dragging. A sheet may carry u-glass: frosted at peek, solid once expanded or dragged; like all glass it carries primary text only, never muted or accent text. data-u-scroll-lock on the sheet locks the page while it is expanded and reserves the scrollbar gutter.
 - The family header and footer (dialog.css) apply: write header.u-overlay__header with h2.u-overlay__title and the script adds the close icon button to it at the inline end (the header stays at the top while the content scrolls); a footer.u-overlay__footer sticks to the bottom above the safe area and fills the width below 48em. A section without the header keeps the older bar close button.
@@ -3577,7 +3813,7 @@ A results list while it loads, a listing page before its photos arrive, a table 
 
 Maturity: preview. States: loading, loaded, error, reduced-motion, fast, slow, arriving.
 
-- Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy="true".
+- Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--avatar for profile placeholders; u-skeleton--circle for circular artwork. The region they fill carries aria-busy="true".
 - UniformInteractions.loading(region, work, options) sets aria-busy at once, shows the indicator ([data-u-loading], written hidden) only after 400 ms (delay), writes one status message to the region's role="status" element (at most once every 3 seconds), removes a skeleton the moment the work settles and keeps any other indicator at least 500 ms (minimum) once shown. It resolves with the work's value once the indicator is gone.
 - The sweep and the arrival animate transform and opacity only, and both stop under reduced motion: the content just appears, with no movement and no layout shift.
 - Arrival: content that replaces a skeleton comes in with one fade and rise (opacity and a small translateY, the enter easing and the slow duration). Put data-u-arrive on the element that holds the content and its direct children arrive 50 ms apart, up to the sixth; the rest arrive with the sixth. The indicator, hidden elements and the status line are left out, and children are counted by position, so keep the indicator and heading outside the marked element for an even rhythm. UniformInteractions.loading() sets the mark on the region (or options.arrive) when a skeleton was shown and the work settles, so content swapped in right after the promise resolves arrives animated; a fast answer that never showed a skeleton does not animate. UniformInteractions.arrive(element) plays or replays it by hand; a button with data-u-arrive-replay="<id>" replays it for that id. Without JavaScript, write data-u-arrive in server-rendered markup and it plays once on load. The script removes the mark when the animation ends, or after one second.
@@ -3652,11 +3888,11 @@ Dependencies: design.css, widgets.css, behaviors/core.js, behaviors/slider.js, U
 
 Customization: Range limits, Step, --u-slider-progress (set by the script).
 
-Limitations: The filled track needs interactions.js; without it the track shows a neutral fill. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
+Limitations: The filled track and live text readout need interactions.js. Author the associated output hidden so it appears only when synchronized; without script, the native range remains usable and announces its current value. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
 ```html
 <div class="u-field">
-  <label for="slider-demo">Estimated amount</label>
+  <label for="slider-demo">Estimated amount <output for="slider-demo" hidden>50</output></label>
   <input type="range" id="slider-demo" class="u-slider" min="0" max="100" value="50" />
 </div>
 <div class="u-field">
@@ -3710,7 +3946,7 @@ Maturity: preview. States: known, unknown, not-applicable, zero, withheld, loadi
 
 Dependencies: design.css, format.js (only to format values).
 
-Customization: Terms, Values, --u-stat-min (smallest column, default 10rem), data-u-density on an ancestor.
+Customization: Terms, Values, --u-stat-min (smallest column, default 12rem), data-u-density on an ancestor.
 
 Limitations: The kit computes no change or trend; the number and its period are yours to state. Columns come from the width the grid has (auto-fit); the order is the document order.
 
@@ -3756,7 +3992,7 @@ Limitations: The kit computes no change or trend; the number and its period are 
 
 ## status: Tag and status
 
-Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.
+Short labels for listing facts and record status.
 
 ### Use when
 
@@ -3774,9 +4010,8 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ### What it balances
 
-- Color catches the eye fast, yet no one should depend on color alone.
-- Agents want many statuses; buyers only need a few they can tell apart.
-- A tag must be quiet enough to sit beside a price without competing with it.
+- Keep status readable without relying on color.
+- Use short labels that remain secondary to the record itself.
 
 ### Used inside
 
@@ -3784,25 +4019,18 @@ The corner of a listing card, a row in a deals table, a line in the activity fee
 
 ### When not to use it
 
-- For a sentence: use a note.
-- For a button: a tag is not clickable.
-- To decorate: a tag that tells nothing new is noise.
+- For an action: use a button or link.
 
 Maturity: preview. States: neutral, success, warning, danger, info, long-content.
 
-- Do not infer verification or authorization from a status color.
-- Ledger tag: a neutral surface (--u-color-surface-raised) with a hairline border (--u-color-border), label in sentence-case sans and the normal text color. A plain u-tag has the hairline only: no edge and no marker.
-- u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info add a 2px edge in the status color on the inline start only (it mirrors in right-to-left text) and the shared status marker, a line icon in the status color: check in a circle, triangle with !, octagon with a cross, rounded square with i. Every status keeps its own shape, so status never rests on color alone; the words carry the meaning.
-- The marker is the same drawing in .u-status, the status tag, the callout and the failed-request heading: pure CSS (a clip-path polygon on a 20-unit grid at a 2-unit stroke), no text characters, no image and no script. Its ink is centered on its optical center, not its box.
-- The system solves each status color against the tag surface to WCAG AA in every brand, mode and contrast, and the line marker as a graphic at 3:1 or better. In forced colors the border stays in the text color, the edge turns to the highlight color and the marker is drawn in the text color.
-- A tag never breaks inside a word: a long label wraps only between words, and a one-word tag keeps its width in a narrow table cell.
-- Any other element colored by a status role needs a .u-status marker, a status icon or a trend shape beside its words; the design lint (rule status-glyph) flags one that has none.
+- Add a status modifier to the same element as `u-tag`. Its edge and marker are supplied automatically.
+- Write the status in the label, such as Active or Pending. The built-in marker is decorative; color is not the only way to read the status.
 
 Dependencies: design.css.
 
-Customization: Text, Status variants (ok, warn, danger, info).
+Customization: `u-tag`: a plain label, such as Corner lot., `u-tag--neutral`: a muted edge without an icon, such as Sold., `u-tag--ok`: a success marker, such as Active., `u-tag--warn`: a warning marker, such as Pending., `u-tag--danger`: a danger marker, such as Withdrawn., `u-tag--info`: an information marker, such as Under contract..
 
-Limitations: A static marker: it does not update itself, and its color or wording is not proof of verification or authorization. A tag wider than its container wraps onto more lines; keep tags to a word or two. Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet.
+Limitations: Tags do not update themselves. Your application changes the label and modifier when the record changes. Keep labels short. Long labels wrap between words; an oversized single word may be clipped. A status label does not establish verification or authorization. VoiceOver, NVDA and real-device checks have not been recorded.
 
 ```html
 <span class="u-tag u-tag--info">Coming soon</span>
@@ -4105,7 +4333,7 @@ Maturity: preview. States: no-script, selected, keyboard, narrow, long-content, 
 - Write a .u-tabs holding .u-tabs__panel sections, each with an id and a .u-tabs__heading. Without a script every panel shows under its heading.
 - UniformInteractions.mount() builds the tab list from the headings (data-u-tab-label on a panel overrides a name; data-u-tabs-label names the list) or fills a .u-tabs__list you wrote, which may carry u-glass to float as a sticky glass bar. It follows the APG tabs pattern with automatic activation: one tab stop, Left and Right (mirrored right to left) move and select, Home and End go to the ends, and the selected panel is focusable.
 - The first panel is selected unless a panel carries data-u-selected or the page address names a panel id. Selecting fires uniform:tab-change with { index, id }.
-- On a narrow container the tab list scrolls sideways and snaps to tabs; every tab is at least the coarse target tall.
+- On a narrow container the tab list uses the native horizontal overflow primitive with focus clearance; every tab is at least the coarse target tall.
 
 Dependencies: design.css, behaviors/core.js, behaviors/tabs.js.
 
@@ -4276,7 +4504,7 @@ Maturity: preview. States: poster, loading, loaded, slow, offline, no script (li
 
 Dependencies: design.css, behaviors/core.js, behaviors/tour.js, UniformInteractions.mount(document).
 
-Customization: --u-tour-ratio, Strings: tour.loading, tour.offline, tour.slow, tour.title.
+Customization: --u-tour-ratio, Strings: tour.* (loading, offline, slow, title).
 
 Limitations: A frame's load errors are not visible to the page, so a tour that fails shows tour.slow after 20 seconds instead of an error. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
@@ -4358,7 +4586,7 @@ Maturity: preview. States: closed, open, first, last, loading, failed photo, pho
 
 Dependencies: design.css, widgets.css, behaviors/core.js, behaviors/viewer.js, UniformInteractions.mount(document).
 
-Customization: Photos, Captions, Strings: viewer.count, viewer.countGroup, viewer.caption, viewer.error.
+Customization: Photos, Captions, Strings: viewer.* (count, countGroup, caption, error).
 
 Limitations: Dismissing past the snap threshold closes the dialog with a short exit animation; real-device feel (momentum, rubber-banding) is verified by hand. No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet.
 
@@ -4567,6 +4795,7 @@ Maturity: preview. States: default, adjusted, invalid, incomplete.
 - A part that does not apply (property tax and insurance switched off, no mortgage insurance at 20% down or more) reads Not applicable, with the reason in the assumption column; it is never shown as $0.
 - An invalid field leaves the parts that do not depend on it as they are. The parts that do, and the total, read Unknown (a dash with the word for assistive technology) until the field is fixed; the assumption of every field that parsed stays.
 - Load format.js, then calculator.js. Elements with data-u-calculator connect themselves; UniformCalculator.connect(root, { locale, strings }) connects one by hand. Override script text with window.UniformCalculatorStrings or the strings option.
+- Compose inputs with u-field__control/u-field__affix, label accessories with u-field__header, and numeric table cells with u-table__num. Earlier u-calculator__input, __prefix, __control, __label-row and __amount classes remain compatible for existing copied markup.
 
 Dependencies: design.css, widgets.css, format.js, calculator.js, strings.js (only to add languages).
 
@@ -4594,8 +4823,8 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
 
         <div class="u-field">
           <label for="calc-price">Home price</label>
-          <div class="u-calculator__input">
-            <span class="u-calculator__prefix" data-u-currency-symbol aria-hidden="true">$</span>
+          <div class="u-field__control">
+            <span class="u-field__affix" data-u-currency-symbol aria-hidden="true">$</span>
             <input
               type="text"
               inputmode="numeric"
@@ -4605,16 +4834,15 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
               value="450,000"
               data-u-value="450000"
               aria-describedby="calc-price-error"
-              class="u-calculator__control"
             />
           </div>
           <span class="u-field__error" id="calc-price-error" hidden></span>
         </div>
 
         <div class="u-field">
-          <div class="u-calculator__label-row">
+          <div class="u-field__header">
             <label for="calc-down">Down payment</label>
-            <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
+            <span class="u-hint u-calculator__percent" id="calc-down-percent">20% ($90,000)</span>
           </div>
           <input type="range" class="u-slider" id="calc-down" min="0" max="100" value="20" step="1" />
         </div>
@@ -4738,7 +4966,7 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
               <thead role="rowgroup">
                 <tr role="row">
                   <th role="columnheader" scope="col">Part</th>
-                  <th role="columnheader" scope="col" class="u-calculator__amount">Per month</th>
+                  <th role="columnheader" scope="col" class="u-table__num">Per month</th>
                   <th role="columnheader" scope="col">Assumption (example values)</th>
                 </tr>
               </thead>
@@ -4748,7 +4976,7 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-principal"
                   >
@@ -4763,7 +4991,7 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-taxes-val"
                   >
@@ -4775,14 +5003,12 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
                 </tr>
                 <tr role="row" data-u-part="insurance">
                   <th role="rowheader" scope="row">Home insurance</th>
-                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
-                    $83
-                  </td>
+                  <td role="cell" data-u-label="Per month" class="u-table__num" data-u-cell="amount">$83</td>
                   <td role="cell" data-u-label="Assumption" data-u-cell="assumption">$1,000 per year</td>
                 </tr>
                 <tr role="row" data-u-part="pmi" data-u-state="excluded">
                   <th role="rowheader" scope="row">Mortgage insurance</th>
-                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                  <td role="cell" data-u-label="Per month" class="u-table__num" data-u-cell="amount">
                     Not applicable
                   </td>
                   <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
@@ -4794,7 +5020,7 @@ Limitations: Fixture values for tax, insurance and mortgage insurance are exampl
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-hoa"
                   >
@@ -5145,7 +5371,16 @@ Integration:
 
 ```html
 <section data-u-map-list data-u-remember="homes" aria-label="Homes for sale">
-  <h1 class="u-sr">Homes for sale</h1>
+  <header class="u-map__heading">
+    <div>
+      <p class="u-group-label">Chicago, Illinois</p>
+      <h1 class="u-page-title">Explore Chicago</h1>
+    </div>
+    <div class="u-map__tally">
+      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
+      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
+    </div>
+  </header>
   <div class="u-map__bar">
     <div class="u-field u-map__search">
       <label class="u-sr" for="map-search">Search by name or neighborhood</label>
@@ -5195,10 +5430,6 @@ Integration:
         >
       </div>
       <button type="button" class="u-button u-button--quiet" data-u-map-clear disabled>Clear</button>
-    </div>
-    <div class="u-map__tally">
-      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
-      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
     </div>
   </div>
   <p class="u-sr" data-u-map-announcement role="status"></p>
@@ -5780,7 +6011,9 @@ Integration:
           data-u-scroll-lock
         >
           <header class="u-overlay__header">
-            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title tabindex="-1">
+              Property details
+            </h2>
             <button type="button" class="u-icon-button" data-u-map-back aria-label="Show map">
               <svg
                 width="20"
@@ -5843,10 +6076,9 @@ Integration:
               <p class="u-map__layout-line" data-u-selection-layout></p>
               <p class="u-card__meta" data-u-selection-location></p>
               <p data-u-selection-description></p>
-              <p class="u-hint" data-u-selection-area></p>
             </div>
           </div>
-          <footer class="u-overlay__footer u-glass" data-u-material="glass" data-u-selection-actions hidden>
+          <footer class="u-overlay__footer" data-u-selection-actions hidden>
             <button type="button" class="u-button u-button--quiet" data-u-selection-save aria-pressed="false">
               Save property
             </button>
@@ -6028,7 +6260,7 @@ Maturity: preview. States: initial, invalid, saved, review, sending, confirmed, 
 - Give the form method="post": lead data must never land in a URL or a log. Without JavaScript the same POST is the path.
 - Progress is text first, "Step 1 of 3 · about a minute", with a segmented bar (u-intake__segments) as decoration; the review is a fourth view that the count does not include.
 - Give each step its own history entry (#step-1, #step-2, #step-3, #review) so the phone Back button returns one step; an Edit link in the review is an ordinary link to a step's hash.
-- Save the answers quietly as they change and show a Saved tag (u-intake__saved, data-u-state="saved"); there is no Save draft button. Do not save consent.
+- Save the answers quietly as they change and show a Saved tag (u-intake__saved) once the last change is stored, with data-u-state="saved" on it; there is no Save draft button. Do not save consent.
 - Show the confirmation in the page, in place of the form, with a ledger success tag, a reference number, the reply time and what happens next. Do not redirect.
 - On a phone the action is a full-width bar that stays at the bottom of the screen (u-intake__actions). An intake is a focused flow: it draws no side navigation (u-app:has(.u-intake)).
 - Step list progress: u-step-list marks the current step with aria-current="step" and finished steps with data-u-complete="true". Set --u-step-progress (0 to 1) on the current step to fill the connector under it from the top; the fill scales by transform and, without the property, the list looks as it always did. Set it from script with element.style.setProperty (allowed under a strict CSP) or from your own stylesheet. u-step-list--row shows the steps as small dots in a row: finished steps are filled dots, the current step a short bar that fills by --u-step-progress, the rest empty dots, all at 3:1 or more against the surface (--u-color-track, --u-color-link) in every brand, mode and contrast setting. The labels stay in the markup for assistive technology and are hidden from view at every width; the row works without JavaScript and mirrors in right-to-left. The fill is decoration: state the progress in text you write, such as "Step 2 of 4", beside the list.
@@ -6308,19 +6540,6 @@ Limitations: The forms send nothing: the page confirms locally and says so. Cost
 ```html
 <article class="u-listing" data-u-listing="{{id}}" aria-labelledby="listing-title">
   <div class="u-listing__top">
-    <a class="u-button u-button--quiet u-listing__back" href="map.html">
-      <svg
-        aria-hidden="true"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path d="M15 18l-6-6 6-6" /></svg
-      >Back to results
-    </a>
     <h1 class="u-page-title u-listing__title" id="listing-title">{{name}}</h1>
   </div>
 
@@ -6426,7 +6645,7 @@ Limitations: The forms send nothing: the page confirms locally and says so. Cost
         <figure class="u-listing__map">
           <!--slot:map-->
           <figcaption class="u-hint">
-            {{neighborhoodLabel}}. A drawing, not a survey: the sample listing has no address.
+            {{neighborhoodLabel}}. Demonstration location only; this fictional home has no verified address.
           </figcaption>
         </figure>
       </section>
@@ -6658,7 +6877,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
 <div class="u-stack">
   <section class="u-panel" data-u-collection>
     <h2 class="u-section-heading">Documents</h2>
-    <p class="u-hint">Illustrative records; no files are attached or requests sent.</p>
+    <p class="u-hint">Example records. No files are attached or requests sent.</p>
     <div class="u-toolbar">
       <div class="u-field">
         <label for="document-search">Find a document</label
@@ -6709,7 +6928,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
           <tr role="row" data-u-row data-u-state="ready">
             <th role="rowheader" scope="row">
               <span data-document-title>Education certificate</span>
-              <p class="u-hint">Sample PDF record • No file attached</p>
+              <p class="u-hint">PDF document</p>
             </th>
             <td role="cell" data-u-label="Category">
               <div>
@@ -6737,7 +6956,7 @@ Limitations: Fixture controllers are examples; application backend, authorizatio
           <tr role="row" data-u-row data-u-state="review">
             <th role="rowheader" scope="row">
               <span data-document-title>Application checklist</span>
-              <p class="u-hint">Sample internal form</p>
+              <p class="u-hint">Internal checklist</p>
             </th>
             <td role="cell" data-u-label="Category">
               <div>

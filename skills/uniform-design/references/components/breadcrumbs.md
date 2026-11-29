@@ -62,15 +62,6 @@ A listing page under its city and neighborhood, or a document inside a transacti
 
 - `u-breadcrumbs`
 
-## Markup
+## Example markup
 
-```html
-<nav class="u-breadcrumbs" aria-label="Breadcrumb">
-  <ol>
-    <li><a href="#home">Home</a></li>
-    <li><a href="#listings">Listings</a></li>
-    <li><a href="#area">Example area</a></li>
-    <li><a aria-current="page">Example listing</a></li>
-  </ol>
-</nav>
-```
+Read `dist/catalog/breadcrumbs.markup.html` from the same installed kit, or request `get_component` with `{ id: "breadcrumbs", detail: "full" }`. Load the example only when implementing this entry.

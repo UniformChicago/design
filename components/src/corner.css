@@ -1,0 +1,32 @@
+/* Corner policy: ordinary rounded corners work everywhere. Native smooth corners are an
+   enhancement; the scale compensates optically for squircle curvature, not a geometric offset. */
+:where(:root, .u-root) {
+  --u-corner-shape: round;
+  --u-corner-scale: var(--u-corner-scale-rounded);
+}
+
+/* --u-corner-radius is the resolved radius, including any nesting adjustment. Components own
+   their anatomy; use this utility for an otherwise unstyled surface, not to overwrite a component. */
+.u-corner {
+  border-radius: var(--u-corner-radius, calc(var(--u-radius-md) * var(--u-corner-scale)));
+}
+
+.u-corner--round {
+  --u-corner-shape: round;
+  --u-corner-scale: var(--u-corner-scale-rounded);
+}
+
+.u-corner--square {
+  --u-corner-radius: 0;
+}
+
+@supports (corner-shape: squircle) {
+  :where(:root, .u-root) {
+    --u-corner-shape: squircle;
+    --u-corner-scale: var(--u-corner-scale-smooth);
+  }
+
+  .u-corner {
+    corner-shape: var(--u-corner-shape);
+  }
+}

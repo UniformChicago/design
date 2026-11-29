@@ -4,8 +4,15 @@
   min-inline-size: 0;
   align-self: start;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* Photo-first result cards: full-width media, compact details.
@@ -16,7 +23,15 @@
   margin-inline: calc(-1 * var(--u-space-4));
   aspect-ratio: 4 / 3;
   border: 0;
-  border-radius: var(--u-radius-md) var(--u-radius-md) 0 0;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale))
+    calc(var(--u-radius-md) * var(--u-corner-scale)) 0 0;
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card > .u-carousel {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-map-card > :is(h2, p, strong, .u-eyebrow) {
@@ -83,6 +98,12 @@
   cursor: pointer;
 }
 
+@supports (corner-shape: squircle) {
+  .u-map-card__select {
+    corner-shape: inherit;
+  }
+}
+
 .u-map-card__select:focus-visible {
   outline-offset: var(--u-state-focus-inset);
 }
@@ -109,4 +130,10 @@
 .u-map-card:has(.u-map-card__select:active) {
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
   transform: scale(var(--u-state-pressed-scale-surface));
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card[data-u-selected="true"]::before {
+    corner-shape: inherit;
+  }
 }

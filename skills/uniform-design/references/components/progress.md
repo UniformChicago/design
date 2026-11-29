@@ -74,35 +74,6 @@ A listing photo upload, a multi-step intake, a report being prepared, a file imp
 - `u-check__title`
 - `u-check__detail`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-stack">
-  <progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
-  <div
-    class="u-progress"
-    role="progressbar"
-    aria-label="Example upload"
-    aria-valuemin="0"
-    aria-valuemax="100"
-    aria-valuenow="65"
-  >
-    <span></span>
-  </div>
-  <div class="u-progress" role="progressbar" aria-label="Example import, time unknown"><span></span></div>
-</div>
-<div class="u-check" data-u-state="done">
-  <span class="u-check__status" aria-hidden="true"></span>
-  <span>
-    <span class="u-check__title">Example document</span>
-    <span class="u-check__detail">Done</span>
-  </span>
-</div>
-<div class="u-check" data-u-state="progress">
-  <span class="u-check__status" aria-hidden="true"></span>
-  <span>
-    <span class="u-check__title">Example step</span>
-    <span class="u-check__detail">In progress</span>
-  </span>
-</div>
-```
+Read `dist/catalog/progress.markup.html` from the same installed kit, or request `get_component` with `{ id: "progress", detail: "full" }`. Load the example only when implementing this entry.

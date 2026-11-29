@@ -24,7 +24,7 @@
     <main id="main" class="h-main u-shell-layout">
       <h1 class="u-sr h-page-title">Uniform Design: real estate interfaces built with agents</h1>
       <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
-        <h2 class="u-sr" id="h-agent-title">From the brief to a working page</h2>
+        <h2 class="u-sr" id="h-agent-title">From the prompt to a working page</h2>
         <p class="u-sr" data-h-example-label>
           Recorded agent run · 30 October 2026 · Claude Sonnet 5.5. Five scripted terminal-to-result sessions;
           UI scrolling is simulated.
@@ -36,7 +36,7 @@
         >
           <div class="h-demo__stage h-run">
             <div class="h-run__chat">
-              <p class="h-run__who">The brief</p>
+              <p class="h-run__who">Prompt</p>
               <blockquote class="h-bubble">
                 <p>
                   Build the page where a homebuyer uploads the documents their agent needs before making an
@@ -58,7 +58,6 @@
                 <div class="h-editor-heading">
                   <div class="h-window__labels" aria-hidden="true">
                     <span data-h-tab="0">Terminal</span>
-                    <span data-h-tab="1">index.html</span>
                     <span data-h-tab="2">Preview</span>
                   </div>
                   <ol class="u-step-list h-run__steps" aria-label="What the agent did">
@@ -96,7 +95,6 @@
                     ><span class="h-term__out">0 errors, 0 warnings, 0 notes</span>
                   </li>
                 </ol>
-                <pre class="h-code" aria-hidden="true"><code data-h-code></code></pre>
                 <div class="h-run__view" data-h-preview="runs/document-upload/">
                   <noscript>
                     <iframe
@@ -109,7 +107,7 @@
               </div>
             </div>
             <aside class="h-kit-links" aria-label="Explore the kit">
-              <p class="h-kit-links__label">Explore the kit</p>
+              <p class="h-kit-links__label u-group-label">Explore the kit</p>
               <!--resources-->
             </aside>
             <section class="h-start" id="get-started" aria-labelledby="h-start-title">
@@ -138,6 +136,7 @@ npm install --save-exact github:UniformChicago/design#v{{version}}
     </main>
     <p class="u-sr" role="status" id="s-status"></p>
     <script src="dist/behaviors/core.js" defer></script>
+    <script src="dist/behaviors/code-block.js" defer></script>
     <script src="dist/behaviors/loading.js" defer></script>
     <script src="dist/behaviors/tabs.js" defer></script>
     <script type="module" src="shell.js"></script>

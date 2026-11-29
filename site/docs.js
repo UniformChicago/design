@@ -102,25 +102,37 @@ document.addEventListener("click", (event) => {
   closeContents();
 });
 
-if (globalThis.UniformContextMenu) globalThis.UniformContextMenu.mount(document);
+// Component demos own their initial mount and every subsequent replacement.
+// Keep the page mount from retaining listeners or body-level sheets for them.
+const pageExamples = {
+  querySelectorAll: (selector) =>
+    [...document.querySelectorAll(selector)].filter((element) => !element.closest("[data-component-demo]")),
+  querySelector: (selector) => document.querySelector(selector),
+};
+if (globalThis.UniformContextMenu) globalThis.UniformContextMenu.mount(pageExamples);
 document.addEventListener("uniform:context-action", (event) => {
+  if (event.target.closest("[data-component-demo]")) return;
   if (event.detail.trigger.dataset.uContextMenu === "example-context") {
     document.getElementById("example-context-status").textContent = "Offer opened for review.";
   }
 });
 
 // Initialize examples after all deferred scripts have loaded.
-const mountExamples = () => globalThis.UniformInteractions?.mount(document);
+const mountExamples = () => globalThis.UniformInteractions?.mount(pageExamples);
 if (globalThis.UniformInteractions || document.readyState === "complete") mountExamples();
 else document.addEventListener("DOMContentLoaded", mountExamples, { once: true });
-// The toast example: archiving shows a toast with Undo next to the button; nothing is changed.
-document.getElementById("toast-archive")?.addEventListener("click", (event) =>
-  globalThis.UniformInteractions?.toast("Listing archived.", {
-    undo() {},
-    placement: document.querySelector('input[name="toast-placement"]:checked')?.value,
-  }),
-);
+// Older composite examples have no stage controller; keep their local feedback.
+const legacyToast = document.getElementById("toast-archive");
+if (legacyToast && !legacyToast.closest("[data-component-demo]")) {
+  legacyToast.addEventListener("click", () =>
+    globalThis.UniformInteractions?.toast("Listing archived.", {
+      undo() {},
+      placement: document.querySelector('input[name="toast-placement"]:checked')?.value,
+    }),
+  );
+}
 document.addEventListener("uniform:dialog-close", (event) => {
+  if (event.target.closest("[data-component-demo]")) return;
   if (event.target.dataset.uDialogOpen !== "example-dialog") return;
   document.getElementById("example-dialog-status").textContent =
     event.detail.value === "confirmed"
@@ -147,138 +159,6 @@ if ("IntersectionObserver" in window) {
     });
   });
 }
-
-// Command Palette
-let catalogCache = null;
-const openSearch = async () => {
-  let backdrop = document.getElementById("s-palette-backdrop");
-  if (!backdrop) {
-    backdrop = document.createElement("div");
-    backdrop.id = "s-palette-backdrop";
-    backdrop.className = "s-palette-backdrop";
-    backdrop.innerHTML = `
-      <div class="s-palette" role="dialog" aria-modal="true">
-        <input type="text" class="s-palette-input" placeholder="Search docs, components, tokens..." aria-label="Search" autocomplete="off" spellcheck="false" />
-        <div class="s-palette-results" role="listbox"></div>
-      </div>
-    `;
-    document.body.appendChild(backdrop);
-
-    const input = backdrop.querySelector(".s-palette-input");
-    const results = backdrop.querySelector(".s-palette-results");
-
-    let items = [];
-    let selectedIndex = -1;
-
-    const render = (query) => {
-      results.innerHTML = "";
-      if (!catalogCache) return;
-
-      const q = query.toLowerCase();
-      items = [];
-
-      for (const [id, comp] of Object.entries(catalogCache.components || {})) {
-        if (
-          id.toLowerCase().includes(q) ||
-          comp.name.toLowerCase().includes(q) ||
-          comp.description.toLowerCase().includes(q)
-        ) {
-          items.push({ id: `#${id}`, name: comp.name, cat: "Component" });
-        }
-      }
-      for (const [id, pat] of Object.entries(catalogCache.patterns || {})) {
-        if (
-          id.toLowerCase().includes(q) ||
-          pat.name.toLowerCase().includes(q) ||
-          pat.description.toLowerCase().includes(q)
-        ) {
-          items.push({ id: `patterns/#${id}`, name: pat.name, cat: "Pattern" });
-        }
-      }
-      for (const [id, tok] of Object.entries(catalogCache.tokens?.themes?.light || {})) {
-        if (id.toLowerCase().includes(q)) {
-          items.push({ id: `#theme`, name: `var(--${id})`, cat: "Token" });
-        }
-      }
-
-      items = items.slice(0, 8); // Max 8 results
-      selectedIndex = items.length > 0 ? 0 : -1;
-
-      items.forEach((item, index) => {
-        const el = document.createElement("a");
-        el.className = "s-palette-item";
-        el.href = item.id;
-        el.role = "option";
-        el.setAttribute("aria-selected", index === selectedIndex);
-        el.innerHTML = `<span class="s-palette-item-name">${item.name}</span><span class="s-palette-item-cat">${item.cat}</span>`;
-        el.addEventListener("click", () => closeSearch());
-        el.addEventListener("mouseenter", () => {
-          selectedIndex = index;
-          updateSelection();
-        });
-        results.appendChild(el);
-      });
-    };
-
-    const updateSelection = () => {
-      const els = results.querySelectorAll(".s-palette-item");
-      els.forEach((el, i) => el.setAttribute("aria-selected", i === selectedIndex));
-    };
-
-    input.addEventListener("input", (e) => render(e.target.value));
-    input.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        selectedIndex = (selectedIndex + 1) % items.length;
-        updateSelection();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        selectedIndex = (selectedIndex - 1 + items.length) % items.length;
-        updateSelection();
-      } else if (e.key === "Enter" && selectedIndex >= 0) {
-        e.preventDefault();
-        window.location.href = items[selectedIndex].id;
-        closeSearch();
-      } else if (e.key === "Escape") {
-        e.preventDefault();
-        closeSearch();
-      }
-    });
-
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeSearch();
-    });
-  }
-
-  backdrop.hidden = false;
-  backdrop.querySelector("input").value = "";
-  backdrop.querySelector("input").focus();
-
-  if (!catalogCache) {
-    try {
-      const res = await fetch(new URL("dist/catalog.json", import.meta.url));
-      catalogCache = await res.json();
-      backdrop.querySelector("input").dispatchEvent(new Event("input"));
-    } catch (e) {
-      console.error("Failed to load catalog", e);
-    }
-  } else {
-    backdrop.querySelector("input").dispatchEvent(new Event("input"));
-  }
-};
-
-const closeSearch = () => {
-  const backdrop = document.getElementById("s-palette-backdrop");
-  if (backdrop) backdrop.hidden = true;
-};
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-    e.preventDefault();
-    openSearch();
-  }
-});
-document.querySelector(".s-side-search")?.addEventListener("click", openSearch);
 
 // Contrast ratios on the color chips, computed from the colors the page is showing now, so they follow the
 // brand, the light or dark setting and the contrast level.

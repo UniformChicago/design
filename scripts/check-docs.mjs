@@ -37,7 +37,8 @@ const files = [
 ];
 // Third-party versions must match the vendored copy's recorded provenance.
 const maplibre = JSON.parse(read("vendor/maplibre/provenance.json")).version;
-const ALLOWED = new Set([version, "1.0.0", maplibre]);
+const catalogSchema = JSON.parse(read("catalog/meta.json")).schemaVersion;
+const ALLOWED = new Set([version, "1.0.0", maplibre, catalogSchema]);
 // The strongest wording the tests support is automated axe plus keyboard checks; never conformance.
 const OVERCLAIMS = [
   /WCAG[\s_-]*2(?:\.\d)?[\s_-]*AA[^.\n]{0,40}(?:axe[\s_-]*tested|compliant|conforman|certified|passes)/i,

@@ -6,7 +6,7 @@
 .u-field {
   display: block;
   min-width: 0;
-  margin-bottom: 18px;
+  margin-block-end: var(--u-space-4);
   font-size: var(--u-font-size-small);
   font-weight: 600;
   overflow-wrap: anywhere;
@@ -26,7 +26,8 @@
   margin-top: var(--u-space-2);
   padding: calc(var(--u-density-control-pad) - 1px) var(--u-space-3);
   border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font: inherit;
@@ -36,6 +37,14 @@
   font-weight: 400;
   line-height: var(--u-line-height-normal);
   overflow-wrap: normal;
+}
+
+@supports (corner-shape: squircle) {
+  .u-field input:not([type="range"], [type="checkbox"], [type="radio"], .u-search__input),
+  .u-field select,
+  .u-field textarea {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-field textarea {
@@ -49,14 +58,15 @@
 
 .u-field .u-hint {
   display: block;
-  margin-top: 6px;
+  margin-block-start: var(--u-space-2);
 }
 
 .u-field input[type="file"]::file-selector-button {
   margin-inline-end: var(--u-space-3);
   padding: 6px 10px;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
   font: inherit;
@@ -80,12 +90,19 @@
   padding: var(--u-space-1) var(--u-space-2);
   border: 1px solid var(--u-color-border);
   border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
   font-size: var(--u-font-size-small);
   font-weight: 600;
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-field__error {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* The marker centers on the first line of the message. */
@@ -119,9 +136,16 @@
   padding-inline-start: calc(var(--u-space-4) + 1.25em + var(--u-space-3));
   border: 1px solid var(--u-color-border);
   border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-error-summary {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-error-summary::before {
@@ -173,5 +197,49 @@
   .u-field :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea):disabled {
     color: GrayText;
     border-color: GrayText;
+  }
+}
+
+/* Label and optional accessory wrap independently; helper text does not displace the label. */
+.u-field__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-1) var(--u-space-3);
+}
+.u-field__header > label {
+  flex: 1;
+  min-inline-size: 0;
+}
+.u-field__header > .u-hint {
+  margin-block: 0;
+}
+
+/* Affixes remain visible outside the input and retain native input semantics. */
+.u-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-inline-size: 0;
+  margin-block-start: var(--u-space-2);
+}
+
+.u-field .u-field__control > input {
+  flex: 1;
+  min-inline-size: 0;
+  inline-size: 0;
+  margin-block-start: 0;
+}
+
+.u-field__affix {
+  flex: none;
+  font-weight: 400;
+  font-size: var(--u-font-size-body);
+  color: var(--u-color-on-surface-muted);
+}
+
+@supports (corner-shape: squircle) {
+  .u-field input[type="file"]::file-selector-button {
+    corner-shape: var(--u-corner-shape);
   }
 }

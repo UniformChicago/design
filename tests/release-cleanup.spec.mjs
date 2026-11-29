@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { SITE, scrollToDismissed } from "./support/browser.mjs";
-const swipe = (node) => node.evaluate(scrollToDismissed);
+import { SITE, dismissWhenSettled } from "./support/browser.mjs";
+const swipe = dismissWhenSettled;
 test.describe("gallery swipe", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
   test.use({ hasTouch: true });
@@ -61,7 +61,7 @@ test("context trigger toggles, native sharing uses the selected property and fal
       },
     });
   });
-  await page.goto(SITE + "/workflows/map.html");
+  await page.goto(SITE + "/playground/examples/map-list.html");
   const trigger = page.locator('[data-u-record="courtyard"] .u-context-trigger');
   const menu = page.locator("#property-context");
   await trigger.click();
@@ -74,14 +74,18 @@ test("context trigger toggles, native sharing uses the selected property and fal
   await menu.getByRole("menuitem", { name: "Share property" }).click();
   const data = await page.evaluate(() => window.shared);
   expect(data.title).toBe("The Cedar & Glass Courtyard Residence");
-  expect(data.url).toBe(SITE + "/workflows/property-courtyard.html");
+  // The shared link opens the property inside Playground, not a bare example page.
+  expect(data.url).toBe(SITE + "/playground/#map-list/property-courtyard");
   await expect(menu).toBeHidden();
   await page.evaluate(() => Object.defineProperty(navigator, "share", { value: undefined }));
   await trigger.click();
   await menu.getByRole("menuitem", { name: "Share property" }).click();
   expect(await page.evaluate(() => window.copied)).toBe(data.url);
   await page.goto(data.url);
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Cedar & Glass Courtyard Residence");
+  await expect(page.locator("#property-detail")).toBeVisible();
+  await expect(page.frameLocator("#property-frame").locator(".u-listing__title")).toHaveText(
+    "The Cedar & Glass Courtyard Residence",
+  );
 });
 test.describe("details swipe", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.

@@ -189,9 +189,13 @@ To ship a brand with the kit itself, put the file in `tokens/brands/`, add the n
 in `tokens/registry.json` and to `data-u-brand` in `catalog/meta.json`, and run `npm run build`; the build
 then writes `dist/<name>.css`.
 
-Limits: the optional `radius` and `display` values apply under the brand's own attribute only. They are not
-part of the role registry or the DTCG files, and a different brand nested inside a brand that sets them
-does not reset them. Load the face named in `display` yourself; the kit ships no font for it.
+Each brand boundary declares its complete `sm`, `md` and `lg` radius scale: supplied values override the
+kit defaults; missing steps use those defaults. A nested brand restores its own scale rather than inheriting
+radius overrides from the outer brand. A mode-only or contrast-only boundary preserves the current brand.
+This changes the former nested-brand behavior, which allowed outer radius overrides to leak inward.
+
+Custom radius overrides are emitted in CSS, not the DTCG files. The optional `display` face remains inherited:
+a nested brand without `display` does not reset it. Load that face yourself; the kit ships no font for it.
 
 ## Features that belong to the Uniform brand
 

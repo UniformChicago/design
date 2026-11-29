@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
-import { SITE, scrollToDismissed } from "./support/browser.mjs";
-const dismissBySnap = (locator) => locator.evaluate(scrollToDismissed);
+import { SITE, dismissWhenSettled, showPhoneList } from "./support/browser.mjs";
+const dismissBySnap = dismissWhenSettled;
 test.describe("phone overlays", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
   test.use({ hasTouch: true });
@@ -12,6 +12,7 @@ test.describe("phone overlays", () => {
     await page.goto(SITE + "/playground/#map-list");
     const frame = page.locator("#live-preview");
     const live = page.frameLocator("#live-preview");
+    await showPhoneList(live);
     await live.locator('[data-u-select="courtyard"]').click();
     await expect(frame).toHaveClass(/g-preview-fullscreen/);
     // The details are the listing card's pieces and the shared sheet, not the u-property facts block.
@@ -85,7 +86,7 @@ test.describe("phone overlays", () => {
 
 test("desktop photo viewer retains one photo and arrow navigation", async ({ page }, info) => {
   test.skip(Boolean(info.project.use.hasTouch), "Desktop pointer controls");
-  await page.goto(SITE + "/workflows/map.html");
+  await page.goto(SITE + "/playground/examples/map-list.html");
   await page.locator('[data-u-select="courtyard"]').click();
   await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
   const image = page.locator("#gallery-image");

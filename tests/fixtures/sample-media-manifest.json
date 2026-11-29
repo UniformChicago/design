@@ -224,7 +224,10 @@
       "planRoom": "living",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 4096, "height": 2048 },
+      "dimensions": {
+        "width": 4096,
+        "height": 2048
+      },
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the open living and dining room"
@@ -239,7 +242,10 @@
       "planRoom": "kitchen",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 4096, "height": 2048 },
+      "dimensions": {
+        "width": 4096,
+        "height": 2048
+      },
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the renovated kitchen"
@@ -254,7 +260,10 @@
       "planRoom": "primary-bedroom",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 4096, "height": 2048 },
+      "dimensions": {
+        "width": 4096,
+        "height": 2048
+      },
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the rear primary suite"
@@ -271,9 +280,15 @@
       "planRoom": "living",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 1920, "height": 1080 },
-      "webDimensions": { "width": 1280, "height": 720 },
-      "duration": 14.0,
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "webDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "duration": 14,
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "360-degree spherical perspective walkthrough video of the living room"
@@ -288,7 +303,10 @@
       "planRoom": "living",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 1920, "height": 1080 },
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "Poster frame for the living room spherical walkthrough clip"
@@ -305,9 +323,15 @@
       "planRoom": "kitchen",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 1920, "height": 1080 },
-      "webDimensions": { "width": 1280, "height": 720 },
-      "duration": 14.0,
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "webDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "duration": 14,
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "360-degree spherical perspective walkthrough video of the kitchen"
@@ -322,7 +346,10 @@
       "planRoom": "kitchen",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 1920, "height": 1080 },
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "Poster frame for the kitchen spherical walkthrough clip"
@@ -339,9 +366,15 @@
       "planRoom": "primary-bedroom",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 1920, "height": 1080 },
-      "webDimensions": { "width": 1280, "height": 720 },
-      "duration": 14.0,
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "webDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "duration": 14,
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "360-degree spherical perspective walkthrough video of the primary bedroom"
@@ -356,7 +389,10 @@
       "planRoom": "primary-bedroom",
       "mode": "dark",
       "modes": ["dark", "light"],
-      "dimensions": { "width": 1920, "height": 1080 },
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
       "aiGenerated": true,
       "sampleLabel": "AI-generated sample",
       "alt": "Poster frame for the primary bedroom spherical walkthrough clip"
@@ -366,84 +402,192 @@
       "property": "courtyard",
       "kind": "photo",
       "group": "Exterior",
-      "alt": "Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house"
+      "alt": "Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house",
+      "planRoom": "courtyard"
     },
     {
       "file": "courtyard/living.jpg",
       "property": "courtyard",
       "kind": "photo",
       "group": "Interior",
-      "alt": "Architectural blueprint of the courtyard house living room with floor-to-ceiling glass walls"
+      "alt": "Architectural blueprint of the courtyard house living room with floor-to-ceiling glass walls",
+      "planRoom": "living"
     },
     {
       "file": "courtyard/kitchen.jpg",
       "property": "courtyard",
       "kind": "photo",
       "group": "Kitchen",
-      "alt": "Architectural blueprint of the minimalist courtyard kitchen with waterfall island"
+      "alt": "Architectural blueprint of the minimalist courtyard kitchen with waterfall island",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "courtyard/patio.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the private central courtyard garden with specimen tree, concrete pavers, and glass walls",
+      "planRoom": "courtyard"
+    },
+    {
+      "file": "courtyard/entrance.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the recessed cedar and glass entrance vestibule with floating concrete steps",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "courtyard/primary-bedroom.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the courtyard primary bedroom suite with sliding glass doors to the garden",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "courtyard/gallery.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint view from the interior glass gallery looking across the central courtyard toward the living pavilion",
+      "planRoom": "foyer"
     },
     {
       "file": "condo/exterior.jpg",
       "property": "condo",
       "kind": "photo",
       "group": "Exterior",
-      "alt": "Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
+      "alt": "Architectural blueprint elevation of a 1990s mid-rise residential condominium building",
+      "planRoom": "living"
     },
     {
       "file": "condo/living.jpg",
       "property": "condo",
       "kind": "photo",
       "group": "Interior",
-      "alt": "Architectural blueprint of the corner condo living space with full-height window mullions and light floors"
+      "alt": "Architectural blueprint of the corner condo living space with full-height window mullions and light floors",
+      "planRoom": "living"
     },
     {
       "file": "condo/view.jpg",
       "property": "condo",
       "kind": "photo",
       "group": "View",
-      "alt": "Architectural blueprint view through floor-to-ceiling windows toward an unbranded urban skyline"
+      "alt": "Architectural blueprint view through floor-to-ceiling windows toward an unbranded urban skyline",
+      "planRoom": "balcony"
+    },
+    {
+      "file": "condo/entrance.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the mid-rise residential entrance canopy and glass lobby vestibule",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "condo/kitchen.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Architectural blueprint of the open condo kitchen with peninsula seating, slab cabinetry, and integrated appliances",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "condo/primary-bedroom.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the condo primary bedroom with wide window mullions and city skyline view",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "condo/hallway.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the unit entry gallery and hallway leading into the sunlit corner living room",
+      "planRoom": "hall"
     },
     {
       "file": "greystone/exterior.jpg",
       "property": "greystone",
       "kind": "photo",
       "group": "Exterior",
-      "alt": "Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window"
+      "alt": "Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window",
+      "planRoom": "porch"
     },
     {
       "file": "greystone/living.jpg",
       "property": "greystone",
       "kind": "photo",
       "group": "Interior",
-      "alt": "Architectural blueprint of the greystone parlor with tall ceilings, front bay windows, and millwork trim"
+      "alt": "Architectural blueprint of the greystone parlor with tall ceilings, front bay windows, and millwork trim",
+      "planRoom": "living"
     },
     {
       "file": "greystone/kitchen.jpg",
       "property": "greystone",
       "kind": "photo",
       "group": "Kitchen",
-      "alt": "Architectural blueprint of the renovated greystone kitchen with tall cabinetry and center island"
+      "alt": "Architectural blueprint of the renovated greystone kitchen with tall cabinetry and center island",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "greystone/entrance.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the carved limestone front stoop, Romanesque arch, and double oak entry doors",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "greystone/rear-exterior.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the greystone rear brick elevation with two-story back porch system and fenced yard",
+      "planRoom": "porch"
+    },
+    {
+      "file": "greystone/primary-bedroom.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the greystone primary bedroom with tall casement windows, crown molding, and oak floors",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "greystone/stair-landing.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the interior quarter-turn oak staircase with carved newel post and spindled balustrade",
+      "planRoom": "stair"
     },
     {
       "file": "townhouse/exterior.jpg",
       "property": "townhouse",
       "kind": "photo",
       "group": "Exterior",
-      "alt": "Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
+      "alt": "Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck",
+      "planRoom": "porch"
     },
     {
       "file": "townhouse/living.jpg",
       "property": "townhouse",
       "kind": "photo",
       "group": "Interior",
-      "alt": "Architectural blueprint of the open-concept second-floor townhouse living and dining level"
+      "alt": "Architectural blueprint of the open-concept second-floor townhouse living and dining level",
+      "planRoom": "living"
     },
     {
       "file": "townhouse/kitchen.jpg",
       "property": "townhouse",
       "kind": "photo",
       "group": "Kitchen",
-      "alt": "Architectural blueprint of the modern townhouse kitchen with quartz counters and brass fixtures"
+      "alt": "Architectural blueprint of the modern townhouse kitchen with quartz counters and brass fixtures",
+      "planRoom": "kitchen"
     },
     {
       "file": "hero/hero-street-autumn.jpg",
@@ -465,6 +609,34 @@
       "kind": "hero",
       "group": "Hero",
       "alt": "Wide 16:9 architectural blueprint of a sunlit living room with calm left third for typographic overlay"
+    },
+    {
+      "file": "courtyard/floor-plan.svg",
+      "property": "courtyard",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the Cedar & Glass Courtyard Residence with central private courtyard garden and 12 interactive room hotspots"
+    },
+    {
+      "file": "condo/floor-plan.svg",
+      "property": "condo",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the 2-bedroom Lakeshore Mid-Rise Residence with private balcony and 11 interactive room hotspots"
+    },
+    {
+      "file": "greystone/floor-plan.svg",
+      "property": "greystone",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the Limestone Two-Flat Greystone with carved stone front porch, bay parlor, and 12 interactive room hotspots"
+    },
+    {
+      "file": "townhouse/floor-plan.svg",
+      "property": "townhouse",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the 3-story Charcoal & Brick Rowhouse with linear fireplace, central open-riser stair, rear terrace, and 13 interactive room hotspots"
     }
   ]
 }

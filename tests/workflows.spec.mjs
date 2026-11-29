@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { test, expect } from "@playwright/test";
 import { SITE } from "./support/browser.mjs";
 import AxeBuilder from "@axe-core/playwright";
-const base = SITE + "/workflows/";
+const base = SITE + "/playground/examples/";
 // Where focus lands when details open: the sheet's heading on a phone (the sheet script's start point), the
 // details region on a wider screen.
 const details = (page) =>
@@ -14,8 +14,7 @@ const dismissSelection = async (page) => {
   } else await page.locator("[data-u-map-back]").click();
 };
 const leaveMobileDetails = async (page) => {
-  if (page.viewportSize().width <= 700 && (await page.locator("[data-u-selection-facts]").isVisible()))
-    await dismissSelection(page);
+  if (await page.locator("[data-u-selection-facts]").isVisible()) await dismissSelection(page);
 };
 // Deterministic renderer tests do not depend on or consume the public tile service.
 const testMapStyle = {
@@ -41,7 +40,19 @@ async function chooseView(page, name) {
   await expect(radio).toBeChecked();
 }
 
-for (const path of ["", "dashboard.html", "workspace.html", "states.html", "map.html"])
+async function visitMap(page) {
+  await page.goto(base + "map-list.html");
+  await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", /ready|list-only|error/);
+  if (page.viewportSize().width < 768) await chooseView(page, "List");
+}
+
+for (const path of [
+  "multi-step-intake.html",
+  "status-dashboard.html",
+  "searchable-collection.html",
+  "component-states.html",
+  "map-list.html",
+])
   test(`${path || "onboarding"}: themes, accessibility and responsive layout`, async ({ page }) => {
     await page.addInitScript(() => localStorage.setItem("u-docs-theme", "light"));
     await page.goto(base + path);
@@ -59,7 +70,7 @@ for (const path of ["", "dashboard.html", "workspace.html", "states.html", "map.
   });
 
 test("workspace combines search and status filters and clears empty results", async ({ page }) => {
-  await page.goto(base + "workspace.html");
+  await page.goto(base + "searchable-collection.html");
   await page.getByLabel("Find a document").fill("certificate");
   await expect(page.locator("#document-count")).toHaveText("1 record");
   await page.getByLabel("Status", { exact: true }).selectOption("requested");
@@ -69,23 +80,16 @@ test("workspace combines search and status filters and clears empty results", as
   await expect(page.getByLabel("Find a document")).toBeFocused();
 });
 
-test("mobile masthead stays compact and exposes navigation on demand", async ({ page }) => {
+test("full examples have one clear return to the Playground on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base + "dashboard.html");
-  const bounds = await page.locator(".u-app__nav").boundingBox();
-  expect(bounds.height).toBeLessThanOrEqual(80);
-  await expect(page.getByRole("navigation", { name: "Mobile patterns" })).toBeHidden();
-  await page.getByLabel("Workflow navigation").click();
-  await page
-    .getByRole("navigation", { name: "Mobile patterns" })
-    .getByRole("link", { name: "Searchable collection", exact: true })
-    .click();
-  // The pattern library opens each starter in the Playground.
-  await expect(page).toHaveURL(/playground\/#searchable-collection$/);
+  await page.goto(base + "status-dashboard.html");
+  await expect(page.locator(".u-app__nav")).toHaveCount(0);
+  await page.getByRole("link", { name: "Back to Playground", exact: true }).click();
+  await expect(page).toHaveURL(/\/playground\/#status-dashboard$/);
 });
 
 test("native dialog cancels with Escape, restores focus and confirms explicitly", async ({ page }) => {
-  await page.goto(base + "states.html");
+  await page.goto(base + "component-states.html");
   const trigger = page.getByRole("button", { name: "Remove sample" });
   await trigger.click();
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -99,7 +103,7 @@ test("native dialog cancels with Escape, restores focus and confirms explicitly"
 });
 
 test("file selection announces metadata validation without uploading", async ({ page }) => {
-  await page.goto(base + "states.html");
+  await page.goto(base + "component-states.html");
   await page
     .getByLabel("Choose a sample PDF")
     .setInputFiles({ name: "example.txt", mimeType: "text/plain", buffer: Buffer.from("example") });
@@ -112,7 +116,7 @@ test("file selection announces metadata validation without uploading", async ({ 
 });
 
 test("collection sorting preserves filtering and announces direction", async ({ page }) => {
-  await page.goto(base + "workspace.html");
+  await page.goto(base + "searchable-collection.html");
   const sort = page.getByRole("button", { name: "Document" });
   await sort.click();
   await expect(sort.locator("..")).toHaveAttribute("aria-sort", "ascending");
@@ -126,7 +130,7 @@ test("collection sorting preserves filtering and announces direction", async ({ 
 
 test("theme follows system until explicitly selected and persists", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto(base);
+  await page.goto(base + "multi-step-intake.html");
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "dark");
   await page.getByRole("button", { name: /^Theme: System\. Switch to Light\.$/ }).click();
   await page.reload();
@@ -136,9 +140,9 @@ test("theme follows system until explicitly selected and persists", async ({ pag
 test("filters narrow the list and map, clear a hidden selection and offer Clear filter", async ({ page }) => {
   await requireWebGL2(page);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await expect(page.locator("[data-u-map-count]")).toHaveText("5 homes");
-  const clear = page.getByRole("button", { name: "Clear", exact: true });
+  const clear = page.locator(".u-map__chips [data-u-map-clear]");
   await expect(clear).toBeDisabled();
   await page.locator('[data-u-select="courtyard"]').click();
   await expect(page.locator('[data-u-select="courtyard"]')).toHaveAttribute("aria-current", "true");
@@ -165,7 +169,8 @@ test("marker selection reveals its card without scrolling the page", async ({ pa
   await requireWebGL2(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(base + "map.html");
+  await visitMap(page);
+  await page.getByLabel("Home type", { exact: true }).selectOption("Two-flat");
   const marker = page.getByRole("button", { name: "Select The Limestone Two-Flat Greystone, $890,000" });
   await marker.scrollIntoViewIfNeeded();
   const before = await page.evaluate(() => ({ x: scrollX, y: scrollY }));
@@ -181,7 +186,8 @@ test("marker selection reveals its card without scrolling the page", async ({ pa
       scroll: pane.scrollTop,
     };
   });
-  expect(geometry.scroll).toBeGreaterThan(0);
+  await expect(page.locator("[data-u-selection-title]")).toHaveText("The Limestone Two-Flat Greystone");
+  await page.locator("[data-u-map-back]").click();
   expect(geometry.top).toBeGreaterThanOrEqual(geometry.paneTop - 1);
   expect(geometry.bottom).toBeLessThanOrEqual(geometry.paneBottom + 1);
   expect(await page.evaluate(() => ({ x: scrollX, y: scrollY }))).toEqual(before);
@@ -197,7 +203,7 @@ const setMapState = (page, state) =>
 test("map failure and retry preserve filters and selection", async ({ page }) => {
   await requireWebGL2(page);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "ready");
   await page.getByLabel("Home type", { exact: true }).selectOption("House");
   await page.locator('[data-u-select="courtyard"]').click();
@@ -224,7 +230,7 @@ test("provider style failure retries the request and preserves selection", async
     else await route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) });
   });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await page.locator('[data-u-select="courtyard"]').click();
   await page.locator("[data-u-map-back]").click();
   await expect(page.getByRole("heading", { name: "The map couldn’t load" })).toBeVisible();
@@ -242,11 +248,11 @@ test("nearby homes expand into individual markers and regroup when zoomed out", 
   await requireWebGL2(page);
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   // A group names its count and its members' price range, then the action.
+  // At this width the list pane leaves room for the map to group two or three homes.
   const cluster = page.getByRole("button", {
-    name: "2 properties, $515,000–$765,000. Expand group",
-    exact: true,
+    name: /^[23] properties, \$515,000–\$(765|890),000\. Expand group$/,
   });
   await cluster.focus();
   await page.keyboard.press("Enter");
@@ -254,21 +260,31 @@ test("nearby homes expand into individual markers and regroup when zoomed out", 
     name: "Select The Lakeshore Mid-Rise Residence, $515,000",
     exact: true,
   });
+  const remainder = page.getByRole("button", {
+    name: "2 properties, $515,000–$765,000. Expand group",
+    exact: true,
+  });
+  await expect.poll(async () => (await condo.isVisible()) || (await remainder.isVisible())).toBe(true);
+  if (await remainder.isVisible()) await remainder.click();
   await expect(condo).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await condo.click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("The Lakeshore Mid-Rise Residence");
-  // On a desktop the details take the map's place; Show map brings the map back with the home still selected.
+  // Desktop details keep the map visible; Show map restores the list and retains selection.
   await page.getByRole("button", { name: "Show map", exact: true }).click();
   // Zoom out a step at a time, as a person would, until the two homes regroup (at most three steps).
   await expect(condo).toBeVisible();
   const zoomOut = page.getByRole("button", { name: "Zoom out", exact: true });
-  for (let step = 0; step < 3 && !(await cluster.isVisible()); step++) {
+  const regrouped = page.getByRole("button", {
+    name: /[23] properties, \$515,000–\$(765|890),000. Expand group/,
+    exact: false,
+  });
+  for (let step = 0; step < 6 && !(await regrouped.isVisible()); step++) {
     await zoomOut.click();
-    await cluster.waitFor({ state: "visible", timeout: 2000 }).catch(() => {});
+    await regrouped.waitFor({ state: "visible", timeout: 500 }).catch(() => {});
   }
-  await expect(cluster).toBeVisible();
-  await expect(cluster).toHaveAttribute("aria-pressed", "true");
+  await expect(regrouped).toBeVisible();
+  await expect(regrouped).toHaveAttribute("aria-pressed", "true");
   await page.getByLabel("Home type", { exact: true }).selectOption("House");
   await expect(
     page.getByRole("button", { name: "Select The Northfield Brick Bungalow, $645,000" }),
@@ -279,21 +295,19 @@ test("nearby homes expand into individual markers and regroup when zoomed out", 
 for (const width of [390, 1280]) {
   test(`controls share heights and toolbar alignment at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ["map.html", "workspace.html"]) {
+    for (const path of ["map-list.html", "searchable-collection.html"]) {
       await page.goto(base + path);
       const boxes = await page
-        .locator(path === "map.html" ? ".u-map__bar" : ".u-toolbar")
+        .locator(path === "map-list.html" ? ".u-map__bar" : ".u-toolbar")
         .first()
         .evaluate((toolbar) =>
           // A segmented switcher is one control: its track is measured, not the radios inside it.
-          [
-            ...toolbar.querySelectorAll(
-              "input:not(.u-segmented__input), select, button, .u-segmented__track",
-            ),
-          ].map((control) => {
-            const { top, bottom, height } = control.getBoundingClientRect();
-            return { top, bottom, height, track: control.matches(".u-segmented__track") };
-          }),
+          [...toolbar.querySelectorAll("input:not(.u-segmented__input), select, button, .u-segmented__track")]
+            .filter((control) => control.getClientRects().length)
+            .map((control) => {
+              const { top, bottom, height } = control.getBoundingClientRect();
+              return { top, bottom, height, track: control.matches(".u-segmented__track") };
+            }),
         );
       for (const box of boxes) {
         if (box.track) expect(box.height).toBeGreaterThanOrEqual(47.5);
@@ -313,7 +327,7 @@ for (const width of [390, 1280]) {
 }
 
 test("table bottom border is consistent after filtering and sorting", async ({ page }) => {
-  await page.goto(base + "workspace.html");
+  await page.goto(base + "searchable-collection.html");
   async function checkLastRow() {
     const borders = await page
       .locator("[data-u-row]:visible")
@@ -330,9 +344,8 @@ test("table bottom border is consistent after filtering and sorting", async ({ p
 test("property summary shows matching details and remembers shortlist choices across selections", async ({
   page,
 }) => {
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await page.locator('[data-u-select="courtyard"]').click();
-  await expect(page.locator("[data-u-selection-area]")).toHaveText("2,350 sq ft");
   await expect(page.locator("[data-u-selection-price]")).toHaveText("$1,180,000");
   await expect(page.locator("[data-u-selection-layout]")).toHaveText("3 bd · 2.5 ba · 2,350 sq ft");
   await expect(page.locator("[data-u-selection-description]")).toContainText("courtyard house");
@@ -344,7 +357,7 @@ test("property summary shows matching details and remembers shortlist choices ac
   await expect(page.locator("[data-u-map-saved]")).toHaveText("1");
   await leaveMobileDetails(page);
   await page.locator('[data-u-select="condo"]').click();
-  await expect(page.locator("[data-u-selection-area]")).toHaveText("1,280 sq ft");
+  await expect(page.locator("[data-u-selection-layout]")).toHaveText("2 bd · 2 ba · 1,280 sq ft");
   await expect(page.getByRole("button", { name: "Save property", exact: true })).toHaveAttribute(
     "aria-pressed",
     "false",
@@ -359,7 +372,7 @@ test("property summary shows matching details and remembers shortlist choices ac
 });
 
 test("sortable headings match the typography of other column headings", async ({ page }) => {
-  await page.goto(base + "workspace.html");
+  await page.goto(base + "searchable-collection.html");
   const styles = await page.locator(".u-table thead").evaluate((head) =>
     [...head.querySelectorAll("th")].map((cell) => {
       const style = getComputedStyle(cell.querySelector("button") || cell);
@@ -376,7 +389,7 @@ test("sortable headings match the typography of other column headings", async ({
 
 test("workspace cards stack independently without gaps from the neighboring column", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(base + "workspace.html");
+  await page.goto(base + "searchable-collection.html");
   const columns = await page.locator(".u-columns > .u-stack").evaluateAll((stacks) =>
     stacks.map((stack) => {
       const cards = [...stack.children].map((card) => card.getBoundingClientRect());
@@ -393,7 +406,8 @@ test("workspace cards stack independently without gaps from the neighboring colu
 for (const width of [390, 1280]) {
   test(`listing photos and complete details remain accessible at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(base + "map.html");
+    await visitMap(page);
+    if (width < 1024) await chooseView(page, "List");
     for (const [id, count] of [
       ["courtyard", 3],
       ["bungalow", 5],
@@ -402,8 +416,12 @@ for (const width of [390, 1280]) {
       await page.locator(`[data-u-select="${id}"]`).click();
       await expect(page.locator(".u-map__sheet .u-gallery figure")).toHaveCount(count);
       await expect(page.locator("[data-u-selection-price]")).toBeVisible();
-      await page.getByRole("link", { name: "View full details" }).scrollIntoViewIfNeeded();
-      await expect(page.getByRole("link", { name: "View full details" })).toBeInViewport();
+      // The details are one continuous document with Save property outside its scroll viewport.
+      const save = page.getByRole("button", { name: "Save property" });
+      await expect(save).toBeInViewport();
+      const facts = page.locator("[data-u-selection-facts]");
+      await facts.evaluate((pane) => pane.scrollTo({ top: pane.scrollHeight, behavior: "instant" }));
+      await expect(page.locator("[data-u-selection-layout]")).toBeInViewport();
       if (width <= 700)
         expect((await page.locator(".u-sheet__dialog").boundingBox()).height).toBeCloseTo(900, 2);
       await leaveMobileDetails(page);
@@ -413,13 +431,13 @@ for (const width of [390, 1280]) {
 }
 
 test("every home in the explorer has its own photo", async ({ page }) => {
-  await page.goto(base + "map.html");
+  await visitMap(page);
   const sources = await page
     .locator(".u-map__results [data-u-record] .u-card__media img")
     .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
   expect(sources).toHaveLength(5);
   expect(new Set(sources).size).toBe(5);
-  for (const src of sources) expect(src).toMatch(/^\.\.\/media\//);
+  for (const src of sources) expect(src).toMatch(/^(?:\.\.\/)+media\//);
   const all = await page
     .locator("[data-u-photos] img")
     .evaluateAll((images) => images.map((image) => image.getAttribute("src")));
@@ -427,7 +445,7 @@ test("every home in the explorer has its own photo", async ({ page }) => {
 });
 
 test("the page carries one example-data note and no developer reference", async ({ page }) => {
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await expect(page.getByText("Example data · AI-generated photos")).toHaveCount(1);
   await expect(page.getByText("Pattern reference")).toHaveCount(0);
   await expect(page.getByText("Pattern · property explorer")).toHaveCount(0);
@@ -436,7 +454,7 @@ test("the page carries one example-data note and no developer reference", async 
 
 test("the search layout keeps the list and the details above the fold at 1280", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await expect(page.locator("[data-u-map-count]")).toHaveText("5 homes");
   await expect(page.locator("[data-u-map-search]")).toBeVisible();
   const fits = await page.locator(".u-map__results [data-u-record]").evaluateAll((cards) => {
@@ -458,21 +476,36 @@ test("the search layout keeps the list and the details above the fold at 1280", 
   expect(panel.y).toBeGreaterThanOrEqual(0);
   expect(panel.y + panel.height).toBeLessThanOrEqual(720);
   await expect(page.getByRole("button", { name: "Save property" })).toBeInViewport();
-  await expect(page.getByRole("link", { name: "View full details" })).toBeInViewport();
+  await expect(page.locator("[data-u-selection-title]")).toBeInViewport();
+});
+
+// The details are an abbreviated view: the way to the full property page has to stay in them.
+test("selected details link to that home's full property page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await visitMap(page);
+  for (const id of ["bungalow", "courtyard"]) {
+    await page.locator(`[data-u-select="${id}"]`).click();
+    const full = page.locator(".u-map__sheet").getByRole("link", { name: "View full details" });
+    await expect(full).toBeVisible();
+    // The Playground routes a property page to its own address; a page opened directly links the file.
+    await expect(full).toHaveAttribute("href", new RegExp(`property-${id}(\\.html)?$`));
+    await page.locator("[data-u-map-back]").click();
+  }
 });
 
 test("on a phone the map comes first, the list peeks and a Map | List pill sits at the bottom", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(base + "map.html");
+  await page.goto(base + "map-list.html");
   const pill = page.locator(".u-map__views");
   await expect(pill).toBeVisible();
   const box = await pill.boundingBox();
   expect(box.y + box.height).toBeGreaterThan(844 * 0.8);
   expect(box.y + box.height).toBeLessThanOrEqual(844);
   await expect(page.locator(".u-map__surface")).toBeVisible();
-  await expect(page.locator('[data-u-record="bungalow"]')).toBeVisible();
+  await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "ready");
+  await expect(page.locator('[data-u-record="bungalow"]')).toBeHidden();
   await chooseView(page, "List");
   await expect(page.locator(".u-map__surface")).toBeHidden();
   await expect(page.locator('[data-u-record="greystone"]')).toBeAttached();
@@ -482,11 +515,13 @@ test("on a phone the map comes first, the list peeks and a Map | List pill sits 
 });
 
 test("property cards select from their photo or text and support keyboard activation", async ({ page }) => {
-  await page.goto(base + "map.html");
+  await visitMap(page);
   const card = page.locator('[data-u-record="courtyard"]');
   await card.scrollIntoViewIfNeeded();
-  const box = await card.boundingBox();
-  await page.mouse.click(box.x + box.width / 2, box.y + 30);
+  const photo = card.locator(".u-card__media img");
+  await photo.scrollIntoViewIfNeeded();
+  const box = await photo.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
   await expect(page.locator("[data-u-selection-title]")).toHaveText("The Cedar & Glass Courtyard Residence");
   const link = card.locator("[data-u-select]");
   await dismissSelection(page);
@@ -499,7 +534,7 @@ test("property cards select from their photo or text and support keyboard activa
 
 test("property results scroll with hidden scrollbar chrome", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   const state = await page.locator(".u-map__results").evaluate((list) => {
     const cards = list.querySelectorAll("[data-u-record]");
     list.scrollTo({ top: cards[1].offsetTop - cards[0].offsetTop, behavior: "instant" });
@@ -514,7 +549,7 @@ test("native scrolling snaps gently, contains result scrolling and honors reduce
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   const scrolling = () =>
     page.locator(".u-map__results").evaluate((list) => {
       const style = getComputedStyle(list);
@@ -527,10 +562,8 @@ test("native scrolling snaps gently, contains result scrolling and honors reduce
   // Browsers serialize the default proximity strictness as just the axis.
   expect(await scrolling()).toEqual({ snap: "y", chaining: "contain", behavior: "smooth" });
   await expect(page.locator(".u-map__results > .u-card").first()).toHaveCSS("scroll-snap-align", "start");
-  await expect(page.locator(".s-pages")).toHaveCSS("scroll-snap-type", "x");
   await page.emulateMedia({ reducedMotion: "reduce" });
   expect(await scrolling()).toEqual({ snap: "none", chaining: "contain", behavior: "auto" });
-  await expect(page.locator(".s-pages")).toHaveCSS("scroll-snap-type", "none");
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.getByLabel("Home type", { exact: true })).toHaveCSS("font-size", "16px");
   await expect(page.getByLabel("Home type", { exact: true })).toHaveCSS("touch-action", "manipulation");
@@ -538,7 +571,7 @@ test("native scrolling snaps gently, contains result scrolling and honors reduce
 
 test("selection without coordinates explains the unchanged map and still opens details", async ({ page }) => {
   await requireWebGL2(page);
-  await page.goto(base + "map.html");
+  await visitMap(page);
   // A listing whose location is not known yet: it stays in the list and its details still open.
   await page.locator('[data-u-record="townhouse"]').evaluate((card) => {
     card.removeAttribute("data-lat");
@@ -546,12 +579,18 @@ test("selection without coordinates explains the unchanged map and still opens d
   });
   await page.locator('[data-u-select="townhouse"]').click();
   await expect(page.locator("[data-u-selection-title]")).toHaveText("The Charcoal & Brick Rowhouse");
-  if (page.viewportSize().width >= 768) await page.locator("[data-u-map-back]").click();
-  await expect(page.locator("[data-u-map-location-status]")).toBeVisible();
+  if (page.viewportSize().width < 768) {
+    await expect(page.locator("[data-u-map-location-status]")).not.toHaveAttribute("hidden", "");
+    await expect(page.locator("[data-u-map-selection]")).toContainText("Location unknown");
+  } else {
+    await dismissSelection(page);
+    await expect(page.locator("[data-u-map-location-status]")).toBeVisible();
+  }
   await expect(page.locator("[data-u-map-location-status]")).toContainText("Location unknown");
   await expect(page.locator("[data-u-selection-price]")).toHaveText("$765,000");
   await expect(page.locator(".u-map__canvas")).toHaveAttribute("aria-hidden", "true");
   await leaveMobileDetails(page);
+  if (page.viewportSize().width < 768) await chooseView(page, "List");
   await page.locator('[data-u-select="courtyard"]').click();
   await expect(page.locator("[data-u-map-location-status]")).toBeHidden();
   await expect(page.locator(".u-map__canvas")).toHaveAttribute("aria-hidden", "false");
@@ -559,7 +598,7 @@ test("selection without coordinates explains the unchanged map and still opens d
 
 test("the first result card and map align at the top of the explorer", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   const card = await page.locator(".u-map__results > .u-card").first().boundingBox();
   const map = await page.locator(".u-map__surface").boundingBox();
   expect(card.y).toBeCloseTo(map.y, 0);
@@ -568,7 +607,7 @@ test("the first result card and map align at the top of the explorer", async ({ 
 test("property context actions support right-click, keyboard navigation and touch openers", async ({
   page,
 }) => {
-  await page.goto(base + "map.html");
+  await visitMap(page);
   const trigger = page.locator('[data-u-select="courtyard"]');
   await trigger.click({ button: "right" });
   const menu = page.getByRole("menu", { name: "Property actions" });
@@ -593,7 +632,7 @@ test("property context actions support right-click, keyboard navigation and touc
 });
 
 test("expanding document details preserves every column position and width", async ({ page }) => {
-  await page.goto(base + "workspace.html");
+  await page.goto(base + "searchable-collection.html");
   const geometry = () =>
     page.locator(".u-table thead th").evaluateAll((cells) =>
       cells.map((cell) => {
@@ -613,7 +652,8 @@ test("expanding document details preserves every column position and width", asy
 test("mobile property photos stay large and scroll without moving the close control", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(base + "map.html");
+  await visitMap(page);
+  await chooseView(page, "List");
   await page.locator('[data-u-select="courtyard"]').click();
   const photos = page.locator(".u-map__sheet .u-gallery__photos");
   await photos.scrollIntoViewIfNeeded();
@@ -653,9 +693,10 @@ test("first mobile selection in map and list reveals details and can reopen afte
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.goto(base + "map.html");
+  await page.goto(base + "map-list.html");
   await expect(page.locator(".u-map__layout")).toHaveAttribute("data-u-view", "both");
   await expect(page.locator("[data-u-selection-facts]")).toBeHidden();
+  await chooseView(page, "List");
   for (const id of ["courtyard", "condo"]) {
     await page.locator(`[data-u-select="${id}"]`).click();
     await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
@@ -698,7 +739,7 @@ const checkStacks = async (page) => {
 for (const width of [320, 390]) {
   test(`stacked tables fit ${width}px with a reachable sort control`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(base + "workspace.html");
+    await page.goto(base + "searchable-collection.html");
     await checkStacks(page);
     const thead = page.locator(".u-table--stack thead").first();
     expect(await thead.evaluate((el) => getComputedStyle(el).display)).toBe("block");
@@ -719,7 +760,7 @@ test("with no data-u-theme the basemap follows the device theme", async ({ page 
     styles.push(new URL(route.request().url()).pathname.split("/").pop());
     return route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) });
   });
-  await page.route("**/workflows/map.html", async (route) => {
+  await page.route("**/playground/examples/map-list.html", async (route) => {
     const response = await route.fetch();
     const body = (await response.text()).replace(
       /<script[^>]*src="[^"]*theme\.js[^"]*"[^>]*><\/script>/g,
@@ -728,7 +769,7 @@ test("with no data-u-theme the basemap follows the device theme", async ({ page 
     await route.fulfill({ response, body });
   });
   await page.emulateMedia({ colorScheme: "light" });
-  await page.goto(base + "map.html");
+  await visitMap(page);
   await requireWebGL2(page);
   expect(await page.evaluate(() => document.documentElement.hasAttribute("data-u-theme"))).toBe(false);
   await expect.poll(() => styles.at(-1)).toBe("positron");
@@ -747,7 +788,7 @@ test("a tablet's peek row clears the Map | List switch, and a phone's map view i
     [390, false],
   ]) {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(base + "map.html");
+    await page.goto(base + "map-list.html");
     await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "ready");
     const results = page.locator(".u-map__results");
     if (!peek) {

@@ -158,7 +158,7 @@ test("the initial lab is visible and keeps its geometry while JavaScript initial
   await page.goto(PLAYGROUND);
   await expect(page.locator("#workspace")).toBeVisible();
   await expect(
-    page.frameLocator("#live-preview").getByRole("heading", { name: "Homes for sale", exact: true }),
+    page.frameLocator("#live-preview").getByRole("heading", { name: "Explore Chicago", exact: true }),
   ).toBeVisible();
   await page.evaluate(() => document.fonts.ready);
   const geometry = () =>
@@ -211,7 +211,7 @@ test("complete workflows are editable starters with working isolated previews", 
 test("live and markup use matching page, control and map geometry", async ({ page }) => {
   await page.goto(PLAYGROUND + "#map-list");
   const live = page.frameLocator("#live-preview");
-  await expect(live.getByRole("heading", { name: "Homes for sale", exact: true })).toBeVisible();
+  await expect(live.getByRole("heading", { name: "Explore Chicago", exact: true })).toBeVisible();
   const boxes = (frame) =>
     frame.locator("body").evaluate(async (body) => {
       // Measure a finished frame: loaded stylesheets and fonts.
@@ -253,7 +253,11 @@ test("phone starter picker shows full names and stacks customization fields", as
   await expect(page.locator("#starter-settings")).toBeHidden();
   const preview = await page.locator("#canvas").boundingBox();
   expect(preview.y).toBeLessThan(640);
-  expect(await picker.evaluate((select) => getComputedStyle(select).alignItems)).toBe("center");
+  const padding = await picker.evaluate((select) => {
+    const style = getComputedStyle(select);
+    return [parseFloat(style.paddingTop), parseFloat(style.paddingBottom)];
+  });
+  expect(Math.abs(padding[0] - padding[1])).toBeLessThan(1);
   await picker.selectOption("buttons");
   await openSettings(page);
   await expect(page.locator('[data-preset="buttons"]')).toHaveAttribute("aria-current", "page");
@@ -275,6 +279,8 @@ for (const width of [320, 390, 430, 700]) {
     await page.goto(PLAYGROUND + "#map-list");
     const live = page.frameLocator("#live-preview");
     const frame = page.locator("#live-preview");
+    await expect(live.locator(".u-map__surface")).toHaveAttribute("data-u-state", /ready|list-only|error/);
+    await live.locator('[data-u-map-view="list"]').check({ force: true });
     const photo = live.locator(".u-card__media").first();
     await expect(photo).toBeVisible();
     await expect
@@ -304,7 +310,7 @@ for (const width of [320, 390, 430, 700]) {
         return before === (await frame.evaluate((el) => el.clientHeight));
       })
       .toBe(true);
-    await live.locator('[data-u-select="courtyard"]').click();
+    await live.locator('[data-u-select="courtyard"]').evaluate((el) => el.click());
     // The sheet opens at its peek position; expand it to its top snap position once it has risen and settled.
     await expect(live.locator(".u-map__sheet")).toHaveAttribute("data-u-state", "peek");
     const expand = () =>
@@ -378,9 +384,10 @@ for (const width of [320, 390, 430, 700]) {
     await expect(frame).not.toHaveClass(/g-preview-fullscreen/);
     for (const theme of ["light", "dark"]) {
       await choose(page, "data-theme-choice", theme);
-      await live.locator('[data-u-select="courtyard"]').click();
+      await live.locator('[data-u-select="courtyard"]').evaluate((el) => el.click());
       await expect(live.locator("html")).toHaveAttribute("data-u-theme", theme);
-      await photos.scrollIntoViewIfNeeded();
+      await expand();
+      await photos.evaluate((el) => el.scrollIntoView());
       await page.screenshot({ path: info.outputPath(`phone-photos-${theme}.png`) });
       await live.locator("#map-sheet-title").focus();
       await page.keyboard.press("Escape");
@@ -407,19 +414,11 @@ test("/gallery/ is a static redirect to the Playground", async ({ page, request 
   expect(html).not.toContain("<script");
   await page.goto(SITE + "/gallery/");
   await page.waitForURL("**/playground/");
-  await expect(page.getByRole("heading", { level: 1, name: "Playground" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Playground" })).toBeAttached();
 });
 
-test("the first screen states the value and the three steps", async ({ page }) => {
+test("the first screen shows the interface presets and groups", async ({ page }) => {
   await page.goto(PLAYGROUND);
-  await expect(page.locator(".g-value")).toHaveText(
-    "Pick an interface, try it in any theme and size, copy production-ready HTML.",
-  );
-  await expect(page.locator(".g-steps li")).toHaveText([
-    "1Pick an interface",
-    "2Preview it your way",
-    "3Copy the HTML",
-  ]);
   await expect(page.locator(".g-library .u-group-label")).toHaveText(
     ["Full pages", "Parts"].map((t) => new RegExp(t, "i")),
   );
@@ -581,4 +580,35 @@ test("when the pattern is taller than the screen the stage scrolls and a cue say
   ).toBe(true);
   await viewport.evaluate((el) => el.scrollTo(0, el.scrollHeight));
   await expect(page.locator("#scroll-cue")).toBeHidden();
+});
+
+test("property detail is a full starter view with interactive plan, viewer and location map", async ({
+  page,
+}) => {
+  if (page.viewportSize().width >= 768) await page.setViewportSize({ width: 1920, height: 1080 });
+  await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
+    route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
+  );
+  await page.goto(PLAYGROUND + "#property-detail");
+  const live = page.frameLocator("#live-preview");
+  await expect(live.locator("body")).toHaveClass(/p-live/);
+  await expect(live.locator(".g-library,.s-header")).toHaveCount(0);
+  await expect(
+    live.getByRole("heading", { name: "The Northfield Brick Bungalow", exact: true }),
+  ).toBeVisible();
+  await expect(live.locator(".s-header,.u-app__nav,.s-example-back,.u-listing__back")).toHaveCount(0);
+  await expect(live.locator("[data-u-listing-map]")).toHaveAttribute("data-u-state", "ready");
+  await expect(live.locator("#location")).toContainText("Demonstration location only");
+  await expect(live.locator(".u-plan__svg")).toBeVisible();
+  await live.locator(".u-listing__mosaic a").first().click();
+  await expect(live.locator("#photo-viewer")).toBeVisible();
+  if (page.viewportSize().width > 700) {
+    const stageBox = await page.locator("#viewport").boundingBox();
+    const imgBox = await live.locator("#photo-viewer .u-viewer__content > img").boundingBox();
+    expect(imgBox.y).toBeGreaterThanOrEqual(stageBox.y);
+    expect(imgBox.y + imgBox.height).toBeLessThanOrEqual(stageBox.y + stageBox.height);
+  }
+  await page.keyboard.press("Escape");
+  await expect(live.locator("#photo-viewer")).not.toBeVisible();
+  await expect(page.locator(".g-library")).toHaveCount(1);
 });

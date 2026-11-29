@@ -6,7 +6,7 @@
    Without a script every panel shows, one after another, under its heading. The interactions script builds
    the tab list from the headings (or fills a .u-tabs__list you wrote, which may be glass), shows one panel
    at a time and follows the APG tabs pattern: one tab stop, arrow keys move and select, Home and End.
-   On a narrow container the tab list scrolls sideways and snaps to tabs. */
+   On a narrow container the tab list scrolls sideways; the overflow primitive keeps focus reachable. */
 /* The current-item marker: one token set for nav, tabs, navbar and pagination (tests/current-marker.spec.mjs
    fails on drift). Vertical lists draw it on the inline-start edge, horizontal ones on the block-end edge, both
    flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
@@ -25,10 +25,7 @@
   gap: var(--u-space-1);
   margin: 0;
   padding: 0;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
+  --u-overflow-pad-block: 0px;
   border-block-end: 1px solid var(--u-color-border);
 }
 
@@ -44,6 +41,8 @@
 }
 
 .u-tabs__list.u-glass {
+  --u-glass-radius: 0;
+  --u-glass-shape: round;
   position: sticky;
   inset-block-start: 0;
   z-index: var(--u-z-sticky);
@@ -55,16 +54,23 @@
   min-block-size: var(--u-target-coarse);
   padding: var(--u-space-2) var(--u-space-3);
   border: 0;
-  border-radius: var(--u-radius-sm) var(--u-radius-sm) 0 0;
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale))
+    calc(var(--u-radius-sm) * var(--u-corner-scale)) 0 0;
+  border-radius: var(--u-corner-radius);
   background: transparent;
   color: var(--u-color-on-surface-muted);
   font: 500 var(--u-font-size-body) / var(--u-line-height-snug) var(--u-font-sans);
   white-space: nowrap;
   cursor: pointer;
-  scroll-snap-align: start;
   transition-property: background-color;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-tabs__tab {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -115,4 +121,9 @@
     box-shadow: none;
     border-block-end: var(--u-current-size) solid Highlight;
   }
+}
+
+.u-tabs__tab:disabled {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
 }

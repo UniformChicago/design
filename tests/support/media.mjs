@@ -1,3 +1,4 @@
+import { exampleMarkup } from "../../build/example-assets.mjs";
 import { readFileSync } from "node:fs";
 import { behaviorScripts } from "./bundles.mjs";
 
@@ -5,7 +6,7 @@ import { behaviorScripts } from "./bundles.mjs";
 // catalog examples, with the stylesheets and scripts an adopter links. The examples point at /design/gallery/img/
 // (dist/ served at /design/); the test server serves the same files at /gallery/img/.
 export const example = (name) =>
-  readFileSync(new URL(`../../catalog/examples/${name}.html`, import.meta.url), "utf8").replaceAll(
+  exampleMarkup(new URL("../../", import.meta.url).pathname, `catalog/examples/${name}.html`).replaceAll(
     "/design/gallery/img/",
     "/gallery/img/",
   );

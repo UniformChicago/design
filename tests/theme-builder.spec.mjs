@@ -58,7 +58,9 @@ test("picking a color updates the preview and the checks", async ({ page }) => {
   await expect.poll(() => role(page)).not.toBe(before);
   expect(await page.locator("#t-checks").innerHTML()).not.toBe(checksBefore);
   await expect(page.locator("#t-stage-light")).toHaveAttribute("data-u-brand", "draftline-realty");
-  await expect(page.locator("#t-result")).toBeVisible();
+  if (await page.locator("#t-bar-colors").isVisible()) {
+    await expect(page.locator("#t-result")).toBeVisible();
+  }
   await closeColors(page);
   await openTech(page);
   expect(await page.locator("#t-checks details.t-role").count()).toBeGreaterThan(10);
@@ -151,7 +153,7 @@ test("a broken share link says so and starts from the sample", async ({ page }) 
   await expect(page.locator("#t-primary-hex")).toHaveValue("#1b6a8a");
 });
 
-test("copy share link puts the address on the clipboard", async ({ page, context, browserName }) => {
+test("copy link puts the address on the clipboard", async ({ page, context, browserName }) => {
   await allowClipboard(context, browserName);
   await page.goto(URL);
   await ready(page);
@@ -159,7 +161,7 @@ test("copy share link puts the address on the clipboard", async ({ page, context
   await expect
     .poll(() => page.evaluate(() => navigator.clipboard.readText()))
     .toBe(await page.evaluate(() => location.href));
-  await expect(page.locator("#t-status")).toContainText("Share link copied");
+  await expect(page.locator("#t-status")).toContainText("Link copied");
 });
 
 test("the downloads are exactly what createTheme returns", async ({ page }) => {

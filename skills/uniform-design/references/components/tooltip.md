@@ -66,11 +66,6 @@ Naming an icon-only button on a map, spelling out an abbreviation in a facts row
 - `u-button--quiet`
 - `u-tooltip`
 
-## Markup
+## Example markup
 
-```html
-<button type="button" class="u-button u-button--quiet" aria-describedby="tooltip-save">Save search</button>
-<span class="u-tooltip" id="tooltip-save" role="tooltip" popover="manual"
-  >Saved searches are kept on this device.</span
->
-```
+Read `dist/catalog/tooltip.markup.html` from the same installed kit, or request `get_component` with `{ id: "tooltip", detail: "full" }`. Load the example only when implementing this entry.

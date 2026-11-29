@@ -49,6 +49,7 @@ Filters such as property types or must-have features, and answers on an intake f
 - Wrap each native input in a label (u-choice) so the words are part of the hit area.
 - Group related choices in a fieldset (u-choice-group) with a legend.
 - Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows.
+- Use u-choice-group--plain when the fieldset sits inside an existing form or panel and does not need a second frame. Keep its native legend, label hit areas, hints and error messages.
 
 ## Customization
 
@@ -72,23 +73,6 @@ Filters such as property types or must-have features, and answers on an intake f
 - `u-choice-group--stack`
 - `u-choice__hint`
 
-## Markup
+## Example markup
 
-```html
-<fieldset class="u-choice-group">
-  <legend>Property type</legend>
-  <label class="u-choice"><input type="checkbox" name="choice-type" value="house" checked /> House</label>
-  <label class="u-choice"><input type="checkbox" name="choice-type" value="condo" /> Condo</label>
-  <label class="u-choice"><input type="checkbox" name="choice-type" value="townhouse" /> Townhouse</label>
-  <label class="u-choice"><input type="checkbox" name="choice-type" value="land" disabled /> Land</label>
-</fieldset>
-<fieldset class="u-choice-group u-choice-group--stack">
-  <legend>Financing</legend>
-  <label class="u-choice"
-    ><input type="radio" name="choice-financing" value="mortgage" checked /> Mortgage</label
-  >
-  <span class="u-choice__hint">Pre-approval letter attached.</span>
-  <label class="u-choice"><input type="radio" name="choice-financing" value="cash" /> Cash</label>
-  <label class="u-choice"><input type="radio" name="choice-financing" value="other" /> Something else</label>
-</fieldset>
-```
+Read `dist/catalog/choice.markup.html` from the same installed kit, or request `get_component` with `{ id: "choice", detail: "full" }`. Load the example only when implementing this entry.

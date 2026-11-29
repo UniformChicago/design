@@ -56,8 +56,15 @@
 
 .u-intake__segments li {
   block-size: 4px;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-border);
+}
+
+@supports (corner-shape: squircle) {
+  .u-intake__segments li {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-intake__segments :is([aria-current="step"], [data-u-complete="true"]) {
@@ -107,9 +114,16 @@
   min-block-size: 5.5rem;
   padding: var(--u-space-4);
   border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   cursor: pointer;
+}
+
+@supports (corner-shape: squircle) {
+  .u-intake__choice {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-intake__choice > input {
@@ -254,4 +268,10 @@
 }
 .u-intake__progress [data-u-back]:disabled {
   display: none;
+}
+
+@supports (corner-shape: squircle) {
+  .u-intake__segments li {
+    corner-shape: var(--u-corner-shape);
+  }
 }

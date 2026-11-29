@@ -18,7 +18,7 @@ const visible = (page, selector) =>
     });
 
 test("the dashboard keeps its edges, tags and focus visible", async ({ page }) => {
-  await page.goto(SITE + "/workflows/dashboard.html");
+  await page.goto(SITE + "/playground/examples/status-dashboard.html");
   expect(await page.evaluate(() => matchMedia("(forced-colors: active)").matches)).toBe(true);
   expect(await visible(page, ".u-review")).toBe(true);
   expect(await visible(page, ".u-hero-action__message")).toBe(true);
@@ -42,7 +42,7 @@ test("the dashboard keeps its edges, tags and focus visible", async ({ page }) =
 });
 
 test("the intake keeps its progress, selected choice and focus visible", async ({ page }) => {
-  await page.goto(SITE + "/workflows/");
+  await page.goto(SITE + "/playground/examples/multi-step-intake.html");
   const segments = page.locator(".u-intake__segments li");
   const color = (i) => segments.nth(i).evaluate((el) => getComputedStyle(el).backgroundColor);
   // The current segment and an upcoming one are drawn in different system colors.

@@ -88,7 +88,7 @@
       if (ok) shown++;
     }
     for (const shelf of shelves) {
-      const n = $$("li:not([hidden])", shelf).length;
+      const n = $$(".ip-grid > li:not([hidden]) > .ip-tile", shelf).length;
       shelf.hidden = n === 0;
       const badge = $(".ip-shelf__n", shelf);
       if (badge) badge.textContent = String(n);
@@ -113,10 +113,9 @@
     empty.hidden = shown !== 0;
     if (shown === 0) suggest();
     clear.hidden = state.q === "";
-    const url = new URL(location.href);
-    if (state.q) url.searchParams.set("q", state.q);
-    else url.searchParams.delete("q");
-    history.replaceState(null, "", url);
+    if (current && !visible().includes(current)) closeDetail(false);
+    updateNavigation();
+    writeUrl();
     roving();
   }
 
@@ -155,12 +154,26 @@
       button.dataset.term = term;
       holder.append(button);
     }
-    $("#ip-empty-q").textContent = state.q;
+    $("#ip-empty-message").textContent = state.q
+      ? `No icons match “${state.q}” with these filters.`
+      : "No icons match these filters.";
   }
   empty.addEventListener("click", (event) => {
     const term = event.target.closest("[data-term]");
     if (!term) return;
+    resetFilters();
     setQuery(term.dataset.term);
+    input.focus();
+  });
+
+  function resetFilters() {
+    state.source = "all";
+    state.category = "all";
+    sources.forEach((radio) => (radio.checked = radio.value === "all"));
+  }
+  $("#ip-reset").addEventListener("click", () => {
+    resetFilters();
+    setQuery("");
     input.focus();
   });
 
@@ -206,7 +219,6 @@
   document.addEventListener("keydown", (event) => {
     if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
     if (/^(input|textarea|select)$/i.test(event.target.tagName) || event.target.isContentEditable) return;
-    if (dialog.open) return;
     event.preventDefault();
     input.focus();
     input.select();
@@ -265,37 +277,13 @@
   });
   tiles.forEach((tile) => tile.setAttribute("role", "button"));
 
-  // Copy: the button itself says "Copied", and a live region repeats it.
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch {
-      const area = document.createElement("textarea");
-      area.value = text;
-      area.className = "u-sr";
-      document.body.append(area);
-      area.select();
-      let ok = false;
-      try {
-        ok = document.execCommand("copy");
-      } catch {}
-      area.remove();
-      return ok;
-    }
-  }
-  const timers = new WeakMap();
-  async function copyFrom(button, text, status, what) {
-    const label = $(".ip-copy__label", button);
-    const ok = await copyText(text);
-    label.textContent = ok ? "Copied" : "Copy failed";
-    status.textContent = "";
-    setTimeout(() => (status.textContent = ok ? `Copied ${what}.` : `Could not copy ${what}.`), 30);
-    clearTimeout(timers.get(button));
-    timers.set(
-      button,
-      setTimeout(() => (label.textContent = "Copy"), 2000),
-    );
+  // The kit owns copy feedback and selection recovery; this page owns icon revision validity.
+  function copyFrom(button, source, status) {
+    const attempt = revision;
+    return globalThis.UniformInteractions.copyCode(button, source, {
+      status,
+      valid: () => attempt === revision,
+    });
   }
   $$("[data-copy-target]").forEach((button) => {
     button.hidden = false;
@@ -303,42 +291,25 @@
       const source = document.getElementById(button.dataset.copyTarget);
       copyFrom(
         button,
-        source.textContent,
-        button.closest("[data-copy-scope]").querySelector("[role=status]"),
-        button.dataset.copyWhat,
+        source,
+        button.closest("[data-copy-scope]").querySelector("#ip-copy-status") ||
+          button.closest("[data-copy-scope]").querySelector("[role=status]"),
       );
     });
   });
 
   // Detail panel
-  const dialog = document.getElementById("ip-detail");
-  const IN_CONTEXT = {
-    bed: "3 beds",
-    bath: "2 baths",
-    hoa: "$320/mo",
-    area: "1,850 sq ft",
-    garage: "2-car garage",
-    "square-parking": "2 spaces",
-    car: "2 spaces",
-    "listing-open-house": "Sun 1 to 3 pm",
-    "listing-sold": "Sold",
-    "listing-new": "Just listed",
-    "listing-price-reduced": "Reduced $10,000",
-    "listing-virtual-tour": "Virtual tour",
-    lockbox: "Lockbox",
-    "floor-plan": "Floor plan",
-    "property-house": "Single family",
-    "property-condo": "Condo",
-    "property-townhouse": "Townhouse",
-    "yard-sign": "For sale",
-    trees: "0.3 acre lot",
-    fence: "Fenced yard",
-    sofa: "Furnished",
-    "map-pin": "Example City",
-  };
+  const detail = $("#ip-detail");
+  const inspector = $("#ip-inspector");
+  const previewEmpty = $("#ip-preview-empty");
+  const previous = $("#ip-previous");
+  const next = $("#ip-next");
+  const sizeControls = $$('input[name="ip-size"]');
   let opener = null;
   let current = null;
   let size = 24;
+  let revision = 0;
+  const inlineCopy = $('[data-copy-target="ip-inline"]');
   const svgCache = new Map();
   const symbolFor = (tile, s) => tile.dataset[`s${s}`];
   const useMarkup = (tile, s) =>
@@ -347,77 +318,242 @@
   function sprite(tile, s) {
     const cls = s === 24 ? "u-icon" : `u-icon u-icon--${s}`;
     const use = `<use href="icons.svg#${symbolFor(tile, s)}"/>`;
-    return tile.dataset.abstract
-      ? `<svg class="${cls}" role="img" aria-label="${tile.dataset.label}">${use}</svg>`
-      : `<svg class="${cls}" aria-hidden="true">${use}</svg>`;
+    const label = tile.dataset.label.replace(
+      /[&<>"]/g,
+      (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char],
+    );
+    return `<svg class="${cls}" role="img" aria-label="${label}">${use}</svg>`;
   }
   async function inline(tile, s) {
-    const file = `${FILES}${tile.dataset.icon}${s === 24 ? "" : `-${s}`}.svg`;
+    const file = `${FILES}${symbolFor(tile, s).replace(/^u-icon-/, "")}.svg`;
     if (!svgCache.has(file)) {
       svgCache.set(
         file,
         fetch(file)
           .then((r) => (r.ok ? r.text() : Promise.reject()))
-          .then((t) => t.trim())
-          .catch(() => `Could not load ${file}. Open it from the icon's link.`),
+          .then((t) => t.trim()),
       );
     }
-    return svgCache.get(file);
+    let text;
+    try {
+      text = await svgCache.get(file);
+    } catch (error) {
+      svgCache.delete(file);
+      throw error;
+    }
+    const doc = new DOMParser().parseFromString(text, "image/svg+xml");
+    const svg = doc.documentElement;
+    if (svg.localName !== "svg" || doc.querySelector("parsererror")) {
+      svgCache.delete(file);
+      throw new Error("Invalid SVG");
+    }
+    svg.setAttribute("width", String(s));
+    svg.setAttribute("height", String(s));
+    if (symbolFor(tile, s) === symbolFor(tile, 24)) {
+      svg.setAttribute("stroke-width", getComputedStyle($(`#ip-sizes .u-icon--${s}`)).strokeWidth);
+    }
+    svg.removeAttribute("aria-hidden");
+    svg.setAttribute("role", "img");
+    svg.setAttribute("aria-label", tile.dataset.label);
+    return new XMLSerializer().serializeToString(svg);
   }
   async function render() {
     const tile = current;
+    const selectedSize = size;
+    const attempt = ++revision;
+    $("#ip-specimen-glyph").innerHTML = useMarkup(tile, size);
     $("#ip-sprite").textContent = sprite(tile, size);
-    const text = await inline(tile, size);
-    if (tile === current) $("#ip-inline").textContent = text;
+    $("#ip-inline").textContent = "";
+    $("#ip-inline-status").textContent = "";
+    inlineCopy.disabled = true;
+    $("#ip-inline-recovery").hidden = true;
+    try {
+      const text = await inline(tile, selectedSize);
+      if (attempt !== revision) return;
+      $("#ip-inline").textContent = text;
+      inlineCopy.disabled = false;
+      $("#ip-inline-status").textContent = "";
+    } catch {
+      if (attempt !== revision) return;
+      $("#ip-inline-status").textContent = "Inline SVG could not load. Retry or open the SVG file.";
+      $("#ip-inline-recovery").hidden = false;
+      $("#ip-file").href = `${FILES}${symbolFor(tile, selectedSize).replace(/^u-icon-/, "")}.svg`;
+    }
   }
+  $("#ip-inline-retry").addEventListener("click", render);
   function openDetail(tile) {
+    const firstSelection = !current;
     opener = tile;
     current = tile;
     const d = tile.dataset;
     const custom = d.source === "custom";
     $("#ip-detail-title").textContent = d.label;
-    $("#ip-detail-meta").textContent = `${d.icon} · ${d.categoryLabel}`;
-    $("#ip-sizes").innerHTML = [16, 20, 24]
-      .map((s) => `<figure>${useMarkup(tile, s)}<figcaption>${s}</figcaption></figure>`)
-      .join("");
-    size = 24;
-    $$('input[name="ip-size"]').forEach((r) => (r.checked = r.value === "24"));
-    $("#ip-size-note").textContent = custom
-      ? `Drawn separately at each size: ${symbolFor(tile, 16)}, ${symbolFor(tile, 20)} and ${symbolFor(tile, 24)}.`
-      : `One symbol, ${symbolFor(tile, 24)}, scaled to every size.`;
-    $("#ip-label-note").hidden = !d.abstract;
-    if (d.abstract) $("#ip-label").textContent = d.label;
+    $("#ip-detail-meta").textContent = d.icon;
+    $$("#ip-sizes .ip-size-glyph").forEach((slot) => {
+      slot.innerHTML = useMarkup(tile, Number(slot.dataset.size));
+    });
+    if (firstSelection) $("#ip-markup").open = false;
     $("#ip-source").textContent = custom
-      ? `Uniform custom glyph, ${dialog.dataset.customLicense}.`
-      : `Lucide, ${dialog.dataset.lucideLicense}.`;
-    const lead = $(".ip-context__lead");
-    lead.innerHTML = `${useMarkup(tile, 20)}<span></span>`;
-    $("span", lead).textContent = IN_CONTEXT[d.icon] || d.label;
-    lead.removeAttribute("data-u-state");
+      ? `Uniform custom glyph, ${detail.dataset.customLicense}.`
+      : `Lucide, ${detail.dataset.lucideLicense}.`;
+    renderExample(tile);
     $("#ip-copy-status").textContent = "";
-    $$("#ip-detail .ip-copy__label").forEach((l) => (l.textContent = "Copy"));
+    $$("#ip-detail .ip-copy__label").forEach(
+      (l) => (l.textContent = l.closest("button")?.dataset.copyInitial || "Copy"),
+    );
+    tiles.forEach((item) => {
+      item.setAttribute("aria-pressed", String(item === current));
+      item.tabIndex = item === current ? 0 : -1;
+    });
+    updateNavigation();
     render();
-    dialog.showModal();
-    void lead.offsetWidth;
-    lead.dataset.uState = "entering";
+    placeDetail();
+    writeUrl();
   }
-  $$('input[name="ip-size"]').forEach((radio) =>
-    radio.addEventListener("change", () => {
-      size = Number(radio.value);
-      render();
-    }),
-  );
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog || event.target.closest("[data-close]")) dialog.close();
-  });
-  dialog.addEventListener("close", () => {
-    if (opener) opener.focus();
-  });
 
+  function renderExample(tile) {
+    const { exampleKind: kind, exampleLabel: label } = tile.dataset;
+    const sample = $("#ip-context-sample");
+    const names = {
+      button: "Button",
+      link: "Navigation",
+      fact: "Detail",
+      status: "Status",
+      reorder: "Reorder",
+    };
+    $("#ip-context-preview").setAttribute("aria-label", `${names[kind]} example: ${label}`);
+    const glyph = useMarkup(tile, ["button", "link", "reorder"].includes(kind) ? 20 : 16);
+    // Actual kit markup inside an inert illustration: no dead interactive controls in the tab order.
+    if (kind === "button") {
+      sample.innerHTML = `<button class="u-button u-button--quiet" type="button">${glyph}<span></span></button>`;
+    } else if (kind === "reorder") {
+      sample.innerHTML = `<div class="u-cluster"><button class="u-icon-button" type="button" aria-label="Reorder photo">${glyph}</button><span class="ip-reorder-label"></span></div>`;
+    } else if (kind === "link") {
+      sample.innerHTML = `<ul class="u-nav"><li><a href="#ip-context-title">${glyph}<span></span></a></li></ul>`;
+    } else if (kind === "status") {
+      sample.innerHTML = `<span class="u-tag">${glyph}<span></span></span>`;
+    } else {
+      sample.innerHTML = `<ul class="u-card__facts"><li class="ip-context__lead">${glyph}<span></span></li></ul>`;
+    }
+    // Select the text span, not the outer status tag.
+    $(kind === "reorder" ? ".ip-reorder-label" : "svg + span", sample).textContent = label;
+  }
+
+  function updateNavigation() {
+    const list = visible();
+    const index = list.indexOf(current);
+    previous.disabled = index <= 0;
+    next.disabled = index < 0 || index >= list.length - 1;
+    const position = $("#ip-position");
+    position.textContent = index < 0 ? "" : `${index + 1} of ${list.length}`;
+    if (index >= 0) {
+      const name = document.createElement("span");
+      name.className = "u-sr";
+      name.textContent = `${current.dataset.label}, `;
+      position.prepend(name);
+    }
+  }
+  function navigate(direction) {
+    const list = visible();
+    const target = list[list.indexOf(current) + direction];
+    const focused = document.activeElement;
+    if (target) openDetail(target);
+    if (focused === previous && previous.disabled && !next.disabled) next.focus();
+    if (focused === next && next.disabled && !previous.disabled) previous.focus();
+  }
+  previous.addEventListener("click", () => navigate(-1));
+  next.addEventListener("click", () => navigate(1));
+
+  function setSize(value) {
+    size = [16, 20, 24].includes(value) ? value : 24;
+    sizeControls.forEach((radio) => (radio.checked = Number(radio.value) === size));
+    for (const tile of tiles) {
+      const svg = $("svg", tile);
+      svg.setAttribute("class", `u-icon u-icon--${size}`);
+      $("use", svg).setAttribute("href", `${SPRITE}#${symbolFor(tile, size)}`);
+    }
+    if (current) {
+      render();
+    }
+    writeUrl();
+  }
+  sizeControls.forEach((radio) => radio.addEventListener("change", () => setSize(Number(radio.value))));
+
+  function writeUrl() {
+    const url = new URL(location.href);
+    for (const [key, value] of Object.entries({
+      q: state.q,
+      source: state.source === "all" ? "" : state.source,
+      category: state.category === "all" ? "" : state.category,
+      size: size === 24 ? "" : String(size),
+      icon: current?.dataset.icon || "",
+    })) {
+      if (value) url.searchParams.set(key, value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state, "", url);
+  }
+
+  // A reserved preview updates in place: selection never changes the grid geometry or scroll position.
+  function placeDetail() {
+    previewEmpty.hidden = !!current;
+    detail.hidden = !current;
+    tiles.forEach((tile) => tile.setAttribute("aria-controls", "ip-detail"));
+  }
+  function closeDetail(restoreFocus = true) {
+    current = null;
+    revision++;
+    detail.hidden = true;
+    previewEmpty.hidden = false;
+    tiles.forEach((tile) => tile.setAttribute("aria-pressed", "false"));
+    updateNavigation();
+    writeUrl();
+    if (restoreFocus) {
+      const target = opener && !cells.get(opener).hidden ? opener : visible()[0] || input;
+      target.focus({ preventScroll: true });
+    }
+  }
+  detail.addEventListener("click", (event) => {
+    if (event.target.closest("[data-close]")) closeDetail();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || event.defaultPrevented || !current) return;
+    const markup = $("#ip-markup");
+    if (markup.open) {
+      event.preventDefault();
+      markup.open = false;
+      markup.querySelector("summary").focus({ preventScroll: true });
+    } else if (
+      detail.contains(event.target) ||
+      grid.contains(event.target) ||
+      event.target === document.body
+    ) {
+      event.preventDefault();
+      closeDetail();
+    }
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!inspector.contains(event.target)) $("#ip-markup").open = false;
+  });
+  $("#ip-close-code").addEventListener("click", () => {
+    $("#ip-markup").open = false;
+    $("#ip-markup summary").focus({ preventScroll: true });
+  });
   $("#ip-search").dataset.uReady = "";
-  $("#ip-toolbar").hidden = false;
-  const start = new URLSearchParams(location.search).get("q");
-  if (start) input.value = start;
+  $("#ip-toolbar").removeAttribute("inert");
+  const params = new URLSearchParams(location.search);
+  input.value = params.get("q") || "";
   state.q = norm(input.value);
+  if (sources.some((radio) => radio.value === params.get("source"))) state.source = params.get("source");
+  if (chips.some((chip) => chip.dataset.category === params.get("category")))
+    state.category = params.get("category");
+  sources.forEach((radio) => (radio.checked = radio.value === state.source));
+  const selected = tiles.find((tile) => tile.dataset.icon === params.get("icon"));
+  setSize(Number(params.get("size")));
+  $("#ip-browser").dataset.ready = "";
+  tiles.forEach((tile) => tile.setAttribute("aria-pressed", "false"));
   apply();
+  placeDetail();
+  if (selected && visible().includes(selected)) openDetail(selected);
+  else if (visible().length) openDetail(visible()[0]);
 })();

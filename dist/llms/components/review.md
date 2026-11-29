@@ -64,7 +64,7 @@ A drafted email to a buyer, an updated listing description, a batch of data fixe
 - Effect sentences and button labels
 - data-u-undo (Undo window, ms) and data-u-applied (applied sentence)
 - Provenance wording and time
-- Strings review.applied, review.rejected, review.undone, review.applying and review.failed
+- Strings: review.* (applied, rejected, undone, applying, failed)
 
 ## Dependencies
 

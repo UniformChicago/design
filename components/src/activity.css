@@ -21,8 +21,15 @@
   top: 6px;
   width: 8px;
   height: 8px;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-xs) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-link);
+}
+
+@supports (corner-shape: squircle) {
+  .u-activity li::before {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-activity p {
@@ -57,7 +64,8 @@
   top: 6px;
   width: 10px;
   height: 10px;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-xs) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-link);
   z-index: var(--u-z-raised);
 }
@@ -70,6 +78,15 @@
   bottom: -6px;
   width: 2px;
   background: var(--u-color-border);
+}
+
+.u-activity li:has(.u-avatar)::before {
+  top: 15px;
+}
+
+.u-activity li:has(.u-avatar):not(:last-child)::after {
+  top: 25px;
+  bottom: -15px;
 }
 
 .u-activity strong {
@@ -85,4 +102,12 @@
   color: var(--u-color-on-surface-muted);
   font-size: var(--u-font-size-small);
   font-variant-numeric: tabular-nums;
+}
+
+/* A compact history retains labels and timestamps while dropping connecting rails. */
+.u-activity--compact li {
+  padding-block-end: var(--u-space-3);
+}
+.u-activity--compact li::after {
+  display: none;
 }

@@ -13,7 +13,7 @@
   "customization": ["Range limits", "Step", "--u-slider-progress (set by the script)"],
   "dependencies": ["design.css", "widgets.css", "interactions.js", "UniformInteractions.mount(document)"],
   "limitations": [
-    "The filled track needs interactions.js; without it the track shows a neutral fill.",
+    "The filled track and live text readout need interactions.js. Author the associated output hidden so it appears only when synchronized; without script, the native range remains usable and announces its current value.",
     "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
   ],
   "verification": ["npm run test:contracts", "npx playwright test tests/components/fields.spec.mjs"],

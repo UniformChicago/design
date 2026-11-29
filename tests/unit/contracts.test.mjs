@@ -4,7 +4,7 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createDesignApi, registerDesignTools } from "../../agent/api.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
-import { renderPatterns } from "../../build/patterns.mjs";
+import { renderPatterns, examplePath } from "../../build/patterns.mjs";
 const root = new URL("../..", import.meta.url).pathname;
 const catalog = JSON.parse(readFileSync(`${root}/dist/catalog.json`, "utf8"));
 test("catalog lookup returns independent contracts and rejects unknown ids", () => {
@@ -71,10 +71,12 @@ test("generated fixtures use the common shell and all local links resolve", () =
   for (const route of renderPatterns(root)) {
     assert.equal(readFileSync(`${root}/workflows/${route.file}`, "utf8"), route.html);
     assert.equal((route.html.match(/aria-current="page"/g) || []).length, 2);
-    for (const match of route.html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
+    const path = `${root}/_site/${examplePath(route)}`;
+    const html = readFileSync(path, "utf8");
+    for (const match of html.matchAll(/\s(?:href|src)="([^"#]+)"/g)) {
       if (/^[a-z]+:/.test(match[1])) continue;
-      const path = new URL(match[1], `file://${root}/_site/workflows/${route.file}`).pathname;
-      assert.ok(existsSync(path), `${route.id}: missing ${path}`);
+      const url = new URL(match[1], `https://example.test/${examplePath(route)}`);
+      assert.ok(existsSync(`${root}/_site${url.pathname}`), `${route.id}: missing ${url.pathname}`);
     }
   }
 });

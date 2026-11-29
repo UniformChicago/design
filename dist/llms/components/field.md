@@ -57,6 +57,8 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 - uniform:submit carries detail.waitUntil(promise) and detail.key; call waitUntil() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored, nothing dispatched). detail.wait is the deprecated name for the same hook. Nothing a user does cancels a pending submit; dispose releases the button and ignores the late result. A rejection releases the button, shows validation.failed and fires uniform:submit-error, keeping the key. A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
 - Price range: one fieldset with a shared legend and two whole-number fields (type=text inputmode=numeric data-u-number="whole"), minimum then maximum, each with its own visible label. The kit has no range-slider pair; use this for price filters, and load format.js. See the price-range recipe.
 - A form marked data-u-validate writes its busy and failure messages to its own status: the [role=status] in .u-form-footer, else the first [role=status] that no .u-field or .u-file-row owns. Put the form's status in its footer.
+- u-field__control arranges a native input and u-field__affix outside its border. Hide decorative symbols from assistive technology; name units in the label or hint.
+- u-field__header wraps a label and optional accessory. Keep needed hints visible with errors.
 
 ## Customization
 
@@ -68,9 +70,9 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 ## Dependencies
 
 - design.css
-- behaviors/core.js (forms marked data-u-validate)
-- behaviors/validation.js (forms marked data-u-validate)
-- format.js (fields marked data-u-number)
+- behaviors/core.js (forms with data-u-validate)
+- behaviors/validation.js (forms with data-u-validate)
+- format.js (fields with data-u-number)
 
 ## Limitations
 
@@ -141,28 +143,28 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 </form>
 ```
 
-## Recipe: A field showing its error
+## Recipe: Currency field with hint and error
 
-The default field keeps its error element hidden. A field in error sets aria-invalid="true", removes hidden from the error span and names it in aria-describedby after the hint.
+Keep the hint with the error. Name the currency in the label; the symbol is decorative.
 
 ```html
 <div class="u-field">
-  <label for="offer-price">Offer price</label>
-  <input id="offer-price" name="price" type="text" inputmode="numeric" data-u-number="whole" aria-describedby="offer-price-hint" />
-  <span class="u-hint" id="offer-price-hint">Whole dollars, such as 645,000.</span>
-  <span class="u-field__error" id="offer-price-error" hidden>Enter the offer price.</span>
-</div>
-<div class="u-field">
-  <label for="offer-price-2">Offer price</label>
-  <input id="offer-price-2" name="price" type="text" inputmode="numeric" data-u-number="whole" aria-invalid="true" aria-describedby="offer-price-2-hint offer-price-2-error" />
-  <span class="u-hint" id="offer-price-2-hint">Whole dollars, such as 645,000.</span>
-  <span class="u-field__error" id="offer-price-2-error">Enter the offer price.</span>
+  <div class="u-field__header">
+    <label for="offer-price">Offer price in US dollars</label>
+    <span class="u-hint">Required</span>
+  </div>
+  <div class="u-field__control">
+    <span class="u-field__affix" aria-hidden="true">$</span>
+    <input id="offer-price" name="price" type="text" inputmode="numeric" data-u-number="whole" required aria-invalid="true" aria-describedby="offer-hint offer-price-error" />
+  </div>
+  <span class="u-hint" id="offer-hint">Enter whole dollars.</span>
+  <span class="u-field__error" id="offer-price-error">Enter the offer price.</span>
 </div>
 ```
 
 ## Recipe: Price range
 
-Recommended price filter: two whole-number fields under one legend. It is two text inputs, not a slider pair, because people type exact prices and the number parser reads their locale.
+Use two text inputs for exact prices, under one legend. Load format.js for locale-aware numbers.
 
 ```html
 <fieldset class="u-stack">

@@ -68,21 +68,6 @@ The header of the public site and of the app: Buy, Sell, Saved homes, Account.
 - `u-navbar__toggle`
 - `u-navbar__list`
 
-## Markup
+## Example markup
 
-```html
-<header class="u-shell-header">
-  <strong>Example site</strong>
-  <nav class="u-navbar" aria-label="Main">
-    <button type="button" class="u-navbar__toggle" aria-expanded="false" aria-controls="navbar-list" hidden>
-      Menu
-    </button>
-    <ul class="u-navbar__list" id="navbar-list">
-      <li><a href="#buy" aria-current="page">Buy</a></li>
-      <li><a href="#rent">Rent</a></li>
-      <li><a href="#sell">Sell</a></li>
-      <li><a href="#about">About</a></li>
-    </ul>
-  </nav>
-</header>
-```
+Read `dist/catalog/navbar.markup.html` from the same installed kit, or request `get_component` with `{ id: "navbar", detail: "full" }`. Load the example only when implementing this entry.

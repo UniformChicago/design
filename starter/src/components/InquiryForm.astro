@@ -1,0 +1,27 @@
+---
+const { listingId = "", title = "Start a conversation" } = Astro.props;
+const id = listingId || "general";
+---
+<section class="s-contact" aria-labelledby={`contact-${id}`}>
+  <h2 id={`contact-${id}`} class="u-heading">{title}</h2>
+  <p>Send a question about a home or tell us what you are looking for.</p>
+  <form action="/api/inquiries" method="post" data-u-inquiry>
+    <input type="hidden" name="attemptKey" value="__ATTEMPT_KEY__" />
+    <input type="hidden" name="listingId" value={listingId} />
+    <div data-u-inquiry-fields>
+    <div class="s-form-grid">
+      <div class="u-field"><label for={`name-${id}`}>Name</label><input id={`name-${id}`} name="name" autocomplete="name" required maxlength="100" /><span data-u-inquiry-error="name" class="u-hint"></span></div>
+      <div class="u-field"><label for={`email-${id}`}>Email</label><input id={`email-${id}`} name="email" type="email" autocomplete="email" required maxlength="254" /><span data-u-inquiry-error="email" class="u-hint"></span></div>
+    </div>
+    <div class="u-field"><label for={`message-${id}`}>Your message</label><textarea id={`message-${id}`} name="message" rows="4" required minlength="10" maxlength="4000"></textarea><span data-u-inquiry-error="message" class="u-hint"></span></div>
+    <div class="s-form-trap" aria-hidden="true"><label for={`website-${id}`}>Leave this field empty</label><input id={`website-${id}`} name="website" tabindex="-1" autocomplete="off" /></div>
+    <div class="u-field"><label><input type="checkbox" name="consent" value="yes" required /> I agree to be contacted about this inquiry.</label><span data-u-inquiry-error="consent" class="u-hint"></span></div>
+    <div class="u-form-footer"><button class="u-button" type="submit" data-label="Send inquiry" data-busy-label="Sending…">Send inquiry</button></div>
+    </div>
+    <p class="u-hint" role="status" tabindex="-1" data-u-inquiry-status></p>
+    <button type="button" class="u-button u-button--quiet" data-u-inquiry-undo hidden>Undo inquiry</button>
+    <button type="button" class="u-button u-button--quiet" data-u-inquiry-another hidden>Send another inquiry</button>
+  </form>
+</section>
+
+<script is:inline src="/inquiry.js" type="module"></script>

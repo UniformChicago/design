@@ -58,7 +58,14 @@
   min-block-size: var(--u-target-fine);
   color: var(--u-color-on-surface-muted);
   overflow-wrap: anywhere;
+  text-decoration: none;
   text-underline-offset: 0.2em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .u-breadcrumbs a:hover {
+    color: var(--u-color-on-surface);
+    text-decoration: underline;
+  }
 }
 
 .u-breadcrumbs a[aria-current="page"] {
@@ -70,38 +77,39 @@
 @media (pointer: coarse) {
   .u-breadcrumbs a {
     min-block-size: var(--u-target-coarse);
+    min-inline-size: var(--u-target-coarse);
   }
 }
 
 @container (max-width: 30rem) {
-  .u-breadcrumbs li:not(:nth-last-child(2), :only-child) {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:not(:nth-last-child(2), :only-child) {
     display: none;
   }
 
-  .u-breadcrumbs li:nth-last-child(2)::before {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2)::before {
     display: none;
   }
 
-  .u-breadcrumbs li:nth-last-child(2) {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2) {
     flex-direction: row-reverse;
     justify-content: flex-end;
   }
 
-  .u-breadcrumbs li:nth-last-child(2)::after {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2)::after {
     display: block;
     /* lint-allow physical: a back chevron points to the inline start; the :dir(rtl) rule mirrors it. */
     transform: rotate(-135deg);
   }
 
-  .u-breadcrumbs li:nth-last-child(2):dir(rtl)::after {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2):dir(rtl)::after {
     /* lint-allow physical: the mirror of the back chevron. */
     transform: rotate(135deg);
   }
 }
 
 @media (forced-colors: active) {
-  .u-breadcrumbs li + li::before,
-  .u-breadcrumbs li:nth-last-child(2)::after {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li + li::before,
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2)::after {
     border-color: CanvasText;
   }
 }

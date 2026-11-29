@@ -288,6 +288,34 @@ export function literalMixes(value) {
   return found;
 }
 
+// Corner shape belongs to the shared primitive. Round and inherit are explicit
+// geometry exceptions; consumers select smooth geometry through its variable.
+export function cornerProblems(file, source) {
+  const findings = [];
+  walk(parse(source), (rule, context) => {
+    if (rule.type !== "rule") return;
+    for (const [property, value] of declarations(rule.body || "")) {
+      if (!/^corner-(?:shape|(?:start|end|top|bottom)-(?:start|end|left|right)-shape)$/.test(property))
+        continue;
+      const guarded = context.some((at) => at.name === "supports" && /corner-shape\s*:/.test(at.prelude));
+      if (!guarded)
+        findings.push(
+          `${file}: [corner-contract] ${property} needs a corner-shape support guard and a radius fallback`,
+        );
+      if (
+        !/^(?:round|inherit|initial|revert|unset)$/.test(value.trim()) &&
+        !/var\(--u-(?:corner-shape|glass-corner-shape)\b/.test(value) &&
+        file !== "components/src/corner.css"
+      ) {
+        findings.push(
+          `${file}: [corner-contract] ${property} must use the shared corner shape or an explicit round exception`,
+        );
+      }
+    }
+  });
+  return findings;
+}
+
 // Every rule for one kit stylesheet; returns the problems found.
 export function lintStylesheet(file, source) {
   const outer = problems;
@@ -359,7 +387,7 @@ export function lintStylesheet(file, source) {
     }
     checkTransition(file, own);
   });
-  problems.push(...physicalProblems(file, source));
+  problems.push(...physicalProblems(file, source), ...cornerProblems(file, source));
   const mine = problems;
   problems = outer;
   return mine;
@@ -375,7 +403,7 @@ function main() {
       // The browser-floor, animation, focus and hover rules hold the kit sources; the site and gallery
       // sheets are held to the logical-sides rule only.
       if (dir === "components/src") problems.push(...lintStylesheet(file, source));
-      else problems.push(...physicalProblems(file, source));
+      else problems.push(...physicalProblems(file, source), ...cornerProblems(file, source));
     }
   for (const known of KNOWN)
     if (!used.has(known))

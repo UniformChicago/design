@@ -48,7 +48,7 @@ const FIGURES = `
 <button type="button" class="u-map-marker" id="marker">$425k</button>
 <div class="u-property"><p class="u-property__price" id="price">$425,000</p>
   <dl class="u-property__facts"><div><dt>Area</dt><dd id="property-fact">1,840 sq ft</dd></div></dl></div>
-<div class="u-calculator__label-row"><label for="x">Down payment</label><span class="u-hint" id="calc-hint">20% ($90,000)</span></div>
+<div class="u-field__header"><label for="x">Down payment</label><span class="u-hint u-calculator__percent" id="calc-hint">20% ($90,000)</span></div>
 <progress class="u-meter" id="meter" max="100" value="40">40%</progress>
 <ol class="u-activity"><li><strong>Uploaded</strong><small id="activity-time">Today, 9:00 AM</small></li></ol>`;
 test("list prices, markers, property facts, the calculator hint, meters and activity times use tabular figures", async ({
@@ -77,11 +77,9 @@ test("the lede measure and the map marker width follow the text size", async ({ 
 });
 
 test("the docs prose measure follows the text size", async ({ page }) => {
-  await page.goto(`${SITE}/`);
+  await page.goto(`${SITE}/components/`);
   const measure = () =>
-    page.evaluate(() =>
-      parseFloat(getComputedStyle(document.querySelector(".s-main > section > p")).maxWidth),
-    );
+    page.evaluate(() => parseFloat(getComputedStyle(document.querySelector("#install > .s-prose")).maxWidth));
   await fontsReady(page);
   const before = await measure();
   await rootSize(page, "125%");
@@ -105,12 +103,12 @@ const PAGES = [
   `${SITE}/components/`,
   `${SITE}/playground/`,
   `${SITE}/agent/`,
-  `${SITE}/workflows/`,
-  `${SITE}/workflows/map.html`,
-  `${SITE}/workflows/dashboard.html`,
-  `${SITE}/workflows/states.html`,
-  `${SITE}/workflows/calculator.html`,
-  `${SITE}/workflows/workspace.html`,
+  `${SITE}/playground/examples/multi-step-intake.html`,
+  `${SITE}/playground/examples/map-list.html`,
+  `${SITE}/playground/examples/status-dashboard.html`,
+  `${SITE}/playground/examples/component-states.html`,
+  `${SITE}/playground/examples/calculator.html`,
+  `${SITE}/playground/examples/searchable-collection.html`,
   "/patterns/calculator.html",
   "/patterns/map-list.html",
   "/patterns/status-dashboard.html",
@@ -160,10 +158,11 @@ for (const url of PAGES) {
 }
 
 test("the docs page has a real page title, and the type specimens are not headings", async ({ page }) => {
-  await page.goto(`${SITE}/`);
+  // The home is now a passive terminal demo with a screen-reader title; the documentation page is Components.
+  await page.goto(`${SITE}/components/`);
   const h1 = page.locator("main h1");
   await expect(h1).toHaveCount(1);
-  await expect(h1).toHaveText("Uniform Design");
+  await expect(h1).toHaveText("Components");
   const sizes = await page.evaluate(() => ({
     h1: parseFloat(getComputedStyle(document.querySelector("main h1")).fontSize),
     h2: Math.max(

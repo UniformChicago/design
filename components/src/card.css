@@ -12,9 +12,16 @@
   min-inline-size: 0;
   overflow: hidden;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-card {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* Photo. The box has its ratio before the image arrives, so nothing moves when it loads or fails. */
@@ -72,10 +79,10 @@
    price, never drawn on the photo. */
 .u-card__head {
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--u-space-1) var(--u-space-3);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-2);
 }
 
 .u-card__status {
@@ -84,6 +91,7 @@
 
 /* One small ledger tag outside the photo says the photo is a sample, in place of a caption drawn on it. */
 .u-card__sample {
+  font-size: var(--u-font-size-label);
   align-self: flex-start;
   margin-block-start: auto;
   color: var(--u-color-on-surface-muted);
@@ -231,6 +239,14 @@
     content: "✓" / "";
     margin-inline-end: var(--u-space-2);
   }
+
+  /* An icon-only save keeps its 24px glyph centered; the state check sits in its own corner. */
+  .u-card__action.u-icon-button[aria-pressed="true"]::before {
+    position: absolute;
+    inset-block-start: var(--u-space-1);
+    inset-inline-end: var(--u-space-1);
+    margin: 0;
+  }
 }
 
 /* Selected: a heavier inset edge, paired with current/pressed semantics on the card control. */
@@ -253,13 +269,13 @@
   opacity: 0.55;
 }
 
-/* Loading: the photo box pulses (the shared busy pulse) and the title says Loading, so the words are never hidden. */
+/* Loading remains a textual state; the application replaces the placeholder and clears aria-busy. */
 .u-card[aria-busy="true"] .u-card__title {
   color: var(--u-color-on-surface-muted);
 }
 
 /* Compact row for map and list results: the photo at the start (32% of the card, 180px to 320px, 16:10), the
-   details beside it. Where the card is too narrow for both, the details wrap under the photo. */
+   details beside it. The image stretches to fill the row; when wrapped, it keeps the 16:10 ratio. */
 .u-card--horizontal {
   --u-card-ratio: 16 / 10;
   flex-direction: row;
@@ -269,7 +285,7 @@
 .u-card--horizontal > .u-card__media {
   flex: 1 1 clamp(180px, 32%, 320px);
   max-inline-size: 100%;
-  align-self: flex-start;
+  align-self: stretch;
 }
 
 .u-card--horizontal > .u-card__body {

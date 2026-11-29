@@ -22,24 +22,7 @@
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
     <main id="main" class="g-main u-shell-layout u-shell-main">
-      <section class="g-intro" aria-labelledby="g-title">
-        <h1 id="g-title" class="u-section-heading">
-          Playground<span class="u-dot" aria-hidden="true"></span>
-        </h1>
-        <p class="g-value">Pick an interface, try it in any theme and size, copy production-ready HTML.</p>
-        <ol class="g-steps" aria-label="How it works">
-          <li>
-            <span class="g-step-n" aria-hidden="true">1</span><span><strong>Pick</strong> an interface</span>
-          </li>
-          <li>
-            <span class="g-step-n" aria-hidden="true">2</span
-            ><span><strong>Preview</strong> it your way</span>
-          </li>
-          <li>
-            <span class="g-step-n" aria-hidden="true">3</span><span><strong>Copy</strong> the HTML</span>
-          </li>
-        </ol>
-      </section>
+      <h1 class="u-sr">Playground</h1>
       <div class="g-workspace u-workbench" id="workspace">
         <aside class="g-library" aria-label="Interfaces">
           <label class="u-field g-mobile-starter" for="starter-picker"
@@ -188,7 +171,9 @@
               </fieldset>
             </div>
             <div class="g-actions g-js">
-              <button class="u-button" type="button" id="copy">Copy HTML</button>
+              <button class="u-button" type="button" id="copy">
+                <span class="u-code-block__copy-label">Copy HTML</span>
+              </button>
               <button class="u-button u-button--quiet" type="button" id="reset" disabled>Reset</button>
             </div>
           </div>
@@ -219,9 +204,11 @@
                 </div>
               </div>
             </div>
-            <p class="g-cue g-js" id="scroll-cue" aria-hidden="true" hidden>Scroll for more</p>
           </div>
-          <p class="g-note u-meta">Example data</p>
+          <p class="g-note u-meta">
+            <span>Example data</span
+            ><span class="g-cue g-js" id="scroll-cue" aria-hidden="true" hidden>Scroll for more</span>
+          </p>
           <details class="g-editor g-js">
             <summary>Edit HTML</summary>
             <label class="g-editor-label" for="editor">HTML</label>
@@ -243,7 +230,13 @@
                 This pattern's HTML. <a href="{{initial-static}}">Open its full preview</a>, or choose another
                 interface from the list.
               </p>
-              <pre class="g-code"><code><!--initial-code--></code></pre>
+              <div class="u-code-block">
+                <pre
+                  class="g-code"
+                  tabindex="0"
+                  aria-label="Example HTML"
+                ><code><!--initial-code--></code></pre>
+              </div>
             </div>
           </noscript>
         </section>
@@ -255,6 +248,15 @@
       </footer>
     </main>
     <script type="module" src="../shell.js"></script>
+    <script type="module" src="../docs-search.js"></script>
+    <dialog id="property-detail" class="u-dialog g-property" data-u-scroll-lock aria-label="Property details">
+      <header class="g-property-header">
+        <button type="button" class="u-button u-button--quiet" id="property-close" autofocus>
+          Close property details
+        </button>
+      </header>
+      <iframe id="property-frame" title="Property details"></iframe>
+    </dialog>
     <script type="module" src="playground.js"></script>
   </body>
 </html>

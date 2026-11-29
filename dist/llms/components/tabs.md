@@ -44,7 +44,7 @@ Overview, photos, schools and history on a listing page, or the steps of an acco
 - Write a .u-tabs holding .u-tabs__panel sections, each with an id and a .u-tabs__heading. Without a script every panel shows under its heading.
 - UniformInteractions.mount() builds the tab list from the headings (data-u-tab-label on a panel overrides a name; data-u-tabs-label names the list) or fills a .u-tabs__list you wrote, which may carry u-glass to float as a sticky glass bar. It follows the APG tabs pattern with automatic activation: one tab stop, Left and Right (mirrored right to left) move and select, Home and End go to the ends, and the selected panel is focusable.
 - The first panel is selected unless a panel carries data-u-selected or the page address names a panel id. Selecting fires uniform:tab-change with { index, id }.
-- On a narrow container the tab list scrolls sideways and snaps to tabs; every tab is at least the coarse target tall.
+- On a narrow container the tab list uses the native horizontal overflow primitive with focus clearance; every tab is at least the coarse target tall.
 
 ## Customization
 

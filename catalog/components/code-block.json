@@ -1,0 +1,56 @@
+{
+  "id": "code-block",
+  "title": "Code examples",
+  "purpose": "Present selectable source or a command with optional copy actions and manual-copy recovery.",
+  "maturity": "preview",
+  "source": "catalog/examples/code-block.html",
+  "states": ["default", "command", "wrapped", "copy success", "copy failure"],
+  "requirements": [
+    "Use native pre/code, tabindex=0 and an accessible name on each scrolling pre. Keep source text escaped; decoration must not alter its textContent.",
+    "u-code-block__bar holds a language/title and optional actions; u-code-block__caption explains prerequisites. --command is one scrolling line, --wrap explicitly wraps source, --joined is flush inside another frame.",
+    "Copy is optional. A button with data-u-copy=\"source-id\" is hidden until UniformInteractions.mount(document). Use a u-code-block__copy-label span for text feedback, or the kit copy icon. Without scripts the source remains selectable.",
+    "UniformInteractions.copyCode(button, sourceElementOrText, options) returns Promise<boolean>. options supports status (live region), locale, strings and valid() for an owning application revision. Textareas copy their value; other elements copy textContent. The API opens enclosing details and selects the source if clipboard and legacy copy fail.",
+    "Disposing a mounted copy action cancels its feedback and ignores pending completions. Repeated activation replaces prior feedback; changed source ignores stale completion."
+  ],
+  "customization": [
+    "--u-code-block-pad: content inset",
+    "--u-code-block-max-block: optional scroll height",
+    "u-code-block--command, --wrap and --joined"
+  ],
+  "dependencies": ["design.css", "interactions.js (optional)"],
+  "limitations": [
+    "Read-only source, not a syntax highlighter, editor or command runner.",
+    "Caller-owned syntax colors must preserve contrast; clipboard permission depends on the browser.",
+    "No screen-reader or real-device verification recorded."
+  ],
+  "verification": ["npm run gate", "npx playwright test tests/components/code-block.spec.mjs"],
+  "introduced": "1.0.0",
+  "module": "site",
+  "css": ["code-block.css"],
+  "blocks": ["u-code-block"],
+  "behavior": ["interactions/parts/code-block.js"],
+  "useWhen": "You show source code or a command for someone to inspect and copy.",
+  "useInstead": [
+    {
+      "id": "type",
+      "when": "code is a short inline fragment in a sentence"
+    }
+  ],
+  "strings": ["code-block.copied", "code-block.label", "code-block.failed", "code-block.unavailable"],
+  "context": "Documentation examples, install commands and source snippets beside reusable components.",
+  "forces": [
+    "Source must stay exact while the frame fits narrow containers.",
+    "Copy is convenient, but source remains reachable when permission or JavaScript is unavailable."
+  ],
+  "relationships": {
+    "contains": ["button"]
+  },
+  "whenNotToUse": [
+    "For editable source: use a labelled textarea or editor.",
+    "For executing code or commands."
+  ],
+  "docs": {
+    "keywords": "code, source, snippet, command, copy, clipboard, pre, example",
+    "sub": "Display"
+  }
+}

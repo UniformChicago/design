@@ -3,6 +3,9 @@
 // context, forces, relationships, when not to use) and a `docs` object with the placement. Pure functions: build/site.mjs passes in the site shell and writes the files.
 import { readFileSync, existsSync } from "node:fs";
 import { basename, join } from "node:path";
+import { renderCardDemo } from "./card-demo.mjs";
+import { hasComponentDemo, renderComponentDemo } from "./component-demo.mjs";
+import { exampleMarkup } from "./example-assets.mjs";
 
 const esc = (s) =>
   String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
@@ -177,30 +180,19 @@ export function guidanceSection(model, models, root) {
     const m = byId.get(id);
     return m ? `<a href="${pageUrl(root, id)}">${esc(m.title)}</a>` : esc(id);
   };
-  const lines = (items) => `<ul class="dp-list">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
+  const lines = (items) =>
+    `<ul class="dp-list s-prose">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
   const rows = [];
   const row = (term, body) => rows.push(`<dt>${term}</dt><dd>${body}</dd>`);
   if (model.useWhen) row("Use when", esc(sentence(model.useWhen)));
   if (model.useInstead?.length)
     row(
       "Use instead",
-      `<ul class="dp-list dp-instead">${model.useInstead.map((a) => `<li>${link(a.id)} when ${esc(a.when)}.</li>`).join("")}</ul>`,
-    );
-  if (model.context) row("Where it lives", esc(sentence(model.context)));
-  if (model.forces?.length) row("What it balances", lines(model.forces));
-  if (model.relationships?.contains?.length)
-    row(
-      "Contains",
-      `<ul class="dp-related">${model.relationships.contains.map((id) => `<li>${link(id)}</li>`).join("")}</ul>`,
-    );
-  if (model.relationships?.containedBy?.length)
-    row(
-      "Used inside",
-      `<ul class="dp-related">${model.relationships.containedBy.map((id) => `<li>${link(id)}</li>`).join("")}</ul>`,
+      `<ul class="dp-list dp-instead s-prose">${model.useInstead.map((a) => `<li>${link(a.id)} when ${esc(a.when)}.</li>`).join("")}</ul>`,
     );
   if (model.whenNotToUse?.length) row("When not to use it", lines(model.whenNotToUse));
   if (!rows.length) return "";
-  return `<section id="dp-guide" class="dp-sec dp-guide" aria-labelledby="dp-guide-h"><h2 id="dp-guide-h" class="s-h2">When to use it</h2><dl class="u-facts u-facts--stacked">${rows.join("")}</dl></section>`;
+  return `<section id="dp-guide" class="dp-sec dp-guide" aria-labelledby="dp-guide-h"><h2 id="dp-guide-h" class="s-h2">When to use it</h2><dl class="u-facts u-facts--stacked s-prose">${rows.join("")}</dl></section>`;
 }
 
 function related(model, models) {
@@ -222,7 +214,7 @@ function related(model, models) {
 // from the page, so the result is right at every page depth.
 const DIST_FILE = /^[\w.-]+\.(css|js|svg|json)(#|$)/;
 export function rewriteRefs(html, root) {
-  return html.replace(/\b(src|href|poster)="([^"]*)"/g, (all, attr, value) => {
+  return html.replace(/\b(src|href|poster|data-u-tour)="([^"]*)"/g, (all, attr, value) => {
     if (value.startsWith("/design/")) {
       const rest = value.slice(8);
       return `${attr}="${root}${DIST_FILE.test(rest) ? "dist/" : ""}${rest}"`;
@@ -240,7 +232,7 @@ function exampleFor(model, repo) {
     model.source,
   ].filter(Boolean);
   const path = candidates.find((p) => existsSync(join(repo, p)));
-  return { path, html: readFileSync(join(repo, path), "utf8").trimEnd(), name: basename(path, ".html") };
+  return { path, html: exampleMarkup(repo, path).trimEnd(), name: basename(path, ".html") };
 }
 
 // One page. shell: { header, footer, head, codeBlock, exampleSource, searchForm, stacked, version }
@@ -249,7 +241,10 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
   const rel = related(model, models);
   const snippet = cdnSnippet(model, cdn);
   let demo = "";
-  if (model.kind === "foundation") {
+  if (model.kind === "foundation" && model.source) {
+    const ex = exampleFor(model, repo);
+    demo = `<div class="s-example"><div class="s-preview s-preview--stack">${rewriteRefs(ex.html, root)}</div>${shell.exampleSource(ex.html)}</div>`;
+  } else if (model.kind === "foundation") {
     demo = `<p>${model.blocks?.length ? "It defines these classes:" : "It styles elements and sets values; it defines no classes of its own."}</p>${
       model.blocks?.length
         ? `<ul class="dp-blocks">${model.blocks.map((b) => `<li><code>.${esc(b)}</code></li>`).join("")}</ul>`
@@ -266,25 +261,40 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
         : `<div class="s-example"><p class="dp-full">This pattern is a whole page. <a href="${root}${model.live}">Open it full size</a>.</p>${shell.exampleSource(ex.html)}</div>`;
       if (route)
         demo += `<p class="dp-open"><a href="${root}workflows/${route.file}">Open the full page</a></p>`;
+    } else if (model.id === "card") {
+      demo = renderCardDemo(ex.html, (html) =>
+        rewriteRefs(
+          html.replaceAll('src="listing-photo.webp"', 'src="media/townhouse/exterior-480.webp"'),
+          root,
+        ),
+      );
+    } else if (hasComponentDemo(model.id)) {
+      demo = renderComponentDemo(model.id, model.title, ex.html, (html) => rewriteRefs(html, root));
     } else {
       const cls = shell.stacked.has(ex.name) ? "s-preview s-preview--stack" : "s-preview";
       demo = `<div class="s-example"><div class="${cls}">${src}</div>${shell.exampleSource(ex.html)}</div>`;
     }
-    demo += `<p class="u-hint dp-note">${FILLER_NOTE}</p>`;
+    if (model.id !== "card" && !hasComponentDemo(model.id))
+      demo += `<p class="u-hint dp-note">${FILLER_NOTE}</p>`;
   }
   const weight = model.weight
     ? `${bytes(model.weight.css)} CSS, ${bytes(model.weight.js)} JS`
     : "Part of design.css";
-  const list = (items) => `<ul class="dp-list">${items.map((i) => `<li>${esc(i)}</li>`).join("")}</ul>`;
-  const disclose = (title, items) =>
-    items?.length ? `<details class="dp-more"><summary>${title}</summary>${list(items)}</details>` : "";
+  const list = (items) =>
+    `<ul class="dp-list s-prose">${items.map((i) => `<li>${esc(i).replace(/`([^`]+)`/g, "<code>$1</code>")}</li>`).join("")}</ul>`;
+  const note = (title, items) => (items?.length ? `<div><dt>${title}</dt><dd>${list(items)}</dd></div>` : "");
+  const notes = [
+    note("Usage", model.requirements),
+    note("Options", model.customization),
+    note("Limits", model.limitations),
+  ].join("");
   const recipes = (model.recipes || [])
     .map(
       (r) =>
-        `<details class="dp-more"><summary>Recipe: ${esc(r.title)}</summary>${r.note ? `<p>${esc(r.note)}</p>` : ""}${shell.codeBlock(r.markup, "html")}</details>`,
+        `<details class="dp-more"><summary>Recipe: ${esc(r.title)}</summary>${r.note ? `<p class="s-prose">${esc(r.note)}</p>` : ""}${shell.codeBlock(r.markup, "html")}</details>`,
     )
     .join("");
-  const crumb = `<nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Home</a></li><li><a href="${root}docs/">All components</a></li><li><a aria-current="page">${esc(model.title)}</a></li></ol></nav>`;
+  const crumb = `<nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Home</a></li><li><a href="${root}docs/">Documentation</a></li><li><a aria-current="page">${esc(model.title)}</a></li></ol></nav>`;
   const needsMenu = /data-u-context-menu/.test(model.markup ?? "");
   const main = `<main id="main" class="s-main dp">
         <div class="s-contents-bar">
@@ -295,7 +305,6 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
           <header class="dp-head u-stack">
             <h1 class="u-page-title">${esc(model.title)}<span class="u-dot" aria-hidden="true"></span></h1>
             <p class="u-lede">${esc(model.purpose)}</p>
-            <p class="s-use"><strong>Use when</strong> ${esc(sentence(model.useWhen))}</p>
             <dl class="dp-meta u-cluster">
               <div><dt>Maturity</dt><dd><span class="u-tag">${esc(model.maturity)}</span></dd></div>
               <div><dt>Added in</dt><dd>${esc(model.introduced)}</dd></div>
@@ -310,29 +319,27 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
             ${demo}
           </section>
           ${
-            model.states
+            model.states?.length && model.id !== "card" && !hasComponentDemo(model.id)
               ? `<section class="dp-sec" aria-labelledby="dp-states"><h2 id="dp-states" class="s-h2">States</h2><ul class="dp-states u-cluster">${model.states.map((s) => `<li><code class="u-code">${esc(s)}</code></li>`).join("")}</ul></section>`
               : ""
           }
           <section class="dp-sec" aria-labelledby="dp-add">
             <h2 id="dp-add" class="s-h2">Add it</h2>
-            <p>${model.dependencies.length ? "It needs" : "It loads with"} ${esc((model.dependencies.length ? model.dependencies : ["design.css"]).join(", "))}.</p>
+            <p class="s-prose">${model.dependencies.length ? "It needs" : "It loads with"} ${esc((model.dependencies.length ? model.dependencies : ["design.css"]).join(", "))}.</p>
             ${shell.codeBlock(snippet.code, "html")}
             ${snippet.notes.length ? `<p class="u-hint">Also needed, not on the CDN: ${snippet.notes.map(esc).join(", ")}.</p>` : ""}
           </section>
           ${
-            model.requirements
-              ? `<section class="dp-sec" aria-labelledby="dp-details"><h2 id="dp-details" class="s-h2">Details</h2>
-            ${disclose("Requirements", model.requirements)}
-            ${disclose("Customization", model.customization)}
-            ${disclose("Limits", model.limitations)}
-            ${recipes}
+            notes
+              ? `<section class="dp-sec" aria-labelledby="dp-details"><h2 id="dp-details" class="s-h2">Reference</h2>
+            <dl class="dp-notes s-prose">${notes}</dl>
           </section>`
               : ""
           }
+          ${recipes ? `<section class="dp-sec" aria-labelledby="dp-recipes"><h2 id="dp-recipes" class="s-h2">Recipes</h2>${recipes}</section>` : ""}
           ${
             model.verification
-              ? `<section class="dp-sec" aria-labelledby="dp-tests"><h2 id="dp-tests" class="s-h2">Tests</h2><p>The checks that cover this ${model.kind}:</p><ul class="dp-tests u-stack">${model.verification.map(testItem).join("")}</ul></section>`
+              ? `<section class="dp-sec" aria-labelledby="dp-tests"><h2 id="dp-tests" class="s-h2">Tests</h2><p class="s-prose">The checks that cover this ${model.kind}:</p><ul class="dp-tests u-stack s-prose">${model.verification.map(testItem).join("")}</ul></section>`
               : ""
           }
           ${
@@ -374,6 +381,7 @@ export function renderPage(model, models, tree, shell, repo, cdn) {
     </div>
     <p id="s-status" class="u-sr" role="status" aria-live="polite"></p>
     ${shell.footer(root, needsMenu)}
+    ${model.id === "card" || hasComponentDemo(model.id) ? `<script type="module" src="${root}card-demo.js"></script>` : ""}
   </body>
 </html>
 `;
@@ -404,7 +412,7 @@ export function renderIndex(models, tree, shell) {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>All components and patterns · Uniform Design</title>
+    <title>Documentation · Uniform Design</title>
     <meta name="description" content="Every foundation, component and pattern in Uniform Design, each with its own reference page." />
     <link rel="stylesheet" href="${root}dist/design.css" />
     <link rel="stylesheet" href="${root}dist/uniform.css" />
@@ -418,8 +426,8 @@ export function renderIndex(models, tree, shell) {
     <a class="u-skip" href="#main">Skip to content</a>
     ${shell.header(root)}
     <main id="main" class="dp-wide u-shell-layout u-shell-main u-stack">
-      <nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Home</a></li><li><a aria-current="page">All components</a></li></ol></nav>
-      <h1 class="u-page-title">All components and patterns<span class="u-dot" aria-hidden="true"></span></h1>
+      <nav class="u-breadcrumbs" aria-label="Where you are"><ol><li><a href="${root}">Home</a></li><li><a aria-current="page">Documentation</a></li></ol></nav>
+      <h1 class="u-page-title">Documentation<span class="u-dot" aria-hidden="true"></span></h1>
       <p class="u-lede">${models.length} reference pages. Each has a live demo, its HTML, how to add it, and the tests that cover it.</p>
       ${shell.searchForm(root, "page")}
       ${groups}

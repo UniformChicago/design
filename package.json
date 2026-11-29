@@ -13,8 +13,10 @@
     "mcp",
     "skills",
     ".claude-plugin",
+    "starter",
     "NOTICE",
-    "LICENSE-BRAND"
+    "LICENSE-BRAND",
+    "server"
   ],
   "exports": {
     "./design.css": "./dist/design.css",
@@ -38,7 +40,10 @@
     "./*": "./dist/*",
     "./catalog.json": "./dist/catalog.json",
     "./interactions": "./dist/interactions.js",
-    "./agent-api": "./dist/agent-api.mjs"
+    "./agent-api": "./dist/agent-api.mjs",
+    "./forms/local": "./server/local-forms.mjs",
+    "./forms/messages": "./server/messages.mjs",
+    "./starter/updates": "./server/starter-updates.mjs"
   },
   "engines": {
     "node": ">=24"
@@ -49,7 +54,8 @@
     "test:a11y": "playwright test",
     "test:visual": "playwright test --project=visual --project=visual-iphone",
     "test:contracts": "node build/site.mjs && node --test tests/unit/*.test.mjs",
-    "check:budgets": "node scripts/budgets.mjs",
+    "check:budgets": "node scripts/budgets.mjs && node scripts/agent-budgets.mjs",
+    "check:agent-budgets": "node scripts/agent-budgets.mjs",
     "design": "node scripts/design.mjs",
     "lint:design": "node scripts/lint-design.mjs",
     "render:share": "node scripts/render-share.mjs",
@@ -60,6 +66,7 @@
     "ledger": "node scripts/ledger.mjs",
     "pack:release": "node scripts/pack.mjs",
     "check:docs": "node scripts/check-docs.mjs",
+    "check:format": "node skills/format/scripts/install.mjs --target . --host both --link --check",
     "lint:sinks": "node scripts/lint-sinks.mjs",
     "check:tokens": "node scripts/validate-tokens.mjs && node scripts/contrast.mjs",
     "test:perf": "UNIFORM_PERF=1 node --test --test-concurrency=1 --test-name-pattern=\"stays linear|solves fast\" tests/unit/status-glyph.test.mjs tests/unit/theme-function.test.mjs"

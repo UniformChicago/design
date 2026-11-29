@@ -50,7 +50,7 @@ The listing agent, the buyer on an offer, the lender or the title company on a t
 - Name
 - Relationship
 - Avatar initials
-- Avatar size (--u-avatar-size, default 40px; stays a circle)
+- Avatar size (--u-avatar-size, default 40px; shares the standard smooth corners)
 
 ## Dependencies
 
@@ -67,14 +67,6 @@ The listing agent, the buyer on an offer, the lender or the title company on a t
 - `u-avatar`
 - `u-hint`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-identity">
-  <span class="u-avatar" aria-hidden="true">RA</span>
-  <div>
-    <strong>Rowan Ashgrove</strong>
-    <p class="u-hint">Managing broker · Draftline Realty</p>
-  </div>
-</div>
-```
+Read `dist/catalog/identity.markup.html` from the same installed kit, or request `get_component` with `{ id: "identity", detail: "full" }`. Load the example only when implementing this entry.

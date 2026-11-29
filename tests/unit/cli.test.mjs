@@ -5,8 +5,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { execFileSync, spawnSync } from "node:child_process";
 import { join } from "node:path";
-import { run, temp, files, encodePng, rgbPng } from "./cli-helpers.mjs";
-import { decodePng } from "../../cli/png.mjs";
+import { run, temp, files } from "./cli-helpers.mjs";
 import { summarize } from "../../cli/theme.mjs";
 import { allows, parsePolicy } from "../../cli/doctor.mjs";
 import { lintDesign } from "../../dist/lint.mjs";
@@ -54,7 +53,6 @@ test("package.json declares the bin, ships cli/ and has no runtime dependencies"
     "add",
     "theme",
     "lint",
-    "png",
     "diff",
   ])
     for (const m of read(`cli/${file}.mjs`).matchAll(/(?:from|import)\s*\(?\s*"([^"]+)"/g))
@@ -164,7 +162,7 @@ test("init never overwrites a different file without --force, and a repeat run c
   assert.match(again.out, /\(0 files written/);
 });
 
-test("init --existing copies into the chosen folder and prints the tags; --astro and bad flag pairs exit 2", async () => {
+test("init --existing copies into the chosen folder and prints the tags; bad flag pairs exit 2", async () => {
   const cwd = temp();
   const result = await run(["init", "--existing", "--assets", "public/kit", "--theme", STATE], cwd);
   assert.equal(result.code, 0, result.err);
@@ -173,9 +171,8 @@ test("init --existing copies into the chosen folder and prints the tags; --astro
   assert.ok(!existsSync(join(cwd, "index.html")));
   assert.match(result.out, /<link rel="stylesheet" href="public\/kit\/design.css" \/>/);
   assert.match(result.out, /data-u-brand="harbor"/);
-  const astro = await run(["init", "--astro"], cwd);
-  assert.equal(astro.code, 2);
-  assert.match(astro.err, /not available yet/);
+  assert.equal((await run(["init", "--astro", "--existing"], cwd)).code, 2);
+  assert.equal((await run(["init", "--astro", "--html"], cwd)).code, 2);
   assert.equal((await run(["init", "--html", "--existing"], cwd)).code, 2);
   assert.equal((await run(["init", "--cdn", "--local"], cwd)).code, 2);
 });
@@ -307,93 +304,17 @@ test("theme exits 2 on invalid input and 1 when the report fails", async () => {
   assert.match(text, /fails {4}light\/standard .*: 2\.1 \(needs/);
 });
 
-test("theme --from-image decodes a PNG and picks its dominant colors; JPEG is refused clearly", async () => {
+test("retired image extraction points to the browser workflow without writing files", async () => {
   const cwd = temp();
-  // Two thirds teal, one third rust.
-  writeFileSync(
-    join(cwd, "logo.png"),
-    rgbPng(30, 30, (x) => (x < 20 ? [0x1b, 0x6a, 0x8a] : [0xc8, 0x40, 0x2a])),
-  );
-  const result = await run(["theme", "--from-image", "logo.png", "--json"], cwd);
-  assert.equal(result.code, 0, result.err);
-  const brand = JSON.parse(result.out).brand;
-  assert.equal(brand.name, "logo");
-  assert.equal(brand.keys.primary, "#1b6a8a");
-  assert.match(result.err, /Colors found: #1b6a8a \(67%\), #c8402a \(33%\)/);
-  writeFileSync(join(cwd, "photo.jpg"), Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]));
-  const jpeg = await run(["theme", "--from-image", "photo.jpg"], cwd);
-  assert.equal(jpeg.code, 2);
-  assert.match(jpeg.err, /JPEG images are not supported.*PNG only/);
-});
-
-test("the PNG decoder handles every filter, palettes with transparency, 16-bit, gray and Adam7", () => {
-  // 8-bit RGBA with all five filters.
-  const rgba = [];
-  for (let y = 0; y < 6; y++)
-    rgba.push(
-      Buffer.from(Array.from({ length: 5 }, (_, x) => [x * 40, y * 30, (x * y) % 255, 255 - x]).flat()),
-    );
-  const a = decodePng(encodePng({ width: 5, height: 6, depth: 8, color: 6, rows: rgba, bpp: 4 }));
-  assert.deepEqual(
-    [...a.data],
-    rgba.flatMap((row) => [...row]),
-  );
-  // A 2-bit palette with a transparent entry.
-  const palette = Buffer.from([255, 0, 0, 0, 255, 0, 0, 0, 255, 9, 9, 9]);
-  const indexed = decodePng(
-    encodePng({
-      width: 4,
-      height: 1,
-      depth: 2,
-      color: 3,
-      rows: [Buffer.from([0b00011011])],
-      palette,
-      transparency: Buffer.from([255, 0]),
-    }),
-  );
-  assert.deepEqual([...indexed.data], [255, 0, 0, 255, 0, 255, 0, 0, 0, 0, 255, 255, 9, 9, 9, 255]);
-  // 16-bit RGB keeps the high byte.
-  const wide = decodePng(
-    encodePng({
-      width: 1,
-      height: 1,
-      depth: 16,
-      color: 2,
-      rows: [Buffer.from([0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc])],
-      bpp: 6,
-    }),
-  );
-  assert.deepEqual([...wide.data], [0x12, 0x56, 0x9a, 255]);
-  // 1-bit gray scales to 0 and 255.
-  const gray = decodePng(
-    encodePng({ width: 3, height: 1, depth: 1, color: 0, rows: [Buffer.from([0b10100000])] }),
-  );
-  assert.deepEqual([...gray.data], [255, 255, 255, 255, 0, 0, 0, 255, 255, 255, 255, 255]);
-  // Adam7: a 3x3 gray image, pixel value = 10 * index.
-  const value = (x, y) => (y * 3 + x) * 10;
-  const passes = [
-    [[0, 0, 8, 8]],
-    [[4, 0, 8, 8]],
-    [[0, 4, 4, 8]],
-    [[2, 0, 4, 4]],
-    [[0, 2, 2, 4]],
-    [[1, 0, 2, 2]],
-    [[0, 1, 1, 2]],
-  ].map(([[x0, y0, dx, dy]]) => {
-    const rows = [];
-    for (let y = y0; y < 3; y += dy) {
-      const row = [];
-      for (let x = x0; x < 3; x += dx) row.push(value(x, y));
-      if (row.length) rows.push(Buffer.from(row));
-    }
-    return rows;
-  });
-  const interlaced = decodePng(encodePng({ width: 3, height: 3, depth: 8, color: 0, passes }));
-  assert.deepEqual(
-    [...interlaced.data].filter((_, i) => i % 4 === 0),
-    Array.from({ length: 9 }, (_, i) => i * 10),
-  );
-  assert.throws(() => decodePng(Buffer.from("not a png")), /not a PNG/);
+  for (const extra of [[], ["--from", STATE]]) {
+    const result = await run(["theme", "--from-image", "missing.png", "--out", "brand.css", ...extra], cwd);
+    assert.equal(result.code, 2);
+    assert.match(result.err, /theme builder: https:\/\/design\.uniformrealestate\.com\/theme\//);
+    assert.match(result.err, /theme --from <share-link> --out brand\.css/);
+    assert.equal(result.out, "");
+    assert.equal(existsSync(join(cwd, "brand.css")), false);
+  }
+  assert.doesNotMatch((await run(["help", "theme"], cwd)).out, /from-image/);
 });
 
 // ---- lint -------------------------------------------------------------------------------------------

@@ -152,6 +152,7 @@
           dialog.focus({ preventScroll: true, focusVisible: false });
         }
         place();
+        root.requestAnimationFrame(guard("viewer", place));
       };
       const place = () => {
         if (!dialog.open || !matches(PHONE)) return;

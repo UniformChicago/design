@@ -17,11 +17,18 @@
   overflow: auto;
   padding: var(--u-space-1);
   border: 1px solid var(--u-overlay-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-overlay-surface);
   color: var(--u-color-on-surface);
   box-shadow: var(--u-overlay-shadow);
   overscroll-behavior: contain;
+}
+
+@supports (corner-shape: squircle) {
+  .u-context-menu {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-context-menu [role="menuitem"] {
@@ -30,7 +37,8 @@
   min-height: var(--u-density-row);
   padding: var(--u-space-2) var(--u-space-3);
   border: 0;
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: transparent;
   color: inherit;
   font: 400 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
@@ -39,6 +47,12 @@
   transition-property: background-color;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-context-menu [role="menuitem"] {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-context-menu [role="menuitem"]:focus-visible {

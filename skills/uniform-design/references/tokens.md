@@ -30,9 +30,17 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-cluster-space`
 
+## code
+
+`--u-code-block-max-block`, `--u-code-block-pad`
+
 ## color
 
 `--u-color-border`, `--u-color-border-strong`, `--u-color-brand`, `--u-color-chart-1`, `--u-color-chart-2`, `--u-color-chart-3`, `--u-color-chart-4`, `--u-color-chart-5`, `--u-color-chart-6`, `--u-color-chart-7`, `--u-color-chart-8`, `--u-color-chart-other`, `--u-color-danger`, `--u-color-danger-container`, `--u-color-focus`, `--u-color-info`, `--u-color-info-container`, `--u-color-inverse-surface`, `--u-color-link`, `--u-color-neutral-container`, `--u-color-on-inverse-surface`, `--u-color-on-primary`, `--u-color-on-surface`, `--u-color-on-surface-muted`, `--u-color-primary`, `--u-color-scheme`, `--u-color-scrim`, `--u-color-success`, `--u-color-success-container`, `--u-color-surface`, `--u-color-surface-raised`, `--u-color-track`, `--u-color-warning`, `--u-color-warning-container`
+
+## corner
+
+`--u-corner-radius`, `--u-corner-scale`, `--u-corner-scale-rounded`, `--u-corner-scale-smooth`, `--u-corner-shape`
 
 ## current
 
@@ -64,7 +72,7 @@ Every value comes from one of these custom properties. Read their values for eac
 
 ## glass
 
-`--u-glass-blur`, `--u-glass-radius`, `--u-glass-saturation`, `--u-glass-tint`, `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`, `--u-glass-tint-sheen`, `--u-glass-tint-sheen-fill`
+`--u-glass-blur`, `--u-glass-radius`, `--u-glass-saturation`, `--u-glass-shape`, `--u-glass-tint`, `--u-glass-tint-alpha-frosted`, `--u-glass-tint-alpha-glass`, `--u-glass-tint-sheen`, `--u-glass-tint-sheen-fill`
 
 ## grid
 
@@ -102,6 +110,10 @@ Every value comes from one of these custom properties. Read their values for eac
 
 `--u-motion-duration-base`, `--u-motion-duration-fast`, `--u-motion-duration-instant`, `--u-motion-duration-loop`, `--u-motion-duration-slow`, `--u-motion-easing-enter`, `--u-motion-easing-exit`, `--u-motion-easing-loop`, `--u-motion-easing-standard`
 
+## overflow
+
+`--u-overflow-clearance`, `--u-overflow-gap`, `--u-overflow-pad-block`
+
 ## overlay
 
 `--u-overlay-border`, `--u-overlay-duration`, `--u-overlay-easing`, `--u-overlay-gap`, `--u-overlay-offset-block-start`, `--u-overlay-pad`, `--u-overlay-shadow`, `--u-overlay-surface`
@@ -117,6 +129,10 @@ Every value comes from one of these custom properties. Read their values for eac
 ## scrim
 
 `--u-scrim-opacity-modal`, `--u-scrim-opacity-sheet`
+
+## select
+
+`--u-select-control-height`
 
 ## series
 

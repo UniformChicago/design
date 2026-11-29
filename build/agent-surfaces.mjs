@@ -314,7 +314,11 @@ function llms({ catalog }) {
       `${SITE_URL}/dist/custom-elements.json`,
       "Scripts, globals and custom elements.",
     ],
-    ["Full text", `${SITE_URL}/llms-full.txt`, "All of this site's agent documentation in one file."],
+    [
+      "Full text",
+      `${SITE_URL}/llms-full.txt`,
+      "All of this site's agent documentation in one large file; read the index and one entry first.",
+    ],
   ];
   const link = (title, url, note) => `- [${title}](${url}): ${note}`;
   out["llms.txt"] =

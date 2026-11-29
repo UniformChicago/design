@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { lintStylesheet, physicalProblems } from "../../scripts/lint-css.mjs";
+import { lintStylesheet, physicalProblems, cornerProblems } from "../../scripts/lint-css.mjs";
 
 const rules = (source) =>
   lintStylesheet("components/src/x.css", source).map((p) => p.match(/\[([a-z-]+)\]/)[1]);
@@ -144,4 +144,36 @@ test("the viewer stylesheet has no literal mix opacity left, so nothing is sched
   const { readFileSync } = await import("node:fs");
   const source = readFileSync(new URL("../../components/src/viewer.css", import.meta.url), "utf8");
   assert.deepEqual(lintStylesheet("components/src/viewer.css", source), []);
+});
+
+test("smooth corners use the shared primitive behind a support guard", () => {
+  assert.equal(cornerProblems("site/example.css", ".box { corner-shape: squircle; }").length, 2);
+  assert.equal(
+    cornerProblems(
+      "site/example.css",
+      "@supports (corner-shape: squircle) { .box { corner-shape: squircle; } }",
+    ).length,
+    1,
+  );
+  for (const value of [
+    "var(--u-corner-shape)",
+    "var(--u-glass-corner-shape, var(--u-corner-shape))",
+    "round",
+    "inherit",
+  ]) {
+    assert.deepEqual(
+      cornerProblems(
+        "site/example.css",
+        `@supports (corner-shape: squircle) { .box { corner-shape: ${value}; } }`,
+      ),
+      [],
+    );
+  }
+  assert.deepEqual(
+    cornerProblems(
+      "components/src/corner.css",
+      "@supports (corner-shape: squircle) { .u-corner { corner-shape: squircle; } }",
+    ),
+    [],
+  );
 });

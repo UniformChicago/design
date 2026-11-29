@@ -4,8 +4,16 @@
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   overflow: clip;
+}
+
+@supports (corner-shape: squircle) {
+  .u-workbench,
+  .u-app.u-workbench {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 @media (max-width: 56.25em) {

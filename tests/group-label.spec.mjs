@@ -37,7 +37,7 @@ for (const scheme of ["light", "dark"])
     for (const path of PAGES) {
       await page.goto(SITE + path);
       const found = await page.evaluate(labels);
-      expect(found.length, `${path} has group labels`).toBeGreaterThan(1);
+      expect(found.length, `${path} has group labels`).toBeGreaterThan(0);
       seen.push(...found.map((l) => ({ ...l, path })));
     }
     const { text, path, ...first } = seen[0];

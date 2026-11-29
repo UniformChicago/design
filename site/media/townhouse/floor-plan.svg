@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none" stroke="currentColor">
+  <!--
+    Property E ("Townhouse") Top-Down Architectural Floor Plan
+    Orientation: TOP = Street Stoop (North), BOTTOM = Rear Walk-out Terrace & Yard (South).
+    2,100 sq ft 3-story contemporary brick and charcoal rowhouse: open living with linear fireplace, central open-riser stair, rear chef kitchen, and raised terrace.
+    Strictly uses fill="currentColor" and stroke="currentColor" only.
+  -->
+
+  <!-- 1. Room Floor Hotspot Paths -->
+  <g id="rooms-floor-layer" fill="currentColor" stroke="none">
+    <!-- Front Entry Stoop -->
+    <g id="room-porch">
+      <path d="M 280 36 H 420 V 84 H 280 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Entrance Foyer -->
+    <g id="room-foyer">
+      <path d="M 280 84 H 420 V 170 H 280 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Front Living Room with Charcoal Ribbon Fireplace -->
+    <g id="room-living">
+      <path d="M 180 84 H 500 V 290 H 180 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Central Architectural Open-Riser Staircase -->
+    <g id="room-stair">
+      <path d="M 480 220 H 575 V 360 H 480 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Powder Room -->
+    <g id="room-powder">
+      <path d="M 580 220 H 670 V 320 H 580 Z" fill-opacity="0.03" />
+    </g>
+    <!-- Central Dining Area -->
+    <g id="room-dining">
+      <path d="M 180 290 H 480 V 430 H 180 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Rear Chef Kitchen with Waterfall Island -->
+    <g id="room-kitchen">
+      <path d="M 180 430 H 510 V 580 H 180 Z" fill-opacity="0.07" />
+    </g>
+    <!-- Raised Private Rear Cedar Terrace -->
+    <g id="room-terrace">
+      <path d="M 180 580 H 510 V 654 H 180 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Upper Level Bedroom 2 (Front-East) -->
+    <g id="room-bedroom-2">
+      <path d="M 540 84 H 820 V 220 H 540 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Upper Level Bedroom 3 / Office (Mid-East) -->
+    <g id="room-bedroom-3">
+      <path d="M 680 220 H 820 V 340 H 680 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Full Hall Bath (East Central) -->
+    <g id="room-hall-bath">
+      <path d="M 680 340 H 820 V 430 H 680 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Upper Level Primary Bedroom Suite -->
+    <g id="room-primary-bedroom">
+      <path d="M 510 430 H 680 V 580 H 510 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Primary En-Suite Five-Piece Bath -->
+    <g id="room-primary-bath">
+      <path d="M 680 430 H 820 V 580 H 680 Z" fill-opacity="0.05" />
+    </g>
+  </g>
+
+  <!-- 2. Architectural Fixtures, Open-Riser Stairs, Counters & Built-ins -->
+  <g id="architectural-fixtures" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.55" fill="none">
+    <!-- Front Entry Stoop Steps (x=300..400, y=36..84) -->
+    <rect x="300" y="38" width="100" height="11" />
+    <rect x="300" y="49" width="100" height="11" />
+    <rect x="300" y="60" width="100" height="11" />
+    <rect x="300" y="71" width="100" height="11" />
+    <!-- Charcoal Metal Railing on Stoop -->
+    <line x1="294" y1="38" x2="294" y2="82" stroke-width="2" />
+    <line x1="406" y1="38" x2="406" y2="82" stroke-width="2" />
+
+    <!-- Living Room Modern Linear Fireplace on West Party Wall -->
+    <rect x="180" y="160" width="16" height="74" fill="currentColor" fill-opacity="0.06" />
+    <line x1="188" y1="168" x2="188" y2="226" stroke-width="2" />
+
+    <!-- Open-Riser Architectural Staircase (Steel Spine & Oak Treads) -->
+    <rect x="486" y="230" width="88" height="126" stroke-width="1.5" />
+    <line x1="486" y1="244" x2="574" y2="244" />
+    <line x1="486" y1="258" x2="574" y2="258" />
+    <line x1="486" y1="272" x2="574" y2="272" />
+    <line x1="486" y1="286" x2="574" y2="286" />
+    <line x1="486" y1="300" x2="574" y2="300" />
+    <line x1="486" y1="314" x2="574" y2="314" />
+    <line x1="486" y1="328" x2="574" y2="328" />
+    <line x1="486" y1="342" x2="574" y2="342" />
+    <line x1="530" y1="230" x2="530" y2="356" stroke-dasharray="3 3" />
+    <!-- Architectural Tempered Glass Railing along East Side of Stair -->
+    <line x1="574" y1="220" x2="574" y2="360" stroke-width="2" />
+
+    <!-- Powder Room Modern Compact Floating Vanity & Wall-Hung Toilet -->
+    <rect x="605" y="226" width="38" height="22" />
+    <ellipse cx="624" cy="237" rx="8" ry="6" />
+    <rect x="636" y="278" width="24" height="12" rx="2" />
+    <ellipse cx="648" cy="266" rx="8" ry="9" />
+
+    <!-- Kitchen Waterfall Island (x=250..390, y=470..530) -->
+    <rect x="250" y="470" width="140" height="58" fill="currentColor" fill-opacity="0.05" stroke-width="1.5" />
+    <rect x="270" y="484" width="44" height="28" rx="2" />
+    <circle cx="292" cy="498" r="2.5" />
+    <!-- 4 Barstools along East Edge of Island -->
+    <circle cx="270" cy="548" r="8" />
+    <circle cx="305" cy="548" r="8" />
+    <circle cx="340" cy="548" r="8" />
+    <circle cx="375" cy="548" r="8" />
+
+    <!-- Kitchen Perimeter Countertop & Gas Range on West Wall -->
+    <path d="M 180 440 H 224 V 580 H 180 Z" />
+    <rect x="180" y="480" width="40" height="48" />
+    <circle cx="192" cy="492" r="4.5" />
+    <circle cx="208" cy="492" r="4.5" />
+    <circle cx="192" cy="516" r="4.5" />
+    <circle cx="208" cy="516" r="4.5" />
+    <!-- Integrated Refrigerator Column -->
+    <rect x="180" y="440" width="44" height="38" />
+
+    <!-- Rear Raised Terrace Railing & Cedar Planks (South, x=180..510, y=580..654) -->
+    <line x1="180" y1="654" x2="510" y2="654" stroke-width="2" />
+    <line x1="180" y1="580" x2="180" y2="654" stroke-width="2" />
+    <line x1="510" y1="580" x2="510" y2="654" stroke-width="2" />
+    <line x1="180" y1="646" x2="510" y2="646" stroke-dasharray="8 6" />
+    <!-- Terrace Steps to Garden -->
+    <rect x="420" y="610" width="80" height="10" />
+    <rect x="420" y="620" width="80" height="10" />
+    <rect x="420" y="630" width="80" height="10" />
+
+    <!-- Hall Bath Fixtures (Upper Level, x=670..820, y=340..425) -->
+    <!-- Soaking Tub along East Wall -->
+    <rect x="755" y="348" width="60" height="72" rx="8" />
+    <ellipse cx="785" cy="384" rx="22" ry="26" />
+    <!-- Compact Vanity along North Wall -->
+    <rect x="685" y="345" width="36" height="26" />
+    <ellipse cx="703" cy="358" rx="8" ry="7" />
+    <!-- Toilet along South Wall -->
+    <rect x="726" y="398" width="22" height="11" rx="2" />
+    <ellipse cx="737" cy="414" rx="8" ry="8" />
+
+    <!-- Primary Bath Luxury 5-Piece Fixtures (Double Vanity, Wet Room with Tub & Shower) -->
+    <rect x="760" y="440" width="48" height="130" />
+    <ellipse cx="784" cy="475" rx="10" ry="14" />
+    <ellipse cx="784" cy="535" rx="10" ry="14" />
+    <!-- Wet Room Enclosure -->
+    <rect x="686" y="500" width="68" height="74" stroke-width="1.5" />
+    <line x1="686" y1="500" x2="754" y2="574" stroke-opacity="0.25" />
+    <line x1="754" y1="500" x2="686" y2="574" stroke-opacity="0.25" />
+    <circle cx="720" cy="537" r="4" />
+    <rect x="688" y="442" width="22" height="11" rx="2" />
+    <ellipse cx="699" cy="460" rx="8" ry="9" />
+  </g>
+
+  <!-- 3. Doors & Swing Arcs -->
+  <g id="doors" stroke="currentColor" fill="none">
+    <!-- Front Pivot Charcoal Entry Door (x=330..378, y=78) -->
+    <line x1="330" y1="78" x2="330" y2="124" stroke-width="2.5" />
+    <path d="M 330 124 A 46 46 0 0 0 376 78" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Rear Accordion Folding Glass Doors to Terrace (y=580, x=240..460) -->
+    <polyline points="240,580 260,568 280,580 300,568 320,580 340,568 360,580 380,568 400,580 420,568 440,580" stroke-width="2" />
+
+    <!-- Powder Room Door on South Wall (y=320, x=595..631, swings in against West wall away from stairs) -->
+    <line x1="595" y1="320" x2="595" y2="284" stroke-width="2" />
+    <path d="M 595 284 A 36 36 0 0 1 631 320" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Bedroom 2 Entry Door (x=530, y=140..180) -->
+    <line x1="530" y1="180" x2="570" y2="180" stroke-width="2" />
+    <path d="M 530 140 A 40 40 0 0 1 570 180" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Bedroom 3 Door (x=670, y=240..280) -->
+    <line x1="670" y1="240" x2="710" y2="240" stroke-width="2" />
+    <path d="M 710 240 A 40 40 0 0 1 670 280" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Hall Bath Door on West Wall (x=670, y=380..420, swings in against South wall into clear walkway) -->
+    <line x1="670" y1="420" x2="710" y2="420" stroke-width="2" />
+    <path d="M 670 380 A 40 40 0 0 1 710 420" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bedroom Entry Door from Upper Landing (x=520, y=425..465, swings south into bedroom) -->
+    <line x1="520" y1="425" x2="520" y2="465" stroke-width="2" />
+    <path d="M 560 425 A 40 40 0 0 1 520 465" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bath Pocket Door (x=670, y=470..510) -->
+    <line x1="670" y1="470" x2="670" y2="510" stroke-dasharray="4 3" stroke-width="2" />
+  </g>
+
+  <!-- 4. Windows (Charcoal-Framed Modern Glazing) -->
+  <g id="windows" stroke="currentColor" stroke-width="1.5" fill="none">
+    <!-- North Facade Floor-to-Ceiling Living Room Windows (y=74..86, x=180..280) -->
+    <rect x="180" y="74" width="100" height="12" />
+    <line x1="180" y1="78" x2="280" y2="78" />
+    <line x1="180" y1="82" x2="280" y2="82" />
+    <line x1="230" y1="74" x2="230" y2="86" />
+
+    <!-- North Facade Bedroom 2 Large Charcoal Window (y=74..86, x=580..760) -->
+    <rect x="580" y="74" width="180" height="12" />
+    <line x1="580" y1="78" x2="760" y2="78" />
+    <line x1="580" y1="82" x2="760" y2="82" />
+    <line x1="670" y1="74" x2="670" y2="86" />
+
+    <!-- South Facade Primary Bedroom Wall of Windows (y=574..586, x=520..680) -->
+    <rect x="520" y="574" width="160" height="12" />
+    <line x1="520" y1="578" x2="680" y2="578" />
+    <line x1="520" y1="582" x2="680" y2="582" />
+    <line x1="600" y1="574" x2="600" y2="586" />
+  </g>
+
+  <!-- 5. Structural Party & Interior Walls -->
+  <g id="walls" fill="currentColor" stroke="none">
+    <!-- North Exterior Brick Facade -->
+    <rect x="280" y="74" width="50" height="12" />
+    <rect x="376" y="74" width="44" height="12" />
+    <rect x="540" y="74" width="40" height="12" />
+    <rect x="760" y="74" width="60" height="12" />
+
+    <!-- West Masonry Party Wall (12px) -->
+    <rect x="168" y="74" width="12" height="518" />
+
+    <!-- East Masonry Party Wall (12px) -->
+    <rect x="820" y="74" width="12" height="518" />
+
+    <!-- South Rear Exterior Walls -->
+    <rect x="168" y="580" width="72" height="12" />
+    <rect x="440" y="580" width="70" height="12" />
+    <rect x="680" y="580" width="152" height="12" />
+
+    <!-- Interior Structural Columns & Partitions with explicit door openings -->
+    <rect x="420" y="84" width="10" height="90" />
+    <!-- Bedroom 2 West Wall with Door Opening y=140..180 -->
+    <rect x="530" y="84" width="10" height="56" />
+    <rect x="530" y="180" width="10" height="40" />
+    <!-- Powder Room Enclosure -->
+    <rect x="575" y="220" width="10" height="100" />
+    <rect x="630" y="315" width="45" height="10" />
+    <!-- Upper Level Partition Wall separating Bed 2 and Bed 3 -->
+    <rect x="540" y="215" width="280" height="10" />
+    <!-- Bedroom 3 West Wall with Door Opening y=240..280 -->
+    <rect x="670" y="225" width="10" height="15" />
+    <rect x="670" y="280" width="10" height="65" />
+    <!-- Hall Bath North and South Horizontal Partitions -->
+    <rect x="670" y="340" width="150" height="10" />
+    <rect x="670" y="425" width="150" height="10" />
+    <!-- Hall Bath West Wall with Door Opening y=380..420 -->
+    <rect x="670" y="345" width="10" height="35" />
+    <!-- Primary Bedroom Entry Wall with Door Opening x=520..560 -->
+    <rect x="500" y="425" width="20" height="10" />
+    <rect x="560" y="425" width="110" height="10" />
+    <!-- Primary Bath West Wall with Pocket Door Cavity Opening y=470..510 -->
+    <rect x="670" y="435" width="10" height="35" />
+    <rect x="670" y="510" width="10" height="70" />
+  </g>
+</svg>

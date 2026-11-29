@@ -40,7 +40,7 @@ test("every custom property the stylesheets read from the token scales is regist
   const local = new Set(all.filter((d) => d.property.startsWith("--u-")).map((d) => d.property));
   for (const d of all)
     for (const name of usedTokens(d.value))
-      if (/^--u-(motion|elevation|z|radius|target|state)-/.test(name))
+      if (/^--u-(motion|elevation|z|radius|corner|target|state)-/.test(name))
         assert.ok(css.has(name) || local.has(name), `${where(d)} reads ${name}, which no token defines`);
 });
 
@@ -128,14 +128,103 @@ test("radii come from the scale (or are 0, 50% for the brand dot, or inherited)"
     /^border(-(top|bottom)-(left|right)|-start-start|-start-end|-end-start|-end-end)?-radius$/.test(
       x.property,
     ),
-  ))
-    // Glass reads a component's radius first (--u-glass-radius), with a scale step as its fallback.
-    for (const part of d.value
-      .replace(/^var\(--u-glass-radius, (var\(--u-radius-\w+\))\)$/, "$1")
-      .split(/\s+/))
+  )) {
+    if (d.file === "components/src/segmented.css" && d.selector === ".u-segmented__label") {
+      assert.equal(d.value, "max(0px, calc(var(--u-corner-radius) - 2px))", where(d));
+      continue;
+    }
+    if (/^calc\(var\(--u-radius-(xs|sm|md|lg)\) \* var\(--u-corner-scale\)\)$/.test(d.value)) continue;
+    if (
+      d.file === "gallery/gallery.css" &&
+      [
+        "var(--g-device-inner-radius)",
+        "calc(var(--g-device-inner-radius) + var(--g-device-inset) + 2px)",
+      ].includes(d.value)
+    )
+      continue;
+    if (
+      d.value === "var(--u-corner-radius)" ||
+      d.value === "var(--u-corner-radius, calc(var(--u-radius-md) * var(--u-corner-scale)))" ||
+      d.value === "var(--u-glass-radius, calc(var(--u-radius-lg) * var(--u-corner-scale)))"
+    )
+      continue;
+    for (const part of d.value.split(/\s+/))
       assert.match(part, /^(var\(--u-radius-(xs|sm|md|lg|full)\)|0|inherit|50%|\/)$/, where(d));
+  }
+  // Resolved geometry remains grounded in the nominal scale; no component invents a multiplier.
+  for (const d of all.filter((d) => d.property === "--u-corner-radius")) {
+    if (d.file.startsWith("components/src/")) {
+      const resolved = d.value.replace(
+        /calc\(var\(--u-radius-(xs|sm|md|lg)\) \* var\(--u-corner-scale\)\)/g,
+        "TOKEN",
+      );
+      assert.ok(
+        resolved.split(/\s+/).every((part) => part === "TOKEN" || part === "0"),
+        where(d),
+      );
+    }
+  }
   const dots = all.filter((x) => /50%/.test(x.value) && /radius/.test(x.property));
   assert.deepEqual([...new Set(dots.map((d) => d.file))], ["components/src/dot.css"]);
+});
+
+test("shared components own their radius assignments and pages consume their variants", () => {
+  const owners = [
+    ["button", ".u-button", "md"],
+    ["button", ".u-icon-button", "md"],
+    ["tag", ".u-tag", "sm"],
+    ["card", ".u-card", "md"],
+    ["panel", ".u-panel", "lg"],
+    ["dialog", ".u-dialog", "lg"],
+    ["segmented", ".u-segmented__track", "md"],
+  ];
+  for (const [file, selector, radius] of owners) {
+    const owned = all.find(
+      (d) =>
+        d.file === `components/src/${file}.css` &&
+        d.property === "border-radius" &&
+        splitSelectors(d.selector).some((s) => s.trim() === selector),
+    );
+    assert.equal(
+      owned?.value,
+      radius === "full" ? "var(--u-radius-full)" : "var(--u-corner-radius)",
+      `${selector} owns ${radius}`,
+    );
+    if (radius !== "full") {
+      const resolved = all.find(
+        (d) =>
+          d.file === `components/src/${file}.css` &&
+          d.property === "--u-corner-radius" &&
+          splitSelectors(d.selector).includes(selector),
+      );
+      assert.equal(
+        resolved?.value,
+        `calc(var(--u-radius-${radius}) * var(--u-corner-scale))`,
+        `${selector} scales ${radius} exactly once`,
+      );
+    }
+  }
+  const trackValue = (property) =>
+    all.find(
+      (d) =>
+        d.file === "components/src/segmented.css" &&
+        d.selector === ".u-segmented__track" &&
+        d.property === property,
+    )?.value;
+  assert.equal(
+    parseFloat(trackValue("border")) + parseFloat(trackValue("padding")),
+    base.radius.md.$value.value - base.radius.sm.$value.value,
+    "segmented inset includes its border when matching inner and outer corners",
+  );
+  walk(parse(read("site/icons-page.css")), (rule) => {
+    if (rule.type !== "rule" || !rule.selector.includes(".u-segmented")) return;
+    assert.ok(
+      !declarations(rule.body).some(([property]) => /radius$/.test(property)),
+      `icons page must use the component variant: ${rule.selector}`,
+    );
+  });
+  const icons = read("_site/icons/index.html");
+  assert.match(icons, /class="u-segmented ip-source u-overflow"/);
 });
 
 test("the radius scale is concentric: an inner radius is the outer minus the inset", () => {

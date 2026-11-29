@@ -68,25 +68,6 @@ The top of a listing page: photos, price, address, size and the neighborhood aro
 - `u-section-heading`
 - `u-hint`
 
-## Markup
+## Example markup
 
-```html
-<article class="u-map-card">
-  <figure class="u-carousel">
-    <img
-      src="/design/gallery/img/house_exterior.jpg"
-      alt="Illustrative house exterior"
-      loading="lazy"
-      width="640"
-      height="400"
-    />
-    <figcaption>AI-generated sample photo</figcaption>
-  </figure>
-  <div class="u-stack">
-    <h3 class="u-section-heading">Courtyard house</h3>
-    <strong>$425,000</strong>
-    <p>3 beds · 2 baths · 1,800 sq ft</p>
-    <p class="u-hint">Fictional property · Sample location</p>
-  </div>
-</article>
-```
+Read `dist/catalog/property.markup.html` from the same installed kit, or request `get_component` with `{ id: "property", detail: "full" }`. Load the example only when implementing this entry.

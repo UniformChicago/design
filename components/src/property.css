@@ -106,3 +106,15 @@
     width: 100%;
   }
 }
+
+.u-property--stacked {
+  grid-template-columns: minmax(0, 1fr);
+}
+.u-property--stacked .u-property__overview {
+  border-inline-start: 0;
+  border-block-start: 1px solid var(--u-color-border);
+  padding: var(--u-space-4) 0 0;
+}
+.u-property :is(dt, dd, .u-section-heading) {
+  overflow-wrap: anywhere;
+}

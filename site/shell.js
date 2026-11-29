@@ -12,11 +12,13 @@ if (toggle && themeApi) {
     '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>';
   const sync = () => {
     const choice = themeApi.choice();
-    toggle.innerHTML = choice === "system" ? monitor : icon(choice === "light" ? "sun" : "moon");
     toggle.dataset.uState = choice;
     // The name says the current state and what activating does.
     toggle.setAttribute("aria-label", `Theme: ${NAMES[choice]}. Switch to ${NAMES[NEXT[choice]]}.`);
     toggle.title = toggle.getAttribute("aria-label");
+    if (!toggle.querySelector(".s-theme-icon")) {
+      toggle.innerHTML = choice === "system" ? monitor : icon(choice === "light" ? "sun" : "moon");
+    }
   };
   sync();
   toggle.hidden = false;

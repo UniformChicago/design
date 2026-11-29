@@ -237,7 +237,12 @@
         "kind": "text",
         "on": ["color.surface", "color.surface-raised", "color.success-container"],
         "states": true,
-        "also": [{ "kind": "ui", "on": ["color.surface-raised"] }]
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
       },
       "description": "Complete, saved, passed; the ledger tag's edge and line marker are drawn in it on surface-raised"
     },
@@ -257,7 +262,12 @@
         "kind": "text",
         "on": ["color.surface", "color.surface-raised", "color.warning-container"],
         "states": true,
-        "also": [{ "kind": "ui", "on": ["color.surface-raised"] }]
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
       },
       "description": "Needs attention; the ledger tag's edge and line marker are drawn in it on surface-raised"
     },
@@ -277,7 +287,12 @@
         "kind": "text",
         "on": ["color.surface", "color.surface-raised", "color.danger-container"],
         "states": true,
-        "also": [{ "kind": "ui", "on": ["color.surface-raised"] }]
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
       },
       "description": "Errors and destructive actions; the ledger tag's edge and line marker are drawn in it on surface-raised"
     },
@@ -297,7 +312,12 @@
         "kind": "text",
         "on": ["color.surface", "color.surface-raised", "color.info-container"],
         "states": true,
-        "also": [{ "kind": "ui", "on": ["color.surface-raised"] }]
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
       },
       "description": "Neutral information; the ledger tag's edge and line marker are drawn in it on surface-raised"
     },
@@ -805,7 +825,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Tags and small controls; the inner radius of md at a 2px inset"
+      "description": "Tags and tooltip corners; equivalent to the default segmented inner radius"
     },
     "radius.md": {
       "css": "--u-radius-md",
@@ -815,7 +835,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Buttons, inputs and callouts; the inner radius of lg at a 4px inset"
+      "description": "Buttons, icon buttons, fields, cards and the default segmented track"
     },
     "radius.lg": {
       "css": "--u-radius-lg",
@@ -825,7 +845,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Panels and cards"
+      "description": "Panels, dialogs and sheet corners"
     },
     "dot.size": {
       "css": "--u-dot-size",
@@ -968,7 +988,7 @@
       "type": "dimension",
       "axes": [],
       "owner": "system",
-      "description": "Pills, circles and handles"
+      "description": "Pill controls, search fields, switches, progress tracks and circular media"
     },
     "state.focus-inset": {
       "css": "--u-state-focus-inset",
@@ -1275,6 +1295,28 @@
       "axes": ["brand", "mode", "contrast"],
       "owner": "system",
       "description": "Soft neutral wash for an adopter's own surface; muted text sits on it. No kit component draws it"
+    },
+    "corner.scale-rounded": {
+      "css": "--u-corner-scale-rounded",
+      "category": "corner",
+      "role": "scale",
+      "variant": "rounded",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Unscaled radius in the ordinary rounded fallback."
+    },
+    "corner.scale-smooth": {
+      "css": "--u-corner-scale-smooth",
+      "category": "corner",
+      "role": "scale",
+      "variant": "smooth",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Optical radius compensation for native smooth corners."
     }
   }
 }

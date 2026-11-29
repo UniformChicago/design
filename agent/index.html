@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="agent.css" />
     <script src="../workflows/theme.js"></script>
     <script src="../dist/behaviors/core.js" defer></script>
+    <script src="../dist/behaviors/code-block.js" defer></script>
     <script src="../dist/behaviors/tabs.js" defer></script>
     <script type="module" src="webmcp.mjs"></script>
     <script type="module" src="page.mjs"></script>
@@ -24,26 +25,66 @@
       <div class="a-layout u-sidebar u-sidebar--fixed u-sidebar--end u-sidebar--roomy">
         <div class="a-journey u-stack">
           <ol class="a-steps u-stack">
-            <li class="u-panel" id="connect">
+            <li class="a-section" id="connect">
               <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">1</span> Connect</h2>
-              <p>
+              <p class="s-prose">
                 Point your agent at the kit's tool server. These commands run it from a checkout of the kit;
                 replace <code class="u-code">/path/to/design</code> with where you cloned it.
+              </p>
+              <p class="u-meta">
+                Start with Node.js 24 or newer and a checkout of the
+                <a href="https://github.com/UniformChicago/design">design repository</a>.
               </p>
               <div class="u-tabs" data-u-tabs-label="Your agent">
                 <section class="u-tabs__panel" id="agent-claude">
                   <h3 class="u-tabs__heading">Claude Code</h3>
-                  <div class="a-cmd u-stack">
+                  <div class="s-code s-code--single a-cmd u-code-block u-code-block--command">
+                    <div class="s-code-bar u-code-block__bar">
+                      <span>sh</span>
+                    </div>
                     <pre
                       class="u-code a-code"
                       id="cmd-claude"
                       tabindex="0"
-                      aria-label="Claude Code command"
+                      aria-label="sh code"
                       data-command
+                    ><span class="s-tk-kw">claude</span> mcp add uniform-design <span class="s-tk-kw">--</span> node /path/to/design/mcp/stdio.mjs</pre>
+                    <button
+                      type="button"
+                      class="s-copy a-copy"
+                      data-a-copy="cmd-claude"
+                      aria-label="Copy code"
+                      title="Copy code"
+                      hidden
                     >
-claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
-                    <button type="button" class="u-button a-copy" data-a-copy="cmd-claude" hidden>
-                      Copy
+                      <svg
+                        class="a-icon-copy"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg
+                      ><svg
+                        class="a-icon-check"
+                        viewBox="0 0 24 24"
+                        width="18"
+                        height="18"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        aria-hidden="true"
+                      >
+                        <path d="M20 6 9 17l-5-5" /></svg
+                      ><span class="u-sr a-copy-label u-code-block__copy-label">Copy</span>
                     </button>
                   </div>
                 </section>
@@ -53,55 +94,130 @@ claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
                     Save as <code class="u-code">.cursor/mcp.json</code> in your project, or
                     <code class="u-code">~/.cursor/mcp.json</code> for every project.
                   </p>
-                  <div class="a-cmd u-stack">
+                  <div class="s-code a-cmd u-code-block u-code-block--wrap">
+                    <div class="s-code-bar u-code-block__bar">
+                      <span>json</span>
+                      <button
+                        type="button"
+                        class="s-copy a-copy"
+                        data-a-copy="cmd-cursor"
+                        aria-label="Copy code"
+                        title="Copy code"
+                        hidden
+                      >
+                        <svg
+                          class="a-icon-copy"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg
+                        ><svg
+                          class="a-icon-check"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M20 6 9 17l-5-5" /></svg
+                        ><span class="u-sr a-copy-label u-code-block__copy-label">Copy</span>
+                      </button>
+                    </div>
                     <pre
                       class="u-code a-code"
                       id="cmd-cursor"
                       tabindex="0"
                       aria-label="Cursor configuration"
                       data-command
-                    >
-{
-  "mcpServers": {
-    "uniform-design": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["/path/to/design/mcp/stdio.mjs"]
+                    >{
+  <span class="s-tk-str">"mcpServers"</span>: {
+    <span class="s-tk-str">"uniform-design"</span>: {
+      <span class="s-tk-str">"type"</span>: <span class="s-tk-str">"stdio"</span>,
+      <span class="s-tk-str">"command"</span>: <span class="s-tk-str">"node"</span>,
+      <span class="s-tk-str">"args"</span>: [<span class="s-tk-str">"/path/to/design/mcp/stdio.mjs"</span>]
     }
   }
 }</pre>
-                    <button type="button" class="u-button a-copy" data-a-copy="cmd-cursor" hidden>
-                      Copy
-                    </button>
                   </div>
                 </section>
                 <section class="u-tabs__panel" id="agent-other">
                   <h3 class="u-tabs__heading">Other</h3>
                   <p class="u-meta">
-                    Any client that starts a local tool server takes the same command and arguments. Save as
-                    <code class="u-code">.mcp.json</code> at your project root.
+                    Clients that start a local tool server use the same command and arguments. The
+                    configuration file and server key depend on your client; this example uses
+                    <code class="u-code">mcpServers</code>.
                   </p>
-                  <div class="a-cmd u-stack">
+                  <div class="s-code a-cmd u-code-block u-code-block--wrap">
+                    <div class="s-code-bar u-code-block__bar">
+                      <span>json</span>
+                      <button
+                        type="button"
+                        class="s-copy a-copy"
+                        data-a-copy="cmd-other"
+                        aria-label="Copy code"
+                        title="Copy code"
+                        hidden
+                      >
+                        <svg
+                          class="a-icon-copy"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                          <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg
+                        ><svg
+                          class="a-icon-check"
+                          viewBox="0 0 24 24"
+                          width="18"
+                          height="18"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.7"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <path d="M20 6 9 17l-5-5" /></svg
+                        ><span class="u-sr a-copy-label u-code-block__copy-label">Copy</span>
+                      </button>
+                    </div>
                     <pre
                       class="u-code a-code"
                       id="cmd-other"
                       tabindex="0"
                       aria-label="Generic MCP configuration"
                       data-command
-                    >
-{
-  "mcpServers": {
-    "uniform-design": {
-      "command": "node",
-      "args": ["/path/to/design/mcp/stdio.mjs"]
+                    >{
+  <span class="s-tk-str">"mcpServers"</span>: {
+    <span class="s-tk-str">"uniform-design"</span>: {
+      <span class="s-tk-str">"command"</span>: <span class="s-tk-str">"node"</span>,
+      <span class="s-tk-str">"args"</span>: [<span class="s-tk-str">"/path/to/design/mcp/stdio.mjs"</span>]
     }
   }
 }</pre>
-                    <button type="button" class="u-button a-copy" data-a-copy="cmd-other" hidden>Copy</button>
                   </div>
                 </section>
               </div>
-              <p>
+              <p class="s-prose">
                 <strong>Working when</strong> your agent lists a server named
                 <code class="u-code">uniform-design</code> with nine tools, from
                 <code class="u-code">list_design</code> to <code class="u-code">doctor</code>.
@@ -111,45 +227,174 @@ claude mcp add uniform-design -- node /path/to/design/mcp/stdio.mjs</pre>
                 <code class="u-code">npx -y @uniformchicago/design mcp</code>. It does not work before then.
               </p>
             </li>
-            <li class="u-panel" id="ask">
+            <li class="a-section" id="ask">
               <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">2</span> Ask</h2>
-              <p>Paste this into your agent, and change the page to the one you need.</p>
-              <div class="a-cmd u-stack">
+              <p class="s-prose">Paste this into your agent, and change the page to the one you need.</p>
+              <div class="s-code a-cmd u-code-block u-code-block--wrap">
+                <div class="s-code-bar u-code-block__bar">
+                  <span>prompt</span>
+                  <button
+                    type="button"
+                    class="s-copy a-copy"
+                    data-a-copy="cmd-prompt"
+                    aria-label="Copy code"
+                    title="Copy code"
+                    hidden
+                  >
+                    <svg
+                      class="a-icon-copy"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                      <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg
+                    ><svg
+                      class="a-icon-check"
+                      viewBox="0 0 24 24"
+                      width="18"
+                      height="18"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M20 6 9 17l-5-5" /></svg
+                    ><span class="u-sr a-copy-label u-code-block__copy-label">Copy</span>
+                  </button>
+                </div>
                 <pre class="u-code a-code a-prose" id="cmd-prompt" tabindex="0" aria-label="Prompt">
 Build a Draftline Realty listings page with Uniform Design. Read llms.txt or the uniform-design skill first, use only catalog classes, and run the design lint before you answer.</pre>
-                <button type="button" class="u-button a-copy" data-a-copy="cmd-prompt" hidden>Copy</button>
               </div>
             </li>
-            <li class="u-panel" id="verify">
+            <li class="a-section" id="verify">
               <h2 class="u-section-heading"><span class="a-num" aria-hidden="true">3</span> Verify</h2>
-              <p>
+              <p class="s-prose">
                 Run both checks on the page the agent wrote. Lint checks the page's markup; doctor checks the
                 project for classes, colors and files the kit does not know.
               </p>
-              <div class="a-cmd u-stack">
-                <pre class="u-code a-code" id="cmd-lint" tabindex="0" aria-label="Lint command" data-command>
-node /path/to/design/cli/design.mjs lint page.html</pre>
-                <button type="button" class="u-button a-copy" data-a-copy="cmd-lint" hidden>Copy</button>
+              <div class="s-code s-code--single a-cmd u-code-block u-code-block--command">
+                <div class="s-code-bar u-code-block__bar">
+                  <span>sh</span>
+                </div>
+                <pre
+                  class="u-code a-code"
+                  id="cmd-lint"
+                  tabindex="0"
+                  aria-label="sh code"
+                  data-command
+                ><span class="s-tk-kw">node</span> /path/to/design/cli/design.mjs lint page.html</pre>
+                <button
+                  type="button"
+                  class="s-copy a-copy"
+                  data-a-copy="cmd-lint"
+                  aria-label="Copy code"
+                  title="Copy code"
+                  hidden
+                >
+                  <svg
+                    class="a-icon-copy"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg
+                  ><svg
+                    class="a-icon-check"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  ><span class="u-sr a-copy-label u-code-block__copy-label">Copy</span>
+                </button>
               </div>
-              <div class="a-cmd u-stack">
+              <div class="s-code s-code--single a-cmd u-code-block u-code-block--command">
+                <div class="s-code-bar u-code-block__bar">
+                  <span>sh</span>
+                </div>
                 <pre
                   class="u-code a-code"
                   id="cmd-doctor"
                   tabindex="0"
-                  aria-label="Doctor command"
+                  aria-label="sh code"
                   data-command
+                ><span class="s-tk-kw">node</span> /path/to/design/cli/design.mjs doctor page.html</pre>
+                <button
+                  type="button"
+                  class="s-copy a-copy"
+                  data-a-copy="cmd-doctor"
+                  aria-label="Copy code"
+                  title="Copy code"
+                  hidden
                 >
-node /path/to/design/cli/design.mjs doctor page.html</pre>
-                <button type="button" class="u-button a-copy" data-a-copy="cmd-doctor" hidden>Copy</button>
+                  <svg
+                    class="a-icon-copy"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                    <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg
+                  ><svg
+                    class="a-icon-check"
+                    viewBox="0 0 24 24"
+                    width="18"
+                    height="18"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 6 9 17l-5-5" /></svg
+                  ><span class="u-sr a-copy-label u-code-block__copy-label">Copy</span>
+                </button>
               </div>
               <div class="a-results u-grid u-grid--fixed">
-                <div>
-                  <p><span class="u-tag u-tag--ok">All clear</span></p>
-                  <pre class="u-code a-code a-prose" tabindex="0" aria-label="Sample passing result">
+                <div class="a-specimen">
+                  <div class="a-specimen__bar">
+                    <span class="u-tag u-tag--ok">All clear</span>
+                    <span class="a-specimen__exit">exit 0</span>
+                  </div>
+                  <div class="u-code-block u-code-block--wrap">
+                    <pre class="u-code a-code a-prose" tabindex="0" aria-label="Sample passing result">
 Focused design checks passed (1 file). Run browser and accessibility tests separately.</pre>
+                  </div>
                 </div>
-                <div>
-                  <p><span class="u-tag u-tag--warn">Finding</span></p>
+                <div class="a-specimen">
+                  <div class="a-specimen__bar">
+                    <span class="u-tag u-tag--warn">Finding</span>
+                    <span class="a-specimen__exit">exit 1</span>
+                  </div>
                   <pre class="u-code a-code a-prose" tabindex="0" aria-label="Sample finding">
 page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported classes; do not invent u-* names.</pre>
                 </div>
@@ -161,40 +406,52 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
             </li>
           </ol>
 
-          <section class="u-panel" aria-labelledby="limits-heading">
+          <section class="a-section" aria-labelledby="limits-heading">
             <h2 class="u-section-heading" id="limits-heading">What the agent can and can't do</h2>
             <div class="a-limits u-grid u-grid--fixed">
-              <div>
-                <p><span class="u-tag u-tag--ok">It can</span></p>
-                <div class="a-limit-card">
-                  <ul>
-                    <li>Read the catalog of components, patterns and tokens.</li>
-                    <li>Return exact markup and tokens to build with.</li>
-                    <li>Check classes, tokens and inline styles in a page.</li>
-                    <li>Generate a brand theme from key colors.</li>
-                  </ul>
-                </div>
+              <div class="a-capability">
+                <h3 class="a-capability__title">
+                  <svg
+                    class="u-icon u-icon--16 a-capability__icon a-capability__icon--can"
+                    aria-hidden="true"
+                  >
+                    <use href="../dist/icons.svg#u-icon-check" />
+                  </svg>
+                  It can
+                </h3>
+                <ul class="a-capability__list">
+                  <li>Read the catalog of components, patterns and tokens.</li>
+                  <li>Return exact markup and tokens to build with.</li>
+                  <li>Check classes, tokens and inline styles in a page.</li>
+                  <li>Generate a brand theme from key colors.</li>
+                </ul>
               </div>
-              <div>
-                <p><span class="u-tag u-tag--warn">It can't</span></p>
-                <div class="a-limit-card">
-                  <ul>
-                    <li>Change your data or your application's settings.</li>
-                    <li>
-                      Certify accessibility. Lint is static: it checks names and structure, not how the page
-                      behaves.
-                    </li>
-                    <li>Use components or colors that are not in the catalog.</li>
-                  </ul>
-                </div>
+              <div class="a-capability">
+                <h3 class="a-capability__title">
+                  <svg
+                    class="u-icon u-icon--16 a-capability__icon a-capability__icon--cant"
+                    aria-hidden="true"
+                  >
+                    <use href="../dist/icons.svg#u-icon-x" />
+                  </svg>
+                  It can't
+                </h3>
+                <ul class="a-capability__list">
+                  <li>Change your data or your application's settings.</li>
+                  <li>
+                    Certify accessibility. Lint is static: it checks names and structure, not how the page
+                    behaves.
+                  </li>
+                  <li>Use components or colors that are not in the catalog.</li>
+                </ul>
               </div>
             </div>
-            <p>
+            <p class="a-limits__review">
               A person reviews the result: run lint and doctor, check both themes, and review accessibility.
             </p>
           </section>
 
-          <section class="u-panel" aria-labelledby="files-heading">
+          <section class="a-section" aria-labelledby="files-heading">
             <h2 class="u-section-heading" id="files-heading">Files for agents</h2>
             <ul class="a-files u-stack">
               <li>
@@ -271,13 +528,13 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
             </details>
           </section>
 
-          <section class="u-panel" aria-labelledby="see-heading">
+          <section class="a-section" aria-labelledby="see-heading">
             <h2 class="u-section-heading" id="see-heading">See it work</h2>
-            <p>
+            <p class="s-prose">
               Load what an agent receives when it asks for the map and list recipe. This reads the catalog on
               this page; nothing is sent anywhere.
             </p>
-            <p>
+            <p class="s-prose">
               <button type="button" class="u-button" id="see-button" hidden>Show the recipe</button>
             </p>
             <p id="see-status" role="status" class="u-meta"></p>
@@ -290,7 +547,7 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
         </div>
 
         <aside class="a-aside" aria-labelledby="get-heading">
-          <div class="u-panel">
+          <div class="a-section">
             <h2 class="u-section-heading" id="get-heading">What you get</h2>
             <ul class="a-get">
               <li>Pages built from real components, not invented class names.</li>
@@ -303,5 +560,6 @@ page.html:1 [unknown-class] Unknown u-fancy. Query the catalog for supported cla
         </aside>
       </div>
     </main>
+    <p class="u-sr" id="copy-status" role="status"></p>
   </body>
 </html>

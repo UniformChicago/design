@@ -18,11 +18,9 @@ const oneLine = (text) => text.replace(/\s+/g, " ").trim();
 const toolNames = mcpTools.map((t) => `\`${t.name}\``).join(", ");
 
 function skillMd({ catalog }) {
-  const link = (kind, item) =>
-    `- [\`${item.id}\`](references/${kind}/${item.id}.md): ${oneLine(item.purpose)}`;
   return `---
 name: uniform-design
-description: Build web pages and application screens with the Uniform Design kit, a plain-CSS system of u-* components, patterns and --u-* tokens. Use when creating or changing UI in a project that uses ${PACKAGE}, when choosing a component or pattern, when checking markup against the kit, or when generating a brand theme.
+description: Build and validate interfaces with Uniform Design. Use when a project uses ${PACKAGE} and needs component selection, exact markup, behavior setup or a brand theme.
 license: Apache-2.0
 metadata:
   package: "${PACKAGE}"
@@ -31,47 +29,48 @@ metadata:
 
 # Uniform Design
 
-Uniform Design is plain CSS: \`u-*\` classes, \`--u-*\` tokens and native HTML. Components work without JavaScript and under a strict content security policy. Every component and pattern is a contract in the catalog with exact markup, so build from the contract and do not invent class names.
+Build from the project's pinned catalog: native HTML, \`u-*\` classes and \`--u-*\` tokens. Keep required structure, ARIA and state hooks; compose around them. Read each entry's no-JavaScript and maturity limits rather than assuming every interaction works without scripts.
 
-${startMarkdown(catalog)}
+## Start a page
 
-## Workflow
+Read [setup](references/setup.md) for installation, stylesheet selection and a complete runnable page. Find the installed kit's \`dist/catalog/index.json\` or use the [reference index](references/catalog.md). Read only the selected contract; load its example markup when implementing.
 
-1. **Find the closest recipe.** Search the catalog (\`list_design\` with a query, or the lists below). Prefer a pattern: \`get_recipe\` returns the pattern, its components, dependencies, rules and verification in one call.
-2. **Use the markup as given.** Copy the entry's markup, replace the content and ids, and keep the roles, states and ARIA. Do not rename classes or restructure the elements.
-3. **Load only the stylesheets the entry lists.** \`design.css\` covers core, app and site; widgets and map are separate modules. Add a script only when the entry says it needs one, and mount it from an external file.
-4. **Tokens only.** Every color, size, radius and duration comes from a \`--u-*\` custom property. Never write a hex value or a literal color. Meaning colors (focus, success, warning, danger, info, charts) belong to the system; a brand never sets them.
-5. **Strings are drop-in.** Kit scripts take their text from the string catalog (\`UniformStrings\`). Do not hard-code user-visible text in scripts; format numbers, currency and dates with \`Intl\` or \`UniformFormat\`. Markup text is yours.
-6. **State lives in ARIA or \`data-u-state\`,** never in a class. Use \`textContent\` for user-controlled values.
-7. **Validate.** Follow Verify your page below: \`design lint\` and \`design doctor\` on the files you wrote, or \`validate_markup\` and \`doctor\` through MCP. Fix every finding using the rule and line it returns. These are bounded static checks; they are not an accessibility audit.
-8. **Theme with the function, not by hand.** For a brand, call \`generate_theme\` (or \`createTheme\` from \`${PACKAGE}/theme\`). It solves every role pair to the contrast policy and returns the stylesheet, a report and a share state. Never edit generated brand files or hard-code brand colors.
+1. Choose a component or pattern by its use/avoid guidance, states and dependencies.
+2. Adapt content and IDs while preserving the documented interaction contract. Mount required behaviors from external files; dispose them when their view is removed.
+3. Use semantic tokens. Generate a brand with \`generate_theme\` or \`createTheme\` from \`${PACKAGE}/theme\`; preserve system-owned status and focus roles.
+4. Keep script strings replaceable. Use \`UniformStrings\` for kit text and \`Intl\` or \`UniformFormat\` for formatting. App content belongs to the adopter.
+5. Validate the page, its dependencies and relevant states. Distinguish static checks from rendered and interaction evidence.
 
-${verifyMarkdown()}
+## Verify your page
 
-## Tools
+Read [verification](references/verification.md) for CLI commands, MCP equivalents and evidence limits. Run the relevant checks and disclose blocked verification. A preview is not a stability or accessibility certification.
 
-When the MCP server is connected (from a checkout of the kit: \`node /path/to/design/mcp/stdio.mjs\`; \`npx -y ${PACKAGE} mcp\` works once the package is published), these read-only tools are available: ${toolNames}. Without it, read the files under [references/](references/rules.md) and \`dist/catalog/index.json\` in the installed package. Load only the selected \`dist/catalog/<id>.json\` contract, then \`dist/catalog/<id>.markup.html\` for markup.
+## Tools and references
 
-## Rules
+When connected, MCP provides ${toolNames}. Start with bounded discovery and contract summaries; request \`get_recipe\` or full detail only for the chosen example. MCP is optional: the installed catalog and references supply the same contracts.
+
+From a checkout: \`node /path/to/design/mcp/stdio.mjs\`. \`npx -y ${PACKAGE} mcp\` works once the package is published.
+
+- [Reference index](references/catalog.md): components, patterns and foundations.
+- [Rules](references/rules.md): state/theme attributes and verification policy.
+- [Tokens](references/tokens.md): available names; resolve values from the installed theme.
+
+## Required conventions
 
 ${list(catalog.rules)}
-
-Details, attributes and the verification statement: [references/rules.md](references/rules.md). Token names: [references/tokens.md](references/tokens.md).
-
-## Components
-
-${catalog.components.map((i) => link("components", i)).join("\n")}
-
-## Patterns
-
-${catalog.patterns.map((i) => link("patterns", i)).join("\n")}
-
-## Foundations
-
-${catalog.foundations.map((i) => link("foundations", i)).join("\n")}
-
-Components and patterns are previews unless an entry says otherwise. Do not describe a preview as certified or stable.
 `;
+}
+
+function catalogMd({ catalog }) {
+  const link = (kind, item) => `- [\`${item.id}\`](${kind}/${item.id}.md): ${oneLine(item.purpose)}`;
+  return [
+    "# Reference index",
+    "Choose an entry by purpose, then read its contract. Load markup only when implementing.",
+    ...["components", "patterns", "foundations"].map(
+      (kind) =>
+        `## ${kind[0].toUpperCase() + kind.slice(1)}\n\n${catalog[kind].map((item) => link(kind, item)).join("\n")}`,
+    ),
+  ].join("\n\n");
 }
 
 function rulesMd({ catalog }) {
@@ -141,13 +140,28 @@ export async function skillFiles({ catalog, files, root }) {
   const config = (await resolveConfig(`${root}/x.md`)) ?? {};
   const tidy = (text) => format(text, { ...config, parser: "markdown" });
   out.set(`${SKILL_DIR}/SKILL.md`, await tidy(skillMd({ catalog })));
+  out.set(`${SKILL_DIR}/references/catalog.md`, await tidy(catalogMd({ catalog })));
+  out.set(
+    `${SKILL_DIR}/references/setup.md`,
+    await tidy(
+      `# Setup\n\nLocate the project's installed or pinned kit first. Paths below are relative to that package, not the app's distribution folder. Use the same version for contracts, CSS, scripts and examples. A sibling checkout is not automatically the installed version.\n\n${startMarkdown(catalog)}`,
+    ),
+  );
+  out.set(`${SKILL_DIR}/references/verification.md`, await tidy(verifyMarkdown()));
   out.set(`${SKILL_DIR}/references/rules.md`, await tidy(rulesMd({ catalog })));
   out.set(`${SKILL_DIR}/references/tokens.md`, await tidy(tokensMd({ catalog })));
   for (const kind of ["components", "patterns", "foundations"])
     for (const item of catalog[kind]) {
       const source = files.get(`llms/${kind}/${item.id}.md`);
       if (!source) throw new Error(`skill: no generated text for ${kind}/${item.id}`);
-      out.set(`${SKILL_DIR}/references/${kind}/${item.id}.md`, await tidy(source.toString("utf8")));
+      const text = source.toString("utf8");
+      const marker = text.indexOf("\n## Markup\n");
+      const contract = marker < 0 ? text : text.slice(0, marker);
+      const markup =
+        marker < 0
+          ? ""
+          : `\n\n## Example markup\n\nRead \`dist/catalog/${item.id}.markup.html\` from the same installed kit, or request \`${kind === "patterns" ? "get_pattern" : "get_component"}\` with \`{ id: "${item.id}", detail: "full" }\`. Load the example only when implementing this entry.\n`;
+      out.set(`${SKILL_DIR}/references/${kind}/${item.id}.md`, await tidy(contract + markup));
     }
   out.set(SNIPPET_PATH, await tidy(snippetMd({ catalog })));
   return out;

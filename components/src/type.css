@@ -83,6 +83,7 @@
   );
   line-height: var(--u-line-height-tight);
   letter-spacing: var(--u-letter-spacing-tight);
+  font-weight: 500;
   margin: var(--u-space-2) 0 var(--u-space-3);
 }
 

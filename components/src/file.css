@@ -12,11 +12,18 @@
   padding: var(--u-space-1) var(--u-space-2);
   border: 1px solid var(--u-color-border);
   border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
   font-size: var(--u-font-size-small);
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-file-row {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-field > .u-file-row {

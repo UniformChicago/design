@@ -10,7 +10,7 @@
     "With the script a plain click swaps in the iframe in the same box and moves focus into it; only http and https embed URLs load. A figcaption (u-tour__note) says where the tour comes from and keeps a plain link to it.",
     "Allow the tour's origin in your Content Security Policy: frame-src https://<tour host>. Nothing else is needed: the poster is your own, and the kit adds no script, style or connection of its own."
   ],
-  "customization": ["--u-tour-ratio", "Strings: tour.loading, tour.offline, tour.slow, tour.title"],
+  "customization": ["--u-tour-ratio", "Strings: tour.* (loading, offline, slow, title)"],
   "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
   "limitations": [
     "A frame's load errors are not visible to the page, so a tour that fails shows tour.slow after 20 seconds instead of an error.",

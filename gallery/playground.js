@@ -13,7 +13,6 @@ const pageTheme = () =>
 let override = null;
 let theme = pageTheme();
 let renderTimer;
-let copyTimer;
 $("customize-toggle").addEventListener("click", () => {
   const open = $("customize-toggle").getAttribute("aria-expanded") !== "true";
   $("customize-toggle").setAttribute("aria-expanded", String(open));
@@ -105,6 +104,7 @@ const overlayPositions = new WeakMap();
 // anything here sees it.
 const before = new WeakMap();
 function syncMobileOverlay() {
+  const viewport = $("viewport");
   let open = false;
   let locked = false;
   for (const target of document.querySelectorAll("#canvas iframe")) {
@@ -113,40 +113,57 @@ function syncMobileOverlay() {
       phone.matches &&
       !target.hidden &&
       Boolean(doc?.querySelector(".u-viewer[open], .u-sheet__dialog[open]"));
+    const overlay =
+      !phone.matches &&
+      !target.hidden &&
+      Boolean(doc?.querySelector(".u-viewer[open], .u-sheet__dialog[open], dialog:modal"));
     locked ||= !target.hidden && Boolean(doc?.querySelector("dialog:modal"));
     let page = null;
-    if (expanded && !target.classList.contains("g-preview-fullscreen")) {
-      overlayPositions.set(target, {
+    if ((expanded || overlay) && !overlayPositions.has(target)) {
+      const saved = before.get(target);
+      const position = {
         height: target.height,
         x: target.contentWindow.scrollX,
         y: target.contentWindow.scrollY,
-        pageX: (before.get(target) ?? { x: scrollX }).x,
-        pageY: (before.get(target) ?? { y: scrollY }).y,
-      });
-      const spacer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-      spacer.setAttribute("height", String(target.getBoundingClientRect().height));
-      spacer.setAttribute("width", "1");
-      spacer.setAttribute("aria-hidden", "true");
-      spacer.classList.add("g-overlay-spacer");
-      target.before(spacer);
-    } else if (!expanded && target.classList.contains("g-preview-fullscreen")) {
+        pageX: (saved ?? { x: scrollX }).x,
+        pageY: (saved ?? { y: scrollY }).y,
+        stageY: (saved ?? { stageY: viewport.scrollTop }).stageY,
+      };
+      overlayPositions.set(target, position);
+      if (expanded) {
+        const spacer = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        spacer.setAttribute("height", String(target.getBoundingClientRect().height));
+        spacer.setAttribute("width", "1");
+        spacer.setAttribute("aria-hidden", "true");
+        spacer.classList.add("g-overlay-spacer");
+        target.before(spacer);
+      } else {
+        sizePreview(target);
+        viewport.scrollTop = 0;
+        target.contentWindow.scrollTo({ left: position.x, top: position.stageY, behavior: "instant" });
+      }
+    } else if (!expanded && !overlay && overlayPositions.has(target)) {
       // Restore the embedded viewport before returning the frame to document flow.
       const position = overlayPositions.get(target);
+      overlayPositions.delete(target);
       doc.querySelector(".u-sheet__dialog")?.scrollTo({ top: 0, behavior: "instant" });
-      if (position) {
-        target.height = position.height;
-        target.contentWindow.scrollTo({ left: position.x, top: position.y, behavior: "instant" });
-        overlayPositions.delete(target);
-      }
+      target.height = position.height;
+      target.contentWindow.scrollTo({ left: position.x, top: position.y, behavior: "instant" });
       target.previousElementSibling?.matches(".g-overlay-spacer") && target.previousElementSibling.remove();
       page = position;
     }
     target.classList.toggle("g-preview-fullscreen", expanded);
     // Some engines anchor the page to a frame that moves out of or into flow and scroll it: keep the reader's
     // place, now and once the engine has settled.
-    page ||= expanded ? overlayPositions.get(target) : null;
+    page ||= expanded || overlay ? overlayPositions.get(target) : null;
     if (page) {
-      const keep = () => scrollTo({ left: page.pageX, top: page.pageY, behavior: "instant" });
+      const keep = () => {
+        scrollTo({ left: page.pageX, top: page.pageY, behavior: "instant" });
+        if (!expanded && !overlay) {
+          viewport.scrollTop = page.stageY;
+          updateStage();
+        }
+      };
       keep();
       requestAnimationFrame(keep);
     }
@@ -171,6 +188,16 @@ function contentHeight(target) {
 }
 function sizePreview(target) {
   if (target.hidden || target.classList.contains("g-preview-fullscreen")) return;
+  if (!phone.matches && overlayPositions.has(target)) {
+    const viewport = $("viewport");
+    const cap = parseFloat(getComputedStyle(viewport).maxHeight) || viewport.clientHeight;
+    const chrome = Math.max(0, viewport.scrollHeight - target.offsetHeight);
+    const saved = Number(overlayPositions.get(target)?.height) || Infinity;
+    const next = Math.max(FLOOR, Math.min(saved, Math.floor(cap - chrome)));
+    if (next !== Number(target.height)) target.height = String(next);
+    updateStage();
+    return;
+  }
   const height = contentHeight(target);
   if (!height) return;
   const next = Math.max(FLOOR, height);
@@ -186,6 +213,75 @@ function updateStage() {
   const mobile = $("canvas").dataset.stage === "mobile";
   $("device-label").hidden = !mobile;
   if (mobile && shown) $("device-label").textContent = `Mobile · ${Math.round(shown.clientWidth)} px`;
+}
+const propertyDialog = $("property-detail");
+const propertyFrame = $("property-frame");
+let propertyOpener;
+function closeProperty() {
+  propertyDialog.close();
+}
+$("property-close").addEventListener("click", closeProperty);
+propertyDialog.addEventListener("close", () => {
+  propertyFrame.removeAttribute("src");
+  propertyOpener?.focus({ preventScroll: true });
+});
+function openProperty(url, opener) {
+  propertyOpener = opener;
+  propertyFrame.src = url.pathname.replace("/examples/", "/previews/");
+  if (!propertyDialog.open) propertyDialog.showModal();
+}
+propertyFrame.addEventListener("load", () => {
+  const doc = propertyFrame.contentDocument;
+  if (!doc?.querySelector(".u-listing")) return;
+  doc.documentElement.setAttribute("data-u-theme", theme);
+  doc.addEventListener(
+    "keydown",
+    (event) => {
+      if (event.key === "Escape" && !doc.querySelector("dialog[open]")) {
+        event.preventDefault();
+        closeProperty();
+      }
+    },
+    true,
+  );
+  doc.addEventListener("click", routeExampleLink);
+});
+function routeExampleLink(event) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.ctrlKey ||
+    event.shiftKey ||
+    event.altKey
+  )
+    return;
+  const link = event.target.closest?.("a[href]");
+  if (!link || link.hasAttribute("download")) return;
+  const url = new URL(link.href, link.ownerDocument.baseURI);
+  if (url.origin !== location.origin) return;
+  if (url.pathname === "/playground/" && url.hash) {
+    const [id, property] = url.hash.slice(1).split("/");
+    if (!presets.some((preset) => preset.id === id)) return;
+    event.preventDefault();
+    if (property && /^property-[\w-]+$/.test(property)) {
+      location.hash = "property-detail";
+    } else location.hash = id;
+    return;
+  }
+  if (/^\/playground\/(?:examples|previews)\/property-[\w-]+\.html$/.test(url.pathname)) {
+    event.preventDefault();
+    location.hash = "property-detail";
+  } else if (/^\/playground\/(?:examples|previews)\/(?:map|map-list)\.html$/.test(url.pathname)) {
+    event.preventDefault();
+    location.hash = "map-list";
+  } else {
+    const match = url.pathname.match(/^\/playground\/(?:examples|previews)\/([\w-]+)\.html$/);
+    if (match && presets.some((preset) => preset.id === match[1])) {
+      event.preventDefault();
+      location.hash = match[1];
+    }
+  }
 }
 function watchPreview(target) {
   previewObservers.get(target)?.disconnect();
@@ -205,9 +301,35 @@ function watchPreview(target) {
       doc.removeEventListener("toggle", syncMobileOverlay, true);
     },
   });
+  doc.addEventListener("click", routeExampleLink);
+  // A full page belongs to the browser, not inside the example. Let handled interactions
+  // (selection, photo viewers and local anchors) finish before routing remaining document links.
+  doc.addEventListener("click", (event) => {
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    const link = event.target.closest?.("a[href]");
+    if (!link || link.hasAttribute("download") || (link.target && link.target !== "_self")) return;
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("#")) return;
+    const url = new URL(link.href, doc.baseURI);
+    if (!/^https?:$/.test(url.protocol)) return;
+    if (url.pathname === doc.location.pathname && url.search === doc.location.search && url.hash) return;
+    link.target = "_top";
+  });
   doc.addEventListener("toggle", syncMobileOverlay, true);
   for (const type of ["pointerdown", "click", "keydown"])
-    doc.addEventListener(type, () => before.set(target, { x: scrollX, y: scrollY }), true);
+    doc.addEventListener(
+      type,
+      () => before.set(target, { x: scrollX, y: scrollY, stageY: $("viewport").scrollTop }),
+      true,
+    );
   syncMobileOverlay();
   sizePreview(target);
 }
@@ -243,13 +365,12 @@ function render(forceMarkup = true) {
         }
         // The example dataset's own photos: a property folder and a file, nothing else.
         const media = attr.value.match(
-          /(?:^|\/)media\/([a-z-]+)\/((?:tour\/)?(?:hero-interior-light|(?!hero-interior-light)[\w-]+?))(?:-light)?(-(?:480|960|1600|2048)\.(?:jpg|webp))$/,
+          /(?:^|\/)(media\/[a-z-]+\/(?:tour\/)?[\w-]+-(?:480|960|1600|2048)\.(?:jpg|webp))$/,
         );
         if (media && !/^[a-z]+:/i.test(attr.value) && !attr.value.startsWith("//")) {
-          node.setAttribute(
-            "src",
-            new URL(`../media/${media[1]}/${media[2]}${suffix}${media[3]}`, location.href).href,
-          );
+          // The shared theme script decides which photos have a light version.
+          const path = globalThis.UniformDocsTheme?.swapUrl(media[1], theme === "light") ?? media[1];
+          node.setAttribute("src", new URL(`../${path}`, location.href).href);
           continue;
         }
       }
@@ -370,18 +491,8 @@ $("reset").addEventListener("click", () => {
     },
   });
 });
-$("copy").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText($("editor").value);
-    clearTimeout(copyTimer);
-    $("copy").textContent = "Copied";
-    say("HTML copied to clipboard.");
-    copyTimer = setTimeout(() => {
-      $("copy").textContent = "Copy HTML";
-    }, 1500);
-  } catch {
-    say("Copy unavailable. Open Edit HTML, select the code and copy it manually.");
-  }
+$("copy").addEventListener("click", () => {
+  globalThis.UniformInteractions.copyCode($("copy"), $("editor"), { status: $("status") });
 });
 // A badge shows when the preview differs from the page; activating it returns the preview to the page.
 const themeBadge = document.createElement("button");
@@ -448,8 +559,14 @@ $("back-to-live").addEventListener("click", () => {
   syncPreview();
   save();
 });
-window.addEventListener("hashchange", () => {
-  const starter = presets.find((preset) => `#${preset.id}` === location.hash);
+function followLocation() {
+  const [id, property] = location.hash.slice(1).split("/");
+  const starter = presets.find((preset) => preset.id === id);
   if (starter && starter !== active) open(starter, false);
-});
-select(presets.find((preset) => `#${preset.id}` === location.hash) ?? presets[0]);
+  if (property && /^property-[\w-]+$/.test(property)) {
+    openProperty(new URL(`/playground/previews/${property}.html`, location.href), $("starter-picker"));
+  }
+}
+window.addEventListener("hashchange", followLocation);
+select(presets.find((preset) => `#${preset.id}` === location.hash.split("/")[0]) ?? presets[0]);
+followLocation();

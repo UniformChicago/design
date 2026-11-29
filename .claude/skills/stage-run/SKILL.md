@@ -1,36 +1,16 @@
 ---
 name: stage-run
-description: Plan and run one build stage with parallel agents: assign file ownership, start each task on its own branch and worktree, gate every branch, and merge only verified work. Use when the integrator runs a stage of the build.
+description: Integrate a planned Uniform Design build stage using owned tasks, isolated branches and verified merges. Use when coordinating stage work; a small direct task does not require orchestration.
 ---
 
 # Stage run
 
-The integrator plans, assigns, merges and gates. Agents build.
+Read the durable stage plan and actual git state. Keep tasks, owners, acceptance criteria and status in that plan before starting work. Use IDs `stage-N-of-8/<short-name>` for the existing ledger. Skip completed work with `npm run ledger -- done <task> --into <integration-branch>`.
 
-## Plan
+Parallelize only independent ownership. Default to one worker for shared foundations; use two or three for disjoint tasks when delegation is authorized and useful. Respect the user's cap and available capacity. Merge or close finished branches before accumulating new work. Assign shared files to an explicit owner rather than giving every agent an overlapping list.
 
-1. List the stage's tasks with ids `stage-N-of-8/<short-name>`. Skip any task already merged:
-   `npm run ledger -- done <task> --into <integration-branch>` exits 0 when it is.
-2. Give every task an owned file list. Two parallel tasks never own the same file. Shared files (`build/`,
-   `tokens/`, `scripts/`, `package.json`, `playwright.config.mjs`, `catalog/meta.json`) stay with the integrator.
-   Run tasks that would share a file in sequence.
-3. Run 4 to 8 tasks at once at most. Match the model to the work: the strongest for schemas, the color engine and
-   integration; a mid-tier model for components; a light model for mechanical checks.
+`npm run ledger -- start <task> --into <integration-branch>` creates the task branch and preserves an earlier committed attempt under `refs/attempts/`. Inspect and preserve dirty work separately first; the ledger does not save uncommitted files. Use a separate worktree per concurrent task and a brief with owned paths, acceptance criteria and relevant contracts. Commits carry `Task-Id: <task>`.
 
-## Run
+Before merging, verify the diff contains intended changes, gate the task and review it against the plan. `ledger verify` checks trailers; `ledger merge` permits a fast-forward only when the task includes the current integration tip. Rebase and rerun affected checks when necessary. Trailer checks do not prove implementation correctness or detect every cherry-picked task; inspect patch equivalence before restarting apparently unmerged work.
 
-4. `npm run ledger -- start <task> --into <integration-branch>` creates the task branch at the integration tip and
-   keeps any previous attempt under `refs/attempts/<task>/<n>`.
-5. Start each `component-builder` agent in its own git worktree on its task branch, with the task brief (owned
-   files, acceptance criteria, relevant spec section) first and volatile detail last.
-6. Every commit ends with the trailer `Task-Id: <task>` in its final paragraph.
-
-## Merge
-
-7. Before review, confirm the branch reverts nothing: `git diff --stat <integration-branch> <task>` lists only the task's files.
-   Run the `gatekeeper` agent on the branch. It must report every gate passing.
-8. `npm run ledger -- verify <task>`, then `npm run ledger -- merge <task> --into <integration-branch>`. The merge
-   fast-forwards only when the branch already contains the current integration tip; otherwise rebase and gate
-   again.
-9. After each merge run the `component-gate` skill on the integration branch.
-10. At the end of the stage run the `panel-review` skill. Stop at human checkpoints (device passes, publishing).
+Run required integration checks, update the durable status and stop at the plan's human checkpoints. Apply review lenses at the stated boundaries. Report blocked checks instead of inventing completion percentages from branch names.

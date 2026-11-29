@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { gzipSync } from "node:zlib";
 import { execFileSync } from "node:child_process";
 import { loadIcons, browserPage, symbolId, statusGeometry, STROKE_PX, SIZES } from "../../build/icons.mjs";
+import { ICON_EXAMPLES } from "../../build/icon-examples.mjs";
 import { verifyVendored } from "../../scripts/vendor-lucide.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
 import { budgets } from "../../scripts/budgets.mjs";
@@ -16,6 +17,16 @@ const icons = loadIcons(root);
 const byName = new Map(icons.map((i) => [i.name, i]));
 const sprite = read("dist/icons.svg");
 const manifest = JSON.parse(read("dist/icons.json"));
+
+test("documented icon sprite references resolve to shipped manifest symbols", () => {
+  const symbols = new Set(manifest.icons.flatMap((icon) => Object.values(icon.symbols)));
+  const references = [...read("docs/icons.md").matchAll(/<use\s+href="[^"]*#(u-icon-[\w-]+)"/g)];
+  assert.ok(references.length > 0, "the usage guide includes copyable sprite examples");
+  for (const [, symbol] of references) {
+    assert.ok(symbols.has(symbol), `docs/icons.md references shipped symbol ${symbol}`);
+    assert.ok(sprite.includes(`id="${symbol}"`), `${symbol} exists in the built sprite`);
+  }
+});
 
 // Vendoring
 
@@ -280,6 +291,33 @@ test("the docs site's icon browser carries the symbol id for each size the detai
   assert.doesNotMatch(page, /\sstyle=|<script/);
 });
 
+test("the browser has one inspector body, filtered navigation and three global optical sizes", () => {
+  const page = browserPage(icons, { version: "0.0.0" }, { root: "../", head: "", header: "", footer: "" });
+  for (const id of [
+    "ip-detail",
+    "ip-detail-title",
+    "ip-inspector",
+    "ip-previous",
+    "ip-next",
+    "ip-sprite",
+    "ip-inline",
+    "ip-context",
+  ])
+    assert.equal(
+      (page.match(new RegExp(`id="${id}"`, "g")) || []).length,
+      1,
+      `${id} is not duplicated for each viewport`,
+    );
+  assert.equal((page.match(/name="ip-preview-size"/g) || []).length, 0);
+  assert.equal((page.match(/name="ip-size"/g) || []).length, 3);
+  assert.doesNotMatch(page, /Snippet size|Example data|ip-context-action|ip-context-nav/);
+  assert.equal((page.match(/data-copy-target="ip-inline"/g) || []).length, 1);
+  assert.match(page, /<details[^>]*id="ip-markup">[\s\S]*data-copy-target="ip-sprite"/);
+
+  assert.match(page, /<section[^>]*id="ip-inspector"[^>]*aria-label="Icon preview"/);
+  assert.doesNotMatch(page, /<dialog|ip-inspector-empty/);
+});
+
 test("the published package carries no icon browser assets or docs chrome", () => {
   const packed = JSON.parse(
     execFileSync("npm", ["pack", "--dry-run", "--json", "--ignore-scripts"], { cwd: root, encoding: "utf8" }),
@@ -337,4 +375,34 @@ test("the design lint flags an icon that is both aria-hidden and labeled", () =>
     rules('<svg class="u-icon" role="img" aria-label="Home"><use href="i.svg#u-icon-house"/></svg>'),
     [],
   );
+});
+
+test("every shipped icon has authored usage and adding an icon without it fails the browser build", () => {
+  assert.deepEqual(Object.keys(ICON_EXAMPLES).sort(), icons.map((icon) => icon.name).sort());
+  const kinds = new Set(["button", "link", "fact", "status", "reorder"]);
+  const shell = { root: "../", head: "", header: "", footer: "" };
+  const page = browserPage(icons, { version: "0.0.0" }, shell);
+  for (const icon of icons) {
+    const { kind, label } = ICON_EXAMPLES[icon.name];
+    assert.ok(kinds.has(kind), `${icon.name}: supported example presentation`);
+    assert.ok(label.trim().length > 2, `${icon.name}: useful example label`);
+    assert.ok(
+      page.includes(`data-icon="${icon.name}" data-example-kind="${kind}" data-example-label="${label}"`),
+      `${icon.name}: authored usage reaches the browser`,
+    );
+  }
+  assert.throws(
+    () => browserPage([{ ...icons[0], name: "unplanned-icon" }], { version: "0.0.0" }, shell),
+    /Missing usage example for icon: unplanned-icon/,
+  );
+});
+
+test("icon usage distinguishes overflow actions, reordering and abstract property facts", () => {
+  for (const name of ["ellipsis", "ellipsis-vertical", "chevron-down"]) {
+    assert.equal(ICON_EXAMPLES[name].kind, "button", name);
+  }
+  assert.equal(ICON_EXAMPLES["grip-vertical"].kind, "reorder");
+  assert.match(ICON_EXAMPLES.hoa.label, /HOA/);
+  assert.match(ICON_EXAMPLES["listing-open-house"].label, /Open house/);
+  assert.match(ICON_EXAMPLES["square-parking"].label, /parking/);
 });

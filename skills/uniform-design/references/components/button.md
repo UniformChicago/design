@@ -27,7 +27,7 @@ Save a search, request a showing, submit an offer, retry a failed load: every ac
 
 ## Used inside
 
-`component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`, `table`, `toast`, `viewer`
+`code-block`, `component-states`, `dialog`, `empty`, `map-list`, `multi-step-intake`, `property-detail`, `review`, `search`, `searchable-collection`, `sheet`, `site-shell`, `table`, `toast`, `viewer`
 
 ## When not to use it
 
@@ -82,29 +82,6 @@ Save a search, request a showing, submit an offer, retry a failed load: every ac
 - `u-icon--20`
 - `u-hint`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-cluster">
-  <a class="u-button" href="#buttons">Request a tour</a>
-  <button class="u-button u-button--quiet" type="button">Share listing</button>
-  <button class="u-button u-button--danger" type="button">Delete draft</button>
-  <button class="u-icon-button" type="button" aria-label="Save to favorites">
-    <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-heart" /></svg>
-  </button>
-</div>
-<div class="u-cluster">
-  <button
-    class="u-button"
-    type="button"
-    aria-busy="true"
-    aria-disabled="true"
-    aria-describedby="buttons-status"
-  >
-    Saving…
-  </button>
-  <span class="u-hint" id="buttons-status" role="status">Saving your changes.</span>
-  <button class="u-button" type="button" disabled>Submit</button>
-  <span class="u-hint">Submit is available once every section is complete.</span>
-</div>
-```
+Read `dist/catalog/button.markup.html` from the same installed kit, or request `get_component` with `{ id: "button", detail: "full" }`. Load the example only when implementing this entry.

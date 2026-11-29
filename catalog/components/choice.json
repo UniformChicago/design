@@ -8,7 +8,8 @@
   "requirements": [
     "Wrap each native input in a label (u-choice) so the words are part of the hit area.",
     "Group related choices in a fieldset (u-choice-group) with a legend.",
-    "Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows."
+    "Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows.",
+    "Use u-choice-group--plain when the fieldset sits inside an existing form or panel and does not need a second frame. Keep its native legend, label hit areas, hints and error messages."
   ],
   "customization": [
     "u-choice-group--stack (one per line)",
@@ -56,5 +57,18 @@
     "For more than about seven options: use a select or a combobox.",
     "For an immediate on or off setting: use a switch.",
     "For a view or sort that changes the page at once: segmented reads better."
+  ],
+  "recipes": [
+    {
+      "title": "Choices without an extra frame",
+      "note": "A native fieldset and legend retain the group name. The plain variant removes only the surrounding frame.",
+      "markup": [
+        "<fieldset class=\"u-choice-group u-choice-group--plain\">",
+        "  <legend>Contact preference</legend>",
+        "  <label class=\"u-choice\"><input type=\"radio\" name=\"contact-by\" value=\"email\" checked /> Email</label>",
+        "  <label class=\"u-choice\"><input type=\"radio\" name=\"contact-by\" value=\"phone\" /> Phone</label>",
+        "</fieldset>"
+      ]
+    }
   ]
 }

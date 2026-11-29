@@ -155,7 +155,10 @@
     "$description": "A soft ring around a map cluster, drawn in the link color at the halo opacity outside the marker",
     "width": {
       "$type": "dimension",
-      "$value": { "value": 5, "unit": "px" }
+      "$value": {
+        "value": 5,
+        "unit": "px"
+      }
     },
     "opacity": {
       "$type": "number",
@@ -367,6 +370,16 @@
         "unit": "px"
       },
       "$description": "Smallest target on a fine pointer, spacing included"
+    }
+  },
+  "corner": {
+    "$type": "number",
+    "$description": "Optical radius multipliers for rounded fallback and native smooth corners.",
+    "scale-rounded": {
+      "$value": 1
+    },
+    "scale-smooth": {
+      "$value": 2
     }
   }
 }

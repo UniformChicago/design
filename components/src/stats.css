@@ -2,7 +2,7 @@
    a change and the period it compares with:
    <div class="u-stat"><dt>Active listings</dt><dd>128</dd><dd class="u-stat__delta" data-u-trend="up">…</dd></div> */
 .u-stats {
-  --u-stat-min: 10rem;
+  --u-stat-min: 12rem;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(var(--u-stat-min), 100%), 1fr));
   gap: var(--u-density-gap);
@@ -99,6 +99,12 @@
   block-size: 0.5em;
   border-radius: var(--u-radius-full);
   background: currentcolor;
+}
+
+@supports (corner-shape: squircle) {
+  .u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after {
+    corner-shape: round;
+  }
 }
 
 @media (forced-colors: active) {

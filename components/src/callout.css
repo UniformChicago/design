@@ -13,10 +13,17 @@
   padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
   border: 1px solid var(--u-color-border);
   border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-callout {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-callout p {

@@ -20,6 +20,12 @@
   border-radius: var(--u-radius-full);
 }
 
+@supports (corner-shape: squircle) {
+  .u-check__status {
+    corner-shape: round;
+  }
+}
+
 .u-check[data-u-state="done"] .u-check__status {
   border-color: var(--u-color-success);
   background: var(--u-color-success);

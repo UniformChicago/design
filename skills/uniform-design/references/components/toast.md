@@ -77,10 +77,6 @@ Home saved, search saved, message sent, listing removed with a chance to undo.
 - `u-button`
 - `u-toaster`
 
-## Markup
+## Example markup
 
-```html
-<button type="button" class="u-button" id="toast-archive">Archive example</button>
-<div class="u-toaster" role="status" aria-live="polite"></div>
-<!-- On click: UniformInteractions.toast("Example archived.", { undo: restore, near: button }) -->
-```
+Read `dist/catalog/toast.markup.html` from the same installed kit, or request `get_component` with `{ id: "toast", detail: "full" }`. Load the example only when implementing this entry.

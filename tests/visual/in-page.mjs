@@ -81,6 +81,9 @@ export async function inPage({ enabled, width }) {
       if (cs.position !== "sticky" && cs.position !== "fixed") continue;
       if (cs.pointerEvents === "none" || !visible(el)) continue;
       if (el.closest("dialog:not([open]), [hidden], .u-backdrop") || el.matches(".u-backdrop")) continue;
+      // The wide-screen sheet dialog is the full-viewport scrim around its drawer (translucent by design);
+      // the drawer inside it is still checked.
+      if (el.matches("dialog.u-sheet__dialog")) continue;
       // Sheets may be translucent at peek, but their title bars must still hide scrolling media.
       if (el.closest(".u-sheet") && !el.matches(".u-overlay__header")) continue;
       if (!el.textContent.trim() && !el.querySelector("img, svg, input, button, a, canvas")) continue;

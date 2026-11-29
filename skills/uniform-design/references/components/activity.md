@@ -67,38 +67,6 @@ The history on a listing or an offer (price changes, showings, status moves) and
 - `u-tag--ok`
 - `u-tag--warn`
 
-## Markup
+## Example markup
 
-```html
-<h3 class="u-section-heading">Timelines</h3>
-<ol class="u-activity">
-  <li>
-    <strong>Event completed</strong>
-    <p>Uploaded the necessary forms</p>
-    <small>Today, 9:00 AM</small>
-  </li>
-  <li>
-    <strong>Event started</strong>
-    <p>Initial processing</p>
-    <small>Yesterday</small>
-  </li>
-</ol>
-
-<h3 class="u-section-heading">Task Lists</h3>
-<ul class="u-task-list">
-  <li>
-    <div>
-      <strong>Complete application</strong>
-      <p class="u-hint">Required before next steps</p>
-    </div>
-    <span class="u-tag u-tag--ok">Done</span>
-  </li>
-  <li>
-    <div>
-      <strong>Sign agreements</strong>
-      <p class="u-hint">Awaiting signature</p>
-    </div>
-    <span class="u-tag u-tag--warn">Pending</span>
-  </li>
-</ul>
-```
+Read `dist/catalog/activity.markup.html` from the same installed kit, or request `get_component` with `{ id: "activity", detail: "full" }`. Load the example only when implementing this entry.

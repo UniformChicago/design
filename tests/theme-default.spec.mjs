@@ -8,12 +8,12 @@ const PAGES = [
   "/components/",
   "/theme/",
   "/agent/",
-  "/workflows/index.html",
-  "/workflows/dashboard.html",
-  "/workflows/workspace.html",
-  "/workflows/states.html",
-  "/workflows/map.html",
-  "/workflows/calculator.html",
+  "/playground/examples/multi-step-intake.html",
+  "/playground/examples/status-dashboard.html",
+  "/playground/examples/searchable-collection.html",
+  "/playground/examples/component-states.html",
+  "/playground/examples/map-list.html",
+  "/playground/examples/calculator.html",
 ];
 const luminance = (page) =>
   page.evaluate(() => {
@@ -45,7 +45,7 @@ for (const [device, stored] of [
   test(`a stored ${stored} choice overrides a ${device} device`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: device });
     await page.addInitScript((s) => localStorage.setItem("u-docs-theme", s), stored);
-    for (const path of ["/", "/playground/", "/workflows/index.html"]) {
+    for (const path of ["/", "/playground/", "/playground/examples/multi-step-intake.html"]) {
       await page.goto(SITE + path);
       await expect(page.locator("html")).toHaveAttribute("data-u-theme", stored);
       await check(page, stored);
@@ -81,9 +81,9 @@ test("the workflow page control is the same three-state control, named from the 
   page,
 }) => {
   await page.emulateMedia({ colorScheme: "dark" });
-  await page.goto("/workflows/dashboard.html");
+  await page.goto(SITE + "/playground/examples/status-dashboard.html");
   await expect(page.locator("html")).toHaveAttribute("data-u-theme", "dark");
-  const toggle = page.locator("[data-theme-toggle]");
+  const toggle = page.locator("#s-theme");
   await expect(toggle).toHaveAccessibleName("Theme: System. Switch to Light.");
   await toggle.click();
   await expect(toggle).toHaveAccessibleName("Theme: Light. Switch to Dark.");

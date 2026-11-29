@@ -44,12 +44,19 @@
   /* It floats: a visible edge (so it reads apart from a raised panel in dark mode, where a shadow barely
      shows), the raised surface and the largest elevation. */
   border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-overlay-surface);
   color: var(--u-color-on-surface);
   box-shadow: var(--u-overlay-shadow);
   pointer-events: auto;
   animation: u-overlay-in var(--u-overlay-duration) var(--u-overlay-easing);
+}
+
+@supports (corner-shape: squircle) {
+  .u-toast {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-toast__message {

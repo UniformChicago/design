@@ -43,12 +43,19 @@
   min-block-size: var(--u-target-coarse);
   padding: 0 var(--u-space-2);
   border: 1px solid transparent;
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   color: var(--u-color-on-surface);
   text-decoration: none;
   transition-property: background-color;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-pagination a {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 @media (any-hover: hover) {

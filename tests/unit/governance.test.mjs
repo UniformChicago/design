@@ -168,8 +168,9 @@ test("the README describes the theme as following the device and lists the CI jo
   const readme = read("README.md");
   assert.doesNotMatch(readme, /dark by default/i);
   assert.match(readme, /follows the device/);
-  assert.match(readme, /CHANGELOG\.md#upgrading-from-03x/);
-  assert.match(readme, /there is no 0005/);
+  assert.match(readme, /CHANGELOG\.md/);
+  assert.match(readme, /update:check/);
+  assert.doesNotMatch(readme, /v0\.3\.3|#v0\.3\.3/);
   const jobs = [
     ...read(".github/workflows/ci.yml")
       .split(/^jobs:$/m)[1]

@@ -4,7 +4,7 @@ import { SITE } from "./support/browser.mjs";
 // The details sheet's photos are links to their files: a keyboard reaches them, Enter opens the viewer at that
 // photo, and Escape returns focus to it. The fixture pages stay out of search results, and the sample tour
 // scrolls with its buttons and arrow keys and counts its rooms.
-const map = SITE + "/workflows/map.html";
+const map = SITE + "/playground/examples/map-list.html";
 
 test("a details photo opens the viewer from the keyboard and focus returns on close", async ({ page }) => {
   await page.goto(map);
@@ -25,7 +25,7 @@ test("a details photo opens the viewer from the keyboard and focus returns on cl
 
 test("the fixture pages carry noindex", async ({ page }) => {
   for (const path of ["/workflows/agent-test.html", "/gallery/img/sample_tour.html"]) {
-    await page.goto(SITE + path);
+    await page.goto(path);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
   }
 });

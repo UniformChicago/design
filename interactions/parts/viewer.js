@@ -162,6 +162,7 @@ register("viewer", "dialog.u-viewer", (dialog, { options, listen, cleanups }) =>
       dialog.focus({ preventScroll: true, focusVisible: false });
     }
     place();
+    root.requestAnimationFrame(guard("viewer", place));
   };
   // Phones: open the sheet at the photo that was chosen (under its room's heading when it is the room's
   // first), just below the bar with the handle: the photo's top edge, or the heading's text, sits at the

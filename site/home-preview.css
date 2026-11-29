@@ -2,3 +2,8 @@
 :root[data-h-preview="agent"] main.u-center {
   padding-block: var(--u-space-6);
 }
+
+/* This host has a fixed viewport; the map row fills it after the walkthrough scrolls past the filters. */
+:root[data-h-preview="map-list"] [data-u-map-list] {
+  --u-map-height: 100dvh;
+}

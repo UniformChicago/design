@@ -90,7 +90,10 @@ test("the rendered tint really is translucent: the same glass differs over white
 
 test("the radius comes from the radius scale", async ({ page }) => {
   await open(page, {});
-  expect((await style(page)).radius).toBe(`${tokens.radius.lg}`);
+  const scale = await page
+    .locator("#card")
+    .evaluate((node) => Number(getComputedStyle(node).getPropertyValue("--u-corner-scale")));
+  expect(parseFloat((await style(page)).radius)).toBeCloseTo(parseFloat(tokens.radius.lg) * scale, 2);
 });
 
 test("it is translucent where backdrop blur exists", async ({ page }) => {

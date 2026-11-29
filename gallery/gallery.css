@@ -5,8 +5,9 @@
   gap: var(--u-space-3);
   padding-block-end: var(--u-space-5);
 }
-.g-intro .u-section-heading {
+.g-intro .u-page-title {
   margin: 0;
+  font-weight: 500;
 }
 .g-value {
   margin: 0;
@@ -28,15 +29,20 @@
   align-items: center;
   gap: var(--u-space-2);
 }
+.g-steps strong {
+  font-weight: 500;
+}
 .g-step-n {
   display: inline-grid;
   place-items: center;
   width: 1.5rem;
   height: 1.5rem;
-  border-radius: var(--u-radius-sm);
-  background: var(--u-color-primary);
-  color: var(--u-color-on-primary);
-  font-weight: 600;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  border: 1px solid var(--u-color-border-strong);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font-weight: 500;
   font-size: var(--u-font-size-label);
 }
 
@@ -67,7 +73,8 @@
   --u-media-icon: 2rem;
   --u-media-icon-block: calc(var(--u-media-icon) * 2 / 3);
   padding: var(--u-space-2) var(--u-space-3);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   color: var(--u-color-on-surface);
   text-decoration: none;
 }
@@ -94,9 +101,22 @@
   margin-bottom: var(--u-space-4);
 }
 .g-doc-link {
-  display: block;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-1);
   margin-top: var(--u-space-4);
   font-size: var(--u-font-size-small);
+  color: var(--u-color-on-surface);
+  text-decoration: underline;
+  text-decoration-color: var(--u-color-border-strong);
+  text-underline-offset: 3px;
+  transition: color var(--u-motion-duration-fast);
+}
+@media (any-hover: hover) {
+  .g-doc-link:hover {
+    color: var(--u-color-link);
+    text-decoration-color: var(--u-color-link);
+  }
 }
 .g-mobile-starter,
 .g-mobile-customize {
@@ -122,6 +142,9 @@
 }
 .g-heading .u-heading {
   margin: 0;
+  font-size: var(--u-font-size-heading);
+  font-weight: 500;
+  line-height: var(--u-line-height-snug);
 }
 .g-heading .u-hint {
   margin: var(--u-space-1) 0 0;
@@ -191,14 +214,16 @@
   color: var(--u-color-on-surface-muted);
 }
 .g-canvas[data-stage="mobile"] .g-device {
+  --g-device-inset: var(--u-space-3);
+  --g-device-inner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
   width: min(var(--g-device-width, 390px), 100%);
-  padding: var(--u-space-3);
+  padding: var(--g-device-inset);
   border: 2px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-lg);
+  border-radius: calc(var(--g-device-inner-radius) + var(--g-device-inset) + 2px);
   background: var(--u-color-surface-raised);
 }
 .g-canvas[data-stage="mobile"] .g-device iframe {
-  border-radius: var(--u-radius-md);
+  border-radius: var(--g-device-inner-radius);
 }
 .g-canvas[data-size="390"] {
   --g-device-width: calc(390px + 2 * var(--u-space-3) + 4px);
@@ -222,16 +247,9 @@
   }
 }
 .g-cue {
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
   margin: 0;
-  padding: var(--u-space-5) 0 var(--u-space-2);
-  text-align: center;
-  pointer-events: none;
   font-size: var(--u-font-size-label);
   color: var(--u-color-on-surface-muted);
-  background: linear-gradient(transparent, var(--u-color-surface));
 }
 @media (min-width: 43.8125em) {
   /* The stage is the one scroller: it ends where the screen ends and the frame inside runs its full height. */
@@ -241,6 +259,10 @@
   }
 }
 .g-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--u-space-2);
   margin: 0;
   padding: var(--u-space-2) var(--u-space-5);
   border-top: 1px solid var(--u-color-border);
@@ -276,15 +298,6 @@
   font: 500 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
   tab-size: 2;
 }
-.g-code {
-  overflow-x: auto;
-  margin: 0;
-  padding: var(--u-space-4);
-  border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
-  background: var(--u-color-surface-raised);
-  font: 500 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
-}
 .g-nojs {
   padding: var(--u-space-4) var(--u-space-5);
 }
@@ -295,12 +308,14 @@
   display: block;
   width: 100%;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
 }
 .g-static-part {
   padding: var(--u-space-4);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
 }
 .g-status {
   min-height: 1.5em;
@@ -351,9 +366,6 @@
   }
   .g-group {
     display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
   }
   .g-group + .g-group {
     margin-top: var(--u-space-1);
@@ -361,10 +373,6 @@
   .g-group a {
     flex: none;
     width: 14rem;
-    scroll-snap-align: start;
-  }
-  .g-group::-webkit-scrollbar {
-    display: none;
   }
   .g-customize {
     display: grid;
@@ -383,7 +391,6 @@
 @media (max-width: 43.75em) {
   .g-main.u-shell-layout {
     padding-inline: 0;
-    padding-top: 0;
   }
   .g-intro {
     padding: var(--u-space-4);
@@ -463,6 +470,10 @@
     padding-inline: var(--u-space-4);
   }
   .g-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--u-space-2);
     padding-inline: var(--u-space-4);
   }
   .g-device iframe {
@@ -495,5 +506,51 @@ body.g-preview-open {
     border: 0;
     border-radius: 0;
     z-index: var(--u-z-modal);
+  }
+}
+
+/* Property reading owns the viewport while preserving the active example underneath. */
+.g-property {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.g-property[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.g-property-header {
+  flex: none;
+  padding: var(--u-space-2) var(--u-space-4);
+  border-block-end: 1px solid var(--u-color-border);
+}
+.g-property iframe {
+  flex: 1;
+  min-block-size: 0;
+  inline-size: 100%;
+  border: 0;
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .g-group a,
+  .g-canvas[data-stage="mobile"] .g-device,
+  .g-canvas[data-stage="mobile"] .g-device iframe,
+  .g-static-frame,
+  .g-static-part {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .g-step-n {
+    corner-shape: var(--u-corner-shape);
   }
 }

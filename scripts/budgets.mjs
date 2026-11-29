@@ -9,9 +9,9 @@ import { entryProblems } from "./budget-entries.mjs";
 export const budgets = {
   "core.css": 15100, // measured 13736 + 10% (media object and group label)
   "app.css": 10600, // measured 9645 + 10%: the arrival and the step progress and row
-  "site.css": 4700,
-  "design.css": 26950, // measured 24504 + 10%
-  "design.embed.css": 27100, // measured 24635 + 10%
+  "site.css": 5100, // code-block adds shared framing; measured 4960 gzip bytes
+  "design.css": 27800, // shared overflow surface; measured 26926 gzip bytes
+  "design.embed.css": 28400, // shared overflow surface; measured 27515 gzip bytes
   "widgets.css": 4500,
   "map.css": 7050, // measured 5788 + 10%: the search layout and the property detail page (property-detail.css)
   // Token CSS carries every role for both modes and both contrast levels (three axes, see docs/tokens.md).
@@ -24,16 +24,17 @@ export const budgets = {
   "icons.svg": 11850,
   "icons.json": 10450,
   // Every behavior in one file, for pages that want them all; generous, since each new part lands here too.
-  "interactions.js": 32000,
+  "interactions.js": 33400, // optional copyCode behavior; measured 32150
   // The same behaviors one file each (see docs/distribution.md): the core every part needs, held tight, and
   // each part at its measured size plus about 10%.
   "behaviors/core.js": 1550,
+  "behaviors/code-block.js": 2050, // measured 1830: copy recovery, stale completion and disposal
   "behaviors/carousel.js": 1500,
   "behaviors/collection.js": 1200,
   "behaviors/combobox.js": 3300,
   "behaviors/date.js": 750,
   "behaviors/dialog.js": 750,
-  "behaviors/file.js": 1450,
+  "behaviors/file.js": 1800, // measured 1627: native reset and disposal restore field/status state
   "behaviors/loading.js": 1600, // measured 1448 + 10%: the arrival (mark, clear, replay)
   "behaviors/navbar.js": 850,
   "behaviors/panorama.js": 3600,
@@ -42,9 +43,9 @@ export const budgets = {
   "behaviors/hotspots.js": 1950,
   "behaviors/progress.js": 1200,
   "behaviors/review.js": 2550, // measured 2301: Undo waits for the app like Approve and Reject, and can fail back
-  "behaviors/search.js": 800,
+  "behaviors/search.js": 960, // measured 867: read-only/disabled guard and reset/observer cleanup
   "behaviors/sheet.js": 3050, // measured 2730: the part now draws the real handle button, the close button and the inline sheet
-  "behaviors/slider.js": 600,
+  "behaviors/slider.js": 920, // measured 825: associated output, native reset and disposal
   "behaviors/stepper.js": 1200,
   "behaviors/table.js": 1250,
   "behaviors/listing.js": 1900, // measured 1721 + 10%

@@ -249,7 +249,7 @@ test("the command-line entry point has one statement, and no doc says `npx desig
   assert.match(CLI_RUN, /npx @uniformchicago\/design lint/);
   const cli = readFileSync(join(ROOT, "docs/cli.md"), "utf8").replace(/\s+/g, " ");
   assert.ok(cli.includes(CLI_RUN), "docs/cli.md carries the same text as build/agent-guide.mjs");
-  const skill = readFileSync(join(ROOT, "skills/uniform-design/SKILL.md"), "utf8");
+  const skill = readFileSync(join(ROOT, "skills/uniform-design/references/verification.md"), "utf8");
   assert.ok(skill.replace(/\s+/g, " ").includes(CLI_RUN), "the skill carries it too");
   for (const file of [
     "docs/cli.md",

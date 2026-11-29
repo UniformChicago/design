@@ -77,29 +77,6 @@ The details on a listing page (beds, baths, year built, taxes) and the terms of 
 - `u-sr`
 - `u-facts--stacked`
 
-## Markup
+## Example markup
 
-```html
-<dl class="u-facts">
-  <dt>Property type</dt>
-  <dd>Brick bungalow</dd>
-  <dt>Lot</dt>
-  <dd>3,750 sq ft</dd>
-  <dt>Estimated value</dt>
-  <dd>$640,000<span class="u-facts__note">Estimated, not an appraisal</span></dd>
-  <dt>Roof replaced</dt>
-  <dd data-u-state="unknown"><span aria-hidden="true">—</span><span class="u-sr">Unknown</span></dd>
-  <dt>HOA fee</dt>
-  <dd data-u-state="not-applicable">Not applicable</dd>
-  <dt>Back taxes</dt>
-  <dd data-u-state="zero"><span aria-hidden="true">$0</span><span class="u-sr">$0, none</span></dd>
-  <dt>Seller's reserve</dt>
-  <dd data-u-state="withheld">Withheld</dd>
-</dl>
-<dl class="u-facts u-facts--stacked">
-  <dt>Listing agent</dt>
-  <dd>Imogen Tallowby</dd>
-  <dt>Brokerage</dt>
-  <dd>Draftline Realty</dd>
-</dl>
-```
+Read `dist/catalog/facts.markup.html` from the same installed kit, or request `get_component` with `{ id: "facts", detail: "full" }`. Load the example only when implementing this entry.

@@ -30,7 +30,14 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-panorama__strip {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 .u-panorama__strip img {
   display: block;
@@ -45,9 +52,16 @@
   inline-size: 100%;
   block-size: clamp(18rem, 50vw, 32rem);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   cursor: grab;
   touch-action: pan-y;
+}
+
+@supports (corner-shape: squircle) {
+  .u-panorama__view {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 .u-panorama__view:active {
   cursor: grabbing;

@@ -211,6 +211,8 @@ for (const [name, path] of [
   for (const brand of ["neutral", "uniform"])
     for (const mode of ["light", "dark"])
       test(`${name}: zero axe violations with the ${brand} brand in ${mode} mode`, async ({ page }) => {
+        // The home page walkthrough fades panes in and out on a timer; audit its settled still preview.
+        await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto(SITE + path);
         await page.evaluate(
           ([brand, mode]) => {

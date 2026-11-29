@@ -1,0 +1,347 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Uniform Design · Starter">
+  <div class="s-starter-hero">
+    <div class="s-starter-intro">
+      <h1 class="u-page-title">Your web <span class="s-nowrap">app<span class="u-dot" aria-hidden="true"></span></span></h1>
+      <p class="s-starter-description">A starting point for your business, with a look you can make your own.</p>
+    </div>
+
+    <div class="s-starter-body">
+      <div class="s-starter-preview">
+        <button id="s-starter-playback" class="s-starter-stage" type="button" aria-label="Architectural walkthrough" disabled>
+          <canvas id="s-starter-canvas" class="s-starter-canvas" width="640" height="360" aria-hidden="true"></canvas>
+        </button>
+      </div>
+      <section class="s-starter-contents" aria-labelledby="starter-contents">
+        <h2 id="starter-contents" class="u-group-label">Project contents</h2>
+        <dl class="s-starter-inventory">
+          <div><dt>Appearance</dt><dd>Colors, type, light and dark</dd></div>
+          <div><dt>Layout + navigation</dt><dd>A page to make your own</dd></div>
+          <div><dt>Interface essentials</dt><dd>Forms, buttons, icons</dd></div>
+          <div><dt>Interactive illustration</dt><dd>A space to explore</dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <nav class="s-starter-grid" aria-label="Starter resources">
+      <a class="s-starter-card" href="https://design.uniformrealestate.com/docs/" target="_blank" rel="noopener">
+        <span class="s-starter-card__title">Docs <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="s-starter-card" href="https://design.uniformrealestate.com/components/" target="_blank" rel="noopener">
+        <span class="s-starter-card__title">Components <span aria-hidden="true">&rarr;</span></span>
+      </a>
+      <a class="s-starter-card" href="https://design.uniformrealestate.com/theme/" target="_blank" rel="noopener">
+        <span class="s-starter-card__title">Theme <span aria-hidden="true">&rarr;</span></span>
+      </a>
+    </nav>
+  </div>
+</Layout>
+
+<style>
+  .s-starter-hero {
+    inline-size: 100%;
+    max-inline-size: 60rem;
+    margin-inline: auto;
+    display: grid;
+    gap: var(--u-space-5);
+    text-align: start;
+  }
+
+  .s-starter-hero .u-page-title {
+    font-size: var(--u-font-size-display-1);
+    letter-spacing: var(--u-letter-spacing-tight);
+    line-height: var(--u-line-height-snug);
+    margin: 0;
+  }
+
+  .s-starter-description {
+    margin: var(--u-space-2) 0 0;
+    font-size: var(--u-font-size-body);
+    line-height: var(--u-line-height-normal);
+    color: var(--u-color-on-surface-muted);
+  }
+
+  .s-starter-body {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr);
+    align-items: start;
+    gap: var(--u-space-6);
+  }
+
+  .s-starter-preview {
+    min-inline-size: 0;
+  }
+
+  .s-starter-stage {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: max(20rem, calc((100dvh - 17rem) * 16 / 9));
+    padding: 0;
+    cursor: pointer;
+    border-radius: var(--u-radius-md);
+    background: var(--u-color-surface-raised);
+    border: 1px solid var(--u-color-border);
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+  }
+
+  .s-starter-stage:focus-visible {
+    outline: var(--u-state-focus-width) solid var(--u-color-focus);
+    outline-offset: var(--u-state-focus-offset);
+  }
+
+  .s-starter-canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .s-starter-contents .u-group-label {
+  margin: 0 0 var(--u-space-2);
+}
+
+.s-starter-inventory {
+  display: grid;
+  column-gap: var(--u-space-4);
+  margin: 0;
+}
+
+.s-starter-inventory > div {
+  padding-block: var(--u-space-3);
+  border-block-start: 1px solid var(--u-color-border);
+}
+
+.s-starter-inventory dt {
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
+  font-weight: 500;
+}
+
+.s-starter-inventory dd {
+  margin: var(--u-space-1) 0 0;
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
+  color: var(--u-color-on-surface-muted);
+}
+
+.s-starter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-block-start: 1px solid var(--u-color-border);
+  }
+
+  .s-starter-card {
+    padding: var(--u-space-3) var(--u-space-4);
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .s-starter-card + .s-starter-card {
+    border-inline-start: 1px solid var(--u-color-border);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .s-starter-card:hover {
+      background: var(--u-state-hover-layer);
+    }
+  }
+
+  .s-starter-card:focus-visible {
+    outline: var(--u-state-focus-width) solid var(--u-color-focus);
+    outline-offset: var(--u-state-focus-inset);
+  }
+
+  .s-starter-card__title {
+    font-size: var(--u-font-size-small);
+    font-weight: 500;
+    color: var(--u-color-on-surface);
+    display: flex;
+    gap: var(--u-space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 48rem) {
+    .s-starter-body {
+      grid-template-columns: 1fr;
+    }
+
+    .s-starter-stage {
+      max-inline-size: none;
+    }
+
+    .s-starter-inventory {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+@media (max-width: 32rem) {
+  .s-starter-hero {
+    gap: var(--u-space-4);
+  }
+
+  .s-starter-body {
+    min-block-size: 0;
+    grid-template-rows: auto auto;
+    gap: var(--u-space-4);
+  }
+
+  .s-starter-hero .u-page-title {
+    font-size: var(--u-font-size-section);
+  }
+
+  .s-starter-preview {
+    min-block-size: 0;
+  }
+
+  .s-starter-stage {
+    inline-size: 100%;
+    block-size: 100%;
+    aspect-ratio: auto;
+  }
+
+  .s-starter-contents .u-group-label {
+    margin-block-end: var(--u-space-2);
+  }
+
+  .s-starter-inventory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    background: var(--u-color-surface-raised);
+    border: 1px solid var(--u-color-border);
+    border-radius: var(--u-radius-md);
+    overflow: hidden;
+  }
+
+  .s-starter-inventory > div {
+    display: block;
+    padding: var(--u-space-3);
+    border: 0;
+  }
+
+  .s-starter-inventory > div:nth-child(odd) {
+    border-inline-end: 1px solid var(--u-color-border);
+  }
+
+  .s-starter-inventory > div:nth-child(n + 3) {
+    border-block-start: 1px solid var(--u-color-border);
+  }
+
+  .s-starter-inventory dt,
+  .s-starter-inventory dd {
+    display: block;
+  }
+
+  .s-starter-inventory dd {
+    margin: var(--u-space-1) 0 0;
+  }
+
+  .s-starter-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr);
+    gap: 0;
+  }
+
+  .s-starter-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: var(--u-target-coarse);
+    padding-inline: var(--u-space-2);
+  }
+
+  .s-starter-card + .s-starter-card {
+    border-inline-start: 0;
+  }
+
+  .s-starter-card__title {
+    color: var(--u-color-on-surface);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  .s-starter-card__title > [aria-hidden] {
+    display: none;
+  }
+}
+
+/* Allocate height to the drawing after the text and controls have taken their space. */
+@media (max-width: 48rem) {
+  .s-starter-hero {
+    block-size: calc(100dvh - 64px - var(--u-space-4) * 2);
+    min-block-size: 0;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: var(--u-space-3);
+  }
+
+  .s-starter-body {
+    min-block-size: 0;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: var(--u-space-3);
+  }
+
+  .s-starter-preview {
+    container-type: size;
+    block-size: 100%;
+    min-block-size: 0;
+    display: grid;
+    place-items: center;
+  }
+
+  .s-starter-stage {
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    aspect-ratio: auto;
+  }
+}
+
+@media (max-width: 32rem) {
+  .s-starter-inventory > div {
+    padding: var(--u-space-2) var(--u-space-3);
+  }
+}
+
+@media (min-width: 48rem) and (max-height: 38rem) {
+  .s-starter-hero {
+    block-size: calc(100dvh - 64px - var(--u-space-4) * 2);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .s-starter-body {
+    min-block-size: 0;
+    grid-template-columns: minmax(0, 3fr) minmax(17rem, 2fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .s-starter-preview {
+    container-type: size;
+    block-size: 100%;
+    min-block-size: 0;
+    display: grid;
+    align-items: start;
+  }
+
+  .s-starter-stage {
+    inline-size: min(100cqw, calc(100cqh * 16 / 9));
+    block-size: min(100cqh, calc(100cqw * 9 / 16));
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    aspect-ratio: 16 / 9;
+  }
+
+  .s-starter-inventory {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.s-nowrap {
+    white-space: nowrap;
+  }
+</style>
+
+<script is:inline src="/walkthrough.js" defer></script>

@@ -38,6 +38,7 @@ export const REQUIRED_TABULAR = [
   ".u-map-marker",
   ".u-map-card strong",
   ".u-calculator__label-row .u-hint",
+  ".u-calculator__percent",
   ".u-meter",
   ".u-activity small",
 ];

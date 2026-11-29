@@ -7,6 +7,7 @@
 - Keep application policy and server authorization out of the design package.
 - Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.
 - Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone.
+- Use the shared corner policy: components own their shape; custom surfaces use u-corner. Scale nominal radius tokens once through --u-corner-scale before nesting adjustments. Preserve genuine circles and flush edges; use the round or square variants when appropriate.
 
 ## Theme and state attributes
 

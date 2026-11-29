@@ -16,7 +16,7 @@ You show one home or one record as a tile that people scan in a list and open wi
 
 ## Where it lives
 
-The search results, the saved homes list, the map's result list and the similar-homes strip on a listing page: anywhere a buyer scans many homes quickly.
+Search results, saved homes, map lists and similar listings: places where buyers scan homes.
 
 ## What it balances
 
@@ -51,13 +51,14 @@ The search results, the saved homes list, the map's result list and the similar-
 
 ## Requirements
 
-- A card is an article with an optional u-card__media, then a u-card__body holding the u-card__title, u-card__meta, u-card__price, u-card__facts and u-card__actions that the record has.
-- A card with no photo yet puts a u-card__placeholder in u-card__media instead of the img: an inline svg.u-card__placeholder-art (aria-hidden, drawn in currentColor, so it follows the theme) and a span with the label as real text, such as "Add listing photo". The box keeps its ratio, so adding the image later moves nothing; replace the placeholder with the img.
-- A card that opens something puts one link, u-card__link, inside its title: its ::after covers the card, so the whole card is the target and the accessible name is the title. A button inside the card (u-card__action) sits above that cover and keeps its own press, focus ring and target size; do not nest a link or button inside the title link.
-- Listing card: one card for a property wherever it appears (docs, catalog, Playground, map list). Top to bottom: u-card__media holds the photo (width and height attributes, alt text, loading="lazy") at --u-card-ratio 4 / 3 and, optionally, a u-card__tools row of u-icon-button u-icon-button--overlay buttons (save, a menu); then the body: a u-card__head with the u-card__price (the largest text, tabular figures) and the u-tag u-card__status (Active u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, the other statuses a plain tag); the u-card__facts line (3 bd · 2 ba · 1,400 sq ft: one li each, the unit in an abbr with its word as title, the separator drawn by the card); the u-card__title with the one u-card__link; and a quiet u-card__meta neighborhood. The card has no button of its own: the whole card is the link. The photo carries no caption. The sample tag applies only to sample or AI-generated photos: then one u-tag u-card__sample ("AI-generated sample") after the details says so, or the page shows one footnote instead and leaves the tag out. A listing with real photographs of the property takes no tag and no footnote; leave u-card__sample out. Write the price formatted, or fill it with UniformFormat.put(element, value, { as: "currency" }) so an unknown price says so in words (set data-u-state to the returned kind when it is not "value").
-- Facts are words, not icons: the row reads the same with no sprite. An icon used elsewhere in the card is the icon family's sprite markup, <svg class="u-icon" aria-hidden="true"><use href="…/icons.svg#u-icon-NAME"/></svg>.
-- Selected is data-u-state="selected" on the card, with a u-card__selected element that reads Selected; saved is aria-pressed on a u-card__action button whose name stays Save (a pressed layer and a check mark show it; do not also change the label); unavailable is data-u-state="unavailable" with a status tag that says why; loading is aria-busy="true" on the card with Loading in the title.
-- u-card--horizontal is the compact row for map and list results: the photo at the start, 32% of the card between 180px and 320px, 16:10, the details beside it. A card too narrow for both puts the details under the photo.
+- Use an article.u-card with optional u-card__media and a u-card__body. Pick the title heading level for the page outline; u-card__title keeps its type at any level.
+- A listing reads photo, price and status, facts, linked title, then neighborhood. Put price and status in u-card__head and one written fact per u-card__facts li. Unknown prices are words, not zero; format.js is optional.
+- Use one u-card__link inside the title. Its cover makes the whole card the link. Independent controls need u-card__action to sit above that cover; photo controls belong in u-card__tools. Never nest buttons or links inside the title link.
+- The media ratio is --u-card-ratio, default 4 / 3. An img needs meaningful alt, width, height and loading="lazy". A missing or failed photo can use u-card__placeholder with an optional aria-hidden svg.u-card__placeholder-art and a real text label. Replacing the placeholder keeps the reserved box.
+- Status is a u-tag.u-card__status below the photo: Active uses u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, others a plain tag. u-card__sample applies only to sample or AI-generated photos: put its label outside the image or use a page footnote. With real photographs use no tag. Placeholders need no sample label.
+- Selected is data-u-state="selected" plus visible u-card__selected text. Saved is aria-pressed="true" on a u-card__action whose accessible Save name stays unchanged. Unavailable is data-u-state="unavailable" plus a tag explaining why; its title link remains usable. Loading is aria-busy="true" with a Loading title.
+- Your application owns state changes: update saved state after settlement, retain it on failure and announce the error. Selection is independent of saving. Replace loading content and clear aria-busy when ready; ignore late results for a replaced or removed record. The example shows static specimens, not persistence.
+- u-card--horizontal targets a photo width of 32% between 180px and 320px. Beside details, its image fills the full row height; narrow containers wrap details below a 16:10 photo. Supply listing-photo.webp (your image); the docs sample is not bundled. Loading and failed-photo examples use placeholders.
 
 ## Customization
 
@@ -69,78 +70,100 @@ The search results, the saved homes list, the map's result list and the similar-
 ## Dependencies
 
 - design.css
+- icons.svg (only for icon actions)
 - format.js (only to format a price)
 
 ## Limitations
 
-- The kit does not save, select or load anything: the state attributes are set by your code, and a saved or selected card needs your own persistence.
-- A card holds one primary link; a second destination belongs in a button or in the page the card opens.
+- The static card has no save service, image-error handler or mount/dispose lifecycle. Your application supplies persistence, async recovery and media replacement.
+- A card has one primary destination. Independent actions remain controls above its link cover; unavailable is not disabled.
 
 ## Classes
 
-- `u-stack`
-- `u-grid`
 - `u-card`
-- `u-card__body`
-- `u-card__title`
-- `u-card__link`
-- `u-card__meta`
-- `u-card__actions`
-- `u-button`
-- `u-button--quiet`
-- `u-card__action`
 - `u-card__media`
 - `u-card__tools`
 - `u-icon-button`
 - `u-icon-button--overlay`
+- `u-card__action`
 - `u-icon`
+- `u-card__body`
 - `u-card__head`
 - `u-card__price`
 - `u-tag`
 - `u-card__status`
 - `u-tag--ok`
 - `u-card__facts`
+- `u-card__title`
+- `u-card__link`
+- `u-card__meta`
 - `u-card__sample`
-- `u-tag--warn`
 - `u-card__selected`
+- `u-card__placeholder`
+- `u-card__placeholder-art`
 - `u-card--horizontal`
-- `u-tag--info`
+- `u-sr`
 
 ## Markup
 
 ```html
-<div class="u-stack">
-  <div class="u-grid">
-    <article class="u-card">
-      <div class="u-card__body">
-        <h3 class="u-card__title"><a class="u-card__link" href="#example-card">Example record</a></h3>
-        <p class="u-card__meta">Updated 12 Oct 2026 · 3 documents</p>
-        <div class="u-card__actions">
-          <button type="button" class="u-button u-button--quiet u-card__action">Share</button>
-        </div>
+<!-- Supply your listing-photo.webp and property URL. The docs preview uses an AI-generated sample; no photo is bundled in the package. Your application owns saving/loading. -->
+<div data-card-examples>
+  <article class="u-card">
+    <div class="u-card__media">
+      <img
+        src="listing-photo.webp"
+        alt="AI-generated architectural illustration of a residential building"
+        width="480"
+        height="320"
+        loading="lazy"
+      />
+      <div class="u-card__tools">
+        <button
+          type="button"
+          class="u-icon-button u-icon-button--overlay u-card__action"
+          aria-label="Save The Charcoal &amp; Brick Rowhouse"
+          aria-pressed="false"
+        >
+          <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+        </button>
       </div>
-    </article>
-  </div>
-  <div class="u-grid">
-    <article class="u-card">
+    </div>
+    <div class="u-card__body">
+      <div class="u-card__head">
+        <p class="u-card__price">$765,000</p>
+        <span class="u-tag u-card__status u-tag--ok">Active</span>
+      </div>
+      <ul class="u-card__facts">
+        <li>3 <abbr title="bedrooms">bd</abbr></li>
+        <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+        <li>2,100 sq ft</li>
+      </ul>
+      <h3 class="u-card__title">
+        <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
+      </h3>
+      <p class="u-card__meta">Canal District</p>
+      <span class="u-card__sample">AI-generated sample</span>
+    </div>
+  </article>
+  <template data-card-case="selected">
+    <article class="u-card" data-u-state="selected">
       <div class="u-card__media">
         <img
-          src="/design/media/townhouse/exterior-960.jpg"
-          alt="Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck"
-          width="960"
-          height="720"
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
           loading="lazy"
         />
         <div class="u-card__tools">
           <button
             type="button"
-            class="u-icon-button u-icon-button--overlay"
-            aria-pressed="false"
+            class="u-icon-button u-icon-button--overlay u-card__action"
             aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
           >
-            <svg class="u-icon" aria-hidden="true" focusable="false">
-              <use href="/design/icons.svg#u-icon-bookmark"></use>
-            </svg>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
           </button>
         </div>
       </div>
@@ -155,93 +178,224 @@ The search results, the saved homes list, the map's result list and the similar-
           <li>2,100 sq ft</li>
         </ul>
         <h3 class="u-card__title">
-          <a class="u-card__link" href="#example-listing">The Charcoal &amp; Brick Rowhouse</a>
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
         </h3>
-        <p class="u-card__meta">Canal District</p>
-        <span class="u-tag u-card__sample">AI-generated sample</span>
+        <p class="u-card__meta">Canal District <span class="u-card__selected">· Selected</span></p>
+        <span class="u-card__sample">AI-generated sample</span>
       </div>
     </article>
-    <article class="u-card" data-u-state="selected">
+  </template>
+  <template data-card-case="saved">
+    <article class="u-card">
       <div class="u-card__media">
         <img
-          src="/design/media/bungalow/exterior-front-960.jpg"
-          alt="Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window"
-          width="960"
-          height="720"
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
           loading="lazy"
         />
         <div class="u-card__tools">
           <button
             type="button"
-            class="u-icon-button u-icon-button--overlay"
-            aria-pressed="false"
-            aria-label="Save The Northfield Brick Bungalow"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="true"
           >
-            <svg class="u-icon" aria-hidden="true" focusable="false">
-              <use href="/design/icons.svg#u-icon-bookmark"></use>
-            </svg>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
           </button>
         </div>
       </div>
       <div class="u-card__body">
         <div class="u-card__head">
-          <p class="u-card__price">$645,000</p>
-          <span class="u-tag u-card__status u-tag--warn">Pending</span>
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
         </div>
         <ul class="u-card__facts">
           <li>3 <abbr title="bedrooms">bd</abbr></li>
-          <li>2 <abbr title="bathrooms">ba</abbr></li>
-          <li>1,400 sq ft</li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
         </ul>
         <h3 class="u-card__title">
-          <a class="u-card__link" href="#example-listing-2">The Northfield Brick Bungalow</a>
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
         </h3>
-        <p class="u-card__meta">Maple Grove Park</p>
-        <span class="u-tag u-card__sample">AI-generated sample</span>
-        <span class="u-card__selected">Selected</span>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
       </div>
     </article>
-  </div>
-  <div class="u-stack">
-    <article class="u-card u-card--horizontal">
+  </template>
+  <template data-card-case="unavailable">
+    <article class="u-card" data-u-state="unavailable">
       <div class="u-card__media">
         <img
-          src="/design/media/condo/exterior-960.jpg"
-          alt="Architectural blueprint elevation of a 1990s mid-rise residential condominium building"
-          width="960"
-          height="720"
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
           loading="lazy"
         />
         <div class="u-card__tools">
           <button
             type="button"
-            class="u-icon-button u-icon-button--overlay"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
             aria-pressed="false"
-            aria-label="Save The Lakeshore Mid-Rise Residence"
           >
-            <svg class="u-icon" aria-hidden="true" focusable="false">
-              <use href="/design/icons.svg#u-icon-bookmark"></use>
-            </svg>
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
           </button>
         </div>
       </div>
       <div class="u-card__body">
         <div class="u-card__head">
-          <p class="u-card__price">$515,000</p>
-          <span class="u-tag u-card__status u-tag--info">Under contract</span>
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status">Off market</span>
         </div>
         <ul class="u-card__facts">
-          <li>2 <abbr title="bedrooms">bd</abbr></li>
-          <li>2 <abbr title="bathrooms">ba</abbr></li>
-          <li>1,280 sq ft</li>
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
         </ul>
         <h3 class="u-card__title">
-          <a class="u-card__link" href="#example-listing-3">The Lakeshore Mid-Rise Residence</a>
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
         </h3>
-        <p class="u-card__meta">Harbor Commons</p>
-        <span class="u-tag u-card__sample">AI-generated sample</span>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
       </div>
     </article>
-  </div>
+  </template>
+  <template data-card-case="loading">
+    <article class="u-card" aria-busy="true">
+      <div class="u-card__media">
+        <div class="u-card__placeholder">
+          <svg class="u-card__placeholder-art" viewBox="0 0 96 64" aria-hidden="true">
+            <path d="M12 54V26L48 8l36 18v28H12Z M36 54V36h24v18 M22 30h10v10H22Z M64 30h10v10H64Z" /></svg
+          ><span>Loading photo…</span>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <h3 class="u-card__title">Loading listing…</h3>
+        <p class="u-card__meta">Details will appear here.</p>
+      </div>
+    </article>
+  </template>
+  <template data-card-case="image-failed">
+    <article class="u-card">
+      <div class="u-card__media">
+        <div class="u-card__placeholder">
+          <svg class="u-card__placeholder-art" viewBox="0 0 96 64" aria-hidden="true">
+            <path d="M12 54V26L48 8l36 18v28H12Z M36 54V36h24v18 M22 30h10v10H22Z M64 30h10v10H64Z" /></svg
+          ><span>Photo unavailable</span>
+        </div>
+        <div class="u-card__tools">
+          <button
+            type="button"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
+          >
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <div class="u-card__head">
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
+        </div>
+        <ul class="u-card__facts">
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
+        </ul>
+        <h3 class="u-card__title">
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
+        </h3>
+        <p class="u-card__meta">Canal District</p>
+      </div>
+    </article>
+  </template>
+  <template data-card-case="long-content">
+    <article class="u-card">
+      <div class="u-card__media">
+        <img
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
+          loading="lazy"
+        />
+        <div class="u-card__tools">
+          <button
+            type="button"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
+          >
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <div class="u-card__head">
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
+        </div>
+        <ul class="u-card__facts">
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
+        </ul>
+        <h3 class="u-card__title">
+          <a class="u-card__link" href="#card-listing-destination"
+            >The Charcoal &amp; Brick Rowhouse — courtyard entrance beyond the north pedestrian walkway</a
+          >
+        </h3>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
+      </div>
+    </article>
+  </template>
+  <template data-card-case="horizontal">
+    <article class="u-card u-card--horizontal">
+      <div class="u-card__media">
+        <img
+          src="listing-photo.webp"
+          alt="AI-generated architectural illustration of a residential building"
+          width="480"
+          height="320"
+          loading="lazy"
+        />
+        <div class="u-card__tools">
+          <button
+            type="button"
+            class="u-icon-button u-icon-button--overlay u-card__action"
+            aria-label="Save The Charcoal &amp; Brick Rowhouse"
+            aria-pressed="false"
+          >
+            <svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-bookmark" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="u-card__body">
+        <div class="u-card__head">
+          <p class="u-card__price">$765,000</p>
+          <span class="u-tag u-card__status u-tag--ok">Active</span>
+        </div>
+        <ul class="u-card__facts">
+          <li>3 <abbr title="bedrooms">bd</abbr></li>
+          <li>2.5 <abbr title="bathrooms">ba</abbr></li>
+          <li>2,100 sq ft</li>
+        </ul>
+        <h3 class="u-card__title">
+          <a class="u-card__link" href="#card-listing-destination">The Charcoal &amp; Brick Rowhouse</a>
+        </h3>
+        <p class="u-card__meta">Canal District</p>
+        <span class="u-card__sample">AI-generated sample</span>
+      </div>
+    </article>
+  </template>
+  <span id="card-listing-destination" class="u-sr"
+    >Example listing destination. Use your property URL in a real site.</span
+  >
 </div>
 ```

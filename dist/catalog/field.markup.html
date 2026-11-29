@@ -49,16 +49,16 @@
 
 
 <div class="u-field">
-  <label for="offer-price">Offer price</label>
-  <input id="offer-price" name="price" type="text" inputmode="numeric" data-u-number="whole" aria-describedby="offer-price-hint" />
-  <span class="u-hint" id="offer-price-hint">Whole dollars, such as 645,000.</span>
-  <span class="u-field__error" id="offer-price-error" hidden>Enter the offer price.</span>
-</div>
-<div class="u-field">
-  <label for="offer-price-2">Offer price</label>
-  <input id="offer-price-2" name="price" type="text" inputmode="numeric" data-u-number="whole" aria-invalid="true" aria-describedby="offer-price-2-hint offer-price-2-error" />
-  <span class="u-hint" id="offer-price-2-hint">Whole dollars, such as 645,000.</span>
-  <span class="u-field__error" id="offer-price-2-error">Enter the offer price.</span>
+  <div class="u-field__header">
+    <label for="offer-price">Offer price in US dollars</label>
+    <span class="u-hint">Required</span>
+  </div>
+  <div class="u-field__control">
+    <span class="u-field__affix" aria-hidden="true">$</span>
+    <input id="offer-price" name="price" type="text" inputmode="numeric" data-u-number="whole" required aria-invalid="true" aria-describedby="offer-hint offer-price-error" />
+  </div>
+  <span class="u-hint" id="offer-hint">Enter whole dollars.</span>
+  <span class="u-field__error" id="offer-price-error">Enter the offer price.</span>
 </div>
 
 <fieldset class="u-stack">

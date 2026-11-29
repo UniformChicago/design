@@ -1,14 +1,18 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { cardCases, CARD_CASES } from "../../build/card-demo.mjs";
 import { example, openData, fitsWidth } from "../support/data.mjs";
 
 // Card and listing card: the whole card is one link and inner buttons stay usable, the photo box keeps its
 // ratio before the image arrives or when it fails, the facts row lays out with and without the icon sprite,
 // price and empty values through UniformFormat, and every state is words as well as a look.
 const photo = "/gallery/img/house_exterior.jpg";
-const markup = example("card")
+const canonicalMarkup = example("card");
+const markup = canonicalMarkup
   .replaceAll("/design/gallery/img/", "/gallery/img/")
-  .replaceAll("/design/icons.svg", "/dist/icons.svg");
+  .replaceAll("/design/icons.svg", "/dist/icons.svg")
+  .replaceAll('href="dist/icons.svg', 'href="/dist/icons.svg')
+  .replaceAll('src="listing-photo.webp"', 'src="/site/media/townhouse/exterior-480.webp"');
 const SCRIPTS = ["strings.js", "format.js"];
 
 const listing = ({ img = photo, facts = "", state = "", extra = "" } = {}) => `
@@ -379,7 +383,7 @@ test.describe("touch, density, forced colors and no script", () => {
     await openData(page, markup);
     const save = await page.locator("button.u-card__action").first().boundingBox();
     expect(save.height).toBeGreaterThanOrEqual(44);
-    const card = await page.locator(".u-card").nth(1).boundingBox();
+    const card = await page.locator(".u-card").first().boundingBox();
     expect(card.height).toBeGreaterThan(200);
     await context.close();
   });
@@ -457,11 +461,101 @@ test("Selected sits on the same baseline as the Save button", async ({ page }) =
   expect(Math.abs(word - button)).toBeLessThan(5);
 });
 
-test("a plain card is not stretched to the height of the listing card beside it", async ({ page }) => {
+test("a plain record stays content-sized without listing media", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
-  await openData(page, markup);
+  await openData(
+    page,
+    `<div class="u-stack" style="max-inline-size:22rem"><article class="u-card"><div class="u-card__body"><h3 class="u-card__title">Example record</h3><p class="u-card__meta">3 documents</p></div></article>${listing()}</div>`,
+  );
   const [plain, listingCard] = await page
     .locator(".u-card")
     .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().height));
   expect(plain).toBeLessThan(listingCard / 2);
+});
+
+test("canonical card specimens expose the declared states without docs assets", async ({ page }) => {
+  const cases = [...cardCases(markup).values()].join("\n");
+  await openData(page, `<div class="u-grid">${cases}</div>`);
+  await expect(page.locator(".u-card")).toHaveCount(8);
+  await expect(page.locator('.u-card[data-u-state="selected"] .u-card__selected')).toBeVisible();
+  await expect(page.locator('.u-card__action[aria-pressed="true"]')).toHaveAccessibleName(
+    "Save The Charcoal & Brick Rowhouse",
+  );
+  await expect(page.locator('.u-card[data-u-state="unavailable"] .u-card__status')).toHaveText("Off market");
+  await expect(page.locator('.u-card[aria-busy="true"] .u-card__title')).toHaveText("Loading listing…");
+  await expect(page.locator('.u-card:has-text("Photo unavailable") .u-card__placeholder')).toContainText(
+    "Photo unavailable",
+  );
+  for (const width of [320, 390, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await fitsWidth(page)).toBe(true);
+  }
+  const saved = page.locator('.u-card__action[aria-pressed="true"]');
+  const geometry = await saved.evaluate((button) => {
+    const control = button.getBoundingClientRect();
+    const glyph = button.querySelector("svg").getBoundingClientRect();
+    return Math.abs(glyph.left + glyph.width / 2 - (control.left + control.width / 2));
+  });
+  expect(geometry).toBeLessThan(1);
+});
+
+test("one card stage switches cases and exports only the selected specimen", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.goto(`${process.env.UNIFORM_SITE_URL}/docs/card/`);
+  const demo = page.locator("[data-card-demo]");
+  const choose = (key) => demo.locator(`input[name="card-demo-state"][value="${key}"]`).check();
+  await expect(demo.getByRole("radio")).toHaveCount(8);
+  const frame = await demo.evaluate((root) => {
+    const stage = root.querySelector(".dp-card-stage").getBoundingClientRect();
+    const caption = root.querySelector(".dp-card-caption").getBoundingClientRect();
+    const price = root.querySelector(".u-card__price").getBoundingClientRect();
+    const status = root.querySelector(".u-card__status").getBoundingClientRect();
+    return {
+      inset: Math.abs(stage.left - caption.left),
+      width: Math.abs(stage.width - caption.width),
+      headerOffset: Math.abs(price.top + price.height / 2 - (status.top + status.height / 2)),
+    };
+  });
+  expect(frame.inset).toBeLessThan(1);
+  expect(frame.width).toBeLessThan(1);
+  expect(frame.headerOffset).toBeLessThan(1);
+
+  const code = demo.locator("#card-demo-code");
+  for (const [key] of CARD_CASES) {
+    await choose(key);
+    await expect(demo.locator("#card-demo-preview .u-card")).toHaveCount(1);
+    const expected = cardCases(canonicalMarkup).get(key).trim();
+    await expect(code).toHaveText(expected);
+    await expect(code).not.toContainText("<template");
+    const limit = await page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).fontSize));
+    expect((await demo.locator("#card-demo-preview .u-card").boundingBox()).width).toBeLessThanOrEqual(
+      limit * (key === "horizontal" ? 32 : 20) + 1,
+    );
+  }
+  await choose("default");
+  const save = demo.locator("#card-demo-preview .u-card__action");
+  await save.click();
+  await expect(save).toHaveAttribute("aria-pressed", "true");
+  await expect(code).toContainText('aria-pressed="true"');
+  await expect(demo.locator("#card-demo-caption")).toContainText("preview only");
+  await choose("loading");
+  await expect(demo.locator("#card-demo-preview .u-card")).toHaveAttribute("aria-busy", "true");
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(await fitsWidth(page)).toBe(true);
+});
+
+test("the docs card and its HTML remain readable without scripting", async ({ browser }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto(`${process.env.UNIFORM_SITE_URL}/docs/card/`);
+    const demo = page.locator("[data-card-demo]");
+    await expect(demo.locator("#card-demo-preview .u-card")).toHaveCount(1);
+    await expect(demo.locator(".dp-card-control")).toBeHidden();
+    await demo.locator(".s-source__details summary").click();
+    await expect(demo.locator("#card-demo-code")).toBeVisible();
+    await expect(demo.locator("#card-demo-code")).toContainText("The Charcoal");
+  } finally {
+    await context.close();
+  }
 });

@@ -8,6 +8,7 @@ const read = (path) => readFileSync(`${root}/${path}`, "utf8");
 const catalog = JSON.parse(read("dist/catalog.json"));
 const pkg = JSON.parse(read("package.json"));
 const skill = read("skills/uniform-design/SKILL.md");
+const referenceIndex = read("skills/uniform-design/references/catalog.md");
 const snippet = read("docs/agents-snippet.md");
 const toolNames = mcpTools.map((t) => t.name);
 
@@ -44,10 +45,44 @@ test("every relative link in the skill resolves, and every catalog entry has a r
         assert.ok(text.includes(item.classes[0]), `${kind}/${item.id} lists its classes`);
     }
   for (const kind of ["components", "patterns"])
-    for (const item of catalog[kind]) assert.ok(skill.includes(`references/${kind}/${item.id}.md`), item.id);
+    for (const item of catalog[kind]) assert.ok(referenceIndex.includes(`(${kind}/${item.id}.md)`), item.id);
   for (const rule of catalog.rules) assert.ok(skill.includes(rule), rule);
   const files = readdirSync(`${root}/${dir}/references`);
-  assert.deepEqual(files.sort(), ["components", "foundations", "patterns", "rules.md", "tokens.md"]);
+  assert.deepEqual(files.sort(), [
+    "catalog.md",
+    "components",
+    "foundations",
+    "patterns",
+    "rules.md",
+    "setup.md",
+    "tokens.md",
+    "verification.md",
+  ]);
+});
+
+test("skill references are reachable and use the shipped markup instead of duplicate examples", () => {
+  const dir = `${root}/skills/uniform-design`;
+  function checkLinks(folder) {
+    for (const entry of readdirSync(folder, { withFileTypes: true })) {
+      const path = `${folder}/${entry.name}`;
+      if (entry.isDirectory()) checkLinks(path);
+      else if (entry.name.endsWith(".md")) {
+        const text = readFileSync(path, "utf8");
+        for (const [, href] of text.matchAll(/\]\(([^)]+)\)/g)) {
+          if (/^(https?:|#|\/)/.test(href)) continue;
+          assert.ok(existsSync(new URL(href.split("#")[0], `file://${path}`)), `${path}: ${href}`);
+        }
+      }
+    }
+  }
+  checkLinks(dir);
+  for (const kind of ["components", "patterns"])
+    for (const item of catalog[kind]) {
+      const text = read(`skills/uniform-design/references/${kind}/${item.id}.md`);
+      const markupPath = `dist/catalog/${item.id}.markup.html`;
+      assert.ok(text.includes(markupPath), item.id);
+      assert.ok(read(markupPath).includes(item.markup), `${item.id}: exact markup remains available`);
+    }
 });
 
 test("the skill and the snippet name only tools, classes, tokens and files that exist", () => {

@@ -57,6 +57,7 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
 - A part that does not apply (property tax and insurance switched off, no mortgage insurance at 20% down or more) reads Not applicable, with the reason in the assumption column; it is never shown as $0.
 - An invalid field leaves the parts that do not depend on it as they are. The parts that do, and the total, read Unknown (a dash with the word for assistive technology) until the field is fixed; the assumption of every field that parsed stays.
 - Load format.js, then calculator.js. Elements with data-u-calculator connect themselves; UniformCalculator.connect(root, { locale, strings }) connects one by hand. Override script text with window.UniformCalculatorStrings or the strings option.
+- Compose inputs with u-field__control/u-field__affix, label accessories with u-field__header, and numeric table cells with u-table__num. Earlier u-calculator__input, __prefix, __control, __label-row and __amount classes remain compatible for existing copied markup.
 
 ## Customization
 
@@ -92,11 +93,11 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
 - `u-section-heading`
 - `u-hint`
 - `u-field`
-- `u-calculator__input`
-- `u-calculator__prefix`
-- `u-calculator__control`
+- `u-field__control`
+- `u-field__affix`
 - `u-field__error`
-- `u-calculator__label-row`
+- `u-field__header`
+- `u-calculator__percent`
 - `u-slider`
 - `u-form-grid`
 - `u-select`
@@ -106,7 +107,7 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
 - `u-calculator__breakdown`
 - `u-table`
 - `u-table--stack`
-- `u-calculator__amount`
+- `u-table__num`
 
 ## Markup
 
@@ -130,8 +131,8 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
 
         <div class="u-field">
           <label for="calc-price">Home price</label>
-          <div class="u-calculator__input">
-            <span class="u-calculator__prefix" data-u-currency-symbol aria-hidden="true">$</span>
+          <div class="u-field__control">
+            <span class="u-field__affix" data-u-currency-symbol aria-hidden="true">$</span>
             <input
               type="text"
               inputmode="numeric"
@@ -141,16 +142,15 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
               value="450,000"
               data-u-value="450000"
               aria-describedby="calc-price-error"
-              class="u-calculator__control"
             />
           </div>
           <span class="u-field__error" id="calc-price-error" hidden></span>
         </div>
 
         <div class="u-field">
-          <div class="u-calculator__label-row">
+          <div class="u-field__header">
             <label for="calc-down">Down payment</label>
-            <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
+            <span class="u-hint u-calculator__percent" id="calc-down-percent">20% ($90,000)</span>
           </div>
           <input type="range" class="u-slider" id="calc-down" min="0" max="100" value="20" step="1" />
         </div>
@@ -274,7 +274,7 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
               <thead role="rowgroup">
                 <tr role="row">
                   <th role="columnheader" scope="col">Part</th>
-                  <th role="columnheader" scope="col" class="u-calculator__amount">Per month</th>
+                  <th role="columnheader" scope="col" class="u-table__num">Per month</th>
                   <th role="columnheader" scope="col">Assumption (example values)</th>
                 </tr>
               </thead>
@@ -284,7 +284,7 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-principal"
                   >
@@ -299,7 +299,7 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-taxes-val"
                   >
@@ -311,14 +311,12 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
                 </tr>
                 <tr role="row" data-u-part="insurance">
                   <th role="rowheader" scope="row">Home insurance</th>
-                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
-                    $83
-                  </td>
+                  <td role="cell" data-u-label="Per month" class="u-table__num" data-u-cell="amount">$83</td>
                   <td role="cell" data-u-label="Assumption" data-u-cell="assumption">$1,000 per year</td>
                 </tr>
                 <tr role="row" data-u-part="pmi" data-u-state="excluded">
                   <th role="rowheader" scope="row">Mortgage insurance</th>
-                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                  <td role="cell" data-u-label="Per month" class="u-table__num" data-u-cell="amount">
                     Not applicable
                   </td>
                   <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
@@ -330,7 +328,7 @@ A listing page or buyer tools page: a buyer tries a price, a down payment and a 
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-hoa"
                   >

@@ -1,9 +1,9 @@
 // design init [dir] [--html | --existing] [--local | --cdn] [--theme <link, state or brand.json>] [--map]
 //             [--assets <folder>] [--force]
 // Writes a ready page (or, for an existing project, copies the kit files it needs and prints the tags).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, resolve } from "node:path";
-import { cdn, distFile, entries, entriesUsing, parseDependency, pkg } from "./kit.mjs";
+import { cdn, distFile, entries, entriesUsing, parseDependency, pkg, ROOT } from "./kit.mjs";
 import { buildTheme, resolveThemeInput, summarize, UsageError } from "./theme.mjs";
 import { behaviorFiles, includeLines } from "./add.mjs";
 
@@ -206,14 +206,105 @@ const indent = (text, by) =>
     .join("\n");
 
 export async function init(args, io) {
-  if (args.astro) {
-    io.err(
-      "An Astro starter is not available yet. Use --html for a plain page or --existing for any project.",
-    );
-    return 2;
+  if (args.astro && (args.html || args.existing)) {
+    throw new UsageError("choose one of --html, --existing and --astro");
   }
   if (args.html && args.existing) throw new UsageError("choose one of --html and --existing");
   if (args.cdn && args.local) throw new UsageError("choose one of --local and --cdn");
+
+  if (args.astro) {
+    const target = resolve(io.cwd, args.positionals[0] || ".");
+    let theme = null;
+    if (args.theme) {
+      const { input } = await resolveThemeInput(args.theme, io);
+      const built = await buildTheme(input);
+      if (!built.theme.report.pass) {
+        io.err(summarize(built.theme.report, input));
+        io.err("\nThe theme does not meet the contrast policy; nothing was written.");
+        return 1;
+      }
+      theme = built;
+    }
+
+    const starterDir = join(ROOT, "starter");
+    if (!existsSync(starterDir)) {
+      io.err("Starter template directory not found.");
+      return 1;
+    }
+
+    const walk = (d) =>
+      readdirSync(d)
+        .filter(
+          (name) =>
+            !["node_modules", "dist", ".astro", ".data", ".git", ".DS_Store", "package-lock.json"].includes(
+              name,
+            ) && join(d, name) !== join(starterDir, "public/uniform"),
+        )
+        .flatMap((name) => {
+          const full = join(d, name);
+          return statSync(full).isDirectory() ? walk(full) : [full];
+        });
+    const files = walk(starterDir);
+
+    const writes = [];
+    for (const file of files) {
+      const rel = relative(starterDir, file);
+      let data = readFileSync(file);
+      if (theme && rel === "src/layouts/Layout.astro") {
+        let content = data.toString("utf8");
+        content = content.replace('brand = "uniform"', `brand = "${theme.theme.brand.name}"`);
+        content = content.replace("brandCss,", `brandCss = "/${theme.theme.brand.name}.css",`);
+        data = Buffer.from(content, "utf8");
+      }
+      writes.push({ path: join(target, rel), data });
+    }
+
+    for (const file of closure([
+      "design.css",
+      "uniform.css",
+      "icons.svg",
+      "fonts/OFL-PublicSans.txt",
+      "fonts/OFL-IBMPlexMono.txt",
+    ])) {
+      writes.push({ path: join(target, "public/uniform", file), data: readFileSync(distFile(file)) });
+    }
+    for (const file of ["NOTICE", "LICENSE-BRAND"])
+      writes.push({ path: join(target, "public/uniform", file), data: readFileSync(join(ROOT, file)) });
+
+    if (theme) {
+      writes.push({
+        path: join(target, `public/${theme.theme.brand.name}.css`),
+        data: Buffer.from(theme.theme.css, "utf8"),
+      });
+    }
+
+    const conflicts = writes.filter(
+      (w) => existsSync(w.path) && !readFileSync(w.path).equals(Buffer.from(w.data)),
+    );
+    if (conflicts.length && !args.force) {
+      io.err(`These files exist and differ from what init would write:`);
+      for (const w of conflicts) io.err(`  ${relative(io.cwd, w.path)}`);
+      io.err("Nothing was written. Pass --force to replace them, or choose another folder.");
+      return 1;
+    }
+
+    let written = 0;
+    for (const w of writes) {
+      if (existsSync(w.path) && readFileSync(w.path).equals(Buffer.from(w.data))) continue;
+      mkdirSync(dirname(w.path), { recursive: true });
+      writeFileSync(w.path, w.data);
+      written++;
+    }
+
+    const where = relative(io.cwd, target) || ".";
+    io.out(`Created ${where} (${written} file${written === 1 ? "" : "s"} written, Astro starter).`);
+    if (theme) io.out(summarize(theme.theme.report, theme.input).split("\n").slice(0, 2).join("\n"));
+    io.out("\nNext steps:");
+    io.out(`  1. cd ${where}`);
+    io.out(`  2. npm install`);
+    io.out(`  3. npm run dev`);
+    return 0;
+  }
   const mode = args.cdn ? "cdn" : "local";
   const existing = Boolean(args.existing);
   const target = resolve(io.cwd, args.positionals[0] || ".");

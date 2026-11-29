@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
+import { SITE } from "./support/browser.mjs";
 import { serveSiteMedia } from "./support/site-media.mjs";
 
 // The map page in Trusted Types report-only mode. Kit-authored code must report nothing; whatever the
@@ -9,6 +10,13 @@ const testMapStyle = {
   version: 8,
   sources: {},
   layers: [{ id: "background", type: "background", paint: { "background-color": "#14212b" } }],
+};
+// Below 64em the map and the list are separate views; cards are chosen in the list.
+const chooseList = async (page) => {
+  if (page.viewportSize().width >= 768) return;
+  const radio = page.getByRole("radio", { name: "List", exact: true });
+  await page.locator(".u-segmented__option").filter({ has: radio }).click();
+  await expect(radio).toBeChecked();
 };
 const KIT_SCRIPTS = /\/dist\/(?!vendor\/)|\/workflows\/[^/]*\.js/;
 
@@ -20,7 +28,7 @@ test("map page reports no Trusted Types violation from kit-authored scripts", as
   await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
     route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) }),
   );
-  await page.route("**/workflows/map.html", async (route) => {
+  await page.route("**/playground/examples/map-list.html", async (route) => {
     const response = await route.fetch();
     await route.fulfill({
       response,
@@ -37,7 +45,7 @@ test("map page reports no Trusted Types violation from kit-authored scripts", as
       window.__violations.push({ sample: event.sample, file: event.sourceFile, line: event.lineNumber });
     });
   });
-  await page.goto("/workflows/map.html");
+  await page.goto(SITE + "/playground/examples/map-list.html");
   test.skip(
     !(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")))),
     "This browser build has no WebGL2, which the map renderer needs",
@@ -46,6 +54,7 @@ test("map page reports no Trusted Types violation from kit-authored scripts", as
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
   await page.getByRole("button", { name: "Fit all results", exact: true }).click();
+  await chooseList(page);
   await page.locator('[data-u-select="courtyard"]').first().click();
   const violations = await page.evaluate(() => window.__violations);
   const kit = violations.filter((v) => KIT_SCRIPTS.test(v.file || ""));
@@ -66,7 +75,7 @@ test("map page renders under enforced Trusted Types with the documented default 
     route.fulfill({ contentType: "application/json", body: JSON.stringify(testMapStyle) }),
   );
   await serveSiteMedia(page);
-  await page.route("**/workflows/map.html", async (route) => {
+  await page.route("**/playground/examples/map-list.html", async (route) => {
     const response = await route.fetch();
     await route.fulfill({
       response,
@@ -87,7 +96,7 @@ test("map page renders under enforced Trusted Types with the documented default 
       window.__violations.push({ sample: event.sample, file: event.sourceFile, line: event.lineNumber });
     });
   });
-  await page.goto("/workflows/map.html");
+  await page.goto(SITE + "/playground/examples/map-list.html");
   test.skip(
     !(await page.evaluate(() => Boolean(document.createElement("canvas").getContext("webgl2")))),
     "This browser build has no WebGL2, which the map renderer needs",
@@ -95,6 +104,7 @@ test("map page renders under enforced Trusted Types with the documented default 
   await expect(page.locator(".u-map__surface")).toHaveAttribute("data-u-state", "ready");
   await expect(page.locator(".maplibregl-canvas")).toBeVisible();
   await page.getByRole("button", { name: "Zoom in", exact: true }).click();
+  await chooseList(page);
   await page.locator('[data-u-select="courtyard"]').first().click();
   await expect(page.locator('[data-u-select="courtyard"]').first()).toHaveAttribute("aria-current", "true");
   expect(await page.evaluate(() => window.__violations)).toEqual([]);

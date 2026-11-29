@@ -46,7 +46,7 @@ A results list while it loads, a listing page before its photos arrive, a table 
 
 ## Requirements
 
-- Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--circle. The region they fill carries aria-busy="true".
+- Skeletons are decorative (aria-hidden="true") and take the shape of the content: u-skeleton (a line, --u-skeleton-size tall), u-skeleton--text with one span per line, u-skeleton--block (16:9), u-skeleton--avatar for profile placeholders; u-skeleton--circle for circular artwork. The region they fill carries aria-busy="true".
 - UniformInteractions.loading(region, work, options) sets aria-busy at once, shows the indicator ([data-u-loading], written hidden) only after 400 ms (delay), writes one status message to the region's role="status" element (at most once every 3 seconds), removes a skeleton the moment the work settles and keeps any other indicator at least 500 ms (minimum) once shown. It resolves with the work's value once the indicator is gone.
 - The sweep and the arrival animate transform and opacity only, and both stop under reduced motion: the content just appears, with no movement and no layout shift.
 - Arrival: content that replaces a skeleton comes in with one fade and rise (opacity and a small translateY, the enter easing and the slow duration). Put data-u-arrive on the element that holds the content and its direct children arrive 50 ms apart, up to the sixth; the rest arrive with the sixth. The indicator, hidden elements and the status line are left out, and children are counted by position, so keep the indicator and heading outside the marked element for an even rhythm. UniformInteractions.loading() sets the mark on the region (or options.arrive) when a skeleton was shown and the work settles, so content swapped in right after the promise resolves arrives animated; a fast answer that never showed a skeleton does not animate. UniformInteractions.arrive(element) plays or replays it by hand; a button with data-u-arrive-replay="<id>" replays it for that id. Without JavaScript, write data-u-arrive in server-rendered markup and it plays once on load. The script removes the mark when the animation ends, or after one second.
@@ -85,24 +85,6 @@ A results list while it loads, a listing page before its photos arrive, a table 
 - `u-button`
 - `u-button--quiet`
 
-## Markup
+## Example markup
 
-```html
-<section class="u-panel" aria-labelledby="skeleton-title" aria-busy="true">
-  <h3 id="skeleton-title" class="u-section-heading">Recent activity</h3>
-  <p class="u-hint" role="status">Loading…</p>
-  <div class="u-stack" data-u-loading aria-hidden="true">
-    <div class="u-skeleton u-skeleton--block"></div>
-    <div class="u-skeleton u-skeleton--text"><span></span><span></span><span></span></div>
-  </div>
-</section>
-<section class="u-panel" aria-labelledby="arrive-title">
-  <h3 id="arrive-title" class="u-section-heading">Latest messages</h3>
-  <div class="u-stack" id="arrive-demo" data-u-arrive>
-    <p>Offer accepted on 14 Maple Court.</p>
-    <p>Inspection moved to Thursday at 10:00.</p>
-    <p>New photos added to 9 Harbor Lane.</p>
-  </div>
-  <button class="u-button u-button--quiet" type="button" data-u-arrive-replay="arrive-demo">Replay</button>
-</section>
-```
+Read `dist/catalog/skeleton.markup.html` from the same installed kit, or request `get_component` with `{ id: "skeleton", detail: "full" }`. Load the example only when implementing this entry.

@@ -4,7 +4,7 @@ import { SITE } from "./support/browser.mjs";
 // Busy pattern: the button keeps focus and its place in the tab order (aria-disabled, never disabled),
 // repeat activations are ignored, and a nearby status explains the wait.
 test("the busy button in the state fixtures stays focusable and explained", async ({ page }) => {
-  await page.goto(SITE + "/workflows/states.html");
+  await page.goto(SITE + "/playground/examples/component-states.html");
   const busy = page.getByRole("button", { name: "Saving…" });
   await expect(busy).toHaveAttribute("aria-busy", "true");
   await expect(busy).toHaveAttribute("aria-disabled", "true");
@@ -15,7 +15,7 @@ test("the busy button in the state fixtures stays focusable and explained", asyn
 });
 
 test("the stepper submit stays focused, ignores repeats and clears when done", async ({ page }) => {
-  await page.goto(SITE + "/workflows/");
+  await page.goto(SITE + "/playground/examples/multi-step-intake.html");
   await page.locator(".u-intake__choice:has(input[value=Buy])").click();
   const next = page.locator("#next");
   await next.click();
@@ -60,7 +60,7 @@ test("the stepper submit stays focused, ignores repeats and clears when done", a
 });
 
 test("a mounted stepper is marked ready and validates itself", async ({ page }) => {
-  await page.goto(SITE + "/workflows/");
+  await page.goto(SITE + "/playground/examples/multi-step-intake.html");
   const form = page.locator("#request-form");
   await expect(form).toHaveAttribute("data-u-ready", "");
   expect(await form.evaluate((el) => el.noValidate)).toBe(true);

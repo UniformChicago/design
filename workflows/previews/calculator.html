@@ -33,8 +33,8 @@
 
         <div class="u-field">
           <label for="calc-price">Home price</label>
-          <div class="u-calculator__input">
-            <span class="u-calculator__prefix" data-u-currency-symbol aria-hidden="true">$</span>
+          <div class="u-field__control">
+            <span class="u-field__affix" data-u-currency-symbol aria-hidden="true">$</span>
             <input
               type="text"
               inputmode="numeric"
@@ -44,16 +44,15 @@
               value="450,000"
               data-u-value="450000"
               aria-describedby="calc-price-error"
-              class="u-calculator__control"
             />
           </div>
           <span class="u-field__error" id="calc-price-error" hidden></span>
         </div>
 
         <div class="u-field">
-          <div class="u-calculator__label-row">
+          <div class="u-field__header">
             <label for="calc-down">Down payment</label>
-            <span class="u-hint" id="calc-down-percent">20% ($90,000)</span>
+            <span class="u-hint u-calculator__percent" id="calc-down-percent">20% ($90,000)</span>
           </div>
           <input type="range" class="u-slider" id="calc-down" min="0" max="100" value="20" step="1" />
         </div>
@@ -177,7 +176,7 @@
               <thead role="rowgroup">
                 <tr role="row">
                   <th role="columnheader" scope="col">Part</th>
-                  <th role="columnheader" scope="col" class="u-calculator__amount">Per month</th>
+                  <th role="columnheader" scope="col" class="u-table__num">Per month</th>
                   <th role="columnheader" scope="col">Assumption (example values)</th>
                 </tr>
               </thead>
@@ -187,7 +186,7 @@
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-principal"
                   >
@@ -202,7 +201,7 @@
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-taxes-val"
                   >
@@ -214,14 +213,12 @@
                 </tr>
                 <tr role="row" data-u-part="insurance">
                   <th role="rowheader" scope="row">Home insurance</th>
-                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
-                    $83
-                  </td>
+                  <td role="cell" data-u-label="Per month" class="u-table__num" data-u-cell="amount">$83</td>
                   <td role="cell" data-u-label="Assumption" data-u-cell="assumption">$1,000 per year</td>
                 </tr>
                 <tr role="row" data-u-part="pmi" data-u-state="excluded">
                   <th role="rowheader" scope="row">Mortgage insurance</th>
-                  <td role="cell" data-u-label="Per month" class="u-calculator__amount" data-u-cell="amount">
+                  <td role="cell" data-u-label="Per month" class="u-table__num" data-u-cell="amount">
                     Not applicable
                   </td>
                   <td role="cell" data-u-label="Assumption" data-u-cell="assumption">
@@ -233,7 +230,7 @@
                   <td
                     role="cell"
                     data-u-label="Per month"
-                    class="u-calculator__amount"
+                    class="u-table__num"
                     data-u-cell="amount"
                     id="calc-hoa"
                   >

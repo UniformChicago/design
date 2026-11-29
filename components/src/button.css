@@ -7,7 +7,8 @@
   vertical-align: middle;
   padding: var(--u-density-control-pad) 18px;
   border: 1px solid transparent;
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-primary);
   color: var(--u-color-on-primary);
   font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
@@ -20,7 +21,13 @@
   transition-timing-function: var(--u-motion-easing-standard);
 }
 
-.u-root a.u-button {
+@supports (corner-shape: squircle) {
+  .u-button {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+:where(.u-root) a.u-button {
   color: var(--u-color-on-primary);
 }
 
@@ -29,7 +36,11 @@
   flex: none;
 }
 
-.u-root a.u-button--quiet {
+:where(.u-root) a.u-button--danger {
+  color: var(--u-color-on-surface);
+}
+
+:where(.u-root) a.u-button--quiet {
   color: var(--u-color-on-surface-muted);
 }
 
@@ -59,8 +70,9 @@
   block-size: var(--u-target-coarse);
   padding: 0;
   border: 1px solid transparent;
-  border-radius: var(--u-radius-md);
-  --u-glass-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  --u-glass-radius: var(--u-corner-radius);
   background: transparent;
   color: var(--u-color-on-surface);
   font-size: 0;
@@ -70,6 +82,12 @@
   transition-property: transform;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-icon-button {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-icon-button[hidden] {
@@ -149,9 +167,6 @@ a.u-icon-button svg,
    filled primary button inverts to surface on on-surface instead: a layer of primary over primary would not
    show, and the inverted pair is one the contrast matrix already proves. */
 @media (hover: hover) and (pointer: fine) {
-  .u-root a.u-button--quiet:hover {
-    color: var(--u-color-on-surface);
-  }
   .u-button:hover {
     background: var(--u-color-on-surface);
     color: var(--u-color-surface);
@@ -161,10 +176,10 @@ a.u-icon-button svg,
     color: var(--u-color-on-surface);
     border-color: var(--u-color-on-surface-muted);
   }
-  .u-icon-button:not(.u-icon-button--overlay):hover {
+  .u-icon-button:not(.u-icon-button--overlay):not(:disabled, [aria-disabled="true"]):hover {
     background: var(--u-state-hover-layer);
   }
-  .u-icon-button--overlay:hover {
+  .u-icon-button--overlay:not(:disabled, [aria-disabled="true"]):hover {
     background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
   }
   .u-button--danger:hover {
@@ -186,17 +201,9 @@ a.u-icon-button svg,
   transform: scale(var(--u-state-pressed-scale));
 }
 
-.u-root a.u-button:active:not([aria-disabled="true"]) {
-  color: var(--u-color-surface);
-}
-
 .u-button--quiet:active:not(:disabled, [aria-disabled="true"]),
 .u-button--danger:active:not(:disabled, [aria-disabled="true"]) {
   background: var(--u-state-pressed-layer);
-  color: var(--u-color-on-surface);
-}
-
-.u-root a.u-button--quiet:active:not([aria-disabled="true"]) {
   color: var(--u-color-on-surface);
 }
 
@@ -214,6 +221,7 @@ a.u-icon-button svg,
   background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
 }
 
+.u-root a.u-icon-button[aria-disabled="true"],
 .u-icon-button:disabled,
 .u-icon-button[aria-disabled="true"] {
   color: var(--u-color-on-surface-muted);
@@ -221,6 +229,7 @@ a.u-icon-button svg,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .u-button,
   .u-icon-button {
     transition: none;
   }

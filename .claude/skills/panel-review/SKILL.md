@@ -1,17 +1,14 @@
 ---
 name: panel-review
-description: Run the five-lens design review (typography and wayfinding, function and data honesty, platform systems and tokens, governance and adoption, interaction and usability) on a stage, component or change. Use at the end of a build stage or before promoting a component to stable.
+description: Review a Uniform Design change across typography, data honesty, system consistency, adoption and interaction. Use for a stage review or maturity decision.
 ---
 
 # Panel review
 
-1. Define the scope: the commit range (`git log <base>..HEAD`), the components touched and the checklist items
-   they claim.
-2. Start the five reviewers in parallel, each with the same scope and nothing else: `panel-typography`,
-   `panel-honesty`, `panel-systems`, `panel-governance`, `panel-interaction` (in `.claude/agents/`). Tools
-   without subagents can run the five briefs in turn.
-3. Each reviewer returns findings as: severity (blocker, major, minor), the file and line or page, what is wrong,
-   the evidence, and a concrete fix. Opinions without evidence are dropped.
-4. Merge duplicates, keep the most severe rating, and check every factual claim against the repository before
-   acting. A blocker stops the stage until it is fixed and re-reviewed.
-5. Record the outcome in the stage's merge commit: findings fixed, findings deferred with reason.
+Define the source range, components, rendered surfaces and claims under review. Use the five briefs in `.claude/agents/`: `panel-typography`, `panel-honesty`, `panel-systems`, `panel-governance`, `panel-interaction`.
+
+When delegation is available and authorized, assign independent reviewers the same scope and primary evidence. Otherwise apply the lenses sequentially and label the result self-review. Match concurrency to independent work and available capacity; do not launch agents merely to fill a panel.
+
+Require severity, location, observed consequence, supporting evidence and a concrete correction. Separate preferences from defects. Verify factual claims against source or rendered/interaction evidence before acting; deduplicate causes without hiding affected surfaces.
+
+Resolve blockers and recheck corrections. Record findings fixed and explicit exceptions in the project's task record. A reviewer cannot silently accept a known defect on the user's behalf. Keep private research out of public artifacts; do not claim stability from review alone.

@@ -13,7 +13,7 @@ import {
   MODES,
   CONTRASTS,
 } from "../../build/theme.mjs";
-import { tokenTable, brandCss } from "../../build/tokens-out.mjs";
+import { tokenTable, brandCss, brandExtras } from "../../build/tokens-out.mjs";
 
 const root = new URL("../..", import.meta.url).pathname;
 const awkward = join(root, "tests/fixtures/brands/butter.json");
@@ -61,17 +61,35 @@ test("a background always leaves room for the text drawn on it", () => {
   assert.ok(best >= system.contrast.more.text, `best text on primary is ${best.toFixed(2)}`);
 });
 
-test("optional radius and display face are emitted under the brand's own attribute only", () => {
+test("brand boundaries emit complete radius values and optional display faces", () => {
   const table = tokenTable(sources, model);
   const css = brandCss(table, "butter");
   assert.match(css, /--u-radius-sm: 0px;/);
   assert.match(css, /--u-radius-lg: 16px;/);
   assert.match(css, /--u-font-display: "Butter Display", var\(--u-font-sans\);/);
   assert.match(css, /^\[data-u-brand="butter"\]/);
-  for (const brand of ["neutral", "uniform"])
-    assert.doesNotMatch(brandCss(table, brand), /--u-radius|--u-font-display/);
+  for (const brand of ["neutral", "uniform"]) {
+    const css = brandCss(table, brand);
+    for (const step of ["sm", "md", "lg"])
+      assert.ok(css.includes(`--u-radius-${step}: ${sources.base.radius[step].$value.value}px;`));
+    assert.doesNotMatch(css, /--u-font-display/);
+  }
   const shipped = readFileSync(join(root, "dist/uniform.css"), "utf8");
-  assert.doesNotMatch(shipped, /--u-font-display|--u-radius/);
+  assert.doesNotMatch(shipped, /--u-font-display/);
+});
+
+test("partial brand radii resolve independently, including zero and irregular scales", () => {
+  const brand = structuredClone(sources.brands.butter);
+  for (const radius of [{ md: 0 }, { sm: 12, md: 0, lg: 2 }, { md: 24 }]) {
+    brand.radius = radius;
+    assert.doesNotThrow(() => validateBrand(brand, registry));
+    const extras = brandExtras({ ...sources, brands: { probe: brand } }, "probe");
+    for (const step of ["sm", "md", "lg"])
+      assert.ok(
+        extras.includes(`--u-radius-${step}: ${radius[step] ?? sources.base.radius[step].$value.value}px;`),
+      );
+    assert.equal(extras.filter((x) => x.startsWith("--u-radius-")).length, 3);
+  }
 });
 
 test("brand files are validated: names, fields, radius and display values", () => {

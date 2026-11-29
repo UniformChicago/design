@@ -36,6 +36,12 @@
   margin-inline-end: var(--u-space-2);
 }
 
+@supports (corner-shape: squircle) {
+  .u-legend__swatch {
+    corner-shape: round;
+  }
+}
+
 .u-legend__swatch[data-u-series="1"] {
   background: var(--u-series-1);
 }

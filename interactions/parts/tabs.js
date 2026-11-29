@@ -19,6 +19,11 @@ register(
       list.className = "u-tabs__list";
       tabs.prepend(list);
     }
+    const addedOverflow = !list.classList.contains("u-overflow");
+    list.classList.add("u-overflow");
+    cleanups.push(() => {
+      if (addedOverflow) list.classList.remove("u-overflow");
+    });
     list.setAttribute("role", "tablist");
     const label = tabs.dataset.uTabsLabel;
     if (label && !list.hasAttribute("aria-label")) list.setAttribute("aria-label", label);

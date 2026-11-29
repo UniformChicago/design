@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-u-brand="uniform">
+<html lang="en" data-u-brand="uniform" class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -25,6 +25,7 @@
     <script src="../dist/strings.js" defer></script>
     <script src="../dist/charts.js" defer></script>
     <script src="../dist/behaviors/core.js" defer></script>
+    <script src="../dist/behaviors/code-block.js" defer></script>
     <script src="../dist/behaviors/sheet.js" defer></script>
     <script src="../dist/behaviors/popover.js" defer></script>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
@@ -44,11 +45,11 @@
       <noscript>
         <section class="u-panel t-nojs" aria-labelledby="t-nojs-title">
           <h2 class="u-section-heading" id="t-nojs-title">The builder needs JavaScript</h2>
-          <p>
+          <p class="s-prose">
             The builder solves your colors and draws the preview in your browser, so it cannot run with
             JavaScript off. The same function is available without a browser:
           </p>
-          <ul>
+          <ul class="s-prose">
             <li>
               Write a brand file and run <code class="u-code">node scripts/brand.mjs my-brand.json</code> (see
               <a href="https://github.com/UniformChicago/design/blob/main/scripts/brand.mjs"
@@ -64,7 +65,7 @@
         </section>
       </noscript>
 
-      <div id="t-app" hidden>
+      <div id="t-app">
         <p class="u-sr" id="t-status" role="status"></p>
         <div class="u-callout u-callout--danger t-summary" id="t-summary" role="alert" tabindex="-1" hidden>
           <h2 class="u-section-heading" id="t-summary-title"></h2>
@@ -81,12 +82,10 @@
                 class="u-panel u-sheet u-sheet--inline t-colors"
                 id="t-form"
                 novalidate
-                aria-labelledby="t-colors-title"
+                aria-label="Brand settings"
               >
-                <h2 class="u-section-heading t-brand-title" id="t-colors-title">Your brand</h2>
-
                 <section class="t-group t-start" aria-labelledby="t-start-title">
-                  <h3 class="u-group-label" id="t-start-title">Start from</h3>
+                  <h2 class="u-group-label" id="t-start-title">Start from</h2>
                   <div class="t-samples" id="t-samples" role="group" aria-label="Presets">
                     <div class="t-samples__row"></div>
                   </div>
@@ -132,7 +131,7 @@
                 </section>
 
                 <section class="t-group t-name" aria-labelledby="t-name-title">
-                  <h3 class="u-group-label" id="t-name-title">Name</h3>
+                  <h2 class="u-group-label" id="t-name-title">Name</h2>
                   <div class="u-field">
                     <label class="u-sr" for="t-name">Brokerage name</label>
                     <input
@@ -141,6 +140,7 @@
                       value="Draftline Realty"
                       autocomplete="off"
                       spellcheck="false"
+                      maxlength="40"
                       aria-describedby="t-name-error"
                     />
                     <div class="t-msg t-msg--none">
@@ -150,7 +150,7 @@
                 </section>
 
                 <section class="t-group t-picks" aria-labelledby="t-picks-title">
-                  <h3 class="u-group-label" id="t-picks-title">Colors</h3>
+                  <h2 class="u-group-label" id="t-picks-title">Colors</h2>
 
                   <div class="u-field t-pick" data-slot="primary" data-set="true">
                     <span class="t-pick__chip"
@@ -327,10 +327,13 @@
                   <legend class="u-sr">Mode</legend>
                   <div class="u-segmented__track">
                     <label class="u-segmented__option"
-                      ><input class="u-segmented__input" type="radio" name="t-mode" value="light" /><span
-                        class="u-segmented__label"
-                        >Light</span
-                      ></label
+                      ><input
+                        class="u-segmented__input"
+                        type="radio"
+                        name="t-mode"
+                        value="light"
+                        checked
+                      /><span class="u-segmented__label">Light</span></label
                     >
                     <label class="u-segmented__option"
                       ><input class="u-segmented__input" type="radio" name="t-mode" value="dark" /><span
@@ -339,37 +342,45 @@
                       ></label
                     >
                     <label class="u-segmented__option"
-                      ><input
-                        class="u-segmented__input"
-                        type="radio"
-                        name="t-mode"
-                        value="both"
-                        checked
-                      /><span class="u-segmented__label">Both</span></label
+                      ><input class="u-segmented__input" type="radio" name="t-mode" value="both" /><span
+                        class="u-segmented__label"
+                        >Both</span
+                      ></label
                     >
                   </div>
                 </fieldset>
-                <span class="t-toolbar__status"
-                  ><span class="t-toolbar__badge" id="t-badge-home"
-                    ><span class="t-result" id="t-result" hidden>
-                      <button
-                        type="button"
-                        class="t-result__button"
-                        id="t-result-button"
-                        aria-describedby="t-result-why"
-                      >
-                        <span class="u-tag" id="t-result-tag"></span>
-                      </button>
-                      <span class="u-tooltip" id="t-result-why" role="tooltip" popover="manual"></span> </span
-                  ></span>
-                  <span class="u-tag u-tag--warn t-stale" id="t-stale">Preview out of date</span>
-                </span>
-                <span class="t-toolbar__actions">
+                <fieldset class="u-segmented t-material" id="t-material">
+                  <legend class="u-sr">Hero material</legend>
+                  <div class="u-segmented__track">
+                    <label class="u-segmented__option"
+                      ><input
+                        class="u-segmented__input"
+                        type="radio"
+                        name="t-material"
+                        value="frosted"
+                        checked
+                      /><span class="u-segmented__label">Frosted</span></label
+                    >
+                    <label class="u-segmented__option"
+                      ><input class="u-segmented__input" type="radio" name="t-material" value="glass" /><span
+                        class="u-segmented__label"
+                        >Glass</span
+                      ></label
+                    >
+                    <label class="u-segmented__option"
+                      ><input class="u-segmented__input" type="radio" name="t-material" value="solid" /><span
+                        class="u-segmented__label"
+                        >Solid</span
+                      ></label
+                    >
+                  </div>
+                </fieldset>
+                <span class="t-toolbar__actions u-cluster">
                   <button type="button" class="u-button u-button--quiet" id="t-copy-link">
                     <svg class="u-icon" aria-hidden="true" focusable="false">
                       <use href="../dist/icons.svg#u-icon-link"></use>
                     </svg>
-                    Share link
+                    Copy link
                   </button>
                   <a class="u-button u-button--quiet t-jump" href="#t-outputs-title">
                     <svg class="u-icon" aria-hidden="true" focusable="false">
@@ -381,7 +392,7 @@
               </div>
 
               <div class="t-vision" id="t-vision" data-vision="none" aria-busy="true">
-                <div class="t-stages" id="t-stages" data-mode="both">
+                <div class="t-stages" id="t-stages" data-mode="light">
                   <div
                     class="t-stage"
                     id="t-stage-light"
@@ -395,50 +406,22 @@
                     data-u-theme="dark"
                     role="group"
                     aria-label="Dark preview"
+                    hidden
                   ></div>
                 </div>
               </div>
-              <fieldset class="u-segmented t-material" id="t-material">
-                <legend>Hero material</legend>
-                <div class="u-segmented__track">
-                  <label class="u-segmented__option"
-                    ><input
-                      class="u-segmented__input"
-                      type="radio"
-                      name="t-material"
-                      value="frosted"
-                      checked
-                    /><span class="u-segmented__label">Frosted</span></label
-                  >
-                  <label class="u-segmented__option"
-                    ><input class="u-segmented__input" type="radio" name="t-material" value="glass" /><span
-                      class="u-segmented__label"
-                      >Glass</span
-                    ></label
-                  >
-                  <label class="u-segmented__option"
-                    ><input class="u-segmented__input" type="radio" name="t-material" value="solid" /><span
-                      class="u-segmented__label"
-                      >Solid</span
-                    ></label
-                  >
-                </div>
-              </fieldset>
               <p class="u-hint" id="t-vision-note" hidden>
                 The simulation changes only how the preview looks to you. It does not change the brand.
-              </p>
-              <p class="u-hint t-honesty">
-                Example data: Draftline Realty is fictional and the photos are AI-generated samples.
               </p>
             </section>
 
             <div class="t-below u-stack">
-              <section class="u-panel t-outputs" aria-labelledby="t-outputs-title">
+              <section class="t-section t-outputs" aria-labelledby="t-outputs-title">
                 <h2 class="u-section-heading" id="t-outputs-title" tabindex="-1">Use this brand</h2>
                 <ol class="t-steps">
                   <li class="t-steps__item">
                     <p class="t-steps__title">Get your brand file</p>
-                    <div class="t-actions">
+                    <div class="t-actions u-cluster">
                       <a class="u-button" id="t-download-css" href="#t-outputs-title" download="brand.css">
                         <svg class="u-icon" aria-hidden="true" focusable="false">
                           <use href="../dist/icons.svg#u-icon-download"></use>
@@ -449,8 +432,8 @@
                   </li>
                   <li class="t-steps__item">
                     <p class="t-steps__title">Add these two lines after the kit's stylesheet</p>
-                    <div class="t-code">
-                      <div class="t-code__bar">
+                    <div class="t-code u-code-block">
+                      <div class="t-code__bar u-code-block__bar">
                         <span>html</span>
                         <button
                           type="button"
@@ -464,7 +447,9 @@
                           </svg>
                         </button>
                       </div>
-                      <pre tabindex="0" id="t-install" aria-label="Install lines"></pre>
+                      <pre tabindex="0" id="t-install" aria-label="Install lines">
+&lt;link rel="stylesheet" href="/draftline-realty.css" /&gt;
+&lt;html lang="en" data-u-brand="draftline-realty"&gt;</pre>
                     </div>
                   </li>
                 </ol>
@@ -477,7 +462,7 @@
                     </svg>
                   </summary>
                   <div class="t-dev__body">
-                    <div class="t-actions">
+                    <div class="t-actions u-cluster">
                       <a
                         class="u-button u-button--quiet"
                         id="t-download-json"
@@ -492,6 +477,9 @@
                         download="brand.png"
                         >Download preview image</a
                       >
+                      <button type="button" class="u-button u-button--quiet" id="t-retry-png" hidden>
+                        Retry preview image
+                      </button>
                     </div>
                     <div class="u-field">
                       <label for="t-snippet-source">Where the kit's own files come from</label>
@@ -519,12 +507,12 @@
                       <code>style-src</code> must allow jsDelivr.
                     </p>
                     <div
-                      class="t-code"
+                      class="t-code u-code-block"
                       id="t-snippet-box"
                       data-t-cdn-url="{{cdn-url}}"
                       data-t-cdn-integrity="{{cdn-integrity}}"
                     >
-                      <div class="t-code__bar">
+                      <div class="t-code__bar u-code-block__bar">
                         <span>html</span>
                         <button
                           type="button"
@@ -556,8 +544,8 @@
                 </details>
               </section>
 
-              <section class="u-panel t-locked" aria-labelledby="t-locked-title">
-                <h2 class="u-section-heading t-locked__title" id="t-locked-title">
+              <section class="t-section t-locked" aria-labelledby="t-locked-title">
+                <h2 class="u-section-heading t-locked__title" id="t-locked-title" tabindex="-1">
                   <svg class="u-icon" aria-hidden="true" focusable="false">
                     <use href="../dist/icons.svg#u-icon-lock"></use>
                   </svg>
@@ -581,7 +569,7 @@
                 <p class="u-hint" id="t-locked-note"></p>
               </section>
 
-              <section class="u-panel t-changes" aria-labelledby="t-changes-title">
+              <section class="t-section t-changes" aria-labelledby="t-changes-title">
                 <h2 class="u-section-heading" id="t-changes-title" tabindex="-1">Color adjustments</h2>
                 <div id="t-changes-list"></div>
               </section>
@@ -596,7 +584,7 @@
                 <div class="t-tech__body">
                   <div id="t-failing"></div>
                   <div class="t-controls">
-                    <fieldset class="u-choice-group">
+                    <fieldset class="u-choice-group u-choice-group--plain">
                       <legend>Preview contrast</legend>
                       <label
                         ><input type="radio" name="t-contrast" value="standard" checked /> Standard</label
@@ -626,7 +614,15 @@
 
     <aside class="t-bar" id="t-bar" aria-label="Your brand colors" data-s-bottom-bar hidden>
       <span class="t-swatch t-bar__swatch" id="t-bar-swatch" role="img" aria-label="Primary color"></span>
-      <span class="t-bar__badge" id="t-bar-badge"></span>
+      <span class="t-bar__badge" id="t-bar-badge">
+        <span class="t-result" id="t-result" hidden>
+          <button type="button" class="t-result__button" id="t-result-button" aria-describedby="t-result-why">
+            <span class="u-tag" id="t-result-tag"></span>
+          </button>
+          <span class="u-tooltip" id="t-result-why" role="tooltip" popover="manual"></span>
+        </span>
+        <span class="u-tag u-tag--warn t-stale" id="t-stale">Preview out of date</span>
+      </span>
       <button type="button" class="u-button" id="t-bar-colors" data-u-sheet-open="t-form">Colors</button>
     </aside>
 
@@ -634,14 +630,16 @@
          site/data/draftline.json; tests/unit/theme-builder-layout.test.mjs checks they still match it. -->
     <template id="t-composition">
       <div class="t-composition u-stack">
-        <header class="u-shell-header t-appbar">
+        <header class="u-shell-header t-appbar" data-u-density="compact">
           <span class="t-appbar__name"
-            ><span data-t="name"></span><span class="u-dot" aria-hidden="true"></span
+            ><span data-t="name">Draftline Realty</span><span class="u-dot" aria-hidden="true"></span
           ></span>
           <span class="u-shell-header__actions">
-            <button type="button" class="u-button u-button--quiet">Buy</button>
-            <button type="button" class="u-button u-button--quiet">Sell</button>
-            <button type="button" class="u-button">Book a tour</button>
+            <span class="t-appbar__nav">
+              <a href="#buy" class="t-appbar__link">Buy</a>
+              <a href="#sell" class="t-appbar__link">Sell</a>
+            </span>
+            <button type="button" class="u-button t-appbar__cta">Book a tour</button>
           </span>
         </header>
 
@@ -666,7 +664,7 @@
           </picture>
           <div class="u-glass t-glass" data-u-material="frosted">
             <h3 class="t-glass__title">Find your next Chicago home</h3>
-            <p>Search homes, condos and two-flats from one local team.</p>
+            <p class="s-prose">Search homes, condos and two-flats from one local team.</p>
             <div class="t-search">
               <div class="u-field">
                 <label for="c-search">Neighborhood or address</label>

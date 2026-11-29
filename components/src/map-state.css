@@ -47,10 +47,17 @@
   width: 100%;
   padding: var(--u-space-5);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   overflow: hidden;
   box-shadow: var(--u-elevation-2);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-state__card {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-map-state__icon {
@@ -59,8 +66,15 @@
   width: 40px;
   height: 40px;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   color: var(--u-color-link);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-state__icon {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-map-state__message .u-eyebrow {

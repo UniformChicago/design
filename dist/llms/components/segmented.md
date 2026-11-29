@@ -52,6 +52,7 @@ List or map on a results page, for sale or for rent, monthly or yearly on a calc
 - Keep exactly one radio checked in the markup so the group has a value without script.
 - Arrow keys move and select within the group, Tab leaves it: the browser's radio behavior, unchanged.
 - For actions rather than a choice of value, use buttons, not a segmented control.
+- The track resolves `--u-radius-md` through `--u-corner-scale`; inner corners are 2px smaller than that effective radius, clamped at zero to match the border and padding.
 
 ## Customization
 

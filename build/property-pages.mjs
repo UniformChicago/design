@@ -49,6 +49,12 @@ const ROOM_NAMES = {
   "hall-bath": "Hall bath",
   "primary-bedroom": "Primary bedroom",
   "primary-bath": "Primary bath",
+  courtyard: "Courtyard",
+  balcony: "Balcony",
+  terrace: "Terrace",
+  foyer: "Entry foyer",
+  stair: "Stair & landing",
+  powder: "Powder room",
 };
 
 const slug = (text) =>
@@ -231,17 +237,14 @@ function panorama(property) {
   };
 }
 
-// A drawing of the neighborhood, not a map: blocks, a waterway and one pin, shifted per record.
-function drawnMap(property, index) {
-  const shift = (index * 37) % 60;
-  return `<svg class="u-listing__drawing" viewBox="0 0 640 320" role="img" aria-label="Drawing of ${esc(property.neighborhoodLabel)}, a fictional neighborhood. It is not a real map.">
-        <path class="u-listing__block" d="M24 24h140v96H24zM188 24h170v96H188zM382 24h100v96H382zM24 144h140v152H24zM188 144h170v70H188zM188 238h170v58H188zM382 144h100v152H382z" />
-        <path class="u-listing__water" d="M${520 + shift} -10Q${470 + shift} 120 ${540 + shift} 200T${510 + shift} 340" />
-        <g class="u-listing__pin" transform="translate(${250 + (index % 3) * 20} ${130 + (index % 2) * 20})">
-          <path d="M0 0c-14-18-22-27-22-40a22 22 0 0 1 44 0c0 13-8 22-22 40z" />
-          <circle cy="-40" r="8" />
-        </g>
-      </svg>`;
+// Locations are demonstration points shared with the map/list sample, not verified listing addresses.
+function locationMap(property, root) {
+  const cards = readFileSync(join(root, "patterns/map-list.html"), "utf8");
+  const card = cards.match(
+    new RegExp(`data-u-record="${property.id}"[\\s\\S]*?data-lat="([^" ]+)"[\\s\\S]*?data-lng="([^" ]+)"`),
+  );
+  if (!card) throw new Error(`No demonstration coordinates for ${property.id}`);
+  return `<div class="u-listing__location-map u-geo-map" data-u-listing-map data-lat="${card[1]}" data-lng="${card[2]}" tabindex="0" role="region" aria-label="Demonstration location map. Use arrow keys to pan, plus and minus to zoom."></div><p class="u-hint" data-u-location-state role="status">Loading map…</p>`;
 }
 
 function costs(property) {
@@ -342,7 +345,7 @@ export function propertyPages(root, siteUrl) {
       plan: floor.section,
       tour: walkthrough.section,
       panorama: lookAround.section,
-      map: drawnMap(property, index),
+      map: locationMap(property, root),
       costs: costs(property),
       history: history(property, deal),
       similar: similar(property, data.properties),

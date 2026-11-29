@@ -52,7 +52,7 @@ A listing page's walkthrough, shown behind a poster photo with a note on where i
 ## Customization
 
 - --u-tour-ratio
-- Strings: tour.loading, tour.offline, tour.slow, tour.title
+- Strings: tour.* (loading, offline, slow, title)
 
 ## Dependencies
 
@@ -76,35 +76,6 @@ A listing page's walkthrough, shown behind a poster photo with a note on where i
 - `u-tour__play`
 - `u-tour__note`
 
-## Markup
+## Example markup
 
-```html
-<figure class="u-tour">
-  <div class="u-tour__frame">
-    <img
-      class="u-tour__poster"
-      src="/design/gallery/img/modern_interior.jpg"
-      alt=""
-      width="800"
-      height="446"
-    />
-    <a
-      class="u-tour__load"
-      href="/design/gallery/img/sample_tour.html"
-      data-u-tour="/design/gallery/img/sample_tour.html"
-      data-u-tour-title="Sample walkthrough of the house"
-    >
-      <span class="u-tour__label"
-        ><span class="u-tour__play" aria-hidden="true"
-          ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M7 4l13 8-13 8z" /></svg></span
-        >Start the walkthrough</span
-      >
-    </a>
-  </div>
-  <figcaption class="u-tour__note">
-    The walkthrough loads only when you start it.
-    <a href="/design/gallery/img/sample_tour.html">Open it on its own page</a>.
-  </figcaption>
-</figure>
-```
+Read `dist/catalog/tour.markup.html` from the same installed kit, or request `get_component` with `{ id: "tour", detail: "full" }`. Load the example only when implementing this entry.

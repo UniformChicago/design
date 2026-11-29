@@ -1,9 +1,9 @@
 import { test, expect } from "@playwright/test";
-import { SITE, tabKey } from "./support/browser.mjs";
+import { SITE, showPhoneList, tabKey } from "./support/browser.mjs";
 
 // Interaction review fixes: the modal phone sheet, menu dismissal, stepper failure, the busy button and
 // right-to-left mirroring. Each test fails on the code it replaced.
-const map = SITE + "/workflows/map.html";
+const map = SITE + "/playground/examples/map-list.html";
 const phone = { width: 390, height: 844 };
 const testMapStyle = {
   version: 8,
@@ -20,6 +20,7 @@ test.describe("the phone results sheet", () => {
   test("keeps the page behind it inert: Tab never leaves the sheet", async ({ page, browserName }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
     // At peek the page beside the sheet stays usable; expanded, everything beside the sheet's ancestors is
@@ -67,6 +68,7 @@ test.describe("the phone results sheet", () => {
     await page.setViewportSize(phone);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     const sheet = page.locator(".u-map__sheet");
     const dialog = page.locator(".u-sheet__dialog");
@@ -125,6 +127,7 @@ test.describe("the phone results sheet", () => {
   test("saving from a card's menu leaves the sheet closed and the page usable", async ({ page }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').focus();
     await page.keyboard.press("Shift+F10");
     await expect(page.getByRole("menuitem", { name: "View details" })).toBeFocused();
@@ -197,7 +200,7 @@ test.describe("stepper completion", () => {
   test("a rejected wait shows the error, leaves the busy state and dispatches uniform:submit-error", async ({
     page,
   }) => {
-    await page.goto(SITE + "/workflows/");
+    await page.goto(SITE + "/playground/examples/multi-step-intake.html");
     await page.locator(".u-intake__choice:has(input[value=Buy])").click();
     const next = page.locator("#next");
     await next.click();
@@ -235,7 +238,7 @@ test.describe("stepper completion", () => {
 
 test.describe("busy button", () => {
   test("looks different from disabled, including in forced colors", async ({ page, browserName }) => {
-    await page.goto(SITE + "/workflows/states.html");
+    await page.goto(SITE + "/playground/examples/component-states.html");
     const busy = page.getByRole("button", { name: "Saving…" });
     const ring = () =>
       busy.evaluate((element) => {

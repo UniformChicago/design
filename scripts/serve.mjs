@@ -27,10 +27,21 @@ createServer(async (req, res) => {
   );
   const path = clean.endsWith("/") ? clean + "index.html" : clean;
   try {
-    const body = await readFile(join(ROOT, path));
+    let body;
+    let filePath = path;
+    try {
+      body = await readFile(join(ROOT, filePath));
+    } catch (err) {
+      if (err.code === "EISDIR") {
+        filePath = join(path, "index.html");
+        body = await readFile(join(ROOT, filePath));
+      } else {
+        throw err;
+      }
+    }
     // An exact length lets the browser tell a complete response from one cut short under load.
     res.writeHead(200, {
-      "Content-Type": TYPES[extname(path)] ?? "application/octet-stream",
+      "Content-Type": TYPES[extname(filePath)] ?? "application/octet-stream",
       "Content-Length": body.length,
     });
     res.end(body);

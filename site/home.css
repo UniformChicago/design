@@ -38,12 +38,15 @@ body:has(> .h-main) > #s-status {
   align-items: stretch;
 }
 .h-demo__stage {
+  --h-demo-inset: var(--u-space-4);
+  --h-demo-inner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--u-space-5);
-  padding: var(--u-space-4);
+  padding: var(--h-demo-inset);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
+  /* Keep the frame offset tied to its inner surfaces and border. */
+  border-radius: calc(var(--h-demo-inner-radius) + var(--h-demo-inset) + 1px);
   background: var(--u-color-surface);
 }
 .h-run__chat {
@@ -120,7 +123,7 @@ body:has(> .h-main) > #s-status {
   grid-template-rows: auto minmax(0, 1fr);
   overflow: hidden;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
+  border-radius: var(--h-demo-inner-radius);
   background: var(--u-color-surface-raised);
 }
 .h-window__tabs {
@@ -139,7 +142,6 @@ body:has(> .h-main) > #s-status {
 }
 .h-window:not([data-h-pane]) [data-h-tab="2"],
 .h-window[data-h-pane="0"] [data-h-tab="0"],
-.h-window[data-h-pane="1"] [data-h-tab="1"],
 .h-window[data-h-pane="2"] [data-h-tab="2"] {
   color: var(--u-color-on-surface);
   box-shadow: inset 0 -1px var(--u-color-border-strong);
@@ -156,8 +158,12 @@ body:has(> .h-main) > #s-status {
   margin: 0;
   transition: opacity var(--u-motion-duration-base) var(--u-motion-easing-enter);
 }
-.h-window:not([data-h-pane="0"]) .h-term,
-.h-window:not([data-h-pane="1"]) .h-code,
+@media (max-width: 47.99em) {
+  .h-window:not([data-h-pane="0"]) .h-term {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 .h-window[data-h-pane]:not([data-h-pane="2"]) .h-run__view {
   opacity: 0;
   visibility: hidden;
@@ -388,7 +394,7 @@ body:has(> .h-main) > #s-status {
     grid-column: 2;
     grid-row: 2;
     align-self: center;
-    padding-inline-start: var(--u-space-5);
+    padding-inline-start: var(--h-demo-inset);
     border-inline-start: 1px solid var(--u-color-border);
   }
   .h-kit-links > .s-resource-footer {
@@ -423,7 +429,7 @@ body:has(> .h-main) > #s-status {
   display: none;
 }
 
-@media (min-width: 70em) {
+@media (min-width: 48em) {
   .h-window__tabs {
     display: block;
     position: relative;
@@ -442,28 +448,13 @@ body:has(> .h-main) > #s-status {
     display: none;
   }
   .h-preview-heading {
-    display: flex;
-    align-items: center;
-    position: absolute;
-    inset-block: 0;
-    inset-inline-end: 0;
-    inline-size: 50%;
-    padding-inline: var(--u-space-4);
-    border-inline-start: 1px solid var(--u-color-border);
-    opacity: 0;
-    visibility: hidden;
-    /* lint-allow physical: --h-drawer-shift mirrors the inline-end drawer under :dir(rtl). */
-    transform: translateX(var(--h-drawer-shift, 100%));
-    transition:
-      transform var(--u-motion-duration-slow) var(--u-motion-easing-enter),
-      opacity var(--u-motion-duration-slow) var(--u-motion-easing-enter);
+    display: none !important;
   }
   .h-window__body {
     display: block;
     position: relative;
   }
-  .h-window__body > .h-term,
-  .h-window__body > .h-code {
+  .h-window__body > .h-term {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
@@ -483,25 +474,20 @@ body:has(> .h-main) > #s-status {
       transform var(--u-motion-duration-slow) var(--u-motion-easing-enter),
       opacity var(--u-motion-duration-slow) var(--u-motion-easing-enter);
   }
-  .h-main .h-window[data-h-pane="2"] .h-run__view,
-  .h-window[data-h-pane="2"] .h-preview-heading {
+  .h-main .h-window[data-h-pane="2"] .h-run__view {
     opacity: 1;
     visibility: visible;
     transform: none;
   }
-  .h-window[data-h-pane="2"] .h-editor-heading,
-  .h-window[data-h-pane="2"] .h-term,
-  .h-window[data-h-pane="2"] .h-code {
+  .h-window[data-h-pane="2"] .h-term {
     inline-size: 50%;
   }
-  .h-window[data-h-editor="terminal"] .h-term,
-  .h-window:not([data-h-editor]) .h-term,
-  .h-window[data-h-editor="source"] .h-code {
-    opacity: 1;
-    visibility: visible;
+  .h-window .h-term,
+  .h-window[data-h-pane="2"] .h-term {
+    opacity: 1 !important;
+    visibility: visible !important;
   }
-  .h-window[data-h-editor="terminal"] [data-h-tab="0"],
-  .h-window[data-h-editor="source"] [data-h-tab="1"] {
+  .h-window [data-h-tab="0"] {
     color: var(--u-color-on-surface);
     box-shadow: inset 0 -1px var(--u-color-border-strong);
   }
@@ -524,9 +510,6 @@ body:has(> .h-main) > #s-status {
 }
 .h-kit-links__label {
   margin: 0;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  font-weight: 500;
 }
 
 .h-kit-links > .s-resource-footer {
@@ -536,6 +519,10 @@ body:has(> .h-main) > #s-status {
 @media (min-width: 60em) {
   .h-run {
     grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 0;
+  }
+  .h-run > :is(.h-run__chat, .h-start) {
+    padding-inline-end: var(--h-demo-inset);
   }
   .h-run > .h-window {
     grid-column: 1 / -1;
@@ -553,9 +540,6 @@ body:has(> .h-main) > #s-status {
 .h-kit-links__label {
   grid-column: 1;
   grid-row: 1;
-  color: var(--u-color-on-surface-muted);
-  font-size: var(--u-font-size-small);
-  font-weight: 500;
 }
 .h-main .h-kit-links > .s-resource-footer {
   grid-column: 1;
@@ -564,6 +548,7 @@ body:has(> .h-main) > #s-status {
   gap: var(--u-space-2);
 }
 .h-main .h-kit-links .s-resource {
+  border-radius: var(--h-demo-inner-radius);
   justify-content: flex-start;
   gap: var(--u-space-3);
   padding-inline: var(--u-space-3);
@@ -605,6 +590,7 @@ body:has(> .h-main) > #s-status {
   min-inline-size: 0;
 }
 .h-start__install .s-code--single {
+  border-radius: var(--h-demo-inner-radius);
   block-size: var(--h-control);
   margin: 0;
   overflow: hidden;
@@ -632,6 +618,7 @@ body:has(> .h-main) > #s-status {
   .h-run > .h-start {
     grid-column: 1;
     grid-row: 3;
+    align-self: end;
   }
   .h-run > .h-kit-links {
     grid-row: 2 / span 2;
@@ -644,5 +631,18 @@ body:has(> .h-main) > #s-status {
   }
   .h-start > .h-start__agent {
     justify-content: center;
+  }
+}
+
+/* Match the shared corner treatment while retaining the frame's equal inset. */
+@supports (corner-shape: squircle) {
+  .h-demo__stage,
+  .h-window,
+  .h-start__install .s-code--single,
+  .h-main .h-kit-links .s-resource {
+    corner-shape: var(--u-corner-shape);
+  }
+  .h-start__install .s-code-bar {
+    corner-shape: inherit;
   }
 }

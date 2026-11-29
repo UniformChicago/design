@@ -1,5 +1,7 @@
+import { createHash } from "node:crypto";
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { routes, examplePath } from "../../build/patterns.mjs";
 import { runInNewContext } from "node:vm";
 import { readFileSync, existsSync } from "node:fs";
 
@@ -8,7 +10,7 @@ const pages = [
   "components/index.html",
   "playground/index.html",
   "agent/index.html",
-  ...["index", "dashboard", "workspace", "states", "map"].map((name) => `workflows/${name}.html`),
+  ...routes.map(examplePath),
 ];
 test("all built pages expose the same page navigation and one theme control", () => {
   for (const page of pages) {
@@ -54,13 +56,15 @@ test("resource rows rotate four destinations and never link to the current page"
   }
 });
 
-test("workflows link to editable starters and retain the shared bounded workspace", () => {
-  for (const name of ["index", "dashboard", "workspace", "states", "map"]) {
-    const html = readFileSync(new URL(`../../_site/workflows/${name}.html`, import.meta.url), "utf8");
-    assert.ok(/class="[^"]*u-workbench/.test(html), name);
-    const nav = html.match(/<nav[^>]*aria-label="Playground library"[\s\S]*?<\/nav>/)?.[0];
-    assert.ok(nav?.includes("playground/#map-list"), name);
-    assert.ok(nav?.includes("playground/#status-dashboard"), name);
+test("full examples belong to the Playground without a second navigation shell", () => {
+  assert.equal(existsSync(new URL("../../_site/workflows/", import.meta.url)), false);
+  for (const route of routes) {
+    const html = readFileSync(new URL(`../../_site/${examplePath(route)}`, import.meta.url), "utf8");
+    assert.ok(html.includes('class="u-panel s-example-page"'), route.id);
+    assert.ok(html.includes(`href="../#${route.id}"`), route.id);
+    assert.ok(html.includes("Back to Playground"), route.id);
+    assert.ok(!html.includes('class="u-app__nav"'), route.id);
+    assert.ok(!html.includes("/workflows/"), route.id);
   }
 });
 
@@ -83,21 +87,24 @@ test("Component Lab ships its initial workspace and preview before JavaScript", 
 test("all full workflows are starters with canonical markup and isolated live previews", async () => {
   const { workflowStarters } = await import("../../gallery/workflow-starters.js");
   const { presets } = await import("../../gallery/presets.js");
-  assert.equal(workflowStarters.length, 6);
+  assert.equal(workflowStarters.length, 7);
   for (const starter of workflowStarters) {
     assert.equal(
       starter.markup,
       readFileSync(new URL(`../../patterns/${starter.id}.html`, import.meta.url), "utf8"),
     );
     assert.equal(presets.find((preset) => preset.id === starter.id)?.live, starter.live);
-    const preview = readFileSync(new URL(`../../_site/playground/${starter.live}`, import.meta.url), "utf8");
+    const preview = readFileSync(new URL(`../../_site${starter.live}`, import.meta.url), "utf8");
     assert.ok(!preview.includes("u-app__nav"), starter.id);
-    assert.ok(preview.includes('src="../../workflows/workflow.js'), starter.id);
+    assert.ok(preview.includes('src="../runtime/workflow.js'), starter.id);
     assert.ok(!/\sstyle="/.test(preview), starter.id);
-    const previewURL = new URL(`../../_site/playground/${starter.live}`, import.meta.url);
+    const previewURL = new URL(`../../_site${starter.live}`, import.meta.url);
     for (const [, ref] of preview.matchAll(/(?:src|href)="([^"]+)"/g)) {
       if (/^(?:https?:|#)/.test(ref)) continue;
-      assert.ok(existsSync(new URL(ref.split("?")[0], previewURL)), `${starter.id}: missing ${ref}`);
+      const local = ref.startsWith("/")
+        ? new URL(`../../_site${ref.split(/[?#]/)[0]}`, import.meta.url)
+        : new URL(ref.split(/[?#]/)[0], previewURL);
+      assert.ok(existsSync(local), `${starter.id}: missing ${ref}`);
     }
     if (starter.id === "map-list") {
       assert.ok(preview.indexOf("dist/design.css") < preview.indexOf("dist/map.css"));
@@ -155,4 +162,19 @@ test("current Playground link cancels redundant navigation and preserves modifie
   location.pathname = "/";
   click(event);
   assert.equal(cancelled, 6);
+});
+
+test("Playground module fingerprints include the current registry transitively", () => {
+  for (const [parent, child] of [
+    ["playground.js", "presets.js"],
+    ["presets.js", "workflow-starters.js"],
+  ]) {
+    const dir = new URL("../../_site/playground/", import.meta.url);
+    const source = readFileSync(new URL(parent, dir), "utf8");
+    const expected = createHash("sha256")
+      .update(readFileSync(new URL(child, dir)))
+      .digest("hex")
+      .slice(0, 10);
+    assert.ok(source.includes(`from "./${child}?v=${expected}"`), `${parent} must load the current ${child}`);
+  }
 });

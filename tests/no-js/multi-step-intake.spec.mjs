@@ -3,7 +3,7 @@ import { SITE } from "../support/browser.mjs";
 
 // The intake is one complete page without scripts: every question shows, native validation guards the submit,
 // and the form submits normally. The stepper only hides steps once it has mounted.
-const url = SITE + "/workflows/";
+const url = SITE + "/playground/examples/multi-step-intake.html";
 
 test("every question is visible and nothing a scripted page reveals is hidden", async ({ page }) => {
   await page.goto(url);
@@ -43,7 +43,7 @@ test("the form submits natively with every answer", async ({ page }) => {
   await page.locator("#email").fill("wren@example.com");
   await page.locator("#consent").check();
   let request;
-  await page.route("**/dashboard.html*", async (route) => {
+  await page.route("**/status-dashboard.html*", async (route) => {
     request = route.request();
     await route.fulfill({ contentType: "text/html", body: "<p>received</p>" });
   });

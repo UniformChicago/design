@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { exampleMarkup } from "./example-assets.mjs";
 // Builds the docs site (design.uniformrealestate.com) into _site/ from site/:
 //   <!--code:LANG ... -->   a highlighted code block with a copy button
 //   <!--example:NAME-->     site/examples/NAME.html rendered live, then shown as code
@@ -11,7 +12,8 @@ import { join, dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { icon } from "../site/icons.js";
 import { loadIcons, browserPage } from "./icons.mjs";
-import { routes } from "./patterns.mjs";
+import { routes, examplePath, previewPath } from "./patterns.mjs";
+import { publishPlaygroundExamples } from "./playground-examples.mjs";
 import { propertyPages } from "./property-pages.mjs";
 import { presets } from "../gallery/presets.js";
 import {
@@ -82,16 +84,16 @@ const codeBlock = (code, lang) => {
   const isSingle = !code.includes("\n");
   const id = `code-${++codeId}`;
   if (isSingle) {
-    return `<div class="s-code s-code--single"><div class="s-code-bar"><span>${lang}</span></div><pre tabindex="0" aria-label="${lang} code"><code id="${id}">${highlight(code, lang)}</code></pre><button type="button" class="s-copy" data-copy data-copy-from="${id}" aria-label="Copy code" title="Copy code" hidden>${icon("copy")}</button></div>`;
+    return `<div class="s-code s-code--single u-code-block u-code-block--command"><div class="s-code-bar u-code-block__bar"><span>${lang}</span></div><pre tabindex="0" aria-label="${lang} code"><code id="${id}">${highlight(code, lang)}</code></pre><button type="button" class="s-copy" data-copy data-copy-from="${id}" aria-label="Copy code" title="Copy code" hidden>${icon("copy")}</button></div>`;
   }
-  return `<div class="s-code"><div class="s-code-bar"><span>${lang}</span><button type="button" class="s-copy" data-copy data-copy-from="${id}" aria-label="Copy code" title="Copy code" hidden>${icon("copy")}</button></div><pre tabindex="0" aria-label="${lang} code"><code id="${id}">${highlight(code, lang)}</code></pre></div>`;
+  return `<div class="s-code u-code-block"><div class="s-code-bar u-code-block__bar"><span>${lang}</span><button type="button" class="s-copy" data-copy data-copy-from="${id}" aria-label="Copy code" title="Copy code" hidden>${icon("copy")}</button></div><pre tabindex="0" aria-label="${lang} code"><code id="${id}">${highlight(code, lang)}</code></pre></div>`;
 };
 
 // The HTML behind a demo: a closed "Show HTML" disclosure. The copy button sits beside the summary,
 // outside the <details>, so it is visible and copies the whole source while the code is closed.
 const exampleSource = (code) => {
   const id = `code-${++codeId}`;
-  return `<div class="s-source"><details class="s-source__details"><summary>Show HTML</summary><div class="s-code"><pre tabindex="0" aria-label="html code"><code id="${id}">${highlight(code, "html")}</code></pre></div></details><button type="button" class="s-copy s-source__copy" data-copy data-copy-from="${id}" aria-label="Copy HTML" title="Copy HTML" hidden>${icon("copy")}</button></div>`;
+  return `<div class="s-source"><details class="s-source__details"><summary>Show HTML</summary><div class="s-code u-code-block u-code-block--joined"><pre tabindex="0" aria-label="html code"><code id="${id}">${highlight(code, "html")}</code></pre></div></details><button type="button" class="s-copy s-source__copy" data-copy data-copy-from="${id}" aria-label="Copy HTML" title="Copy HTML" hidden>${icon("copy")}</button></div>`;
 };
 
 // --- Token demos. Swatches and bars are classes, never inline styles, so the page stays
@@ -247,14 +249,17 @@ const semantic = STATES.map(
 );
 
 const HEADER_SVG_GH = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>`;
+const THEME_SVG_SYSTEM = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>`;
+const THEME_SVG_LIGHT = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`;
+const THEME_SVG_DARK = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>`;
 
 // Site search (build/docs-pages.mjs builds its index; site/docs-search.js runs it). The form stays hidden until the
 // script runs; the "All components" link is the same list as a plain page, and is always there.
 let searchCount = 0;
 const SEARCH_LABEL = {
-  header: "Search all pages",
-  sheet: "Search all pages from contents",
-  page: "Search all pages on this page",
+  header: "Search documentation",
+  sheet: "Search documentation from contents",
+  page: "Search documentation on this page",
 };
 function searchForm(root, where) {
   const id = `s-q-${++searchCount}`;
@@ -263,13 +268,14 @@ function searchForm(root, where) {
 const docsSearch = (root) => searchForm(root, "header");
 
 function makeHeader(root, isPlayground, current = isPlayground ? "playground" : "docs") {
+  const showSearch = current !== "starter";
   return `<header class="u-shell-header">
       <a href="${root}" class="s-brand" aria-label="Uniform Design components" title="Components"${current === "docs" ? ' aria-current="page"' : ""}
         ><img class="s-logo s-logo--dark" src="${root}dist/svg/uniform-wordmark-on-dark.svg" alt="Uniform Design" width="124" height="27" /><img class="s-logo s-logo--light" src="${root}dist/svg/uniform-wordmark-color.svg" alt="Uniform Design" width="124" height="27" /></a>
       <span class="u-tag s-version">v${version}</span>
-      <span class="u-shell-header__actions">${["docs", "components", "docs-page"].includes(current) ? docsSearch(root) : ""}
+      <span class="u-shell-header__actions">${showSearch ? docsSearch(root) : ""}
 
-        <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Switch to light theme" title="Switch to light theme" hidden><span class="s-theme-icon" aria-hidden="true"></span></button>
+        <button type="button" class="u-icon-button s-theme" id="s-theme" aria-label="Theme: System. Switch to Light." title="Theme: System. Switch to Light." data-u-state="system"><span class="s-theme-icon s-theme-icon--system" aria-hidden="true">${THEME_SVG_SYSTEM}</span><span class="s-theme-icon s-theme-icon--light" aria-hidden="true">${THEME_SVG_LIGHT}</span><span class="s-theme-icon s-theme-icon--dark" aria-hidden="true">${THEME_SVG_DARK}</span></button>
         <a class="u-icon-button" href="https://github.com/UniformChicago/design" aria-label="GitHub" title="GitHub">${HEADER_SVG_GH}</a>
       </span>
 
@@ -285,7 +291,7 @@ function resourceFooter(root, here = "", element = "footer", limit = 4) {
     ["theme/", "Theme builder", "paintbrush"],
     ["icons/", "Icons", "star"],
     ["agent/", "Agents", "message-square"],
-    ["dist/catalog.json", "Design catalog", "book-open"],
+    ["docs/", "Documentation", "book-open"],
     ["components/", "Components", "layout-grid"],
     ["playground/", "Playground", "layout-panel-left"],
   ];
@@ -335,18 +341,12 @@ const space = entries("space").map(([k, v]) => {
   demoCss.push(`.s-sq--${k} {\n  width: var(--u-space-${k});\n  height: var(--u-space-${k});\n}`);
   return `<li><span class="s-sq s-sq--${k}" aria-hidden="true"></span><span class="s-tip">space ${k} · ${esc(v.value)}</span></li>`;
 });
-const radius = entries("radius").map(([k, v]) => {
-  demoCss.push(`.s-radius--${k} {\n  border-radius: var(--u-radius-${k});\n}`);
-  return `<li><span class="s-radius s-radius--${k}" aria-hidden="true"></span><span class="s-tip">radius ${k} · ${k === "full" ? "pill" : esc(v.value)}</span></li>`;
-});
-
 // Brand marks: one card per mark with a light/dark toggle (pure CSS: the checked radio picks the preview)
 // and one "Download all" zip of every file shown.
 const svgs = readdirSync(join(ROOT, "dist/svg"));
 const MARKS = [
   ["wordmark", "Wordmark"],
   ["real-estate", "Real estate"],
-  ["transaction", "Transaction"],
   ["icon", "Symbol"],
 ].filter(([m]) => svgs.includes(`uniform-${m}-color.svg`) && svgs.includes(`uniform-${m}-on-dark.svg`));
 const markFiles = MARKS.flatMap(([m]) => [`uniform-${m}-color.svg`, `uniform-${m}-on-dark.svg`]);
@@ -449,7 +449,7 @@ const SECTIONS = {
   },
   spacing: {
     group: "foundations",
-    purpose: "The spacing and corner-radius scales.",
+    purpose: "Spacing and shared smooth corners.",
     useWhen: "you space or round something of your own",
     useInstead: "a component's own layout when one already arranges the content",
   },
@@ -929,7 +929,7 @@ const buildPage = (file, { nav, page, root, current }) => {
     .replaceAll("{{version}}", esc(version))
     .replace(/<!--code:(\w+)\n([\s\S]*?)\n\s*-->/g, (_, lang, code) => codeBlock(code, lang))
     .replace(/<!--example:([\w-]+)-->/g, (_, name) => {
-      const src = readFileSync(join(SITE, "examples", `${name}.html`), "utf8").trimEnd();
+      const src = exampleMarkup(ROOT, `site/examples/${name}.html`).trimEnd();
       const cls = STACKED.has(name) ? "s-preview s-preview--stack" : "s-preview";
       return `<div class="s-example"><div class="${cls}">${src}</div>${exampleSource(src)}</div>`;
     })
@@ -937,7 +937,6 @@ const buildPage = (file, { nav, page, root, current }) => {
     .replace("<!--semantic-->", semantic.join("\n"))
     .replace("<!--fonts-->", fonts.join("\n"))
     .replace("<!--space-->", space.join("\n"))
-    .replace("<!--radius-->", radius.join("\n"))
     .replace("<!--marks-->", marks.join("\n"))
     .replace("<!--header-->", makeHeader(root, false, current))
     .replace("<!--resources-->", resourceFooter(root, "", "nav", 6))
@@ -990,6 +989,8 @@ for (const f of [
   "icons-page.js",
   "map-demo.js",
   "docs-page.css",
+  "card-demo.js",
+  "toast-example.js",
   "docs-search.js",
   "home-links.js",
   "home.css",
@@ -1085,6 +1086,82 @@ writeFileSync(
 );
 cpSync(join(ROOT, "gallery"), join(OUT, "playground"), { recursive: true });
 
+// Starter welcome screen (/starter-astro/ and /starter/)
+const starterHtml = `<!doctype html>
+<html lang="en" data-u-brand="uniform">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Starter · Uniform Design</title>
+    <meta
+      name="description"
+      content="A web-app starting point with a shared layout, theme support, interface controls, and an editable illustration."
+    />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="../dist/uniform.css" />
+    <link rel="stylesheet" href="../shell.css" />
+    <link rel="stylesheet" href="../site.css" />
+    <script src="../theme.js"></script>
+    ${headExtras("../", "starter", false)}
+  <body class="u-root">
+    <a class="u-skip" href="#main">Skip to content</a>
+    ${makeHeader("../", false, "starter")}
+
+    <div class="u-shell-layout s-starter-layout">
+      <main id="main" class="u-shell-main">
+        <section class="s-starter-hero">
+          <div class="s-starter-intro">
+            <h1 class="u-page-title">Your web <span class="s-nowrap">app<span class="u-dot" aria-hidden="true"></span></span></h1>
+            <p class="s-starter-description">A starting point for your business, with a look you can make your own.</p>
+          </div>
+
+          <div class="s-starter-body">
+            <div class="s-starter-preview">
+              <button id="s-starter-playback" class="s-starter-stage" type="button" aria-label="Architectural walkthrough" disabled>
+                <canvas id="s-starter-canvas" class="s-starter-canvas" width="640" height="360" aria-hidden="true"></canvas>
+              </button>
+            </div>
+            <section class="s-starter-contents" aria-labelledby="starter-contents">
+              <h2 id="starter-contents" class="u-group-label">Project contents</h2>
+              <dl class="s-starter-inventory">
+                <div><dt>Appearance</dt><dd>Colors, type, light and dark</dd></div>
+                <div><dt>Layout + navigation</dt><dd>A page to make your own</dd></div>
+                <div><dt>Interface essentials</dt><dd>Forms, buttons, icons</dd></div>
+                <div><dt>Interactive illustration</dt><dd>A space to explore</dd></div>
+              </dl>
+            </section>
+          </div>
+
+          <nav class="s-starter-grid" aria-label="Starter resources">
+            <a class="s-starter-card" href="../docs/">
+              <span class="s-starter-card__title">Docs <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="s-starter-card" href="../components/">
+              <span class="s-starter-card__title">Components <span aria-hidden="true">&rarr;</span></span>
+            </a>
+            <a class="s-starter-card" href="../theme/">
+              <span class="s-starter-card__title">Theme <span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </nav>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="../shell.js"></script>
+    <script src="../starter-walkthrough.js" defer></script>
+  </body>
+</html>
+`;
+cpSync(join(ROOT, "starter/public/walkthrough.js"), join(OUT, "starter-walkthrough.js"));
+mkdirSync(join(OUT, "starter"), { recursive: true });
+writeFileSync(join(OUT, "starter/index.html"), starterHtml);
+mkdirSync(join(OUT, "starter-astro"), { recursive: true });
+writeFileSync(
+  join(OUT, "starter-astro/index.html"),
+  `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="refresh" content="0;url=../starter/"><link rel="canonical" href="${SITE_URL}/starter/"><title>Starter</title></head><body><a href="../starter/">Open the starter</a></body></html>`,
+);
+
 // Ship the initial lab as HTML; enhancement must not reveal an entire hidden page.
 const initialPreset = presets[0];
 const initialCode = initialPreset.render(initialPreset.title, initialPreset.states[0]);
@@ -1122,6 +1199,7 @@ const GLYPHS = {
     '<rect x="3" y="5" width="12" height="8" rx="2"/><rect x="18" y="5" width="12" height="8" rx="2"/><rect x="33" y="5" width="12" height="8" rx="2"/><path d="M3 21h12M18 21h12M33 21h12M3 27h8M18 27h8M33 27h8"/>',
   calculator:
     '<rect x="12" y="2" width="24" height="28" rx="3"/><path d="M16 8h16M17 15h3M22.5 15h3M28 15h3M17 21h3M22.5 21h3M28 21h3"/>',
+  "property-detail": '<path d="m3 19 21-16 21 16M9 14v22h30V14M19 36v-10h10v10"/>',
   records: '<rect x="3" y="4" width="42" height="24" rx="3"/><path d="M3 11h42M3 18h42M17 11v17"/>',
   form: '<path d="M6 7h14M6 14h36M6 22h36M6 28h12"/><rect x="26" y="25" width="16" height="5" rx="2"/>',
   empty: '<rect x="14" y="3" width="20" height="14" rx="3"/><path d="M10 24h28M17 29h14"/>',
@@ -1149,7 +1227,7 @@ const cssHash = (f) =>
 for (const preset of presets) {
   const code = preset.render(preset.title, preset.states[0]);
   const shown = preset.live
-    ? `<iframe class="g-static-frame" height="720" title="${esc(preset.name)} preview" referrerpolicy="no-referrer" src="../${esc(preset.live)}"></iframe>`
+    ? `<iframe class="g-static-frame" height="720" title="${esc(preset.name)} preview" referrerpolicy="no-referrer" src="${esc(preset.live)}"></iframe>`
     : `<div class="g-static-part">${code.replace(/ style="[^"]*"/g, "")}</div>`;
   writeFileSync(
     join(OUT, `playground/preview/${preset.id}.html`),
@@ -1195,7 +1273,7 @@ for (const p of ["playground/index.html"]) {
       "<!--component-presets-->",
       PICKER_GROUPS.map(
         ([label, live]) =>
-          `<p class="u-group-label">${label}</p><div class="g-group">${presets
+          `<p class="u-group-label">${label}</p><div class="g-group u-overflow">${presets
             .filter((preset) => Boolean(preset.live) === live)
             .map((preset) => presetLink(preset, preset === initialPreset))
             .join("")}</div>`,
@@ -1275,11 +1353,11 @@ for (const page of routes.map((route) => route.file)) {
       '<link rel="stylesheet" href="../dist/design.css" />',
       '<link rel="stylesheet" href="../dist/design.css" /><link rel="stylesheet" href="../dist/uniform.css" />',
     )
-    .replace('<script src="../workflows/theme.js"></script>', "")
     .replace(
-      "</head>",
-      `<link rel="stylesheet" href="../shell.css" /><script src="../theme.js"></script>${headExtras("../", "../playground/", false)}`,
+      '<script src="../workflows/theme.js"></script>',
+      '<link rel="stylesheet" href="../shell.css" /><script src="../theme.js"></script>',
     )
+    .replace("</head>", `${headExtras("../", "../playground/", false)}`)
     .replace(
       '<main class="u-workspace">',
       `<a class="u-skip" href="#main">Skip to content</a>${makeHeader("../", false, "agent")}<main id="main" class="u-shell-layout u-shell-main s-agent-main">`,
@@ -1287,7 +1365,7 @@ for (const page of routes.map((route) => route.file)) {
     .replace('<a href="../">Uniform Design</a>', '<p class="u-meta a-kicker">Developer resources</p>')
     .replace(
       "</body>",
-      `${resourceFooter("../", "agent/")}<script type="module" src="../shell.js"></script></body>`,
+      `${resourceFooter("../", "agent/")}<script type="module" src="../shell.js"></script><script type="module" src="../docs-search.js"></script></body>`,
     );
   writeFileSync(path, source);
 }
@@ -1301,12 +1379,40 @@ cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
 {
   const path = join(OUT, "theme/index.html");
   const cdn = JSON.parse(readFileSync(join(ROOT, "dist/cdn.json"), "utf8")).files["design.css"];
-  const source = readFileSync(path, "utf8")
+  const initial = readFileSync(path, "utf8");
+  const { SAMPLES } = await import("../site/theme/model.js");
+  const { EN } = await import("../site/theme/messages.js");
+  const initialSamples = SAMPLES.map(
+    ({ id }) =>
+      `<button type="button" class="t-sample" data-sample="${id}" aria-pressed="false" disabled><span class="t-sample__bands" aria-hidden="true">${'<span class="t-sample__band"></span>'.repeat(3)}</span><span class="t-sample__name">${esc(EN[`theme.sample.${id}`])}</span></button>`,
+  ).join("");
+  const composition = initial.match(/<template id="t-composition">([\s\S]*?)<\/template>/)[1];
+  // The first paint uses the same composition as the hydrated preview, so module/worker loading cannot collapse it.
+  const staticStage = (mode) =>
+    composition
+      .replace(/\b(id|for)="([^"]+)"/g, (_, key, value) => `${key}="${value}-${mode}"`)
+      .replace(
+        /\b(aria-labelledby|aria-describedby)="([^"]+)"/g,
+        (_, key, value) =>
+          `${key}="${value
+            .split(/\s+/)
+            .map((id) => `${id}-${mode}`)
+            .join(" ")}"`,
+      );
+  const source = initial
+    .replace('<div class="t-samples__row"></div>', `<div class="t-samples__row">${initialSamples}</div>`)
+    .replace(
+      /(<div\s+class="t-stage"\s+id="t-stage-(light|dark)"[^>]*>)\s*<\/div>/g,
+      (_, open, mode) => `${open}${staticStage(mode)}</div>`,
+    )
     .replace("{{cdn-url}}", cdn.url)
     .replace("{{cdn-integrity}}", cdn.integrity)
     .replace("<!--header-->", makeHeader("../", false, "theme"))
     .replace("<!--head-->", headExtras("../", "../playground/", false).replace(/\n\s*<\/head>$/, ""))
-    .replace("</body>", `${resourceFooter("../", "theme/")}</body>`);
+    .replace(
+      "</body>",
+      `${resourceFooter("../", "theme/")}<script type="module" src="../docs-search.js"></script></body>`,
+    );
   writeFileSync(path, source);
 }
 
@@ -1326,9 +1432,11 @@ cpSync(join(SITE, "media"), join(OUT, "media"), { recursive: true });
           '<link rel="stylesheet" href="../shell.css" />',
           '<link rel="stylesheet" href="../icons-page.css" />',
           '<script src="../theme.js"></script>',
+          '<script src="../dist/behaviors/core.js" defer></script>',
+          '<script src="../dist/behaviors/code-block.js" defer></script>',
         ].join("\n") + headExtras("../", "../playground/", false).replace(/\n\s*<\/head>$/, ""),
       header: makeHeader("../", false, "icons"),
-      footer: `${resourceFooter("../", "icons/")}<script type="module" src="../shell.js"></script><script type="module" src="../icons-page.js"></script>`,
+      footer: `${resourceFooter("../", "icons/")}<script type="module" src="../shell.js"></script><script type="module" src="../icons-page.js"></script><script type="module" src="../docs-search.js"></script>`,
     }),
   );
 }
@@ -1343,7 +1451,8 @@ const propertyShares = new Map();
 cpSync(join(SITE, "share"), join(OUT, "share"), { recursive: true });
 const mapFile = join(OUT, "workflows/map.html");
 const mapPage = readFileSync(mapFile, "utf8");
-for (const page of propertyPages(ROOT, SITE_URL)) {
+const pages = propertyPages(ROOT, SITE_URL);
+for (const page of pages) {
   const path = `workflows/property-${page.id}.html`;
   propertyShares.set(path, {
     image: page.image,
@@ -1357,20 +1466,24 @@ for (const page of propertyPages(ROOT, SITE_URL)) {
     mapPage
       .replace(/<title>[^<]*<\/title>/, `<title>${esc(page.title)} · Uniform Design</title>`)
       .replace("</head>", `<meta name="description" content="${esc(page.description)}"></head>`)
-      // The detail page draws no live map: no tile service, no map script, no map styles.
-      .replace('<link rel="stylesheet" href="../dist/maplibre-gl.css" />', "")
-      .replace(
-        /<script src="\.\.\/dist\/map-list\.js"><\/script>|<script src="\.\.\/dist\/maplibre\.js"><\/script>|<script type="module" src="map-preview\.js"><\/script>/g,
-        "",
-      )
-      .replace(/connect-src [^;]*;/, "connect-src 'none';")
-      .replace(/img-src [^;]*;/, "img-src 'self';")
+      .replace('src="map-preview.js"', 'src="listing-map.js"')
       .replace(
         /(<main id="main" class="u-workspace">)[\s\S]*(<\/main>)/,
         (_, open, close) => `${open}${page.body}${close}`,
       ),
   );
 }
+writeFileSync(
+  join(OUT, "workflows/property-detail.html"),
+  mapPage
+    .replace(/<title>[^<]*<\/title>/, `<title>${esc(pages[0].title)} · Uniform Design</title>`)
+    .replace("</head>", `<meta name="description" content="${esc(pages[0].description)}"></head>`)
+    .replace('src="map-preview.js"', 'src="listing-map.js"')
+    .replace(
+      /(<main id="main" class="u-workspace">)[\s\S]*(<\/main>)/,
+      (_, open, close) => `${open}${pages[0].body}${close}`,
+    ),
+);
 // Reference pages: /docs/<id>/ for every catalog entry, the /docs/ index and the search index.
 const docsShell = {
   routes,
@@ -1381,7 +1494,7 @@ const docsShell = {
   head: (root) => headExtras(root, `${root}playground/`, false),
   header: (root) => makeHeader(root, false, "docs-page"),
   footer: (root, menu) =>
-    `${resourceFooter(root)}${menu ? `<script src="${root}dist/context-menu.js" defer></script>` : ""}<script type="module" src="${root}shell.js"></script><script src="${root}dist/interactions.js" defer></script><script type="module" src="${root}docs.js"></script><script type="module" src="${root}docs-search.js"></script>`,
+    `${resourceFooter(root, "docs/")}${menu ? `<script src="${root}dist/context-menu.js" defer></script>` : ""}<script type="module" src="${root}shell.js"></script><script src="${root}dist/interactions.js" defer></script><script type="module" src="${root}docs.js"></script><script type="module" src="${root}docs-search.js"></script>`,
 };
 mkdirSync(join(OUT, "docs"));
 for (const model of docModels) {
@@ -1469,10 +1582,12 @@ for (const p of [
   writeFileSync(file, html.replace("</head>", `${tags.join("\n    ")}\n  </head>`));
 }
 
+const publishedExamples = publishPlaygroundExamples({ out: OUT, routes, siteUrl: SITE_URL });
+
 // Cache-busting: every local CSS/JS/SVG reference gets ?v=<content hash>. GitHub Pages caches files
 // for 10 minutes under fixed URLs, so without this a fresh page can run last release's CSS and JS.
-// Module imports are rewritten before the HTML, so a changed dependency also changes its importer's
-// hash. (Imported modules import nothing themselves.)
+// Module imports are rewritten in dependency order before HTML, so a changed child also changes its
+// importer’s fingerprint.
 const hashOf = (path) => createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 10);
 const bust = (file, pattern) => {
   const src = readFileSync(file, "utf8");
@@ -1486,30 +1601,43 @@ const bust = (file, pattern) => {
 };
 const IMPORT = /(from ")(\.\.?\/[^"?#]+\.m?js)(")/g;
 const ATTR = /((?:href|src)=")([^"?#]+\.(?:css|m?js|svg))(")/g;
-for (const dir of [
-  OUT,
-  join(OUT, "playground"),
-  join(OUT, "agent"),
-  join(OUT, "theme"),
-  join(OUT, "workflows"),
-])
-  for (const f of readdirSync(dir).filter((f) => /\.m?js$/.test(f))) bust(join(dir, f), IMPORT);
+const siteModules = new Set(
+  [
+    OUT,
+    join(OUT, "playground"),
+    join(OUT, "agent"),
+    join(OUT, "theme"),
+    publishedExamples.runtimeDir,
+  ].flatMap((dir) =>
+    readdirSync(dir)
+      .filter((file) => /\.m?js$/.test(file))
+      .map((file) => join(dir, file)),
+  ),
+);
+const fingerprinted = new Set();
+function fingerprintModule(file, visiting = new Set()) {
+  if (fingerprinted.has(file) || visiting.has(file)) return;
+  visiting.add(file);
+  for (const [, , ref] of readFileSync(file, "utf8").matchAll(IMPORT)) {
+    const dependency = resolve(dirname(file), ref);
+    if (siteModules.has(dependency)) fingerprintModule(dependency, visiting);
+  }
+  visiting.delete(file);
+  bust(file, IMPORT);
+  fingerprinted.add(file);
+}
+// Fingerprint children first: presets imports the registry, and the Playground imports presets.
+for (const file of siteModules) fingerprintModule(file);
 for (const p of [
   "index.html",
   "components/index.html",
   "playground/index.html",
   ...presets.map((preset) => `playground/preview/${preset.id}.html`),
-  "workflows/index.html",
-  "workflows/dashboard.html",
-  "workflows/workspace.html",
-  "workflows/states.html",
-  "workflows/map.html",
-  "workflows/calculator.html",
+  ...publishedExamples.htmlFiles,
   "agent/index.html",
   "theme/index.html",
   "icons/index.html",
   ...DOC_PAGES,
-  ...routes.map((route) => `workflows/previews/${route.file}`),
 ])
   bust(join(OUT, p), ATTR);
 console.log(`_site/ built for v${version}`);

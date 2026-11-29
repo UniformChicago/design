@@ -14,6 +14,8 @@
 
 /* Align native checkboxes with their labels for mouse and touch alike. */
 .u-task-list label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
   display: flex;
   align-items: center;
   gap: var(--u-space-2);
@@ -36,8 +38,15 @@
   padding: var(--u-space-3);
   background: var(--u-color-surface);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   gap: var(--u-space-4);
+}
+
+@supports (corner-shape: squircle) {
+  .u-task-list li {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-task-list strong {

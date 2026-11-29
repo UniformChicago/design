@@ -5,7 +5,7 @@ import { SITE } from "./support/browser.mjs";
 
 // The property detail pattern: one page per record of the shared example dataset (u-listing).
 const data = JSON.parse(readFileSync(new URL("../site/data/draftline.json", import.meta.url), "utf8"));
-const page_ = (id) => `${SITE}/workflows/property-${id}.html`;
+const page_ = (id) => `${SITE}/playground/examples/property-${id}.html`;
 const usd = (n) => `$${new Intl.NumberFormat("en-US").format(n)}`;
 const bungalow = data.properties.find((p) => p.id === "bungalow");
 
@@ -143,7 +143,7 @@ test("a mosaic photo opens the viewer with its sample label", async ({ page }) =
   await page.locator(".u-listing__mosaic a").nth(1).click();
   const viewer = page.locator("#photo-viewer");
   await expect(viewer).toBeVisible();
-  await expect(viewer.locator(".u-viewer__count")).toContainText("2 of 3");
+  await expect(viewer.locator(".u-viewer__count")).toContainText("2 of 5");
   await page.keyboard.press("Escape");
   await expect(page.locator(".u-listing__mosaic a").nth(1)).toBeFocused();
 });
@@ -183,31 +183,30 @@ test("the actions are a bar at the bottom of a phone and a sticky rail from 1280
   await expect(rail.getByRole("link", { name: "Request a showing" })).toBeInViewport();
 });
 
-test("Back to results restores the filters the person had", async ({ page }) => {
+test("closing property details preserves the result filters", async ({ page }) => {
   await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
     route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
   );
-  await page.goto(`${SITE}/workflows/map.html`);
-  await page.getByLabel("Home type", { exact: true }).selectOption("House");
-  await expect(page.locator("[data-u-map-count]")).toHaveText("2 homes");
-  await page.locator('[data-u-select="bungalow"]').click();
-  await page.getByRole("link", { name: "View full details" }).click();
-  await expect(page).toHaveURL(page_("bungalow"));
-  await page.getByRole("link", { name: "Back to results" }).click();
-  await expect(page).toHaveURL(`${SITE}/workflows/map.html`);
-  await expect(page.getByLabel("Home type", { exact: true })).toHaveValue("House");
-  await expect(page.locator("[data-u-map-count]")).toHaveText("2 homes");
+  await page.goto(`${SITE}/playground/#map-list`);
+  const live = page.frameLocator("#live-preview");
+  await live.getByLabel("Home type", { exact: true }).selectOption("House");
+  await expect(live.locator("[data-u-map-count]")).toHaveText("2 homes");
+  if ((await page.locator("#live-preview").evaluate((el) => el.clientWidth)) < 1024)
+    await live.locator('[data-u-map-view="list"]').check({ force: true });
+  await live.locator('[data-u-select="bungalow"]').click();
+  await expect(live.locator("[data-u-selection-title]")).toHaveText(bungalow.name);
+  const close = live.locator("[data-u-map-back], [data-u-map-dismiss]").first();
+  if (await close.isVisible()) await close.click();
+  await expect(live.getByLabel("Home type", { exact: true })).toHaveValue("House");
+  await expect(live.locator("[data-u-map-count]")).toHaveText("2 homes");
 });
 
-test("a card's link opens the property page without script", async ({ page }) => {
-  await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
-    route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
-  );
-  await page.goto(`${SITE}/workflows/map.html`);
+test("a card links to its shareable property state in Playground", async ({ page }) => {
+  await page.goto(`${SITE}/playground/examples/map-list.html`);
   const hrefs = await page
     .locator(".u-map__results .u-card__link")
     .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
-  expect(hrefs.sort()).toEqual(data.properties.map((p) => `property-${p.id}.html`).sort());
+  expect(hrefs.sort()).toEqual(data.properties.map((p) => `/playground/#map-list/property-${p.id}`).sort());
 });
 
 for (const width of [320, 390]) {
@@ -249,18 +248,14 @@ test("the page works with scripts off: the link to the agent's section, the room
   await context.close();
 });
 
-test("navigation works with View Transitions switched off", async ({ page }) => {
-  await page.addInitScript(() => {
-    Object.defineProperty(document, "startViewTransition", { configurable: true, value: undefined });
-  });
-  await page.route("https://tiles.openfreemap.org/styles/*", (route) =>
-    route.fulfill({ json: { version: 8, sources: {}, layers: [] } }),
+test("property overlays work without View Transitions", async ({ page }) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(document, "startViewTransition", { configurable: true, value: undefined }),
   );
-  await page.goto(`${SITE}/workflows/map.html`);
-  await page.locator('[data-u-select="condo"]').click();
-  await expect(page.locator("[data-u-selection-title]")).toHaveText("The Lakeshore Mid-Rise Residence");
-  await page.getByRole("link", { name: "View full details" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("The Lakeshore Mid-Rise Residence");
-  await page.getByRole("link", { name: "Back to results" }).click();
-  await expect(page.locator("[data-u-map-count]")).toHaveText("5 homes");
+  await page.goto(`${SITE}/playground/#map-list/property-condo`);
+  await expect(page.frameLocator("#property-frame").locator(".u-listing__title")).toHaveText(
+    "The Lakeshore Mid-Rise Residence",
+  );
+  await page.getByRole("button", { name: "Close property details", exact: true }).click();
+  await expect(page.locator("#property-detail")).not.toBeVisible();
 });

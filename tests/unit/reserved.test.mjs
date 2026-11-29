@@ -14,6 +14,7 @@ test("glass names are reserved in the published catalog", () => {
     "--u-glass-blur",
     "--u-glass-saturation",
     "--u-glass-radius",
+    "--u-glass-shape",
   ]);
 });
 

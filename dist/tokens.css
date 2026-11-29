@@ -67,6 +67,8 @@
   --u-z-modal: 1000;
   --u-target-coarse: 44px;
   --u-target-fine: 24px;
+  --u-corner-scale-rounded: 1;
+  --u-corner-scale-smooth: 2;
 }
 :where(:root),
 [data-u-brand="neutral"] {
@@ -214,6 +216,9 @@
   --u-light-more-color-neutral-container: #eceff2;
   --u-dark-color-neutral-container: #151618;
   --u-dark-more-color-neutral-container: #151618;
+  --u-radius-sm: 4px;
+  --u-radius-md: 6px;
+  --u-radius-lg: 10px;
 }
 :where(:root) {
   --u-mode-light:  ;

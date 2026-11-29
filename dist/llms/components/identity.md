@@ -50,7 +50,7 @@ The listing agent, the buyer on an offer, the lender or the title company on a t
 - Name
 - Relationship
 - Avatar initials
-- Avatar size (--u-avatar-size, default 40px; stays a circle)
+- Avatar size (--u-avatar-size, default 40px; shares the standard smooth corners)
 
 ## Dependencies
 

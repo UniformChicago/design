@@ -1,3 +1,4 @@
+import { exampleMarkup } from "./example-assets.mjs";
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { startMarkdown } from "./agent-guide.mjs";
 import {
@@ -128,10 +129,7 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
         throw new Error(`${item.id}: missing ${key}`);
     if (!/^(site\/examples|catalog\/examples|patterns)\/[\w-]+\.html$/.test(item.source))
       throw new Error(`Unsafe source: ${item.source}`);
-    item.markup = readFileSync(`${root}/${item.source}`, "utf8").replaceAll(
-      "../gallery/img/",
-      "/design/gallery/img/",
-    );
+    item.markup = exampleMarkup(root, item.source).replaceAll("../gallery/img/", "/design/gallery/img/");
     for (const match of item.markup.matchAll(/class="([^"]*)"/g))
       for (const cls of match[1].split(/\s+/))
         if (cls.startsWith("u-") && !css.includes(`.${cls}`))
@@ -145,6 +143,16 @@ export function buildCatalog(root, source, css, tokens, { internal = [] } = {}) 
         ),
       ),
     ];
+  }
+  // A source-backed foundation has a real standalone example, just like a component.
+  for (const item of source.foundations.filter((item) => item.source)) {
+    if (!/^(site\/examples|catalog\/examples)\/[\w-]+\.html$/.test(item.source))
+      throw new Error(`Unsafe source: ${item.source}`);
+    item.markup = exampleMarkup(root, item.source);
+    for (const match of item.markup.matchAll(/class="([^"]*)"/g))
+      for (const cls of match[1].split(/\s+/))
+        if (cls.startsWith("u-") && !css.includes(`.${cls}`))
+          throw new Error(`${item.id}: unknown class ${cls}`);
   }
   // Recipes: named markup examples beside an entry's main markup, written as a string or an array of
   // lines. Every u-* class in one must exist, like the main markup.

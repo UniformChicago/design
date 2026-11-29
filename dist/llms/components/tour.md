@@ -52,7 +52,7 @@ A listing page's walkthrough, shown behind a poster photo with a note on where i
 ## Customization
 
 - --u-tour-ratio
-- Strings: tour.loading, tour.offline, tour.slow, tour.title
+- Strings: tour.* (loading, offline, slow, title)
 
 ## Dependencies
 

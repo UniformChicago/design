@@ -148,9 +148,18 @@
     min-block-size: 100%;
     padding-block-start: 0;
     padding-block-end: max(var(--u-space-5), env(safe-area-inset-bottom));
-    border-radius: var(--u-radius-lg) var(--u-radius-lg) 0 0;
+    --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale))
+      calc(var(--u-radius-lg) * var(--u-corner-scale)) 0 0;
+    border-radius: var(--u-corner-radius);
+    --u-glass-radius: var(--u-corner-radius);
     scroll-snap-align: start;
     pointer-events: auto;
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-sheet__dialog > .u-sheet {
+      corner-shape: var(--u-corner-shape);
+    }
   }
 
   /* The whole scroller rises, not the sheet inside it, so the snap positions never move while it does. */
@@ -183,8 +192,15 @@
     inline-size: 40px;
     block-size: 5px;
     margin: auto;
-    border-radius: var(--u-radius-full);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
     background: var(--u-color-on-surface-muted);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-sheet__handle::before {
+      corner-shape: var(--u-corner-shape);
+    }
   }
 
   /* The close button reaches up into the bar, centered in it, and its end margin finishes the bar, so it
@@ -277,4 +293,10 @@ html:has(.u-sheet[data-u-scroll-lock][data-u-state="expanded"]) {
 .u-sheet:not(.u-sheet__dialog > .u-sheet, .u-map__sheet) > .u-overlay__header {
   margin-block: 0 var(--u-space-3);
   padding-block: 0;
+}
+
+@supports (corner-shape: squircle) {
+  .u-sheet__handle::before {
+    corner-shape: var(--u-corner-shape);
+  }
 }

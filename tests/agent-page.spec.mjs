@@ -9,6 +9,7 @@ const ROOT = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
 const html = readFileSync(new URL("../agent/index.html", import.meta.url), "utf8");
 const decode = (text) =>
   text
+    .replace(/<[^>]+>/g, "")
     .replace(/&quot;/g, '"')
     .replace(/&amp;/g, "&")
     .replace(/&lt;/g, "<")
@@ -76,11 +77,10 @@ test("copy buttons put the shown command on the clipboard", async ({ page, conte
   expect(await buttons.count()).toBeGreaterThanOrEqual(4);
   for (let i = 0; i < (await buttons.count()); i++) {
     const button = buttons.nth(i);
-    const expected = (
-      await page.locator(`#${await button.getAttribute("data-a-copy")}`).textContent()
-    ).trim();
+    const expected = await page.locator(`#${await button.getAttribute("data-a-copy")}`).textContent();
     await button.click();
     await expect(button).toHaveText("Copied");
+    await expect(page.locator("#copy-status")).toHaveText("Copied to clipboard.");
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
   }
   // Each tab carries its own command.
@@ -89,8 +89,34 @@ test("copy buttons put the shown command on the clipboard", async ({ page, conte
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain('"uniform-design"');
 });
 
+test("clipboard rejection selects the code and announces manual recovery", async ({ page }) => {
+  await page.goto(`${SITE}/agent/`);
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: {
+        writeText: async () => {
+          throw new Error("Clipboard unavailable");
+        },
+      },
+    });
+  });
+  await page.evaluate(() => {
+    document.execCommand = () => false;
+  });
+  const button = page.locator('button[data-a-copy="cmd-claude"]');
+  const source = page.locator("#cmd-claude");
+  await button.click();
+  await expect(page.locator("#copy-status")).toHaveText(
+    "Could not copy. The code is selected; use your device’s copy command.",
+  );
+  await expect(source).toBeFocused();
+  expect(await page.evaluate(() => getSelection().toString())).toBe(await source.textContent());
+  await expect(button).not.toHaveAttribute("data-u-state", "copied");
+});
+
 for (const width of [320, 390]) {
-  test(`no horizontal overflow or cut-off code at ${width}px`, async ({ page }) => {
+  test(`no page overflow and long code remains scrollable at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto(`${SITE}/agent/`);
     for (const name of ["Claude Code", "Cursor", "Other"]) {
@@ -98,7 +124,11 @@ for (const width of [320, 390]) {
       const clipped = await page.evaluate(() =>
         [...document.querySelectorAll("pre.a-code")]
           .filter((el) => el.offsetParent)
-          .filter((el) => el.scrollWidth > el.clientWidth + 1)
+          .filter(
+            (el) =>
+              el.scrollWidth > el.clientWidth + 1 &&
+              !["auto", "scroll"].includes(getComputedStyle(el).overflowX),
+          )
           .map((el) => el.id || el.textContent.slice(0, 30)),
       );
       expect(clipped, name).toEqual([]);

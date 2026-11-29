@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 import { SITE } from "./support/browser.mjs";
 import { speak, strayEnglish, clippedText } from "./locales/index.mjs";
 
-const base = SITE + "/workflows/";
+const base = SITE + "/playground/examples/";
 const testMapStyle = {
   version: 8,
   sources: {},
@@ -22,7 +22,7 @@ test.beforeEach(async ({ page }) => {
 // Each pattern is driven through the interactions that make its scripts write text.
 const patterns = {
   "multi-step intake": {
-    path: "",
+    path: "multi-step-intake.html",
     async drive(page) {
       const next = page.locator("[data-u-next]");
       await next.click();
@@ -42,7 +42,7 @@ const patterns = {
     typed: ["Buy", "3 months", "Harbor Commons", "$650,000", "Tobias Merrifield", "tobias@example.com"],
   },
   "searchable collection": {
-    path: "workspace.html",
+    path: "searchable-collection.html",
     async drive(page) {
       await page.locator("[data-u-search]").fill("certificate");
       await page.locator("[data-u-search]").fill("zzzz");
@@ -67,8 +67,12 @@ const patterns = {
     typed: ["abc"],
   },
   "map and list": {
-    path: "map.html",
+    path: "map-list.html",
     async drive(page) {
+      if (page.viewportSize()?.width < 768) {
+        const listBtn = page.locator('label:has-text("List"), [data-u-view-option="list"]').first();
+        if (await listBtn.isVisible()) await listBtn.click();
+      }
       await page.locator("[data-u-select]").first().click();
       await page.locator("[data-u-selection-save]").click();
       await page.locator("#property-kind").selectOption({ index: 1 });
@@ -115,9 +119,9 @@ for (const [name, pattern] of Object.entries(patterns))
 // Mirroring: in right-to-left the same structures swap sides.
 const mirrored = {
   // Step 1 has no Back (nothing to return to), so the count and the saved note are the pair that swaps sides.
-  "multi-step intake": ["", "[data-u-step-count]", ".u-intake__saved"],
-  "map and list": ["map.html", ".u-map__results", ".u-map__surface"],
-  calculator: ["calculator.html", ".u-calculator__prefix", "#calc-price"],
+  "multi-step intake": ["multi-step-intake.html", "[data-u-step-count]", ".u-intake__saved"],
+  "map and list": ["map-list.html", ".u-map__results", ".u-map__surface"],
+  calculator: ["calculator.html", "[data-u-currency-symbol]", "#calc-price"],
 };
 for (const [name, [path, first, second]] of Object.entries(mirrored))
   test(`${name} mirrors in right-to-left`, async ({ browser }) => {
@@ -175,18 +179,27 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
   const centre = (box) => box.x + box.width / 2;
 
   const intake = ["[data-u-step-count]", ".u-intake__saved"];
-  const calculator = [".u-calculator__prefix", "#calc-price"];
-  const map = [".u-map__results", ".u-map__surface", "[data-u-map-count]"];
+  const calculator = ["[data-u-currency-symbol]", "#calc-price"];
+  const map = ["[data-u-map-count]", ".u-map__shortlist"];
   const sheet = ["[data-u-map-dismiss]", ".u-map__sheet"];
   const select = async (page) => {
-    await page.locator("[data-u-select]").first().click();
+    if (page.viewportSize()?.width < 768) {
+      await page
+        .locator('[data-u-map-view="list"]')
+        .check({ force: true })
+        .catch(() => {});
+    }
+    await page
+      .locator(".u-map__results [data-u-select]")
+      .first()
+      .evaluate((el) => el.click());
     await page.locator("[data-u-map-dismiss]").waitFor({ state: "visible" });
   };
   for (const [path, selectors, after] of [
-    ["", intake],
+    ["multi-step-intake.html", intake],
     ["calculator.html", calculator],
-    ["map.html", map],
-    ["map.html", sheet, select],
+    ["map-list.html", map],
+    ["map-list.html", sheet, select],
   ]) {
     const ltr = await measure("english", path, selectors, after);
     const rtl = await measure("rtl", path, selectors, after);
@@ -200,6 +213,7 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
     for (const [first, second] of [
       [intake[0], intake[1]],
       [calculator[0], calculator[1]],
+      [map[0], map[1]],
     ])
       if (selectors.includes(first)) {
         expect(
@@ -231,14 +245,14 @@ test("main controls are reachable and mirrored in right-to-left on a phone", asy
 // With the catalog loaded but no language registered, English is exactly what the pages showed before.
 test("english through the catalog matches the built-in text", async ({ page }) => {
   await speak(page, "english");
-  await page.goto(base);
+  await page.goto(base + "multi-step-intake.html");
   await expect(page.locator("[data-u-step-count]")).toHaveText("Step 1 of 3 · about a minute");
   await expect(page.locator("[data-u-next]")).toHaveText("Continue");
 });
 
 test("pseudo-locale text is about 40% longer and bracketed", async ({ page }) => {
   await speak(page, "pseudo");
-  await page.goto(base);
+  await page.goto(base + "multi-step-intake.html");
   const text = await page.locator("[data-u-step-count]").textContent();
   expect(text).toMatch(/^\[.*\]$/);
   expect(text.length).toBeGreaterThan("Step 1 of 3".length * 1.4);
@@ -249,7 +263,7 @@ test("a record's zone is shown, not the viewer's", async ({ browser }) => {
   const context = await browser.newContext({ timezoneId: "Asia/Tokyo", locale: "en-US" });
   const page = await context.newPage();
   await page.addInitScript({ path: new URL("../interactions/format.js", import.meta.url).pathname });
-  await page.goto(base);
+  await page.goto(base + "multi-step-intake.html");
   const shown = await page.evaluate(() =>
     UniformFormat.dateTime("2026-10-09T14:30:00-05:00[America/Chicago]"),
   );

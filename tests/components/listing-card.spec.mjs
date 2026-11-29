@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { cardCases } from "../../build/card-demo.mjs";
 import { readFileSync } from "node:fs";
 import { example, openData, fitsWidth } from "../support/data.mjs";
 
@@ -11,7 +12,8 @@ const fix = (html) =>
     .replaceAll("/design/media/", "/site/media/")
     .replaceAll("/design/icons.svg", "/dist/icons.svg")
     .replaceAll('src="media/', 'src="/site/media/')
-    .replaceAll('href="dist/icons.svg', 'href="/dist/icons.svg');
+    .replaceAll('href="dist/icons.svg', 'href="/dist/icons.svg')
+    .replaceAll('src="listing-photo.webp"', 'src="/site/media/townhouse/exterior-480.webp"');
 const docs = fix(readFileSync(new URL("../../site/examples/property.html", import.meta.url), "utf8"));
 const catalog = fix(example("card"));
 const listings = ".u-card:has(.u-card__price)";
@@ -39,7 +41,8 @@ test("the catalog examples and the docs Property card share price type and photo
   await openData(page, `<div style="max-inline-size:25rem">${docs}</div>`);
   const b = await measure(page);
   const all = [...a, ...b];
-  expect(all.length).toBeGreaterThanOrEqual(3);
+  expect(a).toHaveLength(1);
+  expect(b).toHaveLength(1);
   for (const m of all) expect(m).toEqual(all[0]);
   expect(all[0].ratio).toBeCloseTo(4 / 3, 1);
   expect(all[0].tabular).toContain("tabular-nums");
@@ -90,14 +93,29 @@ test("the whole card is the link; the overlay save button keeps its own press", 
 
 test("the compact horizontal row uses the list proportions", async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 900 });
-  await openData(page, catalog);
-  const m = await page.locator(".u-card--horizontal .u-card__media").evaluate((el) => {
-    const r = el.getBoundingClientRect();
-    return { w: r.width, ratio: r.width / r.height };
+  await openData(page, cardCases(catalog).get("horizontal"));
+  const m = await page.locator(".u-card--horizontal").evaluate((card) => {
+    const media = card.querySelector(".u-card__media").getBoundingClientRect();
+    const body = card.querySelector(".u-card__body").getBoundingClientRect();
+    const image = card.querySelector("img").getBoundingClientRect();
+    return {
+      width: media.width,
+      mediaHeight: media.height,
+      bodyHeight: body.height,
+      imageHeight: image.height,
+    };
   });
-  expect(m.w).toBeGreaterThanOrEqual(180);
-  expect(m.w).toBeLessThanOrEqual(320);
-  expect(m.ratio).toBeCloseTo(1.6, 1);
+  expect(m.width).toBeGreaterThanOrEqual(180);
+  expect(m.width).toBeLessThanOrEqual(320);
+  expect(Math.abs(m.mediaHeight - m.bodyHeight)).toBeLessThan(1);
+  expect(Math.abs(m.imageHeight - m.mediaHeight)).toBeLessThan(1);
   await page.setViewportSize({ width: 320, height: 800 });
   expect(await fitsWidth(page)).toBe(true);
+  const stacked = await page.locator(".u-card--horizontal").evaluate((card) => {
+    const media = card.querySelector(".u-card__media").getBoundingClientRect();
+    const body = card.querySelector(".u-card__body").getBoundingClientRect();
+    return { ratio: media.width / media.height, gap: body.top - media.bottom };
+  });
+  expect(stacked.ratio).toBeCloseTo(1.6, 1);
+  expect(Math.abs(stacked.gap)).toBeLessThan(1);
 });

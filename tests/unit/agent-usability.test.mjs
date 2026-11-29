@@ -12,14 +12,14 @@ const catalog = JSON.parse(read("dist/catalog.json"));
 const entry = (id) =>
   [...catalog.foundations, ...catalog.components, ...catalog.patterns].find((e) => e.id === id);
 
-test("Start a page appears in the catalog, llms.txt, llms-full.txt and SKILL.md", () => {
+test("Start a page is available directly or through the skill's focused setup guide", () => {
   const { start } = catalog;
   assert.ok(start.html.includes('<body class="u-root">') && start.html.includes('<html lang="en">'));
   assert.ok(start.script.includes("UniformInteractions.mount(document)"));
   for (const text of [
     read("dist/llms.txt"),
     read("dist/llms-full.txt"),
-    read("skills/uniform-design/SKILL.md"),
+    read("skills/uniform-design/references/setup.md"),
   ]) {
     assert.match(text, /## Start a page/);
     assert.match(text, /behaviors\/core\.js/);
@@ -27,6 +27,7 @@ test("Start a page appears in the catalog, llms.txt, llms-full.txt and SKILL.md"
     assert.match(text, /widgets\.css/);
     assert.match(text, /UniformInteractions\.mount\(document\)/);
   }
+  assert.match(read("skills/uniform-design/SKILL.md"), /\]\(references\/setup\.md\)/);
   // Every stylesheet other than design.css is named with the entries that need it.
   assert.ok(start.stylesheets["widgets.css"].includes("slider"));
   assert.ok(start.stylesheets["map.css"].includes("map-list"));
@@ -96,7 +97,12 @@ test("field recipes show the error state and the price range; the dialog shows i
   const field = entry("field");
   const shown = field.recipes.find((r) => /error/i.test(r.title)).markup;
   assert.match(shown, /aria-invalid="true"[^>]*aria-describedby="[^"]*-error"/);
-  assert.match(shown, /<span class="u-field__error" id="offer-price-2-error">/);
+  const described = shown.match(/aria-invalid="true"[^>]*aria-describedby="([^"]+)"/)[1].split(/\s+/);
+  const errorId = shown.match(/<span class="u-field__error" id="([^"]+)">/)[1];
+  assert.ok(described.includes(errorId));
+  for (const id of described) assert.ok(shown.includes(`id="${id}"`), `${id} is present in copied markup`);
+  assert.match(shown, /class="u-field__header"/);
+  assert.match(shown, /class="u-field__control"/);
   const range = field.recipes.find((r) => /range/i.test(r.title)).markup;
   assert.equal((range.match(/data-u-number="whole"/g) || []).length, 2);
   assert.match(range, /<fieldset[\s\S]*<legend>Price<\/legend>/);
@@ -115,7 +121,7 @@ test("the AI-generated sample tag is limited to sample photos", () => {
 });
 
 test("Verify your page names both commands, their exit codes and the MCP form", () => {
-  for (const text of [read("dist/llms.txt"), read("skills/uniform-design/SKILL.md")]) {
+  for (const text of [read("dist/llms.txt"), read("skills/uniform-design/references/verification.md")]) {
     assert.match(text, /## Verify your page/);
     assert.match(text, /design lint <files or folders>/);
     assert.match(text, /design doctor <files or folders>/);

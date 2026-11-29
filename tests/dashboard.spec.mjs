@@ -5,7 +5,7 @@ import { SITE } from "./support/browser.mjs";
 import { withMetrics } from "../site/data/draftline.mjs";
 
 // "Today at Draftline": the hero decision, the figures, the states, and the words the page may not use.
-const url = SITE + "/workflows/dashboard.html";
+const url = SITE + "/playground/examples/status-dashboard.html";
 const data = withMetrics(
   JSON.parse(readFileSync(new URL("../site/data/draftline.json", import.meta.url), "utf8")),
 );

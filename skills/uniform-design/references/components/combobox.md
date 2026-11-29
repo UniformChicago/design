@@ -89,38 +89,6 @@ The location box on a search, an address on a form, a neighborhood filter.
 - `u-button`
 - `u-hint`
 
-## Markup
+## Example markup
 
-```html
-<form class="u-combobox" data-u-combobox action="#select">
-  <label for="combobox-area">Area or address</label>
-  <div class="u-search">
-    <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true">
-      <use href="dist/icons.svg#u-icon-map-pin" />
-    </svg>
-    <input
-      class="u-search__input"
-      id="combobox-area"
-      name="area"
-      type="search"
-      list="combobox-area-list"
-      autocomplete="off"
-      aria-describedby="combobox-area-hint"
-    />
-    <button class="u-icon-button u-search__clear" type="button" aria-label="Clear area" disabled>
-      <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
-    </button>
-    <button class="u-button" type="submit">Search</button>
-  </div>
-  <input type="hidden" name="area-id" data-u-combobox-value />
-  <datalist id="combobox-area-list">
-    <option value="Maple Grove Park">Neighborhood</option>
-    <option value="Canal District">Neighborhood</option>
-    <option value="Harbor Commons">Neighborhood</option>
-    <option value="Founders Square">Neighborhood</option>
-    <option value="60614">ZIP code</option>
-    <option value="412 Cedar Lane">Address</option>
-  </datalist>
-  <span class="u-hint" id="combobox-area-hint">A neighborhood, city, ZIP code or street address.</span>
-</form>
-```
+Read `dist/catalog/combobox.markup.html` from the same installed kit, or request `get_component` with `{ id: "combobox", detail: "full" }`. Load the example only when implementing this entry.

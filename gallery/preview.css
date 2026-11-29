@@ -9,14 +9,11 @@ html {
 .p-content > * {
   margin-top: 0;
 }
-.p-content:not(:has(.p-markup)) .u-field {
-  margin-block: var(--u-space-4);
-}
-.p-content:not(:has(.p-markup)) .u-table {
-  margin-top: var(--u-space-5);
-}
-.p-content:not(:has(.p-markup)) .u-button {
-  margin-top: var(--u-space-3);
+/* Component spacing comes from the kit and its composition primitives. A preview must not
+   add margins to fields, tables, callouts or buttons that copied markup will not have. */
+.p-content:not(:has(.p-markup)) .u-panel:has(#email, #password) {
+  max-width: 26rem;
+  margin-inline: auto;
 }
 @media (max-width: 30em) {
   .p-content {
@@ -33,8 +30,24 @@ html {
 .p-live .u-workspace {
   padding: var(--u-space-5);
 }
+/* These documents grow their iframe to fit content. A viewport-height map inside that iframe
+   feeds its height back into its own measurement, so the preview uses a stable canvas. */
+:is(.p-live, .p-markup) [data-u-map-list] {
+  --u-map-height: 32rem;
+}
+@media (max-width: 47.99em) {
+  :is(.p-live, .p-markup) [data-u-map-list] {
+    --u-map-height: 26rem;
+  }
+}
+@media (min-width: 64em) {
+  :is(.p-live, .p-markup) [data-u-map-list] {
+    --u-map-height: 40rem;
+  }
+}
+
 /* Starter markup is workspace content: match the live preview's workspace title scale. */
-.p-markup .u-page-title {
+.p-markup .u-page-header .u-page-title {
   max-width: 19ch;
   font-size: clamp(
     var(--u-font-size-display-1),
@@ -285,6 +298,9 @@ html::-webkit-scrollbar {
     --u-light-more-color-neutral-container: #dff2fe;
     --u-dark-color-neutral-container: #0a1820;
     --u-dark-more-color-neutral-container: #0a1820;
+    --u-radius-sm: 4px;
+    --u-radius-md: 6px;
+    --u-radius-lg: 10px;
   }
 }
 /* uniform-brand:end */

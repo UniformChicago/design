@@ -18,12 +18,13 @@ import { tokenTable, themeCss, brandCss, aliasCss, companionNames, plainTokens }
 import { emitDtcg } from "./dtcg.mjs";
 import { fallbackFaces } from "./type.mjs";
 import { renderPatterns } from "./patterns.mjs";
-import { workflowStarters, livePreview } from "./starters.mjs";
+import { workflowStarters, livePreview, validateStarter } from "./starters.mjs";
 import { agentSurfaces } from "./agent-surfaces.mjs";
 import { cdnManifest } from "./cdn.mjs";
 import { skillFiles, SKILL_DIR } from "./skill.mjs";
 import { behaviorScript, behaviorProblems, behaviorParts, behaviorDependencies } from "./behaviors.mjs";
 import { stripLineComments } from "./strip-comments.mjs";
+import { compactCssIndentation } from "./css-indent.mjs";
 import {
   loadIcons,
   sprite,
@@ -154,7 +155,9 @@ const moduleCss = (module) =>
       name,
       sources
         .filter((src) => src.module === module && src.layer === name)
-        .map((src) => strip(readFileSync(join(ROOT, "components/src", src.file), "utf8")).trim())
+        .map((src) =>
+          compactCssIndentation(strip(readFileSync(join(ROOT, "components/src", src.file), "utf8"))).trim(),
+        )
         .join("\n"),
     ),
   ).join("");
@@ -396,6 +399,10 @@ if (CHECK) {
   if (!existsSync(starterPath) || readFileSync(starterPath, "utf8") !== starterModule)
     throw new Error("Stale workflow starters; run npm run build");
 } else writeFileSync(starterPath, starterModule);
+{
+  const starterCheck = validateStarter(ROOT);
+  if (!starterCheck.pass) throw new Error(`Starter validation failed: ${starterCheck.errors.join("; ")}`);
+}
 for (const route of renderPatterns(ROOT)) {
   const previewPath = join(ROOT, "workflows/previews", route.file);
   const preview = livePreview(route);

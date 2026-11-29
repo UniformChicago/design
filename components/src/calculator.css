@@ -6,6 +6,7 @@
   gap: var(--u-space-5);
 }
 
+/* Compatibility for older copied calculator markup. New examples compose u-field anatomy. */
 .u-calculator__input {
   position: relative;
 }
@@ -27,7 +28,8 @@
   justify-content: space-between;
 }
 
-.u-calculator__label-row .u-hint {
+.u-calculator__label-row .u-hint,
+.u-calculator__percent {
   font-variant-numeric: tabular-nums;
 }
 
@@ -44,6 +46,7 @@
   color: var(--u-color-on-surface-muted);
 }
 
+/* Compatibility: new table cells use u-table__num. */
 .u-calculator__amount {
   text-align: end;
   white-space: nowrap;

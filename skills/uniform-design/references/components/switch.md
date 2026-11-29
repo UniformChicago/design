@@ -67,30 +67,6 @@ Alerts for new listings, show sold homes on the map, email me about price drops.
 - `u-switch__input`
 - `u-switch__track`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-stack">
-  <label class="u-switch"
-    ><input class="u-switch__input" type="checkbox" role="switch" name="alerts" checked /><span
-      class="u-switch__track"
-      aria-hidden="true"
-    ></span>
-    Email me new listings</label
-  >
-  <label class="u-switch"
-    ><input class="u-switch__input" type="checkbox" role="switch" name="sms" /><span
-      class="u-switch__track"
-      aria-hidden="true"
-    ></span>
-    Text me about showings</label
-  >
-  <label class="u-switch"
-    ><input class="u-switch__input" type="checkbox" role="switch" name="calls" disabled /><span
-      class="u-switch__track"
-      aria-hidden="true"
-    ></span>
-    Phone calls (unavailable)</label
-  >
-</div>
-```
+Read `dist/catalog/switch.markup.html` from the same installed kit, or request `get_component` with `{ id: "switch", detail: "full" }`. Load the example only when implementing this entry.

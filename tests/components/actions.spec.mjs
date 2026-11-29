@@ -142,3 +142,62 @@ test("on a coarse pointer every segment is at least 44px tall, in the compact de
   for (const label of await page.locator(".u-segmented__option").all())
     expect((await label.boundingBox()).height).toBeGreaterThanOrEqual(43.5);
 });
+
+for (const mode of ["light", "dark"]) {
+  test(`link and native buttons share variant colors in ${mode} mode`, async ({ page, isMobile }) => {
+    test.skip(isMobile, "Hover parity requires a fine pointer");
+    const variants = ["", "u-button--quiet", "u-button--danger"];
+    await openControls(page, {
+      html: `lang="en" data-u-theme="${mode}"`,
+      body: variants
+        .map(
+          (variant, i) =>
+            `<button id="native-${i}" class="u-button ${variant}">Action</button><a id="link-${i}" class="u-button ${variant}" href="#destination">Action</a>`,
+        )
+        .join(""),
+    });
+    const colors = (locator) =>
+      locator.evaluate((el) => {
+        const css = getComputedStyle(el);
+        return [css.color, css.backgroundColor, css.borderTopColor];
+      });
+    for (let i = 0; i < variants.length; i++) {
+      const native = page.locator(`#native-${i}`),
+        link = page.locator(`#link-${i}`);
+      await page.mouse.move(-10, -10);
+      expect(await colors(link)).toEqual(await colors(native));
+      await native.hover();
+      await page.waitForTimeout(250);
+      const hovered = await colors(native);
+      await link.hover();
+      await page.waitForTimeout(250);
+      expect(await colors(link)).toEqual(hovered);
+    }
+  });
+}
+
+test("segmented shapes belong to the component and compose with full width", async ({ page }) => {
+  await openControls(page, { body: example("segmented") });
+  const readRadius = (locator) => locator.evaluate((el) => getComputedStyle(el).borderTopLeftRadius);
+  const tokenRadius = (name) =>
+    page.evaluate((name) => {
+      const el = document.createElement("div");
+      el.style.borderRadius =
+        name === "full" ? "var(--u-radius-full)" : "calc(var(--u-radius-md) * var(--u-corner-scale))";
+      document.body.append(el);
+      const value = getComputedStyle(el).borderTopLeftRadius;
+      el.remove();
+      return value;
+    }, name);
+  const normal = page.locator(".u-segmented").first();
+  const alias = page.locator(".u-segmented").first();
+  await alias.evaluate((el) => el.classList.add("u-segmented--pill"));
+  expect(await readRadius(normal.locator(".u-segmented__track"))).toBe(await tokenRadius("md"));
+  expect(await readRadius(normal.locator(".u-segmented__label").first())).toBe(
+    `${Math.max(0, parseFloat(await tokenRadius("md")) - 2)}px`,
+  );
+  expect(await readRadius(alias.locator(".u-segmented__track"))).toBe(await tokenRadius("md"));
+  expect(await readRadius(alias.locator(".u-segmented__label").first())).toBe(
+    `${Math.max(0, parseFloat(await tokenRadius("md")) - 2)}px`,
+  );
+});

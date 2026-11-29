@@ -1,25 +1,28 @@
 {
   "id": "status",
   "title": "Tag and status",
-  "purpose": "Label a record with a short tag; a status tag carries a colored edge and its line-icon status marker as well as its color.",
+  "purpose": "Short labels for listing facts and record status.",
   "maturity": "preview",
   "source": "site/examples/tags.html",
   "states": ["neutral", "success", "warning", "danger", "info", "long-content"],
   "requirements": [
-    "Do not infer verification or authorization from a status color.",
-    "Ledger tag: a neutral surface (--u-color-surface-raised) with a hairline border (--u-color-border), label in sentence-case sans and the normal text color. A plain u-tag has the hairline only: no edge and no marker.",
-    "u-tag--ok, u-tag--warn, u-tag--danger and u-tag--info add a 2px edge in the status color on the inline start only (it mirrors in right-to-left text) and the shared status marker, a line icon in the status color: check in a circle, triangle with !, octagon with a cross, rounded square with i. Every status keeps its own shape, so status never rests on color alone; the words carry the meaning.",
-    "The marker is the same drawing in .u-status, the status tag, the callout and the failed-request heading: pure CSS (a clip-path polygon on a 20-unit grid at a 2-unit stroke), no text characters, no image and no script. Its ink is centered on its optical center, not its box.",
-    "The system solves each status color against the tag surface to WCAG AA in every brand, mode and contrast, and the line marker as a graphic at 3:1 or better. In forced colors the border stays in the text color, the edge turns to the highlight color and the marker is drawn in the text color.",
-    "A tag never breaks inside a word: a long label wraps only between words, and a one-word tag keeps its width in a narrow table cell.",
-    "Any other element colored by a status role needs a .u-status marker, a status icon or a trend shape beside its words; the design lint (rule status-glyph) flags one that has none."
+    "Add a status modifier to the same element as `u-tag`. Its edge and marker are supplied automatically.",
+    "Write the status in the label, such as Active or Pending. The built-in marker is decorative; color is not the only way to read the status."
   ],
-  "customization": ["Text", "Status variants (ok, warn, danger, info)"],
+  "customization": [
+    "`u-tag`: a plain label, such as Corner lot.",
+    "`u-tag--neutral`: a muted edge without an icon, such as Sold.",
+    "`u-tag--ok`: a success marker, such as Active.",
+    "`u-tag--warn`: a warning marker, such as Pending.",
+    "`u-tag--danger`: a danger marker, such as Withdrawn.",
+    "`u-tag--info`: an information marker, such as Under contract."
+  ],
   "dependencies": ["design.css"],
   "limitations": [
-    "A static marker: it does not update itself, and its color or wording is not proof of verification or authorization.",
-    "A tag wider than its container wraps onto more lines; keep tags to a word or two.",
-    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+    "Tags do not update themselves. Your application changes the label and modifier when the record changes.",
+    "Keep labels short. Long labels wrap between words; an oversized single word may be clipped.",
+    "A status label does not establish verification or authorization.",
+    "VoiceOver, NVDA and real-device checks have not been recorded."
   ],
   "verification": ["npm run test:contracts", "npx playwright test tests/table-tags.spec.mjs"],
   "introduced": "1.0.0",
@@ -43,16 +46,11 @@
   ],
   "context": "The corner of a listing card, a row in a deals table, a line in the activity feed and the header of a listing page.",
   "forces": [
-    "Color catches the eye fast, yet no one should depend on color alone.",
-    "Agents want many statuses; buyers only need a few they can tell apart.",
-    "A tag must be quiet enough to sit beside a price without competing with it."
+    "Keep status readable without relying on color.",
+    "Use short labels that remain secondary to the record itself."
   ],
   "relationships": {
     "contains": []
   },
-  "whenNotToUse": [
-    "For a sentence: use a note.",
-    "For a button: a tag is not clickable.",
-    "To decorate: a tag that tells nothing new is noise."
-  ]
+  "whenNotToUse": ["For an action: use a button or link."]
 }

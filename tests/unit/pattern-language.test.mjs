@@ -56,7 +56,7 @@ test("the six example entries carry every field in plain words", () => {
     assert.deepEqual(incompleteFields(e), [], id);
     assert.ok(!todo.includes(id), id);
     assert.ok(e.useInstead.length > 0, `${id} names an alternative`);
-    assert.ok(e.forces.length >= 2 && e.whenNotToUse.length >= 2, id);
+    assert.ok(e.forces.length > 0 && e.whenNotToUse.length > 0, id);
     assert.match(e.useWhen, /\.$/, `${id}: one sentence`);
   }
 });

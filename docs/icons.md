@@ -8,8 +8,7 @@ Every icon is listed by name in `dist/icons.html`, can be searched and copied fr
 
 ```html
 <svg class="u-icon" aria-hidden="true"><use href="/path/icons.svg#u-icon-house" /></svg> Home
-<svg class="u-icon u-icon--16" aria-hidden="true"><use href="/path/icons.svg#u-icon-bed-16" /></svg> 3
-bedrooms
+<svg class="u-icon u-icon--16" aria-hidden="true"><use href="/path/icons.svg#u-icon-bed" /></svg> 3 bedrooms
 ```
 
 - Serve `icons.svg` from your own origin: an `<svg>` `<use>` cannot reference a sprite on another origin, so a page that loads the kit from a CDN copies `icons.svg` next to its own pages.

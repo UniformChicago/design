@@ -1,6 +1,6 @@
 # Search field (search)
 
-> A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
+> A search input with shared smooth corners, a search icon, a clear button and an optional submit button, legible on glass.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 

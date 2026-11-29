@@ -25,7 +25,7 @@
   "customization": [
     "Terms",
     "Values",
-    "--u-stat-min (smallest column, default 10rem)",
+    "--u-stat-min (smallest column, default 12rem)",
     "data-u-density on an ancestor"
   ],
   "dependencies": ["design.css", "format.js (only to format values)"],

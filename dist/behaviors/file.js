@@ -18,12 +18,19 @@
     });
     const DEFAULT_ACCEPT = ".pdf";
     const DEFAULT_MAX = 5 * 1024 * 1024;
-    register("file", "[data-u-file]", (field, { scope, options, listen }) => {
+    register("file", "[data-u-file]", (field, { scope, options, listen, cleanups }) => {
       const ids = (field.getAttribute("aria-describedby") || "").split(/\s+/);
       const output = ids
         .map((id) => scope.querySelector(`#${CSS.escape(id)}`))
         .find((el) => el?.getAttribute("role") === "status");
       if (!output) return;
+      const original = {
+        invalid: field.getAttribute("aria-invalid"),
+        message: field.validity?.customError ? field.validationMessage : "",
+        text: output.textContent,
+        nodes: [...(output.childNodes || [])],
+        state: output.dataset.uState,
+      };
       const t = translate(field, options);
       const accept = (field.getAttribute("accept") || DEFAULT_ACCEPT)
         .split(",")
@@ -51,7 +58,7 @@
           maximumFractionDigits: 1,
         }).format(max / (1024 * 1024)),
       });
-      listen(field, "change", () => {
+      const update = () => {
         const file = field.files?.[0];
         const valid = !file || (takes(file) && file.size <= max);
         field.setAttribute("aria-invalid", String(!valid));
@@ -68,6 +75,25 @@
                 }).format(file.size / 1024),
               })
             : t("file.rejected", limits());
+      };
+      listen(field, "change", update);
+      let resetTimer;
+      if (field.form)
+        listen(field.form, "reset", (event) => {
+          root.clearTimeout(resetTimer);
+          resetTimer = root.setTimeout(() => {
+            if (!event.defaultPrevented) update();
+          }, 0);
+        });
+      cleanups.push(() => {
+        root.clearTimeout(resetTimer);
+        field.setCustomValidity(original.message);
+        if (original.invalid === null) field.removeAttribute("aria-invalid");
+        else field.setAttribute("aria-invalid", original.invalid);
+        if (original.nodes.length) output.replaceChildren(...original.nodes);
+        else output.textContent = original.text;
+        if (original.state === undefined) delete output.dataset.uState;
+        else output.dataset.uState = original.state;
       });
     });
   });

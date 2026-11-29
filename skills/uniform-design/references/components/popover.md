@@ -70,14 +70,6 @@ A "how is this estimated?" note beside a price, a short filter group on a result
 - `u-overlay__header`
 - `u-overlay__title`
 
-## Markup
+## Example markup
 
-```html
-<button type="button" class="u-button u-button--quiet" popovertarget="popover-price">About this price</button>
-<div class="u-popover" id="popover-price" popover>
-  <header class="u-overlay__header">
-    <h2 class="u-overlay__title">About this price</h2>
-  </header>
-  <p>The example asking price, before fees. It is not an offer.</p>
-</div>
-```
+Read `dist/catalog/popover.markup.html` from the same installed kit, or request `get_component` with `{ id: "popover", detail: "full" }`. Load the example only when implementing this entry.

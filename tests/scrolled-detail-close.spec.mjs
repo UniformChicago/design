@@ -7,6 +7,7 @@ test("scrolled mobile details close without moving the preview or leaving header
   await page.goto(SITE + "/playground/#map-list");
   const preview = page.locator("#live-preview");
   const live = page.frameLocator("#live-preview");
+  await live.locator('[data-u-map-view="list"]').check({ force: true });
   const card = live.locator('[data-u-select="courtyard"]');
   await card.scrollIntoViewIfNeeded();
   const before = await preview.boundingBox();
@@ -39,7 +40,7 @@ test("a tap leaves no sticky hover and no flag, and keyboard focus is visible af
   page,
 }, info) => {
   test.skip(!info.project.use.hasTouch, "Requires a touch pointer");
-  await page.goto(SITE + "/workflows/map.html");
+  await page.goto(SITE + "/playground/examples/map-list.html");
   await page.locator("#property-kind").selectOption("House");
   const filter = page.getByRole("button", { name: "Clear", exact: true });
   const baseline = await filter.evaluate((e) => ({
@@ -66,7 +67,7 @@ test("property share pages expose photo metadata without scripts and generic pag
     ["courtyard", "courtyard/exterior-960"],
     ["bungalow", "bungalow/exterior-front-960"],
   ]) {
-    const response = await page.request.get(`${SITE}/workflows/property-${id}.html`);
+    const response = await page.request.get(`${SITE}/playground/examples/property-${id}.html`);
     expect(response.status()).toBe(200);
     const html = await response.text();
     expect(html).toContain(

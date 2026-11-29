@@ -4,6 +4,7 @@ import {
   allowClipboard,
   finger,
   pressedRules,
+  showPhoneList,
   scrollToDismissed,
   stickyHoverRules,
   tabKey,
@@ -12,7 +13,7 @@ import {
 // Native feel: finger-tracking sheets, long-press menus, pressed states, focus, scroll lock and feedback.
 // Real touch drags run only in Chromium (CDP touch events become native scrolling there). WebKit and Firefox
 // keep portable checks; what only a device can verify is listed in the build report.
-const map = SITE + "/workflows/map.html";
+const map = SITE + "/playground/examples/map-list.html";
 const phone = { width: 390, height: 844 };
 const testMapStyle = {
   version: 8,
@@ -33,11 +34,13 @@ test.describe("finger-tracking sheets", () => {
   }, info) => {
     test.skip(!realTouch(info), "Drives a real finger with Chromium touch input");
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     const sheet = page.locator(".u-map__sheet");
     const top = () => sheet.evaluate((element) => Math.round(element.getBoundingClientRect().top) + 0);
-    // It opens at its peek position; expand it, then drag.
-    await expect(sheet).toHaveAttribute("data-u-state", "peek");
+    // It opens at its peek position; wait until the rise and its snap have stopped (a scroll sent while the
+    // sheet is still rising is overwritten by it), expand it, then drag.
+    await atRest(page);
     await page.locator(".u-sheet__dialog").evaluate((element) => {
       element.scrollTo({ top: element.querySelector(".u-map__sheet").offsetTop, behavior: "instant" });
     });
@@ -84,6 +87,7 @@ test.describe("finger-tracking sheets", () => {
   }, info) => {
     test.skip(!realTouch(info), "Drives a real finger with Chromium touch input");
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     await page.locator(".u-map__sheet .u-gallery__open >> nth=0").click();
     const viewer = page.locator("#gallery-modal");
@@ -117,6 +121,7 @@ test.describe("finger-tracking sheets", () => {
   }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     const details = page.locator(".u-sheet__dialog");
     await expect(details).toHaveCSS("scroll-snap-type", "y mandatory");
@@ -139,6 +144,8 @@ test.describe("finger-tracking sheets", () => {
       height: getComputedStyle(element, "::before").height,
     }));
     expect(viewerHandle).toEqual({ width: "40px", height: "5px" });
+    // The viewer arms its dismissal once it has placed itself at the photo; dismiss only after that.
+    await expect.poll(() => viewer.evaluate((element) => element.scrollTop)).toBeGreaterThan(100);
     await viewer.evaluate(scrollToDismissed);
     await expect(viewer).toBeHidden();
   });
@@ -170,6 +177,7 @@ test.describe("finger-tracking sheets", () => {
   }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     const ids = await page
       .locator("[data-u-select]")
       .evaluateAll((all) => [...new Set(all.map((el) => el.getAttribute("data-u-select")))]);
@@ -218,6 +226,7 @@ test.describe("finger-tracking sheets", () => {
   test("one grab handle: the map's sheet and a plain u-sheet draw the same handle", async ({ page }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     // A plain sheet, mounted next to the map by the same script.
     await page.evaluate(() => {
       const scope = document.createElement("div");
@@ -274,6 +283,7 @@ test.describe("finger-tracking sheets", () => {
     await page.setViewportSize(phone);
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     const sheet = page.locator(".u-map__sheet");
     const handle = sheet.getByRole("button", { name: "Expand sheet" });
@@ -290,6 +300,7 @@ test.describe("finger-tracking sheets", () => {
   test("the grab handle and close controls are visible on phones", async ({ page }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-select="courtyard"]').click();
     const dismiss = page.locator(".u-map__dismiss");
     await expect(dismiss).toBeVisible();
@@ -322,6 +333,7 @@ test.describe("long-press context menus", () => {
     page,
   }) => {
     await page.goto(map);
+    await showPhoneList(page);
     const card = page.locator('[data-u-select="courtyard"]');
     await card.scrollIntoViewIfNeeded(); // a phone's toolbar can push the first card below the fold
     const menu = page.getByRole("menu", { name: "Property actions" });
@@ -365,6 +377,7 @@ test.describe("long-press context menus", () => {
   test("a real finger held on a card opens the menu before lifting", async ({ page }, info) => {
     test.skip(!realTouch(info), "Drives a real finger with Chromium touch input");
     await page.goto(map);
+    await showPhoneList(page);
     const card = page.locator('[data-u-select="courtyard"]');
     const menu = page.getByRole("menu", { name: "Property actions" });
     await card.scrollIntoViewIfNeeded();
@@ -385,6 +398,7 @@ test.describe("long-press context menus", () => {
     browserName,
   }) => {
     await page.goto(map);
+    await showPhoneList(page);
     const card = page.locator('[data-u-select="courtyard"]');
     await card.scrollIntoViewIfNeeded(); // a phone's toolbar can push the first card below the fold
     const menu = page.getByRole("menu", { name: "Property actions" });
@@ -451,7 +465,7 @@ test.describe("pressed states", () => {
     await pressedDiffers(page, page.locator('[data-u-record="courtyard"] .u-context-trigger'));
     const select = page.locator('[data-u-select="courtyard"]');
     await pressedDiffers(page, select, page.locator('[data-u-record="courtyard"]'));
-    await pressedDiffers(page, page.locator(".u-app__desktop-nav a:not([aria-current])").first());
+    await pressedDiffers(page, page.locator(".s-resource").first());
     await select.click({ button: "right" });
     await pressedDiffers(page, page.getByRole("menuitem", { name: "Share property" }));
   });
@@ -492,7 +506,7 @@ test.describe("pressed states", () => {
   });
 
   test("hover styles apply only where hover exists, so a tap leaves nothing stuck", async ({ page }) => {
-    for (const path of ["/workflows/map.html", "/playground/", "/", "/components/"])
+    for (const path of ["/playground/examples/map-list.html", "/playground/", "/", "/components/"])
       await test.step(path, async () => {
         await page.goto(SITE + path);
         expect(await page.evaluate(stickyHoverRules)).toEqual([]);
@@ -533,6 +547,7 @@ test.describe("focus", () => {
   }) => {
     await page.setViewportSize({ width: 320, height: 256 }); // a 1280 x 1024 window at 400% zoom
     await page.goto(map);
+    await showPhoneList(page);
     const card = page.locator('[data-u-select="courtyard"]');
     await card.focus();
     await page.keyboard.press("Enter");
@@ -593,6 +608,7 @@ test.describe("scroll lock", () => {
   }) => {
     await page.setViewportSize(phone);
     await page.goto(map);
+    await showPhoneList(page);
     await page.locator('[data-u-record="courtyard"] .u-context-trigger').click();
     await expect(page.getByRole("menu", { name: "Property actions" })).toBeVisible();
     expect(await locked(page)).toBe(false);

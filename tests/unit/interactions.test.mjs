@@ -18,6 +18,9 @@ class Element extends EventTarget {
   getAttribute(k) {
     return this.attributes[k] || null;
   }
+  removeAttribute(k) {
+    delete this.attributes[k];
+  }
   focus() {
     this.focused = true;
   }
@@ -54,7 +57,13 @@ function setup() {
       })[selector] || [],
     querySelector: (selector) => ({ "#sample": dialog, "#result": output })[selector],
   };
-  const context = vm.createContext({ CSS: { escape: (x) => x }, CustomEvent, document: scope });
+  const context = vm.createContext({
+    CSS: { escape: (x) => x },
+    CustomEvent,
+    document: scope,
+    setTimeout,
+    clearTimeout,
+  });
   vm.runInContext(behaviorSource("interactions"), context);
   return { api: context.UniformInteractions, scope, trigger, dialog, close, file, output };
 }

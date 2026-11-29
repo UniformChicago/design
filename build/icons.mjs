@@ -3,6 +3,7 @@
 // the construction spec the custom drawings are held to.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { ICON_EXAMPLES } from "./icon-examples.mjs";
 
 export const SIZES = [16, 20, 24];
 // Rendered stroke width in CSS pixels at each size; the custom drawings carry it in their own units.
@@ -217,8 +218,10 @@ export function browserPage(icons, pkg, shell) {
   const use = (icon, size) =>
     `<svg class="u-icon u-icon--${size}" aria-hidden="true"><use href="${sprite}#${symbolId(icon.name, icon.optical ? size : 24)}"/></svg>`;
   const tile = (icon) => {
+    const example = ICON_EXAMPLES[icon.name];
+    if (!example) throw new Error(`Missing usage example for icon: ${icon.name}`);
     const symbols = SIZES.map((s) => ` data-s${s}="${symbolId(icon.name, icon.optical ? s : 24)}"`).join("");
-    return `<li><a class="ip-tile" href="${files}${icon.name}.svg" data-icon="${icon.name}" data-label="${esc(icon.label)}" data-keywords="${esc(icon.keywords.join(", "))}" data-category="${icon.category}" data-category-label="${esc(categoryLabel(icon.category.replace(/-/g, " ")))}" data-source="${icon.source}"${icon.abstract ? ' data-abstract="true"' : ""}${symbols}>${use(icon, 24)}<span class="ip-tile__name">${icon.name}</span>${icon.source === "custom" ? '<span class="ip-tag">Custom</span>' : ""}</a></li>`;
+    return `<li><a class="ip-tile" href="${files}${icon.name}.svg" title="${esc(icon.name)}" data-icon="${icon.name}" data-example-kind="${example.kind}" data-example-label="${esc(example.label)}" data-label="${esc(icon.label)}" data-keywords="${esc(icon.keywords.join(", "))}" data-category="${icon.category}" data-category-label="${esc(categoryLabel(icon.category.replace(/-/g, " ")))}" data-source="${icon.source}"${icon.abstract ? ' data-abstract="true"' : ""}${symbols}><span class="ip-tile__glyph">${use(icon, 24)}</span><span class="ip-tile__name">${esc(icon.label)}</span></a></li>`;
   };
   const custom = icons.filter((i) => i.source === "custom");
   const lucide = icons.filter((i) => i.source !== "custom");
@@ -237,10 +240,10 @@ ${list.map(tile).join("\n")}
   const chip = (value, text, n, pressed = false) =>
     `<button type="button" class="ip-chip" data-category="${value}" aria-pressed="${pressed}">${text} <span class="ip-chip__n">${n}</span></button>`;
   const radio = (value, text, n, checked = false) =>
-    `<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-source" value="${value}"${checked ? " checked" : ""} /><span class="u-segmented__label">${text} <span class="ip-chip__n ip-source__n">${n}</span></span></label>`;
+    `<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-source" value="${value}"${checked ? " checked" : ""} /><span class="u-segmented__label">${text} <span class="ip-chip__n ip-source__n u-sr">${n}</span></span></label>`;
   const closeIcon = `<svg class="u-icon u-icon--20" aria-hidden="true"><use href="${sprite}#u-icon-x"/></svg>`;
-  const copyButton = (target, what, hidden) =>
-    `<button type="button" class="u-button u-button--quiet" data-copy-target="${target}" data-copy-what="${what}"${hidden ? " hidden" : ""}><span class="ip-copy__label">Copy</span></button>`;
+  const copyButton = (target, what, hidden, labelText = "Copy", primary = false) =>
+    `<button type="button" class="u-button${primary ? "" : " u-button--quiet"} ip-copy" data-copy-target="${target}" data-copy-what="${what}" data-copy-initial="${labelText}"${hidden ? " hidden" : ""}><span class="ip-copy__label u-code-block__copy-label">${labelText}</span></button>`;
   return `<!doctype html>
 <html lang="en" data-u-brand="uniform">
 <head>
@@ -254,13 +257,12 @@ ${shell.head}
 <a class="u-skip" href="#main">Skip to content</a>
 ${shell.header}
 <main id="main" class="u-shell-layout ip-main" data-sprite="${sprite}" data-files="${files}">
-<nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="${shell.root}">Home</a></li><li><a aria-current="page">Icons</a></li></ol></nav>
-<h1 class="ip-title">Icons</h1>
-<p class="ip-lede">${total} icons in one sprite: ${custom.length} drawn for real estate and ${lucide.length} from Lucide. Select an icon for its markup, sizes and license.</p>
+<h1 class="ip-title u-page-title">Icons<span class="u-dot" aria-hidden="true"></span></h1>
+<p class="ip-lede">Property glyphs and interface essentials. Inspect, compare and copy SVG.</p>
 
 
 
-<div class="ip-toolbar" id="ip-toolbar" hidden>
+<div class="ip-toolbar" id="ip-toolbar" inert>
 <div class="ip-search-row">
 <form class="u-search" id="ip-search" role="search">
 <label class="u-sr" for="ip-q">Search icons</label>
@@ -268,66 +270,94 @@ ${shell.header}
 <input class="u-search__input" id="ip-q" type="search" placeholder="Search icons" autocomplete="off" aria-keyshortcuts="/" />
 <button class="u-icon-button u-search__clear" id="ip-clear" type="button" aria-label="Clear search" hidden>${closeIcon}</button>
 </form>
-<fieldset class="u-segmented ip-source"><legend class="u-sr">Source</legend>
-<div class="u-segmented__track">
+<fieldset class="u-segmented ip-source u-overflow"><legend class="u-sr">Source</legend>
+<div class="u-segmented__track u-overflow__content">
 ${radio("all", "All", total, true)}
 ${radio("custom", "Custom", custom.length)}
 ${radio("lucide", SOURCES.lucide, lucide.length)}
 </div>
 </fieldset>
-<p class="u-sr ip-count" id="ip-count" role="status" aria-live="polite">${total} of ${total} icons</p>
+<p class="ip-count" id="ip-count" role="status" aria-live="polite">${total} of ${total} icons</p>
 </div>
 <div class="ip-filters">
 
-<div class="ip-chips" role="group" aria-label="Category">
+<div class="ip-chips u-overflow u-overflow--row" role="group" aria-label="Category">
 ${chip("all", "All", total, true)}
 ${categories.map(([id, n]) => chip(id, label(id), n)).join("\n")}
 </div>
+
 </div>
 </div>
 
+<div class="ip-browser" id="ip-browser">
+<section class="ip-inspector" id="ip-inspector" aria-label="Icon preview">
+<p class="ip-preview-empty" id="ip-preview-empty">Browse the icons below.</p>
+<section id="ip-detail" class="ip-detail" hidden data-copy-scope data-custom-license="${customLicense}" data-lucide-license="${lucideLicense}">
+<header class="ip-detail__header">
+<div class="ip-identity">
+<div class="ip-detail__glyph" aria-hidden="true"><div class="ip-specimen__glyph" id="ip-specimen-glyph"></div></div>
+<div class="ip-identity__text"><h2 class="u-overlay__title" id="ip-detail-title"></h2><p class="ip-detail__meta" id="ip-detail-meta"></p></div>
+</div>
+<button type="button" class="u-icon-button" data-close aria-label="Clear selection">${closeIcon}</button>
+</header>
+<div class="ip-workbench"><fieldset class="u-segmented u-segmented--block ip-size-picker">
+<legend>Size (px)</legend>
+<div class="u-segmented__track ip-sizes" id="ip-sizes">
+${[16, 20, 24].map((size) => `<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-size" aria-label="${size}px" value="${size}"${size === 24 ? " checked" : ""} /><span class="u-segmented__label"><span class="ip-size-glyph" data-size="${size}" aria-hidden="true"></span><span>${size}</span></span></label>`).join("\n")}
+</div>
+</fieldset><section class="ip-context" id="ip-context" aria-labelledby="ip-context-title">
+<h3 id="ip-context-title">Example</h3>
+<div class="ip-context-preview" id="ip-context-preview" role="img" aria-label="Usage example">
+<div class="ip-context-sample" id="ip-context-sample" inert aria-hidden="true"></div>
+</div>
+</section><div class="ip-snippet-actions">
+${copyButton("ip-inline", "the SVG", false, "Copy SVG", true)}
+</div></div>
+<div class="ip-detail__bottom"><details class="ip-markup" id="ip-markup">
+<summary>View code</summary><div class="ip-code-content" role="region" aria-label="Icon source"><div class="ip-code-header"><h3>SVG code</h3><button class="u-icon-button" type="button" id="ip-close-code" aria-label="Close code">${closeIcon}</button></div>
+<section class="ip-snippet u-code-block u-code-block--wrap" aria-labelledby="ip-sprite-title">
+<div class="ip-snippet__bar u-code-block__bar"><h3 class="ip-snippet__title" id="ip-sprite-title">Sprite</h3>
+${copyButton("ip-sprite", "the sprite snippet", false, "Copy sprite")}</div>
+<p class="ip-note ip-snippet__help u-code-block__caption">Load the kit stylesheet and place icons.svg beside your page, or adjust the sprite path.</p>
+<pre tabindex="0" aria-label="Sprite snippet"><code id="ip-sprite"></code></pre>
+</section>
+<section class="ip-snippet u-code-block u-code-block--wrap" aria-labelledby="ip-inline-title">
+<h3 class="ip-snippet__bar u-code-block__bar" id="ip-inline-title">Inline SVG</h3>
+<p class="ip-note ip-snippet__help u-code-block__caption" id="ip-label-note">Standalone SVG includes its name. Beside visible text, use aria-hidden="true" and remove role and aria-label.</p>
+<pre tabindex="0" aria-label="Inline SVG"><code id="ip-inline"></code></pre>
+</section>
+</div></details><p class="ip-note" id="ip-source"></p><div class="ip-detail-nav">
+<button class="u-icon-button" type="button" id="ip-previous" aria-label="Previous icon"><svg class="u-icon u-icon--20" aria-hidden="true"><use href="${sprite}#u-icon-chevron-left"/></svg></button>
+<p id="ip-position" class="ip-position" role="status"></p>
+<button class="u-icon-button" type="button" id="ip-next" aria-label="Next icon"><svg class="u-icon u-icon--20" aria-hidden="true"><use href="${sprite}#u-icon-chevron-right"/></svg></button>
+</div></div><div class="ip-recovery"><p class="ip-note" id="ip-inline-status" aria-live="polite"></p><div class="ip-load-recovery" id="ip-inline-recovery" hidden>
+<button type="button" class="u-button u-button--quiet" id="ip-inline-retry">Retry SVG</button>
+<a id="ip-file">Open SVG file</a>
+</div></div><span class="u-sr" id="ip-copy-status" role="status"></span>
+</section>
+</section>
+<div class="ip-catalog">
 <div id="ip-results">
-${shelf("custom", SOURCES.custom, `Property and listing icons, drawn separately at 16, 20 and 24px. <span class="ip-shelf__license">License: ${customLicense}.</span>`, custom)}
+${shelf("custom", SOURCES.custom, `Optical property glyphs and shared status markers. <span class="ip-shelf__license">License: ${customLicense}.</span>`, custom)}
 ${shelf("lucide", SOURCES.lucide, `General interface icons, one drawing at every size. <span class="ip-shelf__license">License: ${lucideLicense}.</span>`, lucide)}
 </div>
 <div class="ip-empty" id="ip-empty" hidden>
-<p><strong>No icons match "<span id="ip-empty-q"></span>".</strong> Try a nearby term:</p>
-<div class="ip-chips"></div>
+<p><strong id="ip-empty-message"></strong></p>
+<p>Try another term or reset the search and filters.</p>
+<div class="ip-chips u-cluster"></div>
+<button type="button" class="u-button u-button--quiet" id="ip-reset">Reset search and filters</button>
 </div>
 
+</div>
+
+</div>
 <footer class="ip-license" aria-label="Licenses">
 <p>Lucide icons: <a href="${shell.root}dist/vendor/lucide/LICENSE.txt">ISC</a>. Uniform glyphs: <a href="${GITHUB}/blob/main/NOTICE">${customLicense}</a> (NOTICE). Brand marks: see <a href="${GITHUB}/blob/main/LICENSE-BRAND">LICENSE-BRAND</a>.</p>
 </footer>
 </main>
 ${shell.footer}
 
-<dialog id="ip-detail" class="u-dialog ip-detail" aria-labelledby="ip-detail-title" data-copy-scope data-custom-license="${customLicense}" data-lucide-license="${lucideLicense}">
-<header class="u-overlay__header">
-<h2 class="u-overlay__title" id="ip-detail-title"></h2>
-<button type="button" class="u-icon-button u-overlay__close" data-close aria-label="Close">${closeIcon}</button>
-</header>
-<p class="ip-detail__meta" id="ip-detail-meta"></p>
-<div class="ip-sizes" id="ip-sizes"></div>
-<section class="ip-context" aria-labelledby="ip-context-title">
-<h3 id="ip-context-title">In context<span>Example data</span></h3>
-<div class="ip-context__card"><ul class="u-card__facts"><li class="ip-context__lead"></li><li>2 <abbr title="bathrooms">ba</abbr></li><li>1,850 sq ft</li></ul></div>
-</section>
-<fieldset class="u-segmented"><legend>Snippet size</legend>
-<div class="u-segmented__track">
-<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-size" value="16" /><span class="u-segmented__label">16</span></label>
-<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-size" value="20" /><span class="u-segmented__label">20</span></label>
-<label class="u-segmented__option"><input class="u-segmented__input" type="radio" name="ip-size" value="24" checked /><span class="u-segmented__label">24</span></label>
-</div>
-</fieldset>
-<p class="ip-note" id="ip-size-note"></p>
-<div class="ip-block"><h3>Sprite</h3>
-<div class="ip-code"><pre tabindex="0"><code id="ip-sprite"></code></pre>${copyButton("ip-sprite", "the sprite snippet", false)}</div></div>
-<p class="ip-note" id="ip-label-note" hidden>Abstract icon: label it when it stands alone. Suggested label: <strong id="ip-label"></strong>.</p>
-<div class="ip-block"><h3>Inline SVG</h3>
-<div class="ip-code"><pre tabindex="0"><code id="ip-inline"></code></pre>${copyButton("ip-inline", "the inline SVG", false)}</div></div>
-<p class="ip-note" id="ip-source"></p>
-<span class="u-sr" id="ip-copy-status" role="status"></span>
-</dialog>
+
 </body>
 </html>
 `;
@@ -354,7 +384,7 @@ export function referencePage(icons, pkg) {
 </head>
 <body class="u-root">
 <main class="u-center u-stack">
-<h1 class="u-title">Icons</h1>
+<h1 class="u-title u-page-title">Icons<span class="u-dot" aria-hidden="true"></span></h1>
 <p>${icons.length} icons in ${pkg.name} ${pkg.version}. To search, filter and copy snippets, use the <a href="${BROWSER_URL}">icon browser</a>.</p>
 <ul class="u-cluster">
 ${items}

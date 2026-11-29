@@ -159,11 +159,14 @@ const TOP_LEVEL = new Set([
   "mcp",
   "skills",
   ".claude-plugin",
+  "starter",
+  "server",
 ]);
 // Segments and names that never belong in a shipped file path, wherever they appear.
 const DENIED_SEGMENT =
-  /^(tests?|__tests__|fixtures?|locales?|specs?|docs|\.claude|\.github|\.git|worktrees?|node_modules|coverage|test-results|playwright-report)$/i;
-const DENIED_NAME = /(\.(test|spec)\.[cm]?[jt]s$|^\.env|^CLAUDE\.md$|\.log$|\.tgz$|\.zip$|^\.DS_Store$)/i;
+  /^(tests?|__tests__|fixtures?|locales?|specs?|docs|\.claude|\.github|\.git|worktrees?|node_modules|coverage|test-results|playwright-report|\.data|\.astro|update-backups|backups)$/i;
+const DENIED_NAME =
+  /(\.(test|spec)\.[cm]?[jt]s$|^\.env|^CLAUDE\.md$|\.log$|\.tgz$|\.zip$|\.sqlite(?:-.*)?$|^\.DS_Store$)/i;
 
 // Problems with the list of paths in a tarball (relative to the package root, no "package/" prefix).
 export function pathProblems(paths) {
@@ -175,6 +178,8 @@ export function pathProblems(paths) {
     for (const segment of segments.slice(0, -1))
       if (DENIED_SEGMENT.test(segment)) problems.push(`${path}: directory "${segment}" is never shipped`);
     if (DENIED_NAME.test(segments.at(-1))) problems.push(`${path}: file name is never shipped`);
+    if (/^starter\/(dist|public\/uniform)\//.test(path))
+      problems.push(`${path}: generated starter assets are never shipped`);
   }
   for (const required of ["package.json", "README.md", "LICENSE", "LICENSE-BRAND", "NOTICE"])
     if (!paths.includes(required)) problems.push(`${required}: missing`);

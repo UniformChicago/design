@@ -16,10 +16,10 @@
   --u-glass-saturation: 1.6;
 }
 
-/* The material never sets a component's shape. Glass is a utility, so it outranks every block; a block that can
-   wear it names its own radius in --u-glass-radius (the icon button does), and a plain glass panel is lg. */
+/* Standalone glass uses lg. Supported component integrations supply their own geometry through
+   --u-glass-radius (and --u-glass-shape) because this utility layer outranks block declarations. */
 .u-glass {
-  border-radius: var(--u-glass-radius, var(--u-radius-lg));
+  border-radius: var(--u-glass-radius, calc(var(--u-radius-lg) * var(--u-corner-scale)));
   background-color: var(--u-color-surface);
   box-shadow: inset 0 0 0 1px var(--u-color-border);
 }
@@ -97,5 +97,11 @@
   .u-glass {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-glass {
+    corner-shape: var(--u-glass-shape, var(--u-corner-shape));
   }
 }

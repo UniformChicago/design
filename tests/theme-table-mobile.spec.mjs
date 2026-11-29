@@ -26,8 +26,8 @@ for (const width of [320, 390]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     const copy = table.locator("button[data-copy]").first();
     await copy.click();
-    await expect(copy).toHaveAttribute("data-copied", "true");
-    await expect(copy).not.toHaveAttribute("data-copied", "true");
+    await expect(copy).toHaveAttribute("data-u-state", "copied");
+    await expect(copy).not.toHaveAttribute("data-u-state", "copied");
     expect(errors).toEqual([]);
     for (const theme of ["dark", "light"]) {
       await page.evaluate((value) => (document.documentElement.dataset.uTheme = value), theme);

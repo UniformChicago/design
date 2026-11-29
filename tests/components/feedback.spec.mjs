@@ -252,6 +252,13 @@ test.describe("family", () => {
   for (const theme of ["dark", "light"])
     test(`increased contrast is axe clean in the ${theme} theme`, async ({ page }) => {
       await openKit(page, family(), { theme, contrast: "more" });
+      await page.locator("[data-u-arrive]").evaluateAll(async (nodes) => {
+        await Promise.all(
+          nodes
+            .flatMap((node) => node.getAnimations({ subtree: true }))
+            .map((animation) => animation.finished.catch(() => {})),
+        );
+      });
       expect(await axe(page)).toEqual([]);
     });
 
@@ -267,6 +274,8 @@ test.describe("family", () => {
 
   test("right to left: nothing scrolls sideways and axe is clean", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
+    // The arrive demo fades its rows in on load; audit the settled colors, not a mid-fade blend.
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await openKit(page, family(), { dir: "rtl", lang: "ar" });
     expect(await fitsWidth(page)).toBe(true);
     expect(await axe(page)).toEqual([]);

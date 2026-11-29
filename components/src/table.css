@@ -60,6 +60,9 @@
   padding: var(--u-density-cell) var(--u-space-3);
   border-bottom: 1px solid var(--u-color-border);
   vertical-align: top;
+  /* A column keeps the room its longest word needs and the table scrolls sideways instead; breaking inside a word
+     is for the stacked cards below, whose width is fixed. */
+  overflow-wrap: normal;
 }
 
 .u-table th {
@@ -145,7 +148,8 @@
   border: 0;
   padding: 0;
   min-height: var(--u-density-row);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -156,6 +160,12 @@
   transition-property: background-color;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-sort {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-sort::after {
@@ -226,8 +236,15 @@ table[data-u-sortable] th[data-u-sort] {
   block-size: 0.75em;
   inline-size: min(70%, 16rem);
   margin-inline: auto;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-border);
+}
+
+@supports (corner-shape: squircle) {
+  .u-table__skeleton {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* Stack. The wrapper is the container, so the choice follows the width the table has, not the viewport. */
@@ -268,7 +285,14 @@ table[data-u-sortable] th[data-u-sort] {
     min-block-size: max(44px, var(--u-density-row));
     padding-inline: var(--u-space-3);
     border: 1px solid var(--u-color-border);
-    border-radius: var(--u-radius-md);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-table--stack thead th[aria-sort] > .u-sort {
+      corner-shape: var(--u-corner-shape);
+    }
   }
 
   .u-table--stack thead:not(:has([aria-sort])) {
@@ -277,10 +301,15 @@ table[data-u-sortable] th[data-u-sort] {
     block-size: 1px;
     overflow: hidden;
     clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .u-table--stack :is(table, tbody, tr, th, td) {
     display: block;
+  }
+
+  .u-table--stack :is(th, td) {
+    overflow-wrap: break-word;
   }
 
   /* Unlayered adopter rules outrank a layer, hence !important: a column geometry must not keep cards wide. */
@@ -296,7 +325,14 @@ table[data-u-sortable] th[data-u-sort] {
     margin-block-end: var(--u-space-3);
     padding: var(--u-space-2) var(--u-space-3);
     border: 1px solid var(--u-color-border);
-    border-radius: var(--u-radius-md);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-table--stack tr {
+      corner-shape: var(--u-corner-shape);
+    }
   }
 
   .u-table--stack :is(th, td) {
@@ -355,5 +391,16 @@ table[data-u-sortable] th[data-u-sort] {
 @media (pointer: coarse) {
   .u-table[tabindex] {
     min-block-size: var(--u-target-coarse);
+  }
+}
+
+/* Secondary row text belongs with its primary value, not a browser-default paragraph apart. */
+.u-table :is(th, td) .u-hint {
+  margin-block: var(--u-space-1) 0;
+}
+
+@supports (corner-shape: squircle) {
+  .u-table__skeleton {
+    corner-shape: var(--u-corner-shape);
   }
 }

@@ -46,7 +46,34 @@ test("the npm tarball ships no sample photos, panoramas or tour clips", () => {
     stdio: ["ignore", "pipe", "ignore"],
   });
   const files = JSON.parse(out)[0].files.map((f) => f.path);
+  const entries = JSON.parse(out)[0].files;
+  assert.deepEqual(
+    files.filter((path) =>
+      /(^|\/)(\.data|\.astro|node_modules|backups|update-backups)\/|\.sqlite(?:-|$)|^starter\/(dist|public\/uniform)\//.test(
+        path,
+      ),
+    ),
+    [],
+  );
+  assert.ok(
+    entries.filter((f) => f.path.startsWith("server/")).reduce((sum, f) => sum + f.size, 0) <= 65536,
+    "optional Node service and migration tools stay below 64 KiB unpacked",
+  );
+  assert.ok(
+    entries.filter((f) => f.path.startsWith("starter/")).reduce((sum, f) => sum + f.size, 0) <= 81920,
+    "starter stays below 80 KiB unpacked",
+  );
   assert.ok(files.length > 100, "the file list was read");
+  for (const path of [
+    "skills/format/SKILL.md",
+    "skills/component-demo/SKILL.md",
+    "skills/component-demo/agents/openai.yaml",
+    "skills/component-demo/references/uniform.md",
+    "skills/format/commands.json",
+    "skills/format/scripts/install.mjs",
+    "skills/format/references/system.md",
+  ])
+    assert.ok(files.includes(path), `Format package contains ${path}`);
   assert.deepEqual(
     files.filter((f) => /(^|\/)(site|media)\//.test(f) || /\.(webp|jpe?g|mp4|webm|mov)$/i.test(f)),
     [],

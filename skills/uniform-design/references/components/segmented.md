@@ -52,6 +52,7 @@ List or map on a results page, for sale or for rent, monthly or yearly on a calc
 - Keep exactly one radio checked in the markup so the group has a value without script.
 - Arrow keys move and select within the group, Tab leaves it: the browser's radio behavior, unchanged.
 - For actions rather than a choice of value, use buttons, not a segmented control.
+- The track resolves `--u-radius-md` through `--u-corner-scale`; inner corners are 2px smaller than that effective radius, clamped at zero to match the border and padding.
 
 ## Customization
 
@@ -77,59 +78,6 @@ List or map on a results page, for sale or for rent, monthly or yearly on a calc
 - `u-segmented__label`
 - `u-segmented--block`
 
-## Markup
+## Example markup
 
-```html
-<fieldset class="u-segmented">
-  <legend>View</legend>
-  <div class="u-segmented__track">
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-view" value="list" checked /><span
-        class="u-segmented__label"
-        >List</span
-      ></label
-    >
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-view" value="gallery" /><span
-        class="u-segmented__label"
-        >Gallery</span
-      ></label
-    >
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-view" value="map" /><span
-        class="u-segmented__label"
-        >Map</span
-      ></label
-    >
-  </div>
-</fieldset>
-<fieldset class="u-segmented u-segmented--block">
-  <legend>Bedrooms</legend>
-  <div class="u-segmented__track">
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="any" checked /><span
-        class="u-segmented__label"
-        >Any</span
-      ></label
-    >
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="1" /><span
-        class="u-segmented__label"
-        >1+</span
-      ></label
-    >
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="2" /><span
-        class="u-segmented__label"
-        >2+</span
-      ></label
-    >
-    <label class="u-segmented__option"
-      ><input class="u-segmented__input" type="radio" name="segmented-beds" value="3" disabled /><span
-        class="u-segmented__label"
-        >3+</span
-      ></label
-    >
-  </div>
-</fieldset>
-```
+Read `dist/catalog/segmented.markup.html` from the same installed kit, or request `get_component` with `{ id: "segmented", detail: "full" }`. Load the example only when implementing this entry.

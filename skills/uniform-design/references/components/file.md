@@ -68,21 +68,9 @@ Uploading a signed document, a proof of funds or a photo to an offer or a profil
 
 - `u-field`
 - `u-file-row`
+- `u-button`
+- `u-button--quiet`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-field">
-  <label for="example-file">Pre-approval letter (PDF)</label>
-  <input
-    id="example-file"
-    type="file"
-    accept="application/pdf,.pdf"
-    data-u-file
-    aria-describedby="example-file-status"
-  />
-  <span id="example-file-status" role="status" class="u-file-row" data-u-state="needed"
-    >No file selected.</span
-  >
-</div>
-```
+Read `dist/catalog/file.markup.html` from the same installed kit, or request `get_component` with `{ id: "file", detail: "full" }`. Load the example only when implementing this entry.

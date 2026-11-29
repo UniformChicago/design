@@ -49,7 +49,7 @@ Confirming a tour request, removing a saved search, withdrawing an offer or disc
 
 ## Requirements
 
-- Overlay family (dialog.css): a titled overlay uses the shared header (header.u-overlay__header holding h2.u-overlay__title, one type role, and an optional .u-icon-button.u-overlay__close at the inline end) and the shared footer (footer.u-overlay__footer: a quiet secondary, then the primary at the inline end; sticky above the safe area, full width on a phone). Surface, elevation, radius, enter motion and gap come from the --u-overlay-* custom properties.
+- Overlay family (dialog.css): a titled overlay uses the shared header (the u-overlay__header element holding an h2.u-overlay__title, one type role, and an optional .u-icon-button.u-overlay__close at the inline end) and the shared footer (the u-overlay__footer element: a quiet secondary, then the primary at the inline end; sticky above the safe area, full width on a phone). Surface, elevation, radius, enter motion and gap come from the --u-overlay-* custom properties.
 - Use showModal through the optional interaction controller.
 - Provide aria-labelledby and an explicit cancel button.
 - Initialize focus on the least destructive action.

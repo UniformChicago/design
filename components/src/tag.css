@@ -12,7 +12,8 @@
   max-inline-size: 100%;
   padding: var(--u-space-1) var(--u-space-2);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
   color: var(--u-color-on-surface);
@@ -23,6 +24,12 @@
   word-break: normal;
   hyphens: manual;
   vertical-align: middle;
+}
+
+@supports (corner-shape: squircle) {
+  .u-tag {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {

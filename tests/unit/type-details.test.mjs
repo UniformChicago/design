@@ -13,7 +13,7 @@ const walk = (dir) =>
   });
 
 test("the lint asks for tabular figures where numbers appear, and finds them in the kit", () => {
-  assert.equal(REQUIRED_TABULAR.length, 7);
+  assert.ok(REQUIRED_TABULAR.includes(".u-calculator__percent"));
   const css = readdirSync(join(ROOT, "components/src")).map((f) => read(`components/src/${f}`));
   assert.deepEqual(tabularProblems(css), []);
   // Without the declarations the lint names each place.

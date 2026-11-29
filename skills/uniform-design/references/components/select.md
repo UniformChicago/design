@@ -70,26 +70,6 @@ State or county in an address form, sort order on a results list, property type 
 - `u-field`
 - `u-select`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-field">
-  <label for="example-status">Status</label>
-  <span class="u-select"
-    ><select id="example-status" name="status">
-      <option>Coming soon</option>
-      <option>Active</option>
-      <option>Under contract</option>
-      <option>Withdrawn after the inspection period and returned to the seller</option>
-    </select></span
-  >
-</div>
-<div class="u-field">
-  <label for="example-county">County</label>
-  <span class="u-select"
-    ><select id="example-county" name="county" disabled>
-      <option>Choose a state first</option>
-    </select></span
-  >
-</div>
-```
+Read `dist/catalog/select.markup.html` from the same installed kit, or request `get_component` with `{ id: "select", detail: "full" }`. Load the example only when implementing this entry.

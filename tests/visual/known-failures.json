@@ -1,32 +1,4 @@
 {
-  "visual": [
-    "duplicates /docs/field/",
-    "identifiers /workflows/agent-test.html",
-    "identifiers /workflows/workspace.html",
-    "targets /agent/",
-    "targets /docs/",
-    "targets /icons/",
-    "targets /playground/",
-    "targets /playground/#calculator",
-    "targets /playground/#component-states",
-    "targets /playground/#map-list",
-    "targets /playground/#multi-step-intake",
-    "targets /playground/#searchable-collection",
-    "targets /playground/#status-dashboard"
-  ],
-  "visual-iphone": [
-    "duplicates /docs/field/",
-    "icons /icons/",
-    "identifiers /workflows/agent-test.html",
-    "targets /agent/",
-    "targets /docs/",
-    "targets /icons/",
-    "targets /playground/",
-    "targets /playground/#calculator",
-    "targets /playground/#component-states",
-    "targets /playground/#map-list",
-    "targets /playground/#multi-step-intake",
-    "targets /playground/#searchable-collection",
-    "targets /playground/#status-dashboard"
-  ]
+  "visual": [],
+  "visual-iphone": ["icons /icons/"]
 }

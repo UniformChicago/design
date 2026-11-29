@@ -51,7 +51,8 @@
   align-items: center;
   min-block-size: var(--u-target-coarse);
   padding: 0 var(--u-space-3);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   /* Primary text: the header is glass, and muted text never sits on glass. The current page is marked by
      its marker, not by a color. */
   color: var(--u-color-on-surface);
@@ -61,6 +62,12 @@
   transition-property: background-color;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-navbar__list a {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 @media (any-hover: hover) {
@@ -89,11 +96,18 @@
   margin-inline-start: auto;
   padding: 0 var(--u-space-3);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: transparent;
   color: var(--u-color-on-surface);
   font: 500 var(--u-font-size-body) / var(--u-line-height-none) var(--u-font-sans);
   cursor: pointer;
+}
+
+@supports (corner-shape: squircle) {
+  .u-navbar__toggle {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* Three bars, drawn as three full-width gradient strips (no glyph or image). */

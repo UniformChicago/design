@@ -26,15 +26,29 @@
   min-inline-size: 0;
   position: relative;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
 }
 
-.u-hotspots__media > img {
+@supports (corner-shape: squircle) {
+  .u-hotspots__media {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-hotspots__media > :is(img, svg) {
   display: block;
   inline-size: 100%;
   block-size: auto;
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__media > :is(img, svg) {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* A marker: the point's number on a filled disc, centered on the point. The disc is 28px; on a coarse
@@ -48,7 +62,8 @@
   block-size: 28px;
   padding: 0;
   border: 2px solid var(--u-color-surface);
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-primary);
   color: var(--u-color-on-primary);
   box-shadow: var(--u-elevation-1);
@@ -65,11 +80,23 @@
   transition-timing-function: var(--u-motion-easing-standard);
 }
 
+@supports (corner-shape: squircle) {
+  .u-hotspots__marker {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
 .u-hotspots__marker::before {
   content: "";
   position: absolute;
   inset: -2px;
   border-radius: inherit;
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__marker::before {
+    corner-shape: inherit;
+  }
 }
 
 @media (pointer: coarse) {
@@ -104,11 +131,18 @@
   padding: var(--u-space-3) var(--u-space-4);
   padding-inline-end: calc(var(--u-target-coarse) + var(--u-space-1));
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface);
   box-shadow: var(--u-elevation-2);
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__card {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-hotspots__card[hidden] {
@@ -163,13 +197,20 @@
   place-items: center;
   inline-size: 24px;
   block-size: 24px;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-primary);
   color: var(--u-color-on-primary);
   font-size: var(--u-font-size-label);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   align-self: start;
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__item::before {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-hotspots__item > .u-hotspots__label {
@@ -215,5 +256,12 @@
   .u-hotspots__media,
   .u-hotspots__card {
     border-color: var(--u-color-border-strong);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__marker,
+  .u-hotspots__item::before {
+    corner-shape: var(--u-corner-shape);
   }
 }

@@ -133,9 +133,9 @@ test("tracking has three values: tight for display sizes, none for text, wide fo
 const FLOOR_PAGES = [
   ["gallery", (_site) => "/gallery/index.html"],
   ["docs", (site) => `${site}/`],
-  ["workspace", (site) => `${site}/workflows/workspace.html`],
-  ["states", (site) => `${site}/workflows/states.html`],
-  ["map", (site) => `${site}/workflows/map.html`],
+  ["workspace", (site) => `${site}/playground/examples/searchable-collection.html`],
+  ["states", (site) => `${site}/playground/examples/component-states.html`],
+  ["map", (site) => `${site}/playground/examples/map-list.html`],
 ];
 for (const [name, url] of FLOOR_PAGES)
   test(`no visible text is smaller than 12px: ${name}`, async ({ page }) => {

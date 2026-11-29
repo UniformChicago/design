@@ -58,7 +58,7 @@ let current = null; // the last theme that solved: { input, theme }
 let serverError = null; // { field?, text } from the solver for the present inputs
 let sequence = 0;
 let timer = 0;
-let mode = "both";
+let mode = matchMedia("(min-width: 100em)").matches ? "both" : "light";
 let contrast = "standard";
 
 const sheet = "adoptedStyleSheets" in document ? new CSSStyleSheet() : null;
@@ -271,6 +271,10 @@ function setStale(on) {
 // A message about how the inputs arrived (a share link) stays until the next edit.
 let shareNotice = "";
 function changed({ delay = 160, immediate = false, keep = false } = {}) {
+  ++sequence;
+  clearTimeout(timer);
+  invalidatePng();
+  setOutputs(false);
   if (!keep) shareNotice = "";
   serverError = null;
   markSamples();
@@ -349,20 +353,23 @@ field.name.input.addEventListener("blur", () => {
 
 const sampleRow = document.querySelector("#t-samples .t-samples__row");
 for (const sample of SAMPLES) {
-  const button = h("button", {
-    type: "button",
-    class: "t-sample",
-    "data-sample": sample.id,
-    "aria-pressed": "false",
-  });
+  const button =
+    sampleRow.querySelector(`[data-sample="${sample.id}"]`) ??
+    h("button", {
+      type: "button",
+      class: "t-sample",
+      "data-sample": sample.id,
+      "aria-pressed": "false",
+    });
   const bands = h("span", { class: "t-sample__bands", "aria-hidden": "true" });
   for (const slot of ["primary", "secondary", "tertiary"]) {
     const band = h("span", { class: "t-sample__band" });
     band.style.setProperty("--t-swatch", sample[slot]);
     bands.append(band);
   }
-  button.append(bands, h("span", { class: "t-sample__name", text: t(`theme.sample.${sample.id}`) }));
-  sampleRow.append(button);
+  button.replaceChildren(bands, h("span", { class: "t-sample__name", text: t(`theme.sample.${sample.id}`) }));
+  button.disabled = false;
+  if (!button.isConnected) sampleRow.append(button);
 }
 function markSamples() {
   for (const button of sampleRow.children) {
@@ -532,11 +539,30 @@ for (const [name, stage] of Object.entries(stages)) {
       strings: { title: t("theme.chart.title") },
     });
   }
-  stage.append(fragment);
+  stage.replaceChildren(fragment);
   // The preview shows the kit; nothing in it goes anywhere, and a hash change would replace the share link.
   stage.addEventListener("click", (event) => {
     if (event.target.closest("a")) event.preventDefault();
   });
+  const otherName = name === "light" ? "dark" : "light";
+  stage.addEventListener(
+    "toggle",
+    (event) => {
+      const details = event.target;
+      if (!(details instanceof HTMLDetailsElement)) return;
+      const otherStage = stages[otherName];
+      const allThis = Array.from(stage.querySelectorAll("details"));
+      const idx = allThis.indexOf(details);
+      if (idx !== -1) {
+        const allOther = Array.from(otherStage.querySelectorAll("details"));
+        const counterpart = allOther[idx];
+        if (counterpart && counterpart.open !== details.open) {
+          counterpart.open = details.open;
+        }
+      }
+    },
+    true,
+  );
 }
 
 function applyPreview(theme) {
@@ -557,6 +583,15 @@ function applyView() {
   stages.light.hidden = mode === "dark";
   stages.dark.hidden = mode === "light";
   $("t-stages").dataset.mode = mode;
+  if (mode === "both") {
+    const lightDetails = stages.light.querySelectorAll("details");
+    const darkDetails = stages.dark.querySelectorAll("details");
+    for (let i = 0; i < lightDetails.length; i++) {
+      if (darkDetails[i] && darkDetails[i].open !== lightDetails[i].open) {
+        darkDetails[i].open = lightDetails[i].open;
+      }
+    }
+  }
   for (const stage of Object.values(stages)) stage.dataset.uContrast = contrast;
   if (current) applyPreview(current.theme);
 }
@@ -976,6 +1011,18 @@ const outputs = {
   png: $("t-download-png"),
 };
 const urls = {};
+let outputRevision = 0;
+let outputsReady = false;
+let pngReady = false;
+let pngFailed = false;
+let pngTask = Promise.resolve(false);
+function invalidatePng() {
+  ++outputRevision;
+  pngReady = false;
+  pngFailed = false;
+  $("t-retry-png").hidden = true;
+  outputs.png.setAttribute("aria-disabled", "true");
+}
 function offer(link, blob, filename) {
   if (urls[link.id]) URL.revokeObjectURL(urls[link.id]);
   urls[link.id] = URL.createObjectURL(blob);
@@ -983,8 +1030,9 @@ function offer(link, blob, filename) {
   link.download = filename;
 }
 function setOutputs(ready) {
+  outputsReady = ready;
   for (const link of Object.values(outputs)) {
-    if (ready) link.removeAttribute("aria-disabled");
+    if (ready && (link !== outputs.png || pngReady)) link.removeAttribute("aria-disabled");
     else link.setAttribute("aria-disabled", "true");
   }
   for (const id of ["t-copy-link", "t-copy-snippet", "t-copy-install"]) {
@@ -1015,32 +1063,109 @@ function guard(event, again) {
 for (const link of Object.values(outputs))
   link.addEventListener("click", (event) => {
     if (!guard(event, () => link.click())) return;
+    if (link === outputs.png && !pngReady) {
+      event.preventDefault();
+      if (pngFailed) renderOutputs(current.theme);
+      announce(t("theme.status.preparingImage"));
+      const pending = pngTask;
+      pending.then((ok) => {
+        if (ok && pending === pngTask && pngReady && guard(null, null)) link.click();
+      });
+      return;
+    }
     announce(t("theme.status.downloaded", { file: link.download }));
   });
+$("t-retry-png").addEventListener("click", (event) => {
+  if (guard(event, () => $("t-retry-png").click())) renderOutputs(current.theme);
+});
 
-// The copy control says it worked where it sits: its icon turns into a check for a moment.
+// Keep feedback timers per control so repeated activation cannot restore stale icon state.
+const copyTimers = new WeakMap();
+const copyVersions = new WeakMap();
+const copyIcons = new WeakMap();
 function flash(button) {
   const use = button?.querySelector("use");
   if (!use) return;
-  const was = use.getAttribute("href");
-  use.setAttribute("href", was.replace("u-icon-copy", "u-icon-check"));
+  clearTimeout(copyTimers.get(button));
+  const was = copyIcons.get(button) ?? use.getAttribute("href");
+  copyIcons.set(button, was);
+  use.setAttribute("href", was.replace(/u-icon-(?:copy|link)/, "u-icon-check"));
   button.dataset.copied = "true";
-  setTimeout(() => {
-    use.setAttribute("href", was);
-    delete button.dataset.copied;
-  }, 1500);
+  copyTimers.set(
+    button,
+    setTimeout(() => {
+      use.setAttribute("href", was);
+      delete button.dataset.copied;
+      copyTimers.delete(button);
+    }, 1500),
+  );
 }
-async function copy(text, done, button) {
+async function copyText(text) {
   try {
     await navigator.clipboard.writeText(text);
-    flash(button);
-    announce(done);
+    return true;
   } catch {
-    announce(t("theme.status.copyFailed"));
+    const area = document.createElement("textarea");
+    area.value = text;
+    area.className = "u-sr";
+    document.body.append(area);
+    const focused = document.activeElement;
+    area.select();
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch {}
+    area.remove();
+    focused?.focus({ preventScroll: true });
+    return copied;
   }
 }
+// Share links need their own editable recovery value; source snippets use the kit behavior.
+function selectCopySource(text, button) {
+  const field = document.createElement("div");
+  field.id = "t-copy-recovery";
+  field.className = "u-field";
+  const label = document.createElement("label");
+  label.htmlFor = "t-copy-recovery-value";
+  label.textContent = button.getAttribute("aria-label") || button.textContent.trim();
+  const area = document.createElement("textarea");
+  area.id = "t-copy-recovery-value";
+  area.readOnly = true;
+  area.rows = 2;
+  area.value = text;
+  field.append(label, area);
+  $("t-vision").before(field);
+  area.focus();
+  area.select();
+  announce(t("theme.status.copyFailed"));
+}
+
+async function copy(text, done, button) {
+  if (button.id !== "t-copy-link") {
+    const source = $(button.id === "t-copy-install" ? "t-install" : "t-snippet");
+    return globalThis.UniformInteractions.copyCode(button, source, { status: $("t-status") });
+  }
+  const version = (copyVersions.get(button) ?? 0) + 1;
+  copyVersions.set(button, version);
+  clearTimeout(copyTimers.get(button));
+  copyTimers.delete(button);
+  $("t-copy-recovery")?.remove();
+  const previousUse = button?.querySelector("use");
+  if (previousUse && button.dataset.copied) {
+    previousUse.setAttribute("href", copyIcons.get(button));
+    delete button.dataset.copied;
+  }
+  const copied = await copyText(text);
+  if (copyVersions.get(button) !== version) return;
+  if (!copied) {
+    selectCopySource(text, button);
+    return;
+  }
+  flash(button);
+  announce(done);
+}
 $("t-copy-link").addEventListener("click", (event) => {
-  const go = () => copy(location.href, t("theme.status.copied"));
+  const go = () => copy(location.href, t("theme.status.copied"), $("t-copy-link"));
   if (guard(event, go)) go();
 });
 $("t-copy-install").addEventListener("click", () => {
@@ -1067,6 +1192,8 @@ function showSnippet() {
 $("t-snippet-source").addEventListener("change", showSnippet);
 
 function renderOutputs({ brand, css, dtcg }) {
+  invalidatePng();
+  const mine = outputRevision;
   const name = brand.name;
   offer(outputs.css, new Blob([css], { type: "text/css" }), `${name}.css`);
   offer(
@@ -1077,26 +1204,39 @@ function renderOutputs({ brand, css, dtcg }) {
   snippetFor = name;
   showSnippet();
   const canvas = $("t-card");
-  const draw = () => {
-    drawCard(canvas, {
-      name,
-      colors: solvedColors(css),
-      keys: brand.keys,
-      labels: {
-        light: t("theme.image.light"),
-        dark: t("theme.image.dark"),
-        footer: t("theme.image.footer"),
-        button: t("theme.slot.primary"),
-      },
-      font: getComputedStyle(document.documentElement).getPropertyValue("--u-font-sans"),
-    });
-    canvas.setAttribute("aria-label", t("theme.image.alt", { name }));
-    canvas.toBlob((blob) => blob && offer(outputs.png, blob, `${name}-brand.png`), "image/png");
-  };
-  draw();
-  document.fonts
-    ?.load?.(`700 64px ${getComputedStyle(document.documentElement).getPropertyValue("--u-font-sans")}`)
-    .then(draw, () => {});
+  pngTask = (async () => {
+    try {
+      const font = getComputedStyle(document.documentElement).getPropertyValue("--u-font-sans");
+      await document.fonts?.load?.(`700 64px ${font}`).catch(() => {});
+      if (mine !== outputRevision) return false;
+      drawCard(canvas, {
+        name,
+        colors: solvedColors(css),
+        keys: brand.keys,
+        labels: {
+          light: t("theme.image.light"),
+          dark: t("theme.image.dark"),
+          footer: t("theme.image.footer"),
+          button: t("theme.slot.primary"),
+        },
+        font,
+      });
+      canvas.setAttribute("aria-label", t("theme.image.alt", { name }));
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      if (mine !== outputRevision) return false;
+      if (!blob) throw new Error("PNG encoding failed");
+      offer(outputs.png, blob, `${name}-brand.png`);
+      pngReady = true;
+      setOutputs(outputsReady);
+      return true;
+    } catch {
+      if (mine !== outputRevision) return false;
+      pngFailed = true;
+      $("t-retry-png").hidden = false;
+      announce(t("theme.status.imageExportFailed"));
+      return false;
+    }
+  })();
 }
 
 // --- The update loop -----------------------------------------------------------------------------------
@@ -1166,15 +1306,20 @@ addEventListener("hashchange", () => {
 // --- Start ---------------------------------------------------------------------------------------------
 
 // Side by side only where two previews fit comfortably (1600px); below that one mode at a time.
-if (!matchMedia("(min-width: 100em)").matches) {
+if (matchMedia("(min-width: 100em)").matches) {
+  mode = "both";
+  const bothInput = document.querySelector('input[name="t-mode"][value="both"]');
+  if (bothInput) bothInput.checked = true;
+} else {
   mode = "light";
-  document.querySelector('input[name="t-mode"][value="light"]').checked = true;
+  const lightInput = document.querySelector('input[name="t-mode"][value="light"]');
+  if (lightInput) lightInput.checked = true;
 }
 // On a phone the verdict badge lives in the bottom bar; it is the same element, so it is never shown twice.
 const phone = matchMedia("(max-width: 47.99em)");
 function placeBadge() {
-  const home = phone.matches ? $("t-bar-badge") : $("t-badge-home");
-  if ($("t-result").parentNode !== home) home.append($("t-result"));
+  const home = $("t-bar-badge");
+  if (home && $("t-result") && $("t-result").parentNode !== home) home.append($("t-result"));
 }
 phone.addEventListener("change", placeBadge);
 placeBadge();

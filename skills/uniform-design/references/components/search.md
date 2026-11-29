@@ -1,6 +1,6 @@
 # Search field (search)
 
-> A search input in a pill with a search icon, a clear button and an optional submit button, legible on glass.
+> A search input with shared smooth corners, a search icon, a clear button and an optional submit button, legible on glass.
 
 Component. Maturity: preview. Introduced: 1.0.0. Module: core.
 
@@ -82,25 +82,6 @@ The bar at the top of the site, the address box on the home page, a filter on a 
 - `u-search__clear`
 - `u-button`
 
-## Markup
+## Example markup
 
-```html
-<form class="u-search" role="search" action="#search">
-  <label class="u-sr" for="search-listings">Search listings</label>
-  <svg class="u-icon u-icon--20 u-search__icon" aria-hidden="true">
-    <use href="dist/icons.svg#u-icon-search" />
-  </svg>
-  <input
-    class="u-search__input"
-    id="search-listings"
-    name="q"
-    type="search"
-    placeholder="City, ZIP or address"
-    autocomplete="off"
-  />
-  <button class="u-icon-button u-search__clear" type="button" aria-label="Clear search" disabled>
-    <svg class="u-icon u-icon--20" aria-hidden="true"><use href="dist/icons.svg#u-icon-x" /></svg>
-  </button>
-  <button class="u-button" type="submit">Search</button>
-</form>
-```
+Read `dist/catalog/search.markup.html` from the same installed kit, or request `get_component` with `{ id: "search", detail: "full" }`. Load the example only when implementing this entry.

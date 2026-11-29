@@ -11,16 +11,25 @@
 .u-select select {
   -webkit-appearance: none;
   appearance: none;
+  font: inherit;
+  font-size: var(--u-font-size-body);
+  font-weight: 400;
+  line-height: var(--u-line-height-normal);
   padding-inline: var(--u-space-3) var(--u-space-7);
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .u-field .u-select select {
-  display: flex;
-  align-items: center;
-  height: var(--u-density-control);
-  padding-block: 0;
+  /* Keep the selected value in a block line box, including the base-select path.
+     A flex anonymous item keeps its long intrinsic width and can paint over the caret. */
+  display: block;
+  --u-select-control-height: var(--u-density-control);
+  height: var(--u-select-control-height);
+  padding-block: max(0px, calc((var(--u-select-control-height) - 1lh - 2px) / 2));
   margin-top: 0;
 }
 
@@ -47,7 +56,7 @@
 /* Room for the caret on a coarse pointer, where the control is at least the touch size. */
 @media (any-pointer: coarse) {
   .u-field .u-select select {
-    height: max(var(--u-target-coarse), var(--u-density-control));
+    --u-select-control-height: max(var(--u-target-coarse), var(--u-density-control));
   }
 }
 
@@ -63,13 +72,17 @@
     color: var(--u-color-on-surface);
     background: var(--u-color-surface);
     border: 1px solid var(--u-color-border);
-    border-radius: var(--u-radius-md);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
     padding: var(--u-space-1);
     font: 400 var(--u-font-size-body)/var(--u-line-height-normal) var(--u-font-sans);
   }
   .u-field .u-select select option {
+    white-space: normal;
+    overflow-wrap: anywhere;
     padding: var(--u-space-3);
-    border-radius: var(--u-radius-sm);
+    --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
   }
   .u-field .u-select select option:focus {
     background: var(--u-state-hover-layer);
@@ -84,5 +97,12 @@
       background: var(--u-state-hover-layer);
       color: var(--u-color-on-surface);
     }
+  }
+}
+
+@supports (appearance: base-select) and (corner-shape: squircle) {
+  .u-field .u-select select::picker(select),
+  .u-field .u-select select option {
+    corner-shape: var(--u-corner-shape);
   }
 }

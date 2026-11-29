@@ -135,18 +135,21 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 
 ## Classes
 
-- `u-sr`
+- `u-map__heading`
+- `u-group-label`
+- `u-page-title`
+- `u-map__tally`
+- `u-map__headline`
+- `u-map__shortlist`
 - `u-map__bar`
 - `u-field`
 - `u-map__search`
+- `u-sr`
 - `u-map__chips`
 - `u-map__chip`
 - `u-select`
 - `u-button`
 - `u-button--quiet`
-- `u-map__tally`
-- `u-map__headline`
-- `u-map__shortlist`
 - `u-map__layout`
 - `u-map__results`
 - `u-card`
@@ -201,7 +204,6 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 - `u-map__photos`
 - `u-gallery__photos`
 - `u-map__summary`
-- `u-group-label`
 - `u-map__layout-line`
 - `u-overlay__footer`
 - `u-segmented`
@@ -273,7 +275,16 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
 
 ```html
 <section data-u-map-list data-u-remember="homes" aria-label="Homes for sale">
-  <h1 class="u-sr">Homes for sale</h1>
+  <header class="u-map__heading">
+    <div>
+      <p class="u-group-label">Chicago, Illinois</p>
+      <h1 class="u-page-title">Explore Chicago</h1>
+    </div>
+    <div class="u-map__tally">
+      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
+      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
+    </div>
+  </header>
   <div class="u-map__bar">
     <div class="u-field u-map__search">
       <label class="u-sr" for="map-search">Search by name or neighborhood</label>
@@ -323,10 +334,6 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
         >
       </div>
       <button type="button" class="u-button u-button--quiet" data-u-map-clear disabled>Clear</button>
-    </div>
-    <div class="u-map__tally">
-      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
-      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
     </div>
   </div>
   <p class="u-sr" data-u-map-announcement role="status"></p>
@@ -908,7 +915,9 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
           data-u-scroll-lock
         >
           <header class="u-overlay__header">
-            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title tabindex="-1">
+              Property details
+            </h2>
             <button type="button" class="u-icon-button" data-u-map-back aria-label="Show map">
               <svg
                 width="20"
@@ -971,10 +980,9 @@ The home search page of a brokerage site: a filter bar, a map of pins and a list
               <p class="u-map__layout-line" data-u-selection-layout></p>
               <p class="u-card__meta" data-u-selection-location></p>
               <p data-u-selection-description></p>
-              <p class="u-hint" data-u-selection-area></p>
             </div>
           </div>
-          <footer class="u-overlay__footer u-glass" data-u-material="glass" data-u-selection-actions hidden>
+          <footer class="u-overlay__footer" data-u-selection-actions hidden>
             <button type="button" class="u-button u-button--quiet" data-u-selection-save aria-pressed="false">
               Save property
             </button>

@@ -1,0 +1,40 @@
+/* A bounded native scroll surface. It never changes the semantics of its contents. */
+.u-overflow {
+  --u-overflow-clearance: calc(var(--u-state-focus-width) + var(--u-state-focus-offset));
+  --u-overflow-gap: var(--u-space-2);
+  box-sizing: border-box;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  padding-block: var(--u-overflow-pad-block, var(--u-overflow-clearance));
+  padding-inline: var(--u-overflow-clearance);
+  scroll-padding-inline: var(--u-overflow-clearance);
+  scrollbar-width: auto;
+}
+.u-overflow::-webkit-scrollbar {
+  display: revert;
+}
+.u-overflow--row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--u-overflow-gap);
+}
+.u-overflow--row > * {
+  flex: none;
+}
+.u-overflow__content {
+  inline-size: max-content;
+  min-inline-size: 100%;
+  max-inline-size: none;
+  flex-wrap: nowrap;
+}
+.u-overflow :is(a, button, input, [tabindex]) {
+  scroll-margin-inline: var(--u-overflow-clearance);
+}
+.u-overflow:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: calc(-1 * var(--u-state-focus-width));
+}

@@ -16,9 +16,16 @@
   position: relative;
   display: block;
   block-size: var(--u-skeleton-size);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-border);
   overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .u-skeleton {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-skeleton--text {
@@ -31,8 +38,15 @@
 .u-skeleton--text > span {
   display: block;
   block-size: 0.8em;
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-border);
+}
+
+@supports (corner-shape: squircle) {
+  .u-skeleton--text > span {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* The last line of a paragraph is shorter. */
@@ -44,12 +58,25 @@
   block-size: auto;
   max-block-size: 16rem;
   aspect-ratio: 16 / 9;
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-skeleton--block {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-skeleton--circle {
   inline-size: var(--u-skeleton-size);
   border-radius: var(--u-radius-full);
+}
+
+@supports (corner-shape: squircle) {
+  .u-skeleton--circle {
+    corner-shape: round;
+  }
 }
 
 .u-skeleton::after {
@@ -152,5 +179,17 @@
 
   .u-skeleton::after {
     display: none;
+  }
+}
+
+/* Avatar placeholders follow the profile component, independently of circular artwork. */
+.u-skeleton--avatar {
+  inline-size: var(--u-skeleton-size);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+@supports (corner-shape: squircle) {
+  .u-skeleton--avatar {
+    corner-shape: var(--u-corner-shape);
   }
 }

@@ -24,7 +24,7 @@
 .u-avatar {
   display: grid;
   place-items: center;
-  /* One size property keeps the circle round whatever layout holds it: flex, grid or inline. */
+  /* One size property keeps the avatar square whatever layout holds it: flex, grid or inline. */
   --u-avatar-size: 40px;
   flex: none;
   box-sizing: border-box;
@@ -33,7 +33,8 @@
   aspect-ratio: 1;
   align-self: start;
   line-height: var(--u-line-height-none);
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-state-hover-layer);
   color: var(--u-color-on-surface);
   font-weight: 600;
@@ -47,5 +48,25 @@
 @media (forced-colors: active) {
   .u-avatar {
     border: 1px solid CanvasText;
+  }
+}
+
+/* Photos retain the same smooth bounds as initials. */
+.u-avatar > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+@supports (corner-shape: squircle) {
+  .u-avatar > img {
+    corner-shape: inherit;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-avatar {
+    corner-shape: var(--u-corner-shape);
   }
 }

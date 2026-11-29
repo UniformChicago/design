@@ -15,13 +15,14 @@ export async function openKitPage(
     body,
     query = "",
     htmlAttributes = 'lang="en"',
+    head = "",
     stylesheets = ["design.css", "map.css"],
     scripts = SCRIPTS,
   } = {},
 ) {
   await page.goto(`/dist/vars.css${query}`); // any same-origin file: the page content is set below
   await page.setContent(
-    `<!doctype html><html ${htmlAttributes}><head><meta charset="utf-8" />` +
+    `<!doctype html><html ${htmlAttributes}><head><meta charset="utf-8" />${head}` +
       stylesheets.map((name) => `<link rel="stylesheet" href="/dist/${name}" />`).join("") +
       behaviorScripts(scripts)
         .map((name) => (name.startsWith("<") ? name : `<script src="/dist/${name}"></script>`))

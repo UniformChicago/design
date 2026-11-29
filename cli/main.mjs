@@ -40,8 +40,7 @@ const COMMANDS = {
     summary: "Make a brand theme with the theme function and print its report",
     usage:
       "theme <name> --primary <#hex> [--secondary <#hex>] [--tertiary <#hex>] [--neutral <#hex>] [--material frosted|glass|solid] [--out <file.css>] [--tokens <file.json>] [--brand <file.json>] [--json] [--force]\n" +
-      "         theme [name] --from <share link | share state | brand.json>\n" +
-      "         theme [name] --from-image <file.png>",
+      "         theme [name] --from <share link | share state | brand.json>",
     options: {
       primary: { type: "string" },
       secondary: { type: "string" },
@@ -52,6 +51,7 @@ const COMMANDS = {
       tokens: { type: "string" },
       brand: { type: "string" },
       from: { type: "string" },
+      // Recognize the retired option only to give an actionable migration message.
       "from-image": { type: "string" },
       json: { type: "boolean" },
       force: { type: "boolean" },

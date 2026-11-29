@@ -17,7 +17,7 @@ test("every built page is listed or excluded with a reason", { skip: !existsSync
 });
 
 test(
-  "docs home, tools, workflows and every pattern deep link are listed",
+  "docs home, tools, Playground examples and every pattern deep link are listed",
   { skip: !existsSync(SITE) },
   () => {
     const urls = pageList(SITE).map((p) => p.url);
@@ -25,7 +25,7 @@ test(
       assert.ok(urls.includes(url), `${url} missing`);
     for (const route of routes) assert.ok(urls.includes(`/playground/#${route.id}`), route.id);
     assert.ok(
-      urls.some((u) => /^\/workflows\/property-/.test(u)),
+      urls.some((u) => /^\/playground\/examples\/property-/.test(u)),
       "property pages missing",
     );
     assert.equal(new Set(pageList(SITE).map((p) => p.id)).size, urls.length, "page ids must be unique");

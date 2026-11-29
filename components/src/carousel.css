@@ -16,8 +16,15 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
+}
+
+@supports (corner-shape: squircle) {
+  .u-carousel {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-carousel svg,
@@ -56,11 +63,18 @@
   inset-inline-start: var(--u-space-2);
   max-inline-size: calc(100% - 2 * var(--u-space-2));
   padding: var(--u-space-1) var(--u-space-2);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   overflow-wrap: anywhere;
   pointer-events: none;
+}
+
+@supports (corner-shape: squircle) {
+  .u-carousel figcaption {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-carousel img {
@@ -166,13 +180,20 @@
   z-index: var(--u-z-raised);
   margin: 0;
   padding: var(--u-space-1) var(--u-space-2);
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   font-size: var(--u-font-size-label);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+}
+
+@supports (corner-shape: squircle) {
+  .u-carousel__count {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-carousel__count[hidden] {
@@ -194,5 +215,11 @@
 @media (prefers-contrast: more) {
   .u-carousel {
     border: 1px solid var(--u-color-border-strong);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-carousel__count {
+    corner-shape: var(--u-corner-shape);
   }
 }

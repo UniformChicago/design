@@ -2,7 +2,7 @@
 /* Slider Component */
 .u-slider {
   /* Filled share of the track; interactions.js keeps it in step with the value. */
-  --u-slider-progress: 50%;
+  --u-slider-progress: 0%;
   -webkit-appearance: none;
   appearance: none;
   width: 100%;
@@ -22,7 +22,14 @@
     var(--u-color-link) var(--u-slider-progress),
     var(--u-color-track) var(--u-slider-progress)
   );
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-webkit-slider-runnable-track {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* The fill grows from the start side: a right-to-left slider is filled from the right. */
@@ -44,7 +51,14 @@
     var(--u-color-link) var(--u-slider-progress),
     var(--u-color-track) var(--u-slider-progress)
   );
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-moz-range-track {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* The fill grows from the start side: a right-to-left slider is filled from the right. */
@@ -72,6 +86,12 @@
   transition-timing-function: var(--u-motion-easing-standard);
 }
 
+@supports (corner-shape: squircle) {
+  .u-slider::-webkit-slider-thumb {
+    corner-shape: round;
+  }
+}
+
 .u-slider::-moz-range-thumb {
   width: 24px;
   height: 24px;
@@ -82,6 +102,12 @@
   transition-property: transform;
   transition-duration: var(--u-motion-duration-fast);
   transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-moz-range-thumb {
+    corner-shape: round;
+  }
 }
 
 /* Hover and pressed draw a state layer as a halo around the thumb. */
@@ -153,5 +179,12 @@
       background: Highlight;
       border-color: Canvas;
     }
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-webkit-slider-runnable-track,
+  .u-slider::-moz-range-track {
+    corner-shape: var(--u-corner-shape);
   }
 }

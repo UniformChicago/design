@@ -81,6 +81,12 @@ test("path checks reject tests, fixtures, locales, worktrees, internal docs and 
     "dist/a.spec.mjs",
     "dist/.env",
     "dist/x/../../etc",
+    "starter/.data/inquiries.sqlite",
+    "starter/.astro/types.d.ts",
+    "starter/dist/index.html",
+    "starter/public/uniform/design.css",
+    "starter/update-backups/server.mjs",
+    "server/private.sqlite-wal",
   ])
     assert.ok(pathProblems([...base, bad]).length > 0, bad);
   assert.ok(pathProblems(base.slice(1)).some((p) => /package\.json: missing/.test(p)));
@@ -98,11 +104,13 @@ test("export checks find missing targets and unmatched patterns", () => {
   assert.equal(exportProblems({ ".": "dist/a.css" }, paths).length, 1);
 });
 
-test("every target in the package's exports map exists in dist", () => {
+test("every target in the package's exports map exists in shipped assets or optional Node modules", () => {
   const dist = [...Object.keys(JSON.parse(read("dist/manifest.json")).files), "manifest.json"].map(
     (p) => `dist/${p}`,
   );
-  assert.deepEqual(exportProblems(pkg.exports, dist), []);
+  const nodeFiles = ["local-forms.mjs", "messages.mjs", "starter-updates.mjs"].map((p) => `server/${p}`);
+  for (const path of nodeFiles) assert.ok(existsSync(new URL(path, root)), path);
+  assert.deepEqual(exportProblems(pkg.exports, [...dist, ...nodeFiles]), []);
 });
 
 test("dist/cdn.json holds a jsDelivr URL and a matching sha384 for every public stylesheet and script", () => {

@@ -7,7 +7,8 @@
     "Do not assume a preview component is certified or stable.",
     "Keep application policy and server authorization out of the design package.",
     "Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.",
-    "Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone."
+    "Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone.",
+    "Use the shared corner policy: components own their shape; custom surfaces use u-corner. Scale nominal radius tokens once through --u-corner-scale before nesting adjustments. Preserve genuine circles and flush edges; use the round or square variants when appropriate."
   ],
   "start": {
     "title": "Start a page",
@@ -536,6 +537,12 @@
       },
       "data-u-remember": {
         "description": "On the map and list root: keeps its filters for the browser session, so coming back from a record's page restores them. The value names the memory."
+      },
+      "data-u-copy": {
+        "description": "ID of the source element copied by this button; mount the optional code-block behavior."
+      },
+      "data-u-copy-status": {
+        "description": "Optional ID of the live region for copy feedback."
       }
     }
   },
@@ -546,7 +553,7 @@
     "attributes": {
       "data-u-material": ["frosted", "glass", "solid"]
     },
-    "customProperties": ["--u-glass-blur", "--u-glass-saturation", "--u-glass-radius"],
+    "customProperties": ["--u-glass-blur", "--u-glass-saturation", "--u-glass-radius", "--u-glass-shape"],
     "readOnlyProperties": ["--u-glass-tint"]
   },
   "patternLanguage": {

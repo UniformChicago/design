@@ -55,7 +55,7 @@ npx @uniformchicago/design init [dir] [--html | --existing] [--local | --cdn]
 | `--map`      | Uses the `map-list` pattern: its markup, stylesheets, scripts, a boot module (`app.js`) and the CSP directives from its integration contract. |
 | `--assets`   | The folder for the kit's files, relative to `dir`. Default `uniform`.                                                                         |
 | `--force`    | Replaces files that exist and differ. Without it, `init` lists them and writes nothing.                                                       |
-| `--astro`    | Not available yet; prints so and exits 2.                                                                                                     |
+| `--astro`    | Scaffolds an editable web app with a shared layout, themes, sample illustration and optional local inquiry example.                           |
 
 With `--cdn --map`, the MapLibre module and its worker are still copied locally: a module worker must come
 from the page's own origin, and `dist/cdn.json` lists only the top-level stylesheets and scripts. The map page
@@ -96,7 +96,6 @@ npx @uniformchicago/design theme <name> --primary <#hex> [--secondary <#hex>] [-
                                  [--neutral <#hex>] [--material frosted|glass|solid]
                                  [--out <file.css>] [--tokens <file.json>] [--brand <file.json>] [--json] [--force]
 npx @uniformchicago/design theme [name] --from <share link | share state | brand.json>
-npx @uniformchicago/design theme [name] --from-image <file.png>
 ```
 
 - Without `--out`, the stylesheet goes to standard output and the report to standard error.
@@ -104,9 +103,9 @@ npx @uniformchicago/design theme [name] --from-image <file.png>
 - `--from` takes a share state (`1.harbor.1b6a8a..c8402a..f`), a link that carries one in its fragment or
   query, or a JSON file (a whole brand file or the simple `{ name, colors, material }` form). A name given
   before `--from` renames a simple input.
-- `--from-image` decodes a PNG (every color type and bit depth, palettes with transparency, interlaced
-  images) and uses its most common colors as primary, secondary and tertiary. JPEG, WebP and GIF are not
-  decoded; convert the image to PNG or use the theme builder page, which reads any image the browser can.
+- To extract colors from an image, use the [theme builder](https://design.uniformrealestate.com/theme/).
+  Copy its share link and pass it to `theme --from <share-link> --out brand.css`, or download the CSS
+  directly. Image decoding stays in the browser; the CLI does not include an image decoder.
 - Exit 1 when the report fails (nothing is written); exit 2 on invalid input such as a malformed color or a
   shipped brand's name.
 

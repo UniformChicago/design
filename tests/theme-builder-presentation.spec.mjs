@@ -10,12 +10,15 @@ const AA = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practi
 const phone = (page) => page.locator("#t-bar-colors").isVisible();
 const visibleText = (page) => page.evaluate(() => document.body.innerText);
 
-test("the verdict appears exactly once, and the technical details are closed", async ({ page }) => {
+test("the technical details are closed by default, and technical text is clean", async ({ page }) => {
   await page.goto(URL);
   await ready(page);
-  await expect(page.locator("#t-result")).toBeVisible();
+  if (await phone(page)) {
+    await expect(page.locator("#t-bar #t-result")).toBeVisible();
+    const phoneText = await visibleText(page);
+    expect(phoneText.split("All colors readable").length - 1).toBe(1);
+  }
   const text = await visibleText(page);
-  expect(text.split("All colors readable").length - 1).toBe(1);
   expect(text).not.toMatch(/Every check passes/);
   expect(text).not.toMatch(/\b\d{3} (contrast )?(pairs|checks)\b/);
   await expect(page.locator("#t-tech")).toHaveJSProperty("open", false);
@@ -103,25 +106,20 @@ test("the controls sit in a panel beside the preview on wide screens and in the 
   }
 });
 
-test("the preview toolbar is one row with the mode, the verdict and the share and download actions", async ({
+test("the preview toolbar is one row with mode, hero material and share and download actions", async ({
   page,
 }) => {
   await page.goto(URL);
   await ready(page);
-  test.skip(await phone(page), "on a phone the verdict sits in the bottom bar");
+  test.skip(await phone(page), "on a phone the actions sit in the sheet and bar");
   const width = page.viewportSize().width;
   test.skip(width < 1024, "the toolbar wraps in the narrow single column");
   const tops = await page
-    .locator("#t-toolbar .u-segmented, #t-result-tag, #t-copy-link, .t-jump")
+    .locator("#t-toolbar .u-segmented, #t-copy-link, .t-jump")
     .evaluateAll((els) =>
       els.map((el) => Math.round(el.getBoundingClientRect().top + el.getBoundingClientRect().height / 2)),
     );
   expect(Math.max(...tops) - Math.min(...tops)).toBeLessThanOrEqual(4);
-  // The detail is a tooltip, not a sentence in the toolbar.
-  await expect(page.locator("#t-result-why")).toBeHidden();
-  await page.locator("#t-result-button").focus();
-  await expect(page.locator("#t-result-why")).toBeVisible();
-  await expect(page.locator("#t-result-why")).toContainText("accessibility contrast");
 });
 
 test("an optional color is either the primary's or set: Add and Reset, and Neutral is a switch", async ({

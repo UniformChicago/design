@@ -92,9 +92,6 @@ A broker site's listing page, opened from a card or a map: photos first, then pr
 
 - `u-listing`
 - `u-listing__top`
-- `u-button`
-- `u-button--quiet`
-- `u-listing__back`
 - `u-page-title`
 - `u-listing__title`
 - `u-listing__layout`
@@ -103,7 +100,9 @@ A broker site's listing page, opened from a card or a map: photos first, then pr
 - `u-listing__price`
 - `u-hint`
 - `u-listing__buttons`
+- `u-button`
 - `u-listing__primary`
+- `u-button--quiet`
 - `u-icon-button`
 - `u-listing__rail-note`
 - `u-listing__main`
@@ -151,19 +150,6 @@ A broker site's listing page, opened from a card or a map: photos first, then pr
 ```html
 <article class="u-listing" data-u-listing="{{id}}" aria-labelledby="listing-title">
   <div class="u-listing__top">
-    <a class="u-button u-button--quiet u-listing__back" href="map.html">
-      <svg
-        aria-hidden="true"
-        width="16"
-        height="16"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="2"
-      >
-        <path d="M15 18l-6-6 6-6" /></svg
-      >Back to results
-    </a>
     <h1 class="u-page-title u-listing__title" id="listing-title">{{name}}</h1>
   </div>
 
@@ -269,7 +255,7 @@ A broker site's listing page, opened from a card or a map: photos first, then pr
         <figure class="u-listing__map">
           <!--slot:map-->
           <figcaption class="u-hint">
-            {{neighborhoodLabel}}. A drawing, not a survey: the sample listing has no address.
+            {{neighborhoodLabel}}. Demonstration location only; this fictional home has no verified address.
           </figcaption>
         </figure>
       </section>

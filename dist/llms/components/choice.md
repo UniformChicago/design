@@ -49,6 +49,7 @@ Filters such as property types or must-have features, and answers on an intake f
 - Wrap each native input in a label (u-choice) so the words are part of the hit area.
 - Group related choices in a fieldset (u-choice-group) with a legend.
 - Put a group's error text in the fieldset and name it in the fieldset's aria-describedby while it shows.
+- Use u-choice-group--plain when the fieldset sits inside an existing form or panel and does not need a second frame. Keep its native legend, label hit areas, hints and error messages.
 
 ## Customization
 
@@ -88,5 +89,17 @@ Filters such as property types or must-have features, and answers on an intake f
   <span class="u-choice__hint">Pre-approval letter attached.</span>
   <label class="u-choice"><input type="radio" name="choice-financing" value="cash" /> Cash</label>
   <label class="u-choice"><input type="radio" name="choice-financing" value="other" /> Something else</label>
+</fieldset>
+```
+
+## Recipe: Choices without an extra frame
+
+A native fieldset and legend retain the group name. The plain variant removes only the surrounding frame.
+
+```html
+<fieldset class="u-choice-group u-choice-group--plain">
+  <legend>Contact preference</legend>
+  <label class="u-choice"><input type="radio" name="contact-by" value="email" checked /> Email</label>
+  <label class="u-choice"><input type="radio" name="contact-by" value="phone" /> Phone</label>
 </fieldset>
 ```

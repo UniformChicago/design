@@ -10,12 +10,6 @@ uniform-real-estate-grayscale.svg
 uniform-real-estate-ink.svg
 uniform-real-estate-lake-on-paper.svg
 uniform-real-estate-white.svg
-uniform-transaction-color.svg
-uniform-transaction-dark.svg
-uniform-transaction-grayscale.svg
-uniform-transaction-ink.svg
-uniform-transaction-lake-on-paper.svg
-uniform-transaction-white.svg
 uniform-wordmark-color.svg
 uniform-wordmark-dark.svg
 uniform-wordmark-grayscale.svg

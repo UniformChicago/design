@@ -63,17 +63,6 @@ The location section of a listing page, or a small map on a contact or open-hous
 - `u-map__canvas`
 - `u-geo-map`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-map__surface" aria-busy="false" data-u-state="ready">
-  <div
-    class="u-map__canvas u-geo-map"
-    tabindex="0"
-    role="region"
-    aria-label="Property location map"
-    data-lat="41.94"
-    data-lng="-87.67"
-  ></div>
-</div>
-```
+Read `dist/catalog/map-preview.markup.html` from the same installed kit, or request `get_pattern` with `{ id: "map-preview", detail: "full" }`. Load the example only when implementing this entry.

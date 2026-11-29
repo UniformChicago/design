@@ -61,7 +61,7 @@ The photos of a listing opened from its gallery, grouped by room, with a count.
 
 - Photos
 - Captions
-- Strings: viewer.count, viewer.countGroup, viewer.caption, viewer.error
+- Strings: viewer.* (count, countGroup, caption, error)
 
 ## Dependencies
 

@@ -70,24 +70,6 @@ A saved-search summary, a note beside a listing, a notice about a deadline, a ca
 - `u-heading`
 - `u-panel--warning`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-panel">
-  <p class="u-heading">Closing checklist</p>
-  <p>Four documents are tracked for The Northfield Brick Bungalow.</p>
-</div>
-<div class="u-panel u-panel--warning">
-  <p class="u-heading">Inspection report needed</p>
-  <p>Order it before the November 25 closing.</p>
-</div>
-```
-
-## Recipe: A section panel with a meaning
-
-```html
-<section class="u-panel u-panel--warning" aria-labelledby="inspection-title">
-  <h2 id="inspection-title" class="u-section-heading">Inspection report needed</h2>
-  <p>Order it before the November 25 closing.</p>
-</section>
-```
+Read `dist/catalog/panel.markup.html` from the same installed kit, or request `get_component` with `{ id: "panel", detail: "full" }`. Load the example only when implementing this entry.

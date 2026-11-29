@@ -197,3 +197,28 @@ test("file selection follows accept and data-u-max-bytes, and says what it takes
   });
   await expect(input).toHaveAttribute("aria-invalid", "true");
 });
+
+test("select text has balanced vertical space at both densities", async ({ page }) => {
+  await openControls(page, { body: example("select") });
+  const select = page.locator("#example-status");
+  for (const density of ["comfortable", "compact"]) {
+    await select.evaluate(
+      (el, density) => el.closest(".u-field").setAttribute("data-u-density", density),
+      density,
+    );
+    const geometry = await select.evaluate((el) => {
+      const css = getComputedStyle(el);
+      const available =
+        el.getBoundingClientRect().height -
+        parseFloat(css.borderTopWidth) -
+        parseFloat(css.borderBottomWidth);
+      return {
+        top: parseFloat(css.paddingTop),
+        bottom: parseFloat(css.paddingBottom),
+        expected: Math.max(0, (available - parseFloat(css.lineHeight)) / 2),
+      };
+    });
+    expect(Math.abs(geometry.top - geometry.bottom)).toBeLessThan(1);
+    expect(Math.abs(geometry.top - geometry.expected)).toBeLessThan(1);
+  }
+});

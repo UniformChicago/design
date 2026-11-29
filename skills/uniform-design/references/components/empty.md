@@ -75,17 +75,6 @@ A saved homes list with no homes, a search with no matching listings, or a list 
 - `u-empty--failure`
 - `u-button`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-empty">
-  <p class="u-heading">No documents yet</p>
-  <p>Upload the pre-approval letter to start.</p>
-</div>
-
-<div class="u-empty u-empty--failure">
-  <p class="u-heading">Documents could not be loaded</p>
-  <p>The request did not finish. Check your connection and try again.</p>
-  <button class="u-button" type="button">Try again</button>
-</div>
-```
+Read `dist/catalog/empty.markup.html` from the same installed kit, or request `get_component` with `{ id: "empty", detail: "full" }`. Load the example only when implementing this entry.

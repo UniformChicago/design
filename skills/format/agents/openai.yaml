@@ -1,0 +1,4 @@
+interface:
+  display_name: "Format"
+  short_description: "Review, repair and compose thoughtful interfaces"
+  default_prompt: "Use $format to improve this interface within our existing design system."

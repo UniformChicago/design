@@ -95,6 +95,10 @@ TOKENS = {
         "coarse": "44px",
         "fine": "24px"
     },
+    "corner": {
+        "scale-rounded": 1,
+        "scale-smooth": 2
+    },
     "color": {
         "surface": "#ffffff",
         "surface-raised": "#f6f9fc",

@@ -70,37 +70,6 @@ Beside nav items and facts, inside buttons, and as the marker for a status.
 - `u-icon--20`
 - `u-icon--24`
 
-## Markup
+## Example markup
 
-```html
-<p class="u-cluster">
-  <span class="u-cluster">
-    <svg class="u-icon u-icon--16" aria-hidden="true"><use href="/design/icons.svg#u-icon-house" /></svg>
-    <svg class="u-icon u-icon--20" aria-hidden="true"><use href="/design/icons.svg#u-icon-house" /></svg>
-    <svg class="u-icon u-icon--24" aria-hidden="true"><use href="/design/icons.svg#u-icon-house" /></svg>
-    Home
-  </span>
-  <span class="u-cluster">
-    <svg class="u-icon u-icon--16" aria-hidden="true">
-      <use href="/design/icons.svg#u-icon-listing-sold-16" />
-    </svg>
-    <svg class="u-icon u-icon--20" aria-hidden="true">
-      <use href="/design/icons.svg#u-icon-listing-sold-20" />
-    </svg>
-    <svg class="u-icon u-icon--24" aria-hidden="true">
-      <use href="/design/icons.svg#u-icon-listing-sold" />
-    </svg>
-    Sold
-  </span>
-</p>
-<p class="u-cluster">
-  <svg class="u-icon" role="img" aria-label="Homeowners association">
-    <use href="/design/icons.svg#u-icon-hoa" />
-  </svg>
-  <span>
-    <svg class="u-icon u-icon--20" data-u-status="danger" aria-hidden="true">
-      <use href="/design/icons.svg#u-icon-status-danger" /></svg
-    >Payment failed
-  </span>
-</p>
-```
+Read `dist/catalog/icon.markup.html` from the same installed kit, or request `get_component` with `{ id: "icon", detail: "full" }`. Load the example only when implementing this entry.

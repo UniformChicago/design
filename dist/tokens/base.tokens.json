@@ -252,7 +252,7 @@
         "value": 4,
         "unit": "px"
       },
-      "$description": "Tags and small controls; the inner radius of md at a 2px inset"
+      "$description": "Tags and tooltip corners; equivalent to the default segmented inner radius"
     },
     "md": {
       "$type": "dimension",
@@ -260,7 +260,7 @@
         "value": 6,
         "unit": "px"
       },
-      "$description": "Buttons, inputs and callouts; the inner radius of lg at a 4px inset"
+      "$description": "Buttons, icon buttons, fields, cards and the default segmented track"
     },
     "lg": {
       "$type": "dimension",
@@ -268,7 +268,7 @@
         "value": 10,
         "unit": "px"
       },
-      "$description": "Panels and cards"
+      "$description": "Panels, dialogs and sheet corners"
     },
     "xs": {
       "$type": "dimension",
@@ -284,7 +284,7 @@
         "value": 9999,
         "unit": "px"
       },
-      "$description": "Pills, circles and handles"
+      "$description": "Pill controls, search fields, switches, progress tracks and circular media"
     }
   },
   "dot": {
@@ -596,6 +596,18 @@
         "unit": "px"
       },
       "$description": "Smallest target on a fine pointer, spacing included"
+    }
+  },
+  "corner": {
+    "scale-rounded": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "Unscaled radius in the ordinary rounded fallback."
+    },
+    "scale-smooth": {
+      "$type": "number",
+      "$value": 2,
+      "$description": "Optical radius compensation for native smooth corners."
     }
   },
   "palette": {

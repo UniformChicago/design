@@ -11,13 +11,30 @@
   margin: 0 0 var(--u-space-4);
   padding: var(--u-density-pad);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-choice-group {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-choice-group > legend {
   padding-inline: var(--u-space-1);
   font-size: var(--u-font-size-small);
   font-weight: 600;
+}
+
+/* A group embedded in a form or panel keeps its native legend without a second frame. */
+.u-choice-group--plain {
+  padding: 0;
+  border: 0;
+}
+.u-choice-group--plain > legend {
+  padding: 0;
+  margin-block-end: var(--u-space-2);
 }
 
 /* A stacked group: one choice per line, for long labels or more than a few options. */

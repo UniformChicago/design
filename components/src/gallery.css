@@ -26,8 +26,15 @@
   margin: 0;
   overflow: hidden;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
+}
+
+@supports (corner-shape: squircle) {
+  .u-gallery figure {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-gallery svg,
@@ -65,11 +72,18 @@
   inset-inline-start: var(--u-space-2);
   max-inline-size: calc(100% - 2 * var(--u-space-2));
   padding: var(--u-space-1) var(--u-space-2);
-  border-radius: var(--u-radius-sm);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface);
   color: var(--u-color-on-surface);
   overflow-wrap: anywhere;
   pointer-events: none;
+}
+
+@supports (corner-shape: squircle) {
+  .u-gallery figcaption {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 /* The link covers its photo; its focus ring is drawn inside the photo's box, so the box's clip keeps it. */
@@ -101,7 +115,14 @@
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-gallery__photos {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-gallery__photos::-webkit-scrollbar {
@@ -265,11 +286,18 @@
   min-block-size: var(--u-target-fine);
   padding: var(--u-space-1) var(--u-space-3);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   color: var(--u-color-on-surface);
   font-size: var(--u-font-size-small);
   text-decoration: none;
   white-space: nowrap;
+}
+
+@supports (corner-shape: squircle) {
+  .u-gallery__rooms a {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-gallery__rooms .u-gallery__count {
@@ -310,5 +338,11 @@
   .u-gallery figure,
   .u-gallery__rooms a {
     border-color: var(--u-color-border-strong);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-gallery__rooms a {
+    corner-shape: var(--u-corner-shape);
   }
 }

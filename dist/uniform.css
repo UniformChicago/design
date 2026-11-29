@@ -146,5 +146,8 @@
   --u-light-more-color-neutral-container: #dff2fe;
   --u-dark-color-neutral-container: #0a1820;
   --u-dark-more-color-neutral-container: #0a1820;
+  --u-radius-sm: 4px;
+  --u-radius-md: 6px;
+  --u-radius-lg: 10px;
 }
 }

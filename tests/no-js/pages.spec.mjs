@@ -8,12 +8,12 @@ for (const path of [
   "/",
   "/components/",
   "/playground/",
-  "/workflows/",
-  "/workflows/map.html",
-  "/workflows/states.html",
-  "/workflows/workspace.html",
-  "/workflows/dashboard.html",
-  "/workflows/calculator.html",
+  "/playground/examples/multi-step-intake.html",
+  "/playground/examples/map-list.html",
+  "/playground/examples/component-states.html",
+  "/playground/examples/searchable-collection.html",
+  "/playground/examples/status-dashboard.html",
+  "/playground/examples/calculator.html",
 ])
   test(`no-JS ${path} renders its main content`, async ({ page }) => {
     const response = await page.goto(SITE + path);
@@ -29,7 +29,7 @@ test("no-JS: the home is its finished story and links to the components page", a
   await page.goto(SITE + "/");
   await expect(page.getByRole("link", { name: "Components", exact: true }).first()).toHaveAttribute(
     "href",
-    "components/",
+    "./components/",
   );
   // Every demo is its finished state: the result in words, the brief in full, the steps done, the install command.
   await expect(page.locator(".h-bubble")).toContainText("It must work well on a phone.");

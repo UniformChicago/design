@@ -396,7 +396,10 @@
             "planRoom": "living",
             "mode": "dark",
             "modes": ["dark", "light"],
-            "dimensions": { "width": 4096, "height": 2048 },
+            "dimensions": {
+              "width": 4096,
+              "height": 2048
+            },
             "aiGenerated": true,
             "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the open living and dining room",
             "caption": "360° equirectangular panorama: Living & Dining Room",
@@ -418,7 +421,10 @@
             "planRoom": "kitchen",
             "mode": "dark",
             "modes": ["dark", "light"],
-            "dimensions": { "width": 4096, "height": 2048 },
+            "dimensions": {
+              "width": 4096,
+              "height": 2048
+            },
             "aiGenerated": true,
             "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the renovated kitchen",
             "caption": "360° equirectangular panorama: Kitchen",
@@ -440,7 +446,10 @@
             "planRoom": "primary-bedroom",
             "mode": "dark",
             "modes": ["dark", "light"],
-            "dimensions": { "width": 4096, "height": 2048 },
+            "dimensions": {
+              "width": 4096,
+              "height": 2048
+            },
             "aiGenerated": true,
             "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the rear primary suite",
             "caption": "360° equirectangular panorama: Primary Bedroom",
@@ -464,9 +473,15 @@
             "planRoom": "living",
             "mode": "dark",
             "modes": ["dark", "light"],
-            "dimensions": { "width": 1280, "height": 720 },
-            "masterDimensions": { "width": 1920, "height": 1080 },
-            "duration": 14.0,
+            "dimensions": {
+              "width": 1280,
+              "height": 720
+            },
+            "masterDimensions": {
+              "width": 1920,
+              "height": 1080
+            },
+            "duration": 14,
             "aiGenerated": true,
             "video": "media/bungalow/tour/living.mp4",
             "caption": "Stop 1: Living room (360° Spherical Walkthrough)",
@@ -495,9 +510,15 @@
             "planRoom": "kitchen",
             "mode": "dark",
             "modes": ["dark", "light"],
-            "dimensions": { "width": 1280, "height": 720 },
-            "masterDimensions": { "width": 1920, "height": 1080 },
-            "duration": 14.0,
+            "dimensions": {
+              "width": 1280,
+              "height": 720
+            },
+            "masterDimensions": {
+              "width": 1920,
+              "height": 1080
+            },
+            "duration": 14,
             "aiGenerated": true,
             "video": "media/bungalow/tour/kitchen.mp4",
             "caption": "Stop 2: Kitchen (360° Spherical Walkthrough)",
@@ -526,9 +547,15 @@
             "planRoom": "primary-bedroom",
             "mode": "dark",
             "modes": ["dark", "light"],
-            "dimensions": { "width": 1280, "height": 720 },
-            "masterDimensions": { "width": 1920, "height": 1080 },
-            "duration": 14.0,
+            "dimensions": {
+              "width": 1280,
+              "height": 720
+            },
+            "masterDimensions": {
+              "width": 1920,
+              "height": 1080
+            },
+            "duration": 14,
             "aiGenerated": true,
             "video": "media/bungalow/tour/primary-bedroom.mp4",
             "caption": "Stop 3: Primary bedroom (360° Spherical Walkthrough)",
@@ -590,7 +617,8 @@
               "960": "media/courtyard/exterior-960.webp",
               "1600": "media/courtyard/exterior-1600.webp"
             },
-            "fallback": "media/courtyard/exterior-960.jpg"
+            "fallback": "media/courtyard/exterior-960.jpg",
+            "planRoom": "courtyard"
           },
           {
             "id": "courtyard-living",
@@ -606,7 +634,8 @@
               "960": "media/courtyard/living-960.webp",
               "1600": "media/courtyard/living-1600.webp"
             },
-            "fallback": "media/courtyard/living-960.jpg"
+            "fallback": "media/courtyard/living-960.jpg",
+            "planRoom": "living"
           },
           {
             "id": "courtyard-kitchen",
@@ -622,12 +651,85 @@
               "960": "media/courtyard/kitchen-960.webp",
               "1600": "media/courtyard/kitchen-1600.webp"
             },
-            "fallback": "media/courtyard/kitchen-960.jpg"
+            "fallback": "media/courtyard/kitchen-960.jpg",
+            "planRoom": "kitchen"
+          },
+          {
+            "id": "courtyard-patio",
+            "room": "Courtyard",
+            "alt": "Architectural blueprint of the private central courtyard garden with specimen tree, concrete pavers, and glass walls",
+            "caption": "Central courtyard garden framed by floor-to-ceiling glass walls",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/patio-480.webp",
+              "960": "media/courtyard/patio-960.webp",
+              "1600": "media/courtyard/patio-1600.webp"
+            },
+            "fallback": "media/courtyard/patio-960.jpg",
+            "planRoom": "courtyard"
+          },
+          {
+            "id": "courtyard-entrance",
+            "room": "Entry foyer",
+            "alt": "Architectural blueprint of the recessed cedar and glass entrance vestibule with floating concrete steps",
+            "caption": "Recessed cedar-soffit entry vestibule and pivot front door",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/entrance-480.webp",
+              "960": "media/courtyard/entrance-960.webp",
+              "1600": "media/courtyard/entrance-1600.webp"
+            },
+            "fallback": "media/courtyard/entrance-960.jpg",
+            "planRoom": "foyer"
+          },
+          {
+            "id": "courtyard-primary-bedroom",
+            "room": "Primary bedroom",
+            "alt": "Architectural blueprint of the courtyard primary bedroom suite with sliding glass doors to the garden",
+            "caption": "Primary bedroom wing opening directly onto the private courtyard",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/primary-bedroom-480.webp",
+              "960": "media/courtyard/primary-bedroom-960.webp",
+              "1600": "media/courtyard/primary-bedroom-1600.webp"
+            },
+            "fallback": "media/courtyard/primary-bedroom-960.jpg",
+            "planRoom": "primary-bedroom"
+          },
+          {
+            "id": "courtyard-gallery",
+            "room": "Courtyard view",
+            "alt": "Architectural blueprint view from the interior glass gallery looking across the central courtyard toward the living pavilion",
+            "caption": "Glass-walled gallery looking across the central courtyard",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/courtyard/gallery-480.webp",
+              "960": "media/courtyard/gallery-960.webp",
+              "1600": "media/courtyard/gallery-1600.webp"
+            },
+            "fallback": "media/courtyard/gallery-960.jpg",
+            "planRoom": "foyer"
           }
         ],
         "panoramas": [],
         "tour": [],
-        "plan": null
+        "plan": {
+          "src": "media/courtyard/floor-plan.svg",
+          "alt": "Top-down architectural SVG floor plan of the Cedar & Glass Courtyard Residence with central private courtyard garden and 12 interactive room hotspots",
+          "caption": "Interactive architectural floor plan (2,350 sq ft)"
+        }
       }
     },
     {
@@ -661,7 +763,8 @@
               "960": "media/condo/exterior-960.webp",
               "1600": "media/condo/exterior-1600.webp"
             },
-            "fallback": "media/condo/exterior-960.jpg"
+            "fallback": "media/condo/exterior-960.jpg",
+            "planRoom": "living"
           },
           {
             "id": "condo-living",
@@ -677,7 +780,8 @@
               "960": "media/condo/living-960.webp",
               "1600": "media/condo/living-1600.webp"
             },
-            "fallback": "media/condo/living-960.jpg"
+            "fallback": "media/condo/living-960.jpg",
+            "planRoom": "living"
           },
           {
             "id": "condo-view",
@@ -693,12 +797,85 @@
               "960": "media/condo/view-960.webp",
               "1600": "media/condo/view-1600.webp"
             },
-            "fallback": "media/condo/view-960.jpg"
+            "fallback": "media/condo/view-960.jpg",
+            "planRoom": "balcony"
+          },
+          {
+            "id": "condo-entrance",
+            "room": "Entry foyer",
+            "alt": "Architectural blueprint of the mid-rise residential entrance canopy and glass lobby vestibule",
+            "caption": "Street-level residential canopy and glass entrance lobby",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/condo/entrance-480.webp",
+              "960": "media/condo/entrance-960.webp",
+              "1600": "media/condo/entrance-1600.webp"
+            },
+            "fallback": "media/condo/entrance-960.jpg",
+            "planRoom": "foyer"
+          },
+          {
+            "id": "condo-kitchen",
+            "room": "Kitchen",
+            "alt": "Architectural blueprint of the open condo kitchen with peninsula seating, slab cabinetry, and integrated appliances",
+            "caption": "Open kitchen with breakfast bar peninsula facing the living area",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/condo/kitchen-480.webp",
+              "960": "media/condo/kitchen-960.webp",
+              "1600": "media/condo/kitchen-1600.webp"
+            },
+            "fallback": "media/condo/kitchen-960.jpg",
+            "planRoom": "kitchen"
+          },
+          {
+            "id": "condo-primary-bedroom",
+            "room": "Primary bedroom",
+            "alt": "Architectural blueprint of the condo primary bedroom with wide window mullions and city skyline view",
+            "caption": "Primary suite with expansive window wall and en-suite access",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/condo/primary-bedroom-480.webp",
+              "960": "media/condo/primary-bedroom-960.webp",
+              "1600": "media/condo/primary-bedroom-1600.webp"
+            },
+            "fallback": "media/condo/primary-bedroom-960.jpg",
+            "planRoom": "primary-bedroom"
+          },
+          {
+            "id": "condo-hallway",
+            "room": "Hall",
+            "alt": "Architectural blueprint of the unit entry gallery and hallway leading into the sunlit corner living room",
+            "caption": "Entry gallery hall leading toward the main living space",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/condo/hallway-480.webp",
+              "960": "media/condo/hallway-960.webp",
+              "1600": "media/condo/hallway-1600.webp"
+            },
+            "fallback": "media/condo/hallway-960.jpg",
+            "planRoom": "hall"
           }
         ],
         "panoramas": [],
         "tour": [],
-        "plan": null
+        "plan": {
+          "src": "media/condo/floor-plan.svg",
+          "alt": "Top-down architectural SVG floor plan of the 2-bedroom Lakeshore Mid-Rise Residence with private balcony and 11 interactive room hotspots",
+          "caption": "Interactive architectural floor plan (1,280 sq ft)"
+        }
       }
     },
     {
@@ -732,7 +909,8 @@
               "960": "media/greystone/exterior-960.webp",
               "1600": "media/greystone/exterior-1600.webp"
             },
-            "fallback": "media/greystone/exterior-960.jpg"
+            "fallback": "media/greystone/exterior-960.jpg",
+            "planRoom": "porch"
           },
           {
             "id": "greystone-living",
@@ -748,7 +926,8 @@
               "960": "media/greystone/living-960.webp",
               "1600": "media/greystone/living-1600.webp"
             },
-            "fallback": "media/greystone/living-960.jpg"
+            "fallback": "media/greystone/living-960.jpg",
+            "planRoom": "living"
           },
           {
             "id": "greystone-kitchen",
@@ -764,12 +943,85 @@
               "960": "media/greystone/kitchen-960.webp",
               "1600": "media/greystone/kitchen-1600.webp"
             },
-            "fallback": "media/greystone/kitchen-960.jpg"
+            "fallback": "media/greystone/kitchen-960.jpg",
+            "planRoom": "kitchen"
+          },
+          {
+            "id": "greystone-entrance",
+            "room": "Entry foyer",
+            "alt": "Architectural blueprint of the carved limestone front stoop, Romanesque arch, and double oak entry doors",
+            "caption": "Carved limestone stoop and Romanesque arched entry vestibule",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/greystone/entrance-480.webp",
+              "960": "media/greystone/entrance-960.webp",
+              "1600": "media/greystone/entrance-1600.webp"
+            },
+            "fallback": "media/greystone/entrance-960.jpg",
+            "planRoom": "foyer"
+          },
+          {
+            "id": "greystone-rear-exterior",
+            "room": "Rear exterior",
+            "alt": "Architectural blueprint of the greystone rear brick elevation with two-story back porch system and fenced yard",
+            "caption": "Rear common-brick elevation with two-level porch and yard",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/greystone/rear-exterior-480.webp",
+              "960": "media/greystone/rear-exterior-960.webp",
+              "1600": "media/greystone/rear-exterior-1600.webp"
+            },
+            "fallback": "media/greystone/rear-exterior-960.jpg",
+            "planRoom": "porch"
+          },
+          {
+            "id": "greystone-primary-bedroom",
+            "room": "Primary bedroom",
+            "alt": "Architectural blueprint of the greystone primary bedroom with tall casement windows, crown molding, and oak floors",
+            "caption": "Primary bedroom suite with historic millwork and tall windows",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/greystone/primary-bedroom-480.webp",
+              "960": "media/greystone/primary-bedroom-960.webp",
+              "1600": "media/greystone/primary-bedroom-1600.webp"
+            },
+            "fallback": "media/greystone/primary-bedroom-960.jpg",
+            "planRoom": "primary-bedroom"
+          },
+          {
+            "id": "greystone-stair-landing",
+            "room": "Stair & landing",
+            "alt": "Architectural blueprint of the interior quarter-turn oak staircase with carved newel post and spindled balustrade",
+            "caption": "Original quarter-turn oak staircase and upper hall landing",
+            "focal": {
+              "x": 0.5,
+              "y": 0.5
+            },
+            "webp": {
+              "480": "media/greystone/stair-landing-480.webp",
+              "960": "media/greystone/stair-landing-960.webp",
+              "1600": "media/greystone/stair-landing-1600.webp"
+            },
+            "fallback": "media/greystone/stair-landing-960.jpg",
+            "planRoom": "stair"
           }
         ],
         "panoramas": [],
         "tour": [],
-        "plan": null
+        "plan": {
+          "src": "media/greystone/floor-plan.svg",
+          "alt": "Top-down architectural SVG floor plan of the Limestone Two-Flat Greystone with carved stone front porch, bay parlor, and 12 interactive room hotspots",
+          "caption": "Interactive architectural floor plan (2,900 sq ft)"
+        }
       }
     },
     {
@@ -803,7 +1055,8 @@
               "960": "media/townhouse/exterior-960.webp",
               "1600": "media/townhouse/exterior-1600.webp"
             },
-            "fallback": "media/townhouse/exterior-960.jpg"
+            "fallback": "media/townhouse/exterior-960.jpg",
+            "planRoom": "porch"
           },
           {
             "id": "townhouse-living",
@@ -819,7 +1072,8 @@
               "960": "media/townhouse/living-960.webp",
               "1600": "media/townhouse/living-1600.webp"
             },
-            "fallback": "media/townhouse/living-960.jpg"
+            "fallback": "media/townhouse/living-960.jpg",
+            "planRoom": "living"
           },
           {
             "id": "townhouse-kitchen",
@@ -835,12 +1089,17 @@
               "960": "media/townhouse/kitchen-960.webp",
               "1600": "media/townhouse/kitchen-1600.webp"
             },
-            "fallback": "media/townhouse/kitchen-960.jpg"
+            "fallback": "media/townhouse/kitchen-960.jpg",
+            "planRoom": "kitchen"
           }
         ],
         "panoramas": [],
         "tour": [],
-        "plan": null
+        "plan": {
+          "src": "media/townhouse/floor-plan.svg",
+          "alt": "Top-down architectural SVG floor plan of the 3-story Charcoal & Brick Rowhouse with linear fireplace, central open-riser stair, rear terrace, and 13 interactive room hotspots",
+          "caption": "Interactive architectural floor plan (2,100 sq ft)"
+        }
       }
     }
   ],

@@ -112,11 +112,15 @@ for (const [name, flags] of VARIANTS) {
   });
 }
 
-test("init --astro is advertised but not implemented: it exits 2 and writes nothing", async () => {
+test("init --astro scaffolds the clean Astro starter project", async () => {
   const cwd = temp();
   const result = await run(["init", "app", "--astro"], cwd);
-  assert.equal(result.code, 2);
-  assert.ok(!existsSync(join(cwd, "app")));
+  assert.equal(result.code, 0, result.err);
+  assert.ok(existsSync(join(cwd, "app/package.json")));
+  assert.ok(existsSync(join(cwd, "app/astro.config.mjs")));
+  assert.ok(existsSync(join(cwd, "app/src/layouts/Layout.astro")));
+  assert.ok(existsSync(join(cwd, "app/src/pages/index.astro")));
+  assert.ok(existsSync(join(cwd, "app/README.md")));
 });
 
 test("doctor reports a deleted local image as a missing-resource finding", async () => {

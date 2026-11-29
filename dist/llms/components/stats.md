@@ -59,7 +59,7 @@ A listing agent's views and saves this week, a market summary with median price,
 
 - Terms
 - Values
-- --u-stat-min (smallest column, default 10rem)
+- --u-stat-min (smallest column, default 12rem)
 - data-u-density on an ancestor
 
 ## Dependencies

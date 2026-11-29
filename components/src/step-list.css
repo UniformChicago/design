@@ -20,10 +20,17 @@
 .u-step-list li::before {
   content: counter(step);
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   text-align: center;
   padding-block: var(--u-space-1);
   align-self: start;
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list li::before {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-step-list [aria-current="step"] {
@@ -65,10 +72,17 @@
   width: 28px;
   height: 28px;
   box-sizing: border-box;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   padding: 0;
   line-height: 26px;
   font-size: var(--u-font-size-label);
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list li::before {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-step-list > li > small {
@@ -138,13 +152,20 @@
   inline-size: var(--u-space-2);
   block-size: var(--u-space-2);
   padding: 0;
-  border-radius: var(--u-radius-full);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-track);
   overflow: hidden;
   /* The label stays in the accessibility tree but takes no visible room, so it is never read against the dot. */
   font-size: 0;
   line-height: var(--u-line-height-none);
   color: transparent;
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list--row li {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-step-list--row li::before {
@@ -177,6 +198,12 @@
   transform-origin: 0 50%;
 }
 
+@supports (corner-shape: squircle) {
+  .u-step-list.u-step-list--row [aria-current="step"]::after {
+    corner-shape: inherit;
+  }
+}
+
 .u-step-list.u-step-list--row [aria-current="step"]:dir(rtl)::after {
   /* lint-allow physical: the mirror of the fill above. */
   transform-origin: 100% 50%;
@@ -190,5 +217,12 @@
   .u-step-list.u-step-list--row [data-u-complete="true"],
   .u-step-list.u-step-list--row [aria-current="step"]::after {
     background: Highlight;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list li::before,
+  .u-step-list--row li {
+    corner-shape: var(--u-corner-shape);
   }
 }

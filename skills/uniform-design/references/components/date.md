@@ -75,25 +75,6 @@ Move-in date, showing time, tour dates and the open-house window.
 - `u-date-range__fields`
 - `u-hint`
 
-## Markup
+## Example markup
 
-```html
-<div class="u-field">
-  <label for="date-closing">Closing date</label>
-  <input id="date-closing" name="closing" type="date" min="2026-01-01" />
-</div>
-<fieldset class="u-date-range" data-u-date-range>
-  <legend>Open house</legend>
-  <div class="u-date-range__fields">
-    <div class="u-field">
-      <label for="date-from">From</label>
-      <input id="date-from" name="from" type="date" />
-    </div>
-    <div class="u-field">
-      <label for="date-to">To</label>
-      <input id="date-to" name="to" type="date" />
-    </div>
-    <span class="u-hint">The end date cannot be before the start date.</span>
-  </div>
-</fieldset>
-```
+Read `dist/catalog/date.markup.html` from the same installed kit, or request `get_component` with `{ id: "date", detail: "full" }`. Load the example only when implementing this entry.

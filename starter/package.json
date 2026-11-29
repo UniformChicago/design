@@ -1,0 +1,26 @@
+{
+  "name": "uniform-astro-starter",
+  "version": "0.3.3",
+  "type": "module",
+  "private": true,
+  "description": "Uniform Design Astro starter template for real estate brokerages and investor-operators",
+  "scripts": {
+    "dev": "node server/dev.mjs",
+    "start": "node server/dev.mjs",
+    "build": "node scripts/sync-design.mjs && astro build",
+    "preview": "node server/server.mjs",
+    "update:check": "node scripts/update.mjs",
+    "update:apply": "node scripts/update.mjs --apply",
+    "db:plan": "node server/manage.mjs plan",
+    "db:migrate": "node server/manage.mjs migrate",
+    "mail:list": "node server/manage.mjs mail",
+    "mail:drain": "node server/manage.mjs drain"
+  },
+  "dependencies": {
+    "astro": "7.3.5",
+    "@uniformchicago/design": "0.3.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

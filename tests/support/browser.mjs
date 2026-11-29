@@ -113,3 +113,38 @@ export function pressedRules() {
   }
   return { selectors, behindHover };
 }
+
+// A sheet places itself again on the frame after it opens (WebKit scrolls an opening dialog to what it focused),
+// and a dismissal sent in that frame is overwritten. A finger is never that fast, so a test waits until the
+// scroll has held still for a few frames before it settles the sheet on its dismissed position.
+export async function dismissWhenSettled(locator) {
+  await locator.evaluate(
+    (element) =>
+      new Promise((resolve) => {
+        let last = -1;
+        let still = 0;
+        const frame = () => {
+          still = element.scrollTop === last ? still + 1 : 0;
+          last = element.scrollTop;
+          if (still >= 4) resolve();
+          else requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+      }),
+  );
+  await locator.evaluate(scrollToDismissed);
+}
+
+// A phone shows the map or the list, never both: once the map is live the map view hides the cards. Tests that
+// work from a card switch to the List view first, after the map has settled so a late map state cannot undo it.
+// Where the Map | List switch does not exist (a laptop and wider) the cards are already there.
+export async function showPhoneList(page) {
+  const views = page.locator(".u-map__views");
+  await views.waitFor({ state: "attached" });
+  if (!(await views.isVisible())) return;
+  await page
+    .locator(".u-map__surface[data-u-state]:not([data-u-state='loading'])")
+    .waitFor({ state: "attached" });
+  await views.locator("label", { hasText: /^List$/ }).click();
+  await page.locator('.u-map__layout[data-u-view="list"]').waitFor({ state: "attached" });
+}

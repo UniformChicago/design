@@ -5,7 +5,7 @@ import { SITE } from "../support/browser.mjs";
 for (const scheme of ["light", "dark"])
   test(`no-JS: pages follow the device setting (${scheme})`, async ({ page }) => {
     await page.emulateMedia({ colorScheme: scheme });
-    for (const path of ["/", "/workflows/index.html"]) {
+    for (const path of ["/", "/playground/examples/multi-step-intake.html"]) {
       await page.goto(SITE + path);
       await expect(page.locator("html")).not.toHaveAttribute("data-u-theme", /.*/);
       const bright = await page.evaluate(() => {

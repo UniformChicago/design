@@ -16,9 +16,16 @@
 /* Leaflet's zoom bar wears the same radius, rim, elevation and size as the joined stack below. */
 .u-geo-map .leaflet-bar {
   border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   box-shadow: var(--u-elevation-1);
   overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .u-geo-map .leaflet-bar {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-geo-map .leaflet-bar a {
@@ -49,10 +56,17 @@
   display: flex;
   flex-direction: column;
   border: 1px solid var(--u-color-border-strong);
-  border-radius: var(--u-radius-md);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   box-shadow: var(--u-elevation-1);
   background: var(--u-color-surface);
   overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .u-geo-map__zoom {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-geo-map__zoom .u-icon-button {

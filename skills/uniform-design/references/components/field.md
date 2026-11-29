@@ -57,6 +57,8 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 - uniform:submit carries detail.waitUntil(promise) and detail.key; call waitUntil() to submit in script and keep the button busy (aria-busy and aria-disabled, repeat submits ignored, nothing dispatched). detail.wait is the deprecated name for the same hook. Nothing a user does cancels a pending submit; dispose releases the button and ignores the late result. A rejection releases the button, shows validation.failed and fires uniform:submit-error, keeping the key. A hidden input marked data-u-attempt-key is filled with an idempotency key and rotated after each success.
 - Price range: one fieldset with a shared legend and two whole-number fields (type=text inputmode=numeric data-u-number="whole"), minimum then maximum, each with its own visible label. The kit has no range-slider pair; use this for price filters, and load format.js. See the price-range recipe.
 - A form marked data-u-validate writes its busy and failure messages to its own status: the [role=status] in .u-form-footer, else the first [role=status] that no .u-field or .u-file-row owns. Put the form's status in its footer.
+- u-field__control arranges a native input and u-field__affix outside its border. Hide decorative symbols from assistive technology; name units in the label or hint.
+- u-field__header wraps a label and optional accessory. Keep needed hints visible with errors.
 
 ## Customization
 
@@ -68,9 +70,9 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 ## Dependencies
 
 - design.css
-- behaviors/core.js (forms marked data-u-validate)
-- behaviors/validation.js (forms marked data-u-validate)
-- format.js (fields marked data-u-number)
+- behaviors/core.js (forms with data-u-validate)
+- behaviors/validation.js (forms with data-u-validate)
+- format.js (fields with data-u-number)
 
 ## Limitations
 
@@ -88,109 +90,6 @@ Tour requests, contact forms, offer and intake forms, price-range filters and th
 - `u-form-footer`
 - `u-button`
 
-## Markup
+## Example markup
 
-```html
-<form data-u-validate action="#forms">
-  <input type="hidden" name="attempt" data-u-attempt-key />
-  <div class="u-field">
-    <label for="ex-deal">Transaction</label>
-    <input id="ex-deal" name="deal" type="text" required placeholder="e.g. 412 Cedar Lane" />
-    <span class="u-field__error" id="ex-deal-error" hidden>Enter the property address.</span>
-  </div>
-  <div class="u-field">
-    <label for="ex-price">Offer price</label>
-    <input
-      id="ex-price"
-      name="price"
-      type="text"
-      inputmode="numeric"
-      data-u-number="whole"
-      required
-      aria-describedby="ex-price-hint"
-    />
-    <span class="u-hint" id="ex-price-hint">Whole dollars, such as 645,000.</span>
-    <span class="u-field__error" id="ex-price-error" hidden>Enter the offer price.</span>
-  </div>
-  <div class="u-field">
-    <label for="ex-rate">Interest rate (%)</label>
-    <input id="ex-rate" name="rate" type="text" inputmode="decimal" data-u-number="rate" />
-  </div>
-  <div class="u-field">
-    <label for="ex-category">Category</label>
-    <span class="u-select">
-      <select id="ex-category" name="category" aria-describedby="ex-category-hint">
-        <option>agreement</option>
-        <option>disclosure</option>
-      </select>
-    </span>
-    <span class="u-hint" id="ex-category-hint">Uploads stay in your inbox until finalized.</span>
-  </div>
-  <div class="u-field">
-    <label for="ex-notes">Notes</label>
-    <textarea id="ex-notes" name="notes" rows="3"></textarea>
-  </div>
-  <label class="u-choice"
-    ><input type="checkbox" name="terms" id="ex-terms" required /> I have read the disclosure</label
-  >
-  <span class="u-field__error" id="ex-terms-error" hidden>Confirm that you have read the disclosure.</span>
-  <div class="u-form-footer">
-    <span class="u-hint" role="status"></span>
-    <button class="u-button" type="submit" data-u-busy="Sending your offer…">Send offer</button>
-  </div>
-</form>
-```
-
-## Recipe: A field showing its error
-
-The default field keeps its error element hidden. A field in error sets aria-invalid="true", removes hidden from the error span and names it in aria-describedby after the hint.
-
-```html
-<div class="u-field">
-  <label for="offer-price">Offer price</label>
-  <input
-    id="offer-price"
-    name="price"
-    type="text"
-    inputmode="numeric"
-    data-u-number="whole"
-    aria-describedby="offer-price-hint"
-  />
-  <span class="u-hint" id="offer-price-hint">Whole dollars, such as 645,000.</span>
-  <span class="u-field__error" id="offer-price-error" hidden>Enter the offer price.</span>
-</div>
-<div class="u-field">
-  <label for="offer-price-2">Offer price</label>
-  <input
-    id="offer-price-2"
-    name="price"
-    type="text"
-    inputmode="numeric"
-    data-u-number="whole"
-    aria-invalid="true"
-    aria-describedby="offer-price-2-hint offer-price-2-error"
-  />
-  <span class="u-hint" id="offer-price-2-hint">Whole dollars, such as 645,000.</span>
-  <span class="u-field__error" id="offer-price-2-error">Enter the offer price.</span>
-</div>
-```
-
-## Recipe: Price range
-
-Recommended price filter: two whole-number fields under one legend. It is two text inputs, not a slider pair, because people type exact prices and the number parser reads their locale.
-
-```html
-<fieldset class="u-stack">
-  <legend>Price</legend>
-  <div class="u-cluster">
-    <div class="u-field">
-      <label for="price-min">Minimum</label>
-      <input id="price-min" name="price-min" type="text" inputmode="numeric" data-u-number="whole" />
-    </div>
-    <div class="u-field">
-      <label for="price-max">Maximum</label>
-      <input id="price-max" name="price-max" type="text" inputmode="numeric" data-u-number="whole" />
-    </div>
-  </div>
-</fieldset>
-```
+Read `dist/catalog/field.markup.html` from the same installed kit, or request `get_component` with `{ id: "field", detail: "full" }`. Load the example only when implementing this entry.

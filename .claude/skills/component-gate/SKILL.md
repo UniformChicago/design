@@ -1,20 +1,12 @@
 ---
 name: component-gate
-description: Run and report every Uniform Design gate (build, lints, contrast, budgets, unit tests, Playwright on Chromium, WebKit desktop and iPhone, Firefox). Use before saying a change is done or before a merge.
+description: Verify a Uniform Design change with repository checks and rendered inspection. Use before merging or reporting completion.
 ---
 
 # Component gate
 
-Run from the repository root and report each result as pass or fail with the evidence. Never mark a gate passed
-without running it.
+Run from the repository root. `npm run gate` builds generated artifacts, runs local checks and exercises the configured browser suite. Inspect `/playground/` in both themes at relevant phone/desktop widths and exercise the changed states. Read the affected quality-checklist items; automation cannot replace missing interaction or assistive-technology evidence.
 
-1. `npm run build`: regenerates `dist/`, the catalog and generated fixtures. Commit any changes it makes.
-2. `npm run check`: formatting, `dist/` current, public API lint, browser-floor and animation lint, role-pair
-   contrast, asset allowlist and credential scan, SVG colors, unit tests and per-module gzip budgets.
-3. `npx playwright test`: every spec on desktop Chromium, Android Chromium, desktop WebKit, iPhone WebKit and
-   Firefox. For one component: `npx playwright test tests/components/<id>.spec.mjs`.
-4. Look at `gallery/index.html` in both themes, at phone and desktop width.
-5. Walk `docs/quality-checklists.md` for the component and list any item with no test or recorded check.
+For diagnosis, run the relevant test or check directly. After correcting a failure, rerun the affected checks and any repository-required aggregate gate. Review generated diffs before including them in a commit; leave unrelated work alone.
 
-Report a failure with the command and its output. A flaky test is reported as flaky, never as passed. Fix the
-cause rather than loosening a test; if a test is wrong, say why in the commit.
+Report commands, outcomes and evidence limits. Distinguish failure, flaky behavior and blocked execution from a pass. Correct the cause; change a test only when its expected behavior is demonstrably wrong. Do not claim visual finish from source inspection or passing tests alone.

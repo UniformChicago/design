@@ -1,8 +1,9 @@
 // Site search for the docs: no dependency, no inline styles, no eval, no WebAssembly. It loads one small JSON
 // index (docs/search.json, generated from the catalog and the docs-home keywords), scores it in the page and
 // draws grouped results with textContent. "/" focuses the search; arrows and Enter pick a result.
-// Without this script the forms stay hidden and the "All components" link (the /docs/ list) is the way in.
+// Without this script the forms stay hidden and the "Documentation" link (the /docs/ list) is the way in.
 const forms = [...document.querySelectorAll("[data-s-search]")];
+let shortcutFocus = null;
 const FILLER = new Set(
   "a an and are at can do does for from get how i in is it make me my of on or show the to use want with".split(
     " ",
@@ -98,6 +99,16 @@ for (const form of forms) {
       status.textContent = "";
       return close();
     }
+    if (!index) {
+      const none = el("li", "s-results__none", "Search is unavailable. Try again or open Documentation.");
+      none.setAttribute("role", "presentation");
+      list.append(none);
+      list.hidden = false;
+      input.setAttribute("aria-expanded", "true");
+      input.removeAttribute("aria-activedescendant");
+      status.textContent = "Search could not load. Try typing again.";
+      return;
+    }
     const found = search(query);
     if (!found.length) {
       const none = el("li", "s-results__none", "Nothing matches. Try another word, such as status or photo.");
@@ -154,6 +165,10 @@ for (const form of forms) {
         event.preventDefault();
         event.stopPropagation();
         close();
+        if (shortcutFocus && !document.getElementById("s-contents")?.contains(input)) {
+          shortcutFocus.focus({ preventScroll: true });
+          shortcutFocus = null;
+        }
       } else input.value = "";
     }
   });
@@ -163,21 +178,30 @@ for (const form of forms) {
   });
 }
 
-// "/" goes to the search that is on screen; on a phone it opens Contents, where the search sits.
+// Both shortcuts use the same search index and UI; on phones search lives in Contents.
 const contents = document.getElementById("s-contents");
 const visibleInput = () =>
   forms.map((f) => f.querySelector("[data-s-search-input]")).find((input) => input.offsetParent);
 addEventListener(
   "keydown",
   (event) => {
-    if (event.key !== "/" || event.ctrlKey || event.metaKey || event.altKey) return;
-    if (event.target.closest?.("input, textarea, select, [contenteditable], dialog[open]")) return;
+    const command = event.key.toLowerCase() === "k" && (event.ctrlKey || event.metaKey) && !event.altKey;
+    const slash = event.key === "/" && !event.ctrlKey && !event.metaKey && !event.altKey;
+    if (!command && !slash) return;
+    if (event.target.closest?.("dialog[open]")) return;
+    if (!command && event.target.closest?.("input, textarea, select, [contenteditable]")) return;
+    if (slash && document.getElementById("ip-q")) return;
     if (!forms.length) return;
     // Handled here, so the docs home's own "/" (its sidebar filter) does not also run.
     event.preventDefault();
     event.stopImmediatePropagation();
+    shortcutFocus = document.activeElement;
     const input = visibleInput();
-    if (input) return input.focus();
+    if (input) {
+      input.focus();
+      input.select();
+      return;
+    }
     globalThis.UniformInteractions?.sheet(contents, true);
     setTimeout(() => visibleInput()?.focus(), 80);
   },

@@ -9,7 +9,10 @@ for (const width of [390, 768, 1440])
   for (const theme of ["light", "dark"])
     test(`interaction surfaces at ${width}px ${theme}`, async ({ browser }, info) => {
       test.skip(info.project.name === "visual-iphone" && width !== 390, "Phone width only");
-      test.skip(!matches("/workflows/map.html", process.env.VISUAL_PAGES), "Map interaction scope");
+      test.skip(
+        !matches("/playground/examples/map-list.html", process.env.VISUAL_PAGES),
+        "Map interaction scope",
+      );
       const iphone = info.project.name === "visual-iphone";
       const { defaultBrowserType, ...profile } =
         devices[width === 390 ? (iphone ? "iPhone 15" : "Pixel 7") : "Desktop Chrome"];
@@ -30,7 +33,9 @@ for (const width of [390, 768, 1440])
           await page.screenshot({ path: info.outputPath(`${state}-${width}-${theme}.png`) });
           expect(failures, `${state}: ${JSON.stringify(failures)}`).toEqual([]);
         };
-        await page.goto(SITE + "/workflows/map.html");
+        await page.goto(SITE + "/playground/examples/map-list.html");
+        // Below the desktop split the map and the list are alternate views; choose the list to reach the cards.
+        if (width < 1024) await page.locator('[data-u-map-view="list"]').check({ force: true });
         await page.locator('[data-u-select="bungalow"]').click();
         await expect(page.locator("[data-u-selection-facts]")).toBeVisible();
         await check("selected-home");
@@ -41,11 +46,11 @@ for (const width of [390, 768, 1440])
             .locator("[data-u-selection-facts]")
             .evaluate((body) => (body.scrollTop = body.scrollHeight));
         await check("details-scrolled");
-        const property = await page.locator("[data-u-selection-open]").getAttribute("href");
+        const property = "/playground/examples/property-bungalow.html";
         await page.locator(".u-map__sheet .u-gallery__open").first().click();
         await expect(page.locator("#gallery-modal")).toBeVisible();
         await check("photo-viewer");
-        await page.goto(new URL(property, SITE + "/workflows/map.html").href);
+        await page.goto(new URL(property, SITE + "/playground/examples/map-list.html").href);
         await page.getByRole("link", { name: "Request a showing", exact: true }).click();
         await expect(page.locator("#showing-dialog")).toBeVisible();
         await check("showing-form");

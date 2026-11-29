@@ -95,12 +95,19 @@
   overscroll-behavior: contain;
   padding: var(--u-overlay-pad);
   border: 1px solid var(--u-overlay-border);
-  border-radius: var(--u-radius-lg);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   color: var(--u-color-on-surface);
   background: var(--u-overlay-surface);
   box-shadow: var(--u-overlay-shadow);
   font-family: var(--u-font-sans);
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-dialog {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-dialog[open] {

@@ -8,10 +8,17 @@
   padding: var(--u-space-5);
   text-align: center;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   background: var(--u-color-surface-raised);
   color: var(--u-color-on-surface-muted);
   overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-empty {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-empty p {
@@ -58,4 +65,12 @@
 .u-empty--failure :is(.u-heading, .u-section-heading)::before {
   margin-inline-end: var(--u-space-2);
   vertical-align: -0.2em;
+}
+
+.u-empty--compact {
+  padding: var(--u-space-3);
+}
+.u-empty--section {
+  min-block-size: 16rem;
+  align-content: center;
 }

@@ -1,6 +1,6 @@
 /* Property search: the map-and-list layout. A compact app bar (search, filter chips, the result headline and the
    shortlist count) sits over a full-height layout. From 64em (a laptop) the list of listing cards
-   (u-card--horizontal) sits beside a map; selecting a home replaces that pane with its details. On a phone or
+   (u-card--horizontal) sits beside a map; selecting a home opens details in the results pane while the map stays visible. On a phone or
    a tablet it is one or the other: a pinned Map | List switch in thumb reach chooses, the map shows only its
    markers once it is live (a marker opens the home's details), and the details are the kit's sheet. */
 /* The custom element wraps the static markup and adds no box of its own. */
@@ -9,7 +9,7 @@ u-map-list {
 }
 
 [data-u-map-list] {
-  --u-map-height: clamp(26rem, calc(100dvh - 20rem), 60rem);
+  --u-map-height: clamp(22rem, calc(100dvh - 18rem), 60rem);
   position: relative;
 }
 
@@ -82,7 +82,8 @@ u-map-list {
 /* ---- Layout ----------------------------------------------------------------------------------------------- */
 .u-map__layout {
   display: grid;
-  grid-template-columns: minmax(22rem, 30rem) minmax(0, 1fr);
+  grid-template-columns: min(28rem, 42%) minmax(0, 1fr);
+  position: relative;
   gap: var(--u-space-4);
   align-items: stretch;
   block-size: var(--u-map-height);
@@ -94,7 +95,8 @@ u-map-list {
   overscroll-behavior: contain;
   /* The list snaps gently on the block axis; the phone peek row below snaps on the inline one instead. */
   scroll-snap-type: y proximity;
-  scrollbar-gutter: stable;
+  /* Native scrolling without scrollbar chrome: every card is focusable, so keyboard reach never depends on it. */
+  scrollbar-width: none;
   min-block-size: 0;
   align-content: start;
   display: grid;
@@ -103,7 +105,11 @@ u-map-list {
   gap: var(--u-space-3);
 }
 
-/* The map and its details share one stage; desktop shows one pane at a time. */
+.u-map__results::-webkit-scrollbar {
+  display: none;
+}
+
+/* The stage owns map wiring; desktop selection is positioned over the results pane. */
 .u-map__stage {
   position: relative;
   min-inline-size: 0;
@@ -119,9 +125,16 @@ u-map-list {
   display: flex;
   flex-direction: column;
   border: 1px solid var(--u-color-border);
-  border-radius: var(--u-radius-lg);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
   overflow: hidden;
   background: var(--u-state-hover-layer);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map__surface {
+    corner-shape: var(--u-corner-shape);
+  }
 }
 
 .u-map__canvas {
@@ -284,7 +297,7 @@ u-map-list {
   font-variant-numeric: tabular-nums;
 }
 
-/* From 64em the details replace the map pane; their body scrolls below the header. */
+/* From 64em the details replace the results pane; the map remains mounted and visible. */
 @media (min-width: 64em) {
   .u-map__views,
   .u-map__dismiss {
@@ -296,17 +309,23 @@ u-map-list {
     aspect-ratio: auto;
     min-block-size: 7rem;
   }
+  .u-map__stage {
+    position: static;
+  }
   .u-map__selection {
     position: absolute;
-    inset: 0;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: min(28rem, 42%);
+    z-index: var(--u-z-float);
     min-inline-size: 0;
     display: flex;
   }
   .u-map__selection:not([data-u-open="true"]) {
     display: none;
   }
-  /* Keep the renderer mounted at its original size, including its camera and selection. */
-  .u-map__stage:has(> .u-map__selection[data-u-open="true"]) > .u-map__surface {
+  /* Selection takes the results pane. Geography and the map camera stay in place. */
+  .u-map__layout:has(.u-map__selection[data-u-open="true"]) > .u-map__results {
     visibility: hidden;
   }
   .u-map__selection > .u-map__sheet {
@@ -319,8 +338,15 @@ u-map-list {
     box-sizing: border-box;
     padding: var(--u-space-4) var(--u-space-5) var(--u-space-5);
     border: 1px solid var(--u-color-border);
-    border-radius: var(--u-radius-lg);
+    --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
     background: var(--u-color-surface-raised);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-map__selection > .u-map__sheet {
+      corner-shape: var(--u-corner-shape);
+    }
   }
   .u-map__sheet > .u-map__detail {
     flex: 1 1 auto;
@@ -364,6 +390,12 @@ u-map-list {
     --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-left));
     --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-right));
   }
+  .u-map__selection .u-sheet__dialog > .u-map__sheet > .u-overlay__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--u-z-sticky);
+    background: var(--u-overlay-surface);
+  }
   .u-map__selection .u-sheet__dialog > .u-map__sheet:dir(rtl) {
     --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-right));
     --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-left));
@@ -379,7 +411,7 @@ u-map-list {
 
   /* Map first, with the Map | List switch pinned over its bottom edge. */
   [data-u-map-list] {
-    --u-map-height: clamp(26rem, calc(100dvh - 22rem), 60rem);
+    --u-map-height: clamp(26rem, calc(100dvh - 22rem - var(--u-space-3)), 60rem);
   }
   .u-map__bar {
     gap: var(--u-space-2) var(--u-space-3);
@@ -480,12 +512,12 @@ u-map-list {
   }
 }
 
-/* Photo and facts are full snap panels, with the title, close and actions outside their viewport. */
+/* Photos and facts form one continuous document, with actions outside its scroll viewport. */
 .u-map__sheet > .u-map__detail {
   position: relative;
   display: block;
   overflow-y: auto;
-  scroll-snap-type: y mandatory;
+  scroll-snap-type: none;
   overscroll-behavior: contain;
   min-inline-size: 0;
 }
@@ -497,7 +529,8 @@ u-map-list {
   margin: 0;
 }
 .u-map__detail > .u-map__photos {
-  block-size: 100%;
+  block-size: auto;
+  aspect-ratio: 16 / 10;
   display: flex;
   min-block-size: 0;
 }
@@ -511,7 +544,7 @@ u-map-list {
   aspect-ratio: auto;
 }
 .u-map__detail > .u-map__summary {
-  min-block-size: 100%;
+  min-block-size: 0;
   padding-block: var(--u-space-3);
 }
 @media (min-width: 64em) {
@@ -578,7 +611,14 @@ u-map-list {
     background: var(--u-color-surface-raised);
     box-shadow: var(--u-elevation-2);
     padding: var(--u-space-4);
-    border-radius: var(--u-radius-md);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-map__layout[data-u-view="both"] .u-map__results > .u-empty {
+      corner-shape: var(--u-corner-shape);
+    }
   }
 
   .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
@@ -637,7 +677,7 @@ u-map-list {
   }
 }
 
-/* Reserve a compact title row; photo actions float instead of consuming another layout row. */
+/* Reserve a compact title row and a stable action footer, clear of the property content. */
 @media (min-width: 64em) {
   .u-map__selection > .u-map__sheet {
     padding: var(--u-space-3);
@@ -652,18 +692,25 @@ u-map-list {
     font-size: var(--u-font-size-body);
   }
   .u-map__sheet > .u-overlay__footer {
-    position: absolute;
-    inset-block-end: var(--u-space-3);
-    inset-inline: auto var(--u-space-3);
+    position: static;
     z-index: var(--u-z-float);
-    max-inline-size: calc(100% - var(--u-space-3) * 2);
+    max-inline-size: 100%;
     margin: 0;
     padding: var(--u-space-2);
     gap: var(--u-space-2);
-    border-radius: var(--u-radius-md);
-    --u-glass-radius: var(--u-radius-md);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+    --u-glass-radius: var(--u-corner-radius);
     box-sizing: border-box;
-    box-shadow: var(--u-elevation-2);
+    box-shadow: none;
+    border-block-start: 1px solid var(--u-color-border);
+    background: var(--u-color-surface-raised);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-map__sheet > .u-overlay__footer {
+      corner-shape: var(--u-corner-shape);
+    }
   }
   .u-map__sheet > .u-overlay__footer .u-button {
     min-block-size: var(--u-target-coarse);
@@ -671,6 +718,116 @@ u-map-list {
     padding-inline: var(--u-space-3);
   }
   .u-map__detail > .u-map__summary {
-    padding-block-end: calc(var(--u-target-coarse) + var(--u-space-2) * 2 + var(--u-space-3) * 2);
+    padding-block-end: var(--u-space-4);
+  }
+}
+
+/* Format trial: separate location context, search and results rather than presenting one long toolbar. */
+.u-map__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--u-space-4);
+  margin-block-end: var(--u-space-5);
+}
+.u-map__heading .u-page-title {
+  margin: var(--u-space-1) 0 0;
+  font-size: var(--u-font-size-display-1);
+  line-height: var(--u-line-height-snug);
+}
+.u-map__heading .u-group-label {
+  margin: 0;
+}
+.u-map__search {
+  max-inline-size: none;
+}
+.u-map__chips > [data-u-map-clear]:disabled {
+  display: none;
+}
+.u-map__results .u-card {
+  background: var(--u-color-surface);
+}
+.u-map__results .u-card__body {
+  padding: var(--u-space-3);
+  gap: var(--u-space-2);
+}
+.u-map__results .u-card__title {
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-snug);
+}
+.u-map__sheet > .u-overlay__header .u-overlay__title {
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
+}
+@media (max-width: 63.99em) {
+  .u-map__heading {
+    align-items: start;
+    margin-block-end: var(--u-space-4);
+  }
+  .u-map__heading .u-map__tally {
+    flex: none;
+    flex-direction: column;
+    align-items: end;
+    gap: var(--u-space-1);
+  }
+  .u-map__heading .u-page-title {
+    font-size: var(--u-font-size-section);
+  }
+  .u-map__chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .u-map__chip {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+  }
+  .u-map__chip :is(.u-select, select) {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .u-map__chip select {
+    font-size: var(--u-font-size-body);
+  }
+}
+
+/* At a phone peek, the price and facts answer the first question; the photo remains one scroll away. */
+@media (max-width: 47.99em) {
+  .u-map__sheet > .u-map__detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--u-space-3);
+  }
+  .u-map__detail > .u-map__summary {
+    flex: none;
+    padding-inline: var(--u-space-4);
+  }
+  .u-map__detail > .u-map__photos {
+    flex: none;
+  }
+}
+
+/* At peek, the essential facts fit completely above the stable actions; expand for the supporting text. */
+@media (max-width: 47.99em) {
+  .u-map__sheet[data-u-state="peek"] .u-map__summary {
+    order: -1;
+    gap: var(--u-space-1);
+    padding-block: 0;
+  }
+  .u-map__sheet[data-u-state="peek"]
+    :is([data-u-selection-kind], [data-u-selection-description], [data-u-selection-area]) {
+    display: none;
+  }
+}
+
+/* Short landscape screens and embedded demos still leave a real scroll viewport between title and actions. */
+@media (max-width: 63.99em) and (max-height: 36em) {
+  .u-map__selection .u-sheet__dialog > .u-map__sheet {
+    block-size: 100dvh;
+    min-block-size: 100dvh;
+  }
+  .u-map__sheet > .u-map__detail {
+    block-size: auto;
+    flex: 1 1 0;
+    min-block-size: 0;
   }
 }

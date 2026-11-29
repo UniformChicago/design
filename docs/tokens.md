@@ -128,10 +128,41 @@ because a layer of primary over primary would not show.
 
 ## Shape and elevation
 
-The radius scale is concentric: an inner radius equals the outer radius minus the inset between them. `lg`
-(10) holds `md` (6) at a 4px inset; `md` holds `sm` (4) at 2px; `sm` holds `xs` (2) at 2px. `full` is for
-pills and circles. Elevation is a shadow scale (black at the stated opacity); rings and inset indicators
-are borders, not elevation. `--u-z-*` replaces every numeric stacking value.
+Tokens provide the scale. Components own their anatomy, paired corners and supported shape variations.
+Pages own composition: positioning, outer framing and flush joins where media meets a containing surface.
+Use documented variants or customization points for a component change; a page-specific selector is not a
+reusable variation. If a section needs neither a panel's surface nor its border, use a plain section instead.
+
+| Radius | Used for                                                             |
+| ------ | -------------------------------------------------------------------- |
+| `xs`   | Small inner corners                                                  |
+| `sm`   | Tags and tooltips                                                    |
+| `md`   | Buttons, icon buttons, fields, cards and the default segmented track |
+| `lg`   | Panels, dialogs and sheet corners                                    |
+| `full` | Circular media and surfaces designed to be genuinely circular        |
+| `0`    | Flush joins and edge-to-edge surfaces                                |
+
+These nominal tokens are unchanged: `lg` is 10px, `md` 6px, `sm` 4px and `xs` 2px. The shared
+[corner primitive](corners.md) uses rounded corners everywhere and enhances finite rounded edges to
+native squircles where supported. `--u-corner-scale` is 1 in the fallback and 2 in the support query;
+`--u-corner-shape` is respectively `round` and `squircle`. Multiply a radius token once, then account
+for physical border and inset. Nested inner radii clamp at zero. This coordinates smooth shapes
+optically; superellipse offsets are not exact concentric circular arcs.
+
+Components own paired geometry; `.u-corner` serves otherwise unstyled surfaces with optional
+`--u-corner-radius` (an already resolved value, default `md` times scale). A round region sets both
+`--u-corner-shape: round` and `--u-corner-scale: 1`. Zero stays square; circles keep `full` and explicitly
+round geometry. Do not apply the utility over existing component anatomy.
+The default inner radius is the track's effective `md` radius minus its 2px inset, clamped at zero.
+It equals `sm` in the default rounded fallback; the smooth enhancement derives it from the effective
+track geometry instead of independently scaling `sm`.
+
+Standalone glass defaults to `lg`. Supported component integrations set `--u-glass-radius` (and `--u-glass-shape` when the corner shape must
+stay `round`) so applying the material preserves their geometry, including square tab bars and the square
+bottom corners of mobile sheets. Brand radius overrides change the shared scale; use supported component variants for an individual shape.
+
+Elevation is a shadow scale (black at the stated opacity); rings and inset indicators are borders,
+not elevation. `--u-z-*` replaces every numeric stacking value.
 
 ## Target size and density
 

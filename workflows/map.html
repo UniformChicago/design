@@ -36,6 +36,7 @@
         /></a>
 
         <nav class="u-nav u-app__desktop-nav" aria-label="Reference patterns"><a href="map.html" aria-current="page">Map and list</a>
+<a href="property-detail.html">Property detail</a>
 <a href="index.html">Multi-step intake</a>
 <a href="dashboard.html">Status dashboard</a>
 <a href="workspace.html">Searchable collection</a>
@@ -56,6 +57,7 @@
             ><span class="u-sr">Patterns</span>
           </summary>
           <nav class="u-nav" aria-label="Mobile patterns"><a href="map.html" aria-current="page">Map and list</a>
+<a href="property-detail.html">Property detail</a>
 <a href="index.html">Multi-step intake</a>
 <a href="dashboard.html">Status dashboard</a>
 <a href="workspace.html">Searchable collection</a>
@@ -92,7 +94,16 @@
           <span class="u-eyebrow">Reference patterns / Map and list</span>
         </header>
         <section data-u-map-list data-u-remember="homes" aria-label="Homes for sale">
-  <h1 class="u-sr">Homes for sale</h1>
+  <header class="u-map__heading">
+    <div>
+      <p class="u-group-label">Chicago, Illinois</p>
+      <h1 class="u-page-title">Explore Chicago</h1>
+    </div>
+    <div class="u-map__tally">
+      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
+      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
+    </div>
+  </header>
   <div class="u-map__bar">
     <div class="u-field u-map__search">
       <label class="u-sr" for="map-search">Search by name or neighborhood</label>
@@ -142,10 +153,6 @@
         >
       </div>
       <button type="button" class="u-button u-button--quiet" data-u-map-clear disabled>Clear</button>
-    </div>
-    <div class="u-map__tally">
-      <p class="u-map__headline" data-u-map-count role="status">5 homes</p>
-      <p class="u-map__shortlist"><span>Shortlist</span> <strong data-u-map-saved>0</strong></p>
     </div>
   </div>
   <p class="u-sr" data-u-map-announcement role="status"></p>
@@ -727,7 +734,9 @@
           data-u-scroll-lock
         >
           <header class="u-overlay__header">
-            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title>Property details</h2>
+            <h2 class="u-overlay__title" id="map-sheet-title" data-u-selection-title tabindex="-1">
+              Property details
+            </h2>
             <button type="button" class="u-icon-button" data-u-map-back aria-label="Show map">
               <svg
                 width="20"
@@ -790,10 +799,9 @@
               <p class="u-map__layout-line" data-u-selection-layout></p>
               <p class="u-card__meta" data-u-selection-location></p>
               <p data-u-selection-description></p>
-              <p class="u-hint" data-u-selection-area></p>
             </div>
           </div>
-          <footer class="u-overlay__footer u-glass" data-u-material="glass" data-u-selection-actions hidden>
+          <footer class="u-overlay__footer" data-u-selection-actions hidden>
             <button type="button" class="u-button u-button--quiet" data-u-selection-save aria-pressed="false">
               Save property
             </button>

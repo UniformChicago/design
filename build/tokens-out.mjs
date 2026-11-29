@@ -111,14 +111,17 @@ export function tokenValue(sources, model, path, brand, mode, level) {
   throw new Error(`${path}: no CSS form for type ${type}`);
 }
 
-// Optional brand fields beyond color: a corner radius per step and a display face. They apply only
-// under the brand's own attribute, so they are emitted with the brand stage and are not part of the
-// role registry or the DTCG files.
+// Every brand boundary owns its complete supported radius scale, including missing-step defaults.
+// Optional display faces retain their existing inherited behavior. These extras are emitted with the
+// brand stage; custom overrides are not part of the role registry or the DTCG files.
 const EXTRAS = new WeakMap(); // table → { brand: declarations }
 export function brandExtras(sources, brand) {
   const { radius, display } = sources.brands[brand];
   return [
-    ...Object.entries(radius || {}).map(([step, px]) => `--u-radius-${step}: ${px}px;`),
+    ...["sm", "md", "lg"].map((step) => {
+      const fallback = sources.base.radius[step].$value;
+      return `--u-radius-${step}: ${radius?.[step] ?? fallback.value}${fallback.unit};`;
+    }),
     ...(display ? [`--u-font-display: ${fontList([...display, "var(--u-font-sans)"])};`] : []),
   ];
 }
