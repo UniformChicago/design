@@ -1,0 +1,52 @@
+{
+  "id": "map-preview",
+  "title": "Map Preview",
+  "purpose": "A simple, read-only map embed for displaying a single property location.",
+  "maturity": "preview",
+  "source": "patterns/map-preview.html",
+  "components": [],
+  "states": ["ready", "loading", "error"],
+  "requirements": [
+    "Provide data-lat and data-lng attributes on the canvas.",
+    "Initialize with UniformMapLibre or Leaflet adapter.",
+    "Load map-list.js before maplibre.js or map.js: the adapters draw their markers through its marker grammar."
+  ],
+  "customization": ["Coordinates", "Provider styles"],
+  "dependencies": ["design.css", "map.css"],
+  "limitations": ["Does not include clustering or linked list filtering."],
+  "verification": ["npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "map",
+  "marker": null,
+  "css": [],
+  "useWhen": "One home's location is shown on a read-only map.",
+  "useInstead": [
+    {
+      "id": "map-list",
+      "when": "people browse many homes by place"
+    },
+    {
+      "id": "property-detail",
+      "when": "you want a whole home page, where the location is one section"
+    }
+  ],
+  "docs": {
+    "section": "maps",
+    "keywords": "single location, embed, read only map, address pin",
+    "live": "workflows/map.html"
+  },
+  "context": "The location section of a listing page, or a small map on a contact or open-house card that shows a single pin.",
+  "forces": [
+    "A pin helps a buyer judge the area, yet a map script is a heavy cost for one dot.",
+    "The exact point may be sensitive, so what the map shows must be a deliberate choice.",
+    "The map must fail quietly: the address still has to be readable as text."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "When people search or compare homes by place: use the map and list together.",
+    "When nobody needs the location: skip the map and keep the page light.",
+    "To publish an address a seller wants private: show the area as text instead."
+  ]
+}

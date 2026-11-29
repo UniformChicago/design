@@ -1,362 +1,146 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-u-brand="uniform">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Uniform Design</title>
     <meta
       name="description"
-      content="Uniform Design: brand tokens, CSS components, and self-hosted fonts for websites, applications and documents."
+      content="Uniform Design: the design system for real estate products built with coding agents. Components, patterns and a theme engine your agent can read, with checks for what it misses."
     />
-    <script src="theme.js"></script>
     <link rel="stylesheet" href="dist/design.css" />
-    <link rel="stylesheet" href="dist/widgets.css" />
-    <link rel="stylesheet" href="dist/vendor/maplibre/maplibre-gl.css" />
-    <link rel="stylesheet" href="dist/map.css" />
-    <link rel="stylesheet" href="dist/context-menu.css" />
-    <script src="dist/context-menu.js" defer></script>
+    <link rel="stylesheet" href="dist/uniform.css" />
     <link rel="stylesheet" href="shell.css" />
     <link rel="stylesheet" href="site.css" />
-    <link rel="stylesheet" href="tokens-demo.css" />
+    <link rel="stylesheet" href="home.css" />
+    <script src="theme.js"></script>
+    <script src="home-links.js"></script>
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   </head>
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
 
-    <div class="s-layout u-shell-layout">
-      <nav class="s-side" aria-label="Documentation">
-        <p class="s-group"><a href="#install">Start</a></p>
-        <ul class="u-nav">
-          <li><a href="#install">Install</a></li>
-          <li><a href="#usage">Usage</a></li>
-        </ul>
-        <p class="s-group"><a href="#color">Foundations</a></p>
-        <ul class="u-nav">
-          <li><a href="#color">Color</a></li>
-          <li><a href="#theme">Theme variables</a></li>
-          <li><a href="#type">Type</a></li>
-          <li><a href="#spacing">Spacing and radius</a></li>
-          <li><a href="#assets">Assets</a></li>
-        </ul>
-        <p class="s-group"><a href="#typography">Components</a></p>
-        <ul class="u-nav">
-          <li><a href="#typography">Typography</a></li>
-          <li><a href="#buttons">Buttons</a></li>
-          <li><a href="#tags">Tags</a></li>
-          <li><a href="#panels">Panels</a></li>
-          <li><a href="#callouts">Callouts</a></li>
-          <li><a href="#facts">Facts</a></li>
-          <li><a href="#tables">Tables</a></li>
-          <li><a href="#forms">Forms</a></li>
-          <li><a href="#sliders">Sliders</a></li>
-          <li><a href="#navigation">Navigation</a></li>
-          <li><a href="#empty">Empty state</a></li>
-          <li><a href="#progress">Progress and checks</a></li>
-          <li><a href="#select">Select controls</a></li>
-          <li><a href="#file">File uploads</a></li>
-          <li><a href="#dialog">Dialogs</a></li>
-          <li><a href="#context-menu">Context menus</a></li>
-          <li><a href="#charts">Charts</a></li>
-          <li><a href="#identity">Identity</a></li>
-          <li><a href="#property">Property cards</a></li>
-          <li><a href="#activity">Activity &amp; Tasks</a></li>
-        </ul>
-        <p class="s-group"><a href="#maps">Visualizations</a></p>
-        <ul class="u-nav">
-          <li><a href="#maps">Maps</a></li>
-          <li><a href="#gallery">Gallery</a></li>
-        </ul>
-        <p class="s-group"><a href="#releases">Project</a></p>
-        <ul class="u-nav">
-          <li><a href="#releases">Releases</a></li>
-          <li><a href="#licensing">Licensing</a></li>
-        </ul>
-      </nav>
+    <main id="main" class="h-main u-shell-layout">
+      <h1 class="u-sr h-page-title">Uniform Design: real estate interfaces built with agents</h1>
+      <section class="h-chapter" id="h-run" aria-labelledby="h-agent-title" data-h-scene>
+        <h2 class="u-sr" id="h-agent-title">From the prompt to a working page</h2>
+        <p class="u-sr" data-h-example-label>
+          Recorded agent run · 30 October 2026 · Claude Sonnet 5.5. Five scripted terminal-to-result sessions;
+          UI scrolling is simulated.
+        </p>
+        <div
+          class="h-demo h-demo--wide"
+          data-h-demo="run"
+          aria-label="Five scripted terminal-to-interface walkthroughs"
+        >
+          <div class="h-demo__stage h-run">
+            <div class="h-run__chat">
+              <p class="h-run__who">Prompt</p>
+              <blockquote class="h-bubble">
+                <p>
+                  Build the page where a homebuyer uploads the documents their agent needs before making an
+                  offer: a pre-approval letter, proof of funds and a photo ID. Show which documents are still
+                  missing, let them upload each one, and let them submit once everything is in. It must work
+                  well on a phone.
+                </p>
+              </blockquote>
 
-      <main id="main" class="s-main">
-        <section id="install" aria-labelledby="install-h">
-          <h1 id="install-h" class="s-h2">Install Uniform Design</h1>
-          <p>
-            Install a pinned release. <code class="u-code">dist/</code> is committed, so nothing builds on
-            install.
-          </p>
-          <!--code:sh
+              <div class="h-run__result">
+                <ul class="h-stats" role="list">
+                  <li><span>Session</span><strong>1 / 5</strong></li>
+                  <li><span>UI walkthrough</span><strong>Still preview</strong></li>
+                </ul>
+              </div>
+            </div>
+            <div class="h-window">
+              <div class="h-window__tabs">
+                <div class="h-editor-heading">
+                  <div class="h-window__labels" aria-hidden="true">
+                    <span data-h-tab="0">Terminal</span>
+                    <span data-h-tab="2">Preview</span>
+                  </div>
+                  <ol class="u-step-list h-run__steps" aria-label="What the agent did">
+                    <li data-u-complete="true" aria-label="Read references">Read</li>
+                    <li data-u-complete="true" aria-label="Set up the project">Set up</li>
+                    <li data-u-complete="true" aria-label="Build the interface">Build</li>
+                    <li data-u-complete="true" aria-label="Inspect the UI">Inspect</li>
+                  </ol>
+                </div>
+                <span class="h-preview-heading" aria-hidden="true">Preview</span>
+              </div>
+              <div class="h-window__body">
+                <ol class="h-term" aria-label="What the agent ran">
+                  <li>
+                    <span class="h-term__cmd">Read SKILL.md and the file, field and progress references</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design init --existing</span
+                    ><span class="h-term__out">10 files: design.css and its fonts</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design add file</span
+                    ><span class="h-term__out">the file field's markup</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">Write index.html, app.js</span
+                    ><span class="h-term__out">96 and 89 lines</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design lint index.html app.js</span
+                    ><span class="h-term__out">Focused design checks passed (2 files)</span>
+                  </li>
+                  <li>
+                    <span class="h-term__cmd">npx design doctor .</span
+                    ><span class="h-term__out">0 errors, 0 warnings, 0 notes</span>
+                  </li>
+                </ol>
+                <div class="h-run__view" data-h-preview="runs/document-upload/">
+                  <noscript>
+                    <iframe
+                      class="h-run__frame"
+                      src="runs/document-upload/"
+                      title="The page the agent built, live"
+                    ></iframe>
+                  </noscript>
+                </div>
+              </div>
+            </div>
+            <aside class="h-kit-links" aria-label="Explore the kit">
+              <p class="h-kit-links__label u-group-label">Explore the kit</p>
+              <!--resources-->
+            </aside>
+            <section class="h-start" id="get-started" aria-labelledby="h-start-title">
+              <h2 class="u-sr" id="h-start-title">Start building</h2>
+              <div class="h-start__install">
+                <!--code:sh
 npm install --save-exact github:UniformChicago/design#v{{version}}
 -->
-          <p>
-            Copy <code class="u-code">node_modules/@uniform/design/dist/</code> to your static directory,
-            keeping its structure (CSS references fonts by relative path), and link the stylesheet:
-          </p>
-          <!--code:html
-<link rel="stylesheet" href="/design/design.css" />
--->
-          <p>
-            Not using npm? Download <code class="u-code">dist/</code> from a tag and check each file against
-            <code class="u-code">dist/manifest.json</code>.
-          </p>
-        </section>
-
-        <section id="usage" aria-labelledby="usage-h">
-          <h2 id="usage-h" class="s-h2">Usage</h2>
-          <p>
-            Put <code class="u-code">u-root</code> on the body and compose with native elements. Dark is the
-            default; set <code class="u-code">data-theme="light"</code> on any element to switch it and
-            everything inside.
-          </p>
-          <!--code:html
-<body class="u-root" data-theme="light">
-  <main class="u-panel">
-    <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
-    <p class="u-lede">A clear place to begin.</p>
-    <a class="u-button" href="/records">View records</a>
-  </main>
-</body>
--->
-          <p>For your own components, use the theme variables and the spacing and radius tokens:</p>
-          <!--code:css
-.record-card {
-  background: var(--u-surface);
-  color: var(--u-fg);
-  padding: var(--u-space-5);
-  border-radius: var(--u-radius-lg);
-}
--->
-        </section>
-
-        <section id="color" aria-labelledby="color-h">
-          <h2 id="color-h" class="s-h2">Color</h2>
-          <p>
-            The brand palette, from <code class="u-code">tokens/tokens.json</code>. It's also available as
-            JavaScript (<code class="u-code">@uniform/design/tokens</code>) and Python. Consumers never
-            hard-code hex values.
-          </p>
-          <ul class="s-swatches">
-            <!--colors-->
-          </ul>
-        </section>
-
-        <section id="theme" aria-labelledby="theme-h">
-          <h2 id="theme-h" class="s-h2">Theme variables</h2>
-          <p>
-            Build with these, not the palette. They switch with the theme, so each swatch below changes when
-            you switch between dark and light.
-          </p>
-          <div class="u-table-wrap">
-            <table class="u-table s-theme-table">
-              <thead>
-                <tr>
-                  <th class="s-th-swatch">Swatch</th>
-                  <th>Token</th>
-                  <th>Usage</th>
-                </tr>
-              </thead>
-              <tbody>
-                <!--semantic-->
-              </tbody>
-            </table>
+              </div>
+            </section>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section id="type" aria-labelledby="type-h">
-          <h2 id="type-h" class="s-h2">Type</h2>
-          <p>Two self-hosted families under the SIL Open Font License. No font CDN.</p>
-          <ul class="s-type">
-            <!--fonts-->
-          </ul>
-        </section>
-
-        <section id="spacing" aria-labelledby="spacing-h">
-          <h2 id="spacing-h" class="s-h2">Spacing and radius</h2>
-          <div class="s-pair">
-            <ul class="s-scale">
-              <!--space-->
-            </ul>
-            <ul class="s-radii">
-              <!--radius-->
-            </ul>
-          </div>
-        </section>
-
-        <section id="assets" aria-labelledby="assets-h">
-          <h2 id="assets-h" class="s-h2">Assets</h2>
-          <p>
-            Brand marks ship in <code class="u-code">dist/svg/</code>, fonts in
-            <code class="u-code">dist/fonts/</code>. Use the on-dark variants on dark surfaces.
-          </p>
-          <ul class="s-marks">
-            <!--marks-->
-          </ul>
-        </section>
-
-        <section id="typography" aria-labelledby="typography-h">
-          <h2 id="typography-h" class="s-h2">Typography</h2>
-          <p>The brand dot is always <code class="u-code">u-dot</code>, never a typed period.</p>
-          <!--example:typography-->
-        </section>
-
-        <section id="buttons" aria-labelledby="buttons-h">
-          <h2 id="buttons-h" class="s-h2">Buttons</h2>
-          <p>Anchors for navigation, buttons for actions; the class only sets the look.</p>
-          <!--example:buttons-->
-        </section>
-
-        <section id="tags" aria-labelledby="tags-h">
-          <h2 id="tags-h" class="s-h2">Tags</h2>
-          <p>Short status labels. Keep the words meaningful without the color.</p>
-          <!--example:tags-->
-        </section>
-
-        <section id="panels" aria-labelledby="panels-h">
-          <h2 id="panels-h" class="s-h2">Panels</h2>
-          <!--example:panels-->
-        </section>
-
-        <section id="callouts" aria-labelledby="callouts-h">
-          <h2 id="callouts-h" class="s-h2">Callouts</h2>
-          <!--example:callouts-->
-        </section>
-
-        <section id="facts" aria-labelledby="facts-h">
-          <h2 id="facts-h" class="s-h2">Facts</h2>
-          <p>Label and value pairs on a <code class="u-code">dl</code>, inline or stacked.</p>
-          <!--example:facts-->
-        </section>
-
-        <section id="tables" aria-labelledby="tables-h">
-          <h2 id="tables-h" class="s-h2">Tables</h2>
-          <p>
-            The wrapper scrolls on narrow screens. Give it
-            <code class="u-code">tabindex="0" role="region" aria-label="…"</code> so keyboard users can reach
-            it.
-          </p>
-          <!--example:tables-->
-        </section>
-
-        <section id="forms" aria-labelledby="forms-h">
-          <h2 id="forms-h" class="s-h2">Forms</h2>
-          <p>
-            Wrap or associate every control with its label. Validation and error messages belong to your app.
-          </p>
-          <!--example:forms-->
-        </section>
-
-        <section id="sliders" aria-labelledby="sliders-h">
-          <h2 id="sliders-h" class="s-h2">Sliders</h2>
-          <p>Range inputs with dynamic progress fill capabilities.</p>
-          <!--example:sliders-->
-        </section>
-
-        <section id="navigation" aria-labelledby="navigation-h">
-          <h2 id="navigation-h" class="s-h2">Navigation</h2>
-          <p>
-            Mark the current page with <code class="u-code">aria-current="page"</code>; the style follows it.
-          </p>
-          <!--example:navigation-->
-        </section>
-
-        <section id="empty" aria-labelledby="empty-h">
-          <h2 id="empty-h" class="s-h2">Empty state</h2>
-          <!--example:empty-->
-        </section>
-
-        <section id="progress" aria-labelledby="progress-h">
-          <h2 id="progress-h" class="s-h2">Progress and checks</h2>
-          <!--example:progress-->
-        </section>
-
-        <section id="select" aria-labelledby="select-h">
-          <h2 id="select-h" class="s-h2">Select controls</h2>
-          <!--example:select-->
-        </section>
-
-        <section id="file" aria-labelledby="file-h">
-          <h2 id="file-h" class="s-h2">File uploads</h2>
-          <!--example:file-->
-        </section>
-
-        <section id="dialog" aria-labelledby="dialog-h">
-          <h2 id="dialog-h" class="s-h2">Dialogs</h2>
-          <!--example:dialog-->
-        </section>
-
-        <section id="context-menu" aria-labelledby="context-menu-h">
-          <h2 id="context-menu-h" class="s-h2">Context menus</h2>
-          <!--example:context-menu-->
-        </section>
-
-        <section id="identity" aria-labelledby="identity-h">
-          <h2 id="identity-h" class="s-h2">Identity</h2>
-          <!--example:identity-->
-        </section>
-
-        <section id="property" aria-labelledby="property-h">
-          <h2 id="property-h" class="s-h2">Property cards</h2>
-          <!--example:property-->
-        </section>
-
-        <section id="maps" aria-labelledby="maps-h">
-          <h2 id="maps-h" class="s-h2">Maps</h2>
-          <p>Interactive location-based map components and overlays.</p>
-          <!--example:maps-->
-        </section>
-
-        <section id="gallery" aria-labelledby="gallery-h">
-          <h2 id="gallery-h" class="s-h2">Gallery</h2>
-          <p>Full-screen modal viewers for property photos and assets.</p>
-          <!--example:gallery-->
-        </section>
-
-        <section id="charts" aria-labelledby="charts-h">
-          <h2 id="charts-h" class="s-h2">Charts</h2>
-          <p>
-            Pure CSS and SVG visualizations for dashboards and reports. Built without JavaScript or canvas,
-            relying entirely on DOM elements and inline custom properties for rendering data.
-          </p>
-          <!--example:charts-->
-        </section>
-
-        <section id="activity" aria-labelledby="activity-h">
-          <h2 id="activity-h" class="s-h2">Activity</h2>
-          <!--example:activity-->
-        </section>
-
-        <section id="releases" aria-labelledby="releases-h">
-          <h2 id="releases-h" class="s-h2">Releases</h2>
-          <p>
-            Every <code class="u-code">vX.Y.Z</code> tag becomes a
-            <a href="https://github.com/UniformChicago/design/releases">GitHub Release</a> once the full
-            checks pass, with notes, the npm tarball, <code class="u-code">SHA256SUMS</code> and a signed
-            build-provenance attestation. Upgrade on purpose: change the pinned tag, read the
-            <a href="https://github.com/UniformChicago/design/blob/main/CHANGELOG.md">changelog</a>, then
-            test.
-          </p>
-          <!--code:sh
-gh attestation verify uniform-design-{{version}}.tgz -R UniformChicago/design
--->
-        </section>
-
-        <section id="licensing" aria-labelledby="licensing-h">
-          <h2 id="licensing-h" class="s-h2">Licensing</h2>
-          <p class="u-callout">
-            Code is <a href="https://github.com/UniformChicago/design/blob/main/LICENSE">Apache-2.0</a>.
-            Uniform names, logos, wordmarks and icons are all rights reserved (<a
-              href="https://github.com/UniformChicago/design/blob/main/LICENSE-BRAND"
-              >LICENSE-BRAND</a
-            >). Fonts are under the SIL Open Font License.
-          </p>
-        </section>
-
-        <footer class="s-foot">
-          <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
-        </footer>
-      </main>
-    </div>
+      <footer class="h-meta-footer">
+        <p class="h-release-note">
+          Uniform Design v{{version}} · pinned GitHub release, npm not yet published
+        </p>
+        <p class="h-example-note">
+          Example data: Draftline Realty is fictional and its photos are AI-generated
+        </p>
+        <p class="h-licence">
+          <a href="components/#licensing">Apache-2.0 code · OFL fonts · Brand licensing</a>
+        </p>
+      </footer>
+    </main>
     <p class="u-sr" role="status" id="s-status"></p>
+    <script src="dist/behaviors/core.js" defer></script>
+    <script src="dist/behaviors/code-block.js" defer></script>
+    <script src="dist/behaviors/loading.js" defer></script>
+    <script src="dist/behaviors/tabs.js" defer></script>
     <script type="module" src="shell.js"></script>
-    <script src="dist/interactions.js" defer></script>
-    <script type="module" src="docs.js"></script>
-    <script src="dist/maplibre.js" defer></script>
-    <script type="module" src="map-demo.js"></script>
+    <script type="module" src="home.js"></script>
+    <script type="module" src="copy.js"></script>
   </body>
 </html>

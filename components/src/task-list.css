@@ -1,0 +1,66 @@
+.u-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.u-task-list input {
+  accent-color: var(--u-color-link);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+}
+
+/* Align native checkboxes with their labels for mouse and touch alike. */
+.u-task-list label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+
+.u-task-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-space-3);
+}
+
+.u-task-list li {
+  display: flex;
+  justify-content: space-between;
+  /* A taller trailing tag must not leave the checkbox/label pinned to the row's top. */
+  align-items: center;
+  padding: var(--u-space-3);
+  background: var(--u-color-surface);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  gap: var(--u-space-4);
+}
+
+@supports (corner-shape: squircle) {
+  .u-task-list li {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-task-list strong {
+  display: block;
+  margin-bottom: var(--u-space-1);
+}
+
+.u-task-list p {
+  margin: 0;
+}
+
+/* A task's label is its touch target: it grows to the touch size on a coarse pointer. */
+@media (any-pointer: coarse) {
+  .u-task-list label {
+    min-height: var(--u-target-coarse);
+  }
+}

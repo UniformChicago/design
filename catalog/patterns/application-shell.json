@@ -1,0 +1,53 @@
+{
+  "id": "application-shell",
+  "title": "Application Shell",
+  "purpose": "Standard layout framework for Uniform web applications, including responsive navigation and workspace areas.",
+  "maturity": "preview",
+  "source": "patterns/application-shell.html",
+  "components": ["button"],
+  "states": ["initial"],
+  "requirements": [
+    "Always use u-app as the top-level container.",
+    "Mobile navigation uses a <details> element for the collapsible menu.",
+    "Include both light and dark theme brand marks."
+  ],
+  "customization": ["Content", "Navigation links"],
+  "dependencies": ["design.css"],
+  "limitations": ["Theme toggle requires client-side JavaScript (e.g. theme.js) for logic."],
+  "verification": ["npx playwright test tests/brand-logo.spec.mjs"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "marker": "u-app",
+  "css": ["app.css", "workspace.css"],
+  "blocks": ["u-app", "u-page-header", "u-workbench", "u-workspace"],
+  "useWhen": "You build a signed-in app with a menu and a working area, such as the agent portal.",
+  "useInstead": [
+    {
+      "id": "site-shell",
+      "when": "you build a public, reading-style site with a header and no side menu"
+    },
+    {
+      "id": "layout",
+      "when": "you arrange content inside a page that already has its frame"
+    }
+  ],
+  "docs": {
+    "sub": "Patterns",
+    "keywords": "app layout, sidebar navigation, workspace, dashboard frame, mobile menu",
+    "live": "workflows/index.html"
+  },
+  "context": "The agent portal: a side menu with Listings, Showings, Leads and Documents, and a work area that holds whichever screen is open. On a phone the menu folds into one button.",
+  "forces": [
+    "People work in the app for hours, so the menu must stay put while the work area changes.",
+    "A phone has no room for a side menu, so it must fold away without losing any destination.",
+    "Light and dark brand marks both have to be present or the logo disappears in one mode."
+  ],
+  "relationships": {
+    "contains": ["navigation", "icon"]
+  },
+  "whenNotToUse": [
+    "For a public site that people read and leave: use the site shell.",
+    "For a single task page with no menu, such as a short buyer form: a focused flow needs no frame.",
+    "Nested inside another app frame: one shell per page."
+  ]
+}

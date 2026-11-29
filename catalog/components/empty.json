@@ -1,0 +1,54 @@
+{
+  "id": "empty",
+  "title": "Empty state",
+  "purpose": "Explain why a collection has no content and how to proceed.",
+  "maturity": "preview",
+  "source": "site/examples/empty.html",
+  "states": ["initial", "filtered-empty", "error", "long-content"],
+  "requirements": [
+    "Distinguish no data from no matching results and failed requests.",
+    "For a failed request use u-empty--failure: say what failed and offer a retry action; the heading carries the danger status marker (octagon x) and the danger color, so the failure never rests on color alone. Add role=\"alert\" only when the failure appears after the user acted.",
+    "An optional svg.u-icon (aria-hidden) sits above the heading."
+  ],
+  "customization": ["Heading", "Explanation", "Action", "Failure variant (u-empty--failure)"],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "The kit chooses no copy or action for you: the heading, explanation and action must say which situation applies (nothing yet, no matches, or a failed request).",
+    "Retrying after a failed request is application code; the failure variant only presents the retry action.",
+    "Screen reader (VoiceOver, NVDA) and real-device passes are not recorded yet."
+  ],
+  "verification": ["npm run test:contracts", "npx playwright test tests/empty-failure.spec.mjs"],
+  "introduced": "1.0.0",
+  "module": "core",
+  "css": ["empty.css"],
+  "blocks": ["u-empty"],
+  "useWhen": "A list or area has nothing to show and the person needs to know why and what to do next.",
+  "useInstead": [
+    {
+      "id": "skeleton",
+      "when": "the content is still loading and will appear"
+    },
+    {
+      "id": "feedback",
+      "when": "the page has a result or a problem, but the area is not empty"
+    },
+    {
+      "id": "toast",
+      "when": "a quick message after an action is enough"
+    }
+  ],
+  "context": "A saved homes list with no homes, a search with no matching listings, or a list that failed to load.",
+  "forces": [
+    "No data, no matching results and a failed request are different, and each needs its own words.",
+    "An empty area should help, but must not scold.",
+    "A failure needs a retry; an empty list may need a way to begin."
+  ],
+  "relationships": {
+    "contains": ["button", "icon"]
+  },
+  "whenNotToUse": [
+    "For content that is loading: use a skeleton.",
+    "For a notice above content that exists: use feedback.",
+    "When a page is only slightly empty: show the content that there is."
+  ]
+}

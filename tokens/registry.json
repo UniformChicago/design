@@ -1,0 +1,1322 @@
+{
+  "$description": "Role registry: every token the kit emits, keyed by its DTCG path, with its CSS name, category, role, optional variant, tier, type and the axes its value may vary on. Tools read roles from here and never split names on hyphens. Contrast lists the backgrounds a role is drawn on and the kind of contrast it needs (text, ui, decorative); states adds the hover and pressed state layers over each background.",
+  "axes": {
+    "brand": {
+      "values": ["neutral", "uniform"],
+      "default": "neutral"
+    },
+    "mode": {
+      "values": ["light", "dark"],
+      "default": "light"
+    },
+    "contrast": {
+      "values": ["standard", "more"],
+      "default": "standard"
+    }
+  },
+  "roles": {
+    "color.surface": {
+      "css": "--u-color-surface",
+      "category": "color",
+      "role": "surface",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "description": "Page background"
+    },
+    "color.surface-raised": {
+      "css": "--u-color-surface-raised",
+      "category": "color",
+      "role": "surface",
+      "variant": "raised",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "description": "Panels, cards and inputs set off from the page"
+    },
+    "color.on-surface": {
+      "css": "--u-color-on-surface",
+      "category": "color",
+      "role": "on-surface",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
+      "description": "Body text and icons"
+    },
+    "color.on-surface-muted": {
+      "css": "--u-color-on-surface-muted",
+      "category": "color",
+      "role": "on-surface",
+      "variant": "muted",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised", "color.neutral-container"],
+        "states": true
+      },
+      "description": "Secondary text"
+    },
+    "color.border": {
+      "css": "--u-color-border",
+      "category": "color",
+      "role": "border",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "decorative",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Hairlines and dividers"
+    },
+    "color.border-strong": {
+      "css": "--u-color-border-strong",
+      "category": "color",
+      "role": "border",
+      "variant": "strong",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Boundaries of controls such as inputs"
+    },
+    "color.primary": {
+      "css": "--u-color-primary",
+      "category": "color",
+      "role": "primary",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Primary actions and selected fills"
+    },
+    "color.on-primary": {
+      "css": "--u-color-on-primary",
+      "category": "color",
+      "role": "on-primary",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "text",
+        "on": ["color.primary"]
+      },
+      "description": "Text and icons on primary"
+    },
+    "color.link": {
+      "css": "--u-color-link",
+      "category": "color",
+      "role": "link",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"],
+        "states": true
+      },
+      "description": "Links and interactive text"
+    },
+    "color.brand": {
+      "css": "--u-color-brand",
+      "category": "color",
+      "role": "brand",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "The brand dot and brand accents, including accent text"
+    },
+    "color.inverse-surface": {
+      "css": "--u-color-inverse-surface",
+      "category": "color",
+      "role": "inverse-surface",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "description": "Surfaces in the opposite mode, such as tooltips"
+    },
+    "color.on-inverse-surface": {
+      "css": "--u-color-on-inverse-surface",
+      "category": "color",
+      "role": "on-inverse-surface",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "contrast": {
+        "kind": "text",
+        "on": ["color.inverse-surface"]
+      },
+      "description": "Text on inverse surfaces"
+    },
+    "color.scrim": {
+      "css": "--u-color-scrim",
+      "category": "color",
+      "role": "scrim",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "brand",
+      "description": "Base color of overlays and shadows, always mixed with transparency"
+    },
+    "color.track": {
+      "css": "--u-color-track",
+      "category": "color",
+      "role": "track",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "The unfilled part of a slider or range track, a non-text boundary at 3:1"
+    },
+    "color.focus": {
+      "css": "--u-color-focus",
+      "category": "color",
+      "role": "focus",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"],
+        "also": [
+          {
+            "kind": "indicator",
+            "on": ["color.inverse-surface"]
+          }
+        ]
+      },
+      "description": "Keyboard focus ring, drawn outside the control at the focus offset; it never draws on primary"
+    },
+    "color.success": {
+      "css": "--u-color-success",
+      "category": "color",
+      "role": "success",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "status": {
+        "glyph": "✓",
+        "shape": "circle"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised", "color.success-container"],
+        "states": true,
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
+      },
+      "description": "Complete, saved, passed; the ledger tag's edge and line marker are drawn in it on surface-raised"
+    },
+    "color.warning": {
+      "css": "--u-color-warning",
+      "category": "color",
+      "role": "warning",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "status": {
+        "glyph": "!",
+        "shape": "triangle"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised", "color.warning-container"],
+        "states": true,
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
+      },
+      "description": "Needs attention; the ledger tag's edge and line marker are drawn in it on surface-raised"
+    },
+    "color.danger": {
+      "css": "--u-color-danger",
+      "category": "color",
+      "role": "danger",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "status": {
+        "glyph": "×",
+        "shape": "octagon"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised", "color.danger-container"],
+        "states": true,
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
+      },
+      "description": "Errors and destructive actions; the ledger tag's edge and line marker are drawn in it on surface-raised"
+    },
+    "color.info": {
+      "css": "--u-color-info",
+      "category": "color",
+      "role": "info",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "status": {
+        "glyph": "i",
+        "shape": "square"
+      },
+      "contrast": {
+        "kind": "text",
+        "on": ["color.surface", "color.surface-raised", "color.info-container"],
+        "states": true,
+        "also": [
+          {
+            "kind": "ui",
+            "on": ["color.surface-raised"]
+          }
+        ]
+      },
+      "description": "Neutral information; the ledger tag's edge and line marker are drawn in it on surface-raised"
+    },
+    "color.chart-1": {
+      "css": "--u-color-chart-1",
+      "category": "color",
+      "role": "chart",
+      "variant": "1",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "First categorical data series"
+    },
+    "color.chart-2": {
+      "css": "--u-color-chart-2",
+      "category": "color",
+      "role": "chart",
+      "variant": "2",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Second categorical data series"
+    },
+    "color.chart-3": {
+      "css": "--u-color-chart-3",
+      "category": "color",
+      "role": "chart",
+      "variant": "3",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Third categorical data series"
+    },
+    "color.chart-4": {
+      "css": "--u-color-chart-4",
+      "category": "color",
+      "role": "chart",
+      "variant": "4",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Fourth categorical data series"
+    },
+    "color.chart-5": {
+      "css": "--u-color-chart-5",
+      "category": "color",
+      "role": "chart",
+      "variant": "5",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Fifth categorical data series"
+    },
+    "color.chart-6": {
+      "css": "--u-color-chart-6",
+      "category": "color",
+      "role": "chart",
+      "variant": "6",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Sixth categorical data series"
+    },
+    "color.chart-7": {
+      "css": "--u-color-chart-7",
+      "category": "color",
+      "role": "chart",
+      "variant": "7",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Seventh categorical data series"
+    },
+    "color.chart-8": {
+      "css": "--u-color-chart-8",
+      "category": "color",
+      "role": "chart",
+      "variant": "8",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Eighth categorical data series"
+    },
+    "color.chart-other": {
+      "css": "--u-color-chart-other",
+      "category": "color",
+      "role": "chart",
+      "variant": "other",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "contrast": {
+        "kind": "ui",
+        "on": ["color.surface", "color.surface-raised"]
+      },
+      "description": "Everything outside the named series"
+    },
+    "color-scheme": {
+      "css": "--u-color-scheme",
+      "category": "color-scheme",
+      "role": "color-scheme",
+      "tier": "sys",
+      "type": "keyword",
+      "axes": ["mode"],
+      "owner": "system",
+      "description": "The CSS color-scheme for native controls; CSS only, not a DTCG token"
+    },
+    "state.hover-opacity": {
+      "css": "--u-state-hover-opacity",
+      "category": "state",
+      "role": "hover",
+      "variant": "opacity",
+      "tier": "sys",
+      "type": "number",
+      "axes": ["mode"],
+      "owner": "system",
+      "description": "Strength of the hover state layer"
+    },
+    "state.pressed-opacity": {
+      "css": "--u-state-pressed-opacity",
+      "category": "state",
+      "role": "pressed",
+      "variant": "opacity",
+      "tier": "sys",
+      "type": "number",
+      "axes": ["mode"],
+      "owner": "system",
+      "description": "Strength of the pressed state layer"
+    },
+    "state.hover-layer": {
+      "css": "--u-state-hover-layer",
+      "category": "state",
+      "role": "hover",
+      "variant": "layer",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "derived": {
+        "color": "color.primary",
+        "opacity": "state.hover-opacity"
+      },
+      "description": "Hover fill: primary at the hover opacity"
+    },
+    "state.pressed-layer": {
+      "css": "--u-state-pressed-layer",
+      "category": "state",
+      "role": "pressed",
+      "variant": "layer",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "derived": {
+        "color": "color.primary",
+        "opacity": "state.pressed-opacity"
+      },
+      "description": "Pressed and selected fill: primary at the pressed opacity"
+    },
+    "state.focus-width": {
+      "css": "--u-state-focus-width",
+      "category": "state",
+      "role": "focus",
+      "variant": "width",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Focus ring thickness"
+    },
+    "state.focus-offset": {
+      "css": "--u-state-focus-offset",
+      "category": "state",
+      "role": "focus",
+      "variant": "offset",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Gap between a control and its focus ring"
+    },
+    "font.sans": {
+      "css": "--u-font-sans",
+      "category": "font",
+      "role": "sans",
+      "tier": "sys",
+      "type": "fontFamily",
+      "axes": [],
+      "owner": "system",
+      "description": "Text face"
+    },
+    "font.mono": {
+      "css": "--u-font-mono",
+      "category": "font",
+      "role": "mono",
+      "tier": "sys",
+      "type": "fontFamily",
+      "axes": [],
+      "owner": "system",
+      "description": "Labels and code"
+    },
+    "font-size.label": {
+      "css": "--u-font-size-label",
+      "category": "font-size",
+      "role": "label",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Eyebrows, tags, table headers, captions and map attribution (the smallest size)"
+    },
+    "font-size.small": {
+      "css": "--u-font-size-small",
+      "category": "font-size",
+      "role": "small",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Meta text, hints, field labels and dense table cells"
+    },
+    "font-size.body": {
+      "css": "--u-font-size-body",
+      "category": "font-size",
+      "role": "body",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Running text and form inputs (1rem, the anchor of the scale)"
+    },
+    "font-size.lede": {
+      "css": "--u-font-size-lede",
+      "category": "font-size",
+      "role": "lede",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Introductory paragraphs (one step above the body anchor)"
+    },
+    "font-size.heading": {
+      "css": "--u-font-size-heading",
+      "category": "font-size",
+      "role": "heading",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Card and panel headings"
+    },
+    "font-size.section": {
+      "css": "--u-font-size-section",
+      "category": "font-size",
+      "role": "section",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Section headings"
+    },
+    "font-size.display-1": {
+      "css": "--u-font-size-display-1",
+      "category": "font-size",
+      "role": "display",
+      "variant": "1",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Page titles and large figures such as prices and statistics"
+    },
+    "font-size.display-2": {
+      "css": "--u-font-size-display-2",
+      "category": "font-size",
+      "role": "display",
+      "variant": "2",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Workspace and section titles at wide widths"
+    },
+    "font-size.display-3": {
+      "css": "--u-font-size-display-3",
+      "category": "font-size",
+      "role": "display",
+      "variant": "3",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Hero titles at wide widths"
+    },
+    "font-size.display-4": {
+      "css": "--u-font-size-display-4",
+      "category": "font-size",
+      "role": "display",
+      "variant": "4",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Oversized numerals"
+    },
+    "letter-spacing.tight": {
+      "css": "--u-letter-spacing-tight",
+      "category": "letter-spacing",
+      "role": "tight",
+      "tier": "sys",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Display sizes (titles and large figures)"
+    },
+    "letter-spacing.normal": {
+      "css": "--u-letter-spacing-normal",
+      "category": "letter-spacing",
+      "role": "normal",
+      "tier": "sys",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Text and interface labels"
+    },
+    "letter-spacing.wide": {
+      "css": "--u-letter-spacing-wide",
+      "category": "letter-spacing",
+      "role": "wide",
+      "tier": "sys",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Eyebrows, the only uppercase text"
+    },
+    "line-height.none": {
+      "css": "--u-line-height-none",
+      "category": "line-height",
+      "role": "none",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Single-line figures and glyphs"
+    },
+    "line-height.tight": {
+      "css": "--u-line-height-tight",
+      "category": "line-height",
+      "role": "tight",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Display sizes"
+    },
+    "line-height.snug": {
+      "css": "--u-line-height-snug",
+      "category": "line-height",
+      "role": "snug",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Headings"
+    },
+    "line-height.normal": {
+      "css": "--u-line-height-normal",
+      "category": "line-height",
+      "role": "normal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Interface text"
+    },
+    "line-height.relaxed": {
+      "css": "--u-line-height-relaxed",
+      "category": "line-height",
+      "role": "relaxed",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Reading text and code"
+    },
+    "space.1": {
+      "css": "--u-space-1",
+      "category": "space",
+      "role": "1",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 1"
+    },
+    "space.2": {
+      "css": "--u-space-2",
+      "category": "space",
+      "role": "2",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 2"
+    },
+    "space.3": {
+      "css": "--u-space-3",
+      "category": "space",
+      "role": "3",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 3"
+    },
+    "space.4": {
+      "css": "--u-space-4",
+      "category": "space",
+      "role": "4",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 4"
+    },
+    "space.5": {
+      "css": "--u-space-5",
+      "category": "space",
+      "role": "5",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 5"
+    },
+    "space.6": {
+      "css": "--u-space-6",
+      "category": "space",
+      "role": "6",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 6"
+    },
+    "space.7": {
+      "css": "--u-space-7",
+      "category": "space",
+      "role": "7",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Spacing step 7"
+    },
+    "radius.sm": {
+      "css": "--u-radius-sm",
+      "category": "radius",
+      "role": "sm",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Tags and tooltip corners; equivalent to the default segmented inner radius"
+    },
+    "radius.md": {
+      "css": "--u-radius-md",
+      "category": "radius",
+      "role": "md",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Buttons, icon buttons, fields, cards and the default segmented track"
+    },
+    "radius.lg": {
+      "css": "--u-radius-lg",
+      "category": "radius",
+      "role": "lg",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Panels, dialogs and sheet corners"
+    },
+    "dot.size": {
+      "css": "--u-dot-size",
+      "category": "dot",
+      "role": "size",
+      "tier": "comp",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Brand dot diameter relative to the text it follows"
+    },
+    "dot.gap": {
+      "css": "--u-dot-gap",
+      "category": "dot",
+      "role": "gap",
+      "tier": "comp",
+      "type": "number",
+      "unit": "em",
+      "axes": [],
+      "owner": "system",
+      "description": "Space between the text and the brand dot"
+    },
+    "scrim.opacity-modal": {
+      "css": "--u-scrim-opacity-modal",
+      "category": "scrim",
+      "role": "opacity",
+      "variant": "modal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the scrim behind a modal dialog"
+    },
+    "scrim.opacity-sheet": {
+      "css": "--u-scrim-opacity-sheet",
+      "category": "scrim",
+      "role": "opacity",
+      "variant": "sheet",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the scrim above an open sheet, which keeps the content underneath visible"
+    },
+    "halo.width": {
+      "css": "--u-halo-width",
+      "category": "halo",
+      "role": "width",
+      "tier": "comp",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Width of the soft ring around a map cluster"
+    },
+    "halo.opacity": {
+      "css": "--u-halo-opacity",
+      "category": "halo",
+      "role": "opacity",
+      "tier": "comp",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Opacity of the link color in the ring around a map cluster"
+    },
+    "glass.tint": {
+      "css": "--u-glass-tint",
+      "category": "glass",
+      "role": "tint",
+      "tier": "comp",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Tint color of the glass materials: the surface color, moved by the mode's lightness shift (one step darker in dark mode)"
+    },
+    "glass.tint-sheen": {
+      "css": "--u-glass-tint-sheen",
+      "category": "glass",
+      "role": "tint",
+      "variant": "sheen",
+      "tier": "comp",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Opacity of the white sheen on glass: the top rim in every mode"
+    },
+    "glass.tint-sheen-fill": {
+      "css": "--u-glass-tint-sheen-fill",
+      "category": "glass",
+      "role": "tint",
+      "variant": "sheen-fill",
+      "tier": "comp",
+      "type": "number",
+      "axes": ["mode"],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Opacity of the white sheen over the glass fill: the sheen in light mode, none in dark mode (rim only)"
+    },
+    "glass.tint-alpha-glass": {
+      "css": "--u-glass-tint-alpha-glass",
+      "category": "glass",
+      "role": "tint",
+      "variant": "alpha-glass",
+      "tier": "comp",
+      "type": "number",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Solved tint opacity for the glass material (primary text only)"
+    },
+    "glass.tint-alpha-frosted": {
+      "css": "--u-glass-tint-alpha-frosted",
+      "category": "glass",
+      "role": "tint",
+      "variant": "alpha-frosted",
+      "tier": "comp",
+      "type": "number",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "readOnly": true,
+      "description": "Solved tint opacity for the frosted material (primary text only)"
+    },
+    "radius.xs": {
+      "css": "--u-radius-xs",
+      "category": "radius",
+      "role": "xs",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Inner corners at the smallest inset"
+    },
+    "radius.full": {
+      "css": "--u-radius-full",
+      "category": "radius",
+      "role": "full",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Pill controls, search fields, switches, progress tracks and circular media"
+    },
+    "state.focus-inset": {
+      "css": "--u-state-focus-inset",
+      "category": "state",
+      "role": "focus",
+      "variant": "inset",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Ring offset for a focus ring drawn inside the control"
+    },
+    "state.pressed-scale": {
+      "css": "--u-state-pressed-scale",
+      "category": "state",
+      "role": "pressed",
+      "variant": "scale",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Scale of a pressed control"
+    },
+    "state.pressed-scale-surface": {
+      "css": "--u-state-pressed-scale-surface",
+      "category": "state",
+      "role": "pressed",
+      "variant": "scale-surface",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Scale of a pressed large surface such as a card"
+    },
+    "motion.duration-instant": {
+      "css": "--u-motion-duration-instant",
+      "category": "motion",
+      "role": "duration",
+      "variant": "instant",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "description": "No motion: what reduced motion resolves every duration to"
+    },
+    "motion.duration-fast": {
+      "css": "--u-motion-duration-fast",
+      "category": "motion",
+      "role": "duration",
+      "variant": "fast",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Press feedback and small movements"
+    },
+    "motion.duration-base": {
+      "css": "--u-motion-duration-base",
+      "category": "motion",
+      "role": "duration",
+      "variant": "base",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Color fades and exits"
+    },
+    "motion.duration-slow": {
+      "css": "--u-motion-duration-slow",
+      "category": "motion",
+      "role": "duration",
+      "variant": "slow",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "Sheets, whole-surface fades and progress"
+    },
+    "motion.duration-loop": {
+      "css": "--u-motion-duration-loop",
+      "category": "motion",
+      "role": "duration",
+      "variant": "loop",
+      "tier": "sys",
+      "type": "duration",
+      "axes": [],
+      "owner": "system",
+      "reduced": "0ms",
+      "description": "One cycle of an ambient loading animation"
+    },
+    "motion.easing-standard": {
+      "css": "--u-motion-easing-standard",
+      "category": "motion",
+      "role": "easing",
+      "variant": "standard",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Fades and color changes"
+    },
+    "motion.easing-enter": {
+      "css": "--u-motion-easing-enter",
+      "category": "motion",
+      "role": "easing",
+      "variant": "enter",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Elements arriving or responding: fast start, soft landing"
+    },
+    "motion.easing-exit": {
+      "css": "--u-motion-easing-exit",
+      "category": "motion",
+      "role": "easing",
+      "variant": "exit",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Elements leaving: slow start, fast finish"
+    },
+    "motion.easing-loop": {
+      "css": "--u-motion-easing-loop",
+      "category": "motion",
+      "role": "easing",
+      "variant": "loop",
+      "tier": "sys",
+      "type": "cubicBezier",
+      "axes": [],
+      "owner": "system",
+      "description": "Ambient loops that reverse"
+    },
+    "elevation.1": {
+      "css": "--u-elevation-1",
+      "category": "elevation",
+      "role": "1",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for markers and slider thumbs"
+    },
+    "elevation.2": {
+      "css": "--u-elevation-2",
+      "category": "elevation",
+      "role": "2",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for menus and popovers"
+    },
+    "elevation.3": {
+      "css": "--u-elevation-3",
+      "category": "elevation",
+      "role": "3",
+      "tier": "sys",
+      "type": "shadow",
+      "axes": [],
+      "owner": "system",
+      "description": "Shadow for dialogs and search panels"
+    },
+    "z.behind": {
+      "css": "--u-z-behind",
+      "category": "z",
+      "role": "behind",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Decorative art behind its content"
+    },
+    "z.base": {
+      "css": "--u-z-base",
+      "category": "z",
+      "role": "base",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "The default stacking level"
+    },
+    "z.raised": {
+      "css": "--u-z-raised",
+      "category": "z",
+      "role": "raised",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Content raised above its siblings"
+    },
+    "z.float": {
+      "css": "--u-z-float",
+      "category": "z",
+      "role": "float",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Notes and overlays above raised content"
+    },
+    "z.sticky": {
+      "css": "--u-z-sticky",
+      "category": "z",
+      "role": "sticky",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Sticky headers and in-page menus"
+    },
+    "z.overlay": {
+      "css": "--u-z-overlay",
+      "category": "z",
+      "role": "overlay",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Sheets over the page"
+    },
+    "z.modal": {
+      "css": "--u-z-modal",
+      "category": "z",
+      "role": "modal",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Dialogs, search and the skip link"
+    },
+    "target.coarse": {
+      "css": "--u-target-coarse",
+      "category": "target",
+      "role": "coarse",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Smallest touch target on a coarse pointer"
+    },
+    "target.fine": {
+      "css": "--u-target-fine",
+      "category": "target",
+      "role": "fine",
+      "tier": "sys",
+      "type": "dimension",
+      "axes": [],
+      "owner": "system",
+      "description": "Smallest target on a fine pointer, spacing included"
+    },
+    "color.success-container": {
+      "css": "--u-color-success-container",
+      "category": "color",
+      "role": "success-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft wash behind inserted text in a diff; the success color's text sits on it"
+    },
+    "color.warning-container": {
+      "css": "--u-color-warning-container",
+      "category": "color",
+      "role": "warning-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft warning wash for an adopter's own surface; the warning color's text sits on it. No kit component draws it"
+    },
+    "color.danger-container": {
+      "css": "--u-color-danger-container",
+      "category": "color",
+      "role": "danger-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft wash behind removed text in a diff; the danger color's text sits on it"
+    },
+    "color.info-container": {
+      "css": "--u-color-info-container",
+      "category": "color",
+      "role": "info-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft info wash for an adopter's own surface; the info color's text sits on it. No kit component draws it"
+    },
+    "color.neutral-container": {
+      "css": "--u-color-neutral-container",
+      "category": "color",
+      "role": "neutral-container",
+      "tier": "sys",
+      "type": "color",
+      "axes": ["brand", "mode", "contrast"],
+      "owner": "system",
+      "description": "Soft neutral wash for an adopter's own surface; muted text sits on it. No kit component draws it"
+    },
+    "corner.scale-rounded": {
+      "css": "--u-corner-scale-rounded",
+      "category": "corner",
+      "role": "scale",
+      "variant": "rounded",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Unscaled radius in the ordinary rounded fallback."
+    },
+    "corner.scale-smooth": {
+      "css": "--u-corner-scale-smooth",
+      "category": "corner",
+      "role": "scale",
+      "variant": "smooth",
+      "tier": "sys",
+      "type": "number",
+      "axes": [],
+      "owner": "system",
+      "description": "Optical radius compensation for native smooth corners."
+    }
+  }
+}

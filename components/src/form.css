@@ -1,0 +1,35 @@
+.u-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-space-4);
+}
+
+.u-form-footer {
+  border-top: 1px solid var(--u-color-border);
+  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+  flex-wrap: wrap;
+}
+
+@media (max-width: 33.75em) {
+  .u-form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Controls and steps that only work with the script stay out of the page until the stepper has mounted. */
+[data-u-stepper]:not([data-u-ready]) [data-u-needs-js],
+body:has([data-u-stepper]:not([data-u-ready])) [data-u-step-list] [data-u-needs-js] {
+  display: none;
+}
+
+/* Without a mounted stepper every step shows on one page; keep them visibly separate. */
+[data-u-stepper]:not([data-u-ready]) [data-u-step] + [data-u-step] {
+  border-top: 1px solid var(--u-color-border);
+  padding-top: var(--u-space-5);
+  margin-top: var(--u-space-5);
+}

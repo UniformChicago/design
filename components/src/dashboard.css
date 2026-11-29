@@ -1,0 +1,214 @@
+/* Dashboard: one page for the day. The first thing is the hero action, the one decision that cannot wait, with the
+   drafted work, what it changes (diff.css) and the review bar (review.css). Figures follow as stats (stats.css),
+   then a ranked attention list, the next dates and the activity with who did what. On a phone the hero comes
+   first too. When it is decided it fades out (opacity only, not at all under reduced motion) and a calm panel
+   takes its place. */
+.u-dashboard {
+  display: grid;
+  gap: var(--u-space-5);
+  min-inline-size: 0;
+}
+
+.u-dashboard [hidden] {
+  display: none;
+}
+
+.u-hero-action {
+  display: grid;
+  gap: var(--u-space-4);
+}
+
+.u-hero-action > *,
+.u-hero-action__head > *,
+.u-hero-action__message > * {
+  margin-block: 0;
+}
+
+/* Center the ledger marker on the heading's first line, including a wrapped heading. */
+.u-panel.u-hero-action::before {
+  inset-block-start: calc(
+    var(--u-space-5) + (var(--u-font-size-section) * var(--u-line-height-relaxed) - 1.25em) / 2
+  );
+}
+
+/* The app shell tightens panel padding; the ledger marker still needs its room at the inline start. */
+.u-app .u-panel.u-hero-action {
+  padding-block: var(--u-space-4);
+  padding-inline-start: calc(var(--u-space-4) + 1.25em + var(--u-space-3));
+}
+
+.u-app .u-panel.u-hero-action::before {
+  inset-block-start: calc(
+    var(--u-space-4) + (var(--u-font-size-section) * var(--u-line-height-relaxed) - 1.25em) / 2
+  );
+  inset-inline-start: var(--u-space-4);
+}
+
+.u-hero-action__message {
+  display: grid;
+  gap: var(--u-space-2);
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-hero-action__message {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-hero-action__to {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+.u-hero-action__subject {
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .u-hero-action {
+    transition: opacity var(--u-motion-duration-fast) var(--u-motion-easing-standard);
+  }
+}
+
+.u-hero-action[data-u-state="leaving"] {
+  opacity: 0;
+}
+
+.u-dashboard__queue,
+.u-dashboard__calendar,
+.u-dashboard__setup {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-dashboard__queue {
+  counter-reset: rank;
+}
+
+.u-dashboard__queue > li,
+.u-dashboard__calendar > li,
+.u-dashboard__setup > li {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+  padding-block: var(--u-space-3);
+  border-block-end: 1px solid var(--u-color-border);
+}
+
+.u-dashboard__queue > li:last-child,
+.u-dashboard__calendar > li:last-child,
+.u-dashboard__setup > li:last-child {
+  border-block-end: 0;
+}
+
+.u-dashboard__queue > li {
+  counter-increment: rank;
+}
+
+.u-dashboard__queue .u-dashboard__item::before {
+  content: counter(rank) ". ";
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-dashboard__queue > li > .u-tag {
+  flex: none;
+}
+
+.u-dashboard__item,
+.u-dashboard :is(.u-dashboard__queue, .u-dashboard__calendar) .u-hint {
+  margin: 0;
+}
+
+.u-dashboard__item {
+  font-weight: 600;
+}
+
+.u-dashboard__calendar > li {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.u-dashboard__date {
+  display: grid;
+  flex: none;
+  place-content: center;
+  justify-items: center;
+  inline-size: 3.5rem;
+  block-size: 3.5rem;
+  border: 1px solid var(--u-color-border-strong);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  line-height: var(--u-line-height-snug);
+}
+
+@supports (corner-shape: squircle) {
+  .u-dashboard__date {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-dashboard__date > span {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+}
+
+.u-dashboard__date > strong {
+  font-size: var(--u-font-size-heading);
+}
+
+.u-dashboard__entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--u-space-3);
+}
+
+.u-dashboard__entry p {
+  margin: 0 0 var(--u-space-1);
+}
+
+.u-dashboard__actor {
+  --u-avatar-size: 28px;
+  font-size: var(--u-font-size-label);
+}
+
+.u-dashboard__actor--agent {
+  border: 1px dashed var(--u-color-border-strong);
+  background: transparent;
+  font-family: var(--u-font-mono);
+}
+
+.u-dashboard__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+}
+
+.u-dashboard__footer > * {
+  margin: 0;
+}
+
+/* Forced colors: the ledger edge, the diff marks and the actor markers keep a system-color edge. */
+@media (forced-colors: active) {
+  .u-hero-action {
+    border-inline-start: 6px solid Highlight;
+  }
+
+  .u-hero-action__message,
+  .u-dashboard__date {
+    border-color: CanvasText;
+  }
+
+  .u-dashboard__actor--agent {
+    border-color: CanvasText;
+  }
+}

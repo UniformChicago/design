@@ -1,0 +1,107 @@
+/* Glass material: a translucent surface that blurs what is behind it. Solid is the base, so a browser
+   without backdrop-filter, forced colors, reduced transparency and print all get an opaque surface.
+   Frosted is the default material; glass is opt-in per section; solid is always available:
+     <nav class="u-glass">…</nav>
+     <section class="u-glass" data-u-material="glass">…</section>
+   data-u-state="expanded" or "dragging" on the surface forces solid (an open or moving sheet).
+   Both materials carry primary text only, never muted or accent-colored text, so both take the same
+   solved tint opacity (--u-glass-tint-alpha-*, read-only), which keeps primary text at its contrast over
+   any backdrop from black to white. They differ by blur: frosted blurs by --u-glass-blur (20px), glass by
+   two fifths of it (8px), so the photo behind stays recognizable. The tint (--u-glass-tint) is the
+   surface, one step darker in dark mode. The white sheen lies over the fill in light mode
+   (--u-glass-tint-sheen-fill) and on the top rim in every mode; it is a background layer and an inset
+   shadow, never a pseudo-element. */
+:where(:root, .u-root) {
+  --u-glass-blur: 20px;
+  --u-glass-saturation: 1.6;
+}
+
+/* Standalone glass uses lg. Supported component integrations supply their own geometry through
+   --u-glass-radius (and --u-glass-shape) because this utility layer outranks block declarations. */
+.u-glass {
+  border-radius: var(--u-glass-radius, calc(var(--u-radius-lg) * var(--u-corner-scale)));
+  background-color: var(--u-color-surface);
+  box-shadow: inset 0 0 0 1px var(--u-color-border);
+}
+
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  @media screen {
+    .u-glass,
+    .u-shell-header,
+    .u-viewer {
+      background-color: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-frosted) * 100%),
+        transparent
+      );
+      background-image: linear-gradient(
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill)),
+        rgb(255 255 255 / var(--u-glass-tint-sheen-fill))
+      );
+      -webkit-backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(var(--u-glass-blur)) saturate(var(--u-glass-saturation));
+    }
+
+    .u-glass {
+      box-shadow:
+        inset 0 0 0 1px var(--u-color-border),
+        inset 0 1px 0 rgb(255 255 255 / var(--u-glass-tint-sheen));
+    }
+
+    .u-glass[data-u-material="glass"] {
+      background-color: color-mix(
+        in srgb,
+        var(--u-glass-tint) calc(var(--u-glass-tint-alpha-glass) * 100%),
+        transparent
+      );
+      -webkit-backdrop-filter: blur(calc(var(--u-glass-blur) * 0.4)) saturate(var(--u-glass-saturation));
+      backdrop-filter: blur(calc(var(--u-glass-blur) * 0.4)) saturate(var(--u-glass-saturation));
+    }
+
+    .u-glass[data-u-material="solid"],
+    .u-glass[data-u-state="expanded"],
+    .u-glass[data-u-state="dragging"] {
+      background-color: var(--u-color-surface);
+      background-image: none;
+      box-shadow: inset 0 0 0 1px var(--u-color-border);
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+    }
+
+    /* The header and the photo viewer wear the frosted material too (the viewer only beside the phone
+       sheet, which is solid). */
+    @media (forced-colors: active), (prefers-reduced-transparency: reduce) {
+      .u-glass,
+      .u-glass[data-u-material],
+      .u-shell-header,
+      .u-viewer {
+        background-color: var(--u-color-surface);
+        background-image: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+
+    @media (max-width: 43.75em) {
+      .u-viewer {
+        background: var(--u-color-surface);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+      }
+    }
+  }
+}
+
+/* Forced colors drop shadows and fills, so the rim becomes an outline. */
+@media (forced-colors: active) {
+  .u-glass:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-glass {
+    corner-shape: var(--u-glass-shape, var(--u-corner-shape));
+  }
+}

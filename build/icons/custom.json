@@ -1,0 +1,165 @@
+{
+  "$comment": "The custom glyphs. drawings: build/icons/custom/<name>.<16|20|24>.svg, one separate drawing per optical size, built to docs/icons.md. abstract: the meaning is not obvious without a label. label: the accessible name to use when no words sit beside the icon.",
+  "icons": [
+    {
+      "name": "property-house",
+      "label": "Single-family home",
+      "category": "property",
+      "abstract": false,
+      "keywords": ["house", "detached", "single family", "residence", "listing"]
+    },
+    {
+      "name": "property-condo",
+      "label": "Condominium",
+      "category": "property",
+      "abstract": false,
+      "keywords": ["condo", "apartment", "building", "unit", "multifamily", "tower"]
+    },
+    {
+      "name": "property-townhouse",
+      "label": "Townhouse",
+      "category": "property",
+      "abstract": true,
+      "keywords": ["townhome", "row house", "attached", "terrace"]
+    },
+    {
+      "name": "listing-open-house",
+      "label": "Open house",
+      "category": "listing",
+      "abstract": true,
+      "keywords": ["showing", "viewing", "tour", "door open", "event"]
+    },
+    {
+      "name": "floor-plan",
+      "label": "Floor plan",
+      "category": "listing",
+      "abstract": false,
+      "keywords": ["layout", "rooms", "blueprint", "plan"]
+    },
+    {
+      "name": "area",
+      "label": "Floor area",
+      "category": "listing",
+      "abstract": true,
+      "keywords": ["square feet", "square footage", "size", "sqft", "dimensions"]
+    },
+    {
+      "name": "garage",
+      "label": "Garage",
+      "category": "listing",
+      "abstract": false,
+      "keywords": ["car port", "door", "bay", "storage"]
+    },
+    {
+      "name": "hoa",
+      "label": "Homeowners association",
+      "category": "listing",
+      "abstract": true,
+      "keywords": ["community", "association", "dues", "neighbors", "condo board"]
+    },
+    {
+      "name": "listing-price-reduced",
+      "label": "Price reduced",
+      "category": "listing-status",
+      "abstract": true,
+      "keywords": ["price drop", "markdown", "discount", "price cut", "tag"]
+    },
+    {
+      "name": "listing-sold",
+      "label": "Sold",
+      "category": "listing-status",
+      "abstract": true,
+      "keywords": ["closed", "sale complete", "off market"]
+    },
+    {
+      "name": "listing-new",
+      "label": "New listing",
+      "category": "listing-status",
+      "abstract": true,
+      "keywords": ["just listed", "new", "fresh", "sparkle"]
+    },
+    {
+      "name": "listing-virtual-tour",
+      "label": "Virtual tour",
+      "category": "listing",
+      "abstract": true,
+      "keywords": ["3d", "walkthrough", "360", "cube"]
+    },
+    {
+      "name": "lockbox",
+      "label": "Lockbox",
+      "category": "listing",
+      "abstract": true,
+      "keywords": ["key box", "access", "keypad", "showing access"]
+    },
+    {
+      "name": "yard-sign",
+      "label": "Yard sign",
+      "category": "listing",
+      "abstract": false,
+      "keywords": ["for sale", "sign", "signage", "listing sign"]
+    }
+  ],
+  "status": [
+    {
+      "name": "status-success",
+      "role": "success",
+      "label": "Success",
+      "abstract": false,
+      "keywords": ["complete", "saved", "passed", "ok", "done"]
+    },
+    {
+      "name": "status-warning",
+      "role": "warning",
+      "label": "Warning",
+      "abstract": false,
+      "keywords": ["attention", "caution", "needs attention"]
+    },
+    {
+      "name": "status-danger",
+      "role": "danger",
+      "label": "Error",
+      "abstract": false,
+      "keywords": ["error", "failed", "destructive", "blocked"]
+    },
+    {
+      "name": "status-info",
+      "role": "info",
+      "label": "Information",
+      "abstract": false,
+      "keywords": ["note", "neutral information", "details"]
+    },
+    {
+      "name": "status-neutral",
+      "label": "No status",
+      "shape": "diamond",
+      "glyph": "dash",
+      "abstract": true,
+      "keywords": ["none", "unknown", "not set", "empty", "inactive"]
+    },
+    {
+      "name": "review-needed",
+      "label": "Needs review",
+      "shape": "hexagon",
+      "glyph": "dot",
+      "abstract": true,
+      "keywords": ["pending review", "waiting", "to check", "agent review"]
+    },
+    {
+      "name": "review-approved",
+      "label": "Approved",
+      "shape": "hexagon",
+      "glyph": "check",
+      "abstract": true,
+      "keywords": ["accepted", "review passed", "signed off", "agent review"]
+    },
+    {
+      "name": "review-rejected",
+      "label": "Rejected",
+      "shape": "hexagon",
+      "glyph": "cross",
+      "abstract": true,
+      "keywords": ["declined", "review failed", "changes requested", "agent review"]
+    }
+  ]
+}

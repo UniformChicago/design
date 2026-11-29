@@ -1,0 +1,245 @@
+/* Form fields: a label, the native control, then hint and error text linked through aria-describedby.
+     <div class="u-field"><label for="price">Price</label>
+       <input id="price" name="price" inputmode="numeric" data-u-number="whole" aria-describedby="price-hint price-error" />
+       <span class="u-hint" id="price-hint">Whole dollars.</span>
+       <span class="u-field__error" id="price-error" hidden>Enter the price, like 450,000.</span></div> */
+.u-field {
+  display: block;
+  min-width: 0;
+  margin-block-end: var(--u-space-4);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.u-field > label {
+  display: block;
+}
+
+/* Text-like controls. Checkboxes, radios, ranges and the search field draw themselves. */
+.u-field input:not([type="range"], [type="checkbox"], [type="radio"], .u-search__input),
+.u-field select,
+.u-field textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--u-density-control);
+  margin-top: var(--u-space-2);
+  padding: calc(var(--u-density-control-pad) - 1px) var(--u-space-3);
+  border: 1px solid var(--u-color-border-strong);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: inherit;
+  font-size: var(
+    --u-font-size-body
+  ); /* The 1rem anchor: at least 16px at the default size: prevents the iOS Safari zoom shift */
+  font-weight: 400;
+  line-height: var(--u-line-height-normal);
+  overflow-wrap: normal;
+}
+
+@supports (corner-shape: squircle) {
+  .u-field input:not([type="range"], [type="checkbox"], [type="radio"], .u-search__input),
+  .u-field select,
+  .u-field textarea {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-field textarea {
+  min-height: calc(var(--u-density-control) * 2);
+}
+
+.u-field input::placeholder,
+.u-field textarea::placeholder {
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-field .u-hint {
+  display: block;
+  margin-block-start: var(--u-space-2);
+}
+
+.u-field input[type="file"]::file-selector-button {
+  margin-inline-end: var(--u-space-3);
+  padding: 6px 10px;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Invalid: a thicker danger edge on the control and words below it; color is never the only signal. */
+.u-field :is(input, select, textarea)[aria-invalid="true"] {
+  border-color: var(--u-color-danger);
+  box-shadow: inset 0 0 0 1px var(--u-color-danger);
+}
+
+/* An inline error is a ledger row: hairline, danger edge, the shared marker, then the message in the text
+   color. A warning ( data-u-state="warning" on the message) takes the warning role instead of danger. */
+.u-field__error {
+  --u-status-size: 1.25em;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--u-space-2);
+  margin-top: var(--u-space-2);
+  padding: var(--u-space-1) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-field__error {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* The marker centers on the first line of the message. */
+.u-field__error::before {
+  margin-block-start: 0.15em;
+}
+
+.u-field__error[hidden] {
+  display: none;
+}
+
+.u-field input:read-only,
+.u-field textarea:read-only {
+  background: var(--u-color-surface-raised);
+}
+
+.u-field :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea):disabled {
+  cursor: not-allowed;
+  color: var(--u-color-on-surface-muted);
+  background: var(--u-color-surface-raised);
+  border-style: dashed;
+  opacity: 1;
+}
+
+/* Error summary: shown at the top of the form after a submit with errors, and focused, so the list of
+   problems is the first thing read. Each item links to its field. */
+.u-error-summary {
+  margin-block-end: var(--u-space-5);
+  position: relative;
+  padding: var(--u-space-4);
+  padding-inline-start: calc(var(--u-space-4) + 1.25em + var(--u-space-3));
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-error-summary {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-error-summary::before {
+  --u-status-size: 1.25em;
+  position: absolute;
+  inset-block-start: var(--u-space-4);
+  inset-inline-start: var(--u-space-4);
+}
+
+.u-error-summary:focus {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+
+.u-error-summary__title {
+  margin: 0 0 var(--u-space-2);
+  font-size: var(--u-font-size-body);
+  font-weight: 700;
+  line-height: var(--u-line-height-normal);
+}
+
+.u-error-summary__list {
+  margin: 0;
+  padding-inline-start: var(--u-space-5);
+}
+
+.u-error-summary__list a {
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* A list item is a touch target on a coarse pointer. */
+@media (any-pointer: coarse) {
+  .u-error-summary__list a {
+    display: inline-block;
+    padding-block: max(0px, calc((var(--u-target-coarse) - 1lh) / 2));
+  }
+}
+
+@media (forced-colors: active) {
+  .u-field__error,
+  .u-error-summary {
+    border-inline-start-color: Highlight;
+  }
+  .u-field :is(input, select, textarea)[aria-invalid="true"] {
+    border-width: 2px;
+  }
+  .u-field :is(input:not([type="range"], [type="checkbox"], [type="radio"]), select, textarea):disabled {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+/* Label and optional accessory wrap independently; helper text does not displace the label. */
+.u-field__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-1) var(--u-space-3);
+}
+.u-field__header > label {
+  flex: 1;
+  min-inline-size: 0;
+}
+.u-field__header > .u-hint {
+  margin-block: 0;
+}
+
+/* Affixes remain visible outside the input and retain native input semantics. */
+.u-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-inline-size: 0;
+  margin-block-start: var(--u-space-2);
+}
+
+.u-field .u-field__control > input {
+  flex: 1;
+  min-inline-size: 0;
+  inline-size: 0;
+  margin-block-start: 0;
+}
+
+.u-field__affix {
+  flex: none;
+  font-weight: 400;
+  font-size: var(--u-font-size-body);
+  color: var(--u-color-on-surface-muted);
+}
+
+@supports (corner-shape: squircle) {
+  .u-field input[type="file"]::file-selector-button {
+    corner-shape: var(--u-corner-shape);
+  }
+}

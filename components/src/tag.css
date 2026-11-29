@@ -1,0 +1,61 @@
+/* Tag / badge, the "ledger" tag: a neutral surface, a hairline border (the border role) and, on a status tag, a
+   2px edge in the status color at the inline start only (it mirrors in right-to-left text). The label is
+   sentence-case sans in the normal text color. A status tag (ok, warn, danger, info) also draws the one shared
+   status marker, a line icon in the status color (components/src/theme.css, "The status marker, drawn once"):
+   check, triangle with !, octagon with a cross, rounded square with i, so status never rests on color alone.
+   The neutral tag (u-tag--neutral) has the same structure with a muted gray edge and no marker. A plain tag has
+   the hairline only: no edge and no marker. The tag only places the marker; the words carry the
+   meaning and the marker is decorative: it has no content, so there is nothing to read twice. */
+.u-tag {
+  --u-status-size: 1.25em;
+  display: inline-block;
+  max-inline-size: 100%;
+  padding: var(--u-space-1) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
+  color: var(--u-color-on-surface);
+  /* A tag stays on one line where it fits; one wider than its container wraps between words, never inside a
+     word. A single word wider than the container cannot wrap and a flex row will not shrink below it, so the tag
+     clips at its own edge, as a last resort, rather than push the page wider (see the status tags below). */
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: manual;
+  vertical-align: middle;
+}
+
+@supports (corner-shape: squircle) {
+  .u-tag {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  border-inline-start: var(--u-ledger-edge-inline) solid var(--u-status-color);
+  overflow: clip;
+}
+
+/* A word slightly too wide for the tag still shows in full over the tag's own padding. */
+@supports (overflow-clip-margin: 1px) {
+  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info, .u-tag--neutral) {
+    overflow-clip-margin: padding-box;
+  }
+}
+
+/* Forced colors: fills vanish, so the tag keeps its border in the text color and the edge in the highlight
+   color; the marker is drawn in the text color by the shared status marker. */
+@media (forced-colors: active) {
+  .u-tag {
+    border-color: CanvasText;
+  }
+
+  .u-tag:is(.u-tag--ok, .u-tag--warn, .u-tag--danger, .u-tag--info) {
+    border-inline-start-color: Highlight;
+    border-inline-start-width: 4px;
+  }
+}

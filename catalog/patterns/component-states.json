@@ -1,0 +1,56 @@
+{
+  "id": "component-states",
+  "title": "Component state fixtures",
+  "purpose": "State examples are fixtures; only labeled interactions perform local actions.",
+  "maturity": "preview",
+  "source": "patterns/component-states.html",
+  "components": ["button", "field", "select", "dialog", "file", "feedback"],
+  "states": ["invalid", "disabled", "readonly", "busy", "empty", "error", "confirmation"],
+  "requirements": [
+    "State examples are fixtures; only labeled interactions perform local actions.",
+    "Replace fixture copy and persistence with application-owned data and policy.",
+    "The busy button uses aria-busy and aria-disabled so it keeps focus; a nearby status explains the wait."
+  ],
+  "customization": ["Content", "Data bindings", "Composition using documented components"],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "Fixture controllers are examples; application backend, authorization and regulatory rules are not supplied."
+  ],
+  "verification": ["npm run test:a11y"],
+  "introduced": "1.0.0",
+  "module": "core",
+  "marker": null,
+  "css": [],
+  "useWhen": "You check or design how a screen looks when it is empty, loading, failed or done.",
+  "useInstead": [
+    {
+      "id": "empty",
+      "when": "you only need the empty-list block"
+    },
+    {
+      "id": "skeleton",
+      "when": "you only need a placeholder shape while content loads"
+    },
+    {
+      "id": "feedback",
+      "when": "you need to show one message after an action"
+    }
+  ],
+  "docs": {
+    "keywords": "states, empty, error, loading, success, fixtures"
+  },
+  "context": "Any screen in the agent portal or a buyer flow: a saved-homes list with nothing saved, a showing request that is sending, a failed upload and a confirmed booking.",
+  "forces": [
+    "Every list and form will sometimes be empty or broken, and a blank screen reads as a bug.",
+    "A busy button must stay reachable by keyboard while it waits.",
+    "These pages are examples: real copy, saving and rules belong to the product."
+  ],
+  "relationships": {
+    "contains": ["empty", "skeleton", "feedback", "button", "field", "dialog", "status"]
+  },
+  "whenNotToUse": [
+    "As a source of real behavior: the examples run locally and send nothing.",
+    "For one-off messages: use feedback or a toast.",
+    "To hide a slow screen: show progress or a skeleton, not a state gallery."
+  ]
+}

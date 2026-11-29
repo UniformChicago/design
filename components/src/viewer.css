@@ -1,0 +1,375 @@
+/* Photo viewer: a native modal dialog. On wider screens it shows one photo at a time on the frosted glass
+   material with previous and next controls, a count ("3 of 12") and the caption; on phones it is a sheet on
+   CSS scroll snap that lists every photo, grouped by room, under a grab handle.
+     <dialog id="photos" class="u-viewer" aria-label="Photos">
+       <div class="u-viewer__content">
+         <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__close" data-u-dialog-close aria-label="Close">…</button>
+         <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>…</button>
+         <img src="…" alt="…" width="1600" height="1067" />
+         <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>…</button>
+         <p class="u-viewer__caption">…</p>
+       </div>
+     </dialog>
+   The glass carries primary text only: the caption and the count are on-surface, never muted. */
+@media (max-width: 43.75em) {
+  .u-viewer[data-u-state="dismissing"] > .u-viewer__content {
+    animation: u-swipe-dismiss var(--u-motion-duration-base) var(--u-motion-easing-exit) both;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-viewer[data-u-state="dismissing"] > .u-viewer__content {
+    animation: none;
+  }
+}
+
+/* Full-screen Gallery Modal */
+.u-viewer {
+  /* The phone sheet's top bar: the grab handle is centered in it and the close control sits at its end, so
+     neither touches the first photo. It is at least the coarse target, so the bar is a full drag target. */
+  --u-viewer-bar: calc(var(--u-target-coarse) + var(--u-space-3));
+  padding: 0;
+  border: 0;
+  margin: auto;
+  width: 100%;
+  height: 100dvh;
+  max-width: 100%;
+  max-height: 100dvh;
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  opacity: 0;
+  transition-property: opacity;
+  transition-duration: var(--u-motion-duration-slow);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-viewer[open] {
+  display: flex;
+  opacity: 1;
+}
+
+/* Beside the phone sheet the viewer is the frosted glass material, defined once in glass.css (primary text only,
+   so the caption keeps its contrast over any photo). */
+
+.u-viewer::backdrop {
+  background: transparent;
+}
+
+.u-viewer__content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.u-viewer img {
+  max-width: 100%;
+  max-height: calc(100dvh - 144px);
+  object-fit: contain;
+}
+
+/* The photo on wider screens follows a finger sideways (the script moves it with transform only) and
+   settles with a short slide; a vertical pan and pinch zoom stay with the browser. */
+.u-viewer__content > img {
+  touch-action: pan-y pinch-zoom;
+  transition-property: transform, opacity;
+  transition-duration: var(--u-motion-duration-base);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-viewer__content > img[data-u-state="dragging"] {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-viewer__content > img {
+    transition: none;
+  }
+}
+
+/* A photo that has not arrived yet is dimmed under its caption; one that failed leaves its message. */
+.u-viewer__content[data-u-state="loading"] > img {
+  opacity: 0.4;
+}
+
+.u-viewer__content[data-u-state="error"] > img {
+  opacity: 0;
+}
+
+.u-viewer__error {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline: var(--u-space-7);
+  margin: 0;
+  text-align: center;
+  font-size: var(--u-font-size-lede);
+}
+
+.u-viewer__error[hidden] {
+  display: none;
+}
+
+/* Close, previous and next are .u-icon-button.u-icon-button--overlay; this file only places them. */
+.u-viewer__close {
+  position: absolute;
+  top: var(--u-space-5);
+  inset-inline-end: var(--u-space-5);
+  z-index: var(--u-z-sticky);
+}
+
+.u-viewer__nav {
+  position: absolute;
+  top: 50%;
+  margin-block-start: calc(var(--u-target-coarse) / -2);
+  z-index: var(--u-z-sticky);
+}
+
+.u-viewer__nav[hidden] {
+  display: none;
+}
+
+/* The chevrons point at the previous and next photo, so they mirror where the buttons swap sides. */
+.u-viewer__nav:dir(rtl) svg {
+  /* lint-allow physical: mirrors the chevron under :dir(rtl) */
+  transform: scaleX(-1);
+}
+
+.u-viewer__nav[disabled] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.u-viewer__nav--prev {
+  inset-inline-start: var(--u-space-5);
+}
+
+.u-viewer__nav--next {
+  inset-inline-end: var(--u-space-5);
+}
+
+.u-viewer__caption {
+  position: absolute;
+  bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
+  margin: 0;
+  padding: var(--u-space-3);
+  line-height: var(--u-line-height-normal);
+  inset-inline-start: 0;
+  width: 100%;
+  max-inline-size: none;
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-shadow: 0 1px 3px
+    color-mix(in srgb, var(--u-color-scrim) calc(var(--u-scrim-opacity-modal) * 100%), transparent);
+}
+
+/* "3 of 12", or "Kitchen, 3 of 12" in a gallery with rooms: primary text on the glass, at the start corner. */
+.u-viewer__count {
+  position: absolute;
+  inset-block-start: var(--u-space-5);
+  inset-inline-start: var(--u-space-5);
+  max-inline-size: calc(100% - 2 * var(--u-space-5) - 48px - var(--u-space-3));
+  margin: 0;
+  padding-block: var(--u-space-3);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--u-line-height-snug);
+  overflow-wrap: anywhere;
+}
+
+.u-viewer__count:empty {
+  display: none;
+}
+
+@media (max-width: 43.75em) {
+  .u-viewer__nav {
+    display: none;
+  }
+  .u-viewer__content {
+    justify-content: flex-start;
+  }
+  .u-viewer img {
+    width: 100%;
+    height: auto;
+    flex-shrink: 0;
+  }
+  .u-viewer__caption {
+    position: static;
+    padding-bottom: max(var(--u-space-6), env(safe-area-inset-bottom));
+  }
+  /* The sheet lists every photo with its own caption, so the single count has nothing to count. */
+  .u-viewer__count {
+    display: none;
+  }
+}
+
+@media (hover: none) and (pointer: coarse) {
+  .u-viewer__nav {
+    display: none;
+  }
+}
+
+.u-viewer__stack {
+  display: none;
+}
+
+/* Phones: the viewer is a sheet on CSS scroll snap. The page behind shows through a dimmed strip above
+   the sheet; dragging the sheet down scrolls that strip into view, and the browser's own scroll physics
+   follow the finger, coast, reverse and spring back to the nearest of the two snap positions (open or
+   dismissed). Once the scroll settles on the dismissed position the script closes the dialog. */
+@media (max-width: 43.75em) {
+  .u-viewer {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-snap-type: y mandatory;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .u-viewer[open] {
+    display: block;
+  }
+  .u-viewer::before {
+    content: "";
+    display: block;
+    height: 240px;
+    background: color-mix(
+      in srgb,
+      var(--u-color-scrim) calc(var(--u-scrim-opacity-sheet) * 100%),
+      transparent
+    );
+    scroll-snap-align: start;
+  }
+  .u-viewer__content {
+    height: auto;
+    min-height: 100%;
+    justify-content: flex-start;
+    --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale))
+      calc(var(--u-radius-lg) * var(--u-corner-scale)) 0 0;
+    border-radius: var(--u-corner-radius);
+    background: var(--u-color-surface);
+    scroll-snap-align: start;
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-viewer__content {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+  /* The bar: a band of the sheet's surface at its top that sticks there while the photos scroll under it,
+     so the grab handle and the close control always sit on the bar, never on a photo or a caption, however
+     far down the sheet opened. It is drawn first (order) and takes the bar's height. */
+  .u-viewer__content::after {
+    content: "";
+    order: -2;
+    position: sticky;
+    top: 0;
+    /* Over the photos, under the handle and the close control: WebKit paints equal layers in source
+       order, not flex order. */
+    z-index: var(--u-z-raised);
+    flex: none;
+    align-self: stretch;
+    height: var(--u-viewer-bar);
+    border-radius: inherit;
+    background: var(--u-color-surface);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-viewer__content::after {
+      corner-shape: inherit;
+    }
+  }
+  /* The grab handle: a visible signifier that the sheet can be dragged down to dismiss it. It is centered
+     in the bar, the same distance from the sheet's top edge as from the first photo, and sticks with it;
+     its margins pull it into the bar, so it takes no space of its own. */
+  .u-viewer__content::before {
+    content: "";
+    order: -1;
+    position: sticky;
+    top: calc((var(--u-viewer-bar) - 5px) / 2);
+    z-index: var(--u-z-sticky);
+    flex: none;
+    width: 40px;
+    height: 5px;
+    margin: calc((var(--u-viewer-bar) + 5px) / -2) auto calc((var(--u-viewer-bar) - 5px) / 2);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+    background: var(--u-color-on-surface-muted);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-viewer__content::before {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+  .u-viewer__content:has(.u-viewer__stack) > :is(img, .u-viewer__caption, .u-viewer__error) {
+    display: none;
+  }
+  .u-viewer__stack {
+    display: block;
+    width: 100%;
+  }
+  .u-viewer__stack figure {
+    margin: 0;
+  }
+  /* The photo the sheet opened at is a snap position, just below the bar, so the snap keeps it in view. */
+  .u-viewer__stack [data-u-state="start"] {
+    scroll-snap-align: start;
+    scroll-margin-block-start: var(--u-viewer-bar);
+  }
+  /* A room's heading lands with its text, not its padding, at the bar's edge: the same space under the
+     handle as above it. */
+  .u-viewer__stack .u-viewer__heading[data-u-state="start"] {
+    scroll-margin-block-start: calc(var(--u-viewer-bar) - var(--u-space-4));
+  }
+  .u-viewer__stack img {
+    display: block;
+    max-height: none;
+    background: var(--u-color-surface-raised);
+  }
+  .u-viewer__stack figcaption {
+    padding: var(--u-space-3) var(--u-space-4) var(--u-space-5);
+    overflow-wrap: anywhere;
+  }
+  /* A room in the sheet: its name heads its photos, and the group carries that name for assistive tech. */
+  .u-viewer__heading {
+    margin: 0;
+    padding: var(--u-space-4) var(--u-space-4) var(--u-space-3);
+    overflow-wrap: anywhere;
+  }
+  .u-viewer__group:first-child > .u-viewer__heading {
+    padding-block-start: 0;
+  }
+  /* The close control sits at the end of the bar, beside the handle, so it never covers a photo while the
+     sheet is at rest. It sticks to the top of the sheet while the photos scroll, takes no space of its own
+     and travels with the sheet while it is dragged. */
+  .u-viewer__close {
+    position: sticky;
+    top: calc((var(--u-viewer-bar) - var(--u-target-coarse)) / 2);
+    align-self: flex-end;
+    flex: none;
+    margin: calc((var(--u-viewer-bar) + var(--u-target-coarse)) / -2) var(--u-space-2)
+      calc((var(--u-viewer-bar) - var(--u-target-coarse)) / 2);
+  }
+  :is(.u-viewer, .u-carousel, .u-gallery__photos) img {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Forced colors: the handle is drawn in the text color. */
+@media (forced-colors: active) {
+  .u-viewer__content::before {
+    background: CanvasText;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-viewer__content::before {
+    corner-shape: var(--u-corner-shape);
+  }
+}

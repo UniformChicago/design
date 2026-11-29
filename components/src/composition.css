@@ -1,0 +1,136 @@
+/* Composition: layout primitives that arrange children and never style them. Each exposes its spacing
+   as a --u-* custom property, so a page can tune one instance without a new class. */
+
+/* Stack: vertical rhythm between direct children. */
+.u-stack {
+  --u-stack-space: var(--u-space-5);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-stack-space);
+}
+
+/* Cluster: items in a wrapping row, such as tags or actions. */
+.u-cluster {
+  --u-cluster-space: var(--u-space-3);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-cluster-space);
+}
+
+/* Actions: a cluster of buttons with a tighter row gap. */
+.u-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--u-space-2) var(--u-space-3);
+}
+
+/* Grid: as many equal columns as fit, each at least --u-grid-min wide. */
+.u-grid {
+  --u-grid-min: 240px;
+  --u-grid-space: var(--u-space-5);
+  --u-grid-cols: 3;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--u-grid-min), 100%), 1fr));
+  gap: var(--u-grid-space);
+}
+
+/* Fixed grid: --u-grid-cols equal columns (default 3) from 36em up and one column below, so a row of like
+   cards is never three and then two. */
+.u-grid--fixed {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 36em) {
+  .u-grid--fixed {
+    grid-template-columns: repeat(var(--u-grid-cols), minmax(0, 1fr));
+  }
+}
+
+/* Sidebar: the first child keeps --u-sidebar-width; the last takes the rest and the pair wraps when the
+   content would drop below --u-sidebar-content-min. Responds to its container, not the viewport. */
+.u-sidebar {
+  --u-sidebar-width: 240px;
+  --u-sidebar-content-min: 50%;
+  --u-sidebar-space: var(--u-space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-sidebar-space);
+}
+.u-sidebar > :first-child {
+  flex-basis: var(--u-sidebar-width);
+  flex-grow: 1;
+}
+.u-sidebar > :last-child {
+  flex-basis: 0;
+  flex-grow: 999;
+  min-inline-size: var(--u-sidebar-content-min);
+}
+
+/* Fixed sidebar: the rail is exactly --u-sidebar-width on every page, beside content that takes the rest, so a
+   page's column lines are the same wherever it uses one. The pair is one column below 48em (--roomy: below
+   60em, for a rail beside wide content). --end puts the rail last, for an aside that follows its content.
+   Source order stays the reading order: on one column the rail comes first, or last with --end. */
+.u-sidebar--fixed {
+  display: grid;
+  grid-template-columns: minmax(0, var(--u-sidebar-width)) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--u-sidebar-space);
+}
+.u-sidebar--fixed > :first-child,
+.u-sidebar--fixed > :last-child {
+  min-inline-size: 0;
+}
+.u-sidebar--fixed.u-sidebar--end {
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--u-sidebar-width));
+}
+@media (max-width: 47.99em) {
+  .u-sidebar--fixed,
+  .u-sidebar--fixed.u-sidebar--end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 59.99em) {
+  .u-sidebar--fixed.u-sidebar--roomy,
+  .u-sidebar--fixed.u-sidebar--roomy.u-sidebar--end {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Switcher: children sit in one row until the container is narrower than --u-switcher-threshold, then
+   all stack at once. */
+.u-switcher {
+  --u-switcher-threshold: 640px;
+  --u-switcher-space: var(--u-space-5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-switcher-space);
+}
+.u-switcher > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--u-switcher-threshold) - 100%) * 999);
+}
+
+/* Center: a readable measure, centered, with side gutters. */
+.u-center {
+  --u-center-max: 1240px;
+  --u-center-gutter: var(--u-space-5);
+  box-sizing: content-box;
+  max-inline-size: var(--u-center-max);
+  margin-inline: auto;
+  padding-inline: var(--u-center-gutter);
+}
+
+/* Columns: main content with a narrower aside; one column below 900px. */
+.u-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+  gap: var(--u-space-5);
+  align-items: start;
+}
+
+@media (max-width: 56.25em) {
+  .u-columns {
+    grid-template-columns: 1fr;
+  }
+}

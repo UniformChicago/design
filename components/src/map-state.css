@@ -1,0 +1,198 @@
+.u-map-state {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: var(--u-space-5);
+  overflow: auto;
+  isolation: isolate;
+}
+
+.u-map-state__art {
+  position: absolute;
+  inset: 0;
+  z-index: var(--u-z-behind);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.u-map-state__art svg {
+  width: 100%;
+  height: 100%;
+}
+
+.u-map-state__block {
+  fill: var(--u-color-border);
+  opacity: 0.55;
+}
+
+.u-map-state__river {
+  fill: none;
+  stroke: var(--u-color-border);
+  stroke-width: 65;
+}
+
+.u-map-state__markers {
+  fill: var(--u-color-surface);
+  stroke: var(--u-color-border);
+  stroke-width: 2;
+}
+
+.u-map-state__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: var(--u-space-3);
+  width: 100%;
+  padding: var(--u-space-5);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  overflow: hidden;
+  box-shadow: var(--u-elevation-2);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-state__card {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-map-state__icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  color: var(--u-color-link);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-state__icon {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-map-state__message .u-eyebrow {
+  font-size: var(--u-font-size-label);
+}
+
+.u-map-state__message .u-section-heading {
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
+  margin: var(--u-space-2) 0;
+}
+
+.u-map-state__message p {
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-relaxed);
+  color: var(--u-color-on-surface-muted);
+  margin: 0;
+}
+
+.u-map-state__actions {
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+}
+
+.u-map-state__actions .u-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  font-size: var(--u-font-size-small);
+}
+
+.u-map-state__track {
+  display: none;
+}
+
+[data-u-state="loading"] .u-map-state__track {
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: var(--u-color-border);
+}
+
+[data-u-state="loading"] .u-map-state__track::after {
+  content: "";
+  display: block;
+  width: 35%;
+  height: 100%;
+  background: var(--u-color-link);
+  animation: u-map-loading var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
+}
+
+[data-u-state="loading"] .u-map-state__track:dir(rtl)::after {
+  animation-name: u-map-loading-rtl;
+}
+
+/* The loading markers pulse with the kit's one busy pulse (base.css, which names this element). */
+
+[data-u-state="error"] .u-map-state__art {
+  opacity: 0.45;
+}
+
+/* The loading bar sweeps from the start side to the end side, so the keyframes are written once per
+   direction. */
+@keyframes u-map-loading {
+  from {
+    /* lint-allow physical: left-to-right sweep; u-map-loading-rtl is its mirror. */
+    transform: translateX(-100%);
+  }
+  to {
+    /* lint-allow physical: left-to-right sweep. */
+    transform: translateX(290%);
+  }
+}
+
+@keyframes u-map-loading-rtl {
+  from {
+    /* lint-allow physical: right-to-left sweep. */
+    transform: translateX(100%);
+  }
+  to {
+    /* lint-allow physical: right-to-left sweep. */
+    transform: translateX(-290%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-u-state="loading"] .u-map-state__markers,
+  [data-u-state="loading"] .u-map-state__track::after {
+    animation: none;
+  }
+}
+
+@media (max-width: 43.75em) {
+  .u-map-state {
+    padding: var(--u-space-3);
+  }
+  .u-map-state__card {
+    padding: var(--u-space-4);
+  }
+}
+
+[data-u-state="loading"]
+  [data-u-map-notice]
+  :is(.u-map-state__art, .u-map-state__icon, .u-map-state__message, .u-map-state__actions) {
+  display: none;
+}
+
+[data-u-state="loading"] [data-u-map-notice] .u-map-state__card {
+  position: static;
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+[data-u-state="loading"] [data-u-map-notice] .u-map-state__track {
+  inset: 0 0 auto;
+}

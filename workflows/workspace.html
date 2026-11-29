@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-u-brand="uniform">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,40 +8,41 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Searchable collection · Uniform Design</title>
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="../dist/design.css" /><link rel="stylesheet" href="../dist/uniform.css" />
     <link rel="stylesheet" href="../dist/widgets.css" />
     
+    <script src="theme.js"></script>
+    <script src="../dist/strings.js" defer></script>
     <script src="../dist/interactions.js" defer></script>
-    <link rel="stylesheet" href="../dist/context-menu.css" />
     <script src="../dist/context-menu.js" defer></script>
     <script src="workflow.js" defer></script>
   </head>
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <div class="u-app">
-      <aside class="u-app-nav" aria-label="Workflows">
-        <a class="u-app-brand" href="../" aria-label="Uniform Design"
+      <aside class="u-app__nav" aria-label="Workflows">
+        <a class="u-app__brand" href="../" aria-label="Uniform Design"
           ><img
-            class="u-app-brand-dark"
+            class="u-app__brand-dark"
             src="../dist/svg/uniform-wordmark-on-dark.svg"
             width="136"
             height="30"
             alt="Uniform" /><img
-            class="u-app-brand-light"
+            class="u-app__brand-light"
             src="../dist/svg/uniform-wordmark-color.svg"
             width="136"
             height="30"
             alt="Uniform"
         /></a>
 
-        <nav class="u-nav u-desktop-nav" aria-label="Reference patterns"><a href="map.html">Map and list</a>
+        <nav class="u-nav u-app__desktop-nav" aria-label="Reference patterns"><a href="map.html">Map and list</a>
+<a href="property-detail.html">Property detail</a>
 <a href="index.html">Multi-step intake</a>
 <a href="dashboard.html">Status dashboard</a>
 <a href="workspace.html" aria-current="page">Searchable collection</a>
 <a href="states.html">Component states</a>
 <a href="calculator.html">Financial calculator</a><span class="u-eyebrow">Resources</span><a href="../">Components</a><a href="../agent/">Agents</a><a href="../playground/">Playground</a></nav>
-        <details class="u-mobile-nav">
+        <details class="u-app__mobile-nav">
           <summary aria-label="Workflow navigation">
             <svg
               viewBox="0 0 24 24"
@@ -56,17 +57,18 @@
             ><span class="u-sr">Patterns</span>
           </summary>
           <nav class="u-nav" aria-label="Mobile patterns"><a href="map.html">Map and list</a>
+<a href="property-detail.html">Property detail</a>
 <a href="index.html">Multi-step intake</a>
 <a href="dashboard.html">Status dashboard</a>
 <a href="workspace.html" aria-current="page">Searchable collection</a>
 <a href="states.html">Component states</a>
 <a href="calculator.html">Financial calculator</a><span class="u-eyebrow">Resources</span><a href="../">Components</a><a href="../agent/">Agents</a><a href="../playground/">Playground</a></nav>
         </details>
-        <div class="u-app-utility">
-          <span class="u-app-utility-label">Appearance</span>
+        <div class="u-app__utility">
+          <span class="u-app__utility-label">Appearance</span>
           <button
             type="button"
-            class="u-button u-button--quiet u-icon-button"
+            class="u-icon-button"
             data-theme-toggle
             aria-label="Switch to light theme"
             title="Switch to light theme"
@@ -101,7 +103,7 @@
 <div class="u-stack">
   <section class="u-panel" data-u-collection>
     <h2 class="u-section-heading">Documents</h2>
-    <p class="u-hint">Illustrative records; no files are attached or requests sent.</p>
+    <p class="u-hint">Example records. No files are attached or requests sent.</p>
     <div class="u-toolbar">
       <div class="u-field">
         <label for="document-search">Find a document</label
@@ -130,122 +132,102 @@
       </button>
     </div>
     <p class="u-hint" id="document-count" data-u-count role="status">3 documents</p>
-    <div class="u-table" data-u-results tabindex="0" role="region" aria-label="Sample documents">
-      <table>
-        <thead>
-          <tr>
-            <th scope="col" aria-sort="none">
-              <button type="button" class="u-sort" data-u-sort>
-                Document <span aria-hidden="true">↕</span>
-              </button>
+    <div
+      class="u-table u-table--stack"
+      data-u-results
+      tabindex="0"
+      role="region"
+      aria-label="Sample documents"
+    >
+      <table role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th role="columnheader" scope="col" aria-sort="none">
+              <button type="button" class="u-sort" data-u-sort>Document</button>
             </th>
-            <th scope="col">Category</th>
-            <th scope="col">Status</th>
-            <th scope="col">Details</th>
+            <th role="columnheader" scope="col">Category</th>
+            <th role="columnheader" scope="col">Status</th>
+            <th role="columnheader" scope="col">Details</th>
           </tr>
         </thead>
-        <tbody>
-          <tr data-u-row data-state="ready">
-            <th scope="row">
+        <tbody role="rowgroup">
+          <tr role="row" data-u-row data-u-state="ready">
+            <th role="rowheader" scope="row">
               <span data-document-title>Education certificate</span>
-              <p class="u-hint">Sample PDF record • No file attached</p>
+              <p class="u-hint">PDF document</p>
             </th>
-            <td>
-              Education
-              <p class="u-hint">Pre-license requirement</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Education
+                <p class="u-hint">Pre-license requirement</p>
+              </div>
             </td>
-            <td><span class="u-tag u-tag--ok">Ready</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag u-tag--ok">Ready</span></td>
+            <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-table-detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-0"
                 title="
                 File information"
                 hidden
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="u-icon u-icon--20" viewBox="0 0 24 24" aria-hidden="true">
                   <circle cx="12" cy="12" r="9" />
                   <path d="M12 11v6m0-10v1" /></svg
                 ><span class="u-sr"> File information: Education certificate </span>
               </button>
             </td>
           </tr>
-          <tr data-u-row data-state="review">
-            <th scope="row">
+          <tr role="row" data-u-row data-u-state="review">
+            <th role="rowheader" scope="row">
               <span data-document-title>Application checklist</span>
-              <p class="u-hint">Sample internal form</p>
+              <p class="u-hint">Internal checklist</p>
             </th>
-            <td>
-              Application
-              <p class="u-hint">State documentation</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Application
+                <p class="u-hint">State documentation</p>
+              </div>
             </td>
-            <td><span class="u-tag u-tag--warn">Needs review</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag u-tag--warn">Needs review</span></td>
+            <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-table-detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-1"
                 title="
                 Review items"
                 hidden
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="u-icon u-icon--20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="m4 6 2 2 4-4m-6 9 2 2 4-4m3-4h7m-7 7h7m-7 6h7" /></svg
                 ><span class="u-sr"> Review items: Application checklist </span>
               </button>
             </td>
           </tr>
-          <tr data-u-row data-state="requested">
-            <th scope="row">
+          <tr role="row" data-u-row data-u-state="requested">
+            <th role="rowheader" scope="row">
               <span data-document-title>Firm confirmation</span>
               <p class="u-hint">Sample request • Awaiting signature</p>
             </th>
-            <td>
-              Sponsorship
-              <p class="u-hint">Brokerage verification</p>
+            <td role="cell" data-u-label="Category">
+              <div>
+                Sponsorship
+                <p class="u-hint">Brokerage verification</p>
+              </div>
             </td>
-            <td><span class="u-tag">Requested</span></td>
-            <td>
+            <td role="cell" data-u-label="Status"><span class="u-tag">Requested</span></td>
+            <td role="cell">
               <button
                 type="button"
-                class="u-button u-button--quiet u-table-detail"
+                class="u-icon-button u-table__detail"
                 data-u-dialog-open="document-details-2"
                 title="
                 Request information"
                 hidden
               >
-                <svg
-                  viewBox="0 0 24 24"
-                  width="20"
-                  height="20"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="1.7"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  aria-hidden="true"
-                >
+                <svg class="u-icon u-icon--20" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M21 11a8 8 0 0 1-8 8H5l-3 3V11a8 8 0 0 1 8-8h3a8 8 0 0 1 8 8Z" />
                   <path d="M7 10h10m-10 4h6" /></svg
                 ><span class="u-sr"> Request information: Firm confirmation </span>
@@ -280,18 +262,18 @@
               <span class="u-avatar" aria-hidden="true">F</span>
               <div>
                 <strong>Sample firm</strong>
-                <p class="u-hint">Organization · Relationship pending</p>
+                <p class="u-hint">Firm · Awaiting reply</p>
               </div>
             </div>
-            <span class="u-tag">Pending</span>
+            <span class="u-tag u-tag--warn">Pending</span>
           </li>
         </ul>
       </section>
       <section class="u-panel">
-        <span class="u-eyebrow">PROPERTY SUMMARY</span>
+        <span class="u-eyebrow">Property summary</span>
         <h2 class="u-section-heading">Example property</h2>
         <p class="u-hint">Address not supplied</p>
-        <dl class="u-property-facts">
+        <dl class="u-property__facts">
           <div>
             <dt>Property type</dt>
             <dd>Residential</dd>

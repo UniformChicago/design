@@ -1,0 +1,12 @@
+{
+  "name": "uniform-design",
+  "owner": { "name": "Uniform Design" },
+  "description": "Agent tooling for the Uniform Design kit.",
+  "plugins": [
+    {
+      "name": "uniform-design",
+      "source": ".",
+      "description": "A skill and a read-only MCP server for building with the Uniform Design kit."
+    }
+  ]
+}

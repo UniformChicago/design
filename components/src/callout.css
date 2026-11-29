@@ -1,0 +1,65 @@
+/* Callout: a static message about an outcome or what to do next. The stripe at the start edge takes the
+   meaning role's color and the status marker beside the title carries its shape (the shared marker: info
+   rounded square with i, success circle with a check, warning triangle with !, danger octagon with a cross), so
+   the variant never rests on color alone. Write the words; the marker and stripe are drawn by the callout.
+   It fills its container. Optional parts: a bold lead (u-callout__lead), the body, and an action slot
+   (u-callout__action, or the kit's u-actions). The edge width is the ledger scale in theme.css. */
+.u-callout {
+  position: relative;
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  padding: var(--u-space-4) var(--u-space-5);
+  padding-inline-start: calc(var(--u-space-5) + 1.5em + var(--u-space-3));
+  border: 1px solid var(--u-color-border);
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-callout {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-callout p {
+  margin: var(--u-space-2) 0 0;
+}
+
+.u-callout > :first-child {
+  margin-block-start: 0;
+}
+
+.u-callout__lead {
+  display: block;
+  font-weight: 700;
+}
+
+.u-callout__action,
+.u-callout .u-actions {
+  margin-block-start: var(--u-space-3);
+}
+
+/* The marker: the one shared status marker (components/src/theme.css), placed at the start of the callout.
+   Decorative: the words carry the meaning. */
+.u-callout::before {
+  --u-status-size: 1.5em;
+  position: absolute;
+  inset-block-start: var(--u-space-4);
+  inset-inline-start: var(--u-space-5);
+}
+
+/* The danger title takes the danger color; the body stays in the text color so it reads at full contrast. */
+.u-callout--danger > :is(strong, h2, h3, h4):first-child {
+  color: var(--u-color-danger);
+}
+
+@media (forced-colors: active) {
+  .u-callout {
+    border-inline-start-width: 6px;
+  }
+}

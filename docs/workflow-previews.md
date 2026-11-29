@@ -14,14 +14,14 @@ Before a pattern becomes stable, document its markup, supported states, keyboard
 
 ## Verification
 
-Run `npm run build`, `npm run check` and `npm run test:a11y`. Workflow tests cover validation, save/reload, navigation, safe text rendering, task progress, both themes and narrow layouts. The browser matrix includes Chromium desktop/mobile and pattern tests in Firefox and WebKit. Local browser execution and manual assistive-technology review remain outstanding. Screenshots are review artifacts, not yet approved regression baselines.
+Run `npm run build`, `npm run check` and `npm run test:a11y`. Workflow tests cover validation, save/reload, navigation, safe text rendering, task progress, both themes and narrow layouts. The browser matrix includes Chromium desktop and mobile, WebKit desktop and iPhone, and Firefox, with automated axe checks. Manual assistive-technology review has not been recorded. Screenshots are review artifacts, not yet approved regression baselines.
 
 ## Workspace patterns
 
 `/workflows/workspace.html` adds sample document search and status filtering, no-results recovery, inline document details, people/firm rows, property facts, a cost breakdown and activity history. Search and filters combine; clearing restores the full fixture. These remain preview patterns with synthetic data. There is no upload, authorization, billing or messaging backend.
 
-Mobile navigation uses a compact masthead with left-aligned identity, theme control and a native disclosure menu. The menu opens below the header; redundant workflow headings are omitted at narrow widths. Browser tests specify a maximum collapsed header height of 80 CSS pixels at 390px width. Browser execution remains blocked in the current development sandbox, so this requirement is not yet visually verified.
+Mobile navigation uses a compact masthead with left-aligned identity, theme control and a native disclosure menu. The menu opens below the header; redundant workflow headings are omitted at narrow widths. Browser tests specify a maximum collapsed header height of 80 CSS pixels at 390px width. The browser test enforces the height; the layout has not had a manual visual review on physical devices.
 
 ## Progress updates
 
-Custom `.u-progress > span` bars ease width changes over 360 ms. Native `<progress class="u-meter">` bars retain their native semantics and work without JavaScript; optionally load `dist/interactions.js` and call `UniformInteractions.setProgress(element, value)` for the same smooth timing across browsers. The helper clamps values to the element's range and redirects interrupted animations from the current fill. Accessible values and the checklist's text update immediately. Reduced motion skips interpolation, including when the preference changes during an update.
+Custom `.u-progress > span` bars slide on `transform` over 360 ms from the `--u-progress` share (0 to 1), which `UniformInteractions.mount` keeps in step with `aria-valuenow` on a `role="progressbar"`. Native `<progress class="u-meter">` bars retain their native semantics and work without JavaScript; optionally load `dist/interactions.js` and call `UniformInteractions.setProgress(element, value)` for the same smooth timing across browsers. The helper clamps values to the element's range and redirects interrupted animations from the current fill. Accessible values and the checklist's text update immediately. Reduced motion skips interpolation, including when the preference changes during an update.

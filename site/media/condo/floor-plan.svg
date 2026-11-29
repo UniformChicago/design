@@ -1,0 +1,221 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none" stroke="currentColor">
+  <!--
+    Property C ("Condo") Top-Down Architectural Floor Plan
+    Orientation: TOP = Common Building Corridor (North), WEST & SOUTH = Lake & Skyline Views.
+    1,280 sq ft 2-bed/2-bath corner mid-rise residence with window walls and private balcony.
+    Grid: exterior walls 12px (outer x=148..812, y=78..586), partitions 10px.
+    Room fills tile edge-to-edge at wall centerlines (no voids, no double shading).
+    Strictly uses fill="currentColor" and stroke="currentColor" only.
+  -->
+
+  <!-- 1. Room Floor Hotspot Paths -->
+  <g id="rooms-floor-layer" fill="currentColor" stroke="none">
+    <!-- Entry Foyer -->
+    <g id="room-foyer">
+      <path d="M 325 90 H 515 V 220 H 325 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Open Kitchen with Island -->
+    <g id="room-kitchen">
+      <path d="M 160 90 H 325 V 280 H 160 Z" fill-opacity="0.07" />
+    </g>
+    <!-- Dining Area -->
+    <g id="room-dining">
+      <path d="M 160 280 H 325 V 420 H 160 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Corner Living Room -->
+    <g id="room-living">
+      <path d="M 160 420 H 515 V 574 H 160 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Private Lakeview Balcony -->
+    <g id="room-balcony">
+      <path d="M 160 586 H 480 V 654 H 160 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Laundry Closet -->
+    <g id="room-laundry">
+      <path d="M 385 220 H 515 V 275 H 385 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Hall Bath -->
+    <g id="room-hall-bath">
+      <path d="M 385 275 H 515 V 420 H 385 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Hallway from Foyer to Living -->
+    <g id="room-hall">
+      <path d="M 325 220 H 385 V 420 H 325 Z" fill-opacity="0.03" />
+    </g>
+    <!-- Bedroom 2 -->
+    <g id="room-bedroom-2">
+      <path d="M 515 90 H 800 V 275 H 515 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Primary Bedroom with Walk-in Closet (NW alcove) -->
+    <g id="room-primary-bedroom">
+      <path d="M 515 275 H 635 V 400 H 800 V 574 H 515 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Primary En-Suite Bath -->
+    <g id="room-primary-bath">
+      <path d="M 635 275 H 800 V 400 H 635 Z" fill-opacity="0.05" />
+    </g>
+  </g>
+
+  <!-- 2. Architectural Fixtures, Counters, Appliances & Built-ins -->
+  <g id="architectural-fixtures" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.55" fill="none">
+    <!-- Balcony Railing & Decking (South, x=160..480, y=586..654) -->
+    <line x1="160" y1="654" x2="480" y2="654" stroke-width="2" />
+    <line x1="160" y1="586" x2="160" y2="654" stroke-width="2" />
+    <line x1="480" y1="586" x2="480" y2="654" stroke-width="2" />
+    <line x1="160" y1="646" x2="480" y2="646" stroke-dasharray="8 6" />
+
+    <!-- Kitchen L-Counter (North & West walls, 36 deep) -->
+    <path d="M 160 90 H 300 V 126 H 196 V 250 H 160 Z" />
+    <!-- Sink on North Run -->
+    <rect x="230" y="96" width="38" height="24" rx="2" />
+    <circle cx="249" cy="108" r="2.5" />
+    <!-- Cooktop on West Run -->
+    <rect x="164" y="150" width="28" height="44" />
+    <circle cx="172" cy="161" r="4" />
+    <circle cx="184" cy="161" r="4" />
+    <circle cx="172" cy="183" r="4" />
+    <circle cx="184" cy="183" r="4" />
+    <!-- Refrigerator -->
+    <rect x="160" y="250" width="38" height="28" />
+    <!-- Island (50px aisle to counter) with 3 Stools facing Dining -->
+    <rect x="246" y="176" width="62" height="40" fill="currentColor" fill-opacity="0.05" stroke-width="1.5" />
+    <circle cx="258" cy="232" r="8" />
+    <circle cx="277" cy="232" r="8" />
+    <circle cx="296" cy="232" r="8" />
+
+    <!-- Dining Table -->
+    <rect x="196" y="316" width="90" height="64" rx="6" stroke-dasharray="3 3" />
+
+    <!-- Stacked Washer / Dryer (Laundry Closet, East wall) -->
+    <rect x="468" y="228" width="38" height="38" />
+    <circle cx="487" cy="247" r="11" />
+
+    <!-- Hall Bath: vanity + toilet on East wall, alcove tub on South wall; door swing at NW stays clear -->
+    <rect x="474" y="284" width="34" height="40" />
+    <ellipse cx="491" cy="304" rx="8" ry="11" />
+    <rect x="496" y="334" width="12" height="24" rx="2" />
+    <ellipse cx="484" cy="346" rx="10" ry="8" />
+    <rect x="422" y="373" width="86" height="40" rx="4" />
+    <rect x="428" y="378" width="74" height="30" rx="8" />
+
+    <!-- Primary Bath: double vanity (West), glass shower (NE), toilet (SE) -->
+    <rect x="642" y="286" width="36" height="102" />
+    <ellipse cx="660" cy="314" rx="8" ry="12" />
+    <ellipse cx="660" cy="360" rx="8" ry="12" />
+    <rect x="730" y="282" width="68" height="60" stroke-width="1.5" />
+    <line x1="730" y1="282" x2="798" y2="342" stroke-opacity="0.25" />
+    <line x1="798" y1="282" x2="730" y2="342" stroke-opacity="0.25" />
+    <circle cx="764" cy="312" r="4" />
+    <rect x="786" y="356" width="12" height="24" rx="2" />
+    <ellipse cx="774" cy="368" rx="10" ry="8" />
+
+    <!-- Walk-in Closet Hanging Rods (North and East walls of the alcove) -->
+    <rect x="522" y="282" width="104" height="22" stroke-dasharray="3 3" />
+    <rect x="604" y="304" width="22" height="84" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- 3. Doors & Swing Arcs (every door sits in a wall gap; arcs centred on the hinge) -->
+  <g id="doors" stroke="currentColor" fill="none">
+    <!-- Main Entry from Building Corridor (opening x=380..426) -->
+    <line x1="380" y1="90" x2="380" y2="136" stroke-width="2.5" />
+    <path d="M 380 136 A 46 46 0 0 0 426 90" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Balcony Sliding Glass Door (opening x=312..408) -->
+    <line x1="312" y1="578" x2="362" y2="578" stroke-width="2.5" />
+    <line x1="358" y1="582" x2="408" y2="582" stroke-width="2.5" />
+
+    <!-- Laundry Bi-Fold Door (west wall, opening y=225..265) -->
+    <polyline points="382,225 394,245 382,265" stroke-width="1.5" />
+
+    <!-- Hall Bath Door (west wall, opening y=290..326, leaf rests along North wall) -->
+    <line x1="390" y1="290" x2="426" y2="290" stroke-width="2" />
+    <path d="M 426 290 A 36 36 0 0 1 390 326" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Bedroom 2 Door from Foyer (center wall, opening y=150..190) -->
+    <line x1="520" y1="150" x2="560" y2="150" stroke-width="2" />
+    <path d="M 560 150 A 40 40 0 0 1 520 190" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bedroom Door from Living (center wall, opening y=432..472) -->
+    <line x1="520" y1="432" x2="560" y2="432" stroke-width="2" />
+    <path d="M 560 432 A 40 40 0 0 1 520 472" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Walk-in Closet Pocket Door (opening x=540..580) -->
+    <line x1="540" y1="400" x2="580" y2="400" stroke-dasharray="4 3" stroke-width="2" />
+
+    <!-- Primary Bath Pocket Door (opening x=700..740) -->
+    <line x1="700" y1="400" x2="740" y2="400" stroke-dasharray="4 3" stroke-width="2" />
+  </g>
+
+  <!-- 4. Windows & Floor-to-Ceiling Window Walls -->
+  <g id="windows" stroke="currentColor" stroke-width="1.5" fill="none">
+    <!-- West Window Wall (Dining & Living, y=280..574) -->
+    <rect x="148" y="280" width="12" height="294" />
+    <line x1="152" y1="280" x2="152" y2="574" />
+    <line x1="156" y1="280" x2="156" y2="574" />
+    <line x1="148" y1="378" x2="160" y2="378" />
+    <line x1="148" y1="476" x2="160" y2="476" />
+
+    <!-- South Window Wall, either side of the balcony slider -->
+    <rect x="160" y="574" width="140" height="12" />
+    <line x1="160" y1="578" x2="300" y2="578" />
+    <line x1="160" y1="582" x2="300" y2="582" />
+    <line x1="230" y1="574" x2="230" y2="586" />
+    <rect x="420" y="574" width="78" height="12" />
+    <line x1="420" y1="578" x2="498" y2="578" />
+    <line x1="420" y1="582" x2="498" y2="582" />
+
+    <!-- East Window Walls (Bedroom 2 y=110..250, Primary y=425..560) -->
+    <rect x="800" y="110" width="12" height="140" />
+    <line x1="804" y1="110" x2="804" y2="250" />
+    <line x1="808" y1="110" x2="808" y2="250" />
+    <line x1="800" y1="180" x2="812" y2="180" />
+    <rect x="800" y="425" width="12" height="135" />
+    <line x1="804" y1="425" x2="804" y2="560" />
+    <line x1="808" y1="425" x2="808" y2="560" />
+    <line x1="800" y1="492" x2="812" y2="492" />
+  </g>
+
+  <!-- 5. Walls (explicit gaps at every door) -->
+  <g id="walls" fill="currentColor" stroke="none">
+    <!-- North Corridor Wall, gap x=380..426 for entry -->
+    <rect x="148" y="78" width="232" height="12" />
+    <rect x="426" y="78" width="386" height="12" />
+    <!-- West Wall (Kitchen) -->
+    <rect x="148" y="90" width="12" height="190" />
+    <!-- South Wall & Piers, slider gap x=312..408 -->
+    <rect x="148" y="574" width="12" height="12" />
+    <rect x="300" y="574" width="12" height="12" />
+    <rect x="408" y="574" width="12" height="12" />
+    <rect x="498" y="574" width="314" height="12" />
+    <!-- East Wall Segments between window walls -->
+    <rect x="800" y="90" width="12" height="20" />
+    <rect x="800" y="250" width="12" height="175" />
+    <rect x="800" y="560" width="12" height="14" />
+
+    <!-- Kitchen / Foyer stub partition -->
+    <rect x="320" y="90" width="10" height="80" />
+    <!-- Foyer / Laundry wall -->
+    <rect x="380" y="215" width="130" height="10" />
+    <!-- Laundry / Bath wall -->
+    <rect x="390" y="270" width="120" height="10" />
+    <!-- Laundry & Bath West wall, gaps y=225..265 (bi-fold) and y=290..326 (bath door) -->
+    <rect x="380" y="265" width="10" height="25" />
+    <rect x="380" y="326" width="10" height="99" />
+    <!-- Bath South wall -->
+    <rect x="380" y="415" width="130" height="10" />
+
+    <!-- Center Demising Wall, gaps y=150..190 (Bedroom 2) and y=432..472 (Primary) -->
+    <rect x="510" y="90" width="10" height="60" />
+    <rect x="510" y="190" width="10" height="242" />
+    <rect x="510" y="472" width="10" height="102" />
+
+    <!-- Bedroom 2 South wall -->
+    <rect x="520" y="270" width="280" height="10" />
+    <!-- Closet / Primary Bath wall -->
+    <rect x="630" y="280" width="10" height="115" />
+    <!-- Closet & Bath South wall, gaps x=540..580 and x=700..740 -->
+    <rect x="520" y="395" width="20" height="10" />
+    <rect x="580" y="395" width="120" height="10" />
+    <rect x="740" y="395" width="60" height="10" />
+  </g>
+</svg>

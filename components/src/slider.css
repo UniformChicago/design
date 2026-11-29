@@ -1,0 +1,190 @@
+/* Optional calculator, range and photo viewer components. Load after design.css. */
+/* Slider Component */
+.u-slider {
+  /* Filled share of the track; interactions.js keeps it in step with the value. */
+  --u-slider-progress: 0%;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  background: transparent;
+  cursor: pointer;
+  margin-block: var(--u-space-3);
+  margin-inline: 0;
+  min-height: var(--u-target-fine);
+}
+
+.u-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 6px;
+  /* lint-allow physical: fill direction of a left-to-right slider; the :dir(rtl) rule below mirrors it. */
+  background: linear-gradient(
+    to right,
+    var(--u-color-link) var(--u-slider-progress),
+    var(--u-color-track) var(--u-slider-progress)
+  );
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-webkit-slider-runnable-track {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* The fill grows from the start side: a right-to-left slider is filled from the right. */
+.u-slider:dir(rtl)::-webkit-slider-runnable-track {
+  /* lint-allow physical: mirror of the left-to-right fill above. */
+  background: linear-gradient(
+    to left,
+    var(--u-color-link) var(--u-slider-progress),
+    var(--u-color-track) var(--u-slider-progress)
+  );
+}
+
+.u-slider::-moz-range-track {
+  width: 100%;
+  height: 6px;
+  /* lint-allow physical: fill direction of a left-to-right slider; the :dir(rtl) rule below mirrors it. */
+  background: linear-gradient(
+    to right,
+    var(--u-color-link) var(--u-slider-progress),
+    var(--u-color-track) var(--u-slider-progress)
+  );
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-moz-range-track {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* The fill grows from the start side: a right-to-left slider is filled from the right. */
+.u-slider:dir(rtl)::-moz-range-track {
+  /* lint-allow physical: mirror of the left-to-right fill above. */
+  background: linear-gradient(
+    to left,
+    var(--u-color-link) var(--u-slider-progress),
+    var(--u-color-track) var(--u-slider-progress)
+  );
+}
+
+.u-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-link);
+  border: 2px solid var(--u-color-surface);
+  box-shadow: var(--u-elevation-1);
+  margin-top: -9px;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-webkit-slider-thumb {
+    corner-shape: round;
+  }
+}
+
+.u-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-link);
+  border: 2px solid var(--u-color-surface);
+  box-shadow: var(--u-elevation-1);
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-moz-range-thumb {
+    corner-shape: round;
+  }
+}
+
+/* Hover and pressed draw a state layer as a halo around the thumb. */
+@media (any-hover: hover) {
+  .u-slider:hover::-webkit-slider-thumb {
+    box-shadow:
+      var(--u-elevation-1),
+      0 0 0 var(--u-space-2) var(--u-state-hover-layer);
+  }
+  .u-slider:hover::-moz-range-thumb {
+    box-shadow:
+      var(--u-elevation-1),
+      0 0 0 var(--u-space-2) var(--u-state-hover-layer);
+  }
+}
+
+.u-slider:active::-webkit-slider-thumb {
+  box-shadow:
+    var(--u-elevation-1),
+    0 0 0 var(--u-space-2) var(--u-state-pressed-layer);
+  transform: scale(1.1);
+}
+
+.u-slider:active::-moz-range-thumb {
+  box-shadow:
+    var(--u-elevation-1),
+    0 0 0 var(--u-space-2) var(--u-state-pressed-layer);
+  transform: scale(1.1);
+}
+
+/* The thumb is 24px; the range input around it is the touch target. */
+@media (any-pointer: coarse) {
+  .u-slider {
+    min-height: var(--u-target-coarse);
+  }
+}
+
+.u-slider:disabled {
+  cursor: not-allowed;
+}
+
+.u-slider:disabled::-webkit-slider-thumb {
+  background: var(--u-color-on-surface-muted);
+}
+
+.u-slider:disabled::-moz-range-thumb {
+  background: var(--u-color-on-surface-muted);
+}
+
+/* Forced colors drop the gradient fill: the track is drawn as a system-colored line and the thumb in the
+   highlight color, so the position still reads. */
+@media (forced-colors: active) {
+  @supports (forced-color-adjust: none) {
+    .u-slider::-webkit-slider-runnable-track {
+      forced-color-adjust: none;
+      background: GrayText;
+    }
+    .u-slider::-moz-range-track {
+      forced-color-adjust: none;
+      background: GrayText;
+    }
+    .u-slider::-webkit-slider-thumb {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Canvas;
+    }
+    .u-slider::-moz-range-thumb {
+      forced-color-adjust: none;
+      background: Highlight;
+      border-color: Canvas;
+    }
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-slider::-webkit-slider-runnable-track,
+  .u-slider::-moz-range-track {
+    corner-shape: var(--u-corner-shape);
+  }
+}

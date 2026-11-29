@@ -1,0 +1,163 @@
+/* Catalog chrome only: demonstrations continue to use the kit’s unmodified component styles. */
+.s-components .s-intro {
+  padding-block: var(--u-space-5) 0;
+}
+.s-components .s-intro .u-page-title {
+  margin-block: 0 var(--u-space-2);
+}
+.s-components .s-intro .u-lede {
+  margin: 0;
+}
+.s-components .s-find {
+  margin-block-start: var(--u-space-5);
+}
+.s-components .s-find > h2 {
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+  margin-block: 0 var(--u-space-3);
+}
+.s-components .s-want {
+  --u-grid-space: var(--u-space-2) var(--u-space-3);
+}
+.s-components .s-want a {
+  gap: var(--u-space-3);
+  padding: var(--u-space-3);
+  border-color: transparent;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+}
+.s-components .s-want a > .u-icon {
+  --u-icon-size: var(--u-space-4);
+  color: var(--u-color-on-surface-muted);
+}
+.s-components .s-want a strong {
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+}
+.s-components .s-want a small {
+  margin-block-start: var(--u-space-1);
+  font-size: var(--u-font-size-label);
+  line-height: var(--u-line-height-normal);
+}
+.s-components .s-want a > :last-child {
+  color: var(--u-color-on-surface-muted);
+}
+.s-components .s-find__all {
+  margin-block-start: var(--u-space-3);
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+}
+
+.s-components .s-side .u-nav a {
+  min-block-size: 36px;
+  padding-block: var(--u-space-1);
+  font-size: var(--u-font-size-small);
+}
+.s-components .s-navgroup {
+  margin-block-start: var(--u-space-5);
+}
+.s-components .s-band {
+  margin-block-start: var(--u-space-7);
+  padding-block-start: var(--u-space-5);
+  border-block-start: 1px solid var(--u-color-border);
+  gap: var(--u-space-2) var(--u-space-3);
+}
+.s-components .s-band__number {
+  color: var(--u-color-on-surface-muted);
+  font: 400 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-mono);
+}
+.s-components .s-band__title {
+  font-size: var(--u-font-size-display-1);
+  font-weight: 500;
+}
+.s-components .s-band__count {
+  font-size: var(--u-font-size-label);
+  font-weight: 400;
+}
+.s-components .s-band__purpose {
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
+}
+.s-components .s-h2 {
+  /* One step above the kit's h3 section headings, so every nested heading is smaller than its parent. */
+  font-size: var(--u-font-size-section);
+  font-weight: 500;
+  margin-block-end: var(--u-space-3);
+}
+.s-components .s-section {
+  margin-block-start: var(--u-space-6);
+}
+.s-components .s-main > .s-band + section {
+  margin-block-start: var(--u-space-5);
+}
+.s-components .s-purpose {
+  margin-block-end: var(--u-space-2);
+  max-inline-size: 60ch;
+}
+.s-components .s-use {
+  line-height: var(--u-line-height-normal);
+  margin-block-end: var(--u-space-3);
+}
+.s-components .s-use strong {
+  font-weight: 500;
+}
+.s-components .s-anchor {
+  font-weight: 400;
+}
+.s-components .s-example {
+  border-color: var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  box-shadow: none;
+}
+.s-components .s-source__details > summary {
+  font-weight: 400;
+}
+.s-components .s-ref {
+  font-size: var(--u-font-size-label);
+  margin-block-end: var(--u-space-3);
+}
+.s-components .s-code-bar {
+  font-weight: 400;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-components .s-want a:hover {
+    border-color: var(--u-color-border);
+    background: var(--u-state-hover-layer);
+  }
+}
+@media (pointer: coarse) {
+  .s-components .s-side .u-nav a {
+    min-block-size: var(--u-target-coarse);
+  }
+}
+@media (max-width: 40em) {
+  .s-components .s-want {
+    --u-grid-cols: 1;
+  }
+  .s-components .s-band {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "number title" ". purpose" ". count";
+  }
+  .s-components .s-intro .u-page-title {
+    font-size: var(--u-font-size-display-1);
+  }
+  /* The page title is display-1 here, so a chapter heading steps down to stay smaller than it. */
+  .s-components .s-band__title {
+    font-size: var(--u-font-size-section);
+  }
+}
+@media (forced-colors: active) {
+  .s-components .s-want a {
+    border-color: ButtonText;
+  }
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .s-components .s-want a,
+  .s-components .s-example {
+    corner-shape: var(--u-corner-shape);
+  }
+}

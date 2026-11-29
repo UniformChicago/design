@@ -1,0 +1,451 @@
+/* Generated reference pages (/docs/<id>/, /docs/) and the site search. Layout and the example frame come from
+   site.css; colors, spacing and type are kit tokens. */
+.dp-page {
+  --u-stack-space: var(--u-space-6);
+  min-width: 0;
+  padding-block: var(--u-space-7) var(--u-space-8);
+}
+.dp-head {
+  --u-stack-space: var(--u-space-3);
+}
+.dp-head > * {
+  margin: 0;
+}
+.dp-meta {
+  --u-cluster-space: var(--u-space-3) var(--u-space-6);
+  align-items: stretch;
+  margin: 0;
+}
+.dp-meta div {
+  display: grid;
+  gap: var(--u-space-1);
+}
+.dp-meta dt {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+.dp-head .u-page-title,
+.dp-wide .u-page-title,
+.dp-main .u-page-title {
+  font-weight: 500;
+}
+.dp-meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+.dp-sec .s-h2,
+.dp-sec > .s-h2,
+.dp-main .s-h2 {
+  margin: 0 0 var(--u-space-3);
+  font-size: var(--u-font-size-heading);
+  font-weight: 500;
+  letter-spacing: var(--u-letter-spacing-normal);
+  line-height: var(--u-line-height-snug);
+}
+.dp-guide dt {
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+  color: var(--u-color-on-surface);
+  margin-block-start: var(--u-space-3);
+}
+.dp-guide dt:first-child {
+  margin-block-start: 0;
+}
+.dp-guide dd {
+  margin: 0;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-normal);
+  padding-block-end: var(--u-space-3);
+}
+.dp-guide .dp-instead {
+  margin-block-start: var(--u-space-1);
+}
+.dp-guide .dp-instead a {
+  color: var(--u-color-link);
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dp-guide .dp-instead a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--u-color-link);
+  }
+}
+.dp-home a {
+  color: var(--u-color-link);
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dp-home a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--u-color-link);
+  }
+}
+.dp-sec > p {
+  max-width: 68ch;
+}
+.dp-note {
+  margin: var(--u-space-3) 0 0;
+}
+.dp-open,
+.dp-full {
+  margin: var(--u-space-3);
+}
+.dp-frame iframe {
+  display: block;
+  width: 100%;
+  height: 34rem;
+  border: 0;
+  background: var(--u-color-surface);
+}
+.dp-states,
+.dp-related,
+.dp-blocks,
+.dp-tests {
+  --u-cluster-space: var(--u-space-2) var(--u-space-4);
+  align-items: flex-start;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dp-related {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+  margin: var(--u-space-1) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dp-related a {
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  display: inline-flex;
+  align-items: center;
+  padding: var(--u-space-1) var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dp-related a:hover {
+    border-color: var(--u-color-border-strong);
+    background: var(--u-color-surface);
+    color: var(--u-color-link);
+    text-decoration: none;
+  }
+}
+.dp-states li code {
+  display: inline-block;
+  padding: var(--u-space-1) var(--u-space-2);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  border: 1px solid var(--u-color-border);
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+}
+.dp-tests {
+  --u-stack-space: var(--u-space-2);
+}
+.dp-tests li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-2);
+  overflow-wrap: anywhere;
+}
+.dp-list {
+  margin: 0;
+  padding-inline-start: var(--u-space-5);
+  max-width: 68ch;
+  overflow-wrap: anywhere;
+}
+.dp-notes {
+  max-inline-size: 65ch;
+  margin: 0;
+}
+.dp-notes > div + div {
+  margin-block-start: var(--u-space-5);
+}
+.dp-notes dt {
+  margin-block-end: var(--u-space-2);
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+}
+.dp-notes dd {
+  margin: 0;
+  line-height: var(--u-line-height-normal);
+}
+.dp-notes li + li {
+  margin-block-start: var(--u-space-2);
+}
+.dp-notes code {
+  font-size: var(--u-font-size-small);
+  overflow-wrap: anywhere;
+}
+.dp-more {
+  border-top: 1px solid var(--u-color-border);
+}
+.dp-more > summary {
+  display: list-item;
+  min-height: var(--u-target-coarse);
+  padding-block: var(--u-space-3);
+  color: var(--u-color-on-surface);
+  font-weight: 500;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .dp-more > summary:hover {
+    color: var(--u-color-link);
+  }
+}
+.dp-more[open] > .dp-list {
+  margin-bottom: var(--u-space-3);
+}
+.s-ref {
+  margin: 0 0 var(--u-space-3);
+  font-size: var(--u-font-size-small);
+}
+.s-ref a + a {
+  margin-inline-start: var(--u-space-3);
+}
+
+/* The index */
+.dp-wide {
+  --u-stack-space: var(--u-space-4);
+}
+.dp-wide .dp-sec {
+  margin-top: var(--u-space-8);
+  padding-top: var(--u-space-6);
+  border-top: 1px solid var(--u-color-border);
+}
+.dp-wide .dp-sec:first-of-type {
+  margin-top: var(--u-space-6);
+  padding-top: 0;
+  border-top: none;
+}
+.dp-sec .s-h2 {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  margin: 0 0 var(--u-space-4);
+}
+.dp-count {
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: 0.0625rem 0.1875rem;
+  padding-inline: 0.5rem;
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  border: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-label) / 1 var(--u-font-mono);
+  font-variant-numeric: tabular-nums;
+  translate: 0 -1px;
+}
+.dp-index__sub {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  margin: var(--u-space-6) 0 var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-mono);
+}
+.dp-index__sub::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--u-color-border);
+}
+.dp-index {
+  --u-grid-min: 16rem;
+  --u-grid-space: var(--u-space-3);
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--u-grid-min, 16rem)), 1fr));
+  gap: var(--u-grid-space, var(--u-space-3));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dp-index li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--u-space-1);
+  padding: var(--u-space-3) var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+}
+@media (hover: hover) and (pointer: fine) {
+  .dp-index li:hover {
+    border-color: var(--u-color-border-strong);
+    background: var(--u-color-surface);
+  }
+}
+.dp-index__link {
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: var(--u-font-size-body);
+}
+.dp-index__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+.dp-index li:has(.dp-index__link:focus-visible) {
+  outline: 2px solid var(--u-color-focus);
+  outline-offset: 2px;
+}
+.dp-index__link:focus-visible {
+  outline: none;
+}
+.dp-index__link:focus-visible {
+  color: var(--u-color-link);
+}
+
+/* Touch: the title link is a full-size target; its negative margin keeps the card the height it has with a mouse. */
+@media (pointer: coarse) {
+  .dp-index__link {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--u-target-coarse);
+    margin-block: calc((1.5em - var(--u-target-coarse)) / 2);
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .dp-index__link:hover {
+    color: var(--u-color-link);
+  }
+}
+.dp-index__purpose {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
+}
+
+/* A single card stage: docs controls and framing do not change the component's anatomy. */
+.dp-card-toolbar {
+  display: flex;
+  align-items: center;
+  min-block-size: 3.5rem;
+  padding-inline: var(--u-space-3);
+  border-block-end: 1px solid var(--u-color-border);
+}
+/* With scripts disabled, retain the default preview without an empty controls band. */
+.dp-card-toolbar:has(> fieldset[hidden]) {
+  display: none;
+}
+.dp-card-control {
+  inline-size: 100%;
+  margin: 0;
+}
+.dp-card-control .u-segmented__label {
+  padding-inline: var(--u-space-3);
+  white-space: nowrap;
+}
+.dp-card-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  min-block-size: 28rem;
+  padding: var(--u-space-5);
+  background: var(--u-color-surface);
+}
+.dp-card-stage > .u-card {
+  inline-size: 100%;
+  max-inline-size: 20rem;
+}
+.dp-card-stage > .u-card--horizontal {
+  max-inline-size: 32rem;
+}
+/* Generic demos own their canvas independently of card and legacy preview layouts. */
+.dp-demo-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  align-content: center;
+  gap: var(--u-space-4);
+  min-block-size: 16rem;
+  padding: var(--u-space-5);
+  background: var(--u-color-surface);
+}
+.dp-demo-stage > :not(dialog) {
+  margin: 0;
+}
+.dp-demo-stage > :not(dialog, .u-sheet) {
+  inline-size: 100%;
+  max-inline-size: 32rem;
+}
+.dp-demo-stage > .u-card {
+  max-inline-size: 20rem;
+}
+.dp-demo-stage > .u-card--horizontal {
+  max-inline-size: 32rem;
+}
+.dp-demo-stage--cluster > :not(dialog, .u-sheet) {
+  inline-size: auto;
+  max-inline-size: 100%;
+}
+.dp-demo-stage--wide > :not(dialog, .u-sheet),
+.dp-demo-stage[data-demo-case="diff-split"] > :not(dialog, .u-sheet) {
+  max-inline-size: 100%;
+}
+.dp-demo-stage--narrow > *,
+.dp-demo-stage[data-demo-case="long-label"] > *,
+.dp-demo-stage[data-demo-case="long-option"] > *,
+.dp-demo-stage[data-demo-case="narrow"] > :not(dialog, .u-sheet),
+.dp-demo-stage[data-demo-case="compact"] > :not(dialog, .u-sheet) {
+  inline-size: 100%;
+  max-inline-size: 20rem;
+}
+.dp-demo-stage .u-shell-header {
+  position: relative;
+  z-index: auto;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+.dp-demo-stage--overlay {
+  min-block-size: 22rem;
+}
+.dp-card-caption {
+  margin: 0;
+  padding: var(--u-space-3) var(--u-space-4);
+  border-block-start: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  line-height: var(--u-line-height-normal);
+}
+.dp-card-caption p {
+  max-inline-size: 68ch;
+  margin-inline: auto;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 30em) {
+  .dp-card-stage,
+  .dp-demo-stage {
+    padding: var(--u-space-3);
+  }
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .dp-states li code,
+  .dp-related a,
+  .dp-count,
+  .dp-index li,
+  .dp-index__link::after {
+    corner-shape: var(--u-corner-shape);
+  }
+}

@@ -1,0 +1,85 @@
+/* Shell */
+.u-shell-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--u-z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  height: 64px; /* fixed, border included: sticky elements below it use top: 64px */
+  padding-block: 0;
+  padding-inline: max(var(--u-space-5), calc((100% - 1320px) / 2 + var(--u-space-5)));
+  border-block-end: 1px solid var(--u-color-border);
+  background-color: var(--u-color-surface);
+}
+
+.u-shell-header > a:not(.u-button) {
+  display: inline-flex;
+  align-items: center;
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: var(--u-font-size-body);
+}
+
+@media (hover: hover) {
+  .u-shell-header > a:not(.u-button):hover {
+    color: var(--u-color-link);
+  }
+}
+
+.u-shell-header > a:not(.u-button):focus-visible {
+  outline: 2px solid var(--u-color-focus);
+  outline-offset: 2px;
+  --u-corner-radius: calc(var(--u-radius-xs) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-shell-header > a:not(.u-button):focus-visible {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* The header is the frosted glass material, defined once in glass.css (solid where blur is missing). */
+
+.u-shell-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  margin-inline-start: auto;
+}
+
+.u-shell-header__actions .u-button {
+  margin: 0;
+}
+
+.u-shell-layout {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-inline: var(--u-space-5);
+}
+
+@media (max-width: 50em) {
+  .u-shell-header {
+    padding-inline: var(--u-space-4);
+    gap: var(--u-space-2);
+  }
+  .u-shell-header__actions {
+    gap: var(--u-space-1);
+  }
+}
+
+.u-shell-main {
+  padding-block: var(--u-space-7);
+}
+
+@media (max-width: 50em) {
+  .u-shell-layout {
+    padding-inline: var(--u-space-4);
+  }
+  .u-shell-main {
+    padding-block: var(--u-space-6);
+  }
+}

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
 import vm from "node:vm";
+import { behaviorSource } from "../support/behaviors.mjs";
 // Host stubs exercise lifecycle/error behavior without claiming browser semantics.
 class Element extends EventTarget {
   constructor() {
@@ -17,6 +17,9 @@ class Element extends EventTarget {
   }
   getAttribute(k) {
     return this.attributes[k] || null;
+  }
+  removeAttribute(k) {
+    delete this.attributes[k];
   }
   focus() {
     this.focused = true;
@@ -54,11 +57,14 @@ function setup() {
       })[selector] || [],
     querySelector: (selector) => ({ "#sample": dialog, "#result": output })[selector],
   };
-  const context = vm.createContext({ CSS: { escape: (x) => x }, CustomEvent, document: scope });
-  vm.runInContext(
-    readFileSync(new URL("../../interactions/interactions.js", import.meta.url), "utf8"),
-    context,
-  );
+  const context = vm.createContext({
+    CSS: { escape: (x) => x },
+    CustomEvent,
+    document: scope,
+    setTimeout,
+    clearTimeout,
+  });
+  vm.runInContext(behaviorSource("interactions"), context);
   return { api: context.UniformInteractions, scope, trigger, dialog, close, file, output };
 }
 test("mount is idempotent, dispose removes listeners, and reopening clears stale result", () => {
@@ -107,10 +113,7 @@ function progressSetup() {
     },
     cancelAnimationFrame: (id) => frames.delete(id),
   });
-  vm.runInContext(
-    readFileSync(new URL("../../interactions/interactions.js", import.meta.url), "utf8"),
-    context,
-  );
+  vm.runInContext(behaviorSource("interactions"), context);
   const meter = new Element();
   Object.assign(meter, { tagName: "PROGRESS", max: 3, value: 0 });
   return {

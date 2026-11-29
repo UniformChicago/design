@@ -1,0 +1,113 @@
+.u-activity {
+  list-style: none;
+  padding: 0;
+  padding-inline-start: var(--u-space-4);
+  margin: var(--u-space-4) 0 0;
+}
+
+.u-activity li {
+  position: relative;
+  padding-bottom: var(--u-space-3);
+}
+
+.u-activity li:last-child {
+  padding-bottom: 0;
+}
+
+.u-activity li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: -21px;
+  top: 6px;
+  width: 8px;
+  height: 8px;
+  --u-corner-radius: calc(var(--u-radius-xs) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-link);
+}
+
+@supports (corner-shape: squircle) {
+  .u-activity li::before {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-activity p {
+  margin: var(--u-space-1) 0;
+  font-size: var(--u-font-size-small);
+}
+
+.u-activity small {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* Replaced with absolute positioning above */
+/* Activity & Tasks */
+.u-activity {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.u-activity li {
+  position: relative;
+  padding-inline-start: var(--u-space-5);
+  padding-bottom: var(--u-space-5);
+}
+
+.u-activity li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 5px;
+  top: 6px;
+  width: 10px;
+  height: 10px;
+  --u-corner-radius: calc(var(--u-radius-xs) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-link);
+  z-index: var(--u-z-raised);
+}
+
+.u-activity li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 9px;
+  top: 16px;
+  bottom: -6px;
+  width: 2px;
+  background: var(--u-color-border);
+}
+
+.u-activity li:has(.u-avatar)::before {
+  top: 15px;
+}
+
+.u-activity li:has(.u-avatar):not(:last-child)::after {
+  top: 25px;
+  bottom: -15px;
+}
+
+.u-activity strong {
+  display: block;
+  margin-bottom: var(--u-space-1);
+}
+
+.u-activity p {
+  margin: 0 0 var(--u-space-2);
+}
+
+.u-activity small {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A compact history retains labels and timestamps while dropping connecting rails. */
+.u-activity--compact li {
+  padding-block-end: var(--u-space-3);
+}
+.u-activity--compact li::after {
+  display: none;
+}

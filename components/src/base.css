@@ -1,0 +1,183 @@
+/* Base: element defaults, scoped to .u-root so the host page is never restyled. */
+/* Native controls and scrollbars follow the mode only where the kit is in charge: inside .u-root and on
+   any element that sets a theme. */
+:where(.u-root, [data-u-theme]) {
+  color-scheme: var(--u-color-scheme);
+}
+
+.u-root {
+  box-sizing: border-box;
+}
+
+.u-root {
+  margin: 0;
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 400 var(--u-font-size-body)/var(--u-line-height-relaxed) var(--u-font-sans);
+}
+
+.u-root a {
+  color: var(--u-color-link);
+  text-underline-offset: 4px;
+}
+
+.u-root :focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+
+/* Density. Comfortable is the default; data-u-density="compact" on any container tightens the components
+   inside it, and data-u-density="comfortable" restores the default inside a compact container. The nearest
+   container wins. The properties are heights and spacing that components read, never colors or type. On a
+   coarse pointer a compact container keeps every target at the touch size. */
+:where(:root, .u-root),
+[data-u-density="comfortable"] {
+  --u-density-control: 48px;
+  --u-density-control-pad: var(--u-space-3);
+  --u-density-row: var(--u-target-coarse);
+  --u-density-cell: var(--u-space-2);
+  --u-density-pad: var(--u-space-4);
+  --u-density-gap: var(--u-space-4);
+}
+
+[data-u-density="compact"] {
+  --u-density-control: 36px;
+  --u-density-control-pad: var(--u-space-2);
+  --u-density-row: 32px;
+  --u-density-cell: var(--u-space-1);
+  --u-density-pad: var(--u-space-3);
+  --u-density-gap: var(--u-space-2);
+}
+
+@media (any-pointer: coarse) {
+  [data-u-density="compact"] {
+    --u-density-control: var(--u-target-coarse);
+    --u-density-row: var(--u-target-coarse);
+  }
+  /* Comfortable is already at least the touch size; it is restated so it resets a compact ancestor here too. */
+  [data-u-density="comfortable"] {
+    --u-density-control: 48px;
+    --u-density-row: var(--u-target-coarse);
+  }
+  /* A disclosure summary is a touch target: padding brings a one-line summary to the touch size. */
+  .u-root summary {
+    padding-block: max(0px, calc((var(--u-target-coarse) - 1lh) / 2));
+  }
+}
+
+.u-root pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Keep interactive affordances consistent outside the example app shell. */
+.u-root select:enabled,
+.u-root input[type="radio"]:enabled,
+.u-root input[type="checkbox"]:enabled,
+.u-root label:has(input[type="radio"]:enabled),
+.u-root label:has(input[type="checkbox"]:enabled),
+.u-root .u-field:has(select:enabled) > label {
+  cursor: pointer;
+}
+
+.u-root select:disabled,
+.u-root input[type="radio"]:disabled,
+.u-root input[type="checkbox"]:disabled,
+.u-root label:has(input[type="radio"]:disabled),
+.u-root label:has(input[type="checkbox"]:disabled),
+.u-root .u-field:has(select:disabled) > label {
+  cursor: not-allowed;
+}
+
+@keyframes u-swipe-dismiss {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@media (max-width: 43.75em) {
+  [data-u-state="dismissing"]:not(.u-viewer) {
+    animation: u-swipe-dismiss var(--u-motion-duration-base) var(--u-motion-easing-exit) both;
+    pointer-events: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-u-state="dismissing"]:not(.u-viewer) {
+    animation: none;
+  }
+}
+
+/* Scroll lock is opt-in and only for modal surfaces. The kit's own dialogs (.u-dialog, .u-viewer) and any
+   modal dialog marked data-u-scroll-lock lock the page while open; popovers, menus and tooltips never do.
+   A page that holds such a dialog reserves its scrollbar gutter, so locking cannot shift the layout. */
+html:has(dialog.u-dialog, dialog.u-viewer, dialog[data-u-scroll-lock]) {
+  scrollbar-gutter: stable;
+}
+
+html:has(dialog.u-dialog:modal, dialog.u-viewer:modal, dialog[data-u-scroll-lock]:modal) {
+  overflow: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-root a:hover {
+    color: var(--u-color-on-surface);
+  }
+}
+
+/* Busy: one spinner and one pulse for the whole kit. A component that waits names its element here and
+   styles only where it sits; it never carries a second ring or a second keyframe. The spinner is a dotted
+   ring in currentColor (a forced-colors palette keeps it); the pulse fades between 0.4 and full opacity.
+   Reduced motion is handled once, by the reset in reset.css, which cuts every animation to one instant
+   iteration: the ring and the dot stay as a still frame. */
+.u-button[aria-busy="true"]::before,
+.u-combobox[data-u-state="loading"] .u-combobox__message::before {
+  content: "";
+  flex: none;
+  box-sizing: border-box;
+  width: 1em;
+  height: 1em;
+  border: 2px dotted currentColor;
+  border-radius: var(--u-radius-full);
+  animation: u-busy-spin var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+@supports (corner-shape: squircle) {
+  .u-button[aria-busy="true"]::before,
+  .u-combobox[data-u-state="loading"] .u-combobox__message::before {
+    corner-shape: round;
+  }
+}
+
+.u-card[aria-busy="true"] .u-card__media,
+.u-table__skeleton,
+.u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after,
+.u-tour[data-u-state="loading"] .u-tour__play,
+[data-u-state="loading"] .u-map-state__markers {
+  animation: u-busy-pulse var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite alternate;
+}
+
+@keyframes u-busy-spin {
+  to {
+    /* lint-allow physical: a full turn is symmetric in both writing directions */
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes u-busy-pulse {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-combobox[data-u-state="loading"] .u-combobox__message::before {
+    corner-shape: round;
+  }
+}

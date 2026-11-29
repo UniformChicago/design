@@ -1,12 +1,25 @@
-<progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
-<div class="u-check u-check--done">
+<div class="u-stack">
+  <progress class="u-meter" aria-label="Example progress" value="40" max="100">40%</progress>
+  <div
+    class="u-progress"
+    role="progressbar"
+    aria-label="Example upload"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="65"
+  >
+    <span></span>
+  </div>
+  <div class="u-progress" role="progressbar" aria-label="Example import, time unknown"><span></span></div>
+</div>
+<div class="u-check" data-u-state="done">
   <span class="u-check__status" aria-hidden="true"></span>
   <span>
     <span class="u-check__title">Example document</span>
     <span class="u-check__detail">Done</span>
   </span>
 </div>
-<div class="u-check u-check--progress">
+<div class="u-check" data-u-state="progress">
   <span class="u-check__status" aria-hidden="true"></span>
   <span>
     <span class="u-check__title">Example step</span>

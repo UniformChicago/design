@@ -16,6 +16,8 @@ const TYPES = {
   ".json": "application/json",
   ".png": "image/png",
   ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".mp4": "video/mp4",
 };
 const port = Number(process.argv[2] ?? 4400);
 createServer(async (req, res) => {
@@ -25,8 +27,23 @@ createServer(async (req, res) => {
   );
   const path = clean.endsWith("/") ? clean + "index.html" : clean;
   try {
-    const body = await readFile(join(ROOT, path));
-    res.writeHead(200, { "Content-Type": TYPES[extname(path)] ?? "application/octet-stream" });
+    let body;
+    let filePath = path;
+    try {
+      body = await readFile(join(ROOT, filePath));
+    } catch (err) {
+      if (err.code === "EISDIR") {
+        filePath = join(path, "index.html");
+        body = await readFile(join(ROOT, filePath));
+      } else {
+        throw err;
+      }
+    }
+    // An exact length lets the browser tell a complete response from one cut short under load.
+    res.writeHead(200, {
+      "Content-Type": TYPES[extname(filePath)] ?? "application/octet-stream",
+      "Content-Length": body.length,
+    });
     res.end(body);
   } catch {
     res.writeHead(404).end("not found");

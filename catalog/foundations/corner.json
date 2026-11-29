@@ -1,0 +1,51 @@
+{
+  "id": "corner",
+  "title": "Corners",
+  "purpose": "Smooth corners with a rounded fallback; components retain ownership of shape and nested geometry.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
+  "layer": "utilities",
+  "module": "core",
+  "css": ["corner.css"],
+  "blocks": ["u-corner"],
+  "source": "site/examples/corner.html",
+  "dependencies": [],
+  "requirements": [
+    "Load design.css; no script is needed. Use u-corner on otherwise unstyled surfaces.",
+    "u-corner--round preserves ordinary rounding; u-corner--square sets a zero radius. Both require u-corner.",
+    "Nested surfaces supply their own resolved --u-corner-radius from one geometry owner. See docs/corners.md for companion CSS."
+  ],
+  "customization": [
+    "--u-corner-shape: round fallback, squircle inside native support. For a round region also set --u-corner-scale: 1.",
+    "--u-corner-scale: 1 fallback, 2 with native smooth corners. Multiply a radius token once, before border/inset adjustments.",
+    "--u-corner-radius: resolved .u-corner radius; defaults to md times scale. Keep local to its owning surface; descendants inherit it.",
+    "Keep zero edges square. Pills and circles use full with round geometry. Nested radii account for border plus inset and clamp at zero; smooth offsets are optical approximations."
+  ],
+  "useWhen": "An unstyled surface needs shared corners. Existing components already own their corners.",
+  "limitations": [
+    "Native squircles depend on browser support. Smooth nested offsets are optical approximations, not exact offset curves."
+  ],
+  "verification": [
+    "node --test tests/unit/corner.test.mjs",
+    "npx playwright test tests/radius-ownership.spec.mjs",
+    "Inspect smooth and rounded fallback silhouettes, zero/full edges, nested borders and focus at phone and desktop sizes in both themes."
+  ],
+  "useInstead": [
+    {
+      "id": "panel",
+      "when": "you need a bordered, filled container"
+    }
+  ],
+  "docs": {
+    "keywords": "corners, smooth, squircle, radius, rounded, nested, inset"
+  },
+  "context": "Controls, cards and nested frames share a corner policy while preserving their own anatomy.",
+  "forces": [
+    "Native smooth corners vary by browser; rounded fallback must remain useful.",
+    "Border and spacing belong to the surface that owns the paired radii."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": ["To override a component's documented shape variant."]
+}

@@ -1,0 +1,212 @@
+<div class="u-page-header">
+  <div>
+    <h1 class="u-page-title">Tell us about your move<span class="u-dot" aria-hidden="true"></span></h1>
+    <p class="u-lede">Three short questions, then an agent gets in touch.</p>
+  </div>
+</div>
+<div class="u-intake" data-u-intake>
+  <form id="request-form" data-u-stepper action="dashboard.html" method="post">
+    <input type="hidden" name="attempt" data-u-attempt-key />
+    <div class="u-intake__progress">
+      <p class="u-meta u-intake__count" id="step-count" data-u-step-count data-u-needs-js>
+        Step 1 of 3 · about a minute
+      </p>
+      <span class="u-tag u-tag--ok u-intake__saved" data-u-saved data-u-needs-js>Saved</span>
+      <button type="button" class="u-button u-button--quiet" id="back" data-u-back data-u-needs-js disabled>
+        Back
+      </button>
+      <ol class="u-intake__segments" data-u-step-list aria-hidden="true" data-u-needs-js>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ol>
+      <p id="form-status" class="u-hint u-intake__status" role="status"></p>
+    </div>
+
+    <div data-u-step="0">
+      <h2 class="u-section-heading" tabindex="-1">What are you planning?</h2>
+      <fieldset class="u-intake__choices" aria-describedby="move-hint move-error">
+        <legend class="u-sr">Buy, sell or both</legend>
+        <label class="u-intake__choice"
+          ><input type="radio" id="move" name="move" value="Buy" required /><span
+            class="u-intake__choice-title"
+            >Buy</span
+          ><span class="u-intake__choice-hint">Find a home</span></label
+        >
+        <label class="u-intake__choice"
+          ><input type="radio" name="move" value="Sell" required /><span class="u-intake__choice-title"
+            >Sell</span
+          ><span class="u-intake__choice-hint">Sell your home</span></label
+        >
+        <label class="u-intake__choice"
+          ><input type="radio" name="move" value="Both" required /><span class="u-intake__choice-title"
+            >Both</span
+          ><span class="u-intake__choice-hint">Buy and sell</span></label
+        >
+        <span class="u-hint" id="move-hint">You can change this later.</span>
+        <span class="u-field__error" id="move-error" hidden>Choose buy, sell or both to continue.</span>
+      </fieldset>
+    </div>
+
+    <div data-u-step="1">
+      <h2 class="u-section-heading" tabindex="-1">Where and when?</h2>
+      <div class="u-combobox" data-u-combobox>
+        <label for="area">Area</label>
+        <div class="u-search">
+          <input
+            class="u-search__input"
+            id="area"
+            name="area"
+            type="search"
+            list="area-list"
+            autocomplete="off"
+            required
+            aria-describedby="area-hint"
+          />
+        </div>
+        <datalist id="area-list">
+          <option value="Maple Grove Park">Neighborhood</option>
+          <option value="Ravine Bluffs">Neighborhood</option>
+          <option value="Harbor Commons">Neighborhood</option>
+          <option value="Founders Square">Neighborhood</option>
+          <option value="Canal District">Neighborhood</option>
+        </datalist>
+        <span class="u-hint" id="area-hint">Start typing a neighborhood.</span>
+        <span class="u-field__error" id="area-error" hidden>Enter the area you are interested in.</span>
+      </div>
+      <div class="u-field">
+        <label for="budget" id="budget-label">Budget</label>
+        <input
+          id="budget"
+          name="budget"
+          type="text"
+          inputmode="numeric"
+          autocomplete="off"
+          data-u-number="whole"
+          placeholder="$650,000"
+          required
+          aria-describedby="budget-hint"
+        />
+        <span class="u-hint" id="budget-hint">In whole dollars, like 650,000.</span>
+        <span class="u-field__error" id="budget-error" hidden
+          >Enter an amount in whole dollars, like 650,000.</span
+        >
+      </div>
+      <fieldset class="u-segmented">
+        <legend>Timeline</legend>
+        <div class="u-segmented__track">
+          <label class="u-segmented__option"
+            ><input class="u-segmented__input" type="radio" name="timeline" value="Now" /><span
+              class="u-segmented__label"
+              >Now</span
+            ></label
+          >
+          <label class="u-segmented__option"
+            ><input class="u-segmented__input" type="radio" name="timeline" value="3 months" checked /><span
+              class="u-segmented__label"
+              >3 months</span
+            ></label
+          >
+          <label class="u-segmented__option"
+            ><input class="u-segmented__input" type="radio" name="timeline" value="6+ months" /><span
+              class="u-segmented__label"
+              >6+ months</span
+            ></label
+          >
+        </div>
+      </fieldset>
+    </div>
+
+    <div data-u-step="2">
+      <h2 class="u-section-heading" tabindex="-1">How can we reach you?</h2>
+      <div class="u-field">
+        <label for="name">Full name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required />
+        <span class="u-field__error" id="name-error" hidden>Enter your name.</span>
+      </div>
+      <div class="u-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required />
+        <span class="u-field__error" id="email-error" hidden
+          >Enter an email address, like name@example.com.</span
+        >
+      </div>
+      <div class="u-field">
+        <label for="phone">Phone (optional)</label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" />
+      </div>
+      <label class="u-choice u-intake__consent"
+        ><input
+          type="checkbox"
+          name="consent"
+          autocomplete="off"
+          id="consent"
+          required
+          aria-describedby="consent-error"
+        />
+        I agree that an agent from Draftline Realty may contact me about this request.</label
+      >
+      <span class="u-field__error" id="consent-error" hidden>Tick the box so an agent can contact you.</span>
+    </div>
+
+    <div data-u-step="3" data-u-needs-js>
+      <h2 class="u-section-heading" tabindex="-1">Check your request</h2>
+      <section class="u-panel u-intake__summary" aria-label="Your request">
+        <div class="u-intake__summary-row">
+          <h3 class="u-intake__summary-title">Plan</h3>
+          <a class="u-intake__edit" href="#step-1" data-u-edit="0">Edit<span class="u-sr"> plan</span></a>
+          <dl class="u-facts u-facts--stacked" id="review-plan"></dl>
+        </div>
+        <div class="u-intake__summary-row">
+          <h3 class="u-intake__summary-title">Area and budget</h3>
+          <a class="u-intake__edit" href="#step-2" data-u-edit="1"
+            >Edit<span class="u-sr"> area and budget</span></a
+          >
+          <dl class="u-facts u-facts--stacked" id="review-where"></dl>
+        </div>
+        <div class="u-intake__summary-row">
+          <h3 class="u-intake__summary-title">Contact</h3>
+          <a class="u-intake__edit" href="#step-3" data-u-edit="2">Edit<span class="u-sr"> contact</span></a>
+          <dl class="u-facts u-facts--stacked" id="review-contact"></dl>
+        </div>
+      </section>
+    </div>
+
+    <div class="u-intake__actions">
+      <button
+        type="submit"
+        class="u-button"
+        id="next"
+        data-u-next
+        data-u-final-label="Send my request"
+        data-u-busy="Sending your request…"
+      >
+        Send my request
+      </button>
+    </div>
+  </form>
+
+  <section class="u-panel u-intake__done" id="done" aria-labelledby="done-title" hidden>
+    <span class="u-tag u-tag--ok">Request received</span>
+    <h2 class="u-section-heading" id="done-title" tabindex="-1">Thanks, we have your request</h2>
+    <p>Reference <strong id="reference">DR-000000</strong></p>
+    <p>An agent replies within 1 business day.</p>
+    <h3 class="u-section-heading">What happens next</h3>
+    <ol class="u-intake__next">
+      <li>An agent who knows <span id="done-area">your area</span> reads your request.</li>
+      <li>They email or call you within 1 business day.</li>
+      <li>You decide what to do next. There is no obligation.</li>
+    </ol>
+    <div class="u-actions">
+      <a class="u-button" href="dashboard.html">Go to the dashboard</a>
+    </div>
+  </section>
+
+  <noscript
+    ><p class="u-hint">
+      Without JavaScript every question is shown on one page and the form submits normally.
+    </p></noscript
+  >
+  <p class="u-hint u-intake__note">Example data. Nothing you enter here is sent.</p>
+</div>
+

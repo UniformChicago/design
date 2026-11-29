@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="en" data-u-brand="uniform">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Components | Uniform Design</title>
+    <meta
+      name="description"
+      content="Every Uniform Design foundation, component and visualization, live in the page with its HTML."
+    />
+    <link rel="stylesheet" href="dist/design.css" />
+    <link rel="stylesheet" href="dist/uniform.css" />
+    <link rel="stylesheet" href="dist/widgets.css" />
+    <link rel="stylesheet" href="dist/maplibre-gl.css" />
+    <link rel="stylesheet" href="dist/map.css" />
+    <script src="dist/context-menu.js" defer></script>
+    <link rel="stylesheet" href="shell.css" />
+    <link rel="stylesheet" href="site.css" />
+    <link rel="stylesheet" href="components-page.css" />
+    <link rel="stylesheet" href="tokens-demo.css" />
+    <script src="theme.js"></script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  </head>
+  <body class="u-root s-components">
+    <a class="u-skip" href="#main">Skip to content</a>
+    <!--header-->
+
+    <div class="s-layout u-shell-layout u-sidebar u-sidebar--fixed u-sidebar--roomy">
+      <nav class="s-side" aria-label="Documentation">
+        <!--nav-->
+      </nav>
+
+      <main id="main" class="s-main">
+        <div class="s-contents-bar">
+          <a href="#s-contents" data-u-sheet-open="s-contents"
+            ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-list" /></svg
+            ><span>Contents</span
+            ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-chevron-down" /></svg
+          ></a>
+        </div>
+        <header class="s-intro">
+          <h1 class="u-page-title">Components<span class="u-dot" aria-hidden="true"></span></h1>
+          <p class="u-lede">Live examples, copyable HTML and usage guidance</p>
+        </header>
+
+        <div class="u-sheet s-contents" id="s-contents" aria-labelledby="s-contents-h">
+          <header class="u-overlay__header">
+            <h2 id="s-contents-h" class="u-overlay__title">Contents</h2>
+          </header>
+          <!--filter:sheet-->
+          <nav class="u-grid s-contents__nav" aria-label="Sections"><!--nav--></nav>
+        </div>
+
+        <div class="s-find" id="find" role="group" aria-labelledby="find-h">
+          <h2 class="u-section-heading" id="find-h">Browse by task</h2>
+          <ul class="u-grid u-grid--fixed s-want">
+            <li>
+              <a href="#tags"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-tag" /></svg
+                ><span><strong>Listing status</strong><small>Active, pending and sold</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#property"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-house" /></svg
+                ><span><strong>Property cards</strong><small>Photos, price and key facts</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#forms"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-file-text" /></svg
+                ><span><strong>Offers & enquiries</strong><small>Fields, validation and uploads</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#search"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-search" /></svg
+                ><span><strong>Area search</strong><small>Search, filters and maps</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#dialog"
+                ><svg class="u-icon" aria-hidden="true">
+                  <use href="dist/icons.svg#u-icon-message-square" /></svg
+                ><span><strong>Decisions</strong><small>Confirmation and review</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#toast"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-check" /></svg
+                ><span><strong>Feedback & undo</strong><small>Notices and reversible actions</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#gallery"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-image" /></svg
+                ><span><strong>Photo galleries</strong><small>Images, floor plans and viewers</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+            <li>
+              <a href="#charts"
+                ><svg class="u-icon" aria-hidden="true"><use href="dist/icons.svg#u-icon-layout-grid" /></svg
+                ><span><strong>Charts & activity</strong><small>Measures, trends and timelines</small></span
+                ><span aria-hidden="true">→</span></a
+              >
+            </li>
+          </ul>
+          <p class="s-find__all">
+            <a href="docs/">Browse all components <span aria-hidden="true">&rarr;</span></a>
+          </p>
+        </div>
+
+        <section id="install" aria-labelledby="install-h">
+          <h2 id="install-h" class="s-h2">Install</h2>
+          <p class="s-step">Step 1 of 3</p>
+          <p class="s-prose">Install from the Git tag below. The npm package isn't published yet.</p>
+          <!--code:sh
+npm install --save-exact github:UniformChicago/design#v{{version}}
+-->
+          <p class="s-prose">
+            Copy <code class="u-code">node_modules/@uniformchicago/design/dist/</code> to your static
+            directory as <code class="u-code">design/</code>. Not using npm? Download
+            <code class="u-code">dist/</code> from the same tag.
+          </p>
+          <p class="s-next">Next: <a href="#usage">Your first component</a></p>
+        </section>
+
+        <section id="usage" aria-labelledby="usage-h">
+          <h2 id="usage-h" class="s-h2">Your first component</h2>
+          <p class="s-step">Step 2 of 3</p>
+          <p class="s-prose">Save this page next to the copied folder and open it.</p>
+          <!--code:html
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Your workspace</title>
+    <link rel="stylesheet" href="design/design.css" />
+  </head>
+  <body class="u-root">
+    <main class="u-panel">
+      <h1 class="u-title">Your workspace<span class="u-dot" aria-hidden="true"></span></h1>
+      <p>Your first Uniform page is ready.</p>
+    </main>
+  </body>
+</html>
+-->
+          <p class="s-next">Next: <a href="#start-theme">Theme it</a></p>
+        </section>
+
+        <section id="start-theme" aria-labelledby="start-theme-h">
+          <h2 id="start-theme-h" class="s-h2">Theme it</h2>
+          <p class="s-step">Step 3 of 3</p>
+          <a class="s-theme-invite u-panel u-sidebar" href="theme/">
+            <div class="u-stack">
+              <h3 class="s-theme-invite__title">Make it unmistakably yours.</h3>
+              <p class="s-prose">Your colors. Light and dark. Ready to use.</p>
+              <span class="u-button">Make your theme <span aria-hidden="true">→</span></span>
+            </div>
+            <svg class="s-theme-invite__art" viewBox="0 0 240 110" aria-hidden="true" focusable="false">
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+              <g class="s-theme-invite__swatch-group">
+                <rect class="s-theme-invite__swatch" x="85" y="20" width="70" height="70" rx="14" />
+              </g>
+            </svg>
+          </a>
+          <p class="s-next">Next: <a href="#find">Find a component</a></p>
+        </section>
+
+        <section id="color" aria-labelledby="color-h">
+          <h2 id="color-h" class="s-h2">Color</h2>
+          <p class="s-prose">
+            Every color role, drawn live: the chips follow this page's brand, light or dark setting and
+            contrast.
+          </p>
+          <!--colors-->
+        </section>
+
+        <section id="theme" aria-labelledby="theme-h">
+          <h2 id="theme-h" class="s-h2">Theme variables</h2>
+          <p class="s-prose">Making your own brand? Use the <a href="theme/">Theme builder</a>.</p>
+          <details class="s-fold">
+            <summary>Hover, press and focus variables</summary>
+            <div class="u-table-wrap">
+              <table class="u-table s-theme-table">
+                <thead>
+                  <tr>
+                    <th class="s-th-swatch">Preview</th>
+                    <th>Variable</th>
+                    <th>Usage</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <!--semantic-->
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </section>
+
+        <section id="type" aria-labelledby="type-h">
+          <h2 id="type-h" class="s-h2">Type</h2>
+          <p class="s-prose">Two self-hosted families. See them in use in the Typography specimen below.</p>
+          <ul class="u-grid s-type">
+            <!--fonts-->
+          </ul>
+        </section>
+
+        <section id="spacing" aria-labelledby="spacing-h">
+          <h2 id="spacing-h" class="s-h2">Spacing and radius</h2>
+          <ul class="s-scale" aria-label="Spacing scale">
+            <!--space-->
+          </ul>
+          <h3>Shared corners</h3>
+          <p class="s-prose">
+            Controls and surfaces use one smooth-corner primitive. Nested frames account for their border and
+            inset.
+          </p>
+          <!--example:corner-->
+          <p class="s-prose"><a href="docs/corner/">Corner primitive and nesting →</a></p>
+        </section>
+
+        <section id="assets" aria-labelledby="assets-h">
+          <h2 id="assets-h" class="s-h2">Assets</h2>
+          <p class="s-prose">
+            <a class="u-button" href="uniform-marks.zip" download>Download all</a>
+          </p>
+          <ul class="u-grid s-marks">
+            <!--marks-->
+          </ul>
+        </section>
+
+        <section id="buttons" aria-labelledby="buttons-h">
+          <h2 id="buttons-h" class="s-h2">Buttons</h2>
+          <!--example:buttons-->
+        </section>
+
+        <section id="context-menu" aria-labelledby="context-menu-h">
+          <h2 id="context-menu-h" class="s-h2">Context menus</h2>
+          <!--example:context-menu-->
+        </section>
+
+        <section id="navigation" aria-labelledby="navigation-h">
+          <h2 id="navigation-h" class="s-h2">Navigation</h2>
+          <p class="s-prose">
+            Mark the current page with <code class="u-code">aria-current="page"</code>; the style follows it.
+          </p>
+          <!--example:navigation-->
+        </section>
+
+        <section id="header-nav" aria-labelledby="header-nav-h">
+          <h2 id="header-nav-h" class="s-h2">Header navigation</h2>
+          <p class="s-prose">
+            The list is always visible without a script. With <code class="u-code">interactions.js</code>, a
+            header narrower than 36rem shows the menu button and opens the list below it; Escape, a link or a
+            press outside closes it.
+          </p>
+          <!--example:navbar-->
+        </section>
+
+        <section id="tabs" aria-labelledby="tabs-h">
+          <h2 id="tabs-h" class="s-h2">Tabs</h2>
+          <p class="s-prose">
+            Write the panels with their headings; the script builds the tabs from them. Without it, every
+            panel shows under its heading. Arrow keys move between tabs, Home and End go to the ends.
+          </p>
+          <!--example:tabs-->
+        </section>
+
+        <section id="breadcrumbs" aria-labelledby="breadcrumbs-h">
+          <h2 id="breadcrumbs-h" class="s-h2">Breadcrumbs</h2>
+          <p class="s-prose">In a narrow container only the parent shows, as a back link.</p>
+          <!--example:breadcrumbs-->
+        </section>
+
+        <section id="pagination" aria-labelledby="pagination-h">
+          <h2 id="pagination-h" class="s-h2">Pagination</h2>
+          <p class="s-prose">
+            On a phone the page numbers give way to the page status between Previous and Next.
+          </p>
+          <!--example:pagination-->
+        </section>
+
+        <section id="typography" aria-labelledby="typography-h">
+          <h2 id="typography-h" class="s-h2">Typography</h2>
+          <!--example:typography-->
+        </section>
+
+        <section id="tags" aria-labelledby="tags-h">
+          <h2 id="tags-h" class="s-h2">Tags</h2>
+          <!--example:tags-->
+        </section>
+
+        <section id="panels" aria-labelledby="panels-h">
+          <h2 id="panels-h" class="s-h2">Panels</h2>
+          <!--example:panels-->
+        </section>
+
+        <section id="callouts" aria-labelledby="callouts-h">
+          <h2 id="callouts-h" class="s-h2">Callouts</h2>
+          <!--example:callouts-->
+        </section>
+
+        <section id="facts" aria-labelledby="facts-h">
+          <h2 id="facts-h" class="s-h2">Facts</h2>
+          <!--example:facts-->
+        </section>
+
+        <section id="tables" aria-labelledby="tables-h">
+          <h2 id="tables-h" class="s-h2">Tables</h2>
+          <p class="s-prose">
+            The wrapper scrolls on narrow screens. Give it
+            <code class="u-code">tabindex="0" role="region" aria-label="…"</code> so keyboard users can reach
+            it.
+          </p>
+          <!--example:tables-->
+        </section>
+
+        <section id="empty" aria-labelledby="empty-h">
+          <h2 id="empty-h" class="s-h2">Empty state</h2>
+          <!--example:empty-->
+        </section>
+
+        <section id="skeleton" aria-labelledby="skeleton-h">
+          <h2 id="skeleton-h" class="s-h2">Skeletons</h2>
+          <p class="s-prose">
+            Placeholders in the shape of the content.
+            <code class="u-code">UniformInteractions.loading()</code>
+            shows them only after 400 ms and swaps them the moment the content arrives.
+          </p>
+          <p class="s-prose">
+            Content that replaces a skeleton arrives with one short fade and rise. Set
+            <code class="u-code">data-u-arrive</code> on the element that holds it, or let
+            <code class="u-code">loading()</code> do it. Replay runs only the arrival again.
+          </p>
+          <!--example:skeleton-->
+        </section>
+
+        <section id="progress" aria-labelledby="progress-h">
+          <h2 id="progress-h" class="s-h2">Progress and checks</h2>
+          <!--example:progress-->
+          <h3 class="u-group-label">Progress in a step list</h3>
+          <p class="s-prose">
+            Set <code class="u-code">--u-step-progress</code> (0 to 1) on the current step to fill its
+            connector, or use <code class="u-code">u-step-list--row</code> for a compact row of dots. The fill
+            is decoration: write the progress in words too.
+          </p>
+          <!--example:step-progress-->
+        </section>
+
+        <section id="activity" aria-labelledby="activity-h">
+          <h2 id="activity-h" class="s-h2">Activity</h2>
+          <!--example:activity-->
+        </section>
+
+        <section id="forms" aria-labelledby="forms-h">
+          <h2 id="forms-h" class="s-h2">Forms</h2>
+          <p class="s-prose">
+            Wrap or associate every control with its label. Mark a form
+            <code class="u-code">data-u-validate</code> and the script shows an error summary on submit,
+            clears errors as they are fixed and parses numbers in the page language; without it the browser
+            and your server validate. Submit this one empty to see it.
+          </p>
+          <!--example:forms-->
+        </section>
+
+        <section id="choices" aria-labelledby="choices-h">
+          <h2 id="choices-h" class="s-h2">Choices and switches</h2>
+          <p class="s-prose">
+            Native radios drawn as a segmented control, checkboxes and radios inside their labels, and a
+            checkbox with <code class="u-code">role="switch"</code> for settings that apply at once.
+          </p>
+          <!--example:segmented-->
+          <!--example:choice-->
+          <!--example:switch-->
+        </section>
+
+        <section id="search" aria-labelledby="search-h">
+          <h2 id="search-h" class="s-h2">Search and combobox</h2>
+          <p class="s-prose">
+            A search field with a clear button, and a combobox that suggests areas and addresses while focus
+            stays in the field. Without scripts the combobox is a datalist input that submits.
+          </p>
+          <!--example:search-->
+          <!--example:combobox-->
+        </section>
+
+        <section id="dates" aria-labelledby="dates-h">
+          <h2 id="dates-h" class="s-h2">Dates</h2>
+          <!--example:date-->
+        </section>
+
+        <section id="sliders" aria-labelledby="sliders-h">
+          <h2 id="sliders-h" class="s-h2">Sliders</h2>
+          <!--example:sliders-->
+        </section>
+
+        <section id="select" aria-labelledby="select-h">
+          <h2 id="select-h" class="s-h2">Select controls</h2>
+          <!--example:select-->
+        </section>
+
+        <section id="file" aria-labelledby="file-h">
+          <h2 id="file-h" class="s-h2">File uploads</h2>
+          <!--example:file-->
+        </section>
+
+        <section id="sheet" aria-labelledby="sheet-h">
+          <h2 id="sheet-h" class="s-h2">Sheet and drawer</h2>
+          <p class="s-prose">
+            A bottom sheet you can drag on a phone, a drawer at the side on a wider screen, and ordinary
+            content on the page without a script. Escape, Back or the close button closes it.
+          </p>
+          <!--example:sheet-->
+        </section>
+
+        <section id="popover" aria-labelledby="popover-h">
+          <h2 id="popover-h" class="s-h2">Popovers and tooltips</h2>
+          <p class="s-prose">
+            A popover opens from its button with the native popover attribute. A tooltip describes a control
+            on hover and keyboard focus; never put something a person needs only in a tooltip.
+          </p>
+          <!--example:popover-->
+          <!--example:tooltip-->
+        </section>
+
+        <section id="toast" aria-labelledby="toast-h">
+          <h2 id="toast-h" class="s-h2">Toasts</h2>
+          <p class="s-prose">
+            <code class="u-code">UniformInteractions.toast(message, { undo, placement })</code> confirms an
+            action politely, with a real Undo button, in one of six spots in the window: no position math of
+            your own. It never takes focus.
+          </p>
+          <!--example:toast-->
+        </section>
+
+        <section id="dialog" aria-labelledby="dialog-h">
+          <h2 id="dialog-h" class="s-h2">Dialogs</h2>
+          <!--example:dialog-->
+        </section>
+
+        <section id="identity" aria-labelledby="identity-h">
+          <h2 id="identity-h" class="s-h2">Identity</h2>
+          <!--example:identity-->
+        </section>
+
+        <section id="property" aria-labelledby="property-h">
+          <h2 id="property-h" class="s-h2">Property cards</h2>
+          <!--example:property-->
+        </section>
+
+        <section id="charts" aria-labelledby="charts-h">
+          <h2 id="charts-h" class="s-h2">Charts</h2>
+          <!--example:charts-->
+        </section>
+
+        <section id="maps" aria-labelledby="maps-h">
+          <h2 id="maps-h" class="s-h2">Maps</h2>
+          <!--example:maps-->
+        </section>
+
+        <section id="gallery" aria-labelledby="gallery-h">
+          <h2 id="gallery-h" class="s-h2">Gallery</h2>
+          <p class="s-prose">
+            Listing photos as a hero, a swipeable strip in narrow containers, or every photo grouped by room.
+            Each photo is a link to its full-size file; with <code class="u-code">data-u-viewer</code> it
+            opens in the photo viewer: one photo at a time with a count on wide screens, a sheet of every
+            photo on phones. Use the arrow keys, Home and End in the viewer; Escape returns you to the photo.
+          </p>
+          <!--example:gallery-->
+        </section>
+
+        <section id="carousel" aria-labelledby="carousel-h">
+          <h2 id="carousel-h" class="s-h2">Carousel</h2>
+          <p class="s-prose">
+            One photo at a time on scroll snap, with previous and next buttons and a count once the script
+            runs. It opens the same viewer.
+          </p>
+          <!--example:carousel-->
+        </section>
+
+        <section id="hotspots" aria-labelledby="hotspots-h">
+          <h2 id="hotspots-h" class="s-h2">Plan hotspots</h2>
+          <p class="s-prose">
+            Numbered points on a floor or site plan, each opening its detail. Without JavaScript the list
+            beneath the plan is the content.
+          </p>
+          <!--example:hotspots-->
+        </section>
+
+        <section id="tour" aria-labelledby="tour-h">
+          <h2 id="tour-h" class="s-h2">Tour embed</h2>
+          <p class="s-prose">
+            A 3D tour or walkthrough behind your own poster: nothing from the tour's site loads until it is
+            started. Allow the tour's origin in <code class="u-code">frame-src</code>.
+          </p>
+          <!--example:tour-->
+        </section>
+        <section id="panorama" aria-labelledby="panorama-h">
+          <h2 id="panorama-h" class="s-h2">Look around</h2>
+          <!--example:panorama-->
+        </section>
+
+        <section id="releases" aria-labelledby="releases-h">
+          <h2 id="releases-h" class="s-h2">Releases</h2>
+          <p class="s-prose">
+            Each tagged release is a
+            <a href="https://github.com/UniformChicago/design/releases">GitHub Release</a> with notes; read
+            the <a href="https://github.com/UniformChicago/design/blob/main/CHANGELOG.md">changelog</a> before
+            you change the pinned tag.
+          </p>
+          <details class="s-fold">
+            <summary>Verify a download</summary>
+            <!--code:sh
+gh attestation verify uniform-design-{{version}}.tgz -R UniformChicago/design
+-->
+          </details>
+        </section>
+
+        <section id="licensing" aria-labelledby="licensing-h">
+          <h2 id="licensing-h" class="s-h2">Licensing</h2>
+          <ul class="u-grid u-grid--fixed s-licenses" role="list">
+            <li class="u-panel s-license">
+              <h3 class="u-group-label">Code</h3>
+              <p class="s-license__name">Apache-2.0</p>
+              <p class="s-prose">
+                Use, change and ship the CSS, scripts and tokens in any product, commercial too. Keep the
+                notice.
+              </p>
+              <a class="s-license__link" href="https://github.com/UniformChicago/design/blob/main/LICENSE"
+                >Read the license</a
+              >
+            </li>
+            <li class="u-panel s-license">
+              <h3 class="u-group-label">Brand marks</h3>
+              <p class="s-license__name">All rights reserved</p>
+              <p class="s-prose">
+                The Uniform names, logos, wordmarks and icons are not part of the open license. Ship your own
+                brand instead.
+              </p>
+              <a
+                class="s-license__link"
+                href="https://github.com/UniformChicago/design/blob/main/LICENSE-BRAND"
+                >Read LICENSE-BRAND</a
+              >
+            </li>
+            <li class="u-panel s-license">
+              <h3 class="u-group-label">Fonts</h3>
+              <p class="s-license__name">SIL Open Font License</p>
+              <p class="s-prose">
+                Public Sans and IBM Plex Mono ship with the kit and can be used, embedded and redistributed.
+              </p>
+              <a
+                class="s-license__link"
+                href="https://github.com/UniformChicago/design/blob/main/brand/fonts/OFL-PublicSans.txt"
+                >Read the font license</a
+              >
+            </li>
+          </ul>
+          <p class="u-hint">
+            The bundled map and icon libraries keep their own licenses, shipped beside them in
+            <code class="u-code">dist/vendor/</code>.
+          </p>
+        </section>
+
+        <footer class="s-foot">
+          <p class="u-meta">Uniform Design v{{version}} · © 2026 Uniform Real Estate LLC</p>
+        </footer>
+      </main>
+    </div>
+    <p class="u-sr" role="status" id="s-status"></p>
+    <script type="module" src="shell.js"></script>
+    <script src="dist/interactions.js" defer></script>
+    <script type="module" src="docs.js"></script>
+    <script src="dist/map-list.js" defer></script>
+    <script src="dist/maplibre.js" defer></script>
+    <script type="module" src="map-demo.js"></script>
+  </body>
+</html>

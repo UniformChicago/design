@@ -1,0 +1,74 @@
+/* A deliberately hostile host theme: the element and class rules CMS themes commonly ship. */
+* {
+  box-sizing: content-box;
+}
+body {
+  font:
+    18px/1.8 Georgia,
+    serif;
+  color: #333;
+  background: #fafafa;
+}
+a {
+  color: #e91e63;
+  text-decoration: none;
+  border-bottom: 2px solid;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Comic Sans MS", cursive;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin: 2em 0;
+  color: purple;
+}
+p {
+  margin: 0 0 2em;
+  font-size: 20px;
+}
+ul,
+ol {
+  list-style: square;
+  padding-left: 3em;
+  margin: 1em;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin-left: 4em;
+}
+button,
+input,
+select,
+textarea {
+  font: 14px Arial;
+  text-transform: uppercase;
+  padding: 20px;
+  border: 3px solid red;
+  border-radius: 0;
+  background: yellow;
+  box-shadow: 0 0 5px black;
+}
+label {
+  display: inline;
+  font-style: italic;
+}
+table {
+  border: 5px double;
+  border-collapse: separate;
+}
+td,
+th {
+  padding: 30px;
+  border: 1px solid;
+  text-align: center;
+}
+span {
+  letter-spacing: 0.1em;
+}
+.entry-content button {
+  margin: 10px;
+}

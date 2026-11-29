@@ -1,0 +1,76 @@
+/* Empty state: why a collection has nothing to show and what to do next. Three situations, each with its own
+   words: nothing yet, no matches for a filter, and a request that failed (u-empty--failure). An optional
+   icon (svg.u-icon) sits above the heading. */
+.u-empty {
+  display: grid;
+  justify-items: center;
+  gap: var(--u-space-2);
+  padding: var(--u-space-5);
+  text-align: center;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface-muted);
+  overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-empty {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-empty p {
+  margin: 0;
+  max-inline-size: 40ch;
+}
+
+.u-empty > .u-icon {
+  inline-size: 2rem;
+  block-size: 2rem;
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-empty .u-heading,
+.u-empty .u-section-heading {
+  color: var(--u-color-on-surface);
+  margin: 0;
+  font-size: var(--u-font-size-section);
+}
+
+/* An empty state inside a section keeps the outline's order: its heading is a step smaller than the section's. */
+.u-empty :is(h3, h4, h5, h6).u-section-heading {
+  font-size: var(--u-font-size-heading);
+}
+
+.u-empty .u-button,
+.u-empty .u-actions {
+  margin-block-start: var(--u-space-2);
+}
+
+/* A request that failed is not an empty collection: the danger role marks the outline and the heading,
+   and the words say what happened and offer the retry. The heading carries the danger status marker, so
+   the failure never rests on color alone. */
+.u-empty--failure {
+  border-color: var(--u-color-danger);
+}
+
+.u-empty--failure .u-heading,
+.u-empty--failure .u-section-heading {
+  color: var(--u-color-danger);
+}
+
+/* The marker is the one shared status marker (components/src/theme.css); the heading only spaces it. */
+.u-empty--failure :is(.u-heading, .u-section-heading)::before {
+  margin-inline-end: var(--u-space-2);
+  vertical-align: -0.2em;
+}
+
+.u-empty--compact {
+  padding: var(--u-space-3);
+}
+.u-empty--section {
+  min-block-size: 16rem;
+  align-content: center;
+}

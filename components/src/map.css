@@ -1,0 +1,837 @@
+/* Property search: the map-and-list layout. A compact app bar (search, filter chips, the result headline and the
+   shortlist count) sits over a full-height layout. From 64em (a laptop) the list of listing cards
+   (u-card--horizontal) sits beside a map; selecting a home opens details in the results pane while the map stays visible. On a phone or
+   a tablet it is one or the other: a pinned Map | List switch in thumb reach chooses, the map shows only its
+   markers once it is live (a marker opens the home's details), and the details are the kit's sheet. */
+/* The custom element wraps the static markup and adds no box of its own. */
+u-map-list {
+  display: block;
+}
+
+[data-u-map-list] {
+  --u-map-height: clamp(22rem, calc(100dvh - 18rem), 60rem);
+  position: relative;
+}
+
+/* ---- App bar ---------------------------------------------------------------------------------------------- */
+.u-map__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-3) var(--u-space-4);
+  margin-block: 0 var(--u-space-4);
+}
+
+/* The bar's controls have no label of their own above them: the field's label gap goes. */
+.u-map__bar .u-field,
+.u-map__bar .u-field > :is(input, .u-select) {
+  margin: 0;
+}
+
+.u-map__search {
+  flex: 1 1 11rem;
+  max-inline-size: 18rem;
+  min-inline-size: 0;
+}
+
+.u-map__chips {
+  display: flex;
+  flex-wrap: nowrap;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-inline-size: 0;
+}
+
+.u-map__chip,
+.u-map__chips > .u-button {
+  flex: 0 0 auto;
+}
+
+.u-map__tally {
+  display: flex;
+  align-items: baseline;
+  gap: var(--u-space-4);
+  margin-inline-start: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.u-map__tally > p {
+  margin: 0;
+}
+
+.u-map__headline {
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+}
+
+.u-map__shortlist {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+.u-map__shortlist strong {
+  color: var(--u-color-on-surface);
+}
+
+.u-map__note {
+  margin-block: var(--u-space-3) 0;
+}
+
+/* ---- Layout ----------------------------------------------------------------------------------------------- */
+.u-map__layout {
+  display: grid;
+  grid-template-columns: min(28rem, 42%) minmax(0, 1fr);
+  position: relative;
+  gap: var(--u-space-4);
+  align-items: stretch;
+  block-size: var(--u-map-height);
+  min-block-size: 0;
+}
+
+.u-map__results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  /* The list snaps gently on the block axis; the phone peek row below snaps on the inline one instead. */
+  scroll-snap-type: y proximity;
+  /* Native scrolling without scrollbar chrome: every card is focusable, so keyboard reach never depends on it. */
+  scrollbar-width: none;
+  min-block-size: 0;
+  align-content: start;
+  display: grid;
+  /* Rows are as tall as their cards: a fixed-height list scrolls, it never squeezes a card. */
+  grid-auto-rows: max-content;
+  gap: var(--u-space-3);
+}
+
+.u-map__results::-webkit-scrollbar {
+  display: none;
+}
+
+/* The stage owns map wiring; desktop selection is positioned over the results pane. */
+.u-map__stage {
+  position: relative;
+  min-inline-size: 0;
+  min-block-size: 0;
+  display: flex;
+}
+
+.u-map__surface {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  min-inline-size: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  overflow: hidden;
+  background: var(--u-state-hover-layer);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map__surface {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-map__canvas {
+  position: relative;
+  flex: 1;
+  min-block-size: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.u-map__canvas[data-u-obscured="true"] {
+  visibility: hidden;
+}
+
+.u-map__surface .u-map-state {
+  position: absolute;
+  inset: 0;
+  z-index: var(--u-z-float);
+  background: var(--u-state-hover-layer);
+  /* Only the card takes presses: details open beside it stay reachable. */
+  pointer-events: none;
+}
+
+.u-map__surface .u-map-state__card {
+  pointer-events: auto;
+}
+
+/* Loading keeps the map in view with only the progress track; the full card is for errors. */
+.u-map__surface[data-u-state="loading"] [data-u-map-notice] {
+  padding: 0;
+  background: none;
+  pointer-events: none;
+  /* A progress track is not a scroll region: the reduced card never scrolls (and so needs no tab stop). */
+  overflow: hidden;
+}
+
+/* The static placeholder's markers. */
+.u-map__canvas a rect {
+  fill: var(--u-color-surface);
+  stroke: var(--u-color-primary);
+  stroke-width: 2;
+}
+
+.u-map__canvas a text {
+  fill: var(--u-color-on-surface);
+  font: 600 var(--u-font-size-body) var(--u-font-sans);
+}
+
+.u-map__canvas a:is(:focus-visible, [aria-current="true"]) rect {
+  stroke-width: 5;
+}
+
+.u-map__canvas a[data-u-preview="true"] rect {
+  stroke-width: 4;
+}
+
+.u-map__canvas a[aria-current="true"] rect {
+  fill: var(--u-color-on-surface);
+  stroke: var(--u-color-on-surface);
+}
+
+.u-map__canvas a[aria-current="true"] text {
+  fill: var(--u-color-surface);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-map__canvas a:hover rect {
+    stroke-width: 5;
+  }
+}
+
+.u-map__canvas a:active rect {
+  stroke-width: 5;
+  fill: var(--u-state-pressed-layer);
+}
+
+/* A result that is previewed from the map. */
+.u-map__results .u-card[data-u-preview="true"] {
+  border-color: var(--u-color-primary);
+}
+
+/* Rows: a card needs its photo and about 12rem of details side by side. */
+.u-map__results .u-card--horizontal > .u-card__body {
+  flex-basis: 12rem;
+}
+
+/* Compact rows: the price leads at a size a list can repeat; the status tag sits beside it when it fits. */
+.u-map__results .u-card__price {
+  font-size: var(--u-font-size-section);
+}
+
+.u-map__results .u-card__body {
+  gap: var(--u-space-1);
+}
+
+.u-map__results > .u-card {
+  scroll-snap-align: start;
+}
+
+.u-map__results .u-empty {
+  align-self: start;
+}
+
+/* The list stands alone when no map source works: its message sits above the results. */
+.u-map__list-only {
+  margin-block-end: var(--u-space-4);
+}
+
+.u-map__list-only ~ .u-map__layout {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.u-map__list-only ~ .u-map__layout .u-map__stage {
+  display: none;
+}
+
+/* ---- Details ---------------------------------------------------------------------------------------------- */
+.u-map__selection {
+  margin: 0;
+}
+
+.u-map__sheet > [data-u-selection-empty] {
+  margin: 0;
+}
+
+.u-map__detail {
+  display: grid;
+  gap: var(--u-space-4);
+}
+
+.u-map__photos {
+  margin: 0;
+}
+
+/* The sheet's photos open the viewer and are its whole photo experience: each fills the strip. */
+.u-map__sheet .u-gallery[data-u-viewer] .u-gallery__photos > figure:not(:only-child) {
+  flex-basis: 100%;
+}
+
+.u-map__summary {
+  display: grid;
+  gap: var(--u-space-2);
+}
+
+.u-map__summary > p {
+  margin: 0;
+}
+
+.u-map__summary .u-card__price {
+  font-size: var(--u-font-size-section);
+}
+
+.u-map__detail .u-gallery__photos img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.u-map__layout-line {
+  font-variant-numeric: tabular-nums;
+}
+
+/* From 64em the details replace the results pane; the map remains mounted and visible. */
+@media (min-width: 64em) {
+  .u-map__views,
+  .u-map__dismiss {
+    display: none;
+  }
+  /* A row's photo fills the card's height beside the details: no empty strip under it. */
+  .u-map__results .u-card--horizontal > .u-card__media {
+    align-self: stretch;
+    aspect-ratio: auto;
+    min-block-size: 7rem;
+  }
+  .u-map__stage {
+    position: static;
+  }
+  .u-map__selection {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: min(28rem, 42%);
+    z-index: var(--u-z-float);
+    min-inline-size: 0;
+    display: flex;
+  }
+  .u-map__selection:not([data-u-open="true"]) {
+    display: none;
+  }
+  /* Selection takes the results pane. Geography and the map camera stay in place. */
+  .u-map__layout:has(.u-map__selection[data-u-open="true"]) > .u-map__results {
+    visibility: hidden;
+  }
+  .u-map__selection > .u-map__sheet {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-inline-size: 0;
+    min-block-size: 0;
+    overflow: hidden;
+    box-sizing: border-box;
+    padding: var(--u-space-4) var(--u-space-5) var(--u-space-5);
+    border: 1px solid var(--u-color-border);
+    --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+    background: var(--u-color-surface-raised);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-map__selection > .u-map__sheet {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+  .u-map__sheet > .u-map__detail {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
+  }
+  .u-map__sheet > * {
+    flex-shrink: 0;
+  }
+  .u-map__sheet > .u-overlay__header {
+    flex: none;
+    margin-block: 0 var(--u-space-4);
+    background: var(--u-overlay-surface);
+  }
+  .u-map__sheet > .u-overlay__footer {
+    margin-block-start: auto;
+  }
+}
+
+/* Phones: the details are a real u-sheet (sheet.css, interactions/parts/sheet.js): the script wraps the sheet
+   in its dialog where it is written, so the section is only its place-holder, and it brings the snap positions,
+   the grab handle, the close button and the inert page. Only the look of the content is the map's. */
+@media (max-width: 63.99em) {
+  [data-u-map-back] {
+    display: none;
+  }
+  .u-map__selection:has(> .u-sheet__dialog) {
+    display: contents;
+  }
+  /* Without the sheet script there is no dialog to open: the details stay out of the map's row instead of
+     squeezing the map beside them. */
+  .u-map__selection:not(:has(> .u-sheet__dialog)) {
+    display: none;
+  }
+  .u-map__selection .u-sheet__dialog > .u-map__sheet {
+    display: flex;
+    flex-direction: column;
+    padding-block-end: env(safe-area-inset-bottom);
+    --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-left));
+    --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-right));
+  }
+  .u-map__selection .u-sheet__dialog > .u-map__sheet > .u-overlay__header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: var(--u-z-sticky);
+    background: var(--u-overlay-surface);
+  }
+  .u-map__selection .u-sheet__dialog > .u-map__sheet:dir(rtl) {
+    --u-sheet-inset-start: max(var(--u-space-5), env(safe-area-inset-right));
+    --u-sheet-inset-end: max(var(--u-space-5), env(safe-area-inset-left));
+  }
+  .u-map__sheet > * {
+    flex-shrink: 0;
+  }
+  .u-map__sheet .u-gallery {
+    /* A fixed 100% width would only slide left under the negative margin; auto lets the photos reach the edges. */
+    inline-size: auto;
+    margin-inline: calc(var(--u-space-5) * -1);
+  }
+
+  /* Map first, with the Map | List switch pinned over its bottom edge. */
+  [data-u-map-list] {
+    --u-map-height: clamp(26rem, calc(100dvh - 22rem - var(--u-space-3)), 60rem);
+  }
+  .u-map__bar {
+    gap: var(--u-space-2) var(--u-space-3);
+    margin-block-end: var(--u-space-3);
+  }
+  .u-map__search {
+    flex-basis: 100%;
+    max-inline-size: none;
+  }
+  .u-map__chips {
+    flex: 1 1 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-block-end: var(--u-space-1);
+  }
+  .u-map__chips::-webkit-scrollbar {
+    display: none;
+  }
+  .u-map__tally {
+    flex: 1 1 100%;
+    margin-inline-start: 0;
+    justify-content: space-between;
+  }
+  .u-map__layout {
+    grid-template-columns: minmax(0, 1fr);
+    position: relative;
+  }
+  .u-map__layout[data-u-view="list"] .u-map__stage {
+    /* The inline details dialog lives here too: hiding the stage would hide its open sheet. */
+    display: contents;
+  }
+  .u-map__layout[data-u-view="list"] .u-map__surface {
+    display: none;
+  }
+  .u-map__layout[data-u-view="list"] .u-map__results {
+    padding-block-end: 4.5rem;
+  }
+  /* The Map | List switch is pinned at the bottom of the screen, where a thumb rests. */
+  .u-map__views {
+    position: absolute;
+    inset-block-end: var(--u-space-3);
+    inset-inline: 0;
+    inline-size: fit-content;
+    margin-inline: auto;
+    z-index: var(--u-z-sticky);
+    box-shadow: var(--u-elevation-3);
+  }
+}
+
+/* The arrow after "View results" points in the reading direction. */
+.u-map__arrow {
+  display: inline-block;
+}
+
+.u-map__arrow:dir(rtl) {
+  /* lint-allow physical: mirrors the arrow glyph under :dir(rtl) */
+  transform: scaleX(-1);
+}
+
+/* Names the 1.0 migration map still points old pages at (build/renames-1.0.json): their place only. */
+.u-map__toolbar {
+  margin-block: 0 var(--u-space-4);
+}
+
+.u-map__guide {
+  margin-block-start: var(--u-space-5);
+}
+
+.u-map__review {
+  margin-block-end: var(--u-space-5);
+}
+
+/* The details' close control: the family header's own close button, at the inline end. */
+.u-map__dismiss {
+  margin-inline-start: auto;
+}
+
+/* The selected photo travels between the pin or card, the details, the viewer and the home's page. The site shell
+   switches page transitions off; this one name opts back in, for people who have not asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (view-transition-name: none) {
+    ::view-transition-group(u-photo),
+    ::view-transition-old(u-photo),
+    ::view-transition-new(u-photo) {
+      animation: revert !important;
+    }
+  }
+}
+
+@media (min-width: 64em) {
+  [data-u-map-back] {
+    flex: none;
+    margin-inline-start: auto;
+  }
+  .u-map__sheet > .u-overlay__header {
+    align-items: flex-start;
+    gap: var(--u-space-3);
+  }
+}
+
+/* Photos and facts form one continuous document, with actions outside its scroll viewport. */
+.u-map__sheet > .u-map__detail {
+  position: relative;
+  display: block;
+  overflow-y: auto;
+  scroll-snap-type: none;
+  overscroll-behavior: contain;
+  min-inline-size: 0;
+  /* Content that scrolls under the footer fades out instead of being cut mid-line; the end padding keeps the
+     last line clear of the fade, so nothing is dimmed once it is scrolled to the end. */
+  padding-block-end: var(--u-space-5);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u-space-5)), transparent);
+}
+.u-map__detail > .u-map__photos,
+.u-map__detail > .u-map__summary {
+  box-sizing: border-box;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  margin: 0;
+}
+.u-map__detail > .u-map__photos {
+  block-size: auto;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  min-block-size: 0;
+}
+.u-map__detail > .u-map__photos .u-gallery__photos {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 0;
+}
+.u-map__detail > .u-map__photos .u-gallery__photos > figure {
+  block-size: 100%;
+  aspect-ratio: auto;
+}
+.u-map__detail > .u-map__summary {
+  min-block-size: 0;
+  padding-block: var(--u-space-3);
+}
+@media (min-width: 64em) {
+  .u-map__selection > .u-map__sheet > .u-map__detail {
+    flex: 1 1 0;
+    min-block-size: 0;
+  }
+  .u-map__sheet > .u-overlay__header {
+    position: relative;
+    inset-block-start: auto;
+  }
+  .u-map__sheet > .u-overlay__footer {
+    position: relative;
+    inset-block-end: auto;
+    margin-block-start: 0;
+    padding-block-start: var(--u-space-3);
+  }
+}
+@media (max-width: 63.99em) {
+  /* Photo first on a phone: the details reach out to the 16px page gutter, past the sheet's own padding, and
+     the facts step back in so they still line up with the title. */
+  .u-map__sheet > .u-map__detail {
+    block-size: min(52dvh, 28rem);
+    flex: none;
+    margin-inline: calc(var(--u-space-4) - var(--u-overlay-pad));
+    /* At its top a downward drag passes to the sheet, so the finger can still pull the sheet down and away. */
+    overscroll-behavior-y: auto;
+  }
+}
+/* A tablet keeps the map with a peek row of compact cards over its bottom edge, above the pinned switch; a
+   phone has room for one or the other, so its map view is the map alone. */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .u-map__layout[data-u-view="both"] .u-map__stage {
+    grid-area: 1 / 1;
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results {
+    grid-area: 1 / 1;
+    align-self: end;
+    z-index: var(--u-z-float);
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 0 var(--u-space-3);
+    /* Clear of the pinned Map | List switch (its touch height, its inset and a gap). */
+    margin-block-end: calc(var(--u-target-coarse) + var(--u-space-5) * 2);
+    scroll-padding-inline: var(--u-space-3);
+    gap: var(--u-space-3);
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
+    /* A flex row (the Playground's preview frame makes one) gives each card its own width. */
+    flex: 0 0 86%;
+    min-inline-size: 0;
+    --u-card-ratio: 16 / 7;
+    scroll-snap-align: start;
+    background: var(--u-color-surface-raised);
+    box-shadow: var(--u-elevation-2);
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-empty {
+    grid-column: 1;
+    background: var(--u-color-surface-raised);
+    box-shadow: var(--u-elevation-2);
+    padding: var(--u-space-4);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-map__layout[data-u-view="both"] .u-map__results > .u-empty {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-card {
+    display: grid;
+    grid-template-columns: 32% minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .u-map__layout[data-u-view="both"] .u-map__results > .u-card > .u-card__media {
+    inline-size: 100%;
+    block-size: 100%;
+    min-inline-size: 0;
+    aspect-ratio: auto;
+    align-self: stretch;
+  }
+  .u-map__layout[data-u-view="both"] .u-card__body {
+    padding: var(--u-space-3);
+    gap: var(--u-space-2);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__price {
+    font-size: var(--u-font-size-heading);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__title {
+    font-size: var(--u-font-size-body);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__facts {
+    gap: var(--u-space-1) var(--u-space-2);
+  }
+  .u-map__layout[data-u-view="both"] .u-card__facts > li + li::before {
+    content: none;
+  }
+  .u-map__layout[data-u-view="both"] .u-card__meta {
+    font-size: var(--u-font-size-small);
+  }
+}
+/* A phone: map or list, never both. Once the map is live the map view shows only the map and its markers;
+   until then (loading, failed, or no script) the cards stay under it, so the homes are always reachable. */
+@media (max-width: 47.99em) {
+  .u-map__layout[data-u-view="both"]:has(.u-map__surface[data-u-state="ready"]) .u-map__results {
+    display: none;
+  }
+}
+/* A tablet shows the details in the sheet's side drawer (48em to 64em): they fill its height, so the actions
+   sit at its foot. */
+@media (min-width: 48em) and (max-width: 63.99em) {
+  .u-map__sheet > .u-map__detail {
+    flex: 1 1 0;
+    block-size: auto;
+    min-block-size: 0;
+  }
+  .u-map__detail > .u-map__photos {
+    margin-inline: 0;
+    inline-size: 100%;
+  }
+  .u-map__detail > .u-map__summary {
+    padding-inline: calc(var(--u-overlay-pad) - var(--u-space-4));
+  }
+}
+
+/* Reserve a compact title row and a stable action footer, clear of the property content. */
+@media (min-width: 64em) {
+  .u-map__selection > .u-map__sheet {
+    padding: var(--u-space-3);
+  }
+  .u-map__sheet > .u-overlay__header {
+    align-items: center;
+    padding: 0;
+    margin: 0 0 var(--u-space-2);
+    min-block-size: var(--u-target-coarse);
+  }
+  .u-map__sheet > .u-overlay__header .u-overlay__title {
+    font-size: var(--u-font-size-body);
+  }
+  .u-map__sheet > .u-overlay__footer {
+    position: static;
+    z-index: var(--u-z-float);
+    max-inline-size: 100%;
+    margin: 0;
+    padding: var(--u-space-2);
+    gap: var(--u-space-2);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+    --u-glass-radius: var(--u-corner-radius);
+    box-sizing: border-box;
+    box-shadow: none;
+    border-block-start: 1px solid var(--u-color-border);
+    background: var(--u-color-surface-raised);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-map__sheet > .u-overlay__footer {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+  .u-map__sheet > .u-overlay__footer .u-button {
+    min-block-size: var(--u-target-coarse);
+    font-size: var(--u-font-size-small);
+    padding-inline: var(--u-space-3);
+  }
+  .u-map__detail > .u-map__summary {
+    padding-block-end: var(--u-space-4);
+  }
+}
+
+/* Format trial: separate location context, search and results rather than presenting one long toolbar. */
+.u-map__heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--u-space-4);
+  margin-block-end: var(--u-space-5);
+}
+.u-map__heading .u-page-title {
+  margin: var(--u-space-1) 0 0;
+  font-size: var(--u-font-size-display-1);
+  line-height: var(--u-line-height-snug);
+}
+.u-map__heading .u-group-label {
+  margin: 0;
+}
+.u-map__search {
+  max-inline-size: none;
+}
+.u-map__chips > [data-u-map-clear]:disabled {
+  display: none;
+}
+.u-map__results .u-card {
+  background: var(--u-color-surface);
+}
+.u-map__results .u-card__body {
+  padding: var(--u-space-3);
+  gap: var(--u-space-2);
+}
+.u-map__results .u-card__title {
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-snug);
+}
+.u-map__sheet > .u-overlay__header .u-overlay__title {
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
+}
+@media (max-width: 63.99em) {
+  .u-map__heading {
+    align-items: start;
+    margin-block-end: var(--u-space-4);
+  }
+  .u-map__heading .u-map__tally {
+    flex: none;
+    flex-direction: column;
+    align-items: end;
+    gap: var(--u-space-1);
+  }
+  .u-map__heading .u-page-title {
+    font-size: var(--u-font-size-section);
+  }
+  .u-map__chips {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+  .u-map__chip {
+    flex: 1 1 6rem;
+    min-inline-size: 0;
+  }
+  .u-map__chip :is(.u-select, select) {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+  .u-map__chip select {
+    font-size: var(--u-font-size-body);
+  }
+}
+
+/* At a phone peek, the price and facts answer the first question; the photo remains one scroll away. */
+@media (max-width: 47.99em) {
+  .u-map__sheet > .u-map__detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--u-space-3);
+  }
+  .u-map__detail > .u-map__summary {
+    flex: none;
+    padding-inline: var(--u-space-4);
+  }
+  .u-map__detail > .u-map__photos {
+    flex: none;
+  }
+}
+
+/* At peek, the essential facts fit completely above the stable actions; expand for the supporting text. */
+@media (max-width: 47.99em) {
+  .u-map__sheet[data-u-state="peek"] .u-map__summary {
+    order: -1;
+    gap: var(--u-space-1);
+    padding-block: 0;
+  }
+  .u-map__sheet[data-u-state="peek"]
+    :is([data-u-selection-kind], [data-u-selection-description], [data-u-selection-area]) {
+    display: none;
+  }
+}
+
+/* Short landscape screens and embedded demos still leave a real scroll viewport between title and actions. */
+@media (max-width: 63.99em) and (max-height: 36em) {
+  .u-map__selection .u-sheet__dialog > .u-map__sheet {
+    block-size: 100dvh;
+    min-block-size: 100dvh;
+  }
+  .u-map__sheet > .u-map__detail {
+    block-size: auto;
+    flex: 1 1 0;
+    min-block-size: 0;
+  }
+}

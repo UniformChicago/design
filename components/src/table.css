@@ -1,0 +1,406 @@
+/* Table. Two documented ways to fit a narrow screen, chosen per table:
+   - scroll (the default): the wrapper scrolls sideways, is a named region a keyboard can focus, and shows a
+     shadow on the edge that has more to scroll to:
+     <div class="u-table" tabindex="0" role="region" aria-label="Licensee registry"><table>…</table></div>
+   - stack (u-table--stack): below 40rem of the table's own width every row becomes a block of labeled lines. The
+     label of a cell is its data-u-label, written beside the header text so it works without scripts. */
+.u-table {
+  /* What the table sits on. The edge shadows are drawn under a cover of this color that scrolls away, so a table on a
+     raised panel names that surface. */
+  --u-table-surface: var(--u-color-surface);
+  --u-table-shadow: color-mix(
+    in srgb,
+    var(--u-color-on-surface) calc(var(--u-halo-opacity) * 200%),
+    transparent
+  );
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* Keeps .u-sr labels from widening the page. */
+  position: relative;
+  /* The sticky cells stack inside the table, not against the page. */
+  isolation: isolate;
+  /* lint-allow physical: gradients have no logical direction; the :dir(rtl) rule below mirrors them. */
+  background:
+    linear-gradient(to right, var(--u-table-surface) 30%, transparent) 0 0 / 2rem 100% no-repeat local,
+    linear-gradient(to left, var(--u-table-surface) 30%, transparent) 100% 0 / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, var(--u-table-shadow), transparent) 0 0 / 0.75rem 100% no-repeat,
+    radial-gradient(farthest-side at 100% 50%, var(--u-table-shadow), transparent) 100% 0 / 0.75rem 100%
+      no-repeat;
+}
+
+.u-table:dir(rtl) {
+  /* lint-allow physical: the mirror of the gradients above. */
+  background:
+    linear-gradient(to left, var(--u-table-surface) 30%, transparent) 100% 0 / 2rem 100% no-repeat local,
+    linear-gradient(to right, var(--u-table-surface) 30%, transparent) 0 0 / 2rem 100% no-repeat local,
+    radial-gradient(farthest-side at 100% 50%, var(--u-table-shadow), transparent) 100% 0 / 0.75rem 100%
+      no-repeat,
+    radial-gradient(farthest-side at 0 50%, var(--u-table-shadow), transparent) 0 0 / 0.75rem 100% no-repeat;
+}
+
+.u-panel .u-table {
+  --u-table-surface: var(--u-color-surface-raised);
+}
+
+.u-table:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+
+.u-table table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-table th,
+.u-table td {
+  text-align: start;
+  padding: var(--u-density-cell) var(--u-space-3);
+  border-bottom: 1px solid var(--u-color-border);
+  vertical-align: top;
+  /* A column keeps the room its longest word needs and the table scrolls sideways instead; breaking inside a word
+     is for the stacked cards below, whose width is fixed. */
+  overflow-wrap: normal;
+}
+
+.u-table th {
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+}
+
+.u-table thead th {
+  vertical-align: middle;
+}
+
+.u-table th:first-child,
+.u-table td:first-child {
+  padding-inline-start: 0;
+}
+
+.u-table tbody tr:last-child > :is(th, td),
+.u-table tbody tr:nth-last-child(1 of :not([hidden])) > :is(th, td) {
+  border-bottom: 0;
+}
+
+.u-table tbody th {
+  font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
+  color: var(--u-color-on-surface);
+}
+
+/* A number column: tabular figures, aligned at the end so the digits line up, kept on one line. */
+.u-table .u-table__num {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.u-table details {
+  min-width: 150px;
+}
+
+.u-table summary {
+  cursor: pointer;
+}
+
+/* An empty value keeps its place and says which kind of empty it is; the words come from UniformFormat. */
+.u-table [data-u-state="unknown"],
+.u-table [data-u-state="not-applicable"],
+.u-table [data-u-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* Sticky parts. The first column stays in view while the rest scrolls; the head stays while the body scrolls
+   inside a block size the wrapper is given (--u-table-max-block). */
+.u-table--sticky-col :is(th, td):first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: var(--u-z-raised);
+  padding-inline-end: var(--u-space-3);
+  background: var(--u-table-surface);
+  border-inline-end: 1px solid var(--u-color-border);
+}
+
+.u-table--sticky-head {
+  --u-table-max-block: 24rem;
+  max-block-size: var(--u-table-max-block);
+  overflow-y: auto;
+}
+
+.u-table--sticky-head thead th {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--u-z-float);
+  background: var(--u-table-surface);
+}
+
+.u-table--sticky-head.u-table--sticky-col thead th:first-child {
+  z-index: var(--u-z-sticky);
+}
+
+/* Sorting. The header cell carries aria-sort; the button inside it is the control. The arrow is drawn as a
+   shape (up, down, or both when the column is not sorted), so the state never rests on color. */
+.u-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  border: 0;
+  padding: 0;
+  min-height: var(--u-density-row);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-sort {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-sort::after {
+  content: "";
+  flex: none;
+  inline-size: 0.6rem;
+  block-size: 0.8rem;
+  background: currentcolor;
+  opacity: 0.45;
+  clip-path: polygon(50% 0, 100% 36%, 0 36%, 50% 0, 50% 100%, 0 64%, 100% 64%, 50% 100%);
+}
+
+[aria-sort="ascending"] > .u-sort::after {
+  opacity: 1;
+  clip-path: polygon(50% 12%, 100% 70%, 0 70%);
+}
+
+[aria-sort="descending"] > .u-sort::after {
+  opacity: 1;
+  clip-path: polygon(50% 88%, 100% 30%, 0 30%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-sort:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-sort:active {
+  background: var(--u-state-pressed-layer);
+}
+
+/* The sort button is a touch-size target; the header cell has that height (with its 1px rule) before the script adds it. */
+table[data-u-sortable] th[data-u-sort] {
+  block-size: calc(var(--u-density-row) + 2 * var(--u-density-cell) + 1px);
+}
+
+.u-table__detail {
+  width: var(--u-density-row);
+  min-height: var(--u-density-row);
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Rows that stand in for data: loading, empty, error, partial and offline. The words carry the state. */
+.u-table__status > td {
+  padding-block: var(--u-space-5);
+  text-align: center;
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-table__status[data-u-state="error"] > td,
+.u-table__status[data-u-state="partial"] > td {
+  color: var(--u-color-on-surface);
+  border-inline-start: 3px solid var(--u-color-border-strong);
+}
+
+/* An action in a status row (Try again) goes under the sentence, centered. */
+.u-table__status .u-button {
+  display: flex;
+  margin: var(--u-space-2) auto 0;
+}
+
+.u-table__skeleton {
+  display: block;
+  block-size: 0.75em;
+  inline-size: min(70%, 16rem);
+  margin-inline: auto;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-border);
+}
+
+@supports (corner-shape: squircle) {
+  .u-table__skeleton {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* Stack. The wrapper is the container, so the choice follows the width the table has, not the viewport. */
+.u-table--stack {
+  container-type: inline-size;
+  /* A size container has no width of its own: claim the line, or it collapses to zero inside a shrink-to-fit parent. */
+  inline-size: 100%;
+}
+
+@container (max-width: 40rem) {
+  /* The header row goes, except the sort control: the only way to order the rows, it becomes one full-width
+     sort row above the cards. */
+  .u-table--stack thead:has([aria-sort]) {
+    display: block;
+    margin-block-end: var(--u-space-3);
+  }
+
+  .u-table--stack thead:has([aria-sort]) tr {
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .u-table--stack thead:has([aria-sort]) th:not([aria-sort]) {
+    display: none;
+  }
+
+  .u-table--stack thead th[aria-sort] {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    border: 0;
+  }
+
+  .u-table--stack thead th[aria-sort] > .u-sort {
+    inline-size: 100%;
+    justify-content: space-between;
+    min-block-size: max(44px, var(--u-density-row));
+    padding-inline: var(--u-space-3);
+    border: 1px solid var(--u-color-border);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-table--stack thead th[aria-sort] > .u-sort {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+
+  .u-table--stack thead:not(:has([aria-sort])) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .u-table--stack :is(table, tbody, tr, th, td) {
+    display: block;
+  }
+
+  .u-table--stack :is(th, td) {
+    overflow-wrap: break-word;
+  }
+
+  /* Unlayered adopter rules outrank a layer, hence !important: a column geometry must not keep cards wide. */
+  .u-table--stack table {
+    min-inline-size: 0 !important;
+  }
+
+  .u-table--stack :is(th, td) {
+    inline-size: auto !important;
+  }
+
+  .u-table--stack tr {
+    margin-block-end: var(--u-space-3);
+    padding: var(--u-space-2) var(--u-space-3);
+    border: 1px solid var(--u-color-border);
+    --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-table--stack tr {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+
+  .u-table--stack :is(th, td) {
+    padding-inline: 0;
+    border-bottom: 0;
+  }
+
+  .u-table--stack tbody th {
+    padding-block-end: var(--u-space-1);
+  }
+
+  .u-table--stack td[data-u-label] {
+    display: grid;
+    grid-template-columns: minmax(5rem, 38%) minmax(0, 1fr);
+    justify-items: start;
+    gap: var(--u-space-3);
+    overflow-wrap: anywhere;
+  }
+
+  .u-table--stack td[data-u-label]::before {
+    content: attr(data-u-label);
+    color: var(--u-color-on-surface-muted);
+    font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+  }
+
+  /* The label is already the cell's column header in the table's semantics; keep it from being read twice. */
+  @supports (content: "a" / "b") {
+    .u-table--stack td[data-u-label]::before {
+      content: attr(data-u-label) / "";
+    }
+  }
+
+  .u-table--stack .u-table__num {
+    text-align: start;
+    white-space: normal;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-table {
+    border-inline: 1px solid CanvasText;
+  }
+
+  .u-sort::after {
+    background: CanvasText;
+    opacity: 1;
+  }
+
+  .u-table__skeleton {
+    background: GrayText;
+  }
+}
+
+/* A scrolling table takes keyboard focus (tabindex="0"), so it is a target: on a touch screen it is never
+   shorter than the touch size, even before its rows load. */
+@media (pointer: coarse) {
+  .u-table[tabindex] {
+    min-block-size: var(--u-target-coarse);
+  }
+}
+
+/* Secondary row text belongs with its primary value, not a browser-default paragraph apart. */
+.u-table :is(th, td) .u-hint {
+  margin-block: var(--u-space-1) 0;
+}
+
+@supports (corner-shape: squircle) {
+  .u-table__skeleton {
+    corner-shape: var(--u-corner-shape);
+  }
+}

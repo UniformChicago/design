@@ -1,52 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-u-brand="uniform">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Playground · Uniform Design</title>
     <meta
       name="description"
-      content="Try Uniform components, change their states, and make the HTML your own."
+      content="Pick an interface, try it in any theme and size, copy production-ready HTML."
     />
-    <script src="../theme.js"></script>
     <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="../dist/uniform.css" />
     <link rel="stylesheet" href="../dist/widgets.css" />
     <link rel="stylesheet" href="../shell.css" />
     <link rel="stylesheet" href="gallery.css" />
+    <script src="../theme.js"></script>
+    <script src="../dist/strings.js" defer></script>
+    <script src="../dist/interactions.js" defer></script>
     <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
   </head>
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <!--header-->
     <main id="main" class="g-main u-shell-layout u-shell-main">
-      <noscript
-        ><p class="u-callout">
-          Enable JavaScript to use the interactive preview, or <a href="../">browse the documentation</a>.
-        </p></noscript
-      >
+      <h1 class="u-sr">Playground</h1>
       <div class="g-workspace u-workbench" id="workspace">
-        <aside class="g-library" aria-label="Pattern library">
-          <p class="u-eyebrow g-library-heading">Start with an interface</p>
+        <aside class="g-library" aria-label="Interfaces">
           <label class="u-field g-mobile-starter" for="starter-picker"
-            >Starter<span class="u-select"
+            >Interface<span class="u-select"
               ><select id="starter-picker">
                 <!--starter-options-->
               </select></span
             ></label
           >
-          <div class="g-presets u-nav" id="presets" role="group" aria-label="Starter patterns">
+          <nav class="g-presets" id="presets" aria-label="Interfaces">
             <!--component-presets-->
-          </div>
+          </nav>
           <button
             type="button"
-            class="u-button u-button--quiet g-mobile-customize"
+            class="u-button u-button--quiet g-mobile-customize g-js"
             id="customize-toggle"
             aria-expanded="false"
             aria-controls="starter-settings"
           >
             Customize
           </button>
-          <div class="g-settings" id="starter-settings">
+          <div class="g-settings g-js" id="starter-settings">
             <div class="g-customize">
               <label class="u-field" for="variant"
                 >State
@@ -59,70 +57,161 @@
               <label class="u-field" for="sample-title"
                 >Heading <input id="sample-title" value="{{initial-title}}" type="text" maxlength="100"
               /></label>
-              <p class="u-hint">
-                Edits stay here while you explore other patterns. State and heading changes regenerate the
-                HTML.
-              </p>
             </div>
-            <p class="u-hint" id="preview-hint">
-              Live runs the example; edits use the script-free markup preview.
-            </p>
             <a class="g-doc-link" id="component-docs" href="../#tables"
               >Component reference <span aria-hidden="true">→</span></a
             >
           </div>
         </aside>
         <section class="g-stage" aria-label="Preview workspace">
-          <header class="g-toolbar">
+          <div class="g-toolbar">
             <div class="g-heading">
-              <h1 class="u-section-heading">Playground<span class="u-dot" aria-hidden="true"></span></h1>
-              <p class="u-hint">Explore, customize and copy a complete interface.</p>
+              <h2 class="u-heading" id="pattern-name">{{initial-name}}</h2>
+              <p class="u-hint" id="pattern-description">{{initial-description}}</p>
             </div>
-            <span id="preview-mode-label" class="u-sr" role="status">Interactive preview</span>
-            <div class="g-controls">
-              <div class="g-segment" role="group" aria-label="Preview mode">
-                <button type="button" data-preview-mode="live" aria-pressed="true">Live</button
-                ><button type="button" data-preview-mode="markup" aria-pressed="false">Markup</button>
-              </div>
-              <div class="g-segment" role="group" aria-label="Preview theme">
-                <button type="button" data-theme-choice="light" aria-pressed="false">Light</button
-                ><button type="button" data-theme-choice="dark" aria-pressed="true">Dark</button>
-              </div>
-              <div class="g-segment g-width" role="group" aria-label="Preview width">
-                <button type="button" data-width="desktop" aria-pressed="true">Desktop</button
-                ><button type="button" data-width="mobile" aria-pressed="false">Mobile</button>
-              </div>
+            <div class="g-controls g-js">
+              <fieldset class="u-segmented g-modes" id="mode-group">
+                <legend class="u-sr">Preview source</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="mode"
+                      value="live"
+                      data-preview-mode="live"
+                      checked
+                    /><span class="u-segmented__label">Live</span></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="mode"
+                      value="markup"
+                      data-preview-mode="markup"
+                    /><span class="u-segmented__label">Edited</span></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="u-segmented">
+                <legend class="u-sr">Preview theme</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="theme"
+                      value="light"
+                      data-theme-choice="light"
+                    /><span class="u-segmented__label">Light</span></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="theme"
+                      value="dark"
+                      data-theme-choice="dark"
+                    /><span class="u-segmented__label">Dark</span></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="u-segmented g-device-choice">
+                <legend class="u-sr">Preview device</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="device"
+                      value="desktop"
+                      data-device="desktop"
+                      checked
+                    /><span class="u-segmented__label">Desktop</span></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="device"
+                      value="mobile"
+                      data-device="mobile"
+                    /><span class="u-segmented__label">Mobile</span></label
+                  >
+                </div>
+              </fieldset>
+              <fieldset class="u-segmented g-sizes" id="size-group" hidden>
+                <legend class="u-sr">Device width</legend>
+                <div class="u-segmented__track">
+                  <label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="size"
+                      value="390"
+                      data-width="390"
+                      checked
+                    /><span class="u-segmented__label">390</span></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="size"
+                      value="768"
+                      data-width="768"
+                    /><span class="u-segmented__label">768</span></label
+                  ><label class="u-segmented__option"
+                    ><input
+                      class="u-segmented__input"
+                      type="radio"
+                      name="size"
+                      value="1280"
+                      data-width="1280"
+                    /><span class="u-segmented__label">1280</span></label
+                  >
+                </div>
+              </fieldset>
             </div>
-          </header>
-          <div class="g-canvas" id="canvas">
-            <iframe
-              id="live-preview"
-              height="640"
-              title="Interactive starter preview"
-              referrerpolicy="no-referrer"
-              src="{{initial-live}}"
-            ></iframe>
-            <iframe
-              hidden
-              id="preview"
-              height="640"
-              title="Live component preview"
-              referrerpolicy="no-referrer"
-              srcdoc=""
-            ></iframe>
+            <div class="g-actions g-js">
+              <button class="u-button" type="button" id="copy">
+                <span class="u-code-block__copy-label">Copy HTML</span>
+              </button>
+              <button class="u-button u-button--quiet" type="button" id="reset" disabled>Reset</button>
+            </div>
           </div>
-          <div class="g-preview-footer">
-            <span id="preview-caption">Record list</span><span>Built with Uniform CSS</span>
-          </div>
-          <details class="g-editor">
-            <summary>Edit HTML <span>Customize the markup</span></summary>
-            <div class="g-editor-bar">
-              <label for="editor">HTML</label>
-              <div>
-                <button class="u-button u-button--quiet" type="button" id="reset">Reset pattern</button
-                ><button class="u-button u-button--quiet" type="button" id="copy">Copy HTML</button>
+          <div class="g-stage-body">
+            <div class="g-viewport" id="viewport" tabindex="0" role="region" aria-label="Preview">
+              <p class="g-chip g-js" id="edit-chip" hidden>
+                <span>Showing your edits: Live is paused.</span>
+                <button type="button" class="u-button u-button--quiet" id="back-to-live">Back to Live</button>
+              </p>
+              <div class="g-canvas" id="canvas" data-stage="desktop" data-size="390">
+                <div class="g-device" id="device">
+                  <p class="g-device-label g-js" id="device-label" hidden></p>
+                  <iframe
+                    id="live-preview"
+                    height="640"
+                    title="Interactive starter preview"
+                    referrerpolicy="no-referrer"
+                    src="{{initial-live}}"
+                  ></iframe>
+                  <iframe
+                    hidden
+                    id="preview"
+                    height="640"
+                    title="Live component preview"
+                    referrerpolicy="no-referrer"
+                    srcdoc=""
+                  ></iframe>
+                </div>
               </div>
             </div>
+          </div>
+          <p class="g-note u-meta">
+            <span>Example data</span
+            ><span class="g-cue g-js" id="scroll-cue" aria-hidden="true" hidden>Scroll for more</span>
+          </p>
+          <details class="g-editor g-js">
+            <summary>Edit HTML</summary>
+            <label class="g-editor-label" for="editor">HTML</label>
             <textarea
               id="editor"
               aria-describedby="editor-hint"
@@ -131,10 +220,25 @@
               autocomplete="off"
             >
 <!--initial-code--></textarea>
-            <p id="editor-hint" class="u-hint">
+            <p id="editor-hint" class="u-sr">
               Updates as you type. Use HTML and Uniform classes; scripts and external resources are disabled.
             </p>
           </details>
+          <noscript>
+            <div class="g-nojs">
+              <p>
+                This pattern's HTML. <a href="{{initial-static}}">Open its full preview</a>, or choose another
+                interface from the list.
+              </p>
+              <div class="u-code-block">
+                <pre
+                  class="g-code"
+                  tabindex="0"
+                  aria-label="Example HTML"
+                ><code><!--initial-code--></code></pre>
+              </div>
+            </div>
+          </noscript>
         </section>
       </div>
       <p id="status" class="g-status u-meta" role="status" aria-live="polite"></p>
@@ -144,6 +248,15 @@
       </footer>
     </main>
     <script type="module" src="../shell.js"></script>
+    <script type="module" src="../docs-search.js"></script>
+    <dialog id="property-detail" class="u-dialog g-property" data-u-scroll-lock aria-label="Property details">
+      <header class="g-property-header">
+        <button type="button" class="u-button u-button--quiet" id="property-close" autofocus>
+          Close property details
+        </button>
+      </header>
+      <iframe id="property-frame" title="Property details"></iframe>
+    </dialog>
     <script type="module" src="playground.js"></script>
   </body>
 </html>

@@ -1,0 +1,102 @@
+/* Optional native-popover context menus; load after design.css. The opener is a .u-icon-button
+   (u-icon-button--overlay over a card), and u-context-trigger only marks it for the script. UniformInteractions.place
+   (the popover part) places the menu. */
+/* The opener's own rule: a tap or press on it never starts a zoom or a double-tap delay. */
+.u-context-trigger {
+  touch-action: manipulation;
+}
+
+.u-context-menu {
+  display: none;
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: 220px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: var(--u-space-1);
+  border: 1px solid var(--u-overlay-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-overlay-surface);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-overlay-shadow);
+  overscroll-behavior: contain;
+}
+
+@supports (corner-shape: squircle) {
+  .u-context-menu {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-context-menu [role="menuitem"] {
+  display: block;
+  width: 100%;
+  min-height: var(--u-density-row);
+  padding: var(--u-space-2) var(--u-space-3);
+  border: 0;
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: transparent;
+  color: inherit;
+  font: 400 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
+  text-align: start;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-context-menu [role="menuitem"] {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-context-menu [role="menuitem"]:focus-visible {
+  background: var(--u-state-hover-layer);
+}
+
+.u-context-menu [role="menuitem"]:disabled {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+}
+
+.u-context-menu:popover-open {
+  display: block;
+}
+
+@media (any-hover: hover) {
+  .u-context-menu [role="menuitem"]:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-context-menu [role="menuitem"]:active:not(:disabled) {
+  background: var(--u-state-pressed-layer);
+}
+
+/* Touch: each item is at least the coarse target tall. */
+@media (pointer: coarse) {
+  .u-context-menu [role="menuitem"] {
+    min-height: var(--u-target-coarse);
+  }
+}
+
+/* Forced colors drop the hover layer, so the focused item is outlined and the menu keeps its edge. */
+@media (forced-colors: active) {
+  .u-context-menu {
+    border-color: CanvasText;
+  }
+
+  .u-context-menu [role="menuitem"]:focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .u-context-menu [role="menuitem"]:disabled {
+    color: GrayText;
+  }
+}

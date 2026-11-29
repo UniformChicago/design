@@ -1,0 +1,267 @@
+/* Bounded workspace shared by editors and full application examples. */
+.u-workbench,
+.u-app.u-workbench {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  overflow: clip;
+}
+
+@supports (corner-shape: squircle) {
+  .u-workbench,
+  .u-app.u-workbench {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@media (max-width: 56.25em) {
+  .u-workbench,
+  .u-app.u-workbench {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Application patterns (preview). Layout and state styling remain usable without JS. */
+.u-app {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.u-app__nav {
+  padding: var(--u-space-6) var(--u-space-5);
+  border-inline-end: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
+}
+
+.u-app__nav nav {
+  margin-block: var(--u-space-7);
+}
+
+@media (max-width: 56.25em) {
+  .u-app {
+    grid-template-columns: 1fr;
+  }
+  .u-app__nav {
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--u-color-border);
+    padding: var(--u-space-4) var(--u-space-5);
+  }
+  .u-app__nav nav {
+    display: flex;
+    flex-wrap: wrap;
+    margin: var(--u-space-3) 0 0;
+  }
+  .u-app__nav > .u-meta {
+    display: none;
+  }
+}
+
+/* Author display rules must not reveal hidden workflow states or error messages. */
+.u-app [hidden] {
+  display: none;
+}
+
+/* Workflow identity and quieter utility controls. */
+.u-root .u-app__brand {
+  display: inline-grid;
+  gap: var(--u-space-3);
+  text-decoration: none;
+}
+
+.u-app__brand img {
+  display: block;
+  max-width: 100%;
+}
+
+.u-app__brand span {
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+}
+
+/* Each wordmark is shown by the mode it was drawn for. The choice rides the same inherited mode toggles the
+   color roles use (an empty --u-mode-dark in light mode, an empty --u-mode-light in dark mode, the other
+   one guaranteed-invalid), so the nearest data-u-theme ancestor wins, whatever order the stylesheets load
+   in, and a page with no setting follows the device. */
+.u-app__brand .u-app__brand-dark {
+  display: var(--u-mode-dark, none) var(--u-mode-light, block);
+}
+
+.u-app__brand .u-app__brand-light {
+  display: var(--u-mode-dark, block) var(--u-mode-light, none);
+}
+
+.u-app .u-panel {
+  padding: var(--u-space-4);
+}
+
+.u-app .u-columns > aside .u-panel {
+  background: transparent;
+}
+
+.u-app .u-field select {
+  cursor: pointer;
+}
+
+@media (max-width: 33.75em) {
+  .u-app .u-panel {
+    padding: var(--u-space-5);
+  }
+}
+
+.u-app__mobile-nav {
+  display: none;
+}
+
+@media (max-width: 56.25em) {
+  .u-app__nav .u-app__desktop-nav {
+    display: none;
+  }
+  .u-app__mobile-nav {
+    display: block;
+    margin-top: var(--u-space-4);
+    border-top: 1px solid var(--u-color-border);
+  }
+  .u-app__mobile-nav summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: var(--u-density-control);
+    cursor: pointer;
+    list-style: none;
+    color: var(--u-color-on-surface);
+    font-size: var(--u-font-size-small);
+    font-weight: 600;
+  }
+  .u-app__mobile-nav summary::-webkit-details-marker {
+    display: none;
+  }
+  .u-app__mobile-nav summary::after {
+    content: "+";
+    font-size: var(--u-font-size-section);
+    font-weight: 400;
+  }
+  .u-app__mobile-nav[open] summary::after {
+    content: "−";
+  }
+  .u-app__nav .u-app__mobile-nav nav {
+    display: grid;
+    margin: 0 0 var(--u-space-3);
+  }
+}
+
+/* Utility controls share the compact mobile masthead. */
+.u-app__utility {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  border-top: 1px solid var(--u-color-border);
+  padding-top: var(--u-space-3);
+}
+
+.u-app__utility-label {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+}
+
+@media (min-width: 56.3125em) {
+  .u-app__nav {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+  }
+  .u-app__nav .u-app__desktop-nav {
+    margin-block: var(--u-space-6);
+  }
+}
+
+@media (max-width: 56.25em) {
+  .u-app__nav {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px auto;
+    align-items: center;
+    gap: var(--u-space-2);
+    padding: var(--u-space-3) var(--u-space-4);
+  }
+  .u-app__brand span {
+    display: none;
+  }
+  .u-app__brand img {
+    width: 112px;
+    height: auto;
+  }
+  .u-app__utility {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .u-app__utility-label {
+    display: none;
+  }
+  .u-app__mobile-nav {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .u-app__mobile-nav {
+    margin: 0;
+    border: 0;
+  }
+  .u-app__mobile-nav summary {
+    gap: var(--u-space-2);
+    padding-inline: var(--u-space-2);
+  }
+  .u-app__nav .u-app__mobile-nav nav {
+    position: absolute;
+    z-index: var(--u-z-sticky);
+    top: 100%;
+    inset-inline-start: 0;
+    inset-inline-end: 0;
+    padding: var(--u-space-3) var(--u-space-4);
+    margin: 0;
+    background: var(--u-color-surface);
+    border-bottom: 1px solid var(--u-color-border);
+  }
+  .u-app {
+    grid-template-rows: auto 1fr;
+  }
+}
+
+.u-app__mobile-nav summary::after {
+  content: none !important;
+}
+
+.u-app__mobile-nav summary {
+  justify-content: center;
+  min-width: var(--u-target-coarse);
+}
+
+@media (any-hover: hover) {
+  .u-app__mobile-nav summary:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-app__mobile-nav summary:active {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-app__mobile-nav summary svg {
+  display: block;
+}
+
+/* The brand link is a touch target: it grows to the touch size on a coarse pointer. */
+@media (any-pointer: coarse) {
+  .u-root .u-app__brand {
+    min-height: var(--u-target-coarse);
+    align-content: center;
+  }
+}

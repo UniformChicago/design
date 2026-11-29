@@ -1,0 +1,74 @@
+/* Navigation rail */
+.u-nav {
+  font-size: var(--u-font-size-body);
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The current-item marker: one token set for nav, tabs, navbar and pagination (tests/current-marker.spec.mjs
+   fails on drift). Vertical lists draw it on the inline-start edge, horizontal ones on the block-end edge, both
+   flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
+   status edge. aria-current or aria-selected drive it. */
+.u-nav {
+}
+
+.u-nav :is(a, button) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  min-height: var(--u-density-row);
+  padding: 6px 10px;
+  border: 0;
+  border-inline-start: var(--u-current-size) solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--u-color-on-surface-muted);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@media (any-hover: hover) {
+  .u-nav :is(a, button):hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+}
+
+.u-nav :is(a, button):active {
+  background: var(--u-state-pressed-layer);
+  color: var(--u-color-on-surface);
+}
+
+/* Selected: the shared marker and a heavier weight; no fill. */
+.u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
+  border-inline-start-color: var(--u-current-color);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+}
+
+/* Touch: every destination is at least the coarse target tall. */
+@media (pointer: coarse) {
+  .u-nav :is(a, button) {
+    min-height: var(--u-target-coarse);
+  }
+}
+
+/* Forced colors: the marker is the highlight color. */
+@media (forced-colors: active) {
+  .u-nav :is(a, button) {
+    border-inline-start-color: Canvas;
+  }
+
+  .u-nav :is(a, button):is([aria-current="page"], [aria-current="location"], [aria-pressed="true"]) {
+    border-inline-start-color: Highlight;
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "activity",
+  "title": "Activity timeline",
+  "purpose": "Display a sequence of labeled events.",
+  "maturity": "preview",
+  "source": "catalog/examples/activity.html",
+  "states": ["populated", "empty"],
+  "requirements": ["Use real timestamps in applications and distinguish them from due dates."],
+  "customization": ["Event labels", "Descriptions", "Times"],
+  "dependencies": ["design.css"],
+  "limitations": [
+    "Events appear in the order the markup gives them; the kit does not sort, group or page them.",
+    "Timestamps are text you supply; the kit does not format or localize them."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/docs-polish.spec.mjs",
+    "npx playwright test tests/release-cleanup.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["activity.css", "task-list.css"],
+  "blocks": ["u-activity", "u-task-list"],
+  "useWhen": "You show what happened to a deal or a task in the order it happened, each with its time.",
+  "useInstead": [
+    {
+      "id": "table",
+      "when": "people need to sort, filter or compare many events by column"
+    },
+    {
+      "id": "status",
+      "when": "you show only the present state, not the history that led to it"
+    }
+  ],
+  "context": "The history on a listing or an offer (price changes, showings, status moves) and the to-do list of a transaction.",
+  "forces": [
+    "A long history is useful, but the newest or most important event must be easy to find.",
+    "A timestamp says when it happened; a due date says when it must happen, and mixing them misleads.",
+    "Every event needs a label that makes sense without the others around it."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For a state that holds now: show a status instead.",
+    "For records people sort or filter: a table reads faster.",
+    "For a feed that needs paging or grouping: the kit does not sort or page, so your code must."
+  ]
+}

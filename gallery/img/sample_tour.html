@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Sample walkthrough</title>
+    <link rel="stylesheet" href="../../dist/design.css" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: var(--u-color-inverse-surface);
+        color: var(--u-color-on-inverse-surface);
+        font:
+          15px/1.4 system-ui,
+          sans-serif;
+      }
+      main {
+        display: flex;
+        height: 100%;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+      }
+      figure {
+        position: relative;
+        flex: 0 0 100%;
+        margin: 0;
+        scroll-snap-align: center;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      figcaption {
+        position: absolute;
+        inset: auto auto 12px 12px;
+        max-width: calc(100% - 24px);
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: var(--u-color-inverse-surface);
+        color: var(--u-color-on-inverse-surface);
+      }
+      .tour-prev,
+      .tour-next,
+      .tour-count,
+      .tour-back {
+        position: fixed;
+        z-index: 1;
+      }
+      .tour-prev,
+      .tour-next {
+        inset-block-start: 50%;
+        translate: 0 -50%;
+      }
+      .tour-prev {
+        inset-inline-start: 12px;
+      }
+      .tour-next {
+        inset-inline-end: 12px;
+      }
+      .tour-count {
+        inset-block-start: 12px;
+        inset-inline-end: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: var(--u-color-inverse-surface);
+        color: var(--u-color-on-inverse-surface);
+      }
+      .tour-back {
+        inset-block-start: 12px;
+        inset-inline-start: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        background: var(--u-color-inverse-surface);
+        color: var(--u-color-on-inverse-surface);
+      }
+      .tour-back[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="u-root">
+    <a class="tour-back" href="../../" hidden>Back to the docs</a>
+    <p class="tour-count" role="status" aria-live="polite">
+      <span id="tour-at">1</span> / <span id="tour-total">3</span>
+    </p>
+    <button type="button" class="u-icon-button u-icon-button--overlay tour-prev" aria-label="Previous room">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <button type="button" class="u-icon-button u-icon-button--overlay tour-next" aria-label="Next room">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+    <main
+      tabindex="0"
+      aria-label="Sample walkthrough. Scroll sideways or use the arrow keys to move through the rooms."
+    >
+      <figure>
+        <img src="house_exterior.jpg" alt="Front of a modern house" width="800" height="446" />
+        <figcaption>Sample walkthrough · Exterior · AI-generated photo</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="modern_interior.jpg"
+          alt="Living room with tall windows"
+          width="800"
+          height="446"
+          loading="lazy"
+        />
+        <figcaption>Living room · AI-generated photo</figcaption>
+      </figure>
+      <figure>
+        <img src="outdoor_space.jpg" alt="Covered patio by a lawn" width="800" height="446" loading="lazy" />
+        <figcaption>Outdoor space · AI-generated photo</figcaption>
+      </figure>
+    </main>
+    <script>
+      (() => {
+        const strip = document.querySelector("main");
+        const rooms = strip.querySelectorAll("figure");
+        const prev = document.querySelector(".tour-prev");
+        const next = document.querySelector(".tour-next");
+        const rtl = () => getComputedStyle(strip).direction === "rtl";
+        const quiet = matchMedia("(prefers-reduced-motion: reduce)");
+        const at = () => Math.round(Math.abs(strip.scrollLeft) / strip.clientWidth);
+        const show = () => {
+          const now = Math.max(0, Math.min(rooms.length - 1, at()));
+          document.getElementById("tour-at").textContent = String(now + 1);
+          document.getElementById("tour-total").textContent = String(rooms.length);
+          prev.disabled = now === 0;
+          next.disabled = now === rooms.length - 1;
+        };
+        const go = (by) => {
+          const to = Math.max(0, Math.min(rooms.length - 1, at() + by));
+          strip.scrollTo({
+            left: to * strip.clientWidth * (rtl() ? -1 : 1),
+            behavior: quiet.matches ? "auto" : "smooth",
+          });
+        };
+        prev.addEventListener("click", () => go(-1));
+        next.addEventListener("click", () => go(1));
+        strip.addEventListener("keydown", (event) => {
+          if (event.altKey || event.ctrlKey || event.metaKey) return;
+          const forward = rtl() ? "ArrowLeft" : "ArrowRight";
+          const back = rtl() ? "ArrowRight" : "ArrowLeft";
+          if (event.key !== forward && event.key !== back) return;
+          event.preventDefault();
+          go(event.key === forward ? 1 : -1);
+        });
+        strip.addEventListener("scroll", show, { passive: true });
+        if (window.top === window) document.querySelector(".tour-back").hidden = false;
+        const dark = matchMedia("(prefers-color-scheme: dark)");
+        const resolveTheme = () => {
+          try {
+            const parentTheme = window.parent?.document?.documentElement?.dataset?.uTheme;
+            if (parentTheme === "light" || parentTheme === "dark") return parentTheme;
+          } catch {}
+          try {
+            const saved = localStorage.getItem("u-docs-theme");
+            if (saved === "light" || saved === "dark") return saved;
+          } catch {}
+          return dark.matches ? "dark" : "light";
+        };
+        const applyTheme = () => {
+          const mode = resolveTheme();
+          document.documentElement.dataset.uTheme = mode;
+          const suffix = mode === "light" ? "-light" : "";
+          for (const img of strip.querySelectorAll("img")) {
+            const cur = img.getAttribute("src") || "";
+            const next = cur.replace(
+              /^(house_exterior|apartment_exterior|modern_interior|outdoor_space)(?:-light)?\.jpg$/,
+              `$1${suffix}.jpg`,
+            );
+            if (next !== cur) img.setAttribute("src", next);
+          }
+        };
+        applyTheme();
+        dark.addEventListener("change", applyTheme);
+        addEventListener("storage", applyTheme);
+        try {
+          if (window.parent && window.parent !== window && window.parent.document?.documentElement) {
+            new MutationObserver(applyTheme).observe(window.parent.document.documentElement, {
+              attributes: true,
+              attributeFilter: ["data-u-theme"],
+            });
+          }
+        } catch {}
+        show();
+      })();
+    </script>
+  </body>
+</html>

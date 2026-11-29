@@ -1,10 +1,10 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync, existsSync } from "node:fs";
+import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { createDesignApi, registerDesignTools } from "../../agent/api.mjs";
 import { lintDesign } from "../../agent/lint.mjs";
-import { renderPatterns } from "../../build/patterns.mjs";
+import { renderPatterns, examplePath } from "../../build/patterns.mjs";
 const root = new URL("../..", import.meta.url).pathname;
 const catalog = JSON.parse(readFileSync(`${root}/dist/catalog.json`, "utf8"));
 test("catalog lookup returns independent contracts and rejects unknown ids", () => {
@@ -31,11 +31,8 @@ test("WebMCP registers read-only tools backed by the same catalog and can dispos
   );
   assert.equal(result.registered.length, 7);
   assert.ok([...tools.values()].every((x) => x.annotations.readOnlyHint));
-  const response = await tools.get("get_component").execute({ id: "select" });
-  assert.deepEqual(
-    JSON.parse(response.content[0].text),
-    createDesignApi(catalog).get_component({ id: "select" }),
-  );
+  const response = await tools.get("get_component").execute({ id: "select" }, { signal });
+  assert.deepEqual(response, createDesignApi(catalog).get_component({ id: "select" }));
   result.dispose();
   assert.ok(signal.aborted);
   assert.equal((await registerDesignTools(null, catalog)).supported, false);
@@ -74,10 +71,12 @@ test("generated fixtures use the common shell and all local links resolve", () =
   for (const route of renderPatterns(root)) {
     assert.equal(readFileSync(`${root}/workflows/${route.file}`, "utf8"), route.html);
     assert.equal((route.html.match(/aria-current="page"/g) || []).length, 2);
-    for (const match of route.html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
+    const path = `${root}/_site/${examplePath(route)}`;
+    const html = readFileSync(path, "utf8");
+    for (const match of html.matchAll(/\s(?:href|src)="([^"#]+)"/g)) {
       if (/^[a-z]+:/.test(match[1])) continue;
-      const path = new URL(match[1], `file://${root}/_site/workflows/${route.file}`).pathname;
-      assert.ok(existsSync(path), `${route.id}: missing ${path}`);
+      const url = new URL(match[1], `https://example.test/${examplePath(route)}`);
+      assert.ok(existsSync(`${root}/_site${url.pathname}`), `${route.id}: missing ${url.pathname}`);
     }
   }
 });
@@ -149,10 +148,19 @@ test("agent validation catches missing tokens and authored styles reference decl
       .findings.some((x) => x.rule === "unknown-token"),
   );
   assert.deepEqual(api.validate_markup({ source: ".example { margin: var(--u-space-6); }" }).findings, []);
-  for (const file of ["components/components.css", "components/map.css"]) {
+  // The kit's own stylesheets may also read the inherited mode and contrast switches the color roles use
+  // (a logo swap follows the nearest mode the same way); adopters never do.
+  const switches = JSON.parse(
+    readFileSync(`${root}/dist/tokens/registry.json`, "utf8"),
+  ).internal.customProperties.filter((name) => /^--u-(mode|contrast)-/.test(name));
+  for (const name of readdirSync(`${root}/components/src`)) {
+    const file = `components/src/${name}`;
     const source = readFileSync(`${root}/${file}`, "utf8");
     for (const match of source.matchAll(/var\(\s*(--u-[\w-]+)/g))
-      assert.ok(catalog.customProperties.includes(match[1]), `${file}: ${match[1]}`);
+      assert.ok(
+        catalog.customProperties.includes(match[1]) || switches.includes(match[1]),
+        `${file}: ${match[1]}`,
+      );
   }
 });
 
@@ -182,6 +190,11 @@ test("agent examples use shared classes and packaged sample-photo assets", () =>
     assert.ok(!/href="(?:\.\.\/)?playground\//.test(item.markup), item.id);
     assert.ok(!/src="(?:\.\.\/)?gallery\/img\//.test(item.markup), item.id);
     for (const [, asset] of item.markup.matchAll(/src="\/design\/(gallery\/img\/[^"]+)"/g))
-      assert.ok(existsSync(`${root}/dist/${asset}`), `${item.id}: ${asset}`);
+      // Sample photos belong to the docs site (served from gallery/); the package carries none.
+      assert.ok(
+        existsSync(`${root}/${asset}`) &&
+          existsSync(`${root}/dist/${asset}`) === !/\.(jpe?g|webp)$/.test(asset),
+        `${item.id}: ${asset}`,
+      );
   }
 });

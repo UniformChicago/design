@@ -1,0 +1,9 @@
+## Verify your page
+
+Two commands check the files you wrote. Until the package is published to npm, run them as `node <path-to-kit>/cli/design.mjs lint <files>` and `node <path-to-kit>/cli/design.mjs doctor <files>` (`<path-to-kit>` is the kit's folder, for example `node_modules/@uniformchicago/design`). After it is published, `npx @uniformchicago/design lint <files>` and `npx @uniformchicago/design doctor <files>` do the same. Fix every finding before you finish.
+
+- `design lint <files or folders>`: the design lint. It reports unknown `u-*` classes and tokens, inline styles, literal colors, button types, field labels, glass placement and chart honesty, with `file:line [rule]`. It is static: it reads source text and never renders the page, so a clean run does not certify accessibility or behavior. Exit codes: 0 no findings, 1 findings, 2 usage error (for example a path that does not exist).
+- `design doctor <files or folders>`: the setup scan. It reports unknown classes, pre-1.0 names, stylesheets and scripts an entry needs that nothing loads, missing setup calls such as `UniformInteractions.mount(document)`, the map's policy, and duplicate ids. Pass several files in one run (`design doctor index.html main.js`) or a folder. It also reads the same-origin `<script src>` files an HTML page loads (relative paths, read-only), so a mount call in `main.js` counts. Options: `--json`, `--ignore <glob>`. Exit codes: 0 no errors (warnings and notes may remain), 1 errors, 2 usage error.
+- MCP: `validate_markup` checks one fragment; the `doctor` tool's `files` argument (`{ path, content }` for each file) is the MCP form of `design doctor <files>`. Pass the text of every file, including the script files, because the tool does not follow `<script src>`.
+
+Then open the page in a browser at phone and desktop width, in light and dark, and check empty, error and loading states, with scripts on and off.

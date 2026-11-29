@@ -1,0 +1,99 @@
+/* Type. Sizes, tracking and line heights come from the type tokens (tokens/system.json); nothing here
+   hard-codes a size. Uppercase belongs to the eyebrow alone. */
+.u-eyebrow {
+  display: block;
+  margin: 0 0 var(--u-space-3);
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-mono);
+  text-transform: uppercase;
+  letter-spacing: var(--u-letter-spacing-wide);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-title {
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 2vw),
+    var(--u-font-size-display-3)
+  );
+  font-weight: 600;
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
+  margin: 0 0 var(--u-space-4);
+  overflow-wrap: anywhere;
+}
+
+.u-heading {
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+  letter-spacing: var(--u-letter-spacing-normal);
+  margin: 0 0 var(--u-space-5);
+}
+
+/* Two roles shared by components. The component title (a card's title, a room heading, a tab panel's
+   heading) is the heading size at 600 and a snug line. The caption (a figcaption on a photo, in the strip, the
+   carousel and the viewer) is the small size at 400. A component places them and sets no font of its own for
+   either. */
+.u-card__title,
+.u-gallery__heading,
+.u-viewer__heading,
+.u-tabs__heading,
+.u-review__title {
+  font-size: var(--u-font-size-heading);
+  font-weight: 600;
+  line-height: var(--u-line-height-snug);
+}
+
+.u-gallery figcaption,
+.u-carousel figcaption,
+.u-viewer__caption,
+.u-viewer__stack figcaption {
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+}
+
+.u-lede {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--u-font-size-lede);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-meta {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+.u-code {
+  font: 500 var(--u-font-size-label)/var(--u-line-height-relaxed) var(--u-font-mono);
+  overflow-wrap: anywhere;
+}
+
+.u-hint {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-weight: 400;
+}
+
+.u-page-title {
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
+  font-weight: 500;
+  margin: var(--u-space-2) 0 var(--u-space-3);
+}
+
+.u-section-heading {
+  margin: 0 0 var(--u-space-3);
+  font-size: var(--u-font-size-section);
+  letter-spacing: var(--u-letter-spacing-normal);
+}
+
+/* A heading one level down is one step smaller, so the outline reads in size as well as in order. */
+:is(h3, h4, h5, h6).u-section-heading {
+  font-size: var(--u-font-size-heading);
+}

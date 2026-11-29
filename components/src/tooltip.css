@@ -1,0 +1,56 @@
+/* Tooltip: a short description of a control, shown on hover and on keyboard focus, dismissed with Escape.
+   It is a manual popover named by the control's aria-describedby, so assistive technology reads the text
+   whether or not it is shown; without a script it stays hidden and the description is still read. Never put
+   essential information only in a tooltip: touch screens do not show it. */
+.u-tooltip {
+  box-sizing: border-box;
+  max-inline-size: min(18rem, calc(100vw - 16px));
+  padding: var(--u-space-1) var(--u-space-2);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-elevation-2);
+  font: 400 var(--u-font-size-small) / var(--u-line-height-snug) var(--u-font-sans);
+  overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-tooltip {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* A tooltip written without the popover attribute (a browser without popover support keeps it inline) is
+   a visually hidden description until the script takes it over. */
+.u-tooltip:not([popover]) {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Above the control and lined up with its start; near an edge it flips below, to the control's end, or
+   both, so it never runs past the viewport, and keeps 8px from the viewport edge on the far side. */
+@supports (position-area: block-start) {
+  .u-tooltip {
+    inset: auto;
+    margin-block: var(--u-space-1);
+    margin-inline: 0 8px;
+    min-inline-size: min(10rem, calc(100vw - 16px));
+    position-area: block-start span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-tooltip {
+    border-color: CanvasText;
+  }
+}

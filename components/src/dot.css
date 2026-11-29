@@ -1,0 +1,20 @@
+/* The brand dot: a circle, never a typed period (Public Sans draws the period square).
+   Its color is the brand role: the Uniform brand's accent under data-u-brand="uniform", and the text
+   color in the default theme, whose brand role is the text color.
+<h1 class="u-title">Office<span class="u-dot" aria-hidden="true"></span></h1> */
+.u-dot {
+  display: inline-block;
+  width: var(--u-dot-size);
+  height: var(--u-dot-size);
+  margin-inline-start: var(--u-dot-gap);
+  border-radius: 50%;
+  background: var(--u-color-brand);
+  vertical-align: baseline;
+}
+
+/* Forced colors replace author backgrounds with Canvas, which would erase the dot. */
+@media (forced-colors: active) {
+  .u-dot {
+    background: CanvasText;
+  }
+}

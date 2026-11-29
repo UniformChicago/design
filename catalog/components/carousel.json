@@ -1,0 +1,65 @@
+{
+  "id": "carousel",
+  "title": "Carousel",
+  "purpose": "Show photos one at a time on horizontal scroll snap, as the photo strip of a listing card or a full carousel with previous and next buttons and a count.",
+  "maturity": "preview",
+  "source": "catalog/examples/carousel.html",
+  "states": ["first", "middle", "last", "single photo", "failed photo", "right to left"],
+  "requirements": [
+    "The plain form is a figure.u-carousel with the images directly inside it, for a listing card.",
+    "The full form is a section.u-carousel marked data-u-carousel with an aria-label, a focusable u-carousel__track (tabindex=0) of u-carousel__slide figures, previous and next buttons with aria-labels and hidden, and an empty hidden u-carousel__count. Without script the track swipes and scrolls with the arrow keys and the buttons stay hidden.",
+    "The script shows the buttons and the count (\"2 of 5\", a polite live region), names each slide figure by its place, mirrors the arrow keys in right-to-left text and adds Home and End. A button at either end is aria-disabled and keeps focus.",
+    "Add data-u-viewer=\"<dialog id>\" and wrap each img in a link (u-carousel__open) to open the photos full screen."
+  ],
+  "customization": ["--u-carousel-ratio", "Strings: carousel.slide, gallery.error"],
+  "dependencies": [
+    "design.css",
+    "widgets.css (for the viewer)",
+    "interactions.js (carousel part; gallery part, for failed photos; viewer part, to open photos full screen)",
+    "UniformInteractions.mount(document)"
+  ],
+  "limitations": [
+    "It never advances by itself.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/components/carousel.spec.mjs",
+    "npx playwright test tests/no-js/media.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "site",
+  "css": ["carousel.css"],
+  "blocks": ["u-carousel"],
+  "strings": ["carousel.slide"],
+  "behavior": ["interactions/parts/carousel.js"],
+  "useWhen": "You show a few photos one at a time in a small space and people swipe or step through them.",
+  "useInstead": [
+    {
+      "id": "gallery",
+      "when": "the photos should be seen together, with a lead photo and the rest in a grid"
+    },
+    {
+      "id": "viewer",
+      "when": "one photo should fill the screen with zoom and a count"
+    },
+    {
+      "id": "card",
+      "when": "the photos are only the cover of a listing in a list"
+    }
+  ],
+  "context": "The photo strip on a listing card in search results, and the photo reel at the top of a listing page.",
+  "forces": [
+    "Swiping is quick, but nothing says how many photos there are unless a count is shown.",
+    "Photos should be large, yet the next one must hint that it is there.",
+    "Buttons help mouse and keyboard users, but clutter a small card."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For a full set of photos grouped by room: use a gallery.",
+    "For content that is not photos: use tabs or a list, since a carousel hides the rest.",
+    "For anything that must be read: do not hide it in a slide."
+  ]
+}

@@ -1,0 +1,23 @@
+/* Base */
+.u-root * {
+  box-sizing: border-box;
+}
+
+/* Reduced motion: the motion tokens already resolve to 0ms, and this rule gives the same instant result to
+   anything inside .u-root that sets its own durations. */
+@media (prefers-reduced-motion: reduce) {
+  .u-root *,
+  .u-root *::before,
+  .u-root *::after {
+    transition-duration: var(--u-motion-duration-instant) !important;
+    transition-delay: var(--u-motion-duration-instant) !important;
+    animation-duration: var(--u-motion-duration-instant) !important;
+    animation-delay: var(--u-motion-duration-instant) !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+/* Core state coverage. Interaction semantics remain native HTML. */
+.u-root [hidden] {
+  display: none !important;
+}

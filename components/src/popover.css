@@ -1,0 +1,67 @@
+/* Popover: a non-modal panel opened by a button through the native popover attribute
+   (<button popovertarget="id">, <div class="u-popover" id="id" popover>). The browser opens, closes and
+   light-dismisses it without a script. Placement: under @supports for CSS anchor positioning the panel sits
+   below its opener (an 8px gap, --u-overlay-gap) and flips when it would overflow; elsewhere the interactions script places it, and with
+   neither it opens in the middle of the screen (the browser's own popover position). A browser without
+   popover support shows the content inline where it is written. A title and close control use the overlay
+   header (dialog.css); there is no caret, because the panel flips to the other side of its opener. */
+.u-popover {
+  box-sizing: border-box;
+  max-inline-size: min(22rem, calc(100vw - 16px));
+  max-block-size: calc(100dvh - 16px);
+  overflow: auto;
+  padding: var(--u-overlay-pad);
+  border: 1px solid var(--u-overlay-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-overlay-surface);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-overlay-shadow);
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-popover {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-popover > :first-child {
+  margin-block-start: 0;
+}
+
+.u-popover > :last-child {
+  margin-block-end: 0;
+}
+
+/* The script's placement: fixed at the coordinates it measured (set through the CSS object model). */
+.u-popover[data-u-state="placed"],
+.u-tooltip[data-u-state="placed"] {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+}
+
+/* Below the opener and lined up with its start; near an edge it flips above, to line up with the opener's
+   end, or both, and it never shrinks below its minimum width to squeeze into the space beside the opener.
+   The 8px margin on the far side of the opener keeps it off the viewport edge; a flip moves that margin too. */
+@supports (position-area: block-end) {
+  .u-popover:not([data-u-state="placed"]) {
+    inset: auto;
+    margin-block: var(--u-overlay-gap);
+    margin-inline: 0 8px;
+    min-inline-size: min(16rem, calc(100vw - 16px));
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-popover {
+    border-color: CanvasText;
+  }
+}

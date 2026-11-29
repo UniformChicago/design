@@ -1,0 +1,642 @@
+{
+  "$comment": "Public fields copied from the sample media manifest, so tests need no private path.",
+  "properties": {
+    "bungalow": {
+      "name": "The Northfield Brick Bungalow",
+      "neighborhoodLabel": "Maple Grove Park (Fictional)",
+      "price": 645000,
+      "facts": {
+        "beds": 3,
+        "baths": 2,
+        "sqft": 1400,
+        "lotSqft": 3750,
+        "yearBuilt": 1926
+      }
+    },
+    "courtyard": {
+      "name": "The Cedar & Glass Courtyard Residence",
+      "neighborhoodLabel": "Ravine Bluffs (Fictional)",
+      "price": 1180000,
+      "facts": {
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 2350,
+        "lotSqft": 6200,
+        "yearBuilt": 2021
+      }
+    },
+    "condo": {
+      "name": "The Lakeshore Mid-Rise Residence",
+      "neighborhoodLabel": "Harbor Commons (Fictional)",
+      "price": 515000,
+      "facts": {
+        "beds": 2,
+        "baths": 2,
+        "sqft": 1280,
+        "lotSqft": 0,
+        "yearBuilt": 1996
+      }
+    },
+    "greystone": {
+      "name": "The Limestone Two-Flat Greystone",
+      "neighborhoodLabel": "Founders Square (Fictional)",
+      "price": 890000,
+      "facts": {
+        "beds": 4,
+        "baths": 3,
+        "sqft": 2900,
+        "lotSqft": 3125,
+        "yearBuilt": 1894
+      }
+    },
+    "townhouse": {
+      "name": "The Charcoal & Brick Rowhouse",
+      "neighborhoodLabel": "Canal District (Fictional)",
+      "price": 765000,
+      "facts": {
+        "beds": 3,
+        "baths": 2.5,
+        "sqft": 2100,
+        "lotSqft": 1650,
+        "yearBuilt": 2024
+      }
+    }
+  },
+  "files": [
+    {
+      "file": "bungalow/exterior-front.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint elevation of a 1920s brick bungalow with limestone trim, front porch, and bay window",
+      "planRoom": "porch"
+    },
+    {
+      "file": "bungalow/exterior-front-dusk.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Dusk architectural blueprint of the brick bungalow showing illuminated window bays and front porch",
+      "planRoom": "porch"
+    },
+    {
+      "file": "bungalow/exterior-rear-yard.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Rear yard architectural blueprint showing back steps, lawn, and detached brick garage",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "bungalow/garage-alley.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint detail of the detached two-car brick garage off the rear alley",
+      "planRoom": "laundry"
+    },
+    {
+      "file": "bungalow/living-1.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Living Room",
+      "alt": "Architectural blueprint of the living room facing the street bay window with mid-century sofa and walnut table",
+      "planRoom": "living"
+    },
+    {
+      "file": "bungalow/living-2.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Living Room",
+      "alt": "Reverse-angle architectural blueprint from the living room looking open toward the dining room and kitchen",
+      "planRoom": "living"
+    },
+    {
+      "file": "bungalow/dining-1.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Dining Room",
+      "alt": "Architectural blueprint of the dining area with walnut table, six chairs, and matte black chandelier",
+      "planRoom": "dining"
+    },
+    {
+      "file": "bungalow/kitchen-1.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Architectural blueprint of the kitchen with sage-green lower cabinets, white uppers, and quartz island",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "bungalow/kitchen-2.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Secondary architectural blueprint angle of the kitchen showing sink wall, matte black faucet, and island",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "bungalow/kitchen-detail.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Detailed architectural blueprint close-up of quartz countertop, drawer pulls, and cabinet joinery",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "bungalow/primary-bedroom-1.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the rear primary bedroom with walnut platform bed and black-framed windows",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "bungalow/primary-bedroom-2.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Second architectural blueprint angle of the primary bedroom showing walnut dresser and en-suite doorway",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "bungalow/primary-bath-1.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the primary bathroom with walnut vanity, quartz top, and walk-in glass shower",
+      "planRoom": "primary-bath"
+    },
+    {
+      "file": "bungalow/bedroom-2.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Secondary Bedrooms",
+      "alt": "Architectural blueprint of the second bedroom with walnut bed frame and double casement windows",
+      "planRoom": "bedroom-2"
+    },
+    {
+      "file": "bungalow/bedroom-3-office.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Secondary Bedrooms",
+      "alt": "Architectural blueprint of the third bedroom configured as a home office with built-in shelving and desk",
+      "planRoom": "bedroom-3"
+    },
+    {
+      "file": "bungalow/hall-bath.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Hall Bath & Laundry",
+      "alt": "Architectural blueprint of the full hallway bathroom with vanity, quartz counter, and tiled shower enclosure",
+      "planRoom": "hall-bath"
+    },
+    {
+      "file": "bungalow/laundry.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Hall Bath & Laundry",
+      "alt": "Architectural blueprint of the laundry room with side-by-side washer and dryer, quartz folding counter, and upper cabinets",
+      "planRoom": "laundry"
+    },
+    {
+      "file": "bungalow/backyard-patio.jpg",
+      "property": "bungalow",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the rear patio with outdoor dining seating and landscaped yard",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "bungalow/floor-plan.svg",
+      "property": "bungalow",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the 3-bedroom bungalow with street-facing front porch and 11 interactive room hotspots"
+    },
+    {
+      "file": "bungalow/pano-living.jpg",
+      "lightFile": "bungalow/pano-living-light.jpg",
+      "property": "bungalow",
+      "kind": "pano",
+      "group": "360 Panoramas",
+      "room": "Living room",
+      "planRoom": "living",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 4096,
+        "height": 2048
+      },
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the open living and dining room"
+    },
+    {
+      "file": "bungalow/pano-kitchen.jpg",
+      "lightFile": "bungalow/pano-kitchen-light.jpg",
+      "property": "bungalow",
+      "kind": "pano",
+      "group": "360 Panoramas",
+      "room": "Kitchen",
+      "planRoom": "kitchen",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 4096,
+        "height": 2048
+      },
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the renovated kitchen"
+    },
+    {
+      "file": "bungalow/pano-primary-bedroom.jpg",
+      "lightFile": "bungalow/pano-primary-bedroom-light.jpg",
+      "property": "bungalow",
+      "kind": "pano",
+      "group": "360 Panoramas",
+      "room": "Primary bedroom",
+      "planRoom": "primary-bedroom",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 4096,
+        "height": 2048
+      },
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "Seamless 360-degree equirectangular architectural blueprint panorama of the rear primary suite"
+    },
+    {
+      "file": "bungalow/tour/living.mp4",
+      "lightFile": "bungalow/tour/living-light.mp4",
+      "webFile": "bungalow/tour-720p/living.mp4",
+      "lightWebFile": "bungalow/tour-720p/living-light.mp4",
+      "property": "bungalow",
+      "kind": "video",
+      "group": "Virtual Tour",
+      "room": "Living room",
+      "planRoom": "living",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "webDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "duration": 14,
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "360-degree spherical perspective walkthrough video of the living room"
+    },
+    {
+      "file": "bungalow/tour/living.jpg",
+      "lightFile": "bungalow/tour/living-light.jpg",
+      "property": "bungalow",
+      "kind": "poster",
+      "group": "Virtual Tour",
+      "room": "Living room",
+      "planRoom": "living",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "Poster frame for the living room spherical walkthrough clip"
+    },
+    {
+      "file": "bungalow/tour/kitchen.mp4",
+      "lightFile": "bungalow/tour/kitchen-light.mp4",
+      "webFile": "bungalow/tour-720p/kitchen.mp4",
+      "lightWebFile": "bungalow/tour-720p/kitchen-light.mp4",
+      "property": "bungalow",
+      "kind": "video",
+      "group": "Virtual Tour",
+      "room": "Kitchen",
+      "planRoom": "kitchen",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "webDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "duration": 14,
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "360-degree spherical perspective walkthrough video of the kitchen"
+    },
+    {
+      "file": "bungalow/tour/kitchen.jpg",
+      "lightFile": "bungalow/tour/kitchen-light.jpg",
+      "property": "bungalow",
+      "kind": "poster",
+      "group": "Virtual Tour",
+      "room": "Kitchen",
+      "planRoom": "kitchen",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "Poster frame for the kitchen spherical walkthrough clip"
+    },
+    {
+      "file": "bungalow/tour/primary-bedroom.mp4",
+      "lightFile": "bungalow/tour/primary-bedroom-light.mp4",
+      "webFile": "bungalow/tour-720p/primary-bedroom.mp4",
+      "lightWebFile": "bungalow/tour-720p/primary-bedroom-light.mp4",
+      "property": "bungalow",
+      "kind": "video",
+      "group": "Virtual Tour",
+      "room": "Primary bedroom",
+      "planRoom": "primary-bedroom",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "webDimensions": {
+        "width": 1280,
+        "height": 720
+      },
+      "duration": 14,
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "360-degree spherical perspective walkthrough video of the primary bedroom"
+    },
+    {
+      "file": "bungalow/tour/primary-bedroom.jpg",
+      "lightFile": "bungalow/tour/primary-bedroom-light.jpg",
+      "property": "bungalow",
+      "kind": "poster",
+      "group": "Virtual Tour",
+      "room": "Primary bedroom",
+      "planRoom": "primary-bedroom",
+      "mode": "dark",
+      "modes": ["dark", "light"],
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "aiGenerated": true,
+      "sampleLabel": "AI-generated sample",
+      "alt": "Poster frame for the primary bedroom spherical walkthrough clip"
+    },
+    {
+      "file": "courtyard/exterior.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of a modern single-story cedar, glass, and concrete courtyard house",
+      "planRoom": "courtyard"
+    },
+    {
+      "file": "courtyard/living.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the courtyard house living room with floor-to-ceiling glass walls",
+      "planRoom": "living"
+    },
+    {
+      "file": "courtyard/kitchen.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Architectural blueprint of the minimalist courtyard kitchen with waterfall island",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "courtyard/patio.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the private central courtyard garden with specimen tree, concrete pavers, and glass walls",
+      "planRoom": "courtyard"
+    },
+    {
+      "file": "courtyard/entrance.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the recessed cedar and glass entrance vestibule with floating concrete steps",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "courtyard/primary-bedroom.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the courtyard primary bedroom suite with sliding glass doors to the garden",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "courtyard/gallery.jpg",
+      "property": "courtyard",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint view from the interior glass gallery looking across the central courtyard toward the living pavilion",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "condo/exterior.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint elevation of a 1990s mid-rise residential condominium building",
+      "planRoom": "living"
+    },
+    {
+      "file": "condo/living.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the corner condo living space with full-height window mullions and light floors",
+      "planRoom": "living"
+    },
+    {
+      "file": "condo/view.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "View",
+      "alt": "Architectural blueprint view through floor-to-ceiling windows toward an unbranded urban skyline",
+      "planRoom": "balcony"
+    },
+    {
+      "file": "condo/entrance.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the mid-rise residential entrance canopy and glass lobby vestibule",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "condo/kitchen.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Architectural blueprint of the open condo kitchen with peninsula seating, slab cabinetry, and integrated appliances",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "condo/primary-bedroom.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the condo primary bedroom with wide window mullions and city skyline view",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "condo/hallway.jpg",
+      "property": "condo",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the unit entry gallery and hallway leading into the sunlit corner living room",
+      "planRoom": "hall"
+    },
+    {
+      "file": "greystone/exterior.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of an 1890s Chicago greystone two-flat with carved limestone facade and bay window",
+      "planRoom": "porch"
+    },
+    {
+      "file": "greystone/living.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the greystone parlor with tall ceilings, front bay windows, and millwork trim",
+      "planRoom": "living"
+    },
+    {
+      "file": "greystone/kitchen.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Architectural blueprint of the renovated greystone kitchen with tall cabinetry and center island",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "greystone/entrance.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the carved limestone front stoop, Romanesque arch, and double oak entry doors",
+      "planRoom": "foyer"
+    },
+    {
+      "file": "greystone/rear-exterior.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of the greystone rear brick elevation with two-story back porch system and fenced yard",
+      "planRoom": "porch"
+    },
+    {
+      "file": "greystone/primary-bedroom.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Primary Suite",
+      "alt": "Architectural blueprint of the greystone primary bedroom with tall casement windows, crown molding, and oak floors",
+      "planRoom": "primary-bedroom"
+    },
+    {
+      "file": "greystone/stair-landing.jpg",
+      "property": "greystone",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the interior quarter-turn oak staircase with carved newel post and spindled balustrade",
+      "planRoom": "stair"
+    },
+    {
+      "file": "townhouse/exterior.jpg",
+      "property": "townhouse",
+      "kind": "photo",
+      "group": "Exterior",
+      "alt": "Architectural blueprint of a new-build 3-story townhouse in brick and charcoal fiber-cement with rooftop deck",
+      "planRoom": "porch"
+    },
+    {
+      "file": "townhouse/living.jpg",
+      "property": "townhouse",
+      "kind": "photo",
+      "group": "Interior",
+      "alt": "Architectural blueprint of the open-concept second-floor townhouse living and dining level",
+      "planRoom": "living"
+    },
+    {
+      "file": "townhouse/kitchen.jpg",
+      "property": "townhouse",
+      "kind": "photo",
+      "group": "Kitchen",
+      "alt": "Architectural blueprint of the modern townhouse kitchen with quartz counters and brass fixtures",
+      "planRoom": "kitchen"
+    },
+    {
+      "file": "hero/hero-street-autumn.jpg",
+      "property": "bungalow",
+      "kind": "hero",
+      "group": "Hero",
+      "alt": "Wide 16:9 architectural blueprint of a tree-lined Chicago bungalow street with calm left third for UI overlay"
+    },
+    {
+      "file": "hero/hero-lakefront.jpg",
+      "property": "condo",
+      "kind": "hero",
+      "group": "Hero",
+      "alt": "Wide 16:9 architectural blueprint of a lakefront skyline with calm left and bottom thirds for glass UI overlay"
+    },
+    {
+      "file": "hero/hero-interior-light.jpg",
+      "property": "bungalow",
+      "kind": "hero",
+      "group": "Hero",
+      "alt": "Wide 16:9 architectural blueprint of a sunlit living room with calm left third for typographic overlay"
+    },
+    {
+      "file": "courtyard/floor-plan.svg",
+      "property": "courtyard",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the Cedar & Glass Courtyard Residence with central private courtyard garden and 12 interactive room hotspots"
+    },
+    {
+      "file": "condo/floor-plan.svg",
+      "property": "condo",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the 2-bedroom Lakeshore Mid-Rise Residence with private balcony and 11 interactive room hotspots"
+    },
+    {
+      "file": "greystone/floor-plan.svg",
+      "property": "greystone",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the Limestone Two-Flat Greystone with carved stone front porch, bay parlor, and 12 interactive room hotspots"
+    },
+    {
+      "file": "townhouse/floor-plan.svg",
+      "property": "townhouse",
+      "kind": "plan",
+      "group": "Floor Plan",
+      "alt": "Top-down architectural SVG floor plan of the 3-story Charcoal & Brick Rowhouse with linear fireplace, central open-riser stair, rear terrace, and 13 interactive room hotspots"
+    }
+  ]
+}

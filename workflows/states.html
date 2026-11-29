@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-u-brand="uniform">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,40 +8,41 @@
       content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>Component states · Uniform Design</title>
-    <script src="theme.js"></script>
-    <link rel="stylesheet" href="../dist/design.css" />
+    <link rel="stylesheet" href="../dist/design.css" /><link rel="stylesheet" href="../dist/uniform.css" />
     <link rel="stylesheet" href="../dist/widgets.css" />
     
+    <script src="theme.js"></script>
+    <script src="../dist/strings.js" defer></script>
     <script src="../dist/interactions.js" defer></script>
-    <link rel="stylesheet" href="../dist/context-menu.css" />
     <script src="../dist/context-menu.js" defer></script>
     <script src="workflow.js" defer></script>
   </head>
   <body class="u-root">
     <a class="u-skip" href="#main">Skip to content</a>
     <div class="u-app">
-      <aside class="u-app-nav" aria-label="Workflows">
-        <a class="u-app-brand" href="../" aria-label="Uniform Design"
+      <aside class="u-app__nav" aria-label="Workflows">
+        <a class="u-app__brand" href="../" aria-label="Uniform Design"
           ><img
-            class="u-app-brand-dark"
+            class="u-app__brand-dark"
             src="../dist/svg/uniform-wordmark-on-dark.svg"
             width="136"
             height="30"
             alt="Uniform" /><img
-            class="u-app-brand-light"
+            class="u-app__brand-light"
             src="../dist/svg/uniform-wordmark-color.svg"
             width="136"
             height="30"
             alt="Uniform"
         /></a>
 
-        <nav class="u-nav u-desktop-nav" aria-label="Reference patterns"><a href="map.html">Map and list</a>
+        <nav class="u-nav u-app__desktop-nav" aria-label="Reference patterns"><a href="map.html">Map and list</a>
+<a href="property-detail.html">Property detail</a>
 <a href="index.html">Multi-step intake</a>
 <a href="dashboard.html">Status dashboard</a>
 <a href="workspace.html">Searchable collection</a>
 <a href="states.html" aria-current="page">Component states</a>
 <a href="calculator.html">Financial calculator</a><span class="u-eyebrow">Resources</span><a href="../">Components</a><a href="../agent/">Agents</a><a href="../playground/">Playground</a></nav>
-        <details class="u-mobile-nav">
+        <details class="u-app__mobile-nav">
           <summary aria-label="Workflow navigation">
             <svg
               viewBox="0 0 24 24"
@@ -56,17 +57,18 @@
             ><span class="u-sr">Patterns</span>
           </summary>
           <nav class="u-nav" aria-label="Mobile patterns"><a href="map.html">Map and list</a>
+<a href="property-detail.html">Property detail</a>
 <a href="index.html">Multi-step intake</a>
 <a href="dashboard.html">Status dashboard</a>
 <a href="workspace.html">Searchable collection</a>
 <a href="states.html" aria-current="page">Component states</a>
 <a href="calculator.html">Financial calculator</a><span class="u-eyebrow">Resources</span><a href="../">Components</a><a href="../agent/">Agents</a><a href="../playground/">Playground</a></nav>
         </details>
-        <div class="u-app-utility">
-          <span class="u-app-utility-label">Appearance</span>
+        <div class="u-app__utility">
+          <span class="u-app__utility-label">Appearance</span>
           <button
             type="button"
-            class="u-button u-button--quiet u-icon-button"
+            class="u-icon-button"
             data-theme-toggle
             aria-label="Switch to light theme"
             title="Switch to light theme"
@@ -107,11 +109,20 @@
       ><button type="button" class="u-button u-button--danger" data-u-dialog-open="confirm-example">
         Remove sample</button
       ><button type="button" class="u-button" disabled>Unavailable</button
-      ><button type="button" class="u-button" disabled aria-busy="true">Saving…</button>
+      ><button
+        type="button"
+        class="u-button"
+        aria-disabled="true"
+        aria-busy="true"
+        aria-describedby="saving-status"
+      >
+        Saving…
+      </button>
     </div>
-    <p class="u-hint">
-      Disabled controls need a nearby explanation. “Saving” is a static busy-state example.
+    <p class="u-hint" id="saving-status" role="status">
+      Saving your changes. The busy button keeps focus and ignores repeat presses until the save finishes.
     </p>
+    <p class="u-hint">Disabled controls need a nearby explanation.</p>
   </section>
   <section class="u-panel">
     <h2 class="u-section-heading">Fields &amp; selection</h2>
@@ -127,7 +138,7 @@
       <div class="u-field">
         <label for="state-invalid">Required category</label
         ><input id="state-invalid" required aria-invalid="true" aria-describedby="state-error" /><span
-          class="u-field-error"
+          class="u-field__error"
           id="state-error"
           >Choose a category before continuing.</span
         >
@@ -200,7 +211,7 @@
     <section class="u-panel">
       <h2 class="u-section-heading">Status &amp; provenance</h2>
       <div class="u-actions">
-        <span class="u-tag">Draft</span><span class="u-tag u-tag--warn">Needs review</span
+        <span class="u-tag u-tag--neutral">Draft</span><span class="u-tag u-tag--warn">Needs review</span
         ><span class="u-tag u-tag--ok">Complete</span>
       </div>
       <dl class="u-facts u-facts--stacked">

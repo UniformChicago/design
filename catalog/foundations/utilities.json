@@ -1,0 +1,39 @@
+{
+  "id": "utilities",
+  "title": "Utilities",
+  "purpose": "A deliberately small set of single-purpose classes.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
+  "layer": "utilities",
+  "module": "core",
+  "css": ["utilities.css"],
+  "blocks": ["u-flow", "u-sr"],
+  "useWhen": "You need a small spaced flow of children, or text only a screen reader should hear.",
+  "useInstead": [
+    {
+      "id": "layout",
+      "when": "you arrange blocks in stacks, rows or grids"
+    },
+    {
+      "id": "type",
+      "when": "you want to style text rather than space it or hide it"
+    }
+  ],
+  "docs": {
+    "keywords": "utility, sr-only, visually hidden, flow, spacing helper"
+  },
+  "context": "A paragraph and a list spaced evenly in an article, and the hidden text that names an icon-only button in the portal.",
+  "forces": [
+    "A few helpers are handy, but a long utility list turns pages into style sheets.",
+    "Hidden text must stay available to screen readers and nothing more.",
+    "Each helper does one job, so it never fights a block."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "To restyle a block: use its own modifiers.",
+    "To hide content from everyone: use the hidden attribute.",
+    "For page layout: use the layout primitives."
+  ]
+}

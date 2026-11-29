@@ -1,0 +1,247 @@
+.u-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u-space-2);
+  min-height: var(--u-density-control);
+  vertical-align: middle;
+  padding: var(--u-density-control-pad) 18px;
+  border: 1px solid transparent;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
+  font: 600 var(--u-font-size-small)/var(--u-line-height-normal) var(--u-font-sans);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-button {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+:where(.u-root) a.u-button {
+  color: var(--u-color-on-primary);
+}
+
+/* An icon beside the label keeps its size; the label wraps rather than overflowing a narrow container. */
+.u-button > .u-icon {
+  flex: none;
+}
+
+:where(.u-root) a.u-button--danger {
+  color: var(--u-color-on-surface);
+}
+
+:where(.u-root) a.u-button--quiet {
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-button--quiet {
+  background: transparent;
+  border-color: var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-button:disabled,
+.u-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface-muted);
+  border-color: var(--u-color-border);
+}
+
+/* The one icon-only button: a 44px rounded square (the text button's radius, never a circle) holding a 20px
+   icon drawn at a 2px stroke. On a surface it has no fill and no rim until hover or press. Components that
+   host one (close, previous, next, zoom) place it and nothing else: shape, size, fill and icon belong here. */
+.u-icon-button {
+  box-sizing: border-box;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
+  padding: 0;
+  border: 1px solid transparent;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  --u-glass-radius: var(--u-corner-radius);
+  background: transparent;
+  color: var(--u-color-on-surface);
+  font-size: 0;
+  vertical-align: middle;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-icon-button {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-icon-button[hidden] {
+  display: none;
+}
+
+.u-root a.u-icon-button {
+  color: var(--u-color-on-surface);
+}
+
+button.u-icon-button svg,
+a.u-icon-button svg,
+.u-icon-button .u-icon {
+  position: static;
+  flex: none;
+  inline-size: 20px;
+  block-size: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Over a photo or a map: a solid engine-solved surface fill and a 1px rim, so the button reads over any
+   image. The rim and the elevation are the same ones the map's zoom group wears. */
+.u-icon-button--overlay {
+  background-color: var(--u-color-surface);
+  border-color: var(--u-color-border-strong);
+  box-shadow: var(--u-elevation-1);
+}
+
+.u-button--danger {
+  background: var(--u-color-surface);
+  border-color: var(--u-color-danger);
+  color: var(--u-color-on-surface);
+}
+
+/* Busy: the button keeps focus and stays in the tab order (aria-disabled, never disabled); the script or
+   application ignores repeat activations and a nearby status says what is happening. */
+.u-button[aria-busy="true"] {
+  cursor: progress;
+}
+
+/* Busy also looks different from disabled: the shared busy ring (base.css) turns beside the label. */
+
+@media (forced-colors: active) {
+  .u-button[aria-busy="true"] {
+    border-style: dashed;
+    border-color: ButtonText;
+  }
+  /* The system palette drops fills, so every button keeps a visible edge, and an unavailable one reads as
+     GrayText the way a native disabled button does. */
+  .u-button {
+    border-color: ButtonText;
+  }
+  .u-button:disabled,
+  .u-button[aria-disabled="true"]:not([aria-busy="true"]) {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}
+
+/* Increased contrast: the quiet and danger edges are drawn at the strong control boundary and a little
+   thicker, so the button shape does not depend on a hairline. */
+@media (prefers-contrast: more) {
+  .u-button--quiet,
+  .u-button--danger {
+    border-width: 2px;
+  }
+  .u-button--quiet {
+    border-color: var(--u-color-border-strong);
+  }
+}
+
+/* State layers. Quiet, danger and icon buttons take the hover and pressed layers over their surface. The
+   filled primary button inverts to surface on on-surface instead: a layer of primary over primary would not
+   show, and the inverted pair is one the contrast matrix already proves. */
+@media (hover: hover) and (pointer: fine) {
+  .u-button:hover {
+    background: var(--u-color-on-surface);
+    color: var(--u-color-surface);
+  }
+  .u-button--quiet:hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+    border-color: var(--u-color-on-surface-muted);
+  }
+  .u-icon-button:not(.u-icon-button--overlay):not(:disabled, [aria-disabled="true"]):hover {
+    background: var(--u-state-hover-layer);
+  }
+  .u-icon-button--overlay:not(:disabled, [aria-disabled="true"]):hover {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+  .u-button--danger:hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+  .u-button:disabled:hover,
+  .u-button[aria-disabled="true"]:hover {
+    background: var(--u-color-surface-raised);
+    color: var(--u-color-on-surface-muted);
+    border-color: var(--u-color-border);
+  }
+}
+
+/* Pressed: responds on touch as well as mouse, and is the only feedback a touch screen gets. */
+.u-button:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
+  transform: scale(var(--u-state-pressed-scale));
+}
+
+.u-button--quiet:active:not(:disabled, [aria-disabled="true"]),
+.u-button--danger:active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--u-state-pressed-layer);
+  color: var(--u-color-on-surface);
+}
+
+/* Pressed icon button: the pressed layer and the same small scale as a text button. Over media the layer
+   is a gradient on the opaque fill. */
+.u-icon-button:not(.u-icon-button--overlay):active:not(:disabled, [aria-disabled="true"]) {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-icon-button:active:not(:disabled, [aria-disabled="true"]) {
+  transform: scale(var(--u-state-pressed-scale));
+}
+
+.u-icon-button--overlay:active:not(:disabled, [aria-disabled="true"]) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+}
+
+.u-root a.u-icon-button[aria-disabled="true"],
+.u-icon-button:disabled,
+.u-icon-button[aria-disabled="true"] {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-button,
+  .u-icon-button {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-icon-button {
+    border-color: ButtonText;
+  }
+  .u-icon-button:disabled,
+  .u-icon-button[aria-disabled="true"] {
+    color: GrayText;
+    border-color: GrayText;
+  }
+}

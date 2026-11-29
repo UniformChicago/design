@@ -1,0 +1,959 @@
+{
+  "$comment": "The Lucide icons the kit ships. scripts/vendor-lucide.mjs copies exactly these from the pinned lucide-static tarball. abstract: the glyph's meaning is not obvious without a label. mirror: the glyph points in a reading direction, so icon.css flips it under :dir(rtl).",
+  "icons": [
+    {
+      "name": "menu",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "x",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "chevron-up",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "chevron-down",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "chevron-left",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "chevron-right",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "chevrons-up-down",
+      "category": "navigation",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "arrow-up",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "arrow-down",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "arrow-left",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "arrow-right",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "arrow-up-right",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "external-link",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "ellipsis",
+      "category": "navigation",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "ellipsis-vertical",
+      "category": "navigation",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "house",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "search",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "layout-panel-left",
+      "category": "navigation",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "layout-dashboard",
+      "category": "navigation",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "layout-grid",
+      "category": "navigation",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "list",
+      "category": "navigation",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "plus",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "minus",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "check",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "pencil",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "trash-2",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "copy",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "clipboard-copy",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "save",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "download",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "upload",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "share-2",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "link",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "printer",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "refresh-cw",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "rotate-ccw",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "undo-2",
+      "category": "action",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "redo-2",
+      "category": "action",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "send",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "log-in",
+      "category": "action",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "log-out",
+      "category": "action",
+      "abstract": false,
+      "mirror": true
+    },
+    {
+      "name": "filter",
+      "category": "action",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "list-filter",
+      "category": "action",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "sliders-horizontal",
+      "category": "action",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "zoom-in",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "zoom-out",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "settings",
+      "category": "action",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "qr-code",
+      "category": "action",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "grip-vertical",
+      "category": "action",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "scan",
+      "category": "action",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "circle-check",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "circle-x",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "circle-alert",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "triangle-alert",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "octagon-x",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "info",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "circle-help",
+      "category": "status",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "bell",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "bell-off",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "loader-circle",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "lock",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "lock-open",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "eye",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "eye-off",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "shield",
+      "category": "status",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "shield-check",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "wifi-off",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "cloud-off",
+      "category": "status",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "clock",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "calendar",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "calendar-days",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "history",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "timer",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "circle-dollar-sign",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "dollar-sign",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "percent",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "receipt",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "wallet",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "landmark",
+      "category": "time-and-money",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "calculator",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "chart-column",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "chart-line",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "chart-pie",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "trending-up",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "trending-down",
+      "category": "time-and-money",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "file",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "file-text",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "file-check",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "file-plus",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "file-search",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "file-signature",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "folder",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "folder-open",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "paperclip",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "archive",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "image",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "images",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "book",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "book-open",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "clipboard-check",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "bookmark",
+      "category": "file",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "camera",
+      "category": "media",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "video",
+      "category": "media",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "play",
+      "category": "media",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "pause",
+      "category": "media",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "volume-2",
+      "category": "media",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "mic",
+      "category": "media",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "user",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "users",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "user-round",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "user-check",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "user-plus",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "contact",
+      "category": "people",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "mail",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "phone",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "message-square",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "at-sign",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "globe",
+      "category": "people",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "map",
+      "category": "map",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "map-pin",
+      "category": "map",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "map-pinned",
+      "category": "map",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "navigation",
+      "category": "map",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "compass",
+      "category": "map",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "locate",
+      "category": "map",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "layers",
+      "category": "map",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "sun",
+      "category": "device",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "moon",
+      "category": "device",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "monitor",
+      "category": "device",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "smartphone",
+      "category": "device",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "tablet",
+      "category": "device",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "building",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "building-2",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "store",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "warehouse",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "trees",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "sofa",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "ruler",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "door-open",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "fence",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "hammer",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "wrench",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "paintbrush",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "lightbulb",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "car",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "bus",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "bike",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "key-round",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "star",
+      "category": "general",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "heart",
+      "category": "general",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "flag",
+      "category": "general",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "tag",
+      "category": "general",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "tags",
+      "category": "general",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "hash",
+      "category": "general",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "land-plot",
+      "category": "property",
+      "abstract": true,
+      "mirror": false
+    },
+    {
+      "name": "school",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "bed",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "bath",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "square-parking",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    },
+    {
+      "name": "train-front",
+      "category": "property",
+      "abstract": false,
+      "mirror": false
+    }
+  ]
+}

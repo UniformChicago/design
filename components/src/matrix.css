@@ -1,0 +1,91 @@
+/* Comparison matrix: 2 to 4 records side by side, one row per attribute. It is a table in a scroll region, so
+   the first column and the header stay in view while the rest scrolls. A bar is drawn per cell on the one
+   scale its row shares, from zero, so lengths in a row compare; the value is always written beside it.
+   Draw it from data with UniformCharts.renderMatrix / drawMatrix (the shares are then computed, not typed). */
+.u-matrix {
+  --u-series-1: var(--u-color-chart-1);
+}
+
+/* Rows beyond this height scroll inside the region with the header kept; most matrices fit and do not. */
+.u-matrix.u-table--sticky-head {
+  --u-table-max-block: 40rem;
+}
+
+.u-matrix table {
+  table-layout: fixed;
+  min-inline-size: 28rem;
+}
+
+.u-matrix :is(th, td) {
+  min-inline-size: 7rem;
+  padding-block: var(--u-space-3);
+}
+
+.u-matrix tbody th:first-child {
+  inline-size: 8.5rem;
+}
+
+.u-matrix__note {
+  display: block;
+  margin-block-start: 2px;
+  color: var(--u-color-on-surface-muted);
+  font: 400 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
+}
+
+.u-matrix__value {
+  display: block;
+  color: var(--u-color-on-surface);
+  font-size: var(--u-font-size-body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.u-matrix__bar {
+  display: block;
+  inline-size: 100%;
+  block-size: 0.5rem;
+  margin-block: var(--u-space-2) 0;
+  overflow: hidden;
+  border-radius: var(--u-radius-sm);
+}
+
+/* The fill grows from the start edge: drawn from the left, so right-to-left flips the whole bar. */
+.u-matrix__bar:dir(rtl) {
+  /* lint-allow physical: this rule is the right-to-left mirror of an svg that is drawn from its left edge. */
+  transform: scaleX(-1);
+}
+
+.u-matrix__track {
+  fill: var(--u-color-border);
+}
+
+.u-matrix__fill {
+  fill: var(--u-series-1);
+}
+
+/* The best value in a row is named in words, and its cell takes an edge as well. */
+.u-matrix td[data-u-best] {
+  border-inline-start: 3px solid var(--u-color-on-surface);
+}
+
+/* The word is a status tag (u-tag u-tag--ok); the cell only spaces it from the bar. */
+.u-matrix td[data-u-best] .u-tag {
+  margin-block-start: var(--u-space-2);
+}
+
+@media (forced-colors: active) {
+  .u-matrix__track {
+    fill: Canvas;
+    stroke: CanvasText;
+    stroke-width: 1;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .u-matrix__fill {
+    fill: Highlight;
+  }
+
+  .u-matrix td[data-u-best] {
+    border-inline-start-color: CanvasText;
+  }
+}

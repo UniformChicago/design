@@ -1,0 +1,129 @@
+/* Tabs. The markup is a list of panels, each with its own heading:
+     <div class="u-tabs" data-u-tabs-label="Listing">
+       <section class="u-tabs__panel" id="overview"><h3 class="u-tabs__heading">Overview</h3>…</section>
+       …
+     </div>
+   Without a script every panel shows, one after another, under its heading. The interactions script builds
+   the tab list from the headings (or fills a .u-tabs__list you wrote, which may be glass), shows one panel
+   at a time and follows the APG tabs pattern: one tab stop, arrow keys move and select, Home and End.
+   On a narrow container the tab list scrolls sideways; the overflow primitive keeps focus reachable. */
+/* The current-item marker: one token set for nav, tabs, navbar and pagination (tests/current-marker.spec.mjs
+   fails on drift). Vertical lists draw it on the inline-start edge, horizontal ones on the block-end edge, both
+   flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
+   status edge. aria-current or aria-selected drive it. */
+.u-tabs {
+}
+
+.u-tabs {
+  display: grid;
+  gap: var(--u-space-4);
+  min-inline-size: 0;
+}
+
+.u-tabs__list {
+  display: flex;
+  gap: var(--u-space-1);
+  margin: 0;
+  padding: 0;
+  --u-overflow-pad-block: 0px;
+  border-block-end: 1px solid var(--u-color-border);
+}
+
+/* A tab list written in the markup waits for the script, which fills it. */
+.u-tabs:not([data-u-ready]) > .u-tabs__list {
+  display: none;
+}
+
+/* On glass every tab is in the primary text color (muted text never sits on glass); the selected one keeps
+   its underline (selection never changes the weight, so tabs keep their width). */
+.u-tabs__list.u-glass .u-tabs__tab {
+  color: var(--u-color-on-surface);
+}
+
+.u-tabs__list.u-glass {
+  --u-glass-radius: 0;
+  --u-glass-shape: round;
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--u-z-sticky);
+  border-radius: 0;
+}
+
+.u-tabs__tab {
+  flex: none;
+  min-block-size: var(--u-target-coarse);
+  padding: var(--u-space-2) var(--u-space-3);
+  border: 0;
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale))
+    calc(var(--u-radius-sm) * var(--u-corner-scale)) 0 0;
+  border-radius: var(--u-corner-radius);
+  background: transparent;
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-body) / var(--u-line-height-snug) var(--u-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-tabs__tab {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-tabs__tab:hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+}
+
+.u-tabs__tab:active {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-tabs__tab:focus-visible {
+  outline-offset: var(--u-state-focus-inset);
+}
+
+.u-tabs__tab[aria-selected="true"] {
+  box-shadow: var(--u-current-edge);
+  color: var(--u-color-on-surface);
+}
+
+.u-tabs__panel {
+  min-inline-size: 0;
+}
+
+.u-tabs__panel[hidden] {
+  display: none;
+}
+
+.u-tabs__heading {
+  margin-block: 0 var(--u-space-3);
+}
+
+/* Once the tabs name the panels, each heading stays for headings navigation but is hidden from sight. */
+.u-tabs[data-u-ready] .u-tabs__heading {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Forced colors drop shadows: the marker becomes a block-end border in the highlight color. */
+@media (forced-colors: active) {
+  .u-tabs__tab[aria-selected="true"] {
+    box-shadow: none;
+    border-block-end: var(--u-current-size) solid Highlight;
+  }
+}
+
+.u-tabs__tab:disabled {
+  color: var(--u-color-on-surface-muted);
+  cursor: not-allowed;
+}

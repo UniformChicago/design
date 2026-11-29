@@ -1,143 +1,288 @@
-/* Playground shell; all brand values come from the design tokens. */
-.g-heading .u-section-heading {
-  margin: 0;
-  font-size: 20px;
-}
-.g-heading .u-hint {
-  margin: var(--u-space-1) 0 0;
-}
-.g-library {
-  min-width: 0;
-  background: var(--u-surface);
-  padding: var(--u-space-5) var(--u-space-4);
-  border-right: 1px solid var(--u-line);
-}
-.g-presets.u-nav button {
+/* Playground shell; all brand values come from the design tokens. Controls are the kit's own
+   (u-segmented, u-button, u-select); this file only places them. */
+.g-intro {
   display: grid;
-  justify-content: start;
-  gap: var(--u-space-1);
+  gap: var(--u-space-3);
+  padding-block-end: var(--u-space-5);
 }
-.g-presets button strong {
-  font-weight: 600;
+.g-intro .u-page-title {
+  margin: 0;
+  font-weight: 500;
 }
-.g-presets button span {
-  font-size: 12px;
-  color: var(--u-muted);
-  font-weight: 400;
+.g-value {
+  margin: 0;
+  max-width: 60ch;
+  font-size: var(--u-font-size-body);
+  color: var(--u-color-on-surface-muted);
+}
+.g-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2) var(--u-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--u-font-size-small);
+}
+.g-steps li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+.g-steps strong {
+  font-weight: 500;
+}
+.g-step-n {
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  border: 1px solid var(--u-color-border-strong);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  font-weight: 500;
+  font-size: var(--u-font-size-label);
 }
 
-.g-library > .u-eyebrow:not(:first-child) {
-  margin-top: var(--u-space-5);
+/* The workspace is the kit's workbench on the page grid: its rail is the same --s-rail as every other page. */
+.g-workspace {
+  grid-template-columns: var(--s-rail, 17rem) minmax(0, 1fr);
+}
+
+/* Library */
+.g-library {
+  min-width: 0;
+  background: var(--u-color-surface-raised);
+  padding: var(--u-space-4);
+  border-inline-end: 1px solid var(--u-color-border);
+}
+.g-library .u-group-label {
+  padding-inline: var(--u-space-3);
+}
+.g-group + .u-group-label {
+  margin-block-start: var(--u-space-4);
+}
+.g-group {
+  display: grid;
+  gap: var(--u-space-1);
+}
+/* A starter is the kit's media object: the pictogram is the icon, the name its title. */
+.g-group a {
+  --u-media-icon: 2rem;
+  --u-media-icon-block: calc(var(--u-media-icon) * 2 / 3);
+  padding: var(--u-space-2) var(--u-space-3);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+}
+.g-group a[aria-current="page"] {
+  background: var(--u-state-pressed-layer);
+}
+@media (any-hover: hover) {
+  .g-group a:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+.g-group a .g-glyph {
+  color: var(--u-color-on-surface-muted);
+}
+.g-group a[aria-current="page"] .g-glyph {
+  color: var(--u-color-primary);
 }
 .g-customize {
-  border-top: 1px solid var(--u-line);
-  margin-top: var(--u-space-5);
+  border-top: 1px solid var(--u-color-border);
+  margin-top: var(--u-space-4);
   padding-top: var(--u-space-4);
 }
 .g-customize .u-field {
   margin-bottom: var(--u-space-4);
 }
 .g-doc-link {
-  display: block;
-  margin-top: var(--u-space-5);
-  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-1);
+  margin-top: var(--u-space-4);
+  font-size: var(--u-font-size-small);
+  color: var(--u-color-on-surface);
+  text-decoration: underline;
+  text-decoration-color: var(--u-color-border-strong);
+  text-underline-offset: 3px;
+  transition: color var(--u-motion-duration-fast);
 }
+@media (any-hover: hover) {
+  .g-doc-link:hover {
+    color: var(--u-color-link);
+    text-decoration-color: var(--u-color-link);
+  }
+}
+.g-mobile-starter,
+.g-mobile-customize {
+  display: none;
+}
+
+/* Stage */
 .g-stage {
   min-width: 0;
 }
 .g-toolbar {
-  min-height: 80px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--u-space-3);
-  padding: var(--u-space-3) var(--u-space-5);
-  border-bottom: 1px solid var(--u-line);
   flex-wrap: wrap;
+  gap: var(--u-space-3) var(--u-space-4);
+  padding: var(--u-space-3) var(--u-space-5);
+  border-bottom: 1px solid var(--u-color-border);
+}
+.g-heading {
+  min-width: 0;
+  flex: 1 1 100%;
+}
+.g-heading .u-heading {
+  margin: 0;
+  font-size: var(--u-font-size-heading);
+  font-weight: 500;
+  line-height: var(--u-line-height-snug);
+}
+.g-heading .u-hint {
+  margin: var(--u-space-1) 0 0;
 }
 .g-controls {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--u-space-3);
+  align-items: center;
+  gap: var(--u-space-2) var(--u-space-3);
 }
-.g-segment {
+.g-controls .u-segmented {
+  margin: 0;
+}
+.g-controls .u-segmented[hidden] {
+  display: none;
+}
+.g-actions {
   display: flex;
-  padding: 3px;
-  border: 1px solid var(--u-line);
-  border-radius: var(--u-radius-sm);
+  gap: var(--u-space-2);
 }
-.g-segment button {
-  min-height: 32px;
-  padding: 0 var(--u-space-3);
-  background: transparent;
-  color: var(--u-muted);
-  border: 0;
-  border-radius: var(--u-radius-sm);
-  font: 500 12px var(--u-font-sans);
-  cursor: pointer;
+.g-stage-body {
+  position: relative;
 }
-.g-segment button[aria-pressed="true"] {
-  background: var(--u-hover);
-  color: var(--u-fg);
+.g-viewport {
+  background: var(--u-color-surface);
+  overflow-anchor: none;
+}
+.g-chip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: var(--u-space-2) var(--u-space-5);
+  border-bottom: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
+  font-size: var(--u-font-size-small);
+}
+.g-chip[hidden],
+.g-cue[hidden],
+.g-device-label[hidden] {
+  display: none;
 }
 .g-canvas {
   display: flex;
   justify-content: center;
-  background: var(--u-bg);
-  min-height: 704px;
+  padding: var(--u-space-4);
 }
-.g-canvas[data-width="mobile"] {
-  padding: var(--u-space-6);
+.g-device {
+  position: relative;
+  width: 100%;
+  min-width: 0;
 }
-.g-canvas iframe {
+.g-device iframe {
   display: block;
   width: 100%;
   border: 0;
-  background: var(--u-bg);
+  background: var(--u-color-surface);
 }
-.g-canvas[data-width="mobile"] iframe {
-  max-width: 390px;
-  border: 1px solid var(--u-line);
-  border-radius: var(--u-radius-lg);
+.g-device iframe[hidden] {
+  display: none;
+}
+.g-device-label {
+  margin: 0 0 var(--u-space-2);
+  text-align: center;
+  font: 500 var(--u-font-size-label) var(--u-font-mono);
+  color: var(--u-color-on-surface-muted);
+}
+.g-canvas[data-stage="mobile"] .g-device {
+  --g-device-inset: var(--u-space-3);
+  --g-device-inner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  width: min(var(--g-device-width, 390px), 100%);
+  padding: var(--g-device-inset);
+  border: 2px solid var(--u-color-border-strong);
+  border-radius: calc(var(--g-device-inner-radius) + var(--g-device-inset) + 2px);
+  background: var(--u-color-surface-raised);
+}
+.g-canvas[data-stage="mobile"] .g-device iframe {
+  border-radius: var(--g-device-inner-radius);
+}
+.g-canvas[data-size="390"] {
+  --g-device-width: calc(390px + 2 * var(--u-space-3) + 4px);
+}
+.g-canvas[data-size="768"] {
+  --g-device-width: calc(768px + 2 * var(--u-space-3) + 4px);
+}
+.g-canvas[data-size="1280"] {
+  --g-device-width: calc(1280px + 2 * var(--u-space-3) + 4px);
+}
+/* A changed device settles in with transform and opacity only. */
+@media (prefers-reduced-motion: no-preference) {
+  .g-device--settle {
+    animation: g-settle var(--u-motion-duration-fast) var(--u-motion-easing-standard);
+  }
+}
+@keyframes g-settle {
+  from {
+    opacity: 0.6;
+    transform: scale(0.97);
+  }
+}
+.g-cue {
+  margin: 0;
+  font-size: var(--u-font-size-label);
+  color: var(--u-color-on-surface-muted);
+}
+@media (min-width: 43.8125em) {
+  /* The stage is the one scroller: it ends where the screen ends and the frame inside runs its full height. */
+  .g-viewport {
+    max-height: max(30rem, calc(100svh - var(--s-header-height) - 11rem));
+    overflow-y: auto;
+  }
+}
+.g-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: var(--u-space-2) var(--u-space-5);
+  border-top: 1px solid var(--u-color-border);
 }
 
-.g-preview-footer {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  min-height: 42px;
-  gap: var(--u-space-2);
-  padding: var(--u-space-3) var(--u-space-5);
-  border-top: 1px solid var(--u-line);
-  color: var(--u-muted);
-  font: 500 11px var(--u-font-mono);
-}
+/* Editor */
 .g-editor {
-  border-top: 1px solid var(--u-line);
-  background: var(--u-surface);
+  border-top: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
 }
 .g-editor summary {
   padding: var(--u-space-4) var(--u-space-5);
   cursor: pointer;
-  font-size: 14px;
 }
-.g-editor summary span {
-  float: right;
-  color: var(--u-muted);
-  font-size: 12px;
-}
-.g-editor-bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--u-space-2);
-  padding: var(--u-space-3) var(--u-space-5);
-  border-top: 1px solid var(--u-line);
-}
-.g-editor-bar label {
-  font: 500 12px var(--u-font-mono);
-  color: var(--u-muted);
+.g-editor-label {
+  display: block;
+  padding: var(--u-space-2) var(--u-space-5);
+  border-top: 1px solid var(--u-color-border);
+  font: 500 var(--u-font-size-label) var(--u-font-mono);
+  color: var(--u-color-on-surface-muted);
 }
 .g-editor textarea {
   display: block;
@@ -145,16 +290,32 @@
   width: 100%;
   min-height: 320px;
   resize: vertical;
-  background: var(--u-bg);
-  color: var(--u-fg);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
   border: 0;
-  border-block: 1px solid var(--u-line);
+  border-block: 1px solid var(--u-color-border);
   padding: var(--u-space-5);
-  font: 500 13px/1.7 var(--u-font-mono);
+  font: 500 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
   tab-size: 2;
 }
-.g-editor > p {
-  padding: 0 var(--u-space-5) var(--u-space-3);
+.g-nojs {
+  padding: var(--u-space-4) var(--u-space-5);
+}
+.g-static {
+  margin-block: var(--u-space-4);
+}
+.g-static-frame {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+.g-static-part {
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
 }
 .g-status {
   min-height: 1.5em;
@@ -166,67 +327,20 @@
   flex-wrap: wrap;
   gap: var(--u-space-3);
   padding-top: var(--u-space-4);
-  border-top: 1px solid var(--u-line);
-  color: var(--u-muted);
-  font-size: 13px;
+  border-top: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
 }
-@media (max-width: 900px) {
-  .g-workspace {
-    grid-template-columns: 1fr;
-  }
-  .g-library {
-    border-right: 0;
-    border-bottom: 1px solid var(--u-line);
-  }
-  .g-customize {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--u-space-3);
-  }
-  .g-customize .u-hint {
-    grid-column: 1 / -1;
-    margin: 0;
-  }
-  .g-doc-link {
-    margin-top: var(--u-space-3);
-  }
-  .g-canvas {
-    padding: var(--u-space-3);
-  }
-  .g-toolbar {
-    padding: var(--u-space-3);
-  }
-  .g-editor summary span {
+
+/* Without scripts the controls have nothing to drive: the links open static previews and the HTML is shown. */
+@media (scripting: none) {
+  .g-js {
     display: none;
   }
 }
-/* On a phone the preview is already narrower than the mobile width (390px), so the width toggle does nothing. */
-@media (max-width: 700px) {
-  .g-width {
-    display: none;
-  }
-  .g-preview-footer {
-    grid-template-columns: 1fr;
-  }
-}
 
-.g-canvas iframe[hidden] {
-  display: none;
-}
-.g-starter-label {
-  margin: var(--u-space-5) 0 var(--u-space-2);
-}
-.g-segment button:disabled {
-  opacity: 0.5;
-  cursor: default;
-}
-.g-editor-bar > div {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-2);
-}
-
-@media (min-width: 901px) {
+/* Wide: the library sits beside the stage */
+@media (min-width: 56.3125em) {
   .g-library {
     position: sticky;
     top: calc(var(--s-header-height) + var(--u-space-4));
@@ -239,65 +353,67 @@
     display: none;
   }
 }
-@media (max-width: 900px) {
-  .g-presets.u-nav {
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-    scroll-snap-type: x proximity;
+@media (max-width: 56.25em) {
+  .g-workspace {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .g-presets.u-nav button {
-    width: 180px;
-    flex: none;
-    scroll-snap-align: start;
-  }
-  .g-presets::-webkit-scrollbar {
-    display: none;
-  }
-  .g-starter-label {
-    display: none;
-  }
-}
-
-.g-mobile-starter {
-  display: none;
-}
-@media (max-width: 700px) {
   .g-library {
-    padding: var(--u-space-4);
+    border-inline-end: 0;
+    border-bottom: 1px solid var(--u-color-border);
   }
-  .g-library-heading,
-  .g-presets.u-nav {
+  .g-library .u-group-label {
     display: none;
   }
-  .g-mobile-starter {
-    display: block;
-    margin-bottom: 0;
+  .g-group {
+    display: flex;
+  }
+  .g-group + .g-group {
+    margin-top: var(--u-space-1);
+  }
+  .g-group a {
+    flex: none;
+    width: 14rem;
   }
   .g-customize {
-    grid-template-columns: 1fr;
-    gap: var(--u-space-2);
-    margin-top: var(--u-space-3);
-    padding-top: var(--u-space-3);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--u-space-3);
   }
   .g-customize .u-field {
     margin-bottom: 0;
   }
-  .g-customize .u-hint,
-  #preview-hint {
-    font-size: 12px;
+  .g-toolbar {
+    padding: var(--u-space-3);
   }
 }
 
-.g-mobile-customize {
-  display: none;
-}
-@media (max-width: 700px) {
+/* Phone: the picker is a select, the page is the one scroller, and Copy and Reset stay under the thumb. */
+@media (max-width: 43.75em) {
+  .g-main.u-shell-layout {
+    padding-inline: 0;
+  }
+  .g-intro {
+    padding: var(--u-space-4);
+    padding-block-end: var(--u-space-3);
+  }
+  .g-workspace.u-workbench {
+    border: 0;
+    border-radius: 0;
+    overflow: visible;
+  }
   .g-library {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: end;
     gap: var(--u-space-3);
+    padding: var(--u-space-3) var(--u-space-4);
+  }
+  .g-presets {
+    display: none;
+  }
+  .g-mobile-starter {
+    display: block;
+    margin-bottom: 0;
   }
   .g-mobile-customize {
     display: inline-flex;
@@ -306,119 +422,81 @@
     display: none;
     grid-column: 1 / -1;
   }
-  .g-settings--open {
+  .g-settings.g-settings--open {
     display: block;
   }
-  .g-heading .u-hint {
-    display: none;
-  }
-  .g-main.u-shell-main {
+  .g-customize {
+    grid-template-columns: 1fr;
+    margin-top: var(--u-space-3);
     padding-top: var(--u-space-3);
   }
   .g-toolbar {
-    min-height: 0;
-    gap: var(--u-space-2);
-  }
-}
-
-/* Phones use the viewport as the canvas, with one page scroll instead of a framed app. */
-@media (max-width: 700px) {
-  .g-main.u-shell-layout {
-    padding-inline: 0;
-    padding-top: 0;
-  }
-  .g-workspace.u-workbench {
-    border: 0;
-    border-radius: 0;
-    overflow: visible;
-  }
-  .g-library {
-    padding: var(--u-space-3) var(--u-space-4);
-  }
-  .g-toolbar {
-    padding: var(--u-space-2) var(--u-space-4);
+    display: contents;
   }
   .g-heading {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+    padding: var(--u-space-3) var(--u-space-4) 0;
+    flex: none;
   }
   .g-controls {
-    width: 100%;
-    justify-content: space-between;
+    padding: var(--u-space-3) var(--u-space-4);
     gap: var(--u-space-2);
   }
-  .g-segment {
-    border: 0;
-    padding: 0;
-  }
-  .g-segment button {
-    min-height: 44px;
-    padding-inline: var(--u-space-3);
-    font-size: 13px;
-  }
-  .g-width {
+  .g-device-choice,
+  .g-sizes {
     display: none;
+  }
+  .g-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: var(--u-z-sticky);
+    order: 9;
+    padding: var(--u-space-3) var(--u-space-4);
+    padding-block-end: max(var(--u-space-3), env(safe-area-inset-bottom));
+    border-top: 1px solid var(--u-color-border);
+    background: var(--u-color-surface-raised);
+  }
+  .g-actions .u-button:first-child {
+    flex: 1;
+  }
+  .g-stage {
+    display: flex;
+    flex-direction: column;
   }
   .g-canvas {
     padding: 0;
-    min-height: 0;
     display: block;
   }
-  .g-canvas iframe {
-    border: 0;
-    border-radius: 0;
-  }
-  .g-canvas[data-width="mobile"] iframe {
-    max-width: none;
-  }
-  .g-preview-footer {
-    grid-template-columns: 1fr auto;
+  .g-chip {
     padding-inline: var(--u-space-4);
   }
-  .g-preview-footer > span:last-child {
-    display: none;
+  .g-note {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--u-space-2);
+    padding-inline: var(--u-space-4);
+  }
+  .g-device iframe {
+    border-radius: 0;
   }
   .g-footer,
   .g-status {
     margin-inline: var(--u-space-4);
   }
-}
-
-@media (min-width: 701px) {
-  .g-canvas iframe {
-    height: 640px;
+  .g-cue {
+    display: none;
   }
 }
 
-@media (max-width: 700px) {
-  .g-mobile-starter {
-    font-size: 0;
-    gap: 0;
-  }
-  .g-mobile-starter select {
-    font-size: 15px;
-  }
-}
-
+/* Overlays opened inside a preview use the phone viewport, not the expanded document height. */
 .g-overlay-spacer {
   display: block;
   visibility: hidden;
 }
-.g-canvas {
-  overflow-anchor: none;
-}
 body.g-preview-open {
   overflow: hidden;
 }
-
-/* Mobile overlays use the phone viewport, not the expanded document height. */
-@media (max-width: 700px) {
-  body.g-preview-open {
-    overflow: hidden;
-  }
+@media (max-width: 43.75em) {
   #canvas iframe.g-preview-fullscreen {
     position: fixed;
     inset: 0;
@@ -427,12 +505,52 @@ body.g-preview-open {
     max-width: none;
     border: 0;
     border-radius: 0;
-    z-index: 1000;
+    z-index: var(--u-z-modal);
   }
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .g-segment button:hover {
-    background: var(--u-hover);
+/* Property reading owns the viewport while preserving the active example underneath. */
+.g-property {
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: none;
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+.g-property[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.g-property-header {
+  flex: none;
+  padding: var(--u-space-2) var(--u-space-4);
+  border-block-end: 1px solid var(--u-color-border);
+}
+.g-property iframe {
+  flex: 1;
+  min-block-size: 0;
+  inline-size: 100%;
+  border: 0;
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .g-group a,
+  .g-canvas[data-stage="mobile"] .g-device,
+  .g-canvas[data-stage="mobile"] .g-device iframe,
+  .g-static-frame,
+  .g-static-part {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .g-step-n {
+    corner-shape: var(--u-corner-shape);
   }
 }

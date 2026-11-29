@@ -1,0 +1,45 @@
+.s-contact {
+  margin-block: var(--u-space-5);
+  padding: var(--u-space-5);
+  background: var(--u-color-surface-raised);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+.s-contact > p {
+  margin-block-end: var(--u-space-4);
+}
+.s-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-space-4);
+}
+.s-form-trap {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.s-contact [data-u-inquiry-error]:not(:empty) {
+  color: var(--u-color-danger);
+}
+.s-example-note {
+  max-inline-size: 60ch;
+  color: var(--u-color-on-surface-muted);
+}
+@media (max-width: 40rem) {
+  .s-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .s-contact {
+    padding: var(--u-space-4);
+  }
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .s-contact {
+    corner-shape: var(--u-corner-shape);
+  }
+}

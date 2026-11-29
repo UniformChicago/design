@@ -1,0 +1,32 @@
+{
+  "$description": "A deliberately awkward brand used only in tests: every accent key is a pale yellow, which has almost no contrast on light surfaces and has to be pushed a long way to carry text. It proves the solver holds the contrast policy for any key color.",
+  "name": "butter",
+  "keys": {
+    "butter": "#fff2a8",
+    "cream": "#fffbe0",
+    "umber": "#2b2410"
+  },
+  "palettes": {
+    "neutral": "umber",
+    "primary": "butter",
+    "link": "butter",
+    "accent": "butter"
+  },
+  "radius": { "sm": 0, "md": 2, "lg": 16 },
+  "display": ["Butter Display"],
+  "roles": {
+    "surface": { "light": "{key.cream}", "dark": "{palette.neutral.15}" },
+    "surface-raised": { "light": "{key.butter}", "dark": "{palette.neutral.20}" },
+    "on-surface": { "light": "{key.butter}", "dark": "{key.butter}" },
+    "on-surface-muted": { "light": "{key.butter}", "dark": "{key.cream}" },
+    "border": { "light": "{key.butter}", "dark": "{palette.neutral.30}" },
+    "border-strong": { "light": "{key.butter}", "dark": "{key.butter}" },
+    "primary": { "light": "{key.butter}", "dark": "{key.cream}" },
+    "on-primary": { "light": "{key.butter}", "dark": "{key.butter}" },
+    "link": { "light": "{key.butter}", "dark": "{palette.link.40}" },
+    "brand": { "light": "{key.butter}", "dark": "{key.butter}" },
+    "inverse-surface": { "light": "{key.butter}", "dark": "{key.butter}" },
+    "on-inverse-surface": { "light": "{key.butter}", "dark": "{key.butter}" },
+    "scrim": { "light": "{key.butter}", "dark": "{key.butter}" }
+  }
+}

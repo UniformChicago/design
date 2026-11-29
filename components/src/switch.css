@@ -1,0 +1,170 @@
+/* Switch: a native checkbox with role="switch", for a setting that takes effect at once. It submits and
+   toggles without script; the thumb's position, not only its color, says on or off. The checkbox covers the
+   whole label, so the words are part of the hit area.
+     <label class="u-switch"><input class="u-switch__input" type="checkbox" role="switch" />
+       <span class="u-switch__track" aria-hidden="true"></span> Email me new listings</label> */
+.u-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  min-block-size: var(--u-density-row);
+  max-inline-size: 100%;
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-normal);
+  overflow-wrap: anywhere;
+}
+
+.u-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.u-switch__track {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: 2.75rem;
+  block-size: 1.5rem;
+  border: 1px solid var(--u-color-border-strong);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-switch__track {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-switch__track::before {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-start: 2px;
+  inline-size: calc(1.5rem - 6px);
+  block-size: calc(1.5rem - 6px);
+  border-radius: var(--u-radius-full);
+  background: var(--u-color-on-surface-muted);
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-switch__track::before {
+    corner-shape: round;
+  }
+}
+
+.u-switch__input:checked + .u-switch__track {
+  border-color: var(--u-color-primary);
+  background: var(--u-color-primary);
+}
+
+/* The thumb travels to the end side: right in left-to-right text, left in right-to-left text. */
+.u-switch__input:checked + .u-switch__track::before {
+  background: var(--u-color-on-primary);
+  /* lint-allow physical: the end-side travel of the thumb; the :dir(rtl) rule below mirrors it. */
+  transform: translateX(1.25rem);
+}
+
+.u-switch:dir(rtl) .u-switch__input:checked + .u-switch__track::before {
+  /* lint-allow physical: mirror of the left-to-right travel above. */
+  transform: translateX(-1.25rem);
+}
+
+.u-switch__input:focus-visible + .u-switch__track {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+
+.u-switch:has(.u-switch__input:disabled) {
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-switch__input:disabled {
+  cursor: not-allowed;
+}
+
+.u-switch__input:disabled + .u-switch__track {
+  border-style: dashed;
+  background: var(--u-color-surface-raised);
+}
+
+.u-switch__input:disabled + .u-switch__track::before {
+  background: var(--u-color-on-surface-muted);
+}
+
+@media (any-hover: hover) {
+  .u-switch__input:enabled:hover + .u-switch__track {
+    box-shadow: 0 0 0 var(--u-space-1) var(--u-state-hover-layer);
+  }
+}
+
+.u-switch__input:enabled:active + .u-switch__track {
+  box-shadow: 0 0 0 var(--u-space-1) var(--u-state-pressed-layer);
+}
+
+.u-switch__input:enabled:active + .u-switch__track::before {
+  /* lint-allow physical: pressed squeeze of the round thumb, the same in both directions. */
+  transform: scale(0.9);
+}
+
+.u-switch__input:enabled:checked:active + .u-switch__track::before {
+  /* lint-allow physical: pressed squeeze at the end position; the :dir(rtl) rule mirrors the travel. */
+  transform: translateX(1.25rem) scale(0.9);
+}
+
+.u-switch:dir(rtl) .u-switch__input:enabled:checked:active + .u-switch__track::before {
+  /* lint-allow physical: mirror of the pressed travel above. */
+  transform: translateX(-1.25rem) scale(0.9);
+}
+
+@media (any-pointer: coarse) {
+  .u-switch {
+    min-block-size: var(--u-target-coarse);
+  }
+}
+
+/* Forced colors drop fills, so the track and thumb are drawn in system colors: an outlined thumb when off,
+   the highlight pair when on. */
+@media (forced-colors: active) {
+  /* Without forced-color-adjust the track keeps a system outline and the thumb a system border. */
+  .u-switch__track {
+    border-color: CanvasText;
+  }
+  .u-switch__track::before {
+    border: 2px solid CanvasText;
+  }
+  @supports (forced-color-adjust: none) {
+    .u-switch__track {
+      forced-color-adjust: none;
+      border-color: CanvasText;
+      background: Canvas;
+    }
+    .u-switch__track::before {
+      background: CanvasText;
+    }
+    .u-switch__input:checked + .u-switch__track {
+      border-color: Highlight;
+      background: Highlight;
+    }
+    .u-switch__input:checked + .u-switch__track::before {
+      background: HighlightText;
+    }
+    .u-switch__input:disabled + .u-switch__track {
+      border-color: GrayText;
+    }
+    .u-switch__input:disabled + .u-switch__track::before {
+      background: GrayText;
+    }
+  }
+}

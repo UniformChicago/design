@@ -1,0 +1,117 @@
+/* Stats: a row of headline numbers. Each is a div of a term (what it counts), a value and, when there is one,
+   a change and the period it compares with:
+   <div class="u-stat"><dt>Active listings</dt><dd>128</dd><dd class="u-stat__delta" data-u-trend="up">…</dd></div> */
+.u-stats {
+  --u-stat-min: 12rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--u-stat-min), 100%), 1fr));
+  gap: var(--u-density-gap);
+}
+
+.u-stat {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.u-stat dt {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+.u-stat dd {
+  margin: var(--u-space-2) 0 0;
+}
+
+.u-stat dd:not(.u-stat__delta, .u-stat__note) {
+  font-size: var(--u-font-size-display-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--u-letter-spacing-tight);
+  overflow-wrap: anywhere;
+}
+
+/* Words stand where a number cannot: unknown, not applicable, withheld. They are body size, not headline size. */
+.u-stat dd[data-u-state="unknown"],
+.u-stat dd[data-u-state="not-applicable"],
+.u-stat dd[data-u-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+
+/* The change. A shape (up, down, level) and the signed number are the signal; "Up" and "Down" are in the
+   markup for assistive technology; the tone color only supports them. */
+.u-stat__delta,
+.u-stat__note {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-stat .u-stat__delta {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  margin-block-start: var(--u-space-1);
+}
+
+.u-stat__delta::before {
+  content: "";
+  flex: none;
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  background: currentcolor;
+}
+
+.u-stat__delta[data-u-trend="up"]::before {
+  clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.u-stat__delta[data-u-trend="down"]::before {
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.u-stat__delta[data-u-trend="flat"]::before {
+  block-size: 0.2em;
+}
+
+.u-stat__delta[data-u-tone="positive"] {
+  color: var(--u-color-success);
+}
+
+.u-stat__delta[data-u-tone="negative"] {
+  color: var(--u-color-danger);
+}
+
+/* Loading: the word stays, quieter, with a dot that pulses until the number arrives. */
+.u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note) {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+
+.u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after {
+  content: "";
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  border-radius: var(--u-radius-full);
+  background: currentcolor;
+}
+
+@supports (corner-shape: squircle) {
+  .u-stat[aria-busy="true"] dd:not(.u-stat__delta, .u-stat__note)::after {
+    corner-shape: round;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-stat dt,
+  .u-stat dd[data-u-state],
+  .u-stat__delta,
+  .u-stat__note {
+    color: CanvasText;
+  }
+}

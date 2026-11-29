@@ -1,0 +1,59 @@
+{
+  "id": "tour",
+  "title": "Tour embed",
+  "purpose": "Embed a 3D tour or walkthrough behind a poster, so nothing from the tour's site loads until the person asks.",
+  "maturity": "preview",
+  "source": "catalog/examples/tour.html",
+  "states": ["poster", "loading", "loaded", "slow", "offline", "no script (link)"],
+  "requirements": [
+    "A figure.u-tour holds a u-tour__frame with your own poster image (u-tour__poster, alt=\"\" when the link names it) and a link, u-tour__load, to the tour's own page, marked data-u-tour=\"<embed URL>\" and data-u-tour-title naming the frame. Without script the link opens the tour's page.",
+    "With the script a plain click swaps in the iframe in the same box and moves focus into it; only http and https embed URLs load. A figcaption (u-tour__note) says where the tour comes from and keeps a plain link to it.",
+    "Allow the tour's origin in your Content Security Policy: frame-src https://<tour host>. Nothing else is needed: the poster is your own, and the kit adds no script, style or connection of its own."
+  ],
+  "customization": ["--u-tour-ratio", "Strings: tour.* (loading, offline, slow, title)"],
+  "dependencies": ["design.css", "interactions.js", "UniformInteractions.mount(document)"],
+  "limitations": [
+    "A frame's load errors are not visible to the page, so a tour that fails shows tour.slow after 20 seconds instead of an error.",
+    "No screen-reader (VoiceOver, NVDA) or real-device pass is recorded yet."
+  ],
+  "verification": [
+    "npm run test:contracts",
+    "npx playwright test tests/components/tour.spec.mjs",
+    "npx playwright test tests/no-js/media.spec.mjs"
+  ],
+  "introduced": "1.0.0",
+  "module": "site",
+  "css": ["tour.css"],
+  "blocks": ["u-tour"],
+  "strings": ["tour.loading", "tour.offline", "tour.slow", "tour.title"],
+  "behavior": ["interactions/parts/tour.js"],
+  "useWhen": "You embed a 3D tour or walkthrough from another site and want nothing loaded until asked.",
+  "useInstead": [
+    {
+      "id": "gallery",
+      "when": "the photos are your own stills"
+    },
+    {
+      "id": "carousel",
+      "when": "people swipe through a few photos"
+    },
+    {
+      "id": "viewer",
+      "when": "people open photos full screen"
+    }
+  ],
+  "context": "A listing page's walkthrough, shown behind a poster photo with a note on where it comes from.",
+  "forces": [
+    "The poster keeps the page fast and private, but the tour needs one more tap.",
+    "The tour comes from another site, so your policy must allow it.",
+    "A slow tour must say so, because the page cannot see its errors."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "For your own photos: use a gallery.",
+    "For a video you host.",
+    "When the tour's site cannot be named in your security policy."
+  ]
+}

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.data/
+public/uniform/
+.env*
+!.env.example

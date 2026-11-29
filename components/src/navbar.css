@@ -1,0 +1,174 @@
+/* Header navigation for a site or app header (.u-shell-header or your own), with a mobile menu by the
+   disclosure pattern:
+     <nav class="u-navbar" aria-label="Main">
+       <button type="button" class="u-navbar__toggle" aria-expanded="false" aria-controls="main-nav" hidden>
+         Menu</button>
+       <ul class="u-navbar__list" id="main-nav">
+         <li><a href="/" aria-current="page">Home</a></li> …
+       </ul>
+     </nav>
+   Without a script the list is always visible and wraps onto more lines when the header is narrow. With the
+   interactions script, a container narrower than 36rem shows the toggle and the list opens below the header
+   as a panel; Escape, a chosen link and a press outside close it. The list stays a solid surface, never
+   glass. Put the navbar in a positioned header so the open panel spans it. */
+.u-navbar {
+  container-type: inline-size;
+  /* A size container has no width of its own: claim the line, or it collapses to zero inside a shrink-to-fit parent. */
+  inline-size: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  /* A zero basis takes only the room the header's other items leave, so the site name beside it keeps its
+     own width and never wraps; the list gives way to the menu button instead. */
+  flex: 1 1 0%;
+  min-inline-size: 0;
+}
+
+.u-navbar__list {
+  flex: 1 1 auto;
+}
+
+.u-navbar__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 var(--u-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The current-item marker: one token set for nav, tabs, navbar and pagination (tests/current-marker.spec.mjs
+   fails on drift). Vertical lists draw it on the inline-start edge, horizontal ones on the block-end edge, both
+   flush with the item at this thickness. The color is the brand key, never a status role, so it cannot read as a
+   status edge. aria-current or aria-selected drive it. */
+.u-navbar {
+}
+
+.u-navbar__list a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
+  padding: 0 var(--u-space-3);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  /* Primary text: the header is glass, and muted text never sits on glass. The current page is marked by
+     its marker, not by a color. */
+  color: var(--u-color-on-surface);
+  font-weight: 500;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition-property: background-color;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-navbar__list a {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@media (any-hover: hover) {
+  .u-navbar__list a:hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+}
+
+.u-navbar__list a:active {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-navbar__list a[aria-current] {
+  color: var(--u-color-on-surface);
+  border-end-start-radius: 0;
+  border-end-end-radius: 0;
+  box-shadow: var(--u-current-edge);
+}
+
+.u-navbar__toggle {
+  display: none;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-block-size: var(--u-target-coarse);
+  margin-inline-start: auto;
+  padding: 0 var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: transparent;
+  color: var(--u-color-on-surface);
+  font: 500 var(--u-font-size-body) / var(--u-line-height-none) var(--u-font-sans);
+  cursor: pointer;
+}
+
+@supports (corner-shape: squircle) {
+  .u-navbar__toggle {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* Three bars, drawn as three full-width gradient strips (no glyph or image). */
+.u-navbar__toggle::before {
+  content: "";
+  inline-size: 1em;
+  block-size: 0.8em;
+  background:
+    linear-gradient(currentColor, currentColor) center top / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+    linear-gradient(currentColor, currentColor) center bottom / 100% 2px no-repeat;
+}
+
+@supports (forced-color-adjust: none) {
+  @media (forced-colors: active) {
+    .u-navbar__toggle::before {
+      forced-color-adjust: none;
+      color: ButtonText;
+    }
+  }
+}
+
+.u-navbar__toggle:active {
+  background: var(--u-state-pressed-layer);
+}
+
+@container (max-width: 36rem) {
+  .u-navbar[data-u-ready] .u-navbar__toggle:not([hidden]) {
+    display: inline-flex;
+  }
+
+  .u-navbar[data-u-ready] .u-navbar__toggle[aria-expanded="false"] + .u-navbar__list {
+    display: none;
+  }
+
+  .u-navbar[data-u-ready] .u-navbar__list {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    z-index: var(--u-z-overlay);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    max-block-size: 75dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: var(--u-space-2) var(--u-space-3) max(var(--u-space-3), env(safe-area-inset-bottom));
+    border-block-end: 1px solid var(--u-color-border);
+    background: var(--u-color-surface);
+    box-shadow: var(--u-elevation-2);
+  }
+
+  .u-navbar[data-u-ready] .u-navbar__list a {
+    display: flex;
+    min-block-size: var(--u-target-coarse);
+  }
+}
+
+@media (forced-colors: active) {
+  .u-navbar__list a[aria-current] {
+    box-shadow: none;
+    border-block-end: var(--u-current-size) solid Highlight;
+  }
+}

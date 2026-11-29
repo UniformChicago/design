@@ -1,0 +1,515 @@
+/* Property detail page: one home, from the photos to the agent. Top to bottom: a way back, the name (h1), a photo
+   mosaic whose every photo opens the shared viewer, a header strip (price, status, facts, neighborhood), the
+   actions, an in-page navigation and anchored sections. The actions are a bar pinned to the bottom of the
+   screen below 80em and a rail that stays in view beside the page from 80em. */
+.u-listing {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--u-space-5);
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  inline-size: 100%;
+  box-sizing: border-box;
+  /* Room under the last section for the pinned bar. */
+  padding-block-end: 5.5rem;
+}
+
+.u-listing > *,
+.u-listing__main > * {
+  min-inline-size: 0;
+}
+
+.u-listing__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.u-listing__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--u-space-5);
+}
+
+.u-listing__top {
+  display: grid;
+  justify-items: start;
+  gap: var(--u-space-2);
+}
+
+.u-listing__title {
+  margin: 0;
+}
+
+@supports (text-wrap: balance) {
+  .u-listing__title {
+    text-wrap: balance;
+  }
+}
+
+/* ---- Photos ----------------------------------------------------------------------------------------------- */
+.u-listing .u-listing__mosaic {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--u-space-2);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .u-listing .u-listing__mosaic {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-listing__mosaic > figure {
+  position: relative;
+  margin: 0;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: var(--u-state-hover-layer);
+}
+
+.u-listing__mosaic > figure:first-child {
+  grid-column: 1 / -1;
+}
+
+.u-listing__mosaic a {
+  display: block;
+  block-size: 100%;
+}
+
+.u-listing__mosaic img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+.u-listing__mosaic a:focus-visible {
+  outline-offset: -4px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-listing__mosaic a:hover img {
+    opacity: 0.92;
+  }
+}
+
+.u-listing__mosaic a:active img {
+  opacity: 0.8;
+}
+
+@media (min-width: 48em) {
+  .u-listing .u-listing__mosaic {
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    aspect-ratio: 2 / 1;
+  }
+  .u-listing__mosaic > figure {
+    aspect-ratio: auto;
+  }
+  .u-listing__mosaic > figure:first-child {
+    grid-column: 1;
+    grid-row: 1 / 3;
+  }
+  .u-listing .u-listing__mosaic[data-u-count="3"],
+  .u-listing .u-listing__mosaic[data-u-count="2"] {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.u-listing__caption {
+  margin: var(--u-space-2) 0 0;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+.u-listing__rooms {
+  margin-block-start: var(--u-space-3);
+}
+
+.u-listing__rooms > summary {
+  font-weight: 600;
+  cursor: pointer;
+  min-block-size: var(--u-target-coarse);
+  display: flex;
+  align-items: center;
+}
+
+/* ---- Header strip ----------------------------------------------------------------------------------------- */
+.u-listing__summary {
+  display: grid;
+  gap: var(--u-space-2);
+}
+
+.u-listing__summary > p {
+  margin: 0;
+}
+
+.u-listing__headline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-3);
+}
+
+.u-listing__price {
+  margin: 0;
+  font-size: var(--u-font-size-display-2);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--u-letter-spacing-tight);
+  line-height: var(--u-line-height-snug);
+}
+
+.u-listing__facts {
+  font-size: var(--u-font-size-lede);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-listing__place {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* ---- Actions: a bar at the bottom of the screen, a rail from 80em ----------------------------------------- */
+.u-listing__actions {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--u-z-sticky);
+  box-sizing: border-box;
+  padding: var(--u-space-3) var(--u-space-4) max(var(--u-space-3), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
+}
+
+.u-listing__buttons {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  max-inline-size: 48rem;
+  margin-inline: auto;
+}
+
+.u-listing__buttons .u-button {
+  flex: 1 1 auto;
+  justify-content: center;
+}
+
+.u-listing__buttons .u-listing__primary {
+  flex-grow: 2;
+}
+
+.u-listing__rail-summary,
+.u-listing__rail-note {
+  display: none;
+}
+
+.u-listing__rail-note {
+  margin: 0;
+}
+
+/* ---- In-page navigation ------------------------------------------------------------------------------------ */
+.u-listing__nav {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-block-end: 1px solid var(--u-color-border);
+}
+
+.u-listing__nav ul {
+  display: flex;
+  gap: var(--u-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-listing__nav a {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--u-target-coarse);
+  padding-inline: var(--u-space-3);
+  white-space: nowrap;
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+  border-block-end: var(--u-current-size, 3px) solid transparent;
+}
+
+.u-listing__nav a[aria-current="location"] {
+  font-weight: 600;
+  border-block-end-color: var(--u-current-color, var(--u-color-primary));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-listing__nav a:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-listing__nav a:active {
+  background: var(--u-state-pressed-layer);
+}
+
+/* ---- Sections ---------------------------------------------------------------------------------------------- */
+.u-listing__section {
+  display: grid;
+  gap: var(--u-space-3);
+  align-content: start;
+  scroll-margin-block-start: var(--u-space-6);
+}
+
+.u-listing__section > * {
+  margin: 0;
+}
+
+.u-listing__subheading {
+  margin: var(--u-space-3) 0 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 600;
+}
+
+.u-listing__section .u-grid {
+  gap: var(--u-space-4);
+}
+
+/* The floor plan: the drawing takes the room's color from the page, a room lights up under the pointer or focus. */
+.u-plan {
+  display: grid;
+  gap: var(--u-space-4);
+  margin: 0;
+}
+
+.u-plan__art {
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-plan__art {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-plan__svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  color: var(--u-color-on-surface);
+}
+
+.u-plan__room {
+  cursor: pointer;
+}
+
+.u-plan__room:is(:focus-visible, :active) {
+  color: var(--u-color-primary);
+}
+
+.u-plan__room:is(:focus-visible, :active) path {
+  fill-opacity: 0.28;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-plan__room:hover {
+    color: var(--u-color-primary);
+  }
+  .u-plan__room:hover path {
+    fill-opacity: 0.28;
+  }
+}
+
+.u-plan__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+  margin: var(--u-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-plan__legend a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-block-size: var(--u-target-coarse);
+  padding-inline: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+}
+
+@supports (corner-shape: squircle) {
+  .u-plan__legend a {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-plan__legend a:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+
+.u-plan__legend a:active {
+  background: var(--u-state-pressed-layer);
+}
+
+.u-listing__tour {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: var(--u-space-4);
+}
+
+/* The location drawing: blocks, a waterway and a pin; not a map. */
+.u-listing__map {
+  margin: 0;
+  display: grid;
+  gap: var(--u-space-2);
+}
+
+.u-listing__drawing {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-state-hover-layer);
+}
+
+@supports (corner-shape: squircle) {
+  .u-listing__drawing {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-listing__block {
+  fill: var(--u-color-border);
+  opacity: 0.55;
+}
+
+.u-listing__water {
+  fill: none;
+  stroke: var(--u-color-border);
+  stroke-width: 48;
+}
+
+.u-listing__pin path {
+  fill: var(--u-color-primary);
+}
+
+.u-listing__pin circle {
+  fill: var(--u-color-surface);
+}
+
+/* The sample forms in their dialogs: the confirmation replaces the form on the same surface. */
+.u-listing__done {
+  display: grid;
+  gap: var(--u-space-3);
+  justify-items: start;
+}
+
+.u-listing__done > * {
+  margin: 0;
+}
+
+.u-dialog form[data-u-sample-form] {
+  display: grid;
+  gap: var(--u-space-3);
+}
+
+/* From 80em the actions are a rail beside the page, in view while it scrolls. */
+@media (min-width: 80em) {
+  .u-listing {
+    padding-block-end: 0;
+  }
+  .u-listing__layout {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+    column-gap: var(--u-space-6);
+    align-items: start;
+  }
+  .u-listing__main {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .u-listing__actions {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    inset-block-start: var(--u-space-6);
+    inset-inline: auto;
+    align-self: start;
+    z-index: auto;
+    display: grid;
+    gap: var(--u-space-4);
+    padding: var(--u-space-5);
+    border: 1px solid var(--u-color-border);
+    --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+    border-radius: var(--u-corner-radius);
+  }
+
+  @supports (corner-shape: squircle) {
+    .u-listing__actions {
+      corner-shape: var(--u-corner-shape);
+    }
+  }
+  .u-listing__rail-summary,
+  .u-listing__rail-note {
+    display: block;
+  }
+  .u-listing__rail-summary > p {
+    margin: 0;
+  }
+  .u-listing__buttons {
+    flex-wrap: wrap;
+    max-inline-size: none;
+    margin-inline: 0;
+  }
+  .u-listing__buttons .u-button {
+    flex: 1 1 100%;
+  }
+  .u-listing__buttons .u-icon-button {
+    flex: 0 0 auto;
+  }
+}
+
+.u-listing__back {
+  margin-inline-start: calc(var(--u-space-3) * -1);
+}
+
+.u-listing__photos {
+  min-inline-size: 0;
+}
+
+.u-listing__status {
+  align-self: center;
+}
+
+/* Below 80em the actions are a bar along the bottom: a toast rides above it, not over its buttons. */
+@media (max-width: 79.99em) {
+  body:has(.u-listing__actions) .u-toaster:not([data-u-state="placed"]) {
+    inset-block-end: calc(5rem + env(safe-area-inset-bottom));
+  }
+}
+
+.u-listing__location-map {
+  block-size: 22rem;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .u-listing__location-map {
+    corner-shape: var(--u-corner-shape);
+  }
+}

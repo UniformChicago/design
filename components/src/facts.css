@@ -1,0 +1,113 @@
+/* Definition list of facts: label and value pairs. Two columns when the list has room, one when it does not;
+   the list's own width decides, not the viewport (a container query styles the pairs, so the pairs are what
+   change). An empty value is marked data-u-state="unknown", "not-applicable", "withheld" or "zero" and says
+   which in words (UniformFormat.put writes the words). */
+.u-facts {
+  container-type: inline-size;
+  /* A size container has no width of its own: claim the line, or it collapses to zero inside a shrink-to-fit parent. */
+  inline-size: 100%;
+  display: grid;
+  grid-template-columns: fit-content(45%) minmax(0, 1fr);
+  gap: 0 var(--u-space-5);
+  margin: 0;
+}
+
+/* The space between pairs is padding on each pair's cells, so it can change when the pairs stack. */
+.u-facts > :is(dt, dd) {
+  padding-block-end: var(--u-density-gap);
+}
+
+.u-facts > :nth-last-child(-n + 2) {
+  padding-block-end: 0;
+}
+
+.u-facts dt {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+  padding-top: 3px;
+  overflow-wrap: anywhere;
+}
+
+.u-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+/* A qualifier that belongs to the value: "Estimated", a unit, the date it was true. */
+.u-facts__note {
+  display: block;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+}
+
+.u-facts dd[data-u-state="unknown"],
+.u-facts dd[data-u-state="not-applicable"],
+.u-facts dd[data-u-state="withheld"] {
+  color: var(--u-color-on-surface-muted);
+  /* A deliberate state, not dimmer text: the neutral ledger edge (theme.css) and no marker. */
+  padding-inline-start: var(--u-space-2);
+  border-inline-start: var(--u-ledger-edge-inline) solid var(--u-status-color);
+  /* The pair's gap moves from padding to margin so the edge spans the value, not the gap beneath it. */
+  padding-block-end: 0;
+  margin-block-end: var(--u-density-gap);
+}
+
+.u-facts > dd[data-u-state]:last-child {
+  margin-block-end: 0;
+}
+
+/* Two lists in a row keep a gap between them. */
+.u-facts + .u-facts {
+  margin-block-start: var(--u-space-5);
+}
+
+.u-facts--stacked {
+  grid-template-columns: 1fr;
+}
+
+.u-facts--stacked > dt {
+  padding-top: 0;
+  padding-block-end: 2px;
+}
+
+.u-facts--stacked > dd {
+  padding-block-end: var(--u-space-3);
+}
+
+.u-facts--stacked > :last-child {
+  padding-block-end: 0;
+}
+
+@container (max-width: 28rem) {
+  .u-facts > :is(dt, dd) {
+    grid-column: 1 / -1;
+  }
+
+  .u-facts > dt {
+    padding-top: 0;
+    padding-block-end: 2px;
+  }
+
+  .u-facts > dd {
+    padding-block-end: 14px;
+  }
+
+  .u-facts > :last-child {
+    padding-block-end: 0;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-facts dt,
+  .u-facts dd[data-u-state],
+  .u-facts__note {
+    color: CanvasText;
+  }
+
+  .u-facts dd[data-u-state="unknown"],
+  .u-facts dd[data-u-state="not-applicable"],
+  .u-facts dd[data-u-state="withheld"] {
+    border-inline-start-color: CanvasText;
+  }
+}

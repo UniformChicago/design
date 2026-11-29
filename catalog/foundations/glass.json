@@ -1,0 +1,52 @@
+{
+  "id": "glass",
+  "title": "Glass material",
+  "purpose": "A translucent blurred surface for navigation bars, sheets and section backdrops. Frosted is the default, glass is opt-in per section, and solid is the fallback for browsers without backdrop blur, forced colors, reduced transparency and print.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
+  "layer": "utilities",
+  "module": "core",
+  "css": ["glass.css"],
+  "blocks": ["u-glass"],
+  "attributes": {
+    "data-u-material": ["frosted", "glass", "solid"],
+    "data-u-state": ["expanded", "dragging"]
+  },
+  "customization": [
+    "--u-glass-blur: frosted blur radius, default 20px; the glass material blurs by two fifths of it (8px)",
+    "--u-glass-saturation: backdrop saturation, default 1.6",
+    "--u-glass-radius: standalone glass defaults to lg. Supported integrations (icon buttons, segmented tracks, tabs, sheets and map footers) supply their own corner geometry.",
+    "--u-glass-shape: the corner shape glass uses, default the brand's --u-corner-shape. A component whose glass must stay circular or square sets it to round beside --u-glass-radius (the tab bar does).",
+    "Both materials carry primary text only (never muted or accent-colored text), so they share one tint opacity and differ by blur.",
+    "The tint opacities --u-glass-tint-alpha-frosted and --u-glass-tint-alpha-glass are solved by the token build and read-only."
+  ],
+  "useWhen": "A bar, sheet or section sits over a photo or other content and may let it show through, blurred.",
+  "useInstead": [
+    {
+      "id": "panel",
+      "when": "the surface must be plain and solid, or the page cannot depend on backdrop blur"
+    },
+    {
+      "id": "site-shell",
+      "when": "you need the sticky site header itself, which is already frosted"
+    }
+  ],
+  "docs": {
+    "section": "theme",
+    "keywords": "glass, blur, frosted, translucent, backdrop, sticky bar"
+  },
+  "context": "The sticky header over a listing photo, the sheet that slides up over a map on a phone and the bar over a photo viewer.",
+  "forces": [
+    "See-through surfaces feel light, yet text on them must stay readable over any photo.",
+    "Blur costs speed on older phones, so a solid fallback must always exist.",
+    "Glass should be the exception: a page that blurs everything has no depth."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "Under long text or forms: a solid panel reads better.",
+    "When high contrast, reduced transparency or print is on: it turns solid on its own, so do not rely on the blur.",
+    "Stacked on other glass: blur on blur muddies both."
+  ]
+}

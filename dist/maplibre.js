@@ -1,274 +1,362 @@
 // Default street-map adapter. Provider styles are configuration, not UI dependencies.
 (() => {
+  // guard:begin (kept equal in every behavior file; see docs/debugging.md)
+  const guard = (name, fn, undo) =>
+    function (...args) {
+      const fail = (error) => {
+        const list = (globalThis.UniformErrors ??= []);
+        if (!list.some((e) => e.component == name && e.error?.name == error?.name)) {
+          console.error(`Uniform: ${name} failed`, error);
+          list.push({ component: name, error });
+        }
+        try {
+          undo?.(...args);
+        } catch {}
+      };
+      try {
+        const result = fn.apply(this, args);
+        return result?.then ? result.catch(fail) : result;
+      } catch (error) {
+        fail(error);
+      }
+    };
+  const script = globalThis.document?.currentScript?.src;
+  if (
+    script &&
+    (/[?&]u-debug(=|&|$)/.test(location.search) || globalThis.document.documentElement.dataset.uDebug != null)
+  )
+    import(new URL("debug.js", script));
+  // guard:end
+  // Every user-visible string this file writes (see interactions/strings.js). Override a key for one mount
+  // with mount(root, { strings }) or for a language with UniformStrings.add(locale, { key: text }).
+  const EN = {
+    "map.fit": "Fit all results",
+    "map.zoomIn": "Zoom in",
+    "map.zoomOut": "Zoom out",
+  };
+  globalThis.UniformStrings?.define(EN);
+  // The catalog when strings.js is loaded; otherwise the built-in English with the same placeholders and plurals.
+  const translate = (element, options = {}) => {
+    if (globalThis.UniformStrings)
+      return globalThis.UniformStrings.translator(element, { ...options, defaults: EN });
+    let lang = options.locale || element?.closest?.("[lang]")?.lang || "en";
+    try {
+      lang = Intl.getCanonicalLocales(lang)[0];
+    } catch {
+      lang = "en";
+    }
+    const t = (key, values = {}) => {
+      let text = options.strings?.[key] ?? EN[key];
+      if (typeof text === "object")
+        text = text[new Intl.PluralRules(lang).select(values.count)] ?? text.other;
+      return text.replace(/\{(\w+)\}/g, (_, name) =>
+        typeof values[name] === "number" ? values[name].toLocaleString(lang) : (values[name] ?? ""),
+      );
+    };
+    t.locale = lang;
+    return t;
+  };
   const mounts = new WeakMap();
   const openFreeMap = Object.freeze({
     lightStyle: "https://tiles.openfreemap.org/styles/positron",
     darkStyle: "https://tiles.openfreemap.org/styles/dark",
+    attribution: [
+      { text: "OpenFreeMap", href: "https://openfreemap.org" },
+      { text: "\u00a9 OpenMapTiles", href: "https://openmaptiles.org" },
+      { text: "\u00a9 OpenStreetMap contributors", href: "https://www.openstreetmap.org/copyright" },
+    ],
   });
-  // A price marker's hit area in pixels; markers closer than this are grouped.
-  const MARKER_WIDTH = 116;
-  const MARKER_HEIGHT = 52;
-  // Group intersecting marker hit areas in screen space, independent of tile provider.
-  function clusterPoints(points, width = MARKER_WIDTH, height = MARKER_HEIGHT) {
-    const parents = points.map((_, index) => index);
-    const find = (index) => {
-      while (parents[index] !== index) {
-        parents[index] = parents[parents[index]];
-        index = parents[index];
-      }
-      return index;
+  const SVG = "http://www.w3.org/2000/svg";
+  // DOM nodes only; no markup strings.
+  const icon = (d) => () => {
+    const svg = document.createElementNS(SVG, "svg");
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", d);
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.append(path);
+    return svg;
+  };
+  const fitIcon = icon("M4 14v6h6M20 14v6h-6M4 10V4h6M20 10V4h-6");
+  const NAMED = { amp: "&", lt: "<", gt: ">", quot: '"', copy: "\u00a9" };
+  const decode = (text) =>
+    text.replace(/&(?:#(\d+)|#x([\da-f]+)|(\w+));/gi, (match, dec, hex, name) => {
+      const code = dec ? Number(dec) : hex ? parseInt(hex, 16) : null;
+      if (code === null) return NAMED[name.toLowerCase()] ?? match;
+      return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : match;
+    });
+  // Style credits are HTML strings, read here without a parser: text, http(s) links, nothing else.
+  function creditsFromHtml(html) {
+    const credits = [];
+    let link = null;
+    let skipping = false;
+    let plain = "";
+    const tidy = (text) => text.replace(/\s+/g, " ").trim();
+    const flush = () => {
+      if (tidy(plain)) credits.push({ text: tidy(plain) });
+      plain = "";
     };
-    const cells = new Map();
-    points.forEach((point, index) => {
-      const x = Math.floor(point.x / width),
-        y = Math.floor(point.y / height);
-      for (let dx = -1; dx <= 1; dx++)
-        for (let dy = -1; dy <= 1; dy++) {
-          for (const other of cells.get(`${x + dx}:${y + dy}`) || []) {
-            if (Math.abs(point.x - points[other].x) < width && Math.abs(point.y - points[other].y) < height)
-              parents[find(index)] = find(other);
-          }
+    const pieces = String(html).match(/<[^<>]*>|<[^>]*$|[^<]+/g) || [];
+    for (const piece of pieces) {
+      if (piece[0] !== "<") {
+        if (skipping) continue;
+        if (link) link.text += decode(piece);
+        else plain += decode(piece);
+      } else if (!piece.endsWith(">")) break;
+      else if (/^<(script|style)[\s>]/i.test(piece)) skipping = true;
+      else if (/^<\/(script|style)\s*>/i.test(piece)) skipping = false;
+      else if (/^<a[\s>]/i.test(piece) && !link) {
+        flush();
+        const href = /\shref\s*=\s*(?:"([^"]*)"|'([^']*)')/i.exec(piece);
+        const url = href && decode(href[1] ?? href[2]).trim();
+        link = { text: "", href: /^https?:\/\//i.test(url) ? url : undefined };
+      } else if (/^<\/a\s*>/i.test(piece) && link) {
+        const text = tidy(link.text);
+        if (text) credits.push(link.href ? { text, href: link.href } : { text });
+        link = null;
+      }
+    }
+    if (link) plain = link.text;
+    flush();
+    return credits;
+  }
+  // The credits a loaded style's sources declare, without duplicates.
+  function styleCredits(map) {
+    const seen = new Set();
+    const credits = [];
+    for (const [id, source] of Object.entries(map.getStyle()?.sources ?? {})) {
+      const html = map.getSource(id)?.attribution ?? source.attribution;
+      if (typeof html !== "string") continue;
+      for (const credit of creditsFromHtml(html)) {
+        const key = `${credit.text}\n${credit.href ?? ""}`;
+        if (!seen.has(key)) credits.push(credit);
+        seen.add(key);
+      }
+    }
+    return credits;
+  }
+  // The kit's own attribution control. Explicit credits win; otherwise it follows the style's sources.
+  function attributionControl(explicit) {
+    const element = document.createElement("div");
+    const inner = document.createElement("div");
+    element.className = "maplibregl-ctrl maplibregl-ctrl-attrib u-geo-map__attribution";
+    inner.className = "maplibregl-ctrl-attrib-inner";
+    element.append(inner);
+    let shown = "";
+    const show = (credits) => {
+      const key = JSON.stringify(credits);
+      if (key === shown) return;
+      shown = key;
+      const nodes = [];
+      credits.forEach(({ text, href }, index) => {
+        if (index) nodes.push(" | ");
+        if (!/^https?:\/\//i.test(href)) return nodes.push(text);
+        const rel = "noopener noreferrer";
+        nodes.push(
+          Object.assign(document.createElement("a"), { href, target: "_blank", rel, textContent: text }),
+        );
+      });
+      inner.replaceChildren(...nodes);
+      element.hidden = !credits.length;
+    };
+    return {
+      onAdd(map) {
+        if (explicit) show(explicit);
+        else {
+          const update = guard("map", () => show(styleCredits(map)));
+          map.on("styledata", update);
+          map.on("sourcedata", update);
+          update();
+          // Never drop a provider's credit silently: say how to supply it.
+          map.on(
+            "load",
+            guard("map", () => {
+              if (!styleCredits(map).length)
+                globalThis.console?.warn(
+                  "Uniform map: the style declares no attribution. Pass provider.attribution with the credits its terms require.",
+                );
+            }),
+          );
         }
-      const key = `${x}:${y}`;
-      if (!cells.has(key)) cells.set(key, []);
-      cells.get(key).push(index);
-    });
-    const groups = new Map();
-    points.forEach((point, index) => {
-      const key = find(index);
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(point);
-    });
-    return [...groups.values()];
+        return element;
+      },
+      onRemove: () => element.remove(),
+    };
   }
   function mount(
     root,
     {
       maplibre: M,
-      records,
+      records: given,
       provider = openFreeMap,
       clustering = true,
+      grammar,
+      strings,
+      locale,
       onState = () => {},
       onPreview = () => {},
       onSelect = () => {},
     },
   ) {
     if (mounts.has(root)) return mounts.get(root);
-    if (!M?.Map || !Array.isArray(records)) throw new TypeError("Supply MapLibre and records");
+    if (!M?.Map || !Array.isArray(given)) throw new TypeError("Supply MapLibre and records");
+    let records = given;
+    const t = translate(root, { strings, locale });
+    // Markers (price or range, status, grouping, member choices) are the shared grammar's, drawn through the
+    // host below, so this adapter holds only what MapLibre does.
+    const kit = grammar ?? globalThis.UniformMapList?.grammar;
+    if (!kit) throw new TypeError("Load map-list.js before maplibre.js: it supplies the marker grammar");
     if (!provider.style && (!provider.lightStyle || !provider.darkStyle))
       throw new TypeError("Provider needs style or both lightStyle and darkStyle");
-    const ids = new Set();
-    for (const record of records) {
-      if (typeof record.id !== "string" || !record.id || ids.has(record.id))
-        throw new TypeError("Record ids must be unique nonempty strings");
-      ids.add(record.id);
-      if (
-        record.location &&
-        (!Array.isArray(record.location) ||
-          record.location.length !== 2 ||
-          !record.location.every(Number.isFinite) ||
-          Math.abs(record.location[0]) > 90 ||
-          Math.abs(record.location[1]) > 180)
-      )
-        throw new TypeError("Locations must be [latitude, longitude] or null");
-    }
+    // Throws before anything is drawn when a record id is missing or repeated or a location is not a pair.
+    const check = (list) => {
+      const ids = new Set();
+      for (const record of list) {
+        if (typeof record.id !== "string" || !record.id || ids.has(record.id))
+          throw new TypeError("Record ids must be unique nonempty strings");
+        ids.add(record.id);
+        if (
+          record.location &&
+          (!Array.isArray(record.location) ||
+            record.location.length !== 2 ||
+            !record.location.every(Number.isFinite) ||
+            Math.abs(record.location[0]) > 90 ||
+            Math.abs(record.location[1]) > 180)
+        )
+          throw new TypeError("Locations must be [latitude, longitude] or null");
+      }
+    };
+    check(records);
     let map,
       timer,
       listeners,
       disposed = false,
       generation = 0,
-      selected = null,
       currentStyle;
-    let visible = new Set(records.map((record) => record.id));
-    const markers = new Map();
-    const themeRoot = root.closest("[data-theme]") || document.documentElement;
-    const style = () =>
-      provider.style || (themeRoot.dataset.theme === "light" ? provider.lightStyle : provider.darkStyle);
+    // GeoJSON layers over the map, drawn in the chart colors of their legend swatches (read at draw time,
+    // so a theme change redraws them) and kept in the style that was loaded when they were added.
+    let overlays = [];
+    let styleReady = false;
+    const moves = new Set();
+    const overlayLayers = new Map();
+    function drawOverlays() {
+      if (!map || !styleReady) return;
+      for (const [id, ids] of overlayLayers) {
+        ids.forEach((layer) => map.getLayer(layer) && map.removeLayer(layer));
+        if (map.getSource(`u-overlay-${id}`)) map.removeSource(`u-overlay-${id}`);
+      }
+      overlayLayers.clear();
+      // Under the map's labels, over its fills.
+      const before = map.getStyle()?.layers?.find((layer) => layer.type === "symbol")?.id;
+      for (const overlay of overlays) {
+        const source = `u-overlay-${overlay.id}`;
+        const color = kit.seriesColor(root, overlay.series);
+        const dash = kit.dashOf(overlay.series);
+        const layout = { visibility: overlay.visible ? "visible" : "none" };
+        map.addSource(source, { type: "geojson", data: overlay.data });
+        const ids = [];
+        const add = (kind, spec) => {
+          ids.push(`${source}-${kind}`);
+          map.addLayer({ id: `${source}-${kind}`, source, layout, ...spec }, before);
+        };
+        add("fill", {
+          type: "fill",
+          filter: ["==", ["geometry-type"], "Polygon"],
+          paint: { "fill-color": color, "fill-opacity": 0.25 },
+        });
+        add("line", {
+          type: "line",
+          filter: ["in", ["geometry-type"], ["literal", ["Polygon", "LineString"]]],
+          paint: { "line-color": color, "line-width": 2, ...(dash ? { "line-dasharray": dash } : {}) },
+        });
+        add("point", {
+          type: "circle",
+          filter: ["==", ["geometry-type"], "Point"],
+          paint: { "circle-color": color, "circle-radius": 6, "circle-opacity": 0.85 },
+        });
+        overlayLayers.set(overlay.id, ids);
+      }
+    }
+    const themeRoot = root.closest("[data-u-theme]") || document.documentElement;
+    // The page's theme when it names one, else the device's: a page that follows the device sets no attribute.
+    const deviceLight = globalThis.matchMedia?.("(prefers-color-scheme: light)");
+    const light = () =>
+      themeRoot.dataset.uTheme ? themeRoot.dataset.uTheme === "light" : Boolean(deviceLight?.matches);
+    const style = () => provider.style || (light() ? provider.lightStyle : provider.darkStyle);
     const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let memberDialog;
-    function closeMembers(restoreFocus = true) {
-      if (memberDialog) {
-        memberDialog.restoreFocus = restoreFocus;
-        memberDialog.close();
-        memberDialog.remove();
-        memberDialog = null;
-      }
-    }
-    function showMembers(members, origin) {
-      closeMembers();
-      const memberListeners = new AbortController();
-      const dialog = document.createElement("dialog");
-      memberDialog = dialog;
-      dialog.className = "u-dialog u-map-members";
-      dialog.setAttribute("aria-label", `${members.length} properties in this group`);
-      const heading = document.createElement("h2");
-      heading.className = "u-section-heading";
-      heading.textContent = `${members.length} properties here`;
-      const hint = document.createElement("p");
-      hint.className = "u-hint";
-      hint.textContent = "Choose a property to see its details.";
-      const list = document.createElement("div");
-      list.className = "u-map-member-list";
-      for (const record of members) {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "u-button u-button--quiet";
-        button.textContent = `${record.title} · ${record.label}`;
-        button.setAttribute("aria-pressed", String(record.id === selected));
-        button.addEventListener(
-          "click",
-          (event) => {
-            closeMembers(false);
-            onSelect(record.id, event.detail === 0, origin);
-          },
-          { signal: memberListeners.signal },
-        );
-        list.append(button);
-      }
-      const close = document.createElement("button");
-      close.type = "button";
-      close.className = "u-button u-button--quiet";
-      close.textContent = "Close properties";
-      close.addEventListener("click", closeMembers, { signal: memberListeners.signal });
-      dialog.addEventListener(
-        "close",
-        () => {
-          memberListeners.abort();
-          dialog.remove();
-          if (memberDialog === dialog) memberDialog = null;
-          if (dialog.restoreFocus === false) return;
-          if (origin.isConnected) origin.focus({ preventScroll: true });
-          else root.focus({ preventScroll: true });
+    const extent = (locations) => {
+      const bounds = new M.LngLatBounds();
+      for (const location of locations) bounds.extend([location[1], location[0]]);
+      return bounds;
+    };
+    // MapLibre positions are [longitude, latitude]; the kit's are [latitude, longitude].
+    const layer = kit.markerLayer({
+      root,
+      records,
+      clustering,
+      strings,
+      locale,
+      onPreview,
+      onSelect,
+      host: {
+        ready: () => Boolean(map),
+        project: (location) => map.project([location[1], location[0]]),
+        unproject: ({ x, y }) => {
+          const point = map.unproject([x, y]);
+          return Array.isArray(point) ? [point[1], point[0]] : [point.lat, point.lng];
         },
-        { once: true },
-      );
-      dialog.append(heading, hint, list, close);
-      root.parentElement.append(dialog);
-      dialog.showModal();
-    }
-    function setSelection() {
-      for (const { button, members } of markers.values())
-        button.setAttribute("aria-pressed", String(members.some((record) => record.id === selected)));
-    }
-    function syncMarkers() {
-      if (!map) return;
-      const points = records
-        .filter((record) => visible.has(record.id) && record.location)
-        .map((record) => ({ record, ...map.project([record.location[1], record.location[0]]) }));
-      const groups = clustering ? clusterPoints(points) : points.map((point) => [point]);
-      const keep = new Set();
-      for (const group of groups) {
-        const members = group.map((point) => point.record);
-        const key = JSON.stringify(members.map((record) => record.id).sort());
-        keep.add(key);
-        if (!markers.has(key)) {
-          const markerListeners = new AbortController();
-          const button = document.createElement("button");
-          button.type = "button";
-          const clustered = members.length > 1;
-          button.className = clustered ? "u-map-price u-map-cluster" : "u-map-price";
-          button.textContent = clustered ? String(members.length) : members[0].label;
-          button.setAttribute(
-            "aria-label",
-            clustered
-              ? `${members.length} properties. Expand group`
-              : `Select ${members[0].title}, ${members[0].label}`,
-          );
-          button.addEventListener(
-            "click",
-            (event) => {
-              event.stopPropagation();
-              if (!clustered) {
-                onSelect(members[0].id, event.detail === 0, button);
-                return;
-              }
-              const sameLocation = members.every(
-                (record) =>
-                  record.location[0] === members[0].location[0] &&
-                  record.location[1] === members[0].location[1],
-              );
-              if (sameLocation || map.getZoom() >= map.getMaxZoom() - 0.1) {
-                showMembers(members, button);
-                return;
-              }
-              const bounds = new M.LngLatBounds();
-              for (const record of members) bounds.extend([record.location[1], record.location[0]]);
-              // Zoom just far enough that no two members overlap, so one step back regroups them.
-              // Screen distances double with each zoom level.
-              const projected = members.map((record) =>
-                map.project([record.location[1], record.location[0]]),
-              );
-              let factor = 1;
-              for (let i = 0; i < projected.length; i++)
-                for (let j = i + 1; j < projected.length; j++) {
-                  const dx = Math.abs(projected[i].x - projected[j].x);
-                  const dy = Math.abs(projected[i].y - projected[j].y);
-                  factor = Math.max(
-                    factor,
-                    Math.min(dx ? MARKER_WIDTH / dx : Infinity, dy ? MARKER_HEIGHT / dy : Infinity),
-                  );
-                }
-              map.easeTo({
-                center: bounds.getCenter(),
-                zoom: Math.min(map.getMaxZoom(), map.getZoom() + Math.log2(factor) + 0.1),
-                duration: reduced() ? 0 : 300,
-              });
-              if (event.detail === 0) root.focus({ preventScroll: true });
-            },
-            { signal: markerListeners.signal },
-          );
-          for (const name of ["pointerenter", "focus"])
-            button.addEventListener(name, () => onPreview(clustered ? null : members[0].id), {
-              signal: markerListeners.signal,
-            });
-          for (const name of ["pointerleave", "blur"])
-            button.addEventListener(name, () => onPreview(null), { signal: markerListeners.signal });
-          const marker = new M.Marker({ element: button, anchor: "center" });
-          markers.set(key, { marker, button, members, markerListeners });
-        }
-        const position =
-          group.length === 1
-            ? [members[0].location[1], members[0].location[0]]
-            : map.unproject([
-                group.reduce((sum, point) => sum + point.x, 0) / group.length,
-                group.reduce((sum, point) => sum + point.y, 0) / group.length,
-              ]);
-        markers.get(key).marker.setLngLat(position).addTo(map);
-      }
-      for (const [key, entry] of markers)
-        if (!keep.has(key)) {
-          if (document.activeElement === entry.button) root.focus({ preventScroll: true });
-          entry.markerListeners.abort();
-          entry.marker.remove();
-          markers.delete(key);
-        }
-      setSelection();
-    }
+        add(element) {
+          const marker = new M.Marker({ element, anchor: "center" });
+          return {
+            move: (location) => marker.setLngLat([location[1], location[0]]).addTo(map),
+            remove: () => marker.remove(),
+          };
+        },
+        atMaxZoom: () => map.getZoom() >= map.getMaxZoom() - 0.1,
+        expand(locations, factor, instant) {
+          // Fit the whole group to the actual canvas, including the marker's half-width/height and a
+          // little edge clearance. A fixed zoom around the center can throw the outer members offscreen.
+          const inline = kit.width / 2 + 16;
+          const block = kit.height / 2 + 16;
+          map.fitBounds(extent(locations), {
+            padding: { top: block, bottom: block, left: inline, right: inline },
+            maxZoom: map.getMaxZoom(),
+            bearing: map.getBearing(),
+            pitch: map.getPitch(),
+            duration: instant ? 0 : 300,
+          });
+        },
+      },
+    });
     function reload() {
       if (disposed) return;
       const epoch = ++generation;
       const camera = map
         ? { center: map.getCenter(), zoom: map.getZoom(), bearing: map.getBearing(), pitch: map.getPitch() }
         : null;
-      closeMembers();
       clearTimeout(timer);
       listeners?.abort();
       map?.remove();
       map = null;
-      for (const entry of markers.values()) entry.markerListeners.abort();
-      markers.clear();
+      styleReady = false;
+      overlayLayers.clear();
+      layer.clear(false);
       listeners = new AbortController();
       onState("loading");
       currentStyle = style();
       let failed = false;
       let ready = false;
       const fail = (error) => {
-        if (!disposed && epoch === generation) {
+        if (!disposed && epoch === generation && !failed) {
           failed = true;
           clearTimeout(timer);
           onState("error", error);
         }
       };
+      // One failure rule for every renderer (map-list.js): a few lost tiles are counted, a lot of them, before
+      // or after the map was ready, fail the provider.
+      let lastError;
+      const health = kit.tileHealth(() => fail(lastError ?? new Error("Map tiles failed to load")));
       try {
         map = new M.Map({
           container: root,
@@ -281,38 +369,45 @@
           fadeDuration: reduced() ? 0 : 200,
           transformRequest: provider.transformRequest,
         });
-        map.on("styleimagemissing", (event) => {
-          // External styles (like OpenFreeMap) sometimes reference missing sprite patterns
-          // like "wood-pattern". Provide an empty 1x1 image to silence console warnings.
+        // Every map event runs guarded: one failing callback is reported and the others keep running.
+        const on = (name, callback) => map.on(name, guard("map", callback));
+        // Styles may reference sprite patterns they lack; an empty image silences the warning.
+        on("styleimagemissing", (event) => {
           map.addImage(event.id, { width: 1, height: 1, data: new Uint8Array(4) });
         });
-        map.addControl(new M.AttributionControl({ compact: false }), "bottom-right");
+        map.addControl(attributionControl(provider.attribution), "bottom-right");
         const controls = {
           onAdd(instance) {
             const group = document.createElement("div");
-            group.className = "u-map-zoom maplibregl-ctrl";
+            group.className = "u-geo-map__zoom maplibregl-ctrl";
             for (const [label, text, action] of [
               [
-                "Fit all results",
-                `<svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 14v6h6M20 14v6h-6M4 10V4h6M20 10V4h-6"/></svg>`,
+                t("map.fit"),
+                fitIcon,
                 () => {
-                  const located = records.filter((record) => visible.has(record.id) && record.location);
+                  const located = layer.located();
                   if (located.length) {
-                    const bounds = new M.LngLatBounds();
-                    for (const record of located) bounds.extend([record.location[1], record.location[0]]);
-                    instance.fitBounds(bounds, { padding: 50, maxZoom: 14, duration: reduced() ? 0 : 300 });
+                    instance.fitBounds(extent(located.map((record) => record.location)), {
+                      padding: 50,
+                      maxZoom: 14,
+                      duration: reduced() ? 0 : 300,
+                    });
                   }
                 },
               ],
-              ["Zoom in", "+", () => instance.zoomIn({ duration: reduced() ? 0 : 200 })],
-              ["Zoom out", "−", () => instance.zoomOut({ duration: reduced() ? 0 : 200 })],
+              [
+                t("map.zoomIn"),
+                icon("M12 5v14M5 12h14"),
+                () => instance.zoomIn({ duration: reduced() ? 0 : 200 }),
+              ],
+              [t("map.zoomOut"), icon("M5 12h14"), () => instance.zoomOut({ duration: reduced() ? 0 : 200 })],
             ]) {
               const button = document.createElement("button");
               button.type = "button";
-              if (text.startsWith("<")) button.innerHTML = text;
-              else button.textContent = text;
+              button.className = "u-icon-button";
+              button.append(text());
               button.setAttribute("aria-label", label);
-              button.addEventListener("click", action, { signal: listeners.signal });
+              button.addEventListener("click", guard("map", action), { signal: listeners.signal });
               group.append(button);
             }
             this.element = group;
@@ -326,20 +421,36 @@
         if (!camera) {
           const located = records.filter((record) => record.location);
           if (located.length) {
-            const bounds = new M.LngLatBounds();
-            for (const record of located) bounds.extend([record.location[1], record.location[0]]);
-            map.fitBounds(bounds, { padding: 50, maxZoom: 14, duration: 0 });
+            map.fitBounds(extent(located.map((record) => record.location)), {
+              padding: 50,
+              maxZoom: 14,
+              duration: 0,
+            });
           }
         }
-        syncMarkers();
-        map.on("moveend", () => {
-          if (!disposed && epoch === generation) syncMarkers();
+        layer.sync();
+        const sync = () => {
+          if (!disposed && epoch === generation) layer.sync();
+        };
+        on("load", () => {
+          styleReady = true;
+          drawOverlays();
         });
-        map.on("resize", () => {
-          if (!disposed && epoch === generation) syncMarkers();
+        on("moveend", sync);
+        on("move", () => moves.forEach((callback) => callback()));
+        on("resize", sync);
+        on("sourcedata", (event) => event?.tile?.state === "loaded" && health.loaded());
+        on("error", (event) => {
+          lastError = event.error;
+          // A tile error, or a request that got a bad answer (a status: a source, a sprite, a glyph), is one lost
+          // request for the shared rule; a sprite or glyph before the map is ready is fatal. Anything that is not
+          // a request failure (the renderer, its worker, the style) is fatal, ready or not.
+          const answered = typeof event.error?.status === "number";
+          if (event.tile || (answered && (ready || event.sourceId !== undefined))) health.failed();
+          else fail(event.error);
         });
-        map.on("error", (event) => fail(event.error));
-        map.on("idle", () => {
+        on("idle", () => {
+          if (!ready) health.settled();
           if (!disposed && epoch === generation && !failed && !ready) {
             ready = true;
             clearTimeout(timer);
@@ -351,19 +462,26 @@
         fail(error);
       }
     }
-    const resize = new ResizeObserver(() => {
-      if (root.clientWidth && root.clientHeight) map?.resize();
-    });
+    const resize = new ResizeObserver(
+      guard("map", () => {
+        if (root.clientWidth && root.clientHeight) map?.resize();
+      }),
+    );
     resize.observe(root);
-    const theme = new MutationObserver(() => {
+    const theme = new MutationObserver(
+      guard("map", () => {
+        if (style() !== currentStyle) reload();
+      }),
+    );
+    theme.observe(themeRoot, { attributes: true, attributeFilter: ["data-u-theme"] });
+    const deviceChange = guard("map", () => {
       if (style() !== currentStyle) reload();
     });
-    theme.observe(themeRoot, { attributes: true, attributeFilter: ["data-theme"] });
+    deviceLight?.addEventListener?.("change", deviceChange);
     const api = {
       reload,
       select(id) {
-        selected = id;
-        setSelection();
+        layer.select(id);
         if (id && map) {
           const record = records.find((r) => r.id === id);
           if (record && record.location) {
@@ -375,29 +493,54 @@
           }
         }
       },
-      preview(id) {
-        for (const { button, members } of markers.values())
-          button.dataset.preview = String(members.some((record) => record.id === id));
+      preview: layer.preview,
+      // GeoJSON layers: [{ id, label, data, series, visible }], drawn under the labels and kept across reloads.
+      setOverlays(next) {
+        overlays = next;
+        drawOverlays();
       },
-      filter(visibleIds) {
-        closeMembers();
-        visible = new Set(visibleIds);
-        if (!visible.has(selected)) selected = null;
-        if (map) syncMarkers();
+      setOverlayVisible(id, visible) {
+        const known = overlays.find((overlay) => overlay.id === id);
+        if (known) known.visible = visible;
+        for (const name of overlayLayers.get(id) ?? [])
+          map?.setLayoutProperty(name, "visibility", visible ? "visible" : "none");
       },
+      // The cards changed: draw the new records. The camera stays where the person left it.
+      setRecords(next) {
+        check(next);
+        records = next;
+        layer.setRecords(next);
+      },
+      filter: layer.filter,
+      // What the area tools (map-draw.js) need: the view, and positions in pixels and as [latitude, longitude].
+      geo: () => ({
+        bounds() {
+          const b = map.getBounds();
+          return { west: b.getWest(), south: b.getSouth(), east: b.getEast(), north: b.getNorth() };
+        },
+        project: ([lat, lng]) => map.project([lng, lat]),
+        unproject({ x, y }) {
+          const p = map.unproject([x, y]);
+          return [p.lat, p.lng];
+        },
+        onMove(callback) {
+          moves.add(callback);
+          return () => moves.delete(callback);
+        },
+      }),
       resize() {
         map?.resize();
       },
       destroy() {
         if (disposed) return;
-        closeMembers();
+        layer.clear(false);
         disposed = true;
         generation++;
         clearTimeout(timer);
         listeners?.abort();
         resize.disconnect();
         theme.disconnect();
-        for (const entry of markers.values()) entry.markerListeners.abort();
+        deviceLight?.removeEventListener?.("change", deviceChange);
         map?.remove();
         mounts.delete(root);
       },
@@ -406,5 +549,5 @@
     reload();
     return api;
   }
-  globalThis.UniformMapLibre = { mount, clusterPoints, providers: { openFreeMap } };
+  globalThis.UniformMapLibre = { id: "maplibre", mount, creditsFromHtml, providers: { openFreeMap } };
 })();

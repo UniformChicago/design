@@ -1,10 +1,139 @@
-<button type="button" class="u-button" data-u-dialog-open="demo-modal">Open Gallery</button>
-<dialog id="demo-modal" class="u-gallery-modal">
-  <div class="u-gallery-modal-content">
-    <button type="button" data-u-dialog-close class="u-gallery-modal-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+<div class="u-gallery" data-u-viewer="photo-viewer" role="group" aria-label="Photos of The Northfield Brick Bungalow">
+  <div class="u-gallery__photos">
+    <figure>
+      <a class="u-gallery__open" href="media/bungalow/exterior-front-960.jpg"
+        ><img
+          src="media/bungalow/exterior-front-960.jpg"
+          alt="Blueprint elevation of the brick bungalow's front porch and bay window"
+          width="960"
+          height="720"
+          fetchpriority="high"
+      /></a>
+      <figcaption>Front exterior</figcaption>
+    </figure>
+    <figure>
+      <a class="u-gallery__open" href="media/bungalow/living-1-960.jpg"
+        ><img
+          src="media/bungalow/living-1-960.jpg"
+          alt="Blueprint of the living room facing the street bay window"
+          width="960"
+          height="720"
+          loading="lazy"
+      /></a>
+      <figcaption>Living room</figcaption>
+    </figure>
+    <figure>
+      <a class="u-gallery__open" href="media/bungalow/backyard-patio-960.jpg"
+        ><img
+          src="media/bungalow/backyard-patio-960.jpg"
+          alt="Blueprint of the rear patio with outdoor dining seating"
+          width="960"
+          height="720"
+          loading="lazy"
+      /></a>
+      <figcaption>Patio</figcaption>
+    </figure>
+  </div>
+  <a class="u-button u-button--quiet u-gallery__all" href="#gallery-rooms">All 4 photos</a>
+</div>
+<div class="u-gallery u-gallery--rooms" id="gallery-rooms" data-u-viewer="photo-viewer">
+  <nav aria-label="Rooms">
+    <ul class="u-gallery__rooms">
+      <li>
+        <a href="#room-exterior">Exterior <span class="u-gallery__count">2</span></a>
+      </li>
+      <li>
+        <a href="#room-living">Living room <span class="u-gallery__count">1</span></a>
+      </li>
+      <li>
+        <a href="#room-outdoor">Outdoor space <span class="u-gallery__count">1</span></a>
+      </li>
+    </ul>
+  </nav>
+  <div class="u-gallery__group" id="room-exterior" role="group" aria-labelledby="room-exterior-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-exterior-name">Exterior</span> <span class="u-gallery__count">2 photos</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="media/bungalow/exterior-front-960.jpg"
+          ><img
+            src="media/bungalow/exterior-front-960.jpg"
+            alt="Blueprint elevation of the brick bungalow's front porch and bay window"
+            width="960"
+            height="720"
+            loading="lazy"
+        /></a>
+        <figcaption>Front exterior</figcaption>
+      </figure>
+      <figure>
+        <a class="u-gallery__open" href="media/bungalow/exterior-rear-yard-960.jpg"
+          ><img
+            src="media/bungalow/exterior-rear-yard-960.jpg"
+            alt="Blueprint of the rear yard with back steps and detached garage"
+            width="960"
+            height="720"
+            loading="lazy"
+        /></a>
+        <figcaption>Rear yard</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="u-gallery__group" id="room-living" role="group" aria-labelledby="room-living-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-living-name">Living room</span> <span class="u-gallery__count">1 photo</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="media/bungalow/living-1-960.jpg"
+          ><img
+            src="media/bungalow/living-1-960.jpg"
+            alt="Blueprint of the living room facing the street bay window"
+            width="960"
+            height="720"
+            loading="lazy"
+        /></a>
+        <figcaption>Living room</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="u-gallery__group" id="room-outdoor" role="group" aria-labelledby="room-outdoor-name">
+    <h3 class="u-gallery__heading">
+      <span id="room-outdoor-name">Outdoor space</span> <span class="u-gallery__count">1 photo</span>
+    </h3>
+    <div class="u-gallery__photos">
+      <figure>
+        <a class="u-gallery__open" href="media/bungalow/backyard-patio-960.jpg"
+          ><img
+            src="media/bungalow/backyard-patio-960.jpg"
+            alt="Blueprint of the rear patio with outdoor dining seating"
+            width="960"
+            height="720"
+            loading="lazy"
+        /></a>
+        <figcaption>Patio</figcaption>
+      </figure>
+    </div>
+  </div>
+</div>
+<dialog id="photo-viewer" class="u-viewer" aria-label="Photos">
+  <div class="u-viewer__content">
+    <button type="button" data-u-dialog-close class="u-icon-button u-icon-button--overlay u-viewer__close" aria-label="Close photos">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M18 6L6 18M6 6l12 12" />
+      </svg>
     </button>
-    <img src="gallery/img/modern_interior.jpg" alt="Interior" />
-    <div class="u-gallery-modal-caption">Living room · AI-generated sample photo</div>
+    <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--prev" aria-label="Previous photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M15 18l-6-6 6-6" />
+      </svg>
+    </button>
+    <img src="media/bungalow/living-1-960.jpg" alt="Blueprint of the living room facing the street bay window" width="960" height="720" />
+    <button type="button" class="u-icon-button u-icon-button--overlay u-viewer__nav u-viewer__nav--next" aria-label="Next photo" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M9 18l6-6-6-6" />
+      </svg>
+    </button>
+    <div class="u-viewer__caption">Living room · AI-generated sample photo</div>
   </div>
 </dialog>

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "commands": [
+    {
+      "name": "review",
+      "tier": "inspect",
+      "effect": "report",
+      "reference": "references/review.md",
+      "summary": "Review an interface and rank evidence-backed findings."
+    },
+    {
+      "name": "fix",
+      "tier": "repair",
+      "effect": "edit",
+      "reference": "references/fix.md",
+      "summary": "Repair an existing page without replacing its identity or flow."
+    },
+    {
+      "name": "compose",
+      "tier": "compose",
+      "effect": "edit",
+      "reference": "references/compose.md",
+      "summary": "Compose a new screen around its task, content and existing system."
+    },
+    {
+      "name": "explore",
+      "tier": "compose",
+      "effect": "options",
+      "reference": "references/compose.md",
+      "summary": "Compare distinct design directions before committing to one."
+    },
+    {
+      "name": "layout",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#layout",
+      "summary": "Improve grouping, hierarchy, density and responsive composition."
+    },
+    {
+      "name": "type",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#type",
+      "summary": "Improve typography, wrapping and reading hierarchy."
+    },
+    {
+      "name": "color",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#color",
+      "summary": "Repair color roles, contrast and theme consistency."
+    },
+    {
+      "name": "copy",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#copy",
+      "summary": "Clarify interface language while preserving facts and obligations."
+    },
+    {
+      "name": "motion",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#motion",
+      "summary": "Tune or remove motion according to interaction purpose."
+    },
+    {
+      "name": "accessibility",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#accessibility",
+      "summary": "Repair semantics, focus, keyboard use and adaptable presentation."
+    },
+    {
+      "name": "states",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#states",
+      "summary": "Exercise realistic component states and repair their presentation."
+    },
+    {
+      "name": "simplify",
+      "tier": "refine",
+      "effect": "edit",
+      "reference": "references/detail.md#simplify",
+      "summary": "Reduce competing structure without hiding necessary information."
+    },
+    {
+      "name": "finish",
+      "tier": "finish",
+      "effect": "edit",
+      "reference": "references/finish.md",
+      "summary": "Finish rendered details and close confirmed craft issues within the chosen direction."
+    },
+    {
+      "name": "system",
+      "tier": "evolve",
+      "effect": "proposal",
+      "reference": "references/system.md",
+      "summary": "Propose or implement an authorized shared design-system improvement."
+    },
+    {
+      "name": "floorplan",
+      "tier": "compose",
+      "effect": "edit",
+      "reference": "references/floorplan.md",
+      "summary": "Compose or repair architectural SVG floor plans with verified clearances, door swings and fixtures."
+    }
+  ]
+}

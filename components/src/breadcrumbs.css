@@ -1,0 +1,115 @@
+/* Breadcrumbs: where this page sits, as links up the path.
+     <nav class="u-breadcrumbs" aria-label="Breadcrumb"><ol>
+       <li><a href="/">Home</a></li><li><a href="/listings/">Listings</a></li>
+       <li><a aria-current="page">This listing</a></li>
+     </ol></nav>
+   The separators are drawn chevrons that turn with the writing direction and are never read aloud. In a
+   narrow container (below 30rem) only the parent shows, as a back link with a leading chevron; the page's
+   own heading names where you are. */
+.u-breadcrumbs {
+  container-type: inline-size;
+  /* A size container has no width of its own: claim the line, or it collapses to zero inside a shrink-to-fit parent. */
+  inline-size: 100%;
+  font-size: var(--u-font-size-small);
+}
+
+.u-breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-inline-size: 0;
+}
+
+.u-breadcrumbs li + li::before,
+.u-breadcrumbs li:nth-last-child(2)::after {
+  content: "";
+  flex: none;
+  inline-size: 0.4em;
+  block-size: 0.4em;
+  border-block-start: 1.5px solid var(--u-color-on-surface-muted);
+  border-inline-end: 1.5px solid var(--u-color-on-surface-muted);
+  /* lint-allow physical: the corner drawn by the logical borders points to the inline end; the :dir(rtl) rule turns it the other way. */
+  transform: rotate(45deg);
+}
+
+.u-breadcrumbs li:dir(rtl) + li::before {
+  /* lint-allow physical: the mirror of the chevron above. */
+  transform: rotate(-45deg);
+}
+
+/* The extra chevron is only for the compact back link. */
+.u-breadcrumbs li:nth-last-child(2)::after {
+  display: none;
+}
+
+.u-breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-target-fine);
+  color: var(--u-color-on-surface-muted);
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  text-underline-offset: 0.2em;
+}
+@media (hover: hover) and (pointer: fine) {
+  .u-breadcrumbs a:hover {
+    color: var(--u-color-on-surface);
+    text-decoration: underline;
+  }
+}
+
+.u-breadcrumbs a[aria-current="page"] {
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .u-breadcrumbs a {
+    min-block-size: var(--u-target-coarse);
+    min-inline-size: var(--u-target-coarse);
+  }
+}
+
+@container (max-width: 30rem) {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:not(:nth-last-child(2), :only-child) {
+    display: none;
+  }
+
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2)::before {
+    display: none;
+  }
+
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2) {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+  }
+
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2)::after {
+    display: block;
+    /* lint-allow physical: a back chevron points to the inline start; the :dir(rtl) rule mirrors it. */
+    transform: rotate(-135deg);
+  }
+
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2):dir(rtl)::after {
+    /* lint-allow physical: the mirror of the back chevron. */
+    transform: rotate(135deg);
+  }
+}
+
+@media (forced-colors: active) {
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li + li::before,
+  .u-breadcrumbs:not(.u-breadcrumbs--full) li:nth-last-child(2)::after {
+    border-color: CanvasText;
+  }
+}

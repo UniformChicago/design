@@ -1,0 +1,162 @@
+/* Progress bar */
+.u-progress {
+  font-variant-numeric: tabular-nums;
+  /* Filled share from 0 to 1; interactions.js keeps it in step with aria-valuenow. */
+  --u-progress: 1;
+  height: 6px;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-border);
+  overflow: hidden;
+}
+
+@supports (corner-shape: squircle) {
+  .u-progress {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* The fill is a full-width bar slid along its track, so the animation touches only transform and the bar
+   keeps its rounded end at every value. */
+.u-progress > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--u-color-primary);
+  /* lint-allow physical: slides along the bar from its start; the :dir(rtl) rule below mirrors it. */
+  transform: translateX(calc((1 - var(--u-progress)) * -100%));
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-slow);
+  transition-timing-function: var(--u-motion-easing-enter);
+}
+
+@supports (corner-shape: squircle) {
+  .u-progress > span {
+    corner-shape: inherit;
+  }
+}
+
+.u-progress > span:dir(rtl) {
+  /* lint-allow physical: the mirror of the slide above. */
+  transform: translateX(calc((1 - var(--u-progress)) * 100%));
+}
+
+.u-meter {
+  appearance: none;
+  display: block;
+  font-variant-numeric: tabular-nums; /* A value shown in the fallback text keeps its width. */
+  width: 100%;
+  height: 8px;
+  border: 0;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  overflow: hidden;
+  background: var(--u-color-border);
+  accent-color: var(--u-color-primary);
+}
+
+@supports (corner-shape: squircle) {
+  .u-meter {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* A meter that something follows (a list, a paragraph) keeps a gap below it; its label sits just above. */
+.u-meter:not(:last-child) {
+  margin-block-end: var(--u-space-4);
+}
+
+.u-meter::-webkit-progress-bar {
+  border-radius: inherit;
+  background: var(--u-color-border);
+}
+
+@supports (corner-shape: squircle) {
+  .u-meter::-webkit-progress-bar {
+    corner-shape: inherit;
+  }
+}
+
+.u-meter::-webkit-progress-value {
+  border-radius: inherit;
+  background: var(--u-color-primary);
+}
+
+@supports (corner-shape: squircle) {
+  .u-meter::-webkit-progress-value {
+    corner-shape: inherit;
+  }
+}
+
+.u-meter::-moz-progress-bar {
+  border-radius: inherit;
+  background: var(--u-color-primary);
+}
+
+@supports (corner-shape: squircle) {
+  .u-meter::-moz-progress-bar {
+    corner-shape: inherit;
+  }
+}
+
+/* Indeterminate: a progressbar without aria-valuenow is working with no known end. A short bar travels along
+   the track (transform only); under reduced motion it rests as a half-strength full bar. */
+.u-progress[role="progressbar"]:not([aria-valuenow]) > span {
+  width: 40%;
+  /* lint-allow physical: travels from the inline start; the :dir(rtl) rule mirrors it. */
+  transform: translateX(-100%);
+  transition: none;
+  animation: u-progress-travel var(--u-motion-duration-loop) var(--u-motion-easing-loop) infinite;
+}
+
+.u-progress[role="progressbar"]:not([aria-valuenow]) > span:dir(rtl) {
+  animation-name: u-progress-travel-rtl;
+}
+
+@keyframes u-progress-travel {
+  to {
+    /* lint-allow physical: to past the inline end; u-progress-travel-rtl is the mirror. */
+    transform: translateX(250%);
+  }
+}
+
+@keyframes u-progress-travel-rtl {
+  from {
+    /* lint-allow physical: the mirror of u-progress-travel. */
+    transform: translateX(100%);
+  }
+
+  to {
+    /* lint-allow physical: the mirror of u-progress-travel. */
+    transform: translateX(-250%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-progress[role="progressbar"]:not([aria-valuenow]) > span {
+    width: 100%;
+    transform: none;
+    opacity: 0.5;
+    animation: none;
+  }
+}
+
+/* Forced colors: the track keeps an outline and the fill is drawn in the highlight color. */
+@media (forced-colors: active) {
+  .u-progress,
+  .u-meter {
+    outline: 1px solid CanvasText;
+  }
+
+  .u-progress > span {
+    background: Highlight;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-progress,
+  .u-meter {
+    corner-shape: var(--u-corner-shape);
+  }
+}

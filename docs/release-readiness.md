@@ -1,26 +1,12 @@
-# Release readiness — v0.2.2
+# Release readiness
 
-The mobile Playground now uses the available viewport width and one page scroll. Local browser verification passed all 246 tests, followed by 12 focused checks covering partial photo swipes, simulated touch gestures, 320–700px widths and Firefox/WebKit photo snapping. Both themes were visually reviewed. CI must pass on the release commit before tagging.
+Use this checklist for an explicitly authorized release. Local development and package verification do not require publishing.
 
-## Prepared
+1. Verify package metadata, lockfile, generated assets and changelog agree. Review public API and migration notes; maturity must match actual evidence.
+2. Run the repository gate and required device/assistive-technology checks. Record any missing evidence; passing automation does not establish accessibility conformance or live adoption.
+3. Inspect affected pages and the Playground in supported themes and layouts, including errors, recovery and navigation.
+4. Verify the exact package archive in a clean consumer: exports, CLI, starter, copied assets, licenses and budgets. Exclude local data, backups, dependencies, research and generated site output.
+5. Inspect the current release workflow and its prerequisites. Execute only authorized release actions; never claim a planned npm, CDN or hosting path is already operational.
+6. Verify the resulting artifact checksums, provenance and actual destinations. Keep compatibility and security instructions accurate for adopters.
 
-- A shared logo link to Components, an accessible Playground icon and theme controls across documentation pages.
-- Menus and sidebars retain native scrolling and sticky positioning with hidden scrollbar chrome.
-- Consistent 48px form controls, complete table borders and richer property summaries with a page-local shortlist.
-- Seventeen component contracts, seven pattern contracts and five generated workflow pages.
-- Deterministic build, manifest, token contrast, 35 contract tests and asset budgets pass locally.
-- Package dry run includes the distributable assets and third-party licenses; it excludes tests, documentation output and development dependencies.
-- CI installs Chromium, Firefox and WebKit; the release requires successful CI on the same commit and reruns the fast checks.
-- Optional map libraries retain their licenses and are listed in NOTICE.
-- Version `0.2.2` is set in package.json and package-lock.json, with matching release notes, README installation examples and regenerated assets. Publication has not happened.
-
-## Before tagging
-
-1. Run the full browser suite in CI: Chromium desktop/mobile plus Firefox/WebKit workflow checks. Fix any failures. Check the compact header at narrow widths and on a short desktop viewport in both themes. Exercise keyboard navigation, context menus, unknown locations and all four map/list modes. Confirm Live/Markup switching and starter changes preserve geometry and drafts.
-2. Review the new source and generated files together, including optional map assets and licenses. Commit all required files; local untracked files do not ship in a Git tag.
-3. Keep the component maturity at preview until broader accessibility and consumer review is complete. Version and release notes are prepared for `0.2.2`.
-4. Run `npm run build && npm run check`, `npm run test:a11y` on a supported host, and `npm pack --dry-run`. Verify packaged contracts, modules, styles, fonts and licenses.
-5. Merge with green CI, then push the matching `vX.Y.Z` tag. The existing release workflow publishes the GitHub Release, tarball, checksums and provenance, then deploys the documentation to GitHub Pages.
-6. Confirm the release workflow and documentation deployment succeeded. Check the live page navigation, theme persistence, Playground and Agent contract; confirm the version and packaged links match the release.
-
-Pixelmatch screenshot comparisons remain a separate proposal. They are not configured and are not required by the existing release workflow.
+Changing a version or restoring a dependency does not undo a data migration. Starter upgrades and recovery follow the maintained starter guide.

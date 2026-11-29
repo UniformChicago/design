@@ -8,16 +8,41 @@
   display: block;
 }
 .s-logo--light,
-[data-theme="light"] .s-logo--dark {
+[data-u-theme="light"] .s-logo--dark {
   display: none;
 }
-[data-theme="light"] .s-logo--light {
+[data-u-theme="light"] .s-logo--light {
   display: block;
+}
+/* Without a script the page follows the device: show the light logo there too, unless dark is chosen. */
+@media (prefers-color-scheme: light) {
+  :root:not([data-u-theme="dark"]) .s-logo--dark {
+    display: none;
+  }
+  :root:not([data-u-theme="dark"]) .s-logo--light {
+    display: block;
+  }
+}
+:root:not(.js) .s-theme {
+  display: none !important;
 }
 .s-theme[hidden] {
   display: none;
 }
-@media (max-width: 520px) {
+.s-theme-icon {
+  display: none;
+}
+:root[data-u-choice="system"] .s-theme-icon--system,
+:root:not([data-u-choice]) .s-theme-icon--system {
+  display: contents;
+}
+:root[data-u-choice="light"] .s-theme-icon--light {
+  display: contents;
+}
+:root[data-u-choice="dark"] .s-theme-icon--dark {
+  display: contents;
+}
+@media (max-width: 32.5em) {
   .s-version {
     display: none;
   }
@@ -27,7 +52,7 @@
     height: auto;
   }
 }
-@media (max-width: 360px) {
+@media (max-width: 22.5em) {
   .s-logo {
     width: 136px;
   }
@@ -45,9 +70,48 @@
 }
 
 /* Page routes stay in the same place; each page owns its local navigation. */
+/* The page grid, one for every docs page and tool. The frame is .u-shell-layout (1320px, gutters of space-5, or
+   space-4 on a phone); inside it a page is a stack of blocks that all start and end on the frame's edges, with at
+   most one rail (u-sidebar--fixed, --s-rail wide, --s-gap from the content). Prose is held to --s-measure and
+   demos use the full column. Pages compose u-stack, u-cluster, u-grid, u-sidebar, u-switcher and u-center; they
+   declare no grid of their own. */
 html {
   --s-header-height: 64px;
+  --s-rail: 17rem;
+  --s-gap: var(--u-space-6);
+  --s-measure: 68ch;
+  --s-frame: 1320px;
+  --s-gutter: var(--u-space-5);
   scrollbar-gutter: stable;
+}
+/* Catalog and builder introductions share a reading rhythm; their workspaces keep their own bounds. */
+:is(.s-intro .u-page-title, .t-main > .u-page-title, .ip-title) {
+  font-weight: 500;
+}
+:is(.s-intro > .u-lede, .t-main > .u-lede, .ip-lede) {
+  max-inline-size: var(--s-measure);
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-normal);
+  color: var(--u-color-on-surface-muted);
+}
+@media (max-width: 50em) {
+  html {
+    --s-gutter: var(--u-space-4);
+  }
+}
+/* The header's logo and actions sit on the frame's edges, and the header is opaque like every other sticky
+   surface on the docs: nothing shows through it. */
+.u-root .u-shell-header {
+  padding-inline: max(var(--s-gutter), calc((100% - var(--s-frame)) / 2 + var(--s-gutter)));
+  background-color: var(--u-color-surface);
+  background-image: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* Opt in on text regions, never on an ancestor of controls, tables or examples. */
+.s-prose {
+  max-inline-size: var(--s-measure);
+  overflow-wrap: anywhere;
 }
 .u-shell-header {
   height: var(--s-header-height);
@@ -57,8 +121,32 @@ html {
 }
 .s-brand,
 .s-version,
-.u-shell-header-actions {
+.s-header-link,
+.u-shell-header__actions {
   align-self: center;
+}
+/* The Components link sits after the wordmark and version; a phone header has no room for a text link, so
+   the home's entry links and the Contents bar carry that way there. */
+.s-header-link {
+  margin-inline-start: var(--u-space-4);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-header-link:hover {
+    text-decoration: underline;
+  }
+}
+.s-header-link[aria-current] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+@media (max-width: 43.75em) {
+  .s-header-link {
+    display: none;
+  }
 }
 .s-brand {
   margin-block: 18px;
@@ -67,8 +155,8 @@ html {
   display: flex;
 }
 .u-root .s-pages a[aria-current] {
-  background: var(--u-hover);
-  color: var(--u-fg);
+  background: var(--u-state-pressed-layer);
+  color: var(--u-color-on-surface);
 }
 .s-pattern-layout {
   min-height: 0;
@@ -76,38 +164,34 @@ html {
 .s-pattern-layout > .u-workspace {
   padding: var(--u-space-5);
 }
-.s-pattern-layout > .u-app-nav {
+.s-pattern-layout > .u-app__nav {
   top: var(--s-header-height);
   height: auto;
   max-height: calc(100svh - var(--s-header-height) - var(--u-space-4));
   align-self: start;
-  background: var(--u-surface);
+  background: var(--u-color-surface-raised);
   padding: var(--u-space-5) var(--u-space-4);
 }
-.s-agent-main {
-  max-width: 1080px;
-}
 .s-agent-main > .u-lede {
-  max-width: 68ch;
   margin-bottom: var(--u-space-7);
 }
 .s-agent-main pre {
   overflow-x: auto;
 }
-@media (max-width: 900px) {
-  .s-pattern-layout > .u-app-nav {
+@media (max-width: 56.25em) {
+  .s-pattern-layout > .u-app__nav {
     top: auto;
     height: auto;
     max-height: none;
-    border-right: 0;
+    border-inline-end: 0;
     padding-block: var(--u-space-3);
   }
-  .s-pattern-layout > .u-app-nav > .u-eyebrow {
+  .s-pattern-layout > .u-app__nav > .u-eyebrow {
     /* The collapsed menu below already names this section; keep the mobile masthead compact. */
     display: none;
   }
 }
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   .s-logo {
     width: 124px;
     height: 27px;
@@ -120,27 +204,28 @@ html {
 /* One title scale across documentation, the editor and reference pages. */
 .s-hero .u-title,
 .g-intro .u-title,
-.s-agent-main .u-page-title {
-  font-size: clamp(28px, 3vw, 40px);
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+.s-agent-main .u-page-title,
+.s-intro .u-page-title,
+.t-main > .u-page-title,
+.ip-title {
+  font-size: clamp(
+    var(--u-font-size-display-1),
+    calc(var(--u-font-size-display-1) + 1vw),
+    var(--u-font-size-display-2)
+  );
+  line-height: var(--u-line-height-tight);
+  letter-spacing: var(--u-letter-spacing-tight);
 }
 
-/* Keep native scrolling in menus, result lists and code panes while hiding scrollbar chrome. */
+/* Keep native scrolling in menus while hiding scrollbar chrome. Code panes keep the kit's own scrollbar. */
 .s-side,
 .s-pages,
-.s-pattern-layout > .u-app-nav,
-.u-root pre,
-.u-map-results,
-.g-editor textarea {
+.s-pattern-layout > .u-app__nav {
   scrollbar-width: none;
 }
 .s-side::-webkit-scrollbar,
 .s-pages::-webkit-scrollbar,
-.s-pattern-layout > .u-app-nav::-webkit-scrollbar,
-.u-root pre::-webkit-scrollbar,
-.u-map-results::-webkit-scrollbar,
-.g-editor textarea::-webkit-scrollbar {
+.s-pattern-layout > .u-app__nav::-webkit-scrollbar {
   display: none;
 }
 
@@ -153,13 +238,6 @@ html {
 .s-pages > a {
   scroll-snap-align: start;
 }
-.u-map-results {
-  scroll-snap-type: y proximity;
-  overscroll-behavior-y: contain;
-}
-.u-map-card {
-  scroll-snap-align: start;
-}
 .u-root pre,
 .u-table {
   overscroll-behavior-x: contain;
@@ -169,6 +247,53 @@ html {
 }
 .u-root :is(button, a, summary, select) {
   touch-action: manipulation;
+}
+
+/* Plain document links use text roles and an underline, with a hover cue. */
+.u-root p a:not([class]),
+.u-root footer a:not([class]) {
+  color: var(--u-color-on-surface);
+  text-decoration: underline;
+  text-decoration-color: var(--u-color-border-strong);
+  text-underline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .u-root p a:not([class]):hover,
+  .u-root footer a:not([class]):hover {
+    color: var(--u-color-link);
+    text-decoration-color: var(--u-color-link);
+  }
+}
+
+/* Navigation lists, sidebars, breadcrumbs, buttons and structured items never take underlines */
+.s-side a,
+.s-pages a,
+.u-breadcrumbs a,
+.u-nav a,
+.u-nav button,
+.s-contents a,
+.u-tabs a,
+.s-want a,
+.s-want a strong,
+.s-want a small,
+.s-find__all a,
+.u-button,
+a.u-button {
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .s-side a:hover,
+  .s-pages a:hover,
+  .u-breadcrumbs a:hover,
+  .u-nav a:hover,
+  .s-contents a:hover {
+    color: var(--u-color-link);
+    text-decoration: none;
+  }
+  .s-find__all a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--u-color-border-strong);
+  }
 }
 .u-field textarea {
   resize: vertical;
@@ -180,50 +305,53 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   .s-pages,
-  .u-map-results {
+  .u-map__results {
     scroll-behavior: smooth;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .s-pages,
   .s-side,
-  .u-map-results {
+  .u-map__results {
     scroll-behavior: auto;
     scroll-snap-type: none;
   }
 }
-@media (max-width: 700px) {
-  .u-field :is(input, select, textarea) {
-    font-size: 16px;
+@media (max-width: 43.75em) {
+  .u-field :is(textarea, input[type="range"]) {
+    font-size: var(--u-font-size-lede);
     padding-block: var(--u-space-2);
   }
 }
 
-.u-app .u-map-guide {
+.u-app .u-map__guide {
   padding: var(--u-space-4);
 }
-.u-map-guide .u-map-review-controls,
-.u-map-guide .u-map-review-controls > :last-child {
+.u-map__guide .u-map__review,
+.u-map__guide .u-map__review > :last-child {
   margin-bottom: 0;
 }
-.u-map-guide .u-map-review-controls .u-field {
+.u-map__guide .u-map__review .u-field {
   max-width: none;
 }
-.u-map-guide .u-map-review-controls .u-hint + .u-section-heading {
+.u-map__guide .u-map__review .u-hint + .u-section-heading {
   margin-top: var(--u-space-5);
 }
 
-/* Expansion grows rows without rebalancing document columns. */
-.u-table[data-u-results] table {
-  table-layout: fixed;
-  min-width: 640px;
+/* Expansion grows rows without rebalancing document columns. Only where the columns fit: below that the kit
+   stacks the table into cards, and the docs never fight it. */
+@media (min-width: 48em) {
+  .u-table[data-u-results] table {
+    table-layout: fixed;
+    min-width: 640px;
+  }
 }
 .u-table[data-u-results] thead th:first-child {
-  width: 28%;
+  width: 26%;
 }
 .u-table[data-u-results] thead th:nth-child(2),
 .u-table[data-u-results] thead th:nth-child(3) {
-  width: 18%;
+  width: 20%;
 }
 .u-table[data-u-results] td {
   overflow-wrap: anywhere;
@@ -236,24 +364,20 @@ html {
   margin-block: var(--u-space-3) 0;
 }
 .u-table[data-u-results] details > ul {
-  padding-left: var(--u-space-4);
+  padding-inline-start: var(--u-space-4);
 }
-.u-property-overview > .u-hint + .u-section-heading,
-.u-property-overview > .u-callout + .u-section-heading {
+.u-property__overview > .u-hint + .u-section-heading,
+.u-property__overview > .u-callout + .u-section-heading {
   margin-top: var(--u-space-4);
 }
 
-.u-shell-header-actions {
+.u-shell-header__actions {
   order: 1;
 }
 .s-resource-footer {
-  max-width: 1320px;
-  margin-inline: auto;
-  padding: var(--u-space-4) var(--u-space-5) var(--u-space-6);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--u-space-5);
-  font-size: 13px;
+  --u-cluster-space: var(--u-space-5);
+  padding-block: var(--u-space-4) var(--u-space-6);
+  font-size: var(--u-font-size-small);
 }
 
 /* Live copy and task feedback must not resize their surrounding panels. */
@@ -261,106 +385,295 @@ html {
   min-height: 3.2em;
   margin-bottom: 0;
 }
-.s-pattern-layout .u-task-list label {
-  display: flex;
-  align-items: center;
-  gap: var(--u-space-2);
-  min-width: 0;
-}
-.s-pattern-layout .u-task-list input {
-  flex: none;
-}
-.s-pattern-layout .u-stat dd {
-  font-variant-numeric: tabular-nums;
-}
-
 /* Shared destinations stay at identical positions in the lab and workflow pages. */
 .g-library > .u-nav,
-.s-pattern-layout > .u-app-nav > .u-nav {
+.s-pattern-layout > .u-app__nav > .u-nav {
   margin-block: 0;
 }
 
-/* Header icons polish */
-.u-shell-header-actions .u-button.u-shell-icon {
-  background: transparent;
-  border-color: transparent;
-  padding: var(--u-space-2);
-  min-width: 0;
-  color: var(--u-muted);
+/* Touch: every shell link and control is a full-size target on a coarse pointer, without changing how it reads.
+   This is the one rule for a standalone text link that is not a component: a back link, a footer link, a file
+   list entry and the links of a reference page. A new kind of link joins this list; it does not get its own. */
+@media (pointer: coarse) {
+  .s-brand,
+  .s-header-link,
+  .s-resource-footer > a,
+  .s-example-back > a,
+  .g-footer > a,
+  .a-files a,
+  .dp-list a,
+  .dp-tests a,
+  .dp-related a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--u-target-coarse);
+    min-inline-size: var(--u-target-coarse);
+  }
+  /* The example page's back bar sits above a layout sized to the viewport, so its full-size link keeps the
+     bar the height it has with a mouse (the same negative margin as the docs index title). */
+  .s-example-back > a {
+    margin-block: calc((1lh - var(--u-target-coarse)) / 2);
+  }
 }
 
-/* Command Palette */
-.s-palette-backdrop {
+/* One viewport-level return control, shared by every docs page. It sits above a page's own fixed bottom bar
+   (shell.js sets --s-bottom-clearance to the bar's height). */
+.s-top[data-s-floating] {
   position: fixed;
-  inset: 0;
-  background: var(--u-backdrop);
-  z-index: 1000;
-  display: flex;
-  align-items: flex-start;
+  inset-inline-end: var(--u-space-4);
+  inset-block-end: calc(var(--s-bottom-clearance, 0px) + max(var(--u-space-4), env(safe-area-inset-bottom)));
+  z-index: var(--u-z-sticky);
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  padding-top: 12vh;
-  backdrop-filter: blur(4px);
+  inline-size: var(--u-target-coarse);
+  block-size: var(--u-target-coarse);
+  min-block-size: var(--u-target-coarse);
+  padding: 0;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  box-shadow: var(--u-elevation-2);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
 }
-.s-palette {
-  background: var(--u-bg);
-  width: 100%;
-  max-width: 520px;
-  border-radius: var(--u-radius-lg);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
-  border: 1px solid var(--u-line);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+.s-top[hidden] {
+  display: none;
 }
-.s-palette-input {
-  width: 100%;
-  padding: var(--u-space-4);
-  font: var(--u-font-sans);
-  font-size: 18px;
-  border: none;
-  border-bottom: 1px solid var(--u-line);
-  background: transparent;
-  color: var(--u-fg);
-  outline: none;
+
+.s-resource-footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--u-space-3);
+  border-block-start: 1px solid var(--u-color-border);
 }
-.s-palette-results {
-  max-height: 60vh;
-  overflow-y: auto;
-  padding: var(--u-space-2) 0;
-}
-.s-palette-item {
+.s-resource-footer .s-resource {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: var(--u-space-3) var(--u-space-4);
-  color: var(--u-fg);
+  gap: var(--u-space-3);
+  min-block-size: var(--u-target-coarse);
+  min-inline-size: 0;
+  box-sizing: border-box;
+  padding: var(--u-space-3);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  color: var(--u-color-on-surface);
+  background: var(--u-color-surface-raised);
   text-decoration: none;
-  cursor: pointer;
-}
-.s-palette-item[aria-selected="true"] {
-  background: var(--u-surface);
-  color: var(--u-link);
-}
-.s-palette-item-name {
   font-weight: 600;
 }
-.s-palette-item-cat {
-  font-size: 12px;
-  color: var(--u-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
+.s-resource-footer .s-resource > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.s-resource__arrow {
+  margin-inline-start: auto;
+  color: var(--u-color-on-surface-muted);
+}
+@media (hover: hover) {
+  .s-resource-footer .s-resource:hover {
+    border-color: var(--u-color-border-strong);
+    background: var(--u-state-hover-layer);
+  }
+}
+/* A press answers on touch screens too, so it sits outside the hover query like the kit's own controls. */
+.s-resource-footer .s-resource:active {
+  background: var(--u-state-pressed-layer);
+}
+.s-resource-footer .s-resource:focus-visible {
+  outline: 2px solid var(--u-color-focus);
+  outline-offset: 2px;
+}
+@media (max-width: 52em) {
+  .s-resource-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 28em) {
+  .s-resource-footer {
+    grid-template-columns: 1fr;
+  }
 }
 
-.s-side-search {
-  cursor: pointer;
+/* Search: a field in the header on wide screens, in the Contents sheet (or on the index page) on phones. */
+.s-search {
+  position: relative;
+  min-width: 0;
 }
-
+.s-search[hidden] {
+  display: none;
+}
+.s-search--header {
+  flex: 0 0 auto;
+  width: 16rem;
+}
+@media (max-width: 48em) {
+  .s-search--header {
+    display: none;
+  }
+}
+.s-search--sheet {
+  margin: 0 var(--u-space-4) var(--u-space-3);
+}
+.s-search--page {
+  max-inline-size: var(--s-measure);
+}
+@media (min-width: 48em) {
+  .s-search--page {
+    display: none;
+  }
+}
+.s-results {
+  z-index: var(--u-z-overlay);
+  margin: var(--u-space-1) 0 0;
+  --s-results-inset: var(--u-space-2);
+  --s-results-inner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  padding: var(--s-results-inset);
+  list-style: none;
+  max-height: min(70vh, 28rem);
+  overflow-y: auto;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--s-results-inner-radius) + var(--s-results-inset) + 1px);
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  box-shadow: var(--u-elevation-3);
+}
+/* The search popup belongs above page-local sticky toolbars, including the icon filters. */
+.u-shell-header:has(.s-search input[aria-expanded="true"]) {
+  z-index: var(--u-z-overlay);
+}
+.s-results[hidden] {
+  display: none;
+}
+.s-search--header .s-results {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-start: 100%;
+  width: min(26rem, 90vw);
+}
+.s-results__group {
+  display: grid;
+  padding-block: var(--u-space-1);
+}
+.s-results__group + .s-results__group {
+  border-top: 1px solid var(--u-color-border);
+}
+.s-results__kind {
+  padding: var(--u-space-1) var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-mono);
+}
+.u-root .s-results__option {
+  display: grid;
+  gap: var(--u-space-1);
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: var(--u-space-2) var(--u-space-3);
+  --u-corner-radius: var(--s-results-inner-radius);
+  border-radius: var(--u-corner-radius);
+  color: var(--u-color-on-surface);
+  text-decoration: none;
+}
+.u-root .s-results__option[aria-selected="true"] {
+  background: var(--u-state-hover-layer);
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: calc(var(--u-state-focus-width) * -1);
+}
 @media (hover: hover) and (pointer: fine) {
-  .u-shell-header-actions .u-button.u-shell-icon:hover {
-    color: var(--u-fg);
-    background: transparent;
+  .u-root .s-results__option:hover {
+    background: var(--u-state-hover-layer);
   }
-  .s-side-search:hover {
-    background: var(--u-surface);
+}
+.u-root .s-results__option:active {
+  background: var(--u-state-pressed-layer);
+}
+.s-results__name {
+  font-weight: 600;
+}
+.s-results__note {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.s-results__none {
+  padding: var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+}
+
+/* One entry rhythm for the landing page, tools and documentation. */
+.u-root :is(.u-shell-main, .ip-main) {
+  padding-block-start: var(--u-space-3);
+}
+.s-example-page {
+  padding: var(--u-space-4);
+}
+.s-example-page > .u-workspace {
+  padding: 0;
+}
+.s-example-back {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--u-space-2) var(--u-space-4);
+  margin: 0 0 var(--u-space-4);
+  font-size: var(--u-font-size-small);
+}
+
+.u-root .s-main > section:first-of-type {
+  margin-block-start: var(--u-space-3);
+}
+.u-root .s-side::before {
+  block-size: var(--u-space-3);
+}
+.u-root :is(.dp-page, .dp-wide) {
+  padding-block-start: var(--u-space-7);
+}
+.u-root .ip-title {
+  margin-block-start: 0;
+}
+
+@media (max-width: 63.99em) {
+  .s-example-page [data-u-map-list] {
+    --u-map-height: clamp(20rem, calc(100dvh - 27rem), 48rem);
   }
+}
+
+.s-property-preview {
+  max-inline-size: 75rem;
+  margin-inline: auto;
+  padding: var(--u-space-4);
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .s-resource-footer .s-resource,
+  .s-results,
+  .u-root .s-results__option {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .s-top[data-u-floating] {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* An icon beside a title over a description sits on the title's first line, not centred on both lines: the
+   title's line height is set here so the icon can be centred on exactly that line. */
+:is(.s-want a strong, .t-upload__title) {
+  line-height: var(--u-line-height-normal);
+}
+:is(.s-want a, .t-upload) > .u-icon:first-of-type {
+  align-self: start;
+  margin-block-start: calc((var(--u-font-size-small) * var(--u-line-height-normal) - var(--u-icon-size)) / 2);
 }

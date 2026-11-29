@@ -1,0 +1,23 @@
+/* Atmosphere canvas (see atmosphere.js). A Uniform brand feature: it is drawn only under
+   data-u-brand="uniform", and the canvas is display: none in every other theme, in forced colors and in
+   print. The script draws nothing while the canvas is not displayed. */
+.u-atmosphere {
+  display: none;
+}
+
+[data-u-brand="uniform"] .u-atmosphere {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.22;
+  mask-image: linear-gradient(120deg, transparent 35%, var(--u-color-surface));
+}
+
+@media (forced-colors: active), print {
+  [data-u-brand="uniform"] .u-atmosphere {
+    display: none;
+  }
+}

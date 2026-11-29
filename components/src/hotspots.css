@@ -1,0 +1,267 @@
+/* Image hotspots: numbered points on a floor or site plan, each opening a labelled detail. Without script
+   the plan shows with a numbered list of its points beneath it; the script adds a numbered marker on the
+   plan for each point (placed from data-u-x and data-u-y, percent of the image's width and height) that
+   opens the point's detail beside it. The list stays, as the plan's legend.
+     <figure class="u-hotspots" data-u-hotspots>
+       <div class="u-hotspots__media"><img src="plan.svg" alt="Floor plan of unit 2B" width="800" height="520" /></div>
+       <ol class="u-hotspots__list">
+         <li class="u-hotspots__item" data-u-x="30" data-u-y="33">
+           <span class="u-hotspots__label">Living room</span>
+           <span class="u-hotspots__detail">5.2 × 4.1 m, south windows</span>
+         </li>
+       </ol>
+     </figure> */
+/* A size container has no width from its content, so the figure takes its container's full width. */
+.u-hotspots {
+  container: u-hotspots / inline-size;
+  grid-template-columns: minmax(0, 1fr);
+  min-inline-size: 0;
+  inline-size: 100%;
+  display: grid;
+  gap: var(--u-space-4);
+  margin: 0;
+}
+
+.u-hotspots__media {
+  min-inline-size: 0;
+  position: relative;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__media {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-hotspots__media > :is(img, svg) {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__media > :is(img, svg) {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* A marker: the point's number on a filled disc, centered on the point. The disc is 28px; on a coarse
+   pointer its hit area grows to the 44px target without growing the disc. */
+.u-hotspots__marker {
+  position: absolute;
+  z-index: var(--u-z-raised);
+  display: grid;
+  place-items: center;
+  inline-size: 28px;
+  block-size: 28px;
+  padding: 0;
+  border: 2px solid var(--u-color-surface);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
+  box-shadow: var(--u-elevation-1);
+  font: inherit;
+  font-size: var(--u-font-size-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--u-line-height-none);
+  cursor: pointer;
+  /* lint-allow physical: the point is a physical position on the image, which never mirrors */
+  transform: translate(-50%, -50%);
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__marker {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-hotspots__marker::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__marker::before {
+    corner-shape: inherit;
+  }
+}
+
+@media (pointer: coarse) {
+  .u-hotspots__marker::before {
+    inset: calc((28px - var(--u-target-coarse)) / 2 - 2px);
+  }
+}
+
+.u-hotspots__marker[aria-expanded="true"] {
+  z-index: var(--u-z-float);
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
+}
+
+@media (any-hover: hover) {
+  .u-hotspots__marker:hover {
+    /* lint-allow physical: keeps the marker centered on its point */
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+}
+
+.u-hotspots__marker:active {
+  /* lint-allow physical: keeps the marker centered on its point */
+  transform: translate(-50%, -50%) scale(var(--u-state-pressed-scale));
+}
+
+/* The open detail: a raised card beside its marker, placed by the script inside the plan's box. */
+.u-hotspots__card {
+  position: absolute;
+  z-index: var(--u-z-float);
+  inline-size: min(18rem, calc(100% - 2 * var(--u-space-2)));
+  padding: var(--u-space-3) var(--u-space-4);
+  padding-inline-end: calc(var(--u-target-coarse) + var(--u-space-1));
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-elevation-2);
+  overflow-wrap: anywhere;
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__card {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-hotspots__card[hidden] {
+  display: none;
+}
+
+.u-hotspots__card > .u-hotspots__label {
+  display: block;
+  font-weight: 600;
+}
+
+.u-hotspots__card > .u-hotspots__detail {
+  display: block;
+  margin-block-start: var(--u-space-1);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+/* The close control is a .u-icon-button; the card only places it in its corner. */
+.u-hotspots__close {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+
+/* The list of points: the legend with script, the whole content without it. Each number is drawn like its
+   marker, so the two read as one key. */
+.u-hotspots__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+  gap: var(--u-space-3) var(--u-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: u-hotspots;
+}
+
+.u-hotspots__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--u-space-3);
+  align-items: baseline;
+  align-content: start;
+  counter-increment: u-hotspots;
+  overflow-wrap: anywhere;
+}
+
+.u-hotspots__item::before {
+  content: counter(u-hotspots);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  inline-size: 24px;
+  block-size: 24px;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
+  font-size: var(--u-font-size-label);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  align-self: start;
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__item::before {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-hotspots__item > .u-hotspots__label {
+  font-weight: 600;
+}
+
+.u-hotspots__item > .u-hotspots__detail {
+  grid-column: 2;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+/* The point whose detail is open is marked in the legend too. */
+.u-hotspots__item[aria-current="true"] > .u-hotspots__label {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-hotspots__marker {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-hotspots__marker,
+  .u-hotspots__item::before {
+    border: 2px solid CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+  .u-hotspots__marker[aria-expanded="true"] {
+    background: Highlight;
+    color: HighlightText;
+  }
+  .u-hotspots__card {
+    border-color: CanvasText;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .u-hotspots__media,
+  .u-hotspots__card {
+    border-color: var(--u-color-border-strong);
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-hotspots__marker,
+  .u-hotspots__item::before {
+    corner-shape: var(--u-corner-shape);
+  }
+}

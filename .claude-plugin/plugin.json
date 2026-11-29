@@ -1,0 +1,19 @@
+{
+  "name": "uniform-design",
+  "displayName": "Uniform Design",
+  "version": "0.3.3",
+  "description": "Build with the Uniform Design kit: a skill with the catalog rules and a read-only MCP server for components, patterns, tokens, validation, theming and a project check.",
+  "license": "Apache-2.0",
+  "homepage": "https://design.uniformrealestate.com",
+  "repository": "https://github.com/UniformChicago/design",
+  "keywords": ["design-system", "css", "mcp", "tokens", "accessibility"],
+  "mcpServers": {
+    "uniform-design": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/mcp/stdio.mjs"]
+    }
+  },
+  "author": {
+    "name": "Uniform Design"
+  }
+}

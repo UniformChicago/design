@@ -1,0 +1,139 @@
+.u-map-card {
+  position: relative;
+  padding: var(--u-space-4);
+  min-inline-size: 0;
+  align-self: start;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* Photo-first result cards: full-width media, compact details.
+   Keep these defaults when extending map/media behavior; list and compact layouts override the inset. */
+.u-map-card > .u-carousel {
+  inline-size: calc(100% + var(--u-space-4) * 2);
+  margin-block: calc(-1 * var(--u-space-4)) var(--u-space-3);
+  margin-inline: calc(-1 * var(--u-space-4));
+  aspect-ratio: 4 / 3;
+  border: 0;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale))
+    calc(var(--u-radius-md) * var(--u-corner-scale)) 0 0;
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card > .u-carousel {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-map-card > :is(h2, p, strong, .u-eyebrow) {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-map-card > :is(h2, p, strong, .u-eyebrow) + :is(h2, p, strong, .u-eyebrow) {
+  margin-block-start: var(--u-space-2);
+}
+
+.u-map-card > strong {
+  display: block;
+}
+
+.u-map-card .u-carousel figcaption {
+  max-inline-size: calc(100% - var(--u-space-2) * 2);
+}
+
+.u-map-card[data-u-selected="true"] {
+  border-color: var(--u-color-primary);
+}
+
+/* The selected stripe is a logical pseudo-element, so it sits at the start edge in either direction
+   and survives forced colors (a shadow stripe would be physical and would vanish). */
+.u-map-card[data-u-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 3px;
+  /* Stay visible over full-bleed media without intercepting card or photo actions. */
+  z-index: var(--u-z-raised);
+  pointer-events: none;
+  border-start-start-radius: inherit;
+  border-end-start-radius: inherit;
+  background: var(--u-color-primary);
+}
+
+@media (forced-colors: active) {
+  .u-map-card[data-u-selected="true"]::before {
+    background: Highlight;
+  }
+}
+
+/* The list price. */
+.u-map-card strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-map-card[data-u-preview="true"] {
+  border-color: var(--u-color-primary);
+}
+
+.u-map-card__select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card__select {
+    corner-shape: inherit;
+  }
+}
+
+.u-map-card__select:focus-visible {
+  outline-offset: var(--u-state-focus-inset);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-map-card:hover {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
+.u-map-card > .u-context-trigger {
+  position: absolute;
+  top: var(--u-space-3);
+  inset-inline-end: var(--u-space-3);
+}
+
+/* Pressed: the whole card responds while its select control is held down, on touch as on mouse. */
+.u-map-card {
+  transition-property: transform;
+  transition-duration: var(--u-motion-duration-fast);
+  transition-timing-function: var(--u-motion-easing-standard);
+}
+
+.u-map-card:has(.u-map-card__select:active) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  transform: scale(var(--u-state-pressed-scale-surface));
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-card[data-u-selected="true"]::before {
+    corner-shape: inherit;
+  }
+}

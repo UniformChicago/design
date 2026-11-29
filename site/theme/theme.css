@@ -1,0 +1,1322 @@
+/* Theme builder page. Layout and the preview stage only: every component in the preview is the kit's own. */
+.t-main {
+  padding-block-end: var(--u-space-8);
+}
+.t-main > .u-lede {
+  margin-bottom: var(--u-space-6);
+}
+.t-nojs {
+  max-inline-size: var(--s-measure);
+}
+html.no-js #t-app {
+  display: none !important;
+}
+.t-summary,
+.t-notice {
+  margin-bottom: var(--u-space-5);
+}
+#t-copy-recovery {
+  margin-block: var(--u-space-3);
+  inline-size: 100%;
+}
+.t-summary ul {
+  margin-block-end: 0;
+}
+
+/* Brand settings are part of the preview workspace; phones keep the existing color sheet. */
+.t-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Phone bottom bar: the primary swatch, the one verdict badge and the Colors button. */
+.t-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--u-z-sticky);
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  padding: var(--u-space-3) var(--u-space-4);
+  padding-block-end: calc(var(--u-space-3) + env(safe-area-inset-bottom, 0px));
+  border-block-start: 1px solid var(--u-color-border-strong);
+  background: var(--u-color-surface-raised);
+}
+.t-bar[hidden] {
+  display: none;
+}
+@media (min-width: 48em) {
+  .t-bar {
+    display: none;
+  }
+}
+.t-bar__swatch {
+  width: 40px;
+  height: 40px;
+}
+.t-bar__badge {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Inputs */
+.t-group {
+  min-width: 0;
+  margin: 0 0 var(--u-space-4);
+  padding: 0;
+  border: 0;
+}
+.t-group > legend {
+  padding: 0;
+  margin-bottom: var(--u-space-2);
+}
+.u-choice-group.t-group {
+  padding: var(--u-density-pad);
+  border: 1px solid var(--u-color-border);
+}
+/* A hint and its error share one cell, so an error replaces the hint without moving anything below it. */
+.t-msg {
+  display: grid;
+  /* Room for a two-line error (it wraps in the narrow colors column), so showing one moves nothing below. */
+  min-block-size: var(--u-space-7);
+  align-content: start;
+}
+.t-msg > * {
+  grid-area: 1 / 1;
+  margin-block: var(--u-space-2) 0;
+}
+.t-msg > .u-hint {
+  margin-block-start: var(--u-space-1);
+}
+.t-msg:has(.u-field__error:not([hidden])) > .u-hint {
+  visibility: hidden;
+}
+.t-msg--none {
+  min-block-size: 1.5rem;
+}
+.t-later {
+  margin-bottom: 0;
+}
+
+/* Colors found in an image */
+.t-candidates {
+  margin-bottom: var(--u-space-4);
+}
+.t-candidates__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: var(--u-space-2);
+  margin-bottom: var(--u-space-4);
+}
+.t-candidate {
+  justify-content: flex-start;
+  gap: var(--u-space-3);
+  border: 1px solid var(--u-color-border-strong);
+  text-align: start;
+}
+.t-candidate__text {
+  display: grid;
+  line-height: var(--u-line-height-tight);
+}
+.t-swatch {
+  flex: none;
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--t-swatch, transparent);
+  box-shadow: inset 0 0 0 1px var(--u-color-border-strong);
+}
+.t-swatch--lg {
+  width: 56px;
+  height: 40px;
+}
+.t-swatch--ring {
+  width: 40px;
+  height: 40px;
+  background: transparent;
+  box-shadow: none;
+  outline: 3px solid var(--t-swatch, currentColor);
+  outline-offset: 2px;
+}
+
+/* Preview */
+.t-preview {
+  position: relative;
+  container-type: inline-size;
+}
+/* The hero material applies to every preview showing, so it is one control under them, not inside one. */
+/* Always in the flow, so showing it moves nothing. */
+.t-stale[aria-hidden="true"] {
+  visibility: hidden;
+}
+.t-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--u-space-3) var(--u-space-4);
+  align-items: start;
+  margin-bottom: var(--u-space-5);
+}
+.t-controls .u-choice-group,
+.t-controls .u-field {
+  margin: 0;
+}
+.t-vision {
+  container-type: inline-size;
+  margin-top: var(--u-space-4);
+}
+.t-vision[data-vision="protanopia"] {
+  filter: url("#t-protanopia");
+}
+.t-vision[data-vision="deuteranopia"] {
+  filter: url("#t-deuteranopia");
+}
+.t-vision[data-vision="tritanopia"] {
+  filter: url("#t-tritanopia");
+}
+.t-filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.t-stages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-4);
+}
+@container (min-width: 44em) {
+  .t-stages[data-mode="both"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.t-stage {
+  min-width: 0;
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 400 var(--u-font-size-body) / var(--u-line-height-relaxed) var(--u-font-sans);
+}
+.t-stage[hidden] {
+  display: none;
+}
+.t-stage__light:empty,
+.t-stage__dark:empty {
+  min-height: 480px;
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  border: 1px solid var(--u-color-border);
+  background: var(--u-color-surface-raised);
+}
+.t-stage a {
+  color: var(--u-color-link);
+}
+.t-stage :focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+.t-composition {
+  --u-stack-space: var(--u-space-5);
+}
+/* The kit's app header is sticky; inside a preview it sits in the flow. */
+.t-appbar.u-shell-header {
+  position: relative;
+  top: auto;
+  z-index: auto;
+  height: auto;
+  min-height: 56px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--u-space-3);
+  padding: var(--u-space-2) var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+.t-appbar {
+  flex-wrap: nowrap;
+}
+.t-appbar__name {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 14rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: var(--u-font-size-body);
+}
+.t-appbar .u-shell-header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  margin-inline-start: auto;
+  flex: 0 0 auto;
+}
+.t-appbar__nav {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+.t-appbar__link {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--u-space-1) var(--u-space-2);
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  color: var(--u-color-on-surface);
+  font-weight: 500;
+  font-size: var(--u-font-size-small);
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .t-appbar__link:hover {
+    background: var(--u-state-hover-layer);
+    color: var(--u-color-on-surface);
+  }
+}
+@container (max-width: 44em) {
+  .t-appbar.u-shell-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .t-appbar__nav {
+    display: none;
+  }
+}
+@media (max-width: 48em) {
+  .t-appbar.u-shell-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .t-appbar__nav {
+    display: none;
+  }
+}
+.t-stage .u-section-heading {
+  margin-block: 0 var(--u-space-2);
+}
+/* The photo sits in a <picture> inside the card's aspect box: both fill the box and the image covers it. */
+.t-stage .u-card__media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.t-stage .u-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The hero: a Draftline photo with the material over it. */
+.t-photo {
+  position: relative;
+  display: grid;
+  min-height: 17rem;
+  overflow: hidden;
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+.t-photo > * {
+  grid-area: 1 / 1;
+}
+.t-photo > picture,
+.t-photo > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.t-photo > picture > img {
+  min-height: 17rem;
+  object-fit: cover;
+}
+.t-glass {
+  align-self: end;
+  justify-self: start;
+  max-width: 30rem;
+  margin: var(--u-space-4);
+  padding: var(--u-space-4);
+}
+.t-glass p {
+  margin: 0 0 var(--u-space-2);
+}
+.t-glass__title {
+  margin: 0 0 var(--u-space-1);
+  font-size: var(--u-font-size-h3, 1.25rem);
+}
+.t-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--u-space-2);
+  margin-bottom: var(--u-space-3);
+}
+.t-search .u-field {
+  flex: 1 1 10rem;
+  margin: 0;
+}
+.t-glass__badge {
+  margin: 0;
+}
+.t-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18.5rem), 1fr));
+  gap: var(--u-space-4);
+}
+.t-cards .u-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-2);
+  min-block-size: 2rem;
+}
+.t-cards .u-card__title {
+  min-block-size: calc(2 * var(--u-line-height-snug) * 1em);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+@supports (line-clamp: 2) {
+  .t-cards .u-card__title {
+    line-clamp: 2;
+  }
+}
+.t-cards .u-card__meta {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.t-cards .u-card__price {
+  white-space: nowrap;
+}
+.t-contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: var(--u-space-4);
+  align-items: start;
+}
+/* Every disclosure on the page: a framed row with its label and a chevron that turns when it opens. */
+.t-disclosure {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  padding: 0 var(--u-space-4);
+}
+.t-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-3);
+  min-block-size: var(--u-target-coarse, 44px);
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+}
+.t-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.t-disclosure__chevron {
+  flex: none;
+  color: var(--u-color-on-surface-muted);
+  transition: transform var(--u-motion-duration-fast) ease-out;
+}
+.t-disclosure[open] > summary > .t-disclosure__chevron {
+  transform: rotate(180deg);
+}
+@media (prefers-reduced-motion: reduce) {
+  .t-disclosure__chevron {
+    transition: none;
+  }
+}
+.t-components[open] > summary {
+  margin-bottom: var(--u-space-3);
+}
+.t-components__body {
+  padding-block-end: var(--u-space-3);
+}
+.t-honesty {
+  margin-block: var(--u-space-3);
+}
+
+/* What we changed: your colour beside the one used, then one sentence. */
+.t-changes__list {
+  display: grid;
+  margin: var(--u-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.t-change {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2) var(--u-space-5);
+  align-items: center;
+  padding-block: var(--u-space-3);
+  border-block-start: 1px solid var(--u-color-border);
+}
+@media (min-width: 40em) {
+  .t-change {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}
+.t-change > p {
+  margin: 0;
+}
+.t-pairs {
+  display: flex;
+  gap: var(--u-space-4);
+}
+.t-pair {
+  display: grid;
+  justify-items: start;
+  gap: var(--u-space-1);
+}
+.t-pair .t-swatch--lg {
+  width: 6.5rem;
+}
+
+/* Locked for safety: a bounded table of what no brand can set. Role and use, the real tag (or a real control
+   wearing the ring), the measured contrast in each mode and one quiet result. The threshold is said once,
+   under the table. Under 40rem of its own width each role becomes a labeled card (u-table--stack). */
+.t-locked__title {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+.t-locked__title .u-icon {
+  color: var(--u-color-on-surface-muted);
+}
+.t-locked__why {
+  margin: 0 0 var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  max-inline-size: var(--s-measure, 40rem);
+}
+.t-locked__table {
+  max-inline-size: 48rem;
+}
+.t-locked__table table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-size: var(--u-font-size-small);
+}
+.t-locked__table :is(th, td) {
+  padding: var(--u-space-2) var(--u-space-3);
+  vertical-align: middle;
+  text-align: start;
+}
+.t-locked__table thead th {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+  font-weight: 500;
+}
+.t-locked__table tbody tr {
+  border-block-start: 1px solid var(--u-color-border);
+}
+.t-locked__table tbody th {
+  font-weight: 500;
+}
+.t-locked__name,
+.t-locked__use {
+  display: block;
+}
+.t-locked__use {
+  margin: 0;
+  font-weight: 400;
+}
+.t-locked__ratio {
+  font-variant-numeric: tabular-nums;
+  font-family: var(--u-font-mono);
+}
+/* The sample text and its status marker share the locked ink on its matching locked background. */
+.t-locked__text--success {
+  color: var(--u-color-success);
+  background: var(--u-color-success-container);
+}
+.t-locked__text--warning {
+  color: var(--u-color-warning);
+  background: var(--u-color-warning-container);
+}
+.t-locked__text--danger {
+  color: var(--u-color-danger);
+  background: var(--u-color-danger-container);
+}
+.t-locked__text--info {
+  color: var(--u-color-info);
+  background: var(--u-color-info-container);
+}
+/* The ring is drawn on a real button, in the locked focus color, so it is the ring a keyboard user gets. */
+.t-locked__ring {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-offset);
+}
+@container (max-width: 40rem) {
+  .t-locked__table tbody th {
+    padding-inline: 0;
+  }
+}
+
+/* Technical details */
+.t-tech__body {
+  padding-block: var(--u-space-3);
+}
+.t-failing {
+  margin-bottom: var(--u-space-4);
+}
+#t-checks > .u-section-heading {
+  margin-block: var(--u-space-6) var(--u-space-3);
+}
+.t-roles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2);
+}
+.t-role {
+  min-width: 0;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  padding: 0 var(--u-space-3);
+}
+.t-role > summary {
+  min-height: var(--u-target-coarse, 44px);
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  cursor: pointer;
+}
+.t-role[open] > summary {
+  margin-bottom: var(--u-space-2);
+}
+.t-role .u-table {
+  margin-bottom: var(--u-space-3);
+}
+.t-chart-rows {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-4);
+  margin-bottom: var(--u-space-4);
+}
+.t-chart-colors {
+  display: flex;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.t-tech .u-table,
+.t-roles .u-table {
+  max-width: 100%;
+}
+.t-tech .u-stack > * {
+  min-width: 0;
+}
+
+/* Outputs */
+.t-actions {
+  --u-cluster-space: var(--u-space-3);
+  margin-bottom: var(--u-space-4);
+}
+.t-actions .u-button[aria-disabled="true"] {
+  opacity: 0.55;
+}
+.t-dev,
+.t-dev__body {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.t-dev {
+  margin-block-start: var(--u-space-4);
+}
+.t-dev[open] {
+  padding-block-end: var(--u-space-5);
+}
+.t-dev[open] > summary {
+  margin-block-end: var(--u-space-4);
+}
+.t-dev__body {
+  padding-block: 0;
+}
+.t-dev .t-code {
+  margin-block: var(--u-space-4);
+}
+.t-dev .t-card {
+  margin-block-start: var(--u-space-4);
+}
+@media (max-width: 40em) {
+  .t-actions {
+    flex-direction: column;
+  }
+  .t-actions .u-button {
+    width: 100%;
+  }
+}
+.t-card {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  margin: 0;
+}
+.t-card canvas {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+/* The shell holds prose to one measure; a ruled list of rows runs the full width of its panel instead. */
+.u-root .t-main ul.t-changes__list,
+.u-root .t-main ol.t-steps {
+  max-inline-size: none;
+}
+#t-changes-list > :first-child {
+  margin-block-start: 0;
+}
+#t-changes-list > :last-child {
+  margin-block-end: 0;
+}
+
+/* The preview carries the brand; the surrounding controls stay on the page surface. */
+.t-main > .u-lede {
+  font-size: var(--u-font-size-body);
+  color: var(--u-color-on-surface-muted);
+}
+/* Fit the sample content to each preview, including side-by-side light/dark views. */
+.t-stage .u-card__price {
+  font-size: var(--u-font-size-heading);
+  line-height: var(--u-line-height-snug);
+  letter-spacing: normal;
+}
+.t-stage .u-card__title {
+  font-size: var(--u-font-size-body);
+  line-height: var(--u-line-height-snug);
+  font-weight: 500;
+}
+.t-stage .u-card__body {
+  padding: var(--u-space-3);
+}
+.t-contact > .u-panel {
+  --u-stack-space: var(--u-space-3);
+  padding: var(--u-space-4);
+}
+.t-contact .u-section-heading {
+  margin: 0;
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+.t-contact .u-field {
+  margin: 0;
+}
+.t-contact .u-field > label {
+  font-weight: 500;
+}
+.t-contact > form > .u-button {
+  justify-self: start;
+}
+
+/* ---- The workspace: a control panel beside the preview ---------------------------------------------
+   Wide screens put the panel at the inline start (sticky, scrolling on its own when it is taller than the
+   screen) and the preview beside it. Below 64em it is one column: the panel, then the preview. On a phone the
+   same form is the kit's sheet, opened from the bottom bar. */
+.t-layout {
+  gap: var(--u-space-6);
+}
+.t-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-5);
+  align-items: start;
+  min-width: 0;
+  padding-block-end: var(--u-space-8);
+}
+/* Below the preview: what to do with the brand, then what it cannot change, then the details. One column on
+   the preview's edges, sections divided by a single rule at an even rhythm. */
+.t-below {
+  --u-stack-space: var(--u-space-6);
+  min-width: 0;
+  padding-block: var(--u-space-4) var(--u-space-7);
+}
+.t-below > .t-section {
+  display: grid;
+  gap: var(--u-space-3);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.t-below > .t-section > * {
+  margin: 0;
+}
+.t-below > .t-section + .t-section {
+  padding-block-start: var(--u-space-6);
+  border-block-start: 1px solid var(--u-color-border);
+}
+.t-below > section > .u-section-heading,
+.t-below > section > .u-group-label {
+  font-size: var(--u-font-size-section);
+  font-weight: 600;
+}
+.t-main > .u-lede {
+  font-size: var(--u-font-size-body);
+  color: var(--u-color-on-surface-muted);
+}
+@media (min-width: 64em) {
+  .t-workspace {
+    grid-template-columns: 24rem minmax(0, 1fr);
+    gap: var(--u-space-6);
+  }
+  /* The panel spans the preview and everything below it, so it stays beside the reader to the end. */
+  .t-panel {
+    grid-row: 1 / span 2;
+    position: sticky;
+    background: var(--u-color-surface);
+    top: calc(var(--s-header-height, 64px) + var(--u-space-4));
+  }
+  .t-below {
+    grid-column: 2;
+  }
+  .t-colors {
+    max-block-size: calc(100svh - var(--s-header-height, 64px) - var(--u-space-8));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-block-end: var(--u-space-6);
+  }
+}
+
+/* The panel */
+@media (min-width: 48em) {
+  /* The kit's sheet adds a close button and a handle; a panel of the page has neither. */
+  .t-colors > .u-sheet__close,
+  .t-colors > .u-sheet__handle {
+    display: none;
+  }
+  .t-colors {
+    padding: var(--u-space-4);
+  }
+}
+@media (min-width: 48em) and (max-width: 63.99em) {
+  /* One column, but the panel is wide: presets and name on one side, colors on the other. */
+  .t-colors {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-areas: "start roles" "name roles" "fill roles";
+    grid-template-rows: auto auto 1fr;
+    align-items: start;
+    gap: var(--u-space-5) var(--u-space-6);
+  }
+  .t-start {
+    grid-area: start;
+  }
+  .t-name {
+    grid-area: name;
+  }
+  .t-picks {
+    grid-area: roles;
+  }
+  .t-colors > .t-group + .t-group {
+    margin-block-start: 0;
+  }
+}
+.t-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.t-colors > .t-group + .t-group {
+  margin-block-start: var(--u-space-5);
+}
+.t-group > .u-group-label {
+  margin: 0 0 var(--u-space-2);
+}
+.t-name .u-field {
+  margin: 0;
+}
+.t-name .t-msg {
+  min-block-size: 0;
+}
+.t-name .u-field input {
+  margin-block-start: 0;
+}
+
+/* Presets: three color bands over the name */
+.t-samples__row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--u-space-2);
+}
+.t-sample {
+  display: grid;
+  gap: var(--u-space-2);
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--u-space-2);
+  border: 1px solid var(--u-color-border-strong);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: inherit;
+  font-size: var(--u-font-size-small);
+  text-align: center;
+  cursor: pointer;
+}
+.t-sample:active {
+  background: var(--u-state-pressed-layer);
+}
+@media (any-hover: hover) {
+  .t-sample:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+.t-sample[aria-pressed="true"] {
+  border-color: var(--u-color-on-surface);
+  box-shadow: inset 0 0 0 1px var(--u-color-on-surface);
+  font-weight: 600;
+}
+.t-sample__bands {
+  display: flex;
+  block-size: 2rem;
+  overflow: hidden;
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  box-shadow: inset 0 0 0 1px var(--u-color-border-strong);
+}
+.t-sample__band {
+  flex: 1;
+  background: var(--t-swatch, transparent);
+}
+
+/* The logo tile: a label over a visually hidden file input, so the whole tile is the control and the browser's
+   own "No file chosen" never shows. A dropped file takes the same path as a chosen one. */
+.t-upload {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  margin-block-start: var(--u-space-2);
+  padding: var(--u-space-3);
+  min-block-size: var(--u-target-coarse, 44px);
+  border: 1px dashed var(--u-color-border-strong);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  cursor: pointer;
+}
+.t-upload__icon {
+  flex: none;
+}
+.t-upload__text {
+  display: grid;
+  min-width: 0;
+}
+.t-upload__title {
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+}
+.t-upload .u-hint {
+  margin: 0;
+}
+.t-upload:has(:focus-visible) {
+  outline: var(--u-focus-ring-width, 2px) solid var(--u-color-focus);
+  outline-offset: 2px;
+}
+.t-upload:active,
+.t-upload[data-u-state="drag"] {
+  border-style: solid;
+  background: var(--u-state-pressed-layer);
+}
+@media (any-hover: hover) {
+  .t-upload:hover {
+    background: var(--u-state-hover-layer);
+  }
+}
+.t-candidates {
+  margin-block: var(--u-space-3) 0;
+}
+.t-candidates .u-field {
+  margin-block-end: var(--u-space-3);
+}
+
+/* One row per color, one line high: a small swatch that opens the picker, the name over its plain use, the
+   hex, and at the end Reset (or the switch for Neutral). The columns are shared, so every row lines up. */
+.t-picks {
+  display: grid;
+  gap: var(--u-space-4);
+}
+.t-picks > .u-group-label {
+  margin: 0 0 calc(var(--u-space-2) * -1);
+}
+.t-pick {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2.25rem minmax(0, 1fr) 5.75rem 2.75rem;
+  grid-template-areas: "chip name hex act" "chip msg hex act";
+  align-items: center;
+  align-content: center;
+  column-gap: var(--u-space-2);
+  row-gap: 0;
+  min-block-size: 2.75rem;
+  margin: 0;
+}
+.t-pick__chip {
+  grid-area: chip;
+  display: block;
+  block-size: 2.25rem;
+  overflow: hidden;
+  /* An inset outline, so the picker inside gets the whole square as its target. */
+  outline: 1px solid var(--u-color-border-strong);
+  outline-offset: -1px;
+  --u-corner-radius: calc(var(--u-radius-sm) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+.t-pick .t-pick__chip input[type="color"] {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  min-block-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  cursor: pointer;
+  appearance: none;
+}
+.t-pick__chip input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.t-pick__chip input[type="color"]::-webkit-color-swatch {
+  border: 0;
+}
+.t-pick__chip input[type="color"]::-moz-color-swatch {
+  border: 0;
+}
+.t-pick__chip:has(:focus-visible) {
+  outline: var(--u-focus-ring-width, 2px) solid var(--u-color-focus);
+  outline-offset: 2px;
+}
+/* Not set: the swatch shows the primary, dimmed, because that is what the role uses. */
+.t-pick[data-set="false"] .t-pick__chip {
+  opacity: 0.45;
+}
+.t-pick[data-slot="neutral"][data-set="false"] .t-pick__chip {
+  display: none;
+}
+.t-pick > .t-pick__name {
+  grid-area: name;
+  align-self: end;
+  margin: 0;
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+  line-height: var(--u-line-height-tight);
+}
+.t-pick__msg {
+  grid-area: msg;
+  align-self: start;
+  display: grid;
+  min-width: 0;
+}
+.t-pick__msg > * {
+  grid-area: 1 / 1;
+  margin: 0;
+}
+.t-pick__msg > .u-hint {
+  font-size: var(--u-font-size-label);
+  line-height: var(--u-line-height-tight);
+}
+.t-pick__msg > .u-hint[hidden] {
+  display: none;
+}
+/* An error is drawn under its row, over the gap, so showing one moves nothing. */
+.t-pick__msg > .u-field__error {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(100% + 2px);
+  z-index: 1;
+  margin: 0;
+  padding-block: 0;
+  font-size: var(--u-font-size-label);
+}
+.t-pick .t-pick__hex {
+  grid-area: hex;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  margin: 0;
+  padding-inline: var(--u-space-2);
+  font-family: var(--u-font-mono);
+  font-size: var(--u-font-size-small);
+}
+.t-pick__add {
+  grid-area: hex;
+  min-inline-size: 0;
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding-inline: var(--u-space-2);
+  border: 1px solid var(--u-color-border-strong);
+}
+.t-pick__add[hidden] {
+  display: none;
+}
+/* Reset holds its place when the role is not set, so the hex column never moves. */
+.t-pick__reset,
+.t-pick__switch {
+  grid-area: act;
+  justify-self: end;
+}
+.t-pick > .u-switch.t-pick__switch {
+  display: flex;
+  justify-content: flex-end;
+  inline-size: 2.75rem;
+  gap: 0;
+}
+.t-pick .t-pick__reset[hidden] {
+  display: inline-flex;
+  visibility: hidden;
+}
+.t-pick[data-slot="neutral"][data-set="false"] {
+  grid-template-areas: "name name name act" "msg msg msg act";
+}
+.t-pick .t-pick__hex[hidden] {
+  display: none;
+}
+
+/* ---- The preview toolbar: one row ---------------------------------------------------------------------- */
+.t-preview {
+  position: relative;
+  container-type: inline-size;
+  min-width: 0;
+}
+.t-toolbar {
+  position: sticky;
+  top: var(--s-header-height, 64px);
+  z-index: var(--u-z-raised, 2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--u-space-2) var(--u-space-3);
+  margin: 0 0 var(--u-space-4);
+  padding: var(--u-space-2) 0;
+  border-block-end: 1px solid var(--u-color-border);
+  background: var(--u-color-surface);
+}
+.t-toolbar .u-segmented {
+  margin: 0;
+}
+.t-toolbar__status {
+  display: grid;
+  align-items: center;
+  min-width: 0;
+}
+/* The verdict and "Preview out of date" share one slot: while the preview is out of date the old verdict is not shown. */
+.t-toolbar__status > * {
+  grid-area: 1 / 1;
+}
+.t-toolbar__status:has(.t-stale[aria-hidden="false"]) .t-result {
+  visibility: hidden;
+}
+.t-toolbar__status > .t-stale {
+  justify-self: start;
+}
+.t-toolbar__badge {
+  min-width: 0;
+}
+.t-result {
+  display: inline-flex;
+  align-items: center;
+}
+.t-result[hidden] {
+  display: none;
+}
+.t-result__button {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--u-density-control, 48px);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.t-bottom-status {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-3);
+  margin: var(--u-space-4) 0 0;
+}
+.t-bottom-badge {
+  display: inline-flex;
+  align-items: center;
+}
+.t-bottom-badge .t-result__button .u-tag,
+.t-bottom-status .t-stale,
+.t-toolbar .t-result__button .u-tag,
+.t-toolbar .t-stale {
+  box-sizing: border-box;
+  block-size: var(--u-density-control, 48px);
+  min-block-size: var(--u-density-control, 48px);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  font-size: var(--u-font-size-body);
+  font-weight: 400;
+  line-height: var(--u-line-height-normal);
+  padding: 0 var(--u-space-4);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+.t-toolbar__actions {
+  --u-cluster-space: var(--u-space-1);
+  margin-inline-start: auto;
+}
+.t-toolbar__actions :is(#t-copy-link, .t-jump) {
+  border-color: transparent;
+  background: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .t-toolbar__actions :is(#t-copy-link, .t-jump):hover {
+    background: var(--u-state-hover-layer);
+    border-color: transparent;
+  }
+}
+.t-material {
+  margin: 0;
+}
+.t-material > legend {
+  margin: 0;
+}
+@media (max-width: 47.99em) {
+  .t-toolbar {
+    position: static;
+  }
+  .t-toolbar__badge {
+    display: none; /* the verdict badge sits in the bottom bar here */
+  }
+  .t-toolbar__actions {
+    margin-inline-start: 0;
+  }
+  .t-main {
+    padding-block-end: calc(var(--u-space-8) + 4.5rem);
+  }
+  .t-panel {
+    position: static;
+  }
+}
+@media (pointer: coarse) {
+  .t-pick .t-pick__hex,
+  .t-pick__add {
+    min-block-size: var(--u-target-coarse, 44px);
+  }
+}
+@media (pointer: coarse) {
+  .t-pick {
+    grid-template-columns: 2.75rem minmax(0, 1fr) 5.75rem 2.75rem;
+  }
+  .t-pick__chip {
+    block-size: 2.75rem;
+  }
+}
+
+/* Use this brand: two steps, the second a framed code block with its copy control in the corner. */
+.t-steps {
+  display: grid;
+  gap: var(--u-space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: t-step;
+}
+.t-steps__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--u-space-2);
+  padding-inline-start: var(--u-space-6);
+  counter-increment: t-step;
+}
+.t-steps__item::before {
+  content: counter(t-step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0;
+  color: var(--u-color-on-surface-muted);
+  font: 500 var(--u-font-size-small) / var(--u-line-height-normal) var(--u-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.t-steps__title {
+  margin: 0;
+  font-size: var(--u-font-size-small);
+  font-weight: 500;
+}
+.t-steps .t-actions {
+  margin-bottom: 0;
+}
+.t-code {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.t-code__bar .u-icon-button {
+  color: var(--u-color-link);
+}
+
+/* This table stacks on phones; scroll shadows add no information to its role samples. */
+.t-locked__table {
+  background: none;
+}
+
+.t-outputs > .t-dev {
+  margin-inline-start: var(--u-space-6);
+}
+
+/* Preset placeholders have exactly the final control's geometry, without animated shimmer. */
+.t-sample:disabled .t-sample__band {
+  background: var(--u-color-border);
+}
+
+@media (max-width: 47.99em) {
+  /* Colors opens as a sheet: do not paint a temporary inline form before its controller mounts. */
+  html:not(.no-js) .t-panel {
+    display: contents;
+  }
+  html:not(.no-js) .t-panel > .t-colors {
+    display: none;
+  }
+}
+
+/* Rectangular surfaces share the kit's progressive corner treatment. */
+@supports (corner-shape: squircle) {
+  .t-swatch,
+  .t-stage,
+  .t-stage__light:empty,
+  .t-stage__dark:empty,
+  .t-appbar.u-shell-header,
+  .t-appbar__link,
+  .t-photo,
+  .t-disclosure,
+  .t-role,
+  .t-card canvas,
+  .t-sample,
+  .t-sample__bands,
+  .t-upload,
+  .t-pick__chip,
+  .t-bottom-badge .t-result__button .u-tag,
+  .t-bottom-status .t-stale,
+  .t-toolbar .t-result__button .u-tag,
+  .t-toolbar .t-stale,
+  .t-code {
+    corner-shape: var(--u-corner-shape);
+  }
+}

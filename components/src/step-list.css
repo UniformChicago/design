@@ -1,0 +1,228 @@
+.u-step-list {
+  /* Share of the current step done, 0 to 1; set it on the current step (see the progress rules below). */
+  --u-step-progress: 0;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: var(--u-space-5);
+  counter-reset: step;
+}
+
+.u-step-list li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-step-list li::before {
+  content: counter(step);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  text-align: center;
+  padding-block: var(--u-space-1);
+  align-self: start;
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list li::before {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-step-list [aria-current="step"] {
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+}
+
+.u-step-list [aria-current="step"]::before {
+  background: var(--u-color-primary);
+  color: var(--u-color-on-primary);
+}
+
+.u-step-list {
+  gap: 0;
+}
+
+.u-step-list li {
+  position: relative;
+  grid-template-columns: 28px 1fr;
+  padding-bottom: var(--u-space-6);
+  gap: var(--u-space-4);
+}
+
+.u-step-list li:last-child {
+  padding-bottom: 0;
+}
+
+.u-step-list li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 13px;
+  top: 34px;
+  bottom: 6px;
+  width: 1px;
+  background: var(--u-color-border);
+}
+
+.u-step-list li::before {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  padding: 0;
+  line-height: 26px;
+  font-size: var(--u-font-size-label);
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list li::before {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-step-list > li > small {
+  grid-column: 2;
+}
+
+.u-step-list small {
+  display: block;
+  margin-top: var(--u-space-1);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+  font-weight: 400;
+}
+
+.u-step-list [aria-current="step"]::before {
+  box-shadow: 0 0 0 var(--u-space-1) var(--u-state-pressed-layer);
+}
+
+.u-step-list [data-u-complete="true"]::before {
+  content: "✓";
+  color: var(--u-color-link);
+  border-color: var(--u-color-link);
+}
+
+.u-step-list [data-u-complete="true"]::after {
+  background: var(--u-color-link);
+}
+
+/* Progress inside the current step. --u-step-progress (0 to 1) fills the connector under the current step
+   from its top; a transform scales the fill, so nothing resizes. The grey connector there is drawn as a
+   background (the same 1px line, in the same place), which frees the pseudo-element to be the fill. Without
+   the property the fill is empty and the list looks as it always did. The fill is decoration: say the
+   progress in words ("Step 2 of 4") next to the list. */
+.u-step-list [aria-current="step"]:not(:last-child) {
+  background: linear-gradient(var(--u-color-border), var(--u-color-border)) no-repeat;
+  background-size: 1px calc(100% - 40px);
+  background-position: 13px 34px;
+}
+
+.u-step-list [aria-current="step"]:not(:last-child):dir(rtl) {
+  /* lint-allow physical: the connector sits 13px from the inline start; this is its mirror. */
+  background-position: calc(100% - 13px) 34px;
+}
+
+.u-step-list [aria-current="step"]:not(:last-child)::after {
+  inset-inline-start: 12px;
+  width: 2px;
+  background: var(--u-color-link);
+  transform: scaleY(var(--u-step-progress, 0));
+  transform-origin: 50% 0;
+  transition: transform var(--u-motion-duration-slow) var(--u-motion-easing-enter);
+}
+
+/* Row: the steps as small dots in a row. A finished step is a filled dot, the current step a short bar that
+   fills by --u-step-progress, the rest empty dots (track color, 3:1 against the surface). The labels stay in
+   the markup for assistive technology and are hidden from view at every width. */
+.u-step-list.u-step-list--row {
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2);
+}
+
+.u-step-list--row li {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  inline-size: var(--u-space-2);
+  block-size: var(--u-space-2);
+  padding: 0;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-track);
+  overflow: hidden;
+  /* The label stays in the accessibility tree but takes no visible room, so it is never read against the dot. */
+  font-size: 0;
+  line-height: var(--u-line-height-none);
+  color: transparent;
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list--row li {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-step-list--row li::before {
+  display: none;
+}
+
+.u-step-list.u-step-list--row li:not([aria-current="step"])::after {
+  display: none;
+}
+
+.u-step-list.u-step-list--row [data-u-complete="true"] {
+  background: var(--u-color-link);
+}
+
+.u-step-list.u-step-list--row [aria-current="step"] {
+  inline-size: var(--u-space-5);
+  background: var(--u-color-track);
+}
+
+.u-step-list.u-step-list--row [aria-current="step"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  border-radius: inherit;
+  background: var(--u-color-link);
+  /* lint-allow physical: the fill grows from the inline start; the :dir(rtl) rule below mirrors it. */
+  transform: scaleX(var(--u-step-progress, 0));
+  transform-origin: 0 50%;
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list.u-step-list--row [aria-current="step"]::after {
+    corner-shape: inherit;
+  }
+}
+
+.u-step-list.u-step-list--row [aria-current="step"]:dir(rtl)::after {
+  /* lint-allow physical: the mirror of the fill above. */
+  transform-origin: 100% 50%;
+}
+
+@media (forced-colors: active) {
+  .u-step-list--row li {
+    background: GrayText;
+  }
+
+  .u-step-list.u-step-list--row [data-u-complete="true"],
+  .u-step-list.u-step-list--row [aria-current="step"]::after {
+    background: Highlight;
+  }
+}
+
+@supports (corner-shape: squircle) {
+  .u-step-list li::before,
+  .u-step-list--row li {
+    corner-shape: var(--u-corner-shape);
+  }
+}

@@ -1,0 +1,102 @@
+/* Checkboxes and radio buttons: the native controls, tinted with the link color, each inside its label so
+   the words are part of the hit area. A group is a fieldset with a legend.
+     <fieldset class="u-choice-group"><legend>Property type</legend>
+       <label class="u-choice"><input type="checkbox" name="type" value="condo" /> Condo</label> …
+     </fieldset> */
+.u-choice-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-density-gap);
+  min-inline-size: 0;
+  margin: 0 0 var(--u-space-4);
+  padding: var(--u-density-pad);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+}
+
+@supports (corner-shape: squircle) {
+  .u-choice-group {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-choice-group > legend {
+  padding-inline: var(--u-space-1);
+  font-size: var(--u-font-size-small);
+  font-weight: 600;
+}
+
+/* A group embedded in a form or panel keeps its native legend without a second frame. */
+.u-choice-group--plain {
+  padding: 0;
+  border: 0;
+}
+.u-choice-group--plain > legend {
+  padding: 0;
+  margin-block-end: var(--u-space-2);
+}
+
+/* A stacked group: one choice per line, for long labels or more than a few options. */
+.u-choice-group--stack {
+  flex-direction: column;
+  gap: 0;
+}
+
+/* Hint and error text below the choices take the full width of the group. */
+.u-choice-group > :is(.u-hint, .u-field__error) {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.u-choice-group:has([aria-invalid="true"]) {
+  border-color: var(--u-color-danger);
+}
+
+.u-choice,
+.u-choice-group label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--u-space-2);
+  min-height: var(--u-density-row);
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.u-choice input,
+.u-choice-group input {
+  flex: none;
+  accent-color: var(--u-color-link);
+  width: 18px;
+  height: 18px;
+  margin: 0;
+}
+
+.u-choice:has(input:disabled) {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* An explanation under one choice lines up with its label text. */
+.u-choice__hint {
+  display: block;
+  margin-block-start: 0;
+  margin-inline-start: calc(18px + var(--u-space-2));
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+
+@media (any-pointer: coarse) {
+  .u-choice,
+  .u-choice-group label {
+    min-height: var(--u-target-coarse);
+  }
+  /* The square or circle is drawn larger on a touch screen; the label is still the target. */
+  .u-choice input,
+  .u-choice-group input {
+    width: 22px;
+    height: 22px;
+  }
+  .u-choice__hint {
+    margin-inline-start: calc(22px + var(--u-space-2));
+  }
+}

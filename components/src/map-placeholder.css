@@ -1,0 +1,39 @@
+/* A light drawing of where the results are, in the map's place until the renderer is ready. It fills the canvas
+   without taking space of its own, so nothing moves when the real map replaces it. */
+.u-map-placeholder {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--u-state-hover-layer);
+}
+
+.u-map-placeholder svg {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+.u-map-placeholder__grid {
+  fill: none;
+  stroke: var(--u-color-border);
+  stroke-width: 1px;
+  vector-effect: non-scaling-stroke;
+}
+
+.u-map-placeholder__dot {
+  fill: var(--u-color-surface);
+  stroke: var(--u-color-primary);
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+}
+
+@media (forced-colors: active) {
+  .u-map-placeholder__grid {
+    stroke: GrayText;
+  }
+  .u-map-placeholder__dot {
+    fill: Canvas;
+    stroke: CanvasText;
+  }
+}

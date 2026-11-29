@@ -14,11 +14,20 @@
       ><button type="button" class="u-button u-button--danger" data-u-dialog-open="confirm-example">
         Remove sample</button
       ><button type="button" class="u-button" disabled>Unavailable</button
-      ><button type="button" class="u-button" disabled aria-busy="true">Saving…</button>
+      ><button
+        type="button"
+        class="u-button"
+        aria-disabled="true"
+        aria-busy="true"
+        aria-describedby="saving-status"
+      >
+        Saving…
+      </button>
     </div>
-    <p class="u-hint">
-      Disabled controls need a nearby explanation. “Saving” is a static busy-state example.
+    <p class="u-hint" id="saving-status" role="status">
+      Saving your changes. The busy button keeps focus and ignores repeat presses until the save finishes.
     </p>
+    <p class="u-hint">Disabled controls need a nearby explanation.</p>
   </section>
   <section class="u-panel">
     <h2 class="u-section-heading">Fields &amp; selection</h2>
@@ -34,7 +43,7 @@
       <div class="u-field">
         <label for="state-invalid">Required category</label
         ><input id="state-invalid" required aria-invalid="true" aria-describedby="state-error" /><span
-          class="u-field-error"
+          class="u-field__error"
           id="state-error"
           >Choose a category before continuing.</span
         >
@@ -107,7 +116,7 @@
     <section class="u-panel">
       <h2 class="u-section-heading">Status &amp; provenance</h2>
       <div class="u-actions">
-        <span class="u-tag">Draft</span><span class="u-tag u-tag--warn">Needs review</span
+        <span class="u-tag u-tag--neutral">Draft</span><span class="u-tag u-tag--warn">Needs review</span
         ><span class="u-tag u-tag--ok">Complete</span>
       </div>
       <dl class="u-facts u-facts--stacked">

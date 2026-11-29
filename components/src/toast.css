@@ -1,0 +1,115 @@
+/* Toast: a short, polite notice after an action, with an optional real button such as Undo.
+   UniformInteractions.toast(message, { undo, action, near, timeout }) writes it into the page's one toast
+   region (.u-toaster, role="status"; the script adds one if the page has none), so it is announced once and
+   never takes focus. It waits while the pointer is over it or focus is in it, shows at most three at a time
+   (the oldest leaves first) and is anchored to the window: bottom-center above the safe area by default, or the
+   corner a placement names. A top placement, or the opt-in placement "near" (beside the element that acted, from
+   40em), stays below a sticky header (.u-shell-header, or --u-overlay-offset-block-start, a length in px a page
+   sets for any other sticky bar). A toast needs the script; a message the
+   server renders is a callout. */
+.u-toaster {
+  position: fixed;
+  inset-block-end: max(var(--u-space-4), env(safe-area-inset-bottom));
+  inset-inline: var(--u-space-4);
+  z-index: var(--u-z-modal);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  container-type: inline-size;
+  pointer-events: none;
+  /* The room a page's own sticky bars take at the top, in px (see the placement rule above). */
+  --u-overlay-offset-block-start: 0px;
+}
+
+/* Near the element that acted (set by the script on a wider screen). */
+.u-toaster[data-u-state="placed"] {
+  inset-inline: auto;
+  inset-block-end: auto;
+  inline-size: min(28rem, calc(100vw - 32px));
+  align-items: flex-start;
+}
+
+.u-toast {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--u-space-2) var(--u-space-3);
+  inline-size: min(28rem, 100%);
+  min-block-size: var(--u-target-coarse);
+  padding-block: var(--u-space-2);
+  padding-inline: var(--u-space-4) var(--u-space-2);
+  /* It floats: a visible edge (so it reads apart from a raised panel in dark mode, where a shadow barely
+     shows), the raised surface and the largest elevation. */
+  border: 1px solid var(--u-color-border-strong);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-overlay-surface);
+  color: var(--u-color-on-surface);
+  box-shadow: var(--u-overlay-shadow);
+  pointer-events: auto;
+  animation: u-overlay-in var(--u-overlay-duration) var(--u-overlay-easing);
+}
+
+@supports (corner-shape: squircle) {
+  .u-toast {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-toast__message {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+/* The action is a quiet .u-button; the toast keeps it from shrinking and gives it the primary text color and
+   the strong edge, so Undo reads as a control and never as a disabled one. */
+.u-toast > .u-button {
+  flex: none;
+}
+
+.u-toast > .u-button--quiet {
+  border-color: var(--u-color-border-strong);
+  color: var(--u-color-on-surface);
+  font-weight: 600;
+}
+
+/* The close control is a .u-icon-button; the toast only trims its end margin so the row stays tight. */
+.u-toast__close {
+  margin-inline-end: calc(var(--u-space-1) * -1);
+}
+
+/* A long message puts the buttons on their own line. */
+@container (max-width: 20rem) {
+  .u-toast {
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .u-toast {
+    animation: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .u-toast {
+    border-color: CanvasText;
+  }
+}
+
+/* Viewport anchoring is configurable; inline edges follow the document direction. */
+.u-toaster[data-u-toast-placement^="top-"] {
+  inset-block-end: auto;
+  inset-block-start: max(var(--u-space-4), env(safe-area-inset-top));
+}
+.u-toaster[data-u-toast-placement$="-start"] {
+  align-items: flex-start;
+}
+.u-toaster[data-u-toast-placement$="-end"] {
+  align-items: flex-end;
+}

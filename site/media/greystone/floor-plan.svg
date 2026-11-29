@@ -1,0 +1,260 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none" stroke="currentColor">
+  <!--
+    Property D ("Greystone") Top-Down Architectural Floor Plan
+    Orientation: TOP = Street Facade (North), BOTTOM = Rear Yard & Porch (South).
+    1890s Chicago Limestone Two-Flat: carved stone front porch, 3-window bay, grand parlor, formal dining with pocket doors, and two-unit circulation.
+    Strictly uses fill="currentColor" and stroke="currentColor" only.
+  -->
+
+  <!-- 1. Room Floor Hotspot Paths -->
+  <g id="rooms-floor-layer" fill="currentColor" stroke="none">
+    <!-- Front Limestone Stoop & Portico -->
+    <g id="room-porch">
+      <path d="M 460 36 H 600 V 96 H 460 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Historic Entrance Vestibule & Stair Hall -->
+    <g id="room-foyer">
+      <path d="M 460 96 H 580 V 210 H 460 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Front Parlor / Living Room with Limestone Bay Window -->
+    <g id="room-living">
+      <path d="M 160 126 L 190 86 H 350 L 380 126 H 460 V 300 H 160 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Formal Dining Room with Coffered Ceiling -->
+    <g id="room-dining">
+      <path d="M 160 300 H 460 V 450 H 160 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Spacious Renovated Rear Kitchen -->
+    <g id="room-kitchen">
+      <path d="M 160 450 H 440 V 590 H 160 Z" fill-opacity="0.07" />
+    </g>
+    <!-- Rear Sunporch & Stairs -->
+    <g id="room-stair">
+      <path d="M 220 590 H 380 V 660 H 220 Z" fill-opacity="0.03" />
+    </g>
+    <!-- Central Hallway -->
+    <g id="room-hall">
+      <path d="M 460 210 H 540 V 450 H 460 Z M 360 450 H 540 V 510 H 360 Z" fill-opacity="0.03" />
+    </g>
+    <!-- Full Hallway Bath (Clawfoot Tub) -->
+    <g id="room-hall-bath">
+      <path d="M 540 365 H 680 V 455 H 540 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Bedroom 2 (Front-East Chamber) -->
+    <g id="room-bedroom-2">
+      <path d="M 580 96 H 820 V 240 H 580 Z" fill-opacity="0.05" />
+    </g>
+    <!-- Bedroom 3 (Mid-East Chamber) -->
+    <g id="room-bedroom-3">
+      <path d="M 540 240 H 820 V 365 H 540 Z" fill-opacity="0.04" />
+    </g>
+    <!-- Primary Bedroom Suite -->
+    <g id="room-primary-bedroom">
+      <path d="M 540 455 H 730 V 590 H 540 Z" fill-opacity="0.06" />
+    </g>
+    <!-- Primary En-Suite Bath -->
+    <g id="room-primary-bath">
+      <path d="M 730 430 H 820 V 590 H 730 Z" fill-opacity="0.05" />
+    </g>
+  </g>
+
+  <!-- 2. Architectural Fixtures, Fireplaces, Vintage & Modern Trim -->
+  <g id="architectural-fixtures" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.55" fill="none">
+    <!-- Street-Side Limestone Stoop 4 Heavy Steps (x=480..580, y=36..84) -->
+    <rect x="480" y="36" width="100" height="12" />
+    <rect x="480" y="48" width="100" height="12" />
+    <rect x="480" y="60" width="100" height="12" />
+    <rect x="480" y="72" width="100" height="12" />
+    <!-- Carved Greystone Balustrade Piers -->
+    <rect x="460" y="36" width="20" height="48" fill="currentColor" fill-opacity="0.25" />
+    <rect x="580" y="36" width="20" height="48" fill="currentColor" fill-opacity="0.25" />
+
+    <!-- Common Vestibule Staircase to Upper Unit (Unit 2, starting south of landing y=135) -->
+    <rect x="520" y="135" width="52" height="75" />
+    <line x1="520" y1="147" x2="572" y2="147" />
+    <line x1="520" y1="159" x2="572" y2="159" />
+    <line x1="520" y1="171" x2="572" y2="171" />
+    <line x1="520" y1="183" x2="572" y2="183" />
+    <line x1="520" y1="195" x2="572" y2="195" />
+
+    <!-- Living Room Carved Oak Fireplace & Hearth on West Wall -->
+    <rect x="160" y="190" width="22" height="68" fill="currentColor" fill-opacity="0.05" />
+    <rect x="182" y="198" width="12" height="52" />
+    <line x1="194" y1="206" x2="194" y2="242" stroke-width="2" />
+
+    <!-- Dining Room Built-in Oak Hutch / Buffet on West Wall -->
+    <rect x="160" y="340" width="20" height="80" stroke-dasharray="4 3" />
+    <!-- Formal Dining Table (6 Chairs) -->
+    <rect x="250" y="345" width="100" height="60" rx="6" stroke-dasharray="3 3" />
+
+    <!-- Kitchen Center Island with Butcher Block Surface & Seating -->
+    <rect x="230" y="495" width="110" height="52" fill="currentColor" fill-opacity="0.05" stroke-width="1.5" />
+    <rect x="255" y="505" width="40" height="26" rx="2" />
+    <circle cx="275" cy="518" r="2.5" />
+    <circle cx="250" cy="559" r="8" />
+    <circle cx="285" cy="559" r="8" />
+    <circle cx="320" cy="559" r="8" />
+
+    <!-- Kitchen Perimeter Countertop & Range -->
+    <path d="M 160 460 H 220 V 580 H 420 V 540 H 220 V 460 Z" />
+    <rect x="330" y="544" width="54" height="36" />
+    <circle cx="345" cy="556" r="4.5" />
+    <circle cx="365" cy="556" r="4.5" />
+    <circle cx="345" cy="570" r="4.5" />
+    <circle cx="365" cy="570" r="4.5" />
+    <rect x="160" y="460" width="40" height="42" />
+
+    <!-- Hall Bath Vintage Clawfoot Tub on East Wall, Pedestal Sink & Toilet on North Wall -->
+    <rect x="630" y="375" width="42" height="72" rx="14" />
+    <ellipse cx="651" cy="411" rx="14" ry="26" />
+    <rect x="550" y="372" width="30" height="24" rx="4" />
+    <ellipse cx="565" cy="384" rx="7" ry="6" />
+    <rect x="590" y="372" width="24" height="11" rx="2" />
+    <ellipse cx="602" cy="392" rx="8" ry="9" />
+
+    <!-- Primary Bath Luxury Walk-in Shower, Double Vanity & Toilet -->
+    <rect x="736" y="520" width="80" height="62" stroke-width="1.5" />
+    <line x1="736" y1="520" x2="816" y2="582" stroke-opacity="0.25" />
+    <line x1="816" y1="520" x2="736" y2="582" stroke-opacity="0.25" />
+    <circle cx="776" cy="551" r="4" />
+    <rect x="778" y="434" width="38" height="74" />
+    <ellipse cx="797" cy="456" rx="9" ry="12" />
+    <ellipse cx="797" cy="486" rx="9" ry="12" />
+    <rect x="736" y="440" width="22" height="11" rx="2" />
+    <ellipse cx="747" cy="460" rx="8" ry="9" />
+
+    <!-- Rear Chicago Porch Wooden Stairs (x=310..370, y=600..650) -->
+    <rect x="310" y="600" width="60" height="10" />
+    <rect x="310" y="610" width="60" height="10" />
+    <rect x="310" y="620" width="60" height="10" />
+    <rect x="310" y="630" width="60" height="10" />
+    <rect x="310" y="640" width="60" height="10" />
+  </g>
+
+  <!-- 3. Doors & Swing Arcs -->
+  <g id="doors" stroke="currentColor" fill="none">
+    <!-- Double Arched Exterior Street Entrance Doors (x=490..550, y=96) -->
+    <line x1="490" y1="96" x2="490" y2="126" stroke-width="2.2" />
+    <path d="M 490 126 A 30 30 0 0 0 520 96" stroke-width="1" stroke-dasharray="3 3" />
+    <line x1="550" y1="96" x2="550" y2="126" stroke-width="2.2" />
+    <path d="M 550 126 A 30 30 0 0 1 520 96" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Unit 1 Private Entry Door into Parlor from Landing (x=460, y=100..136, swings west into parlor) -->
+    <line x1="460" y1="100" x2="424" y2="100" stroke-width="2.5" />
+    <path d="M 424 100 A 36 36 0 0 0 460 136" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Double Pocket Doors between Living Parlor & Formal Dining (y=300, x=240..380) -->
+    <line x1="240" y1="298" x2="310" y2="298" stroke-dasharray="6 3" stroke-width="2" />
+    <line x1="310" y1="302" x2="380" y2="302" stroke-dasharray="6 3" stroke-width="2" />
+
+    <!-- Dining / Kitchen Cased Archway (y=450, x=220..380) -->
+    <line x1="220" y1="450" x2="380" y2="450" stroke-dasharray="6 5" />
+
+    <!-- Bedroom 2 Door (x=580, y=170..210, swings in against North wall) -->
+    <line x1="580" y1="170" x2="620" y2="170" stroke-width="2" />
+    <path d="M 620 170 A 40 40 0 0 1 580 210" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Bedroom 3 Door (x=540, y=280..320, swings in against North wall) -->
+    <line x1="540" y1="280" x2="580" y2="280" stroke-width="2" />
+    <path d="M 580 280 A 40 40 0 0 1 540 320" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Hall Bath Door from Central Hall (x=540, y=415..455, swings in against South wall into clear walkway) -->
+    <line x1="540" y1="455" x2="580" y2="455" stroke-width="2" />
+    <path d="M 540 415 A 40 40 0 0 1 580 455" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bedroom Door off Hallway (x=540, y=470..510) -->
+    <line x1="540" y1="470" x2="580" y2="470" stroke-width="2" />
+    <path d="M 580 470 A 40 40 0 0 1 540 510" stroke-width="1" stroke-dasharray="3 3" />
+
+    <!-- Primary Bath Pocket Door (x=724, y=470..510) -->
+    <line x1="724" y1="470" x2="724" y2="510" stroke-dasharray="4 3" stroke-width="2" />
+
+    <!-- Kitchen Rear Door to Sunporch (x=240..280, y=586, opens into porch away from stairs) -->
+    <line x1="240" y1="586" x2="240" y2="626" stroke-width="2.2" />
+    <path d="M 240 626 A 40 40 0 0 0 280 586" stroke-width="1" stroke-dasharray="3 3" />
+  </g>
+
+  <!-- 4. Windows (Carved Stone Lintels & Sills) -->
+  <g id="windows" stroke="currentColor" stroke-width="1.5" fill="none">
+    <!-- Front 3-Window Bay on North Facade (Living Parlor) -->
+    <polygon points="180,126 198,82 208,86 190,130" />
+    <line x1="184" y1="128" x2="202" y2="84" />
+    <!-- Center wide bay window -->
+    <rect x="220" y="74" width="100" height="12" />
+    <line x1="220" y1="78" x2="320" y2="78" />
+    <line x1="220" y1="82" x2="320" y2="82" />
+    <!-- Right angled bay window -->
+    <polygon points="332,86 342,82 360,126 350,130" />
+    <line x1="338" y1="84" x2="356" y2="128" />
+
+    <!-- Front Bedroom 2 Windows (x=630..770, y=84..96) -->
+    <rect x="630" y="84" width="140" height="12" />
+    <line x1="630" y1="88" x2="770" y2="88" />
+    <line x1="630" y1="92" x2="770" y2="92" />
+    <line x1="700" y1="84" x2="700" y2="96" />
+
+    <!-- East Side Gangway Windows -->
+    <rect x="820" y="160" width="12" height="60" />
+    <line x1="824" y1="160" x2="824" y2="220" />
+    <line x1="828" y1="160" x2="828" y2="220" />
+    <rect x="820" y="290" width="12" height="60" />
+    <line x1="824" y1="290" x2="824" y2="350" />
+    <line x1="828" y1="290" x2="828" y2="350" />
+
+    <!-- Rear South Windows (Kitchen & Primary Bedroom) -->
+    <rect x="170" y="584" width="60" height="12" />
+    <line x1="170" y1="588" x2="230" y2="588" />
+    <line x1="170" y1="592" x2="230" y2="592" />
+    <rect x="600" y="584" width="100" height="12" />
+    <line x1="600" y1="588" x2="700" y2="588" />
+    <line x1="600" y1="592" x2="700" y2="592" />
+  </g>
+
+  <!-- 5. Structural Brick & Carved Limestone Party Walls -->
+  <g id="walls" fill="currentColor" stroke="none">
+    <!-- North Rusticated Limestone Facade Walls -->
+    <rect x="160" y="126" width="22" height="12" />
+    <rect x="378" y="126" width="82" height="12" />
+    <rect x="460" y="84" width="30" height="12" />
+    <rect x="550" y="84" width="30" height="12" />
+    <rect x="580" y="84" width="50" height="12" />
+    <rect x="770" y="84" width="50" height="12" />
+
+    <!-- West Party Wall (Heavy Masonry, 12px) -->
+    <rect x="148" y="126" width="12" height="466" />
+
+    <!-- South Rear Exterior Brick Wall -->
+    <rect x="148" y="586" width="22" height="12" />
+    <rect x="230" y="586" width="10" height="12" />
+    <rect x="280" y="586" width="160" height="12" />
+    <rect x="540" y="586" width="60" height="12" />
+    <rect x="700" y="586" width="132" height="12" />
+
+    <!-- East Masonry Wall along Gangway -->
+    <rect x="820" y="84" width="12" height="76" />
+    <rect x="820" y="220" width="12" height="70" />
+    <rect x="820" y="350" width="12" height="248" />
+
+    <!-- Interior Loadbearing Corridor Walls (12px) with explicit door gaps -->
+    <rect x="454" y="96" width="12" height="4" />
+    <rect x="454" y="136" width="12" height="318" />
+    <!-- Central Hallway East Wall with Door Openings for Bed 3, Hall Bath & Primary Suite -->
+    <rect x="534" y="200" width="12" height="80" />
+    <rect x="534" y="320" width="12" height="95" />
+    <rect x="534" y="455" width="12" height="15" />
+    <rect x="534" y="510" width="12" height="76" />
+
+    <!-- Interior Partition Walls (10px) with explicit door openings -->
+    <!-- Bedroom 2 West Wall with Door Opening y=170..210 -->
+    <rect x="574" y="96" width="10" height="74" />
+    <rect x="574" y="210" width="10" height="30" />
+    <!-- Horizontal Room Partitions -->
+    <rect x="546" y="235" width="274" height="10" />
+    <rect x="546" y="365" width="274" height="10" />
+    <rect x="674" y="375" width="10" height="80" />
+    <rect x="546" y="455" width="178" height="10" />
+    <!-- Primary Bath Partition with Pocket Door Cavity Opening y=470..510 -->
+    <rect x="724" y="430" width="10" height="40" />
+    <rect x="724" y="510" width="10" height="76" />
+  </g>
+</svg>

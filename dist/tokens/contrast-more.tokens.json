@@ -1,0 +1,173 @@
+{
+  "$description": "Contrast context \"more\": the public tokens, read from mode.more.",
+  "color": {
+    "surface": {
+      "$type": "color",
+      "$value": "{mode.more.color.surface}"
+    },
+    "surface-raised": {
+      "$type": "color",
+      "$value": "{mode.more.color.surface-raised}"
+    },
+    "on-surface": {
+      "$type": "color",
+      "$value": "{mode.more.color.on-surface}"
+    },
+    "on-surface-muted": {
+      "$type": "color",
+      "$value": "{mode.more.color.on-surface-muted}"
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{mode.more.color.border}"
+    },
+    "border-strong": {
+      "$type": "color",
+      "$value": "{mode.more.color.border-strong}"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "{mode.more.color.primary}"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "{mode.more.color.on-primary}"
+    },
+    "link": {
+      "$type": "color",
+      "$value": "{mode.more.color.link}"
+    },
+    "brand": {
+      "$type": "color",
+      "$value": "{mode.more.color.brand}"
+    },
+    "inverse-surface": {
+      "$type": "color",
+      "$value": "{mode.more.color.inverse-surface}"
+    },
+    "on-inverse-surface": {
+      "$type": "color",
+      "$value": "{mode.more.color.on-inverse-surface}"
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{mode.more.color.scrim}"
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{mode.more.color.track}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{mode.more.color.focus}"
+    },
+    "success": {
+      "$type": "color",
+      "$value": "{mode.more.color.success}"
+    },
+    "warning": {
+      "$type": "color",
+      "$value": "{mode.more.color.warning}"
+    },
+    "danger": {
+      "$type": "color",
+      "$value": "{mode.more.color.danger}"
+    },
+    "info": {
+      "$type": "color",
+      "$value": "{mode.more.color.info}"
+    },
+    "chart-1": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-1}"
+    },
+    "chart-2": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-2}"
+    },
+    "chart-3": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-3}"
+    },
+    "chart-4": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-4}"
+    },
+    "chart-5": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-5}"
+    },
+    "chart-6": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-6}"
+    },
+    "chart-7": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-7}"
+    },
+    "chart-8": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-8}"
+    },
+    "chart-other": {
+      "$type": "color",
+      "$value": "{mode.more.color.chart-other}"
+    },
+    "success-container": {
+      "$type": "color",
+      "$value": "{mode.more.color.success-container}"
+    },
+    "warning-container": {
+      "$type": "color",
+      "$value": "{mode.more.color.warning-container}"
+    },
+    "danger-container": {
+      "$type": "color",
+      "$value": "{mode.more.color.danger-container}"
+    },
+    "info-container": {
+      "$type": "color",
+      "$value": "{mode.more.color.info-container}"
+    },
+    "neutral-container": {
+      "$type": "color",
+      "$value": "{mode.more.color.neutral-container}"
+    }
+  },
+  "state": {
+    "hover-opacity": {
+      "$type": "number",
+      "$value": "{mode.more.state.hover-opacity}"
+    },
+    "pressed-opacity": {
+      "$type": "number",
+      "$value": "{mode.more.state.pressed-opacity}"
+    },
+    "hover-layer": {
+      "$type": "color",
+      "$value": "{mode.more.state.hover-layer}"
+    },
+    "pressed-layer": {
+      "$type": "color",
+      "$value": "{mode.more.state.pressed-layer}"
+    }
+  },
+  "glass": {
+    "tint": {
+      "$type": "color",
+      "$value": "{mode.more.glass.tint}"
+    },
+    "tint-sheen-fill": {
+      "$type": "number",
+      "$value": "{mode.more.glass.tint-sheen-fill}"
+    },
+    "tint-alpha-glass": {
+      "$type": "number",
+      "$value": "{mode.more.glass.tint-alpha-glass}"
+    },
+    "tint-alpha-frosted": {
+      "$type": "number",
+      "$value": "{mode.more.glass.tint-alpha-frosted}"
+    }
+  }
+}

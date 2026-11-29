@@ -1,6 +1,6 @@
 # 0001: Distribute through GitHub Releases, not a package registry
 
-- Status: accepted
+- Status: superseded by [0006](0006-npm-with-trusted-publishing.md)
 - Date: 2026-10-04
 
 ## Context

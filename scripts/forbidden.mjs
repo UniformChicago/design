@@ -11,7 +11,7 @@ const allowed = new Set(
     .map((l) => l.trim())
     .filter(Boolean),
 );
-const SKIP = new Set(["node_modules", ".git"]);
+const SKIP = new Set(["node_modules", ".git", "worktrees"]);
 const CREDENTIAL = /(AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----|AGE-SECRET-KEY-)/;
 const problems = [];
 

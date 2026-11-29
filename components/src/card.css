@@ -1,0 +1,310 @@
+/* Card: a surface that groups one record. The listing card is the same block with a photo, a price and a row of
+   facts. A card that opens something puts one link in its title; the link's ::after covers the card, so the
+   whole card is the target while any button inside it (u-card__action) stays above it and keeps its own press.
+   <article class="u-card"><h3 class="u-card__title"><a class="u-card__link" href="…">Title</a></h3>…</article> */
+.u-card {
+  --u-card-ratio: 4 / 3;
+  position: relative;
+  /* Its own stacking context, so the link's cover and the buttons above it stay inside the card. */
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-card {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* Photo. The box has its ratio before the image arrives, so nothing moves when it loads or fails. */
+.u-card__media {
+  position: relative;
+  aspect-ratio: var(--u-card-ratio);
+  overflow: hidden;
+  background: var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-label);
+}
+
+.u-card__media > img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+
+/* No photo yet: a blueprint frame drawn in currentColor over the photo box, with its label as real text. The
+   box keeps its ratio, so adding the image later moves nothing. */
+.u-card__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--u-space-2, 0.5rem);
+  padding: var(--u-space-2, 0.5rem);
+  text-align: center;
+}
+
+.u-card__placeholder-art {
+  inline-size: min(40%, 5rem);
+  block-size: auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Icon buttons over the photo (save, a menu). They sit above the link's cover and keep their own press, focus
+   ring and 44px target; write them as u-icon-button u-icon-button--overlay. */
+.u-card__tools {
+  position: absolute;
+  inset-block-start: var(--u-space-2);
+  inset-inline-start: var(--u-space-2);
+  z-index: var(--u-z-raised);
+  display: flex;
+  gap: var(--u-space-2);
+}
+
+/* The status (Active, Pending, Under contract, Sold, Coming soon) is a ledger tag under the photo, beside the
+   price, never drawn on the photo. */
+.u-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-2);
+}
+
+.u-card__status {
+  flex: none;
+}
+
+/* One small ledger tag outside the photo says the photo is a sample, in place of a caption drawn on it. */
+.u-card__sample {
+  font-size: var(--u-font-size-label);
+  align-self: flex-start;
+  margin-block-start: auto;
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--u-space-2);
+  padding: var(--u-density-pad);
+}
+
+.u-card__title {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.u-card__meta {
+  margin: 0;
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+  overflow-wrap: anywhere;
+}
+
+.u-card__price {
+  margin: 0;
+  font-size: var(--u-font-size-display-1);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--u-letter-spacing-tight);
+}
+
+.u-card__price[data-u-state] {
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-body);
+  font-weight: 500;
+}
+
+/* Facts row: beds, baths, area. An icon, the number and, for assistive technology, the word. */
+.u-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--u-space-1) var(--u-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--u-font-size-small);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Written as a line: 3 bd · 2 ba · 1,400 sq ft. The separator is generated and empty to assistive technology. */
+.u-card__facts > li + li::before {
+  content: "·";
+  margin-inline-end: var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+}
+
+@supports (content: "a" / "b") {
+  .u-card__facts > li + li::before {
+    content: "·" / "";
+  }
+}
+
+.u-card__facts abbr {
+  text-decoration: none;
+}
+
+.u-card__facts > li {
+  /* Plain text flow: the number and its unit are separated by the one real space in the markup. A flex gap
+     here made "3  bd" with a double gap, because flex drops the space and adds its own. */
+  display: block;
+}
+
+.u-card__facts svg {
+  display: inline-block;
+  vertical-align: -0.25em;
+  inline-size: 1.25em;
+  block-size: 1.25em;
+  margin-inline-end: var(--u-space-2);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-card__actions {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--u-space-2);
+  margin-block-start: auto;
+  padding-block-start: var(--u-space-2);
+}
+
+/* Whole-card link. */
+.u-card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.u-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--u-z-base);
+}
+
+/* The ring is drawn around the whole card (below); the link's own, around its text, is made invisible. */
+.u-card__link:focus-visible {
+  outline-color: transparent;
+}
+
+.u-card__link:focus-visible::after {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: calc(var(--u-state-focus-offset) * -1 - var(--u-state-focus-width));
+}
+
+/* Anything else that can be pressed sits above the link's cover. */
+.u-card__action {
+  position: relative;
+  z-index: var(--u-z-raised);
+}
+
+.u-card:has(.u-card__link:active) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u-card__link:hover {
+    text-decoration: underline;
+  }
+
+  .u-card:has(.u-card__link:hover) {
+    border-color: var(--u-color-border-strong);
+  }
+}
+
+/* Saved: a button inside the card whose name stays "Save"; aria-pressed says it is on. The pressed layer and a
+   check mark show it, so it reads as a state and not as a focus ring. */
+.u-card__action[aria-pressed="true"] {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  font-weight: 600;
+}
+
+@supports (content: "a" / "b") {
+  .u-card__action[aria-pressed="true"]::before {
+    content: "✓" / "";
+    margin-inline-end: var(--u-space-2);
+  }
+
+  /* An icon-only save keeps its 24px glyph centered; the state check sits in its own corner. */
+  .u-card__action.u-icon-button[aria-pressed="true"]::before {
+    position: absolute;
+    inset-block-start: var(--u-space-1);
+    inset-inline-end: var(--u-space-1);
+    margin: 0;
+    font-size: var(--u-font-size-small);
+  }
+}
+
+/* Selected: a heavier inset edge, paired with current/pressed semantics on the card control. */
+.u-card__selected {
+  display: none;
+}
+
+.u-card[data-u-state="selected"] {
+  border-color: var(--u-color-primary);
+  box-shadow: inset 0 0 0 2px var(--u-color-primary);
+}
+
+.u-card[data-u-state="selected"] .u-card__selected {
+  display: inline-block;
+  font: 500 var(--u-font-size-label)/var(--u-line-height-normal) var(--u-font-sans);
+}
+
+/* No longer available: the photo is muted and the tag says so. */
+.u-card[data-u-state="unavailable"] .u-card__media > img {
+  opacity: 0.55;
+}
+
+/* Loading remains a textual state; the application replaces the placeholder and clears aria-busy. */
+.u-card[aria-busy="true"] .u-card__title {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* Compact row for map and list results: the photo at the start (32% of the card, 180px to 320px, 16:10), the
+   details beside it. The image stretches to fill the row; when wrapped, it keeps the 16:10 ratio. */
+.u-card--horizontal {
+  --u-card-ratio: 16 / 10;
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.u-card--horizontal > .u-card__media {
+  flex: 1 1 clamp(180px, 32%, 320px);
+  max-inline-size: 100%;
+  align-self: stretch;
+}
+
+.u-card--horizontal > .u-card__body {
+  flex: 999 1 14rem;
+  min-inline-size: 0;
+}
+
+@media (forced-colors: active) {
+  .u-card {
+    border-color: CanvasText;
+  }
+
+  .u-card[data-u-state="selected"] {
+    /* A box-shadow is not drawn in forced colors, so the edge itself gets heavier. */
+    border: 3px solid Highlight;
+  }
+
+  .u-card__link:focus-visible::after {
+    outline-color: Highlight;
+  }
+}

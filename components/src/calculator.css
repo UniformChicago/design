@@ -1,0 +1,63 @@
+/* Calculator specific styles */
+.u-calculator__breakdown {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--u-space-5);
+}
+
+/* Compatibility for older copied calculator markup. New examples compose u-field anatomy. */
+.u-calculator__input {
+  position: relative;
+}
+
+.u-calculator__prefix {
+  position: absolute;
+  inset-inline-start: var(--u-space-3);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-field input.u-calculator__control:not([type="range"]) {
+  padding-inline-start: var(--u-space-6);
+}
+
+.u-calculator__label-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.u-calculator__label-row .u-hint,
+.u-calculator__percent {
+  font-variant-numeric: tabular-nums;
+}
+
+.u-calculator__choice {
+  margin-top: var(--u-space-5);
+}
+
+.u-calculator__total {
+  color: var(--u-color-on-surface);
+  font-variant-numeric: tabular-nums;
+}
+
+.u-calculator__total[data-u-state="unknown"] {
+  color: var(--u-color-on-surface-muted);
+}
+
+/* Compatibility: new table cells use u-table__num. */
+.u-calculator__amount {
+  text-align: end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.u-calculator__breakdown .u-table tbody th {
+  font-weight: 600;
+}
+
+/* A part that does not apply stays listed, with the reason beside it, but reads as inactive. */
+.u-calculator__breakdown [data-u-state="excluded"] > :is(th, td) {
+  color: var(--u-color-on-surface-muted);
+}

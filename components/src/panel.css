@@ -1,0 +1,56 @@
+/* Surfaces */
+.u-panel {
+  min-width: 0;
+  padding: var(--u-space-5);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+}
+
+@supports (corner-shape: squircle) {
+  .u-panel {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-panel > :last-child {
+  margin-bottom: 0;
+}
+
+.u-panel > .u-actions + .u-facts {
+  margin-top: var(--u-space-4);
+}
+
+/* A panel that carries meaning takes a ledger edge at the inline start (info, success, warning or danger) and
+   the shared marker; the edge scale and marker are in theme.css. Never decorative: a plain panel has none, and
+   u-panel--accent, which was a coral top edge, now draws nothing and stays only so existing markup keeps working. */
+.u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger) {
+  position: relative;
+  padding-inline-start: calc(var(--u-space-5) + 1.25em + var(--u-space-3));
+  border-inline-start: var(--u-ledger-edge-block) solid var(--u-status-color);
+}
+
+.u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger)::before {
+  --u-status-size: 1.25em;
+  position: absolute;
+  inset-block-start: var(--u-space-5);
+  inset-inline-start: var(--u-space-5);
+}
+
+.u-panel--accent {
+  border-top-width: 1px;
+}
+
+/* Long words wrap inside the panel instead of widening it. break-word, not anywhere: anywhere also shrinks the
+   narrowest a column can be, so grids and rails inside the panel would squeeze prices and figures mid-word. */
+.u-panel {
+  overflow-wrap: break-word;
+}
+
+@media (forced-colors: active) {
+  .u-panel:is(.u-panel--info, .u-panel--success, .u-panel--warning, .u-panel--danger) {
+    border-inline-start-color: Highlight;
+    border-inline-start-width: 6px;
+  }
+}

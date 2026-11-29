@@ -1,31 +1,34 @@
 import { icon } from "./icons.js";
-// Shared header behavior for the documentation and the Playground: the theme toggle.
-// The toggle stays hidden until this runs; theme.js applies the saved choice before first paint.
-const root = document.documentElement;
+// Shared header behavior for the documentation and the Playground: the three-state theme control.
+// The one theme script (theme.js, loaded in <head>) resolves the stored choice, else the device setting,
+// before first paint and exposes UniformDocsTheme. The control stays hidden until this runs.
 const toggle = document.getElementById("s-theme");
-if (toggle) {
-  // The label names the current theme; clicking switches to the other one.
+const themeApi = globalThis.UniformDocsTheme;
+if (toggle && themeApi) {
+  const NAMES = { system: "System", light: "Light", dark: "Dark" };
+  const NEXT = { system: "light", light: "dark", dark: "system" };
+  // System draws a monitor; Light and Dark draw the sun and the moon, as before.
+  const monitor =
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>';
   const sync = () => {
-    const light = root.dataset.theme === "light";
-    toggle.innerHTML = icon(light ? "moon" : "sun");
-    toggle.setAttribute("aria-label", `Switch to ${light ? "dark" : "light"} theme`);
+    const choice = themeApi.choice();
+    toggle.dataset.uState = choice;
+    // The name says the current state and what activating does.
+    toggle.setAttribute("aria-label", `Theme: ${NAMES[choice]}. Switch to ${NAMES[NEXT[choice]]}.`);
     toggle.title = toggle.getAttribute("aria-label");
+    if (!toggle.querySelector(".s-theme-icon")) {
+      toggle.innerHTML = choice === "system" ? monitor : icon(choice === "light" ? "sun" : "moon");
+    }
   };
   sync();
   toggle.hidden = false;
+  document.addEventListener("uniform:theme", sync);
   toggle.addEventListener("click", () => {
-    root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    try {
-      localStorage.setItem("u-docs-theme", root.dataset.theme);
-    } catch {}
-    sync();
+    themeApi.next();
     const status = document.getElementById("s-status");
     if (status) {
       status.textContent = "";
-      setTimeout(
-        () => (status.textContent = `${root.dataset.theme === "light" ? "Light" : "Dark"} theme`),
-        50,
-      );
+      setTimeout(() => (status.textContent = `Theme: ${NAMES[themeApi.choice()]}`), 50);
     }
   });
 }
@@ -55,3 +58,41 @@ playground?.addEventListener("click", (event) => {
   if (destination.origin === location.origin && destination.pathname === location.pathname)
     event.preventDefault();
 });
+
+// One quiet return control, shown only once the first viewport is behind the reader.
+const returnLink = document.querySelector(".s-top");
+if (returnLink) {
+  returnLink.dataset.sFloating = "";
+  const updateReturn = () => {
+    returnLink.hidden = window.scrollY < window.innerHeight;
+  };
+  updateReturn();
+  window.addEventListener("scroll", updateReturn, { passive: true });
+  window.addEventListener("resize", updateReturn);
+  // A page's own fixed bottom bar (marked data-s-bottom-bar) keeps its controls: the return control rises above
+  // it by the bar's height, and settles back when the bar is hidden.
+  const bar = document.querySelector("[data-s-bottom-bar]");
+  if (bar && "ResizeObserver" in window) {
+    const clear = () =>
+      document.documentElement.style.setProperty(
+        "--s-bottom-clearance",
+        `${bar.getBoundingClientRect().height}px`,
+      );
+    new ResizeObserver(clear).observe(bar);
+    clear();
+  }
+}
+
+// A short, single reveal; the content and palette remain visible without scripting.
+const themeInvite = document.querySelector(".s-theme-invite");
+if (themeInvite && "IntersectionObserver" in window) {
+  const reveal = new IntersectionObserver(
+    (entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      themeInvite.dataset.sReveal = "";
+      reveal.disconnect();
+    },
+    { threshold: 0.3 },
+  );
+  reveal.observe(themeInvite);
+}

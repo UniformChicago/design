@@ -1,0 +1,36 @@
+{
+  "id": "brand-dot",
+  "title": "Brand dot",
+  "purpose": "The brand dot: a drawn circle, never a typed period.",
+  "maturity": "preview",
+  "introduced": "1.0.0",
+  "layer": "blocks",
+  "module": "core",
+  "css": ["dot.css"],
+  "blocks": ["u-dot"],
+  "useWhen": "A page title or wordmark ends in the brand's dot.",
+  "useInstead": [
+    {
+      "id": "type",
+      "when": "you only need a heading style and no dot"
+    }
+  ],
+  "docs": {
+    "section": "typography",
+    "keywords": "dot, period, brand dot, circle, title punctuation"
+  },
+  "context": "The end of the page title on a broker site, the portal header wordmark and the title of a buyer flow, always as a small drawn circle.",
+  "forces": [
+    "The dot is a signature, so it must look the same everywhere.",
+    "A typed period reads aloud and copies as text; a drawn circle must stay silent for screen readers.",
+    "It must match the brand color and still show in dark mode."
+  ],
+  "relationships": {
+    "contains": []
+  },
+  "whenNotToUse": [
+    "As a bullet or a list marker: it is a signature, not a symbol.",
+    "As a real period at the end of a sentence: type that normally.",
+    "More than once on a page: one dot per title."
+  ]
+}

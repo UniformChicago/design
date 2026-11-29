@@ -1,0 +1,134 @@
+/* The marker grammar. Every marker is at least a 44px target: a price, a price range, a count or a status
+   glyph with its text. Selection is aria-pressed, preview is data-u-preview, and a status role adds its
+   glyph (the shared .u-status shape) so the role never rests on color alone. */
+.u-map-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--u-space-1);
+  box-sizing: border-box;
+  /* Wide enough for a price at the marker's own size, so it follows the reader's text size. */
+  inline-size: 7.4em;
+  min-inline-size: var(--u-target-coarse);
+  min-block-size: var(--u-target-coarse);
+  height: var(--u-target-coarse);
+  padding-inline: var(--u-space-2);
+  border: 2px solid var(--u-color-primary);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  color: var(--u-color-on-surface);
+  font: 600 var(--u-font-size-small) var(--u-font-sans);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  box-shadow: var(--u-elevation-1);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-marker {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-map-marker[aria-pressed="true"] {
+  background: var(--u-color-on-surface);
+  color: var(--u-color-surface);
+  border-color: var(--u-color-on-surface);
+}
+
+.u-map-marker:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: var(--u-state-focus-inset);
+}
+
+/* Preview: the marker of the record being looked at in the list. It takes the pressed treatment (a link-color
+   border, an on-surface ring over the pressed layer, raised one elevation step) and never an outline, so it
+   cannot be mistaken for keyboard focus. The link color differs from the brand border in every brand,
+   including one whose primary is the on-surface color. In forced colors the border is drawn in Highlight. */
+.u-map-marker[data-u-preview="true"]:not([aria-pressed="true"]) {
+  border-color: var(--u-color-link);
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  box-shadow:
+    inset 0 0 0 2px var(--u-color-on-surface),
+    var(--u-elevation-2);
+}
+
+@media (forced-colors: active) {
+  .u-map-marker[data-u-preview="true"] {
+    border-color: Highlight;
+  }
+}
+
+/* The status glyph sits on a surface chip, so it keeps its contrast on a selected (inverted) marker. */
+.u-map-marker__status {
+  order: -1;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  padding: 2px;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface);
+  font-size: var(--u-font-size-label);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-marker__status {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-map-marker__status .u-status {
+  vertical-align: baseline;
+}
+
+.u-map-marker--cluster {
+  inline-size: 3em;
+  height: 48px;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  outline: var(--u-halo-width) solid
+    color-mix(in srgb, var(--u-color-primary) calc(var(--u-halo-opacity) * 100%), transparent);
+  font-size: var(--u-font-size-body);
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-marker--cluster {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+/* A group of priced records says its price range, so it is as wide as the range and no narrower than a price. */
+.u-map-marker--range {
+  font-size: var(--u-font-size-small);
+  inline-size: auto;
+  min-inline-size: 7.4em;
+  padding-inline: var(--u-space-3);
+  white-space: nowrap;
+}
+
+/* States. The renderer positions a marker with its own transform, so hover and press change its look and
+   never its geometry. A marker is opaque over a map, so its layers are gradients over its surface. */
+@media (hover: hover) and (pointer: fine) {
+  .u-map-marker:hover:not([aria-pressed="true"]) {
+    background-image: linear-gradient(var(--u-state-hover-layer), var(--u-state-hover-layer));
+  }
+}
+
+.u-map-marker:active:not([aria-pressed="true"]) {
+  background-image: linear-gradient(var(--u-state-pressed-layer), var(--u-state-pressed-layer));
+  border-color: var(--u-color-on-surface);
+  box-shadow: inset 0 0 0 2px var(--u-color-on-surface);
+}
+
+.u-map-marker[aria-pressed="true"]:active {
+  opacity: 0.8;
+}
+
+@supports (corner-shape: squircle) {
+  .u-map-marker,
+  .u-map-marker__status,
+  .u-map-marker--cluster {
+    corner-shape: var(--u-corner-shape);
+  }
+}

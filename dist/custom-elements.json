@@ -1,0 +1,706 @@
+{
+  "schemaVersion": "2.1.0",
+  "readme": "",
+  "modules": [
+    {
+      "kind": "javascript-module",
+      "path": "dist/agent-api.mjs",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "designTools"
+        },
+        {
+          "kind": "function",
+          "name": "createDesignApi"
+        },
+        {
+          "kind": "function",
+          "name": "registerDesignTools"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "designTools",
+          "declaration": {
+            "name": "designTools",
+            "module": "dist/agent-api.mjs"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createDesignApi",
+          "declaration": {
+            "name": "createDesignApi",
+            "module": "dist/agent-api.mjs"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "registerDesignTools",
+          "declaration": {
+            "name": "registerDesignTools",
+            "module": "dist/agent-api.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/calculator.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformCalculator",
+          "description": "Connects calculator elements and exposes their computed breakdown."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformCalculator",
+          "declaration": {
+            "name": "UniformCalculator",
+            "module": "dist/calculator.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/charts.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformCharts",
+          "description": "Draws honest SVG charts from data."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformCharts",
+          "declaration": {
+            "name": "UniformCharts",
+            "module": "dist/charts.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/context-menu.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformContextMenu",
+          "description": "Mounts context menus and returns a disposer."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformContextMenu",
+          "declaration": {
+            "name": "UniformContextMenu",
+            "module": "dist/context-menu.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/debug.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformErrors",
+          "description": "The failures the kit isolated, as { component, error } entries. A thrown handler or rejected promise in one component is reported once with console.error and recorded here; the page and the other components keep working."
+        },
+        {
+          "kind": "variable",
+          "name": "UniformDebug",
+          "description": "Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformErrors",
+          "declaration": {
+            "name": "UniformErrors",
+            "module": "dist/debug.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "UniformDebug",
+          "declaration": {
+            "name": "UniformDebug",
+            "module": "dist/debug.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/format.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformFormat",
+          "description": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformFormat",
+          "declaration": {
+            "name": "UniformFormat",
+            "module": "dist/format.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/interactions.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformInteractions",
+          "description": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress(), openViewer(dialog, photos, { index, opener }), validateStep(form, event) and resetStep(form). validateStep checks the shown step of a data-u-stepper form on its submit event and returns \"invalid\" (errors shown, submit prevented), \"next\" (valid, more steps follow, submit prevented) or \"sent\" (valid last step, uniform:submit dispatched), or undefined when the form is not a mounted stepper. resetStep clears the errors, summary and title prefix of the step being left and returns nothing. See docs/validation.md."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformInteractions",
+          "declaration": {
+            "name": "UniformInteractions",
+            "module": "dist/interactions.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/lint.mjs",
+      "declarations": [
+        {
+          "kind": "function",
+          "name": "lintDesign"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "lintDesign",
+          "declaration": {
+            "name": "lintDesign",
+            "module": "dist/lint.mjs"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/map-draw.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapDraw",
+          "description": "The area tools of a map list (draw, radius, search this area, clear); map-draw.js, loaded when they are first used."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapDraw",
+          "declaration": {
+            "name": "UniformMapDraw",
+            "module": "dist/map-draw.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/map-list.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapList",
+          "description": "Connects a map list: result cards, selection, filters and the details panel."
+        },
+        {
+          "kind": "class",
+          "name": "MapListElement",
+          "tagName": "u-map-list",
+          "customElement": true,
+          "description": "Wraps the static map-and-list markup (cards, filter, details) so the page works without script. Wires it when connected and loads its map renderer only when the element is near the viewport. setData(items) replaces the results with items of any shape, mapped through options.fields.",
+          "attributes": [
+            {
+              "name": "data-u-renderer",
+              "description": "The renderer to load: maplibre (default) or leaflet.",
+              "type": {
+                "text": "\"maplibre\" | \"leaflet\""
+              }
+            },
+            {
+              "name": "data-u-base",
+              "description": "Folder the lazy map files load from. Default: the folder map-list.js was served from.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "data-u-margin",
+              "description": "How far outside the viewport the map starts loading, as a CSS margin. Default 200px.",
+              "type": {
+                "text": "string"
+              }
+            },
+            {
+              "name": "data-u-draw",
+              "description": "Adds the area tools (draw an area, set a radius, search this area, clear). Their script, map-draw.js, loads when the tools are first used.",
+              "type": {
+                "text": "boolean"
+              }
+            }
+          ],
+          "events": [
+            {
+              "name": "uniform:map-select",
+              "description": "A result or marker was selected. detail: { id }.",
+              "type": {
+                "text": "CustomEvent<{ id: string | null }>"
+              }
+            },
+            {
+              "name": "uniform:map-filter",
+              "description": "The visible results changed. detail: { ids }.",
+              "type": {
+                "text": "CustomEvent<{ ids: string[] }>"
+              }
+            },
+            {
+              "name": "uniform:map-state",
+              "description": "The renderer changed state. detail: { state }.",
+              "type": {
+                "text": "CustomEvent<{ state: string }>"
+              }
+            },
+            {
+              "name": "uniform:map-area",
+              "description": "The area filter changed. detail: { cleared, shape, geometry, ids, count }; geometry is a GeoJSON Polygon, or null once cleared.",
+              "type": {
+                "text": "CustomEvent<{ cleared: boolean, shape: \"polygon\" | \"radius\" | \"view\" | null, geometry: object | null, center?: [number, number], radius?: number, ids: string[], count: number }>"
+              }
+            },
+            {
+              "name": "uniform:map-preview",
+              "description": "A result was previewed by hover or focus. detail: { id }; id is null when the preview ends.",
+              "type": {
+                "text": "CustomEvent<{ id: string | null }>"
+              }
+            },
+            {
+              "name": "uniform:map-retry",
+              "description": "The person asked to reload the map after a failure or before it loaded.",
+              "type": {
+                "text": "CustomEvent<null>"
+              }
+            },
+            {
+              "name": "uniform:map-overlay",
+              "description": "A layer was shown or hidden in the legend. detail: { id, visible }.",
+              "type": {
+                "text": "CustomEvent<{ id: string, visible: boolean }>"
+              }
+            }
+          ],
+          "slots": [
+            {
+              "name": "",
+              "description": "The static markup: a [data-u-map-list] section with .u-map__results, .u-map__canvas and .u-map__selection."
+            }
+          ],
+          "cssProperties": [],
+          "cssParts": [],
+          "members": [
+            {
+              "kind": "field",
+              "name": "options",
+              "description": "Options for the next load: fields (setData paths or functions), attributeFields, renderer, provider, providers, clustering, overlays, draw, strings and locale. Assigning replaces the object; set it before the element loads its renderer.",
+              "type": {
+                "text": "UniformMapListOptions"
+              }
+            },
+            {
+              "kind": "field",
+              "name": "connection",
+              "description": "The live map connection once the renderer has loaded (reload(), setRecords(), setOverlays(layers), destroy()), otherwise null.",
+              "type": {
+                "text": "UniformMapConnection | null"
+              },
+              "readonly": true
+            },
+            {
+              "kind": "method",
+              "name": "setData",
+              "description": "Replaces the results with items of any shape, mapped through options.fields. Throws a TypeError before the page changes if ids repeat or are missing. Before the element is wired the items are held and applied when it is.",
+              "parameters": [
+                {
+                  "name": "items",
+                  "type": {
+                    "text": "object[]"
+                  },
+                  "description": "The records, in any shape."
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "setOverlays",
+              "description": "Replaces the GeoJSON layers drawn over the map and listed in the legend. Layer ids must be unique.",
+              "parameters": [
+                {
+                  "name": "layers",
+                  "type": {
+                    "text": "{ id: string, label: string, data: object, visible?: boolean, series?: number | \"other\" }[]"
+                  },
+                  "description": "GeoJSON layers; each takes a chart color."
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            },
+            {
+              "kind": "method",
+              "name": "load",
+              "description": "Loads the map renderer now, without waiting for the element to near the viewport.",
+              "parameters": [],
+              "return": {
+                "type": {
+                  "text": "Promise<UniformMapConnection | null>"
+                },
+                "description": "The connection, or null before the element is wired."
+              }
+            },
+            {
+              "kind": "method",
+              "name": "select",
+              "description": "Selects a record by id, or clears the selection.",
+              "parameters": [
+                {
+                  "name": "id",
+                  "type": {
+                    "text": "string | null"
+                  }
+                }
+              ],
+              "return": {
+                "type": {
+                  "text": "void"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapList",
+          "declaration": {
+            "name": "UniformMapList",
+            "module": "dist/map-list.js"
+          }
+        },
+        {
+          "kind": "custom-element-definition",
+          "name": "u-map-list",
+          "declaration": {
+            "name": "MapListElement",
+            "module": "dist/map-list.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/map.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMap",
+          "description": "The map renderer adapter for Leaflet."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMap",
+          "declaration": {
+            "name": "UniformMap",
+            "module": "dist/map.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/maplibre.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMapLibre",
+          "description": "The map renderer adapter for MapLibre GL."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMapLibre",
+          "declaration": {
+            "name": "UniformMapLibre",
+            "module": "dist/maplibre.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/matrix.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformMatrix",
+          "description": "Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformMatrix",
+          "declaration": {
+            "name": "UniformMatrix",
+            "module": "dist/matrix.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/strings.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "UniformStrings",
+          "description": "The string catalog: add or replace the text the kit scripts show, per language."
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "UniformStrings",
+          "declaration": {
+            "name": "UniformStrings",
+            "module": "dist/strings.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/theme.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "VERSION"
+        },
+        {
+          "kind": "variable",
+          "name": "COLOR_SLOTS"
+        },
+        {
+          "kind": "variable",
+          "name": "MATERIALS"
+        },
+        {
+          "kind": "variable",
+          "name": "SHARE_VERSION"
+        },
+        {
+          "kind": "function",
+          "name": "createTheme"
+        },
+        {
+          "kind": "variable",
+          "name": "colorsFromPixels"
+        },
+        {
+          "kind": "variable",
+          "name": "shareState"
+        },
+        {
+          "kind": "variable",
+          "name": "fromShareState"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "VERSION",
+          "declaration": {
+            "name": "VERSION",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "COLOR_SLOTS",
+          "declaration": {
+            "name": "COLOR_SLOTS",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "MATERIALS",
+          "declaration": {
+            "name": "MATERIALS",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "SHARE_VERSION",
+          "declaration": {
+            "name": "SHARE_VERSION",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "createTheme",
+          "declaration": {
+            "name": "createTheme",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "colorsFromPixels",
+          "declaration": {
+            "name": "colorsFromPixels",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "shareState",
+          "declaration": {
+            "name": "shareState",
+            "module": "dist/theme.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "fromShareState",
+          "declaration": {
+            "name": "fromShareState",
+            "module": "dist/theme.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/tokens.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "tokens"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "tokens",
+          "declaration": {
+            "name": "tokens",
+            "module": "dist/tokens.js"
+          }
+        }
+      ]
+    },
+    {
+      "kind": "javascript-module",
+      "path": "dist/waves.js",
+      "declarations": [
+        {
+          "kind": "variable",
+          "name": "DEFAULTS"
+        },
+        {
+          "kind": "function",
+          "name": "contours"
+        },
+        {
+          "kind": "function",
+          "name": "contoursSvg"
+        },
+        {
+          "kind": "function",
+          "name": "mountAtmosphere"
+        }
+      ],
+      "exports": [
+        {
+          "kind": "js",
+          "name": "DEFAULTS",
+          "declaration": {
+            "name": "DEFAULTS",
+            "module": "dist/waves.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "contours",
+          "declaration": {
+            "name": "contours",
+            "module": "dist/waves.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "contoursSvg",
+          "declaration": {
+            "name": "contoursSvg",
+            "module": "dist/waves.js"
+          }
+        },
+        {
+          "kind": "js",
+          "name": "mountAtmosphere",
+          "declaration": {
+            "name": "mountAtmosphere",
+            "module": "dist/waves.js"
+          }
+        }
+      ]
+    }
+  ]
+}

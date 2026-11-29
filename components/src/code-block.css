@@ -1,0 +1,89 @@
+/* Read-only source. The editor and syntax colors are separate owners. */
+.u-code-block {
+  --u-code-block-pad: var(--u-space-4);
+  --u-code-block-max-block: none;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-lg) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  overflow: hidden;
+}
+.u-code-block pre {
+  margin: 0;
+  min-inline-size: 0;
+  max-block-size: var(--u-code-block-max-block);
+  padding: var(--u-code-block-pad);
+  overflow: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: auto;
+  white-space: pre;
+  font: 500 var(--u-font-size-small)/var(--u-line-height-relaxed) var(--u-font-mono);
+  tab-size: 2;
+}
+.u-code-block code {
+  font: inherit;
+}
+.u-code-block pre::-webkit-scrollbar {
+  display: revert;
+}
+.u-code-block pre:focus-visible {
+  outline: var(--u-state-focus-width) solid var(--u-color-focus);
+  outline-offset: calc(-1 * var(--u-state-focus-width));
+}
+.u-code-block__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--u-space-2);
+  min-block-size: var(--u-target-coarse);
+  padding: var(--u-space-1) var(--u-space-3);
+  border-block-end: 1px solid var(--u-color-border);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+.u-code-block__bar > * {
+  margin: 0;
+}
+.u-code-block__caption {
+  margin: 0;
+  padding: var(--u-space-2) var(--u-space-3);
+  color: var(--u-color-on-surface-muted);
+  font-size: var(--u-font-size-small);
+}
+.u-code-block--command {
+  display: flex;
+  align-items: stretch;
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+}
+.u-code-block--command > pre {
+  flex: 1;
+  align-content: center;
+}
+.u-code-block--command > .u-code-block__bar {
+  flex: none;
+  border-block-end: 0;
+  border-inline-end: 1px solid var(--u-color-border);
+}
+.u-code-block--wrap pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.u-code-block--joined {
+  border: 0;
+  border-radius: 0;
+}
+.u-code-block__copy {
+  flex: none;
+}
+.u-code-block__copy-label {
+  display: inline-block;
+  min-inline-size: 9ch;
+}
+@supports (corner-shape: squircle) {
+  .u-code-block {
+    corner-shape: var(--u-corner-shape);
+  }
+}

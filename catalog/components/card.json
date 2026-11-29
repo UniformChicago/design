@@ -1,0 +1,75 @@
+{
+  "id": "card",
+  "title": "Card and listing card",
+  "purpose": "Group one record on a surface, and show a property listing with its photo, price, facts and status.",
+  "maturity": "preview",
+  "source": "catalog/examples/card.html",
+  "states": [
+    "default",
+    "selected",
+    "saved",
+    "unavailable",
+    "loading",
+    "image-failed",
+    "long-content",
+    "horizontal"
+  ],
+  "requirements": [
+    "Use an article.u-card with optional u-card__media and a u-card__body. Pick the title heading level for the page outline; u-card__title keeps its type at any level.",
+    "A listing reads photo, price and status, facts, linked title, then neighborhood. Put price and status in u-card__head and one written fact per u-card__facts li. Unknown prices are words, not zero; format.js is optional.",
+    "Use one u-card__link inside the title. Its cover makes the whole card the link. Independent controls need u-card__action to sit above that cover; photo controls belong in u-card__tools. Never nest buttons or links inside the title link.",
+    "The media ratio is --u-card-ratio, default 4 / 3. An img needs meaningful alt, width, height and loading=\"lazy\". A missing or failed photo can use u-card__placeholder with an optional aria-hidden svg.u-card__placeholder-art and a real text label. Replacing the placeholder keeps the reserved box.",
+    "Status is a u-tag.u-card__status below the photo: Active uses u-tag--ok, Pending u-tag--warn, Under contract u-tag--info, others a plain tag. u-card__sample applies only to sample or AI-generated photos: put its label outside the image or use a page footnote. With real photographs use no tag. Placeholders need no sample label.",
+    "Selected is data-u-state=\"selected\" plus visible u-card__selected text. Saved is aria-pressed=\"true\" on a u-card__action whose accessible Save name stays unchanged. Unavailable is data-u-state=\"unavailable\" plus a tag explaining why; its title link remains usable. Loading is aria-busy=\"true\" with a Loading title.",
+    "Your application owns state changes: update saved state after settlement, retain it on failure and announce the error. Selection is independent of saving. Replace loading content and clear aria-busy when ready; ignore late results for a replaced or removed record. The example shows static specimens, not persistence.",
+    "u-card--horizontal targets a photo width of 32% between 180px and 320px. Beside details, its image fills the full row height; narrow containers wrap details below a 16:10 photo. Supply listing-photo.webp (your image); the docs sample is not bundled. Loading and failed-photo examples use placeholders."
+  ],
+  "customization": [
+    "Content",
+    "--u-card-ratio (default 4 / 3)",
+    "u-card--horizontal",
+    "data-u-density on an ancestor (body padding)"
+  ],
+  "dependencies": ["design.css", "icons.svg (only for icon actions)", "format.js (only to format a price)"],
+  "limitations": [
+    "The static card has no save service, image-error handler or mount/dispose lifecycle. Your application supplies persistence, async recovery and media replacement.",
+    "A card has one primary destination. Independent actions remain controls above its link cover; unavailable is not disabled."
+  ],
+  "verification": ["npm run test:contracts", "npx playwright test tests/components/card.spec.mjs"],
+  "introduced": "1.0.0",
+  "module": "app",
+  "css": ["card.css"],
+  "blocks": ["u-card"],
+  "useWhen": "You show one home or one record as a tile that people scan in a list and open with a single tap.",
+  "useInstead": [
+    {
+      "id": "facts",
+      "when": "the home is already open and its details need a plain list, not a tile"
+    },
+    {
+      "id": "table",
+      "when": "people compare many records by column and sort them"
+    },
+    {
+      "id": "panel",
+      "when": "you group a few lines of text that are not a record, such as a note or a checklist"
+    }
+  ],
+  "docs": {
+    "section": "property"
+  },
+  "context": "Search results, saved homes, map lists and similar listings: places where buyers scan homes.",
+  "forces": [
+    "The photo sells the home, but the price and status must still read when the photo is missing.",
+    "The whole tile is one target, yet save and menu buttons must keep their own taps.",
+    "Every tile in a row should look alike, while listings differ in how much they have to say."
+  ],
+  "relationships": {
+    "contains": ["status"]
+  },
+  "whenNotToUse": [
+    "For a home that is already open: use its detail page and a facts list.",
+    "For comparing numbers across many homes: a table reads faster.",
+    "As a button: a card with no link or action is just a panel."
+  ]
+}

@@ -1,0 +1,568 @@
+{
+  "schemaVersion": "1.1.0",
+  "rules": [
+    "Use semantic --u-* variables and documented u-* classes.",
+    "Use the native element that supplies the required semantics.",
+    "Use textContent for user-controlled values.",
+    "Do not assume a preview component is certified or stable.",
+    "Keep application policy and server authorization out of the design package.",
+    "Pages follow the device's light or dark setting; set data-u-theme to force a mode for an element and everything inside it.",
+    "Status uses a meaning role (success, warning, danger, info) with its u-status marker and words, never color alone.",
+    "Use the shared corner policy: components own their shape; custom surfaces use u-corner. Scale nominal radius tokens once through --u-corner-scale before nesting adjustments. Preserve genuine circles and flush edges; use the round or square variants when appropriate."
+  ],
+  "start": {
+    "title": "Start a page",
+    "purpose": "The one canonical skeleton for a page that uses the kit: the root elements, which stylesheets to link and when, which scripts to load and when to mount them.",
+    "steps": [
+      "Root: `<html lang=\"en\">` (add `data-u-theme=\"light\"` or `\"dark\"` only to force a mode; without it the page follows the device's setting; `data-u-brand` picks a brand) and `<body class=\"u-root\">`. The kit styles only what sits inside a `.u-root` element.",
+      "Stylesheets: link `design.css` in every page. It holds the tokens, the base styles, the layout primitives, the core, app and site components and the font faces (keep its `fonts/` folder beside it). Add another stylesheet only for the entries named under Stylesheets below.",
+      "Scripts are optional: a page with no `data-u-*` behavior attribute needs none. Option 1: `interactions.js`, one file with every behavior (about 106 KB before compression), the simplest choice. Option 2: `behaviors/core.js` followed by only the parts you use (each entry's Dependencies name its parts, for example `behaviors/dialog.js`); load the core first. Load every script with `defer` so they run in order after the page is parsed.",
+      "Mount: neither option starts itself. Call `UniformInteractions.mount(document)` once from an external file loaded with `defer` after the kit scripts (the kit runs under a strict policy: no inline scripts, no inline styles). Skip it when you use no behavior. After you replace part of the page, call `UniformInteractions.mount(element)` on the new element. Standalone scripts an entry names (`format.js` for `data-u-number` fields, `charts.js`, `calculator.js`, `map-list.js`) are separate files that load beside the above.",
+      "Fastest route: `npx @uniformchicago/design init <folder>` writes this page with the kit's files copied beside it, and `npx @uniformchicago/design add <id>` prints an entry's markup with its exact link and script lines."
+    ],
+    "html": [
+      "<!doctype html>",
+      "<html lang=\"en\">",
+      "  <head>",
+      "    <meta charset=\"utf-8\" />",
+      "    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />",
+      "    <title>Open house</title>",
+      "    <link rel=\"stylesheet\" href=\"uniform/design.css\" />",
+      "    <script src=\"uniform/behaviors/core.js\" defer></script>",
+      "    <script src=\"uniform/behaviors/dialog.js\" defer></script>",
+      "    <script src=\"main.js\" defer></script>",
+      "  </head>",
+      "  <body class=\"u-root\">",
+      "    <a class=\"u-skip\" href=\"#main\">Skip to content</a>",
+      "    <main id=\"main\" class=\"u-center u-stack\">",
+      "      <h1 class=\"u-page-title\">Open house<span class=\"u-dot\" aria-hidden=\"true\"></span></h1>",
+      "      <p class=\"u-lede\">Sunday, 1 to 3 pm.</p>",
+      "      <section id=\"tour-details\" class=\"u-panel\">",
+      "        <h2 class=\"u-section-heading\">Request a tour</h2>",
+      "        <p>Tours last thirty minutes. Reply to the confirmation to change the time.</p>",
+      "        <button type=\"button\" class=\"u-button\" data-u-dialog-open=\"tour-dialog\" hidden>Review the request</button>",
+      "        <noscript><a class=\"u-button\" href=\"mailto:tours@example.com\">Email to request a tour</a></noscript>",
+      "      </section>",
+      "      <dialog id=\"tour-dialog\" class=\"u-dialog\" aria-labelledby=\"tour-dialog-title\">",
+      "        <header class=\"u-overlay__header\">",
+      "          <h2 id=\"tour-dialog-title\" class=\"u-overlay__title\">Send the request?</h2>",
+      "        </header>",
+      "        <p>The agent replies within one business day.</p>",
+      "        <footer class=\"u-overlay__footer\">",
+      "          <button type=\"button\" class=\"u-button u-button--quiet\" data-u-dialog-close autofocus>Cancel</button>",
+      "          <button type=\"button\" class=\"u-button\" data-u-dialog-close=\"confirmed\">Send</button>",
+      "        </footer>",
+      "      </dialog>",
+      "    </main>",
+      "  </body>",
+      "</html>"
+    ],
+    "script": ["UniformInteractions.mount(document);"]
+  },
+  "attributes": {
+    "$comment": "Theme attributes. Each works on <html> or any element and applies to everything inside it; an element's own value wins over an ancestor's.",
+    "data-u-theme": ["light", "dark"],
+    "data-u-brand": ["neutral", "uniform"],
+    "data-u-contrast": ["more"],
+    "data-u-density": ["comfortable", "compact"],
+    "data-u-status": ["success", "warning", "danger", "info"]
+  },
+  "api": {
+    "$comment": "Every event, global and data-u-* attribute the kit's scripts and stylesheets use, except the theme attributes above. npm run lint:api fails when a source uses a name that is not listed here and when a listed name is not used (entries marked dynamic are assembled at run time).",
+    "events": {
+      "uniform:review": "A review bar button was used. Cancelable. detail: { decision: approve|edit|reject|undo, key, waitUntil(promise) } where key is an idempotency key for the attempt and waitUntil() holds the decision as applying until the promise settles (a rejection returns the bar to its earlier state with the same key; for undo, the decided state with the review.undoFailed message). A press while applying is ignored.",
+      "uniform:context-open": "A context menu opened. detail: { menu, trigger }.",
+      "uniform:context-action": "A context menu item was chosen. detail: { action, trigger }.",
+      "uniform:dialog-close": "A dialog closed. detail: { value } is the dialog's return value.",
+      "uniform:step-change": "A multi-step form moved to another step. detail: { index, total }.",
+      "uniform:map-select": "A listing was selected in the map list. detail: { id }.",
+      "uniform:map-preview": "A listing was previewed by hover or focus in the map list. detail: { id }.",
+      "uniform:map-filter": "The visible listings changed. detail: { ids }.",
+      "uniform:map-retry": "The user asked to reload the map after a failure.",
+      "uniform:submit": "A form marked data-u-validate, or the last step of a multi-step form (data-u-stepper), was submitted and is valid. detail: { key, waitUntil(promise), wait(promise) }; waitUntil() keeps the submit button busy until the promise settles and stops the browser's own submission. wait is the deprecated alias of waitUntil.",
+      "uniform:map-area": "The area filter of a map list changed (drawn, a radius, or the current view; or cleared). detail: { cleared, shape, geometry, ids, count }; geometry is a GeoJSON Polygon, null once cleared.",
+      "uniform:map-overlay": "A layer was shown or hidden from the map legend. detail: { id, visible }.",
+      "uniform:map-state": "The map renderer changed state. detail: { state } is loading, ready, error or list-only.",
+      "uniform:submit-error": "The promise passed to detail.waitUntil() of uniform:submit rejected. detail: { error }. The form's status element shows the validation.failed string.",
+      "uniform:combobox-search": "A combobox needs suggestions. detail: { query, signal, respond(promise or list) }; call respond() during the event, with strings or { value, label, detail }. respond() delivers results, not completion, so it is not named waitUntil; a new input, Escape and dispose abort the request.",
+      "uniform:combobox-select": "A combobox suggestion was picked. detail: { value, label }.",
+      "uniform:tab-change": "A tab was selected. detail: { index, id } of its panel.",
+      "uniform:sheet-close": "A sheet or drawer closed. Fired on the sheet.",
+      "uniform:viewer-change": "The photo viewer showed another photo. detail: { index, total }; index counts from 0.",
+      "uniform:tour-load": "A tour embed's frame loaded after the person asked for it. detail: { src }."
+    },
+    "globals": {
+      "UniformInteractions": "Mounts the native interactions (dialog, stepper, collection, file, slider, search, combobox, date range, form validation, tabs, sheet, popover and tooltip, header menu, photo viewer, gallery, carousel, image hotspots, tour embed) on a document or element, and offers toast(), loading(), sheet(), place(), setProgress(), openViewer(dialog, photos, { index, opener }), validateStep(form, event) and resetStep(form). validateStep checks the shown step of a data-u-stepper form on its submit event and returns \"invalid\" (errors shown, submit prevented), \"next\" (valid, more steps follow, submit prevented) or \"sent\" (valid last step, uniform:submit dispatched), or undefined when the form is not a mounted stepper. resetStep clears the errors, summary and title prefix of the step being left and returns nothing. See docs/validation.md.",
+      "UniformContextMenu": "Mounts context menus and returns a disposer.",
+      "UniformStrings": "The string catalog: add or replace the text the kit scripts show, per language.",
+      "UniformFormat": "Locale-aware formatters and parsers for numbers, currency, dates and unavailable values.",
+      "UniformCalculator": "Connects calculator elements and exposes their computed breakdown.",
+      "UniformCalculatorStrings": "Default English strings of the calculator, merged into UniformStrings.",
+      "UniformCharts": "Draws honest SVG charts from data.",
+      "UniformMatrix": "Draws a comparison matrix of two to four records on shared per-row scales, as static markup or into the DOM.",
+      "UniformMapList": "Connects a map list: result cards, selection, filters and the details panel.",
+      "UniformMapDraw": "The area tools of a map list (draw, radius, search this area, clear); map-draw.js, loaded when they are first used.",
+      "UniformMap": "The map renderer adapter for Leaflet.",
+      "UniformMapLibre": "The map renderer adapter for MapLibre GL.",
+      "UniformDebug": "Debug mode (dist/debug.js, loaded only with data-u-debug on <html> or ?u-debug): scan() reports setup problems to the console and returns them as data; it never logs record contents, form values or URLs.",
+      "UniformErrors": "The failures the kit isolated, as { component, error } entries. A thrown handler or rejected promise in one component is reported once with console.error and recorded here; the page and the other components keep working."
+    },
+    "attributes": {
+      "data-u-map-back": {
+        "description": "Returns from desktop listing details to the map, keeping selection."
+      },
+      "data-u-toast-placement": {
+        "description": "Toast stack placement: bottom-start, bottom-center (default), bottom-end, top-start, top-center, top-end, or near for opt-in element anchoring."
+      },
+      "data-u-state": {
+        "description": "Runtime state of an element: dismissing, ready, error, excluded, incomplete, progress, done, loading, empty, and peek, expanded or dragging on a sheet (the phone selection sheet and u-sheet). placed on a popover, tooltip or toast region the script positioned. Data components also use unknown, not-applicable, withheld and zero for empty values; loading, empty, error, partial and offline on a table status row; selected and unavailable on a card; loading and error on the photo viewer's content and on a gallery or carousel photo, dragging on the viewer's photo while a finger moves it, start on the photo the phone sheet opened at, and loading or offline on a tour embed."
+      },
+      "data-u-review": {
+        "description": "On a button in a u-review bar: the decision it makes, approve, edit or reject."
+      },
+      "data-u-needs-review": {
+        "description": "On a u-diff__field, u-review__item, u-card or table row: the item needs a person's review. Draws an inline-start edge; a u-review-mark inside names it."
+      },
+      "data-u-undo": {
+        "description": "On a u-review bar: how many milliseconds Undo stays available after Approve or Reject (default 10000)."
+      },
+      "data-u-applied": {
+        "description": "On a u-review bar: the sentence shown with Undo after Approve applies the change (default \"Approved.\"); when the Undo window closes the status line reads the default."
+      },
+      "data-u-source": {
+        "description": "On a u-provenance label: who produced the value, such as agent or you."
+      },
+      "data-u-series": {
+        "description": "Series number (1 to 3; 4, 5 and other on a map legend) that picks a chart or legend color."
+      },
+      "data-u-value": {
+        "description": "The number a chart mark draws, or the initial value of a calculator input, or the value a table cell sorts by."
+      },
+      "data-u-states": {
+        "description": "The raw number a chart value text states."
+      },
+      "data-u-label": {
+        "description": "Accessible name of a chart mark, or the column header text a stacked table cell shows as its label."
+      },
+      "data-u-min": {
+        "description": "On a chart text: the chart width in rem (12 to 48, or 99 for never) below which it is not drawn, because it would touch a more important text."
+      },
+      "data-u-max": {
+        "description": "On a comparison matrix bar: the largest value of its row, the scale the bar is drawn on."
+      },
+      "data-u-best": {
+        "description": "On a comparison matrix cell: the best value of its row, which also carries the word Best."
+      },
+      "data-u-better": {
+        "description": "On a comparison matrix row header: whether higher or lower is better in that row."
+      },
+      "data-u-sortable": {
+        "description": "Marks a table whose data-u-sort headers the script turns into sort buttons."
+      },
+      "data-u-trend": {
+        "description": "On a stat's change: up, down or flat, which picks the arrow shape."
+      },
+      "data-u-tone": {
+        "description": "On a stat's change: positive or negative, which adds a success or danger color to its text."
+      },
+      "data-u-domain": {
+        "description": "Chart value domain as \"min max\"."
+      },
+      "data-u-range": {
+        "description": "Chart drawing range as \"top bottom\"."
+      },
+      "data-u-stack": {
+        "description": "Marks a chart whose series stack."
+      },
+      "data-u-calculator": {
+        "description": "Connects an element as a calculator."
+      },
+      "data-u-part": {
+        "description": "Names a calculator row."
+      },
+      "data-u-cell": {
+        "description": "Names the amount or assumption cell of a calculator row."
+      },
+      "data-u-currency": {
+        "description": "ISO currency code a calculator formats with."
+      },
+      "data-u-currency-symbol": {
+        "description": "Element that shows a calculator's currency symbol."
+      },
+      "data-u-context-menu": {
+        "description": "On a trigger: the id of the menu it opens."
+      },
+      "data-u-context-open": {
+        "description": "Marks a trigger that stays hidden until its menu can open."
+      },
+      "data-u-context-action": {
+        "description": "On a menu item: the action name sent in uniform:context-action."
+      },
+      "data-u-dialog-open": {
+        "description": "On a button: the id of the dialog it opens."
+      },
+      "data-u-dialog-close": {
+        "description": "On a button: closes its dialog with this return value."
+      },
+      "data-u-scroll-lock": {
+        "description": "Locks page scroll while this modal element is open, or while this sheet is expanded."
+      },
+      "data-u-file": {
+        "description": "Marks a file field whose metadata the kit validates."
+      },
+      "data-u-sheet-inline-from": {
+        "description": "On a u-sheet--inline section: the width (a length such as 64em) from which it is a panel of the page; below it, a sheet. Default 48em."
+      },
+      "data-u-max-bytes": {
+        "description": "The largest file, in bytes, a data-u-file field takes (default 5 MiB). The accepted types come from the input's accept attribute."
+      },
+      "data-u-stepper": {
+        "description": "Marks a multi-step form."
+      },
+      "data-u-step": {
+        "description": "Marks one step of a multi-step form."
+      },
+      "data-u-next": {
+        "description": "The button that advances a multi-step form."
+      },
+      "data-u-back": {
+        "description": "The button that returns to the previous step."
+      },
+      "data-u-step-count": {
+        "description": "Element that shows the current step of the total."
+      },
+      "data-u-step-list": {
+        "description": "Progress markers for the steps."
+      },
+      "data-u-needs-js": {
+        "description": "Any control that stays disabled until its script has connected."
+      },
+      "data-u-busy": {
+        "description": "On a submit button: the status text shown while a submit is pending (multi-step forms and forms marked data-u-validate)."
+      },
+      "data-u-final-label": {
+        "description": "On the next button: label shown on the last step."
+      },
+      "data-u-complete": {
+        "description": "On a step marker: whether the step is complete."
+      },
+      "data-u-debug": {
+        "description": "On <html>: makes the kit's scripts load debug.js, which reports setup problems to the console. ?u-debug in the URL does the same."
+      },
+      "data-u-ready": {
+        "description": "Set on a form, field or control once its script has connected, and on a sortable table, tabs, a sheet, a popover, a tooltip, a header menu and the toast region."
+      },
+      "data-u-collection": {
+        "description": "Marks a searchable, filterable, sortable collection."
+      },
+      "data-u-search": {
+        "description": "The collection's search field."
+      },
+      "data-u-filter": {
+        "description": "The collection's status filter."
+      },
+      "data-u-sort": {
+        "description": "The collection's sort control, or on a sortable table's column header: the script turns its text into a sort button."
+      },
+      "data-u-clear": {
+        "description": "The control that clears search and filter."
+      },
+      "data-u-count": {
+        "description": "Element that shows the number of matching rows."
+      },
+      "data-u-empty": {
+        "description": "Element shown when no row matches."
+      },
+      "data-u-results": {
+        "description": "Container of the collection's rows."
+      },
+      "data-u-row": {
+        "description": "One row of a collection."
+      },
+      "data-u-record": {
+        "description": "On a result card: the record id."
+      },
+      "data-u-initial-record": {
+        "description": "On a map list: the record selected on load."
+      },
+      "data-u-pin": {
+        "description": "On a map pin: the record id it stands for."
+      },
+      "data-u-select": {
+        "description": "On a control: selects the record with this id."
+      },
+      "data-u-selected": {
+        "description": "Whether a result card is the selected one; on a tab panel, the panel selected first."
+      },
+      "data-u-preview": {
+        "description": "Whether a card or pin is being previewed."
+      },
+      "data-u-obscured": {
+        "description": "Whether the map canvas is covered by another panel."
+      },
+      "data-u-share-url": {
+        "description": "On a result card: the URL its share control copies."
+      },
+      "data-u-view": {
+        "description": "The map layout view: list, gallery or map."
+      },
+      "data-u-columns": {
+        "description": "Number of result columns in the gallery view."
+      },
+      "data-u-card-size": {
+        "description": "Result card size in the gallery view."
+      },
+      "data-u-renderer": {
+        "description": "On a u-map-list element: the map renderer it loads when it nears the viewport, maplibre (the default) or leaflet."
+      },
+      "data-u-base": {
+        "description": "On a u-map-list element: the folder the lazy map files load from (default: the folder map-list.js was served from)."
+      },
+      "data-u-draw": {
+        "description": "On a u-map-list element: adds the area tools (draw an area, set a radius, search this area, clear); their script loads when they are first used."
+      },
+      "data-u-margin": {
+        "description": "On a u-map-list element: how far outside the viewport it starts loading the map, as a CSS margin (default 200px)."
+      },
+      "data-u-map-list": {
+        "description": "Marks a map list and picks how results preview."
+      },
+      "data-u-map-view": {
+        "description": "On a button: the view it switches to."
+      },
+      "data-u-map-columns": {
+        "description": "The control that sets the gallery columns."
+      },
+      "data-u-map-card-size": {
+        "description": "The control that sets the gallery card size."
+      },
+      "data-u-map-gallery-controls": {
+        "description": "Controls shown only in the gallery view."
+      },
+      "data-u-map-filter": {
+        "description": "The filter control of a map list."
+      },
+      "data-u-map-clear": {
+        "description": "The control that clears the map filter."
+      },
+      "data-u-map-count": {
+        "description": "Element that shows the number of listings."
+      },
+      "data-u-map-empty": {
+        "description": "Element shown when no listing matches."
+      },
+      "data-u-map-state": {
+        "description": "The control or element that carries the map's loading state."
+      },
+      "data-u-map-notice": {
+        "description": "The map's status notice."
+      },
+      "data-u-map-notice-title": {
+        "description": "Title text of the map notice."
+      },
+      "data-u-map-notice-copy": {
+        "description": "Body text of the map notice."
+      },
+      "data-u-map-retry": {
+        "description": "The control that reloads the map after a failure."
+      },
+      "data-u-map-announcement": {
+        "description": "Live region that announces map changes."
+      },
+      "data-u-map-show-list": {
+        "description": "The control that returns from the map to the list."
+      },
+      "data-u-map-selection": {
+        "description": "The panel that shows the selected listing."
+      },
+      "data-u-map-dismiss": {
+        "description": "The control that closes the selection panel."
+      },
+      "data-u-map-location-status": {
+        "description": "Element that states whether a location is approximate."
+      },
+      "data-u-map-location-name": {
+        "description": "Element that names the selected location."
+      },
+      "data-u-selection-title": {
+        "description": "Selection panel: title of the selected record."
+      },
+      "data-u-selection-price": {
+        "description": "Selection panel: price of the selected record."
+      },
+      "data-u-selection-layout": {
+        "description": "Selection panel: layout summary of the selected record."
+      },
+      "data-u-selection-location": {
+        "description": "Selection panel: location of the selected record."
+      },
+      "data-u-selection-location-notice": {
+        "description": "Selection panel: notice about location accuracy."
+      },
+      "data-u-selection-facts": {
+        "description": "Selection panel: facts list, hidden when nothing is selected."
+      },
+      "data-u-selection-empty": {
+        "description": "Selection panel: message shown when nothing is selected."
+      },
+      "data-u-selection-save": {
+        "description": "Selection panel: the save control."
+      },
+      "data-u-selection-kind": {
+        "description": "Selection panel: kind of the selected record.",
+        "dynamic": true
+      },
+      "data-u-selection-area": {
+        "description": "Selection panel: area of the selected record.",
+        "dynamic": true
+      },
+      "data-u-selection-description": {
+        "description": "Selection panel: description of the selected record.",
+        "dynamic": true
+      },
+      "data-u-selection-review": {
+        "description": "Selection panel: review of the selected record.",
+        "dynamic": true
+      },
+      "data-u-validate": {
+        "description": "Marks a one-page form whose fields the kit validates, with an error summary."
+      },
+      "data-u-error-summary": {
+        "description": "The error summary of a validated form; rendered by the server or added by the script."
+      },
+      "data-u-attempt-key": {
+        "description": "On a hidden input in a validated form: holds the idempotency key of the current submit attempt."
+      },
+      "data-u-number": {
+        "description": "On a text input: parse its value as a number in the page locale, \"whole\" or \"rate\"."
+      },
+      "data-u-combobox": {
+        "description": "Marks a combobox: a label, a search field with a datalist, and the suggestions the script adds."
+      },
+      "data-u-combobox-value": {
+        "description": "On a hidden input in a combobox: receives the value of the picked suggestion."
+      },
+      "data-u-date-range": {
+        "description": "Marks a fieldset of two date inputs whose min and max follow each other."
+      },
+      "data-u-tabs-label": {
+        "description": "On .u-tabs: the accessible name of the tab list the script builds."
+      },
+      "data-u-tab-label": {
+        "description": "On a tab panel: the tab's name, when it should differ from the panel heading."
+      },
+      "data-u-sheet-open": {
+        "description": "On a link or button: the id of the sheet it opens."
+      },
+      "data-u-sheet-close": {
+        "description": "On a button inside a sheet: closes the sheet."
+      },
+      "data-u-loading": {
+        "description": "The loading indicator inside a region, shown by UniformInteractions.loading() after its delay."
+      },
+      "data-u-arrive": {
+        "description": "On the element that holds new content: its direct children arrive with one short fade and rise (up to six, 50 ms apart). UniformInteractions.loading() sets it after a skeleton; the script removes it when the animation ends."
+      },
+      "data-u-arrive-replay": {
+        "description": "On a button: the id of the element whose arrival it plays again."
+      },
+      "data-u-viewer": {
+        "description": "On a gallery or carousel: the id of the u-viewer dialog its photo links open in."
+      },
+      "data-u-carousel": {
+        "description": "Marks a carousel whose buttons, count and keys the script adds."
+      },
+      "data-u-hotspots": {
+        "description": "Marks an image hotspots figure whose points the script places as markers."
+      },
+      "data-u-x": {
+        "description": "On an image hotspot: its horizontal position in percent of the image's width."
+      },
+      "data-u-y": {
+        "description": "On an image hotspot: its vertical position in percent of the image's height."
+      },
+      "data-u-tour": {
+        "description": "On a tour embed's load link: the embed URL its iframe loads when the person asks."
+      },
+      "data-u-tour-title": {
+        "description": "On a tour embed's load link: the title of the iframe."
+      },
+      "data-u-map-search": {
+        "description": "On the search field of the map and list: filters the results by name or neighborhood as you type."
+      },
+      "data-u-map-saved": {
+        "description": "On an element of the map and list: receives the number of saved homes."
+      },
+      "data-u-selection-photos": {
+        "description": "Selection panel: the strip the selected record's photos are written into."
+      },
+      "data-u-photos": {
+        "description": "On a list inside a result card: links to the record's photos, copied into the details panel."
+      },
+      "data-u-selection-actions": {
+        "description": "Selection panel: the footer of actions, shown with a selection."
+      },
+      "data-u-selection-status": {
+        "description": "Selection panel: the status tag of the selected record."
+      },
+      "data-u-selection-open": {
+        "description": "Selection panel: the link to the record's own page."
+      },
+      "data-u-room": {
+        "description": "On a photo link in a result card: the room the photo shows."
+      },
+      "data-u-open": {
+        "description": "On the details panel of the map and list: whether a record is selected."
+      },
+      "data-u-listing": {
+        "description": "On the property detail page: wires its actions, forms and navigation; its value is the record id."
+      },
+      "data-u-listing-save": {
+        "description": "On the Save button of a property page: toggles the sample shortlist."
+      },
+      "data-u-listing-share": {
+        "description": "On the Share button of a property page: shares or copies the link."
+      },
+      "data-u-sample-form": {
+        "description": "On a form in a dialog that sends nothing: confirms in place."
+      },
+      "data-u-sample-done": {
+        "description": "On the confirmation panel of a sample form."
+      },
+      "data-u-plan": {
+        "description": "On a floor-plan figure: its rooms open the matching photos."
+      },
+      "data-u-plan-room": {
+        "description": "On a plan room or a photo link: the plan room it belongs to."
+      },
+      "data-u-remember": {
+        "description": "On the map and list root: keeps its filters for the browser session, so coming back from a record's page restores them. The value names the memory."
+      },
+      "data-u-copy": {
+        "description": "ID of the source element copied by this button; mount the optional code-block behavior."
+      },
+      "data-u-copy-status": {
+        "description": "Optional ID of the live region for copy feedback."
+      }
+    }
+  },
+  "reserved": {
+    "$comment": "Names frozen for the glass material. components/src/glass.css implements them; the catalog entry named by owner registers the class.",
+    "owner": "glass",
+    "classes": ["u-glass"],
+    "attributes": {
+      "data-u-material": ["frosted", "glass", "solid"]
+    },
+    "customProperties": ["--u-glass-blur", "--u-glass-saturation", "--u-glass-radius", "--u-glass-shape"],
+    "readOnlyProperties": ["--u-glass-tint"]
+  },
+  "patternLanguage": {
+    "$comment": "Guidance fields on every catalog entry (components, patterns, foundations), written in the entry's fragment. Entries listed in catalog/pattern-language-todo.json do not carry all of them yet.",
+    "useWhen": "One plain sentence: the situation in which this is the right piece.",
+    "useInstead": "A list of { id, when }: another entry, and when to pick it instead.",
+    "context": "Where this lives in a real-estate product, in plain words.",
+    "forces": "A list of short lines: the trade-offs the piece balances.",
+    "relationships": "{ contains: [ids] }: the entries it holds. A fragment stores only contains; the build derives containedBy, the entries that hold it, and publishes both.",
+    "whenNotToUse": "A list of short lines: the cases it does not fit."
+  }
+}

@@ -1,0 +1,116 @@
+/* Agent review bar and the needs-review marker. On a wide container the three actions (Approve, Edit, Reject) share
+   one row with their sentences listed below in the same order; on a narrow one each action sits above the sentence
+   that states what it will do,
+   which the adopter supplies and the button names with aria-describedby. State is data-u-state on the bar
+   (pending, applying while the adopter confirms, approved, rejected). Needs review is the attribute
+   data-u-needs-review on a diff field, a review item, a card or a table row: an edge on the inline start, plus a
+   .u-review-mark inside it, which carries the glyph and the words, so status never rests on color alone. */
+.u-review {
+  container-type: inline-size;
+  box-sizing: border-box;
+  inline-size: 100%;
+  display: grid;
+  gap: var(--u-space-3);
+  padding: var(--u-space-4);
+  border: 1px solid var(--u-color-border);
+  --u-corner-radius: calc(var(--u-radius-md) * var(--u-corner-scale));
+  border-radius: var(--u-corner-radius);
+  background: var(--u-color-surface-raised);
+  color: var(--u-color-on-surface);
+}
+
+@supports (corner-shape: squircle) {
+  .u-review {
+    corner-shape: var(--u-corner-shape);
+  }
+}
+
+.u-review__title {
+  margin: 0;
+}
+
+.u-review__actions {
+  display: grid;
+  gap: var(--u-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.u-review__action {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--u-space-1);
+}
+
+/* On a wide bar the buttons share one row and the sentences follow as one short list, in the same order, so the
+   choice reads at a glance and every consequence stays in view before anything is pressed. */
+@container (min-inline-size: 24rem) {
+  .u-review__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--u-space-1) var(--u-space-2);
+  }
+
+  .u-review__action {
+    display: contents;
+  }
+
+  .u-review__effect {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .u-review__action:first-child .u-review__effect {
+    margin-block-start: var(--u-space-2);
+  }
+}
+
+.u-review__effect,
+.u-review__status {
+  margin: 0;
+  font: var(--u-font-size-label) / var(--u-line-height-normal) var(--u-font-sans);
+  color: var(--u-color-on-surface-muted);
+}
+
+.u-review__status:empty {
+  display: none;
+}
+
+/* After a decision the actions are gone and the status line says what happened. */
+.u-review:is([data-u-state="approved"], [data-u-state="rejected"], [data-u-state="applying"])
+  .u-review__actions {
+  display: none;
+}
+
+@container (max-inline-size: 24rem) {
+  .u-review__actions {
+    grid-template-columns: 1fr;
+  }
+
+  .u-review__action > .u-button {
+    inline-size: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  .u-review__action > .u-button {
+    min-block-size: var(--u-target-coarse);
+  }
+}
+
+/* Needs review: an edge on the inline start. The marker inside names it. Only these blocks opt in. */
+:is(.u-diff__field, .u-review__item, .u-card)[data-u-needs-review] {
+  border-inline-start: 3px solid var(--u-color-warning);
+  padding-inline-start: var(--u-space-3);
+}
+
+tr[data-u-needs-review] > :first-child {
+  border-inline-start: 3px solid var(--u-color-warning);
+}
+
+.u-review-mark {
+  white-space: nowrap;
+}
