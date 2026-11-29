@@ -44,3 +44,16 @@ export function readPng(buffer) {
     pixel: (x, y) => [0, 1, 2].map((c) => out[y * stride + x * bpp + c] / 255),
   };
 }
+
+// page.screenshot, retried when Chromium drops the capture ("Unable to capture screenshot"), a protocol
+// error under load that says nothing about the page. Any other failure is thrown at once.
+export async function capture(page, options) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await page.screenshot(options);
+    } catch (error) {
+      if (attempt === 3 || !/Unable to capture screenshot/.test(error.message)) throw error;
+      await page.waitForTimeout(250);
+    }
+  }
+}

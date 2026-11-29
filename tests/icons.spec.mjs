@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync } from "node:fs";
-import { readPng } from "./support/png.mjs";
+import { capture, readPng } from "./support/png.mjs";
 
 const manifest = JSON.parse(readFileSync(new URL("../dist/icons.json", import.meta.url), "utf8"));
 const names = manifest.icons.map((icon) => icon.name);
@@ -103,7 +103,7 @@ for (const [name, media] of cases)
         },
         { first, selector },
       );
-      const png = readPng(await page.screenshot());
+      const png = readPng(await capture(page));
       const dpr = png.width / (await page.evaluate(() => innerWidth));
       for (const box of boxes) {
         expect(Math.round(box.w), `${box.id} at ${box.size}`).toBe(box.size);

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { SITE, dismissWhenSettled } from "./support/browser.mjs";
+import { SITE, dismissWhenSettled, showPhoneList } from "./support/browser.mjs";
 const swipe = dismissWhenSettled;
 test.describe("gallery swipe", () => {
   // Phone gestures need touch input on every engine, desktop WebKit and Firefox included.
@@ -62,6 +62,7 @@ test("context trigger toggles, native sharing uses the selected property and fal
     });
   });
   await page.goto(SITE + "/playground/examples/map-list.html");
+  await showPhoneList(page);
   const trigger = page.locator('[data-u-record="courtyard"] .u-context-trigger');
   const menu = page.locator("#property-context");
   await trigger.click();
@@ -103,8 +104,12 @@ test.describe("details swipe", () => {
     expect(
       Math.abs((await page.evaluate(() => document.documentElement.scrollHeight)) - documentHeight),
     ).toBeLessThan(2);
-    await swipe(live.locator(".u-sheet__dialog"));
-    await expect(preview).not.toHaveClass(/g-preview-fullscreen/);
+    // The sheet can still be placing itself when the first swipe lands (Firefox): swipe again until it is closed.
+    await expect(async () => {
+      if (/g-preview-fullscreen/.test((await preview.getAttribute("class")) ?? ""))
+        await swipe(live.locator(".u-sheet__dialog"));
+      await expect(preview).not.toHaveClass(/g-preview-fullscreen/, { timeout: 1500 });
+    }).toPass({ timeout: 10000 });
     await page.waitForTimeout(350);
     expect(Math.abs((await page.evaluate(() => scrollY)) - position)).toBeLessThan(2);
     await expect(page.locator(".g-overlay-spacer")).toHaveCount(0);

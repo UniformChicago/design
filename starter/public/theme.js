@@ -21,10 +21,10 @@
   const resolved = () => (choice === "system" ? (dark.matches ? "dark" : "light") : choice);
   const GALLERY_RE =
     /(^|\/)(gallery\/img\/(?:house_exterior|apartment_exterior|modern_interior|outdoor_space))(-light)?(\.jpg(?:[?#].*)?)$/;
-  // Only photos that have a light twin swap: the bungalow and hero sets have one for every image; the
-  // other homes have light versions of the pictures named here and nothing else.
+  // Every home photo has a light twin (the same drawing on a pale ground), so each one swaps. A photo added
+  // without its twin would break in light mode: add both together.
   const MEDIA_IMG_RE =
-    /(^|\/)(media\/(?:bungalow\/(?:tour\/)?[\w-]+?|condo\/(?:exterior|living|view)|(?:courtyard|greystone|townhouse)\/(?:exterior|kitchen|living)|hero\/(?:hero-interior-light|(?!hero-interior-light)[\w-]+?)))(-light)?(-(?:480|960|1600|2048)\.(?:jpg|webp)(?:[?#].*)?)$/;
+    /(^|\/)(media\/(?:(?:bungalow|condo|courtyard|greystone|townhouse)\/(?:tour\/)?[\w-]+?|hero\/(?:hero-interior-light|(?!hero-interior-light)[\w-]+?)))(-light)?(-(?:480|960|1600|2048)\.(?:jpg|webp)(?:[?#].*)?)$/;
   const MEDIA_VID_RE = /(^|\/)(media\/bungalow\/tour\/[\w-]+?)(-light)?(\.mp4(?:[?#].*)?)$/;
 
   const swapUrl = (url, isLight) => {

@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readdirSync, readFileSync } from "node:fs";
 import { openData, example } from "./support/data.mjs";
-import { readPng } from "./support/png.mjs";
+import { capture, readPng } from "./support/png.mjs";
 
 // The status marker: one line-icon drawing (a clip-path polygon, theme.css) used by .u-status, the status
 // tag, the callout and the failed-request heading. These checks read the pixels. The ink's centroid, the
@@ -96,7 +96,7 @@ for (const theme of ["light", "dark"])
         const y0 = Math.floor(box.y) - 3;
         const width = Math.ceil(box.x + box.size) + 3 - x0;
         const height = Math.ceil(box.y + box.size) + 3 - y0;
-        const shot = await page.screenshot({ clip: { x: x0, y: y0, width, height } });
+        const shot = await capture(page, { clip: { x: x0, y: y0, width, height } });
         const png = readPng(shot);
         const raw = centroid(png, 0, png.width / width, box.fill);
         const c = { ...raw, x: raw.x - (box.x - x0), y: raw.y - (box.y - y0) };
