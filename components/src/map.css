@@ -520,6 +520,10 @@ u-map-list {
   scroll-snap-type: none;
   overscroll-behavior: contain;
   min-inline-size: 0;
+  /* Content that scrolls under the footer fades out instead of being cut mid-line; the end padding keeps the
+     last line clear of the fade, so nothing is dimmed once it is scrolled to the end. */
+  padding-block-end: var(--u-space-5);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u-space-5)), transparent);
 }
 .u-map__detail > .u-map__photos,
 .u-map__detail > .u-map__summary {

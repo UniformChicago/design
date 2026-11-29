@@ -1079,6 +1079,8 @@ overflow-y: auto;
 scroll-snap-type: none;
 overscroll-behavior: contain;
 min-inline-size: 0;
+padding-block-end: var(--u-space-5);
+mask-image: linear-gradient(to bottom, #000 calc(100% - var(--u-space-5)), transparent);
 }
 .u-map__detail > .u-map__photos,
 .u-map__detail > .u-map__summary {
