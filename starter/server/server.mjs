@@ -1,4 +1,6 @@
 import { createServer } from "node:http";
+import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
 import { createApp } from "./app.mjs";
 export function startServer({ port = 4320, ...options } = {}) {
   const app = createApp(options);
@@ -15,8 +17,17 @@ export function startServer({ port = 4320, ...options } = {}) {
         }
         parts.push(chunk);
       }
-      const origin = `http://127.0.0.1:${port}`;
-      const request = new Request(new URL(req.url, origin), {
+      // The origin comes from a loopback Host header, so localhost and 127.0.0.1 both pass the form's origin check.
+      const host = /^(127\.0\.0\.1|localhost|\[::1\]):\d+$/.test(req.headers.host || "")
+        ? req.headers.host
+        : `127.0.0.1:${port}`;
+      // Only an origin-form path is accepted: //host/x stays a path on this server, never another host.
+      if (!req.url.startsWith("/")) {
+        res.writeHead(400, { "Content-Type": "text/plain" });
+        res.end("Bad request");
+        return;
+      }
+      const request = new Request(new URL(`http://${host}${req.url}`), {
         method: req.method,
         headers: req.headers,
         ...(req.method === "GET" || req.method === "HEAD" ? {} : { body: Buffer.concat(parts) }),
@@ -44,7 +55,7 @@ export function startServer({ port = 4320, ...options } = {}) {
   server.listen(port, "127.0.0.1");
   return server;
 }
-if (process.argv[1] && new URL(import.meta.url).pathname === process.argv[1]) {
+if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   const server = startServer();
   console.log("Local web app: http://127.0.0.1:4320/");
   for (const signal of ["SIGINT", "SIGTERM"]) process.on(signal, () => server.close(() => process.exit(0)));

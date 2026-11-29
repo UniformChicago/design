@@ -215,14 +215,12 @@ export function customElementsManifest({ catalog, files }) {
         cssParts: clean(el.cssParts, ["name", "description"]),
         members: (el.members ?? extras.members ?? []).map((m) => member(el.tag, m)),
       });
-      mod.exports.push(
-        { kind: "js", name: el.className, declaration: { name: el.className, module: path } },
-        {
-          kind: "custom-element-definition",
-          name: el.tag,
-          declaration: { name: el.className, module: path },
-        },
-      );
+      // The class is private to its script, so only the custom element definition is exported.
+      mod.exports.push({
+        kind: "custom-element-definition",
+        name: el.tag,
+        declaration: { name: el.className, module: path },
+      });
     }
   return {
     schemaVersion: "2.1.0",

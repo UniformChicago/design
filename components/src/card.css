@@ -246,6 +246,7 @@
     inset-block-start: var(--u-space-1);
     inset-inline-end: var(--u-space-1);
     margin: 0;
+    font-size: var(--u-font-size-small);
   }
 }
 

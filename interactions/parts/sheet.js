@@ -96,21 +96,21 @@ register(
     let pendingBack = false;
     // Expanded: the rest of the page is inert. A dialog (or what holds one), a script, another sheet and the
     // toast region stay as they are, so a confirmation opened from the sheet and an Undo stay usable.
-    const keep = (node) =>
-      node.inert ||
-      node.matches("head, script, dialog, .u-toaster, .u-sheet__dialog") ||
-      !!node.querySelector("dialog");
+    const keep = (node) => node.inert || node.matches("head, script, dialog, .u-toaster, .u-sheet__dialog");
+    // What holds a dialog stays reachable only along the path to it: its other children are shut as well.
+    const shutDown = (node) => {
+      if (keep(node)) return;
+      if (node.querySelector("dialog")) return [...node.children].forEach(shutDown);
+      node.inert = true;
+      shut.add(node);
+    };
     const trap = (on) => {
       shut.forEach((node) => (node.inert = false));
       shut.clear();
       // Everything beside the sheet and beside each of its ancestors, up to the page.
       if (on)
         for (let node = shell; node.parentElement && node !== doc.documentElement; node = node.parentElement)
-          for (const other of node.parentElement.children)
-            if (other !== node && !keep(other)) {
-              other.inert = true;
-              shut.add(other);
-            }
+          for (const other of node.parentElement.children) if (other !== node) shutDown(other);
     };
     const state = (value) => {
       panel.dataset.uState = value;

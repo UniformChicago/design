@@ -5,6 +5,9 @@
   "maturity": "preview",
   "source": "site/examples/file.html",
   "states": ["empty", "selected", "invalid", "disabled"],
+  "attributes": {
+    "data-u-state": ["needed", "selected", "uploaded", "in-review", "done", "rejected"]
+  },
   "requirements": [
     "This controller validates metadata only, never file contents.",
     "Applications must validate and authorize files on the server.",

@@ -5,6 +5,9 @@
   "maturity": "preview",
   "source": "catalog/examples/progress.html",
   "states": ["incomplete", "complete", "indeterminate", "reduced-motion"],
+  "attributes": {
+    "data-u-state": ["missing", "progress", "done"]
+  },
   "requirements": [
     "Use accessible progress values and text.",
     "A .u-progress with role=\"progressbar\" and no aria-valuenow is indeterminate: a short bar travels along the track (a half-strength full bar under reduced motion). Pair it with UniformInteractions.loading() so it appears only after 400 ms and stays at least 500 ms.",

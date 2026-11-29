@@ -38,7 +38,10 @@ export function createApp({
     let response;
     if (devOrigin) {
       try {
-        const upstream = new URL(url.pathname + url.search, devOrigin);
+        // Set on a copy of the dev origin: a path like //host/x must not be read as another host.
+        const upstream = new URL(devOrigin);
+        upstream.pathname = url.pathname;
+        upstream.search = url.search;
         response = await fetch(upstream, {
           headers: { Accept: request.headers.get("accept") || "*/*" },
           redirect: "manual",

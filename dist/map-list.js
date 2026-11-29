@@ -876,7 +876,10 @@
           Boolean(areaTest && !(located(card) && areaTest([+field(card, "lat"), +field(card, "lng")])));
       });
       pins.forEach((pin) => {
-        pin.toggleAttribute("hidden", cards.find((card) => card.dataset.uRecord === pin.dataset.uPin).hidden);
+        pin.toggleAttribute(
+          "hidden",
+          Boolean(cards.find((card) => card.dataset.uRecord === pin.dataset.uPin)?.hidden),
+        );
       });
       const visible = cards.filter((card) => !card.hidden);
       if (!visible.some((card) => card.dataset.uRecord === selected)) select(null);
@@ -1962,7 +1965,7 @@
   const RENDERERS = {
     maplibre: async (base) => {
       const [library] = await Promise.all([
-        globalThis.UniformMapLibre ? null : importOnce(new URL("vendor/maplibre/maplibre-gl.mjs", base).href),
+        importOnce(new URL("vendor/maplibre/maplibre-gl.mjs", base).href),
         globalThis.UniformMapLibre ? null : importOnce(new URL("maplibre.js", base).href),
       ]);
       if (library) library.setWorkerUrl?.(new URL("vendor/maplibre/maplibre-gl-worker.mjs", base).href);

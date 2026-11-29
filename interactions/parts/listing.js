@@ -16,26 +16,28 @@ register("listing", "[data-u-listing]", (page, { options, listen, cleanups }) =>
   const doc = page.ownerDocument;
   const toast = (message) => api.toast?.(message);
   const save = page.querySelector("[data-u-listing-save]");
-  listen(save, "click", () => {
-    const on = save.getAttribute("aria-pressed") !== "true";
-    save.setAttribute("aria-pressed", String(on));
-    toast(t(on ? "listing.saved" : "listing.unsaved"));
-  });
+  if (save)
+    listen(save, "click", () => {
+      const on = save.getAttribute("aria-pressed") !== "true";
+      save.setAttribute("aria-pressed", String(on));
+      toast(t(on ? "listing.saved" : "listing.unsaved"));
+    });
   const share = page.querySelector("[data-u-listing-share]");
-  listen(share, "click", async () => {
-    const data = { title: doc.title, url: root.location.href };
-    try {
-      if (typeof root.navigator.share === "function") {
-        await root.navigator.share(data);
-        toast(t("listing.shared"));
-      } else {
-        await root.navigator.clipboard.writeText(data.url);
-        toast(t("listing.copied"));
+  if (share)
+    listen(share, "click", async () => {
+      const data = { title: doc.title, url: root.location.href };
+      try {
+        if (typeof root.navigator.share === "function") {
+          await root.navigator.share(data);
+          toast(t("listing.shared"));
+        } else {
+          await root.navigator.clipboard.writeText(data.url);
+          toast(t("listing.copied"));
+        }
+      } catch (error) {
+        if (error?.name !== "AbortError") toast(t("listing.shareFailed"));
       }
-    } catch (error) {
-      if (error?.name !== "AbortError") toast(t("listing.shareFailed"));
-    }
-  });
+    });
   // An opener is a link to the agent's section without script; with script it opens its dialog instead.
   listen(page, "click", (event) => {
     if (event.target.closest?.("a[data-u-dialog-open]")) event.preventDefault();

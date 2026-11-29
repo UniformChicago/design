@@ -94,7 +94,7 @@
 
 /* Forced colors drop shadows and fills, so the rim becomes an outline. */
 @media (forced-colors: active) {
-  .u-glass {
+  .u-glass:not(:focus-visible) {
     outline: 1px solid CanvasText;
     outline-offset: -1px;
   }

@@ -15,7 +15,7 @@
     register(
       "stepper",
       "[data-u-stepper]",
-      (form, { options, listen }) => {
+      (form, { options, listen, cleanups }) => {
         const steps = [...form.querySelectorAll("[data-u-step]")];
         const next = form.querySelector("[data-u-next]"),
           back = form.querySelector("[data-u-back]");
@@ -55,6 +55,11 @@
         });
         for (const el of form.querySelectorAll("[data-u-needs-js]")) el.disabled = false;
         show(false);
+        cleanups.push(() => {
+          steps.forEach((step) => (step.hidden = false));
+          form.noValidate = false;
+          delete form.dataset.uReady;
+        });
         form.noValidate = true;
         form.dataset.uReady = "";
       },

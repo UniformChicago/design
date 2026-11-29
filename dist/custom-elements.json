@@ -429,14 +429,6 @@
           }
         },
         {
-          "kind": "js",
-          "name": "MapListElement",
-          "declaration": {
-            "name": "MapListElement",
-            "module": "dist/map-list.js"
-          }
-        },
-        {
           "kind": "custom-element-definition",
           "name": "u-map-list",
           "declaration": {

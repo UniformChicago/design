@@ -46,7 +46,10 @@
   };
   const mounted = new Map();
   const attach = ([name, selector, setup, undo], context) =>
-    context.scope.querySelectorAll(selector).forEach((element) => {
+    [
+      ...(context.scope.matches?.(selector) ? [context.scope] : []),
+      ...context.scope.querySelectorAll(selector),
+    ].forEach((element) => {
       const mark = context.cleanups.length;
       guard(name, setup, () => {
         context.cleanups.splice(mark).forEach((fn) => fn());

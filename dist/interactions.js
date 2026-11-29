@@ -56,7 +56,10 @@
   // Sets up each match of one part on its own: one that throws is reported, its listeners are removed and
   // `undo` restores its script-free state, and the rest still mount.
   const attach = ([name, selector, setup, undo], context) =>
-    context.scope.querySelectorAll(selector).forEach((element) => {
+    [
+      ...(context.scope.matches?.(selector) ? [context.scope] : []),
+      ...context.scope.querySelectorAll(selector),
+    ].forEach((element) => {
       const mark = context.cleanups.length;
       guard(name, setup, () => {
         context.cleanups.splice(mark).forEach((fn) => fn());
@@ -466,14 +469,17 @@
       Boolean(viewers.get(dialog)?.(photos || [], index, opener));
   }
   {
+    const openedBy = new WeakMap();
     register("dialog", "[data-u-dialog-open]", (trigger, { scope, listen, cleanups }) => {
       const dialog = scope.querySelector(`#${CSS.escape(trigger.dataset.uDialogOpen)}`);
       if (!dialog || typeof dialog.showModal !== "function") return;
       listen(trigger, "click", () => {
         dialog.returnValue = "";
+        openedBy.set(dialog, trigger);
         dialog.showModal();
       });
       listen(dialog, "close", () => {
+        if (openedBy.has(dialog) && openedBy.get(dialog) !== trigger) return;
         trigger.focus();
         trigger.dispatchEvent(
           new CustomEvent("uniform:dialog-close", { bubbles: true, detail: { value: dialog.returnValue } }),
@@ -589,7 +595,7 @@
     register(
       "stepper",
       "[data-u-stepper]",
-      (form, { options, listen }) => {
+      (form, { options, listen, cleanups }) => {
         const steps = [...form.querySelectorAll("[data-u-step]")];
         const next = form.querySelector("[data-u-next]"),
           back = form.querySelector("[data-u-back]");
@@ -629,6 +635,11 @@
         });
         for (const el of form.querySelectorAll("[data-u-needs-js]")) el.disabled = false;
         show(false);
+        cleanups.push(() => {
+          steps.forEach((step) => (step.hidden = false));
+          form.noValidate = false;
+          delete form.dataset.uReady;
+        });
         form.noValidate = true;
         form.dataset.uReady = "";
       },
@@ -1117,6 +1128,7 @@
         if (value) value.value = "";
         const query = input.value.trim();
         stop();
+        activate(-1);
         if (!query) return settle([], "", "", "");
         pause = setTimeout(
           guard("combobox", () => run(query)),
@@ -1182,6 +1194,8 @@
         listen(end, "change", sync);
         listen(start, "input", sync);
         listen(end, "input", sync);
+        const form = range.closest("form");
+        if (form) listen(form, "reset", () => setTimeout(sync));
         sync();
         cleanups.push(() => {
           set(end, "min", authored.min);
@@ -1342,26 +1356,28 @@
       const doc = page.ownerDocument;
       const toast = (message) => api.toast?.(message);
       const save = page.querySelector("[data-u-listing-save]");
-      listen(save, "click", () => {
-        const on = save.getAttribute("aria-pressed") !== "true";
-        save.setAttribute("aria-pressed", String(on));
-        toast(t(on ? "listing.saved" : "listing.unsaved"));
-      });
+      if (save)
+        listen(save, "click", () => {
+          const on = save.getAttribute("aria-pressed") !== "true";
+          save.setAttribute("aria-pressed", String(on));
+          toast(t(on ? "listing.saved" : "listing.unsaved"));
+        });
       const share = page.querySelector("[data-u-listing-share]");
-      listen(share, "click", async () => {
-        const data = { title: doc.title, url: root.location.href };
-        try {
-          if (typeof root.navigator.share === "function") {
-            await root.navigator.share(data);
-            toast(t("listing.shared"));
-          } else {
-            await root.navigator.clipboard.writeText(data.url);
-            toast(t("listing.copied"));
+      if (share)
+        listen(share, "click", async () => {
+          const data = { title: doc.title, url: root.location.href };
+          try {
+            if (typeof root.navigator.share === "function") {
+              await root.navigator.share(data);
+              toast(t("listing.shared"));
+            } else {
+              await root.navigator.clipboard.writeText(data.url);
+              toast(t("listing.copied"));
+            }
+          } catch (error) {
+            if (error?.name !== "AbortError") toast(t("listing.shareFailed"));
           }
-        } catch (error) {
-          if (error?.name !== "AbortError") toast(t("listing.shareFailed"));
-        }
-      });
+        });
       listen(page, "click", (event) => {
         if (event.target.closest?.("a[data-u-dialog-open]")) event.preventDefault();
       });
@@ -2356,20 +2372,19 @@
         let rest = 0;
         let active = false;
         let pendingBack = false;
-        const keep = (node) =>
-          node.inert ||
-          node.matches("head, script, dialog, .u-toaster, .u-sheet__dialog") ||
-          !!node.querySelector("dialog");
+        const keep = (node) => node.inert || node.matches("head, script, dialog, .u-toaster, .u-sheet__dialog");
+        const shutDown = (node) => {
+          if (keep(node)) return;
+          if (node.querySelector("dialog")) return [...node.children].forEach(shutDown);
+          node.inert = true;
+          shut.add(node);
+        };
         const trap = (on) => {
           shut.forEach((node) => (node.inert = false));
           shut.clear();
           if (on)
             for (let node = shell; node.parentElement && node !== doc.documentElement; node = node.parentElement)
-              for (const other of node.parentElement.children)
-                if (other !== node && !keep(other)) {
-                  other.inert = true;
-                  shut.add(other);
-                }
+              for (const other of node.parentElement.children) if (other !== node) shutDown(other);
         };
         const state = (value) => {
           panel.dataset.uState = value;

@@ -22,6 +22,9 @@ register(
     listen(end, "change", sync);
     listen(start, "input", sync);
     listen(end, "input", sync);
+    // A form reset restores the values after the reset event, so the limits follow on the next task.
+    const form = range.closest("form");
+    if (form) listen(form, "reset", () => setTimeout(sync));
     sync();
     cleanups.push(() => {
       set(end, "min", authored.min);

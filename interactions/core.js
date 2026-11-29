@@ -30,7 +30,10 @@
   // Sets up each match of one part on its own: one that throws is reported, its listeners are removed and
   // `undo` restores its script-free state, and the rest still mount.
   const attach = ([name, selector, setup, undo], context) =>
-    context.scope.querySelectorAll(selector).forEach((element) => {
+    [
+      ...(context.scope.matches?.(selector) ? [context.scope] : []),
+      ...context.scope.querySelectorAll(selector),
+    ].forEach((element) => {
       const mark = context.cleanups.length;
       guard(name, setup, () => {
         context.cleanups.splice(mark).forEach((fn) => fn());

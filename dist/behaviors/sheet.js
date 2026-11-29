@@ -81,20 +81,19 @@
         let rest = 0;
         let active = false;
         let pendingBack = false;
-        const keep = (node) =>
-          node.inert ||
-          node.matches("head, script, dialog, .u-toaster, .u-sheet__dialog") ||
-          !!node.querySelector("dialog");
+        const keep = (node) => node.inert || node.matches("head, script, dialog, .u-toaster, .u-sheet__dialog");
+        const shutDown = (node) => {
+          if (keep(node)) return;
+          if (node.querySelector("dialog")) return [...node.children].forEach(shutDown);
+          node.inert = true;
+          shut.add(node);
+        };
         const trap = (on) => {
           shut.forEach((node) => (node.inert = false));
           shut.clear();
           if (on)
             for (let node = shell; node.parentElement && node !== doc.documentElement; node = node.parentElement)
-              for (const other of node.parentElement.children)
-                if (other !== node && !keep(other)) {
-                  other.inert = true;
-                  shut.add(other);
-                }
+              for (const other of node.parentElement.children) if (other !== node) shutDown(other);
         };
         const state = (value) => {
           panel.dataset.uState = value;

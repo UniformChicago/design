@@ -5,6 +5,7 @@ import { dirname, join, resolve, sep } from "node:path";
 import { DatabaseSync } from "node:sqlite";
 import { migrationPlan } from "./migrations.mjs";
 
+// Bumped, with a migration guide, whenever the set of wiring files changes: an older record then stops matching on purpose.
 export const starterContract = 1;
 export const wiringFiles = [
   "server/app.mjs",
@@ -24,8 +25,9 @@ function safePath(root, file) {
   if (lstatSync(base).isSymbolicLink()) throw Error("Starter root must not be a symbolic link.");
   for (const segment of file.split("/")) {
     current = join(current, segment);
-    if (existsSync(current) && lstatSync(current).isSymbolicLink())
-      throw Error(`Symbolic links cannot be updated: ${file}`);
+    // lstat, not existsSync: a dangling symbolic link does not "exist" but is still a link.
+    const stat = lstatSync(current, { throwIfNoEntry: false });
+    if (stat?.isSymbolicLink()) throw Error(`Symbolic links cannot be updated: ${file}`);
   }
   return path;
 }

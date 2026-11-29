@@ -218,6 +218,8 @@ register("combobox", "[data-u-combobox]", (box, { options, listen, cleanups }) =
     if (value) value.value = "";
     const query = input.value.trim();
     stop();
+    // The options shown belong to the previous query: none stays highlighted for Enter to pick.
+    activate(-1);
     if (!query) return settle([], "", "", "");
     pause = setTimeout(
       guard("combobox", () => run(query)),

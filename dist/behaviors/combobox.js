@@ -210,6 +210,7 @@
         if (value) value.value = "";
         const query = input.value.trim();
         stop();
+        activate(-1);
         if (!query) return settle([], "", "", "");
         pause = setTimeout(
           guard("combobox", () => run(query)),
