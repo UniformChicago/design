@@ -96,6 +96,7 @@ test.describe("details swipe", () => {
     await page.goto(SITE + "/playground/#map-list");
     const preview = page.locator("#live-preview");
     const live = page.frameLocator("#live-preview");
+    await showPhoneList(live);
     await live.locator('[data-u-select="courtyard"]').scrollIntoViewIfNeeded();
     const position = await page.evaluate(() => scrollY);
     const documentHeight = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -104,12 +105,8 @@ test.describe("details swipe", () => {
     expect(
       Math.abs((await page.evaluate(() => document.documentElement.scrollHeight)) - documentHeight),
     ).toBeLessThan(2);
-    // The sheet can still be placing itself when the first swipe lands (Firefox): swipe again until it is closed.
-    await expect(async () => {
-      if (/g-preview-fullscreen/.test((await preview.getAttribute("class")) ?? ""))
-        await swipe(live.locator(".u-sheet__dialog"));
-      await expect(preview).not.toHaveClass(/g-preview-fullscreen/, { timeout: 1500 });
-    }).toPass({ timeout: 10000 });
+    await swipe(live.locator(".u-sheet__dialog"));
+    await expect(preview).not.toHaveClass(/g-preview-fullscreen/);
     await page.waitForTimeout(350);
     expect(Math.abs((await page.evaluate(() => scrollY)) - position)).toBeLessThan(2);
     await expect(page.locator(".g-overlay-spacer")).toHaveCount(0);

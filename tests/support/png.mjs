@@ -52,8 +52,10 @@ export async function capture(page, options) {
     try {
       return await page.screenshot(options);
     } catch (error) {
-      if (attempt === 3 || !/Unable to capture screenshot/.test(error.message)) throw error;
-      await page.waitForTimeout(250);
+      if (attempt === 5 || !/Unable to capture screenshot/.test(error.message)) throw error;
+      // A tab that lost the foreground to another worker's cannot be captured; bring it back and try again.
+      await page.bringToFront();
+      await page.waitForTimeout(500);
     }
   }
 }
